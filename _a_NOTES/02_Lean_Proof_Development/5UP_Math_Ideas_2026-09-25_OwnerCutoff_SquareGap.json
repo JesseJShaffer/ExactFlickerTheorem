@@ -1,0 +1,166 @@
+{
+  "project": "5UP / MUR / 5iBER",
+  "date": "2026-09-25",
+  "authoritative_kernel": "FiberSpace-Sept25_V1_2",
+  "research_principle": {
+    "method": "exact arithmetic structure first",
+    "inequality_is_required_destination": false,
+    "counterconfiguration_is_valid_outcome": true
+  },
+  "kernel_status": {
+    "full_kernel_reported_jobs": 9434,
+    "existing_reused_layer": "UnitModularJointOwnerCofactorGap",
+    "existing_theorem_names": [
+      "firstOwned_cofactor_gap",
+      "jointOwnerPair_four_cofactor_regimes",
+      "jointOwnerShortCofactorPairs_eq_ownerPairFilter",
+      "arithmeticMatchedPairs_eq_jointOwner_short_union",
+      "jointOwner_two_composites_owner_square_budget",
+      "jointOwner_large_square_forces_prime_endpoint"
+    ]
+  },
+  "compiled_new_modules": [
+    {
+      "name": "AntiShieldPrimorialSquareGap.lean",
+      "status": "compiled",
+      "axioms": ["propext", "choice", "Quot.sound"],
+      "main_math": "If x>=2 and no prime p<=N divides x, then Prime(x) or (N+1)^2<=x."
+    },
+    {
+      "name": "AntiShieldAllBlockedSquareRegimes.lean",
+      "status": "compiled",
+      "reported_jobs": 9056,
+      "axioms": ["propext", "choice", "Quot.sound"],
+      "main_math": "Under all-blocked, a physically placed paired-safe ray pair has at least one endpoint >=(N+1)^2."
+    }
+  ],
+  "draft_modules": [
+    {
+      "name": "AntiShieldPrimorialOwnerCutoffBridge.lean",
+      "status": "draft / build pending",
+      "purpose": "Translate selected tail stage > cutoff into actual endpoint first-owner > cutoff."
+    },
+    {
+      "name": "AntiShieldCofactorGapAPIAudit.lean",
+      "status": "draft diagnostic",
+      "purpose": "Print exact V1_2 cofactor-gap theorem signatures before the next bridge."
+    }
+  ],
+  "math_ideas": [
+    {
+      "id": "square_gap",
+      "status": "compiled",
+      "statement": "If x>=2 and no prime p<=N divides x, then Prime(x) or (N+1)^2<=x.",
+      "derivation": [
+        "base-prime avoidance implies N < minFac(x)",
+        "if x is composite then minFac(x)^2 <= x",
+        "therefore (N+1)^2 <= x"
+      ]
+    },
+    {
+      "id": "paired_square_gap",
+      "status": "compiled",
+      "statement": "A paired-safe ray point X and complement E-X each satisfy Prime(endpoint) or (N+1)^2<=endpoint."
+    },
+    {
+      "id": "all_blocked_square_regime",
+      "status": "compiled",
+      "statement": "Under AntiShieldAllBlocked, a physically placed paired-safe base pair cannot have both endpoints <(N+1)^2.",
+      "consequence": "At least one endpoint must be square-large."
+    },
+    {
+      "id": "small_endpoint_prime",
+      "status": "compiled",
+      "statement": "A paired-safe endpoint below (N+1)^2 is prime."
+    },
+    {
+      "id": "small_lower_forces_large_complement",
+      "status": "compiled",
+      "statement": "Under all-blocked, if X<(N+1)^2 then X is prime, 2M-X is composite, and (N+1)^2<=2M-X."
+    },
+    {
+      "id": "selected_tail_stage_above_cutoff",
+      "status": "draft",
+      "statement": "Every all-blocked base offset is a tail loss, so its selected first tail stage is strictly above the cutoff."
+    },
+    {
+      "id": "owner_cutoff_one_prime_case",
+      "status": "draft",
+      "statement": "If lower endpoint is prime and upper complement is composite, then the complement first owner q satisfies N<q; symmetrically N<p in the upper-prime case."
+    },
+    {
+      "id": "owner_cutoff_both_composite",
+      "status": "draft",
+      "statement": "If both endpoints are composite, both first owners satisfy N<p and N<q."
+    },
+    {
+      "id": "cofactor_gap_fusion",
+      "status": "proposed",
+      "statement": "Reuse firstOwned_cofactor_gap to combine owner>cutoff with the existing owner/cofactor relation, yielding endpoint>=owner^2 and hence endpoint>=(cutoff+1)^2.",
+      "expected_forms": [
+        "x=p*z, N<p, p<=z => p^2<=x",
+        "y=q*w, N<q, q<=w => q^2<=y"
+      ],
+      "note": "Exact theorem signatures must be taken from the V1_2 API audit before implementation."
+    },
+    {
+      "id": "both_composite_owner_region",
+      "status": "proposed",
+      "statement": "For both-composite state, combine first-owner square bounds with p*z+q*w=2M to obtain a finite owner-pair region.",
+      "candidate_consequence": "p^2+q^2<=2M",
+      "research_question": "How restrictive is this region once p,q>N and the exact target equation are imposed?"
+    },
+    {
+      "id": "prime_complement_owner_region",
+      "status": "proposed",
+      "statement": "For square-small prime endpoint p with composite complement 2M-p=q*w, combine N<q with the first-owner/cofactor gap to obtain q^2<=2M-p.",
+      "research_question": "Can every physically placed paired-safe prime endpoint have such a large-owner composite complement?"
+    },
+    {
+      "id": "structural_before_capacity",
+      "status": "standing directive",
+      "statement": "Do not move to a strict capacity inequality until the exact feasible owner/cofactor region is classified."
+    }
+  ],
+  "next_lean_path": [
+    {
+      "stage": "A",
+      "module": "AntiShieldPrimorialOwnerCutoffBridge.lean",
+      "goal": "Compile exact owner>cutoff classification."
+    },
+    {
+      "stage": "B",
+      "module": "AntiShieldCofactorGapAPIAudit.lean",
+      "goal": "Capture exact current cofactor-gap signatures."
+    },
+    {
+      "stage": "C",
+      "module": "AntiShieldPrimorialCofactorGapBridge.lean",
+      "goal": "Fuse owner cutoff with cofactor gap and owner-square bounds."
+    },
+    {
+      "stage": "D",
+      "module": "AntiShieldPrimorialOwnerRegion.lean",
+      "goal": "Classify feasible (p,q,z,w) states under p*z+q*w=2M."
+    },
+    {
+      "stage": "E",
+      "module": "AntiShieldPrimeComplementOwnerRegion.lean",
+      "goal": "Study exact composite-complement owner constraints for prime safe-ray endpoints."
+    }
+  ],
+  "cautions": [
+    "Primorial/base-sieve escape does not imply primality.",
+    "Square-large does not imply composite.",
+    "All-blocked is a temporary structural hypothesis, not an assumed contradiction.",
+    "Endpoint first owner is distinct from arbitrary later obstruction divisor.",
+    "Reuse UnitModularJointOwnerCofactorGap instead of duplicating it.",
+    "Do not infer a capacity theorem solely from finiteness of the owner region."
+  ],
+  "open_questions": [
+    "What exact owner/cofactor states remain feasible after owner>cutoff and cofactor-gap constraints?",
+    "Can those states cover every physically placed paired-safe ray candidate?",
+    "Does a prime complement become forced?",
+    "Does a coherent all-blocked counterconfiguration survive?"
+  ]
+}

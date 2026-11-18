@@ -1,0 +1,40 @@
+{
+  "revision": "R011",
+  "parent": "R010",
+  "parent_sha256": "97e5554c3fc3053fded643006cc922b73113d369aaf4452281b59ab8d9bacfc9",
+  "registry_sha256": "9a13ba330493262d06000f5840bdcd696e1f4b8d24169511738d9ee780d8250f",
+  "preserved_previous": 291,
+  "added_ids": [
+    "GBC-R011-0001",
+    "GBC-R011-0002",
+    "GBC-R011-0003",
+    "GBC-R011-0004",
+    "GBC-R011-0005",
+    "GBC-R011-0006",
+    "GBC-R011-0007",
+    "GBC-R011-0008",
+    "GBC-R011-0009",
+    "GBC-R011-0010",
+    "GBC-R011-0011",
+    "GBC-R011-0012",
+    "GBC-R011-0013",
+    "GBC-R011-0014",
+    "GBC-R011-0015",
+    "GBC-R011-0016",
+    "GBC-R011-0017",
+    "GBC-R011-0018",
+    "GBC-R011-0019",
+    "GBC-R011-0020",
+    "GBC-R011-0021",
+    "GBC-R011-0022",
+    "GBC-R011-0023",
+    "GBC-R011-0024"
+  ],
+  "new_source_ids": [
+    "R011-PRIMARY",
+    "R011-SECONDARY"
+  ],
+  "sources_total": 65,
+  "host_lean_compiled": false,
+  "universal_margin_proved": false
+}

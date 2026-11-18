@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "revision": "R024",
+  "members": 35,
+  "verified_content_hashes": 34,
+  "zip_sha256": "b61e8ddc9e57e6d1043ca3201838ebf53f42989c67adb760847f73aad2797ce0",
+  "zip_bytes": 927340,
+  "parent_sha256": "972fe324a4d5a4b158a3dfeec84cf977558505deb1d971ebd13088c7e9674962",
+  "registry_sha256": "1f0474c08bb21fbf0ffc409a076d24f1431b97f84144436da79fbe04620e2033"
+}

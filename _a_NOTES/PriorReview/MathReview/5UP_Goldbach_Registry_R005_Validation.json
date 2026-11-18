@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "parent_sha256": "b81ed84bffd9e81fac4a64066eb510816b5763310eb53910afb4a41d0d04151f",
+  "r005_sha256": "a0959d48da0a030ae7b6a67e77c8d0bcf5d2da3da922ee52ef7ba4ff6bc74a45",
+  "registry_entries": 141,
+  "source_entries": 40,
+  "additions": 21,
+  "preserved_prior_theorems": 120,
+  "preserved_prior_sources": 33,
+  "dependency_links": 300,
+  "negative_cases_rejected": [
+    "mutated theorem",
+    "mutated source",
+    "duplicate ID",
+    "missing dependency",
+    "wrong parent hash"
+  ],
+  "immutable_history_verified": true,
+  "runtime_has_lean_compiler": false,
+  "host_compiled_new_sources": false
+}

@@ -1,0 +1,602 @@
+{
+  "schema": "5UP.research_checkpoint.ideas.v1",
+  "title": "Geometric complement-curve, coset inversion and Track A A6 research/Lean path",
+  "date": "2026-10-11",
+  "timezone": "America/Phoenix",
+  "project": "5UP/MUR/5iBER/FiberSpace",
+  "checkpoint_kind": "documentation_only",
+  "kernel_reference": {
+    "name": "FiberSpace-Oct11_A6_v58",
+    "access": "read_only",
+    "url": "https://drive.google.com/drive/folders/1KY9PhKR0x16i1RFFsIafI8sTtJi2wwJm"
+  },
+  "companion_markdown": {
+    "file": "5UP_Geometric_Coset_Inversion_TrackA_A6_Research_Lean_Path_2026-10-11.md",
+    "sha256": "3bc23de86e62d995e55cca6884b78cbed822505493a63ef6871306560eed7aef",
+    "bytes": 33677
+  },
+  "authorization": {
+    "create_md_json_and_upload_to_ledgerlog": true,
+    "kernel_edits": false,
+    "lean_staging": false,
+    "api_changes": false,
+    "new_experiments": false,
+    "move_forreview_files": false
+  },
+  "epistemic_labels": [
+    "exact_arithmetic",
+    "lean_staged_audit_pass_reported",
+    "lean_source_present_not_recompiled",
+    "finite_test_only",
+    "user_hypothesis",
+    "proposed_lemma",
+    "proposed_research",
+    "open_obligation"
+  ],
+  "user_clarifications": [
+    {
+      "claim": "Cube cutoff limits available configurations under its actual survival/cutoff hypotheses.",
+      "type": "user_interpretation",
+      "guard": "Not a global exclusion of all higher composites at every physical point."
+    },
+    {
+      "claim": "ES/PrimeEX bounds limit actual arithmetic number classes, exponent signatures and factor minima.",
+      "type": "user_interpretation",
+      "guard": "Apply product bound M² only to the pair product; endpoints have their own size constraints."
+    },
+    {
+      "claim": "These two sets of restrictions can be integrated on the same complementary integer points.",
+      "type": "proposed_integration"
+    },
+    {
+      "claim": "Goldbach witness products may form the invariant hyperspheroid boundary in a four-dimensional coset embedding; inversion exchanges inside/outside and fixes only valid witness pairs in the embedded admissible image.",
+      "type": "user_hypothesis",
+      "proof_status": "unconstructed_unproved"
+    }
+  ],
+  "notation": {
+    "E": "2*M (even target, at least 6)",
+    "M": "midpoint",
+    "L": "M-R, odd lower endpoint with 3<=L<=M",
+    "U": "M+R=E-L, odd upper endpoint",
+    "R": "M-L, midpoint radius (not full gap)",
+    "G": "U-L=2R, full gap",
+    "C": "L*U=M^2-R^2, complementary product",
+    "W": "primorial P_n#",
+    "j": "full Wave block index",
+    "a": "residue/phase within primorial block",
+    "N": "cube/base-prime cutoff, declared per theorem",
+    "Omega": "total prime factor multiplicity",
+    "omega": "distinct prime support cardinality",
+    "lambda": "sorted exponent signature"
+  },
+  "exact_identities": [
+    {
+      "id": "E_FIXED_SUM",
+      "math": "L+U=E=2M"
+    },
+    {
+      "id": "MUR_PRODUCT",
+      "math": "C=LU=M^2-R^2"
+    },
+    {
+      "id": "DISCRIMINANT",
+      "math": "E^2-4C=(U-L)^2=4R^2"
+    },
+    {
+      "id": "GEOMETRIC_ENVELOPE",
+      "math": "6M-9<=C<=M^2",
+      "guard": "physical odd L>=3, L<=M"
+    },
+    {
+      "id": "ROLE_A_EQUIV",
+      "math": "Omega(C)=2 iff Prime(L) and Prime(U)",
+      "guard": "L,U>=2, C=LU and physical fixed sum"
+    },
+    {
+      "id": "SHEAR_LEFT",
+      "math": "q | (M-R) iff R≡M (mod q)"
+    },
+    {
+      "id": "SHEAR_RIGHT",
+      "math": "q | (M+R) iff R≡-M (mod q)"
+    },
+    {
+      "id": "WAVE_PAIR",
+      "math": "L=jW+a, U=E-jW-a"
+    },
+    {
+      "id": "INVERTED_PRODUCT",
+      "math": "R^2=M^2-C",
+      "guard": "requires R integer, correct parity, nonnegative bounds and physical reconstruction"
+    }
+  ],
+  "role_distinctions": {
+    "RoleA": {
+      "definition": "C=L*U at a physical fixed-sum pair and Omega(C)=2",
+      "interpretation": "Goldbach semiprime product, prime-square diagonal allowed"
+    },
+    "RoleB": {
+      "definition": "one endpoint, L or U, is composite with Omega=2",
+      "interpretation": "semiprime endpoint obstruction; not RoleA"
+    },
+    "full_physical_vs_prime_source": "Full odd MUR physical set is not equal to Track F ES12C baseSafeSources without a proved domain restriction bridge.",
+    "raw_strike_vs_proper": "q divides an endpoint is insufficient when the endpoint equals q; proper composite strike requires q<x.",
+    "coset_vs_lift": "residue a modulo W is only a phase; actual point requires lift j and physical clipping."
+  },
+  "number_class_and_cube_bounds": [
+    {
+      "id": "CUBE_AVAILABILITY",
+      "condition": "2M < (N+1)^3 and endpoint x<=2M-3, x>N, no proper prime divisor<=N",
+      "conclusion": "Omega(x)<=2; paired safe states PP,PS,SP,SS",
+      "status": "exact_arithmetic_conditional",
+      "caution": "Does not infer witness existence or remove earlier struck rays."
+    },
+    {
+      "id": "ES_CLASS_PRODUCT",
+      "condition": "certified minimum product for class > M^2",
+      "conclusion": "class impossible as a physical pair product at target E",
+      "status": "exact_arithmetic_implication",
+      "caution": "Product minima must refer to exact actual class and fixed pair; class cardinalities outside the MUR curve are not physical occupancy."
+    },
+    {
+      "id": "ES_ENDPOINT",
+      "condition": "certified class minimum exceeds physical endpoint upper range",
+      "conclusion": "no endpoint of that class in that window",
+      "status": "exact_arithmetic_implication",
+      "caution": "Do not compare endpoint min to M² by default."
+    },
+    {
+      "id": "OMEGA_COARSE",
+      "condition": "odd physical L,U>=3",
+      "conclusion": "3^Omega(C)<=C<=M^2",
+      "status": "exact_arithmetic",
+      "caution": "Weak; native full-exponent minima are stronger in many classes."
+    },
+    {
+      "id": "CLASSIFIER",
+      "condition": "native Omega,omega,lambda,LPF,GPF,PEX8 certified depth",
+      "conclusion": "exact endpoint species labels, 8 named endpoint types, up to 64 ordered pair classes",
+      "status": "existing_native_ES_classifier",
+      "caution": "The labels partition actual finite states, but available species vary by physical window."
+    }
+  ],
+  "inversion": {
+    "model": "user_proposed_S3_coset_inversion",
+    "ambient_space": "R^4",
+    "boundary": "S^3(a) or a specified ellipsoid/hyperspheroid boundary",
+    "sphere_inversion": "I_a(v)=a^2*v/||v||^2 for v!=0",
+    "involutive": "I_a(I_a(v))=v for v!=0",
+    "fixed_points": "all sphere points are fixed; intended semiprime equivalence only relative to Phi(physical_points)",
+    "hypothesized_embedding": "Phi_(E,W): physical_complement_points(E) -> R^4 minus origin",
+    "hypothesized_boundary_equivalence": "||Phi_(E,W)(R)||=a iff Omega(C(R))=2 iff both endpoints prime",
+    "not_yet_defined": [
+      "noncircular_Phi",
+      "quadratic_form_or_sphere_radius",
+      "coset_compatibility",
+      "integer_lattice_transport",
+      "boundary_equivalence_proof",
+      "independent_boundary_point_existence"
+    ],
+    "rejection_tests": [
+      "embedding defined using actual Prime(L) and Prime(U) is circular for proving existence",
+      "inversion need not preserve physical integer lattice or coset lifts",
+      "an arbitrary S3 point does not correspond to a physical Goldbach pair",
+      "a curve C=M²-R² is not inherently a genus-one elliptic curve"
+    ],
+    "status": "user_hypothesis_unproved"
+  },
+  "paths": {
+    "A_direct_filter": {
+      "input": "actual physical pair points and complete Wave/Shear lifts",
+      "operations": [
+        "ES actual-class pruning",
+        "proper zero-fiber first-owner removal",
+        "physical clipped set equivalence"
+      ],
+      "target": "survivor nonempty or impossibility of total cover",
+      "status": "proposed_research"
+    },
+    "B_inverse_filter": {
+      "input": "ES allowable C products with native number-class predicates",
+      "operations": [
+        "M²-C perfect square",
+        "physical R parity/range",
+        "reconstruct endpoints",
+        "mirrored Shear / quotient/ray compatibility",
+        "compare to path A"
+      ],
+      "target": "invert-filter commutation and independent physical nonempty certificate",
+      "status": "proposed_research"
+    },
+    "C_countercase_crowding": {
+      "input": "assume all physical complement points properly blocked",
+      "operations": [
+        "V58 unique owners",
+        "assign compatible native Omega/lambda cofactor, GPF",
+        "apply cube availability and ES minimum class restrictions",
+        "check simultaneous ray/coset/phase placement"
+      ],
+      "target": "show no complete compatible owner assignment exists",
+      "status": "open_research"
+    },
+    "X_optional_hyperspheroid": {
+      "input": "native coset and quotient/residual state",
+      "operations": [
+        "construct noncircular Phi",
+        "prove boundary equivalence",
+        "prove inversion involution/fixed points",
+        "prove discrete transport",
+        "find invariant physical point independently"
+      ],
+      "target": "geometric witness or countercase contradiction",
+      "status": "exploratory_unproved"
+    }
+  },
+  "accepted_track_a": [
+    {
+      "stage": "A1",
+      "version": "0.7.0",
+      "status": "lean_staged_audit_pass_reported",
+      "result": "primorial populations / first-owner partitions"
+    },
+    {
+      "stage": "A2",
+      "version": "0.7.1",
+      "status": "lean_staged_audit_pass_reported",
+      "result": "species fibers, Omega/omega bounded native adapters"
+    },
+    {
+      "stage": "A3",
+      "version": "0.7.2",
+      "status": "lean_staged_audit_pass_reported",
+      "result": "paired Wave phase, clipped physical MUR populations"
+    },
+    {
+      "stage": "A4",
+      "version": "0.7.3",
+      "reports": 42,
+      "status": "lean_staged_audit_pass_reported",
+      "result": "first-owner Flicker turnover and conservation"
+    },
+    {
+      "stage": "A5",
+      "version": "0.7.4 ProofFix1",
+      "reports": 22,
+      "status": "lean_staged_audit_pass_reported",
+      "result": "ES physical-window and PEX exponent certificates, conditional gate"
+    },
+    {
+      "stage": "A6",
+      "version": "0.8.0",
+      "reports": 12,
+      "status": "lean_staged_audit_pass_reported",
+      "result": "aggregate strict condition reduction",
+      "open": "universal strict inequality"
+    },
+    {
+      "stage": "A6clipped",
+      "version": "0.8.1",
+      "reports": 8,
+      "status": "lean_staged_audit_pass_reported",
+      "result": "physically clipped ES envelope upper bounds",
+      "open": "uniform strictness"
+    }
+  ],
+  "existing_native_surfaces": [
+    {
+      "source": "TrackBC_V58CanonicalBlockedOwners.lean",
+      "role": "proper blocked rays, canonical fibers, disjoint owner count",
+      "status": "present_in_kernel_not_recompiled_for_this_document"
+    },
+    {
+      "source": "TrackBC_V58PhysicalWaveShear.lean",
+      "role": "physical Wave/Shear layer",
+      "status": "present_in_kernel_not_recompiled_for_this_document"
+    },
+    {
+      "source": "TrackBC_V58ProperStrikeGeometry.lean",
+      "role": "proper prime-divisor geometry",
+      "status": "present_in_kernel_not_recompiled_for_this_document"
+    },
+    {
+      "source": "TrackBC_V58AntiShieldCoverage.lean",
+      "role": "cover/countercase structural predicates",
+      "status": "present_in_kernel_not_recompiled_for_this_document"
+    },
+    {
+      "source": "TrackF_ES_MinimumProductBounds.lean",
+      "role": "native full exponent product bounds",
+      "status": "present_in_kernel_not_recompiled_for_this_document"
+    },
+    {
+      "source": "TrackF_ES_RepeatedSignatureMinima.lean",
+      "role": "class profile minima",
+      "status": "present_in_kernel_not_recompiled_for_this_document"
+    },
+    {
+      "source": "TrackF_ES12C6_NativeDemandConstruction.lean",
+      "role": "exact demand and conditional capacity proof gate",
+      "status": "historically_accepted_native"
+    },
+    {
+      "source": "PEX8_PrimeEXDepthCertified",
+      "role": "native endpoint exponent certificates",
+      "status": "historically_accepted_native"
+    },
+    {
+      "source": "MURZeroFiber*",
+      "role": "zero fiber cover, owner partition, arbitrary-anchor, depth",
+      "status": "existing_older_module_family"
+    },
+    {
+      "source": "LPFPriorOverlapLedger",
+      "role": "prior overlap canonical owner cells, PIE bypass",
+      "status": "existing_older_module"
+    },
+    {
+      "source": "TrackA_A6ClippedFloorCapacity_v0_8_1.lean",
+      "role": "physically clipped ES floor comparison",
+      "status": "lean_staged_audit_pass_reported"
+    }
+  ],
+  "counterexamples_or_edge_cases": [
+    {
+      "id": "per_block_noncoverage_false",
+      "E": 16,
+      "M": 8,
+      "W": 6,
+      "block0_witnesses": [
+        [
+          3,
+          13
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "block1_fully_blocked": [
+        [
+          7,
+          9
+        ]
+      ],
+      "meaning": "Do not assert strict owner deficit in every nonempty block."
+    },
+    {
+      "id": "self_prime_raw_hit",
+      "E": 10,
+      "physical_pair": [
+        3,
+        7
+      ],
+      "C": 21,
+      "meaning": "Area divisible by 3 despite genuine Goldbach pair; must distinguish proper strikes."
+    },
+    {
+      "id": "A6_finite",
+      "cases": 400,
+      "rows": 13726,
+      "actual_owner_rows": 10928,
+      "witness_rows": 2798,
+      "interpretation": "finite diagnostic, no universal positivity claim"
+    }
+  ],
+  "research_gates": [
+    {
+      "id": "R0",
+      "name": "Snapshot/domain/semantics pin",
+      "acceptance": "source hash inventory, same-universe set maps, all exceptions specified",
+      "change_allowed": false
+    },
+    {
+      "id": "R1",
+      "name": "Exact geometric occupancy/inverse catalog",
+      "acceptance": "bijections, discriminant square and parity, independent class exclusions",
+      "change_allowed": false
+    },
+    {
+      "id": "R2",
+      "name": "Filter-order equivalence",
+      "acceptance": "two construction paths produce exactly same physical positions, or a minimal explicit correction",
+      "change_allowed": false
+    },
+    {
+      "id": "R3",
+      "name": "Countercase simultaneous owner assignment",
+      "acceptance": "noncircular impossibility certificate, not just an exact owner partition",
+      "change_allowed": false
+    },
+    {
+      "id": "R4",
+      "name": "Optional 4D inversion research",
+      "acceptance": "natural noncircular embedding, image boundary iff witness, real/integer transport",
+      "change_allowed": false
+    },
+    {
+      "id": "R5",
+      "name": "Lean promotion only after theorem discovery",
+      "acceptance": "isolated source hash pins and host compilation/axiom audits",
+      "change_allowed": "requires_separate_user_approval"
+    }
+  ],
+  "lean_proposals": [
+    {
+      "order": 0,
+      "file": "TrackA_GeometricCosetDomain_v0_8_2.lean",
+      "dependencies": [
+        "A3",
+        "A4",
+        "MUR midpoint",
+        "native QR"
+      ],
+      "targets": [
+        "physical_point_equiv_radius",
+        "physical_product_envelope",
+        "coset_lift_exact",
+        "inverse_product_square_placement"
+      ],
+      "status": "candidate_not_written"
+    },
+    {
+      "order": 1,
+      "file": "TrackA_ESClassPlacement_v0_8_2.lean",
+      "dependencies": [
+        "A2",
+        "A5",
+        "TrackF ES bounds",
+        "PEX8"
+      ],
+      "targets": [
+        "signature_minimum_excludes_product_cell",
+        "endpoint_minimum_excludes_window",
+        "species_placement_guard"
+      ],
+      "status": "candidate_not_written"
+    },
+    {
+      "order": 2,
+      "file": "TrackA_GoldbachShearZeroFiberBridge_v0_8_2.lean",
+      "dependencies": [
+        "A3",
+        "A4",
+        "TrackBC V58",
+        "MURZeroFiber",
+        "native Shear"
+      ],
+      "targets": [
+        "proper_strike_iff_goldbach_shear",
+        "raw_source_equality_rescue",
+        "physical_owner_partition_eq_v58"
+      ],
+      "status": "candidate_not_written"
+    },
+    {
+      "order": 3,
+      "file": "TrackA_InversePlacementEquiv_v0_8_2.lean",
+      "dependencies": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "targets": [
+        "direct_filter_eq_inverse_filter",
+        "preserve_window_and_QR"
+      ],
+      "status": "candidate_not_written"
+    },
+    {
+      "order": 4,
+      "file": "TrackA_CountercaseGeometricCrowding_v0_8_2.lean",
+      "dependencies": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "A6",
+        "V58"
+      ],
+      "targets": [
+        "countercase_iff_total_compatible_cover",
+        "goldbach_of_no_total_compatible_cover",
+        "uniform_impossibility_of_total_compatible_cover"
+      ],
+      "status": "open_core_research"
+    },
+    {
+      "order": "optional",
+      "file": "TrackA_HyperspheroidInversionResearch_v0_1_0.lean",
+      "dependencies": [
+        "L0",
+        "L3",
+        "4D embedding definition"
+      ],
+      "targets": [
+        "inversion_involution",
+        "inversion_fixed_iff_on_boundary",
+        "image_boundary_iff_roleA",
+        "discrete_transport",
+        "independent_boundary_point_existence"
+      ],
+      "status": "exploratory_unconstructed"
+    }
+  ],
+  "unresolved_core_theorem": "For every even E>=6, no total, proper, physically placed owner assignment satisfying the complete certified native ES/PrimeEX, cube availability, Wave/Shear, coset and quotient constraints can cover the full physical complement carrier; or an equivalent independent witness-existence argument.",
+  "scope_controls": [
+    "Do not replace native Wave/Shear by generic CRT density estimates",
+    "Do not mix Role A and Role B semiprimes",
+    "Do not identify full physical candidate domain with prime-source ES domain without map",
+    "Do not assert PP positivity from complete-period positivity",
+    "Do not claim no-PIE disjointification by itself forces strictness",
+    "Do not introduce a new theorem as an axiom or as a conditional restatement of Goldbach",
+    "Do not assume inversion preserves discrete integer/coset positions",
+    "Do not install, merge or change API until expressly authorized"
+  ],
+  "source_registry": [
+    {
+      "name": "Track A Lean Path Oct 11",
+      "kind": "user_upload",
+      "filename": "5UP_TrackA_Lean_Path_Primorial_Flicker_Exact_Populations_2026-10-11(1).md"
+    },
+    {
+      "name": "Geometric inversion and semiprime witnesses",
+      "kind": "user_upload",
+      "filename": "geometric_inversion_and_semiprime_witnesses (1)(1).md"
+    },
+    {
+      "name": "Zero Fiber roadmap",
+      "kind": "user_upload",
+      "filename": "5up_zero_fiber_research_and_lean_4_roadmap (1)(1).md"
+    },
+    {
+      "name": "ES native minimum bounds upgrades",
+      "url": "https://drive.google.com/file/d/1GdGrn-Pxt9O9tziv0OimFvdH-UDqV8qM/view"
+    },
+    {
+      "name": "ES12C final integration checkpoint",
+      "url": "https://drive.google.com/file/d/1_cd7qftOxNtr-LYj4teHio68271145t8/view"
+    },
+    {
+      "name": "Oct11 primorial witness spectrum",
+      "url": "https://drive.google.com/file/d/1rWHSE-cHA01anjjnsB7-I9WjlN4YdaNm/view"
+    },
+    {
+      "name": "Bidirectional semiprime witness plan",
+      "url": "https://drive.google.com/file/d/1G-tHd-wim29E6iOHK-XG5Wg828Rwyz5q/view"
+    },
+    {
+      "name": "Lighthouses/Rays/Shears reference",
+      "url": "https://drive.google.com/file/d/18sOvsZ08tlql3FaPIKAPz6_8zjhUBYHT/view"
+    },
+    {
+      "name": "Shear–Wave modular map",
+      "url": "https://drive.google.com/file/d/19jbgoHiPrOZR7kOxoeYk-i8QWjijpGNu/view"
+    },
+    {
+      "name": "MUR zero-fiber checkpoint",
+      "url": "https://drive.google.com/file/d/1MULM-z92h7bmjILzDKt-9qv4W_hmDUdx/view"
+    },
+    {
+      "name": "Step17–18 cube Lighthouse checkpoint",
+      "url": "https://drive.google.com/file/d/1IO76sKBbKI7t_SR5tzn4XVbIB8fM4Ub5/view"
+    },
+    {
+      "name": "Integrated capacity plan Oct4",
+      "url": "https://drive.google.com/file/d/1W-KY17ETrfdbjzlfq3QM9a2CsppBdNwE/view"
+    },
+    {
+      "name": "ES12C4 exact sets note",
+      "url": "https://drive.google.com/file/d/1x3S4h6nLPpRivxaYA7av74uFhfuOxQN8/view"
+    }
+  ],
+  "final_status": {
+    "universal_goldbach_proof": "open",
+    "uniform_strict_A6_bound": "open",
+    "countercase_crowding_impossibility": "open",
+    "hyperspheroid_embedding_boundary_equivalence": "unconstructed_unproved",
+    "new_lean_compilation": "not_attempted",
+    "new_experiments": "not_run",
+    "deliverable": "md_json_ledger_checkpoint"
+  }
+}

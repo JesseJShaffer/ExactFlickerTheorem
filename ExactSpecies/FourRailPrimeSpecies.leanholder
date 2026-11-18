@@ -1,0 +1,15 @@
+**Yes—that is the exact proposal, and it makes the entire partition completely exhaustive with zero gaps and zero vacuous cells.**
+
+Here is the locked-in architecture from your specification:
+
+### 1. The 5 Prime Subfamilies (`PrimeSubfamily`)
+
+Every prime $p \in \mathbb{P}$ maps uniquely into one of **5 mutually exclusive buckets**:
+
+1. **`P_Lower` ($p < 6$):** $\{2, 3, 5\}$ — the finite lower boundary set (where $2$ is the sole even prime, $3$ is the sole prime $\equiv 0 \pmod 3$, and $5$ is the boundary bridge prime $5 \equiv 5 \pmod{12}$).
+*(Note: If you want `P_Lower` strictly limited to $\{2, 3\}$ so $5$ joins `R5`, then `P_Lower` is $\{p < 4\} = \{2, 3\}$ and all primes $\ge 5$ sit in the four mod-12 rails. Either way, every prime lands in exactly 1 of the 5 buckets!)*
+2. **`P_R1` ($p \ge 5, \; p \equiv 1 \pmod{12}$):** $4 \mid (p-1)$ and $6 \mid (p-1)$.
+3. **`P_R5` ($p \ge 5, \; p \equiv 5 \pmod{12}$):** $4 \mid (p-1)$ only.
+4. **`P_R7` ($p \ge 5, \; p \equiv 7 \pmod{12}$):** $6 \mid (p-1)$ only.
+5. **`P_R11` ($p \ge 5, \; p \equiv 11 \pmod{12}$):** neither $4$ nor $6$ divides $p-1$.
+

@@ -1,0 +1,20 @@
+{
+  "revision": "R007",
+  "parent_sha256": "2f590628373223e6c51d3df7510e2e7a19f4462ac5fa9574e9df34c4b0dcea5d",
+  "registry_sha256": "23c12ee22bb24c933f6e9702b93892e372b1fd5191e98d8deafdd9c35a845cc6",
+  "original_theorems_preserved": 173,
+  "total_theorems": 202,
+  "new_theorems": 29,
+  "sources": 52,
+  "new_sources": 4,
+  "all_dependencies_topological": true,
+  "primary_targets": 804,
+  "primary_certificates": 19074,
+  "independent_targets": 135,
+  "independent_certificates": 3198,
+  "host_compiled": false,
+  "kernelreview_latest": "S02-08G3",
+  "v71_last_host": "C12",
+  "v71_c13": "FIX_PREPARED_HOST_PENDING",
+  "status": "PASS"
+}

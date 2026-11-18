@@ -1,0 +1,21 @@
+{
+  "revision": "R023",
+  "parent": "R022",
+  "parent_sha256": "243add5fc3ddacf2e10d004fc4fef5262e61fd5eef517b10d1672b4645dc4827",
+  "registry_sha256": "972fe324a4d5a4b158a3dfeec84cf977558505deb1d971ebd13088c7e9674962",
+  "inherited_theorems": 634,
+  "parent_reported_added_22_but_actual_added_23": true,
+  "new_theorems": 24,
+  "total_theorems": 658,
+  "inherited_sources": 134,
+  "new_sources": [
+    "R023-MATH",
+    "R023-PRIMARY",
+    "R023-INDEPENDENT",
+    "R023-SPARSE",
+    "R023-LEAN"
+  ],
+  "total_sources": 139,
+  "universal_margin_proved": false,
+  "lean_compiled": false
+}

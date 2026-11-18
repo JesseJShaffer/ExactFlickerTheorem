@@ -1,0 +1,279 @@
+{
+  "revision": "R004",
+  "parent_sha256": "5c419bbaaa2afe4b1378db25cb06b15b51484c55cc5eb5cd6d8fc3d90e465567",
+  "sources": [
+    {
+      "drive_id": "1uv9PGj1o3HA7FwWgJkyDXvic9LBtCQaW",
+      "evidence_boundary": "derived secondary archive",
+      "id": "PR-SYN1",
+      "kind": "arith_synthesis",
+      "title": "ProjectReview 001–025 synthesis",
+      "url": "https://drive.google.com/file/d/1uv9PGj1o3HA7FwWgJkyDXvic9LBtCQaW/view"
+    },
+    {
+      "drive_id": "1q630km_3eKWgOdLLPq7Ks2Q--TPCt-jk",
+      "evidence_boundary": "derived secondary archive",
+      "id": "PR-SYN2",
+      "kind": "arith_synthesis",
+      "title": "ProjectReview 026–050 synthesis",
+      "url": "https://drive.google.com/file/d/1q630km_3eKWgOdLLPq7Ks2Q--TPCt-jk/view"
+    },
+    {
+      "drive_id": "1FZnlYfT40IpZA_D0s7ic6yEmh3JDZ6s0",
+      "evidence_boundary": "derived secondary archive",
+      "id": "PR-SYN3",
+      "kind": "arith_synthesis",
+      "title": "ProjectReview 051–075 synthesis",
+      "url": "https://drive.google.com/file/d/1FZnlYfT40IpZA_D0s7ic6yEmh3JDZ6s0/view"
+    },
+    {
+      "drive_id": "14AzyTvzc7TYjAKgoMewCIp_b7t3HsqqO",
+      "evidence_boundary": "read-only historical source text",
+      "id": "PR-V69",
+      "kind": "mathematics_and_lean_handoff",
+      "title": "ProjectReview V69 final closure review",
+      "url": "https://drive.google.com/file/d/14AzyTvzc7TYjAKgoMewCIp_b7t3HsqqO/view"
+    },
+    {
+      "drive_id": "1WGY2bqAdIWefFlfb2DcF8HmnHZc9bS3X",
+      "evidence_boundary": "finite arithmetic and universal identities",
+      "id": "PR-B111",
+      "kind": "theorem_register",
+      "title": "ProjectReview B111 physical edge census",
+      "url": "https://drive.google.com/file/d/1WGY2bqAdIWefFlfb2DcF8HmnHZc9bS3X/view"
+    },
+    {
+      "drive_id": "1FEjb_WXk7CKcFrwKPSRZq5LeIW-2H5am",
+      "evidence_boundary": "not host-compiled",
+      "id": "PR-B118",
+      "kind": "theorem_register",
+      "title": "ProjectReview B118 theorem register",
+      "url": "https://drive.google.com/file/d/1FEjb_WXk7CKcFrwKPSRZq5LeIW-2H5am/view"
+    },
+    {
+      "drive_id": "1YycNvJuvOrugOM6DexLMGDfuqRQ04HVK",
+      "evidence_boundary": "uncompiled draft",
+      "id": "PR-REBASE",
+      "kind": "architecture",
+      "title": "Native Grid/Wave rebase checkpoint",
+      "url": "https://drive.google.com/file/d/1YycNvJuvOrugOM6DexLMGDfuqRQ04HVK/view"
+    },
+    {
+      "drive_id": "14mYOZCSoPLVFsV_CaBtsrxP-Zijm_RAa",
+      "evidence_boundary": "snapshot Oct 13 only",
+      "id": "PR-INVENTORY",
+      "kind": "custody",
+      "title": "LedgerLog original 467-source inventory",
+      "url": "https://drive.google.com/file/d/14mYOZCSoPLVFsV_CaBtsrxP-Zijm_RAa/view"
+    },
+    {
+      "drive_id": "1wpaLnqpvo8wwVBT2dly78hV0eYUgC3iV",
+      "evidence_boundary": "43 additional source IDs",
+      "id": "PR-INTAKE",
+      "kind": "custody",
+      "title": "LedgerLog post-manifest additional-source intake",
+      "url": "https://drive.google.com/file/d/1wpaLnqpvo8wwVBT2dly78hV0eYUgC3iV/view"
+    },
+    {
+      "drive_id": "1p7bR-4iq4tKMSgtrstDP2SqboBkMQ66J",
+      "evidence_boundary": "94 curated source occurrences",
+      "id": "PR-LL2",
+      "kind": "custody",
+      "title": "LedgerLog2 missed-source audit",
+      "url": "https://drive.google.com/file/d/1p7bR-4iq4tKMSgtrstDP2SqboBkMQ66J/view"
+    },
+    {
+      "drive_id": "1IBsZh6yS82AeobKu3l0lMlX-Swd6AFax",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C1",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C1 exact prefix and flicker",
+      "url": "https://drive.google.com/file/d/1IBsZh6yS82AeobKu3l0lMlX-Swd6AFax/view"
+    },
+    {
+      "drive_id": "1XKTjQwMN0-NqXJoTJpF6_AXo7unONAGV",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C4",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C4 physical capacity closure",
+      "url": "https://drive.google.com/file/d/1XKTjQwMN0-NqXJoTJpF6_AXo7unONAGV/view"
+    },
+    {
+      "drive_id": "1wdgoCSX2BcMKqxVWauwn1nVABAyyRrBx",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C5",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C5 primorial population and transfer",
+      "url": "https://drive.google.com/file/d/1wdgoCSX2BcMKqxVWauwn1nVABAyyRrBx/view"
+    },
+    {
+      "drive_id": "1W5uz0uWsD7IdfFobNvUQ4IL4A81avvUl",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C6",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C6 primorial signatures/species",
+      "url": "https://drive.google.com/file/d/1W5uz0uWsD7IdfFobNvUQ4IL4A81avvUl/view"
+    },
+    {
+      "drive_id": "1OF5INYOPIXzfVMUJrKQ8mtyTe0-720Rh",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C7",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C7 restricted frame and signed advance",
+      "url": "https://drive.google.com/file/d/1OF5INYOPIXzfVMUJrKQ8mtyTe0-720Rh/view"
+    },
+    {
+      "drive_id": "1_o0Xu2Cz_qEeAG7J_OEHpdczjXkLowa2",
+      "evidence_boundary": "original report says awaiting host, later C10 parent establishes C9 accepted",
+      "id": "V71-C9",
+      "kind": "staged_lean",
+      "title": "V71 C9 even-target countercase source handoff",
+      "url": "https://drive.google.com/file/d/1_o0Xu2Cz_qEeAG7J_OEHpdczjXkLowa2/view"
+    },
+    {
+      "drive_id": "1oJdAbjIMPkRcTCnuljQRynEDUfh-Ded6",
+      "evidence_boundary": "C10 isolated host accepted 168 core 4 consumer, not installed",
+      "id": "V71-C10",
+      "kind": "host_acceptance",
+      "title": "V71 C10 host acceptance and C11 plan",
+      "url": "https://drive.google.com/file/d/1oJdAbjIMPkRcTCnuljQRynEDUfh-Ded6/view"
+    },
+    {
+      "drive_id": "1UilCCiqmJx_RbFDhhMs7P8JDO3dvMuG7",
+      "evidence_boundary": "arithmetic source definition",
+      "id": "WV-REF",
+      "kind": "native_architecture",
+      "title": "Full Modular Wave reference",
+      "url": "https://drive.google.com/file/d/1UilCCiqmJx_RbFDhhMs7P8JDO3dvMuG7/view"
+    },
+    {
+      "drive_id": "12oSnec2mkpJekEZb2GyQcB-fQ26Tr0iE",
+      "evidence_boundary": "exact identities with conditional closure",
+      "id": "WV-FLICKER",
+      "kind": "native_architecture",
+      "title": "Exact segment Flicker formulation",
+      "url": "https://drive.google.com/file/d/12oSnec2mkpJekEZb2GyQcB-fQ26Tr0iE/view"
+    },
+    {
+      "drive_id": "1JtrdNvlW3-qq96z0au57utJpiQBHzDJp",
+      "evidence_boundary": "finite next-prime cycle acceptance distinct from Lean",
+      "id": "WV-NEXTPRIME",
+      "kind": "native_architecture",
+      "title": "Next-prime cycle and multi-prime return",
+      "url": "https://drive.google.com/file/d/1JtrdNvlW3-qq96z0au57utJpiQBHzDJp/view"
+    },
+    {
+      "drive_id": "1uFCECMKUBsKd4HrixwNu6ZTWb7IX6C-6",
+      "evidence_boundary": "source-derived mathematical geometry, not host proof",
+      "id": "WV-GRID",
+      "kind": "primary_math_or_kernelreview",
+      "title": "Original full modular signature grid and diagonal research",
+      "url": "https://drive.google.com/file/d/1uFCECMKUBsKd4HrixwNu6ZTWb7IX6C-6/view"
+    },
+    {
+      "drive_id": "17rrBI3SIoow-gigGMAyd8fI91L7gEfVP",
+      "evidence_boundary": "source-derived exact identities and research hypotheses",
+      "id": "WV-PREFIX",
+      "kind": "primary_math_or_kernelreview",
+      "title": "PrefixSet/Bitmap/WaveSet/MUR geometry checkpoint",
+      "url": "https://drive.google.com/file/d/17rrBI3SIoow-gigGMAyd8fI91L7gEfVP/view"
+    },
+    {
+      "drive_id": "1AHt-8rBOcj7hQeWZy9KiUftdIS_UbBl3",
+      "evidence_boundary": "arithmetic specification, no new host replay",
+      "id": "WV-STEP1",
+      "kind": "primary_math_or_kernelreview",
+      "title": "V3 Step 1 prefix-conditioned Wave specification",
+      "url": "https://drive.google.com/file/d/1AHt-8rBOcj7hQeWZy9KiUftdIS_UbBl3/view"
+    },
+    {
+      "drive_id": "11JmsjmehdIHwGHBrwBXJIrB2tGPJEHMF",
+      "evidence_boundary": "source-defined reflected intervals and transport",
+      "id": "WV-REFLECT",
+      "kind": "primary_math_or_kernelreview",
+      "title": "Reflected Prefix/Wave MUR physical windows",
+      "url": "https://drive.google.com/file/d/11JmsjmehdIHwGHBrwBXJIrB2tGPJEHMF/view"
+    },
+    {
+      "drive_id": "1FHuoj-Wy-NkrnAeO-kYTS6Yj8_Oma0hl",
+      "evidence_boundary": "six source paths static byte audit; no new Lean compile",
+      "id": "KR-D1",
+      "kind": "primary_math_or_kernelreview",
+      "title": "KernelReview S02-08D1 Goldbach/Surplus correction finite",
+      "url": "https://drive.google.com/file/d/1FHuoj-Wy-NkrnAeO-kYTS6Yj8_Oma0hl/view"
+    },
+    {
+      "drive_id": "1cpywYlsK0T82d2tXRvc_BxMAGSqFBYlI",
+      "evidence_boundary": "source registry audit; no new Lean compile",
+      "id": "KR-D1-LEDGER",
+      "kind": "primary_math_or_kernelreview",
+      "title": "KernelReview S02-08D1 source registry",
+      "url": "https://drive.google.com/file/d/1cpywYlsK0T82d2tXRvc_BxMAGSqFBYlI/view"
+    },
+    {
+      "drive_id": "1E1ZORdispkpCnzo84vDnaLlcvOhj4ZYj",
+      "evidence_boundary": "staged uncompiled; interface proposal only",
+      "id": "WV-FMS-DRAFT",
+      "kind": "primary_math_or_kernelreview",
+      "title": "Native grid/Wave rebase staged Lean draft",
+      "url": "https://drive.google.com/file/d/1E1ZORdispkpCnzo84vDnaLlcvOhj4ZYj/view"
+    },
+    {
+      "drive_id": "1Sq3L1W-DRnbbnF_5wXylcGNz1tXv5PTP",
+      "evidence_boundary": "V67/V69/V70 source SHA256/byte-identical static inspection; NO new Lean compilation or axiom replay",
+      "id": "KR-D2",
+      "kind": "read_only_kernelreview",
+      "title": "KernelReview S02-08D2 Goldbach cardinality/multiplicity/surplus",
+      "url": "https://drive.google.com/file/d/1Sq3L1W-DRnbbnF_5wXylcGNz1tXv5PTP/view"
+    },
+    {
+      "drive_id": "1hHQ9YyjP2zyJ2UJsOYFAoaUnBEsmYQZC",
+      "evidence_boundary": "source custody and declaration ledger; not standalone compiled proof evidence",
+      "id": "KR-D2-LEDGER",
+      "kind": "read_only_kernelreview",
+      "title": "KernelReview S02-08D2 raw source and declaration ledger",
+      "url": "https://drive.google.com/file/d/1hHQ9YyjP2zyJ2UJsOYFAoaUnBEsmYQZC/view"
+    },
+    {
+      "drive_id": "11HoYhYWYN6UwhatKa9ql0M0DFV27yqE7",
+      "evidence_boundary": "source-derived universal conditional identities and finite audited targets; no fresh Lean host acceptance",
+      "id": "PR-B113",
+      "kind": "secondary_exact_arithmetic",
+      "title": "ProjectReview Batch 113 double-long external collision census",
+      "url": "https://drive.google.com/file/d/11HoYhYWYN6UwhatKa9ql0M0DFV27yqE7/view"
+    },
+    {
+      "id": "KR-D3",
+      "title": "KernelReview S02-08D3 incidence/local surplus/overlap/paired bridge",
+      "drive_id": "13BPatTYqiq8KTqZ_B4U2Hr1rqgo4tWdN",
+      "url": "https://drive.google.com/file/d/13BPatTYqiq8KTqZ_B4U2Hr1rqgo4tWdN/view",
+      "kind": "read_only_kernelreview",
+      "evidence_boundary": "234/541 static SHA256 original source comparison; no fresh Lean compilation"
+    },
+    {
+      "id": "KR-D3-LEDGER",
+      "title": "KernelReview S02-08D3 source declaration inventory",
+      "drive_id": "1Aq7vqZ8DmNZuPu4imCYtWcZayc961ELB",
+      "url": "https://drive.google.com/file/d/1Aq7vqZ8DmNZuPu4imCYtWcZayc961ELB/view",
+      "kind": "read_only_kernelreview",
+      "evidence_boundary": "source proof text and hashes, not host proof receipt"
+    },
+    {
+      "id": "V71-C9-ACCEPTED",
+      "title": "V71 C9 actual staged host acceptance and next C10 plan",
+      "drive_id": "1YA2_lya8-eL4gf47XXgWwOoCobelPT63",
+      "url": "https://drive.google.com/file/d/1YA2_lya8-eL4gf47XXgWwOoCobelPT63/view",
+      "kind": "host_receipt",
+      "evidence_boundary": "151 core, four consumer report foundation audits; isolated installed=false"
+    }
+  ],
+  "new_sources": [
+    "KR-D3",
+    "KR-D3-LEDGER",
+    "V71-C9-ACCEPTED"
+  ],
+  "c9_status": "HOST_ACCEPTED_ISOLATED",
+  "c10_status": "HOST_ACCEPTED_ISOLATED",
+  "c11_status": "PLANNED",
+  "kernelreview": "S02-08D3 234/541 static source review"
+}

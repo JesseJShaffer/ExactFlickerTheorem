@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "scope": "finite upper-owner prime-source physical wave / proper prime-self Prefix masks",
+  "source_oracle": "Eratosthenes sieve",
+  "secondary_oracle": "trial division for source primes, exact upper endpoint witness and small-prime mask",
+  "target_range": "6..1600 even plus 10000,14002,39998,56002,100000,120002",
+  "counts": {
+    "targets": 804,
+    "oracle_witnesses": 20689,
+    "prefix_membership_checks": 1467582,
+    "prefix_nested_tests": 4020,
+    "certificate_checks": 19074,
+    "bare_b19_positive": 371,
+    "all_stage_monotonicity_checks": 22548,
+    "first_positive_stage_rows": 804,
+    "anchored_wave_transport_checks": 435000,
+    "raw_divisibility_checks": 293212,
+    "resonant_singletons": 781,
+    "tail_owner_upper_comparisons": 84306,
+    "stage_monotonicity_checks": 14250,
+    "earlier_with_b19": 735,
+    "earlier_with_b43": 735
+  },
+  "selected_advances": [
+    [
+      52,
+      0,
+      5,
+      0,
+      1
+    ],
+    [
+      52,
+      0,
+      11,
+      0,
+      1
+    ],
+    [
+      52,
+      0,
+      19,
+      0,
+      1
+    ],
+    [
+      52,
+      0,
+      43,
+      0,
+      1
+    ],
+    [
+      58,
+      0,
+      3,
+      0,
+      1
+    ],
+    [
+      58,
+      0,
+      5,
+      0,
+      2
+    ],
+    [
+      58,
+      0,
+      11,
+      0,
+      2
+    ],
+    [
+      58,
+      0,
+      19,
+      0,
+      2
+    ],
+    [
+      58,
+      0,
+      43,
+      0,
+      2
+    ],
+    [
+      62,
+      0,
+      3,
+      0,
+      2
+    ],
+    [
+      62,
+      0,
+      5,
+      0,
+      2
+    ],
+    [
+      62,
+      0,
+      11,
+      0,
+      2
+    ],
+    [
+      62,
+      0,
+      19,
+      0,
+      2
+    ],
+    [
+      62,
+      0,
+      43,
+      0,
+      2
+    ],
+    [
+      62,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      62,
+      1,
+      3,
+      0,
+      3
+    ],
+    [
+      62,
+      1,
+      5,
+      0,
+      3
+    ],
+    [
+      62,
+      1,
+      11,
+      0,
+      3
+    ],
+    [
+      62,
+      1,
+      19,
+      0,
+      3
+    ],
+    [
+      62,
+      1,
+      43,
+      0,
+      3
+    ]
+  ],
+  "advances_total": 7538,
+  "warnings": [
+    "No all-target strict positive margin proved",
+    "Raw/Qstar/K/J mapping cannot be equated to R006 prime-source without a typed injection and alignment",
+    "Full cutoff b>=sqrt(M) reconstructs the exact prime-source set; it is not an independent analytic lower bound"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "targets": 31,
+  "configurations": 170,
+  "max_E": 6006002,
+  "fully_independent_spf_and_direct_upper_semiprime_scan": true,
+  "exact_divisor_pairing_involution": true,
+  "all_primary_fields_matched": true,
+  "runtime_seconds": 15.407,
+  "examples": [
+    {
+      "E": 1000000,
+      "D": 10000,
+      "z": 100,
+      "P": 41513,
+      "T": 23528,
+      "R026_lower": 2809,
+      "R025_lower": 978,
+      "exact_margin": 3794,
+      "newcharge": 1038,
+      "oldcharge": 2869,
+      "source_negative": 759,
+      "cofactor_positive": 279
+    },
+    {
+      "E": 6006002,
+      "D": 32761,
+      "z": 181,
+      "P": 216974,
+      "T": 124379,
+      "R026_lower": 5619,
+      "R025_lower": -12098,
+      "exact_margin": 13749,
+      "newcharge": 7623,
+      "oldcharge": 25340,
+      "source_negative": 4511,
+      "cofactor_positive": 3112
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "revision": "R014",
+  "target": "E=2M≥6",
+  "physical_x": "3+2n ≤ M, odd",
+  "clipped_weight": "min(L,M-L,2n+2,M-2-2n)",
+  "owner_pair": "unique ordered (LPF(x),LPF(E-x)) with proper-square bounds",
+  "raw_CRT": "unique index class modulo pq (p≠q); modulo p if p=q|E; empty otherwise",
+  "wheel": "exact small earlier prime screen W0; period P*product selected primes not dividing P",
+  "tail_charge": "sum of exact weights in remaining earlier-prime exclusion classes; union-bound upper",
+  "pair_floor": "max(0,wheel_mass-tail_charge)",
+  "catalogue": "cross pairs both owners z<prime≤K; exit pairs one owner z<prime≤K and opposite owner≤z",
+  "certificate": "B14=Reserve−Ucof+C_CRT+F_CRT ≤ B13 ≤ weightedSuccess",
+  "original_C13": "guarded native credits NOT equated with arithmetic owner cells",
+  "uniform_margin": "OPEN"
+}

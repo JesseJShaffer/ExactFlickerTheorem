@@ -1,0 +1,116 @@
+{
+  "architecture": {
+    "adapter_requirement": "Step 04B must emit a certified interface compatible with the inputs currently consumed by Steps 05-10.",
+    "current_backend": {
+      "method": "exact Eratosthenes prime inventory",
+      "name": "Step 04A",
+      "role_next": "independent regression oracle"
+    },
+    "new_backend": {
+      "factorial_role": "symbolic universal-reset invariant: d<=n implies n! mod d = 0",
+      "materialize_factorial_integer": false,
+      "method": "factorial/all-integer first-owner derived inventory",
+      "name": "Step 04B",
+      "prime_preselection_required": false
+    }
+  },
+  "core_definitions": {
+    "factorial_reset": "for every d<=n, d divides n!",
+    "first_owner_layer": "E_d(n) = {m in U_n : d|m and for every integer j with 2<=j<d, j does not divide m}",
+    "owner": "owner(m) = min { d>=2 : d|m }",
+    "universe": "U_n = {2,...,n}",
+    "vertical_fiber_example": "V_N(b) = {e>=1 : b^e divides N}"
+  },
+  "date": "2026-09-22",
+  "epistemic_boundary": "The 10K census is finite evidence and a regression oracle. It is not a universal Goldbach proof. Universal claims remain Lean/formalization targets.",
+  "exact_claims_to_prove": [
+    {
+      "id": "owner_unique",
+      "statement": "Every integer m>=2 has a unique least divisor d>=2.",
+      "target_status": "Lean theorem"
+    },
+    {
+      "id": "horizontal_disjointness",
+      "statement": "For d1 != d2, E_d1(n) and E_d2(n) are disjoint.",
+      "target_status": "Lean theorem"
+    },
+    {
+      "id": "nonempty_iff_prime",
+      "statement": "For 2<=d<=n, E_d(n) is nonempty iff d is prime.",
+      "target_status": "Lean theorem"
+    },
+    {
+      "id": "owner_is_lpf",
+      "statement": "For composite m, owner(m) equals the least prime factor of m.",
+      "target_status": "Lean theorem / bridge to Nat.minFac"
+    },
+    {
+      "id": "sqrt_capture",
+      "statement": "If m<=n is composite, then owner(m)<=floor(sqrt(n)).",
+      "target_status": "Lean theorem"
+    },
+    {
+      "id": "high_survivors",
+      "statement": "After all integer stages d<=floor(sqrt(n)) are processed, the unowned values are exactly the primes p with sqrt(n)<p<=n.",
+      "target_status": "Lean theorem"
+    },
+    {
+      "id": "derived_prime_inventory",
+      "statement": "Low nonempty stage labels union high survivors equals the complete prime set through n.",
+      "target_status": "Lean theorem"
+    }
+  ],
+  "execution_notes": {
+    "step13_polling_optimization": "when max_temp_c is None, poll process completion at ~0.2s rather than sleeping the default thermal polling interval",
+    "step13_restart": "verified",
+    "thermal_guard": "available but was disabled in the completed recovery census; identify the trusted Linux CPU sensor before enabling automatic threshold aborts"
+  },
+  "idea_id": "5UP-2026-09-22-factorial-all-integer-first-owner-backend",
+  "implementation_next_steps": [
+    "Create Step 04B standalone exact module.",
+    "Run 04A/04B differential tests through n=10000.",
+    "Wire 04B through Steps 05-10 behind a backend selector.",
+    "Differentially replay the completed 10K census.",
+    "Formalize the owner/nonempty/survivor theorem chain in Lean.",
+    "Only after exact equality, consider making 04B the primary backend."
+  ],
+  "primary_regression_dataset": {
+    "batches": 50,
+    "final_status": "PASS",
+    "name": "V4.1.3 completed 10K census",
+    "source_bundle_sha256": "9e83f06e82fed0e125dcaec7e0f54ab943f55988ab9091b5caefd7e7579ee453",
+    "target_range": "all even E from 10 through 10000",
+    "targets": 4996,
+    "use": "Differential oracle for exact target-level equality before Step04B is allowed to replace Step04A as the default backend."
+  },
+  "project": [
+    "5UP",
+    "5iBER",
+    "MUR",
+    "OMC",
+    "FiberSpace"
+  ],
+  "required_differential_regressions": [
+    "Step04A prime inventory == Step04B derived prime inventory",
+    "OMC H_r^04A(E) == H_r^04B(E) for every owner r",
+    "OMC G^04A(E) == G^04B(E)",
+    "physical firstOwner^04A(R) == firstOwner^04B(R) for every physical row",
+    "Step09 depth histograms, T4, T5 and Delta numerators identical",
+    "Step10 CRT prime-stage set == Step04B nonempty stage labels"
+  ],
+  "research_questions": [
+    {
+      "question": "Can disjoint horizontal first-owner layers plus a vertical multiplicity fiber reduce or reorganize the present physical Bonferroni overlap accounting?",
+      "status": "OPEN",
+      "warning": "Do not infer that disjoint horizontal ownership automatically eliminates physical stage overlap."
+    },
+    {
+      "question": "What is the cleanest universal Lean bridge from the all-integer owner construction to the existing OMC and physical owner universes?",
+      "status": "OPEN"
+    }
+  ],
+  "schema": "5UP-Idea-v1",
+  "status": "RESEARCH_CANDIDATE_FOR_EXACT_BACKEND",
+  "summary": "Replace prime-preselection as the foundational construction step with an all-integer first-owner procession. Run every integer stage d through the square-root cutoff, assign only previously unowned multiples, derive primes as exactly the nonempty stages, and recover high primes as unowned survivors. Keep the existing Eratosthenes Step 04A temporarily as an independent differential-regression oracle.",
+  "title": "Factorial-Anchored All-Integer First-Owner Backend"
+}

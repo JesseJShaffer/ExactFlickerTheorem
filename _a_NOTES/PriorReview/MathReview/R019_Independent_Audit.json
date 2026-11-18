@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "distinct_targets": 193,
+  "configs": 766,
+  "positive": 766,
+  "nonpositive": 0,
+  "large_sample_results": [
+    {
+      "E": 10000,
+      "N": 21,
+      "K": 21,
+      "L": 1,
+      "carrier": 262,
+      "low_bound": 110,
+      "weighted_actual": 127,
+      "cross_all": 17
+    },
+    {
+      "E": 20000,
+      "N": 27,
+      "K": 27,
+      "L": 1,
+      "carrier": 477,
+      "low_bound": 186,
+      "weighted_actual": 231,
+      "cross_all": 45
+    },
+    {
+      "E": 100000,
+      "N": 46,
+      "K": 46,
+      "L": 1,
+      "carrier": 1787,
+      "low_bound": 642,
+      "weighted_actual": 810,
+      "cross_all": 168
+    },
+    {
+      "E": 200000,
+      "N": 58,
+      "K": 58,
+      "L": 1,
+      "carrier": 3288,
+      "low_bound": 1046,
+      "weighted_actual": 1417,
+      "cross_all": 371
+    }
+  ],
+  "cube_break_counterexample": "E=690,N=5,x=343=7^3 is base-safe on lower side but not semiprime; (N+1)^3=216<=E-3=687",
+  "oracle": "SPF sieve + direct admissible window starts for M<2000, not CRT inverse and no calls to r019_math owner/candidate"
+}

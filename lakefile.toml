@@ -1,0 +1,44 @@
+name = "ExactFlickerTheorem"
+version = "0.5.0"
+buildDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/build"
+packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
+# Keep defaultTargets empty until Stage 1's first .lean module goes live
+# (avoids Lake warnings/failures on folders containing only .leanholder stubs).
+defaultTargets = []
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+# Activate [[lean_lib]] targets strictly in Stage 1 -> Stage 8 DAG order as .lean files go live:
+# [[lean_lib]]
+# name = "Topologies"
+#
+# [[lean_lib]]
+# name = "PrimePulseGenerator"
+#
+# [[lean_lib]]
+# name = "ExactSpecies"
+#
+# [[lean_lib]]
+# name = "FlickerWaveform"
+#
+# [[lean_lib]]
+# name = "FTDM_Orthogonal_WaveModulator"
+#
+# [[lean_lib]]
+# name = "LimitsAndBounds"
+#
+# [[lean_lib]]
+# name = "Operations"
+#
+# [[lean_lib]]
+# name = "Goldbach"
+#
+# [[lean_lib]]
+# name = "TwinPrimes"
+#
+# [[lean_lib]]
+# name = "ExactFlickerTheorem"
+
+

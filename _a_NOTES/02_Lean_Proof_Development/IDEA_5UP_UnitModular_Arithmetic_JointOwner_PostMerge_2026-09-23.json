@@ -1,0 +1,203 @@
+{
+  "schema": "5UP-LedgerLog-Idea-v1",
+  "idea_id": "5up-unitmodular-arithmetic-joint-owner-matching-postmerge-2026-09-23",
+  "date_local": "2026-09-23",
+  "timezone": "America/Phoenix",
+  "project": "5UP-MUR-Space",
+  "branch": "Gate G UnitModular physical MUR → complementary owner/cofactor arithmetic matching → primary FiberSpace",
+  "title": "All-integer physical MUR joint-owner/cofactor matching, locally compiled and integrated into primary FiberSpace",
+  "status": {
+    "classification": "FORMALIZED_COMPILED_AND_MERGED",
+    "provenance": "Director-provided local Lean/Lake builds and uploaded post-merge file/log review; not independently rebuilt here",
+    "primary_checkpoint": "FiberSpace-Sept23_V2-PostMerge",
+    "premerge_success_jobs": 9333,
+    "postmerge_success_jobs": 9353,
+    "ordinary_axioms_reported": [
+      "propext",
+      "choice/Classical.choice",
+      "Quot.sound"
+    ],
+    "no_new_mathematical_axiom_observed_in_displayed_checks": true,
+    "no_declaration_level_proof_escapes_in_eight_promoted_sources": true,
+    "unconditional_goldbach_existence_proved": false,
+    "universal_cofactor_one_cell_nonempty_proved": false,
+    "global_discrepancy_or_saturation_bound_required_for_this_nugget": false,
+    "other_primary_modules_semantically_audited": false
+  },
+  "population": {
+    "even_target": "E=2*M",
+    "M_condition": "3 ≤ M for coverage/equivalence results",
+    "offset_universe": "midpointParitySpace M (physical parity-reduced offsets)",
+    "actual_pair": "(M-R, M+R)",
+    "proper_obstruction": "zero modular residue at stage p AND p is strictly smaller than an obstructed endpoint",
+    "construction_input": "all integers / quotient-remainder first-owner structure rather than preselected prime list",
+    "omc_prime_left_subset_is_full_population": false,
+    "pair_first_obstructing_stage_equals_endpoint_first_owner_asserted": false
+  },
+  "kernel_history": [
+    {
+      "milestone": "Gate G",
+      "jobs": 9013,
+      "module": "UnitModularMURAdapter.lean",
+      "result": "full physical modular/MUR compatibility; raw-new-prior-endpoint ledger"
+    },
+    {
+      "milestone": "Stage I fork freeze",
+      "jobs": 9013,
+      "freeze_dir": "~/5up_unitmodular_freezes/UnitModular_GateG_20260923T023525Z",
+      "note": "freeze script v2 accommodates unborn Git HEAD; post-lake-update fork"
+    },
+    {
+      "milestone": "Stage II integration",
+      "jobs": 9014,
+      "module": "UnitModularFiberSpaceIntegration.lean"
+    },
+    {
+      "milestone": "Stage III owner overlap",
+      "jobs": 9028,
+      "module": "UnitModularV82OwnerOverlapBridge.lean"
+    },
+    {
+      "milestone": "actual physical pair matching",
+      "jobs": 9029,
+      "module": "UnitModularArithmeticPairMatching.lean"
+    },
+    {
+      "milestone": "Nugget A development full run",
+      "jobs": 9311,
+      "module": "UnitModularComplementaryOwnerCofactor.lean",
+      "note": "accepted proof repair"
+    },
+    {
+      "milestone": "V4 restored full run",
+      "jobs": 9315,
+      "module": "UnitModularComplementaryOwnerCofactor.lean",
+      "note": "Scale5iBERBridge and FullModularQuotientBands restored"
+    },
+    {
+      "milestone": "Nugget B target",
+      "jobs": 9031,
+      "module": "UnitModularComplementaryDivisibility.lean"
+    },
+    {
+      "milestone": "Nugget C target",
+      "jobs": 9032,
+      "module": "UnitModularComplementaryOwnerMatching.lean"
+    },
+    {
+      "milestone": "joint-owner cofactor target",
+      "jobs": 9033,
+      "module": "UnitModularJointOwnerCofactor.lean"
+    },
+    {
+      "milestone": "primary pre-merge full",
+      "jobs": 9333
+    },
+    {
+      "milestone": "primary post-merge full",
+      "jobs": 9353
+    }
+  ],
+  "modules_promoted": [
+    {
+      "filename": "UnitModularFiberSpaceIntegration.lean",
+      "bytes": 3803,
+      "sha256": "60927354fca61cec880d94306e1b2e6eb55dfa93f33c227c3db600b1151b910b",
+      "role": "Gate G physical and PIE integration contracts"
+    },
+    {
+      "filename": "UnitModularV82OwnerOverlapBridge.lean",
+      "bytes": 9004,
+      "sha256": "2c5aeeeffeb8fb3f97d51a8eda82d57d9e3a9db59e066bb0de5dbe6b834e134a",
+      "role": "V8.2 same/cross endpoint prior-overlap refinement"
+    },
+    {
+      "filename": "UnitModularArithmeticPairMatching.lean",
+      "bytes": 10636,
+      "sha256": "c4df8eb2286d286beb34bb6d83162f78f3cf3dc713e9da4cd42dcf0153c19455",
+      "role": "actual physical ordered-pair matching and prime equivalences"
+    },
+    {
+      "filename": "UnitModularComplementaryOwnerCofactor.lean",
+      "bytes": 6119,
+      "sha256": "3110914b6a9bd1454d9f9926395025adc0c5a0fda6c922c1b9fb474e88d916f9",
+      "role": "Nugget A: lower endpoint first owner and cofactor fibers"
+    },
+    {
+      "filename": "UnitModularComplementaryDivisibility.lean",
+      "bytes": 6029,
+      "sha256": "b86a900dcf31748b3f0cf85da2b5a5abef067302e53c9849e095e977e2eff08c",
+      "role": "Nugget B: same/cross/double divisibility and residue constraints"
+    },
+    {
+      "filename": "UnitModularComplementaryOwnerMatching.lean",
+      "bytes": 7591,
+      "sha256": "d0baa71c30461f3e12875521b458ab1d82eafb49671b9c20fa3888bdfd014d6c",
+      "role": "Nugget C: complementary finite endpoint reflection/ownership"
+    },
+    {
+      "filename": "UnitModularJointOwnerPartition.lean",
+      "bytes": 4466,
+      "sha256": "30300cb3c08bb4e36e43a44d5a1bfd1b2401de340cd68404695db435c3f5935e",
+      "role": "unique disjoint ordered owner cells cover actual physical candidates"
+    },
+    {
+      "filename": "UnitModularJointOwnerCofactor.lean",
+      "bytes": 9496,
+      "sha256": "b3a050c1f0c11542e54eb3db373fcc3de01b5cb0df4bc8c67121e177d47361e9",
+      "role": "two Unit cofactors and cofactor-one matched-pair finite union"
+    }
+  ],
+  "exact_mathematics": {
+    "gate_g_stage_ledger": "|Raw_p|=|New_p|+|Prior_p|+|End_p|",
+    "gate_g_global_ledger": "sum_p |Raw_p| = |Blocked| + sum_p |Prior_p| + sum_p |End_p|; Blocked is disjoint union of New_p",
+    "owner_refined_stage_ledger": "|Raw_p|=|New_p|+|SamePrior_p|+|CrossPrior_p|+|End_p|",
+    "pair_sum": "(M-R)+(M+R)=2*M for admissible R",
+    "pair_image_partition": "CandidatePairs = disjoint BlockedPairs ∪ MatchedPairs",
+    "joint_owner_cell": "C_(p,q)(M) = {(x,y) in physical candidate pairs : IsFirstOwner x p AND IsFirstOwner y q}",
+    "joint_owner_grid": "(p,q) ∈ Icc 2 (2*M) × Icc 2 (2*M)",
+    "joint_owner_partition": "CandidatePairs(M) = disjoint union over owner-index grid of C_(p,q)(M) for 3≤M",
+    "cofactor_signature": "(x,y)=(p*z,q*w), p*z+q*w=2*M; for an existing joint-owner cell member, matched ↔ z=1 and w=1 ↔ (x,y)=(p,q)",
+    "final_theorem": "FiveUP.UnitModular.arithmeticMatchedPairs_eq_jointOwner_diagonal_union",
+    "final_set": "MatchedPairs = biUnion over jointOwnerIndices of jointOwnerPairSet filtered by xy=(p,q)",
+    "equal_owner_exception": "p=q owner for both endpoints implies p divides 2*M; retained as separate arithmetic case",
+    "diagonal_union_does_not_require_p_eq_q": true,
+    "nonemptiness_not_implied": true
+  },
+  "main_kernel_environment": {
+    "original_reference": "FiberSpace-Sept22_V8_2",
+    "original_mathlib_rev": "83bde34a7519c937fb5070c1016923d55b5e42ae",
+    "merged_reference": "FiberSpace-Sept23_V2-PostMerge",
+    "merged_mathlib_rev": "2f3d8f63005779e9d708eb9adf3feca54aa24ceb",
+    "mathlib_change_step_exactly_identified": false,
+    "merged_manifest_sha256": "6b78c1475c51591dd27dcb9872bd97fa04b8883cc218424fdf12c459646df67f",
+    "development_branch": "FiberSpace_GateG / FiberSpace-GateG-Sept22_V4",
+    "preservation": "Keep actual promoted source versions and post-merge manifest; avoid lake update during reproduction; never overwrite original V8.2 or unrelated modules by blanket fork copy."
+  },
+  "accepted_proof_only_repairs": [
+    "Nugget A: explicit ownedLowerCofactors / Finset.mem_filter / Finset.mem_Icc rewrite + simp only ownedLowerValue + tauto",
+    "Joint-cofactor: exact hcomp rather than exact hcomp.symm"
+  ],
+  "next_math_question": "Find independent arithmetic cross-cell or cofactor correspondence that supplies an actual z=w=1 physical candidate (or identifies a counter-case); avoid circular restatement of matched-pair nonemptiness.",
+  "next_math_directions": [
+    "actual complementary finite-set matching and owner-cell transformations",
+    "same/cross endpoint divisibility and CRT congruence phase compatibility",
+    "factorial/primorial owner transfer and exponent fibers",
+    "optional transport to signed telescope/sliding windows/5iBER/OMC with population and endpoint rules preserved"
+  ],
+  "artifact": {
+    "markdown_filename": "5UP_UnitModular_Arithmetic_Matching_PostMerge_Branch_Checkpoint_2026-09-23.md",
+    "markdown_sha256": "0b53539c5544fc447f645210b86dea872a5741d32c9a15bc4911ce495ebb0c7b",
+    "json_filename": "IDEA_5UP_UnitModular_Arithmetic_JointOwner_PostMerge_2026-09-23.json",
+    "ledgerlog_path": "5UP-MUR-Space/Working/5UP-Project-Coordination-Folders/LedgerLog/2026-09-23/"
+  },
+  "references": {
+    "post_merge_folder": "https://drive.google.com/drive/folders/1Bot1saVKbU_kbKKjw1h19tNoKFFp3F1F",
+    "post_merge_build": "https://drive.google.com/file/d/1-l4H4IkstNa5Sg2AcTwqXX6oNG77Ya2W/view",
+    "pre_merge_build": "https://drive.google.com/file/d/1iO12noZO0nETPSg_aaOqIWwxzfnb-cyg/view",
+    "v82_reference_folder": "https://drive.google.com/drive/folders/1jcM1qJBSyujb3_ae8PiEios1vKh0CzUj",
+    "development_V4_folder": "https://drive.google.com/drive/folders/1Y5j2OPdo58iUQywjsRnNpM8Hi9NoMHH9",
+    "earlier_gate_g_idea": "https://drive.google.com/file/d/1KZusmonEu6hQv4PY5Cu7lTmFKrWB69HE/view",
+    "earlier_joint_owner_checkpoint": "https://drive.google.com/file/d/17h4aP5Rglr5juHHK2HHWEszX1gXV45d4/view"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "revision": "R009",
+  "status": "PASS",
+  "parent_sha256": "782ccb675dacebc8064e2dc21bf0753bbfafd4fb862f429bac9c61781d4b884d",
+  "registry_sha256": "e46d840c65fe8d1793a906689cf83d104ef236720094ab0617a07b7ab4fbb6c5",
+  "total_theorems": 265,
+  "inherited_theorems": 237,
+  "added_theorems": 28,
+  "source_count": 57,
+  "parent_sources_preserved": 55,
+  "primary_configurations": 54000,
+  "secondary_configurations": 1603,
+  "kernel_review": "S02-08G4",
+  "lean_compiled": false,
+  "uniform_margin_proved": false
+}

@@ -1,0 +1,1439 @@
+{
+  "version": "1.0",
+  "date": "2026-11-17",
+  "total_modules": 118,
+  "main_backbone_modules": 114,
+  "parked_twin_primes_modules": 4,
+  "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
+  "modules": [
+    {
+      "index": 1,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.Domains.NaturalNumbers",
+      "stub_path": "Topologies/Domains/NaturalNumbers.leanholder",
+      "direct_public_imports": [
+        "Mathlib.Topology.Order",
+        "Mathlib.Data.Finset.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 2,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.Domains.PvenDomains",
+      "stub_path": "Topologies/Domains/PvenDomains.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers",
+        "Mathlib.Data.Nat.Prime.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 3,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.Domains.ExactExponentDomains_PrimeEx",
+      "stub_path": "Topologies/Domains/ExactExponentDomains_PrimeEx.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.PvenDomains"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 4,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.Domains.RealNumbers",
+      "stub_path": "Topologies/Domains/RealNumbers.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers",
+        "Mathlib.Topology.Instances.Real"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 5,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.PureBaseN",
+      "stub_path": "Topologies/PureBaseN.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 6,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.AbsorbersNeutralElementsAndExclusions",
+      "stub_path": "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.ExactExponentDomains_PrimeEx"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 7,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.ArithmeticTopologies",
+      "stub_path": "Topologies/ArithmeticTopologies.leanholder",
+      "direct_public_imports": [
+        "Topologies.PureBaseN",
+        "Topologies.AbsorbersNeutralElementsAndExclusions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 8,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.ModularTopologies",
+      "stub_path": "Topologies/ModularTopologies.leanholder",
+      "direct_public_imports": [
+        "Topologies.ArithmeticTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 9,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.GeometricTopologies",
+      "stub_path": "Topologies/GeometricTopologies.leanholder",
+      "direct_public_imports": [
+        "Topologies.PureBaseN",
+        "Topologies.Domains.ExactExponentDomains_PrimeEx"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 10,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.CoordinateGridTopology",
+      "stub_path": "Topologies/CoordinateGridTopology.leanholder",
+      "direct_public_imports": [
+        "Topologies.ModularTopologies",
+        "Topologies.GeometricTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 11,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.ModularSignatures",
+      "stub_path": "Topologies/ModularSignatures.leanholder",
+      "direct_public_imports": [
+        "Topologies.ModularTopologies",
+        "Topologies.GeometricTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 12,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.PrimeModularSignatures",
+      "stub_path": "Topologies/PrimeModularSignatures.leanholder",
+      "direct_public_imports": [
+        "Topologies.ModularSignatures",
+        "Topologies.Domains.PvenDomains"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 13,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+      "stub_path": "Topologies/FiveUP_WaveShear_Quotient_CRT_BridgeGuard.leanholder",
+      "direct_public_imports": [
+        "Topologies.CoordinateGridTopology",
+        "Topologies.ArithmeticTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 14,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.FiveUP_19UPSpace",
+      "stub_path": "Topologies/FiveUP_19UPSpace.leanholder",
+      "direct_public_imports": [
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+        "Topologies.PrimeModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 15,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.ComplexExtensionTopology",
+      "stub_path": "Topologies/ComplexExtensionTopology.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.RealNumbers",
+        "Topologies.ModularTopologies"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 16,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.PrimePulseGeneratorSource",
+      "stub_path": "PrimePulseGenerator/PrimePulseGeneratorSource.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.PvenDomains",
+        "Topologies.PureBaseN"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 17,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "stub_path": "PrimePulseGenerator/FactorialPrimorialGeneratorSource.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.PvenDomains",
+        "Topologies.ModularTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 18,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.PrimeKnowledgeRules",
+      "stub_path": "PrimePulseGenerator/PrimeKnowledgeRules.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.PrimePulseGeneratorSource",
+        "Topologies.GeometricTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 19,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+      "stub_path": "PrimePulseGenerator/PrimeWavePulseGeneratorSource.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.PrimeKnowledgeRules",
+        "Topologies.ModularTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 20,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+      "stub_path": "PrimePulseGenerator/FTDMPrimeSourceGenerator.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.PrimePulseGeneratorSource",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "Topologies.CoordinateGridTopology"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 21,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PrimeEX.PrimeExDefinitions",
+      "stub_path": "ExactSpecies/PrimeEX/PrimeExDefinitions.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.ExactExponentDomains_PrimeEx",
+        "PrimePulseGenerator.PrimePulseGeneratorSource"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 22,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
+      "stub_path": "ExactSpecies/PrimeEX/ExSquareExCubeAbsorbers.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.PrimeEX.PrimeExDefinitions",
+        "Topologies.AbsorbersNeutralElementsAndExclusions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 23,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PrimeEX.DehydratingPrimeEx",
+      "stub_path": "ExactSpecies/PrimeEX/DehydratingPrimeEx.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 24,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PrimeEX.RehydratingPrimeEx",
+      "stub_path": "ExactSpecies/PrimeEX/RehydratingPrimeEx.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.PrimeEX.DehydratingPrimeEx"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 25,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PvenDefinitions",
+      "stub_path": "ExactSpecies/PvenDefinitions.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.PvenDomains",
+        "Topologies.CoordinateGridTopology",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 26,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.RSC_canonicalDefinitions",
+      "stub_path": "ExactSpecies/RSC_canonicalDefinitions.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.PrimeEX.RehydratingPrimeEx",
+        "ExactSpecies.PvenDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 27,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.ExactSpecies_canonicalDefinitions",
+      "stub_path": "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.RSC_canonicalDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 28,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PseudoRSC_canonicalDefinitions",
+      "stub_path": "ExactSpecies/PseudoRSC_canonicalDefinitions.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.RSC_canonicalDefinitions",
+        "Topologies.GeometricTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 29,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.PseudoExactSpeciesDefinitions",
+      "stub_path": "ExactSpecies/PseudoExactSpeciesDefinitions.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.PseudoRSC_canonicalDefinitions",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 30,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.FourRailPrimeSpecies",
+      "stub_path": "ExactSpecies/FourRailPrimeSpecies.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "Topologies.PrimeModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 31,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.SixRail_EvenSpecies",
+      "stub_path": "ExactSpecies/SixRail_EvenSpecies.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.FourRailPrimeSpecies",
+        "ExactSpecies.PrimeEX.RehydratingPrimeEx"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 32,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.Catalan.CatalanWeightingFunctions",
+      "stub_path": "ExactSpecies/Catalan/CatalanWeightingFunctions.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "Topologies.ModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 33,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.Catalan.AdditionalCatalan",
+      "stub_path": "ExactSpecies/Catalan/AdditionalCatalan.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.Catalan.CatalanWeightingFunctions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 34,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.PrefixCoset_Definition",
+      "stub_path": "FlickerWaveform/PrefixCoset_Definition.leanholder",
+      "direct_public_imports": [
+        "Topologies.ModularTopologies",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 35,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.WaveSegmentDefinition",
+      "stub_path": "FlickerWaveform/WaveSegmentDefinition.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.PrefixCoset_Definition",
+        "Topologies.CoordinateGridTopology"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 36,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+      "stub_path": "FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.PrefixCoset_Definition",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 37,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
+      "stub_path": "FlickerWaveform/SquariorialCuborial_Anchor_Lighthouse.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+        "Topologies.GeometricTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 38,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.VariableAnchor",
+      "stub_path": "FlickerWaveform/VariableAnchor.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+        "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 39,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
+      "stub_path": "FlickerWaveform/NumberLine_ObstructionDensity_Bisection.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.WaveSegmentDefinition",
+        "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 40,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.PrimeFlicker_Definitions",
+      "stub_path": "FlickerWaveform/PrimeFlicker_Definitions.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
+        "ExactSpecies.PvenDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 41,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.PrimeWavePulseFlickerBridge",
+      "stub_path": "FlickerWaveform/PrimeWavePulseFlickerBridge.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.PrimeFlicker_Definitions",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 42,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.ExactSpeciesBridge",
+      "stub_path": "FlickerWaveform/ExactSpeciesBridge.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.PrimeFlicker_Definitions",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions",
+        "ExactSpecies.Catalan.AdditionalCatalan"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 43,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.ExactFlicker",
+      "stub_path": "FlickerWaveform/ExactFlicker.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.PrimeWavePulseFlickerBridge",
+        "FlickerWaveform.ExactSpeciesBridge"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 44,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.Evolution.FibonacciGearTransitions",
+      "stub_path": "FlickerWaveform/Evolution/FibonacciGearTransitions.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.ExactFlicker",
+        "ExactSpecies.Catalan.AdditionalCatalan"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 45,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.Evolution.LucasLimiters",
+      "stub_path": "FlickerWaveform/Evolution/LucasLimiters.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.Evolution.FibonacciGearTransitions",
+        "Topologies.PureBaseN"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 46,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.Evolution.PseudoFibonacciGearTransitions",
+      "stub_path": "FlickerWaveform/Evolution/PseudoFibonacciGearTransitions.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.Evolution.FibonacciGearTransitions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 47,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.Evolution.PseudoLucasLimiters",
+      "stub_path": "FlickerWaveform/Evolution/PseudoLucasLimiters.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.Evolution.PseudoFibonacciGearTransitions",
+        "FlickerWaveform.Evolution.LucasLimiters"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 48,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+      "stub_path": "FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.Evolution.LucasLimiters",
+        "FlickerWaveform.Evolution.PseudoLucasLimiters",
+        "FlickerWaveform.VariableAnchor"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 49,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/BurauGapRepresentation.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.ExactFlicker",
+        "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "Topologies.CoordinateGridTopology"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 50,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/BurauPseudoGapRepresentation.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "ExactSpecies.PseudoExactSpeciesDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 51,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/CosetTensorBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation",
+        "FlickerWaveform.PrefixCoset_Definition"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 52,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/TimeDivisionGapMultiplexor.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+        "FlickerWaveform.Evolution.LucasLimiters",
+        "FlickerWaveform.Evolution.PseudoLucasLimiters"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 53,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/OrthogonalFrequencyTDMmultiplexor.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 54,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/PrimeWavePulseFrequencyBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 55,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.ExactRSCBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/ExactRSCBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+        "ExactSpecies.RSC_canonicalDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 56,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.PseudoRSCBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/PseudoRSCBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+        "ExactSpecies.PseudoRSC_canonicalDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 57,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/ExactFTDMWaveform.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.ExactRSCBridge",
+        "FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 58,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/PseudoFTDMWaveform.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.PseudoRSCBridge",
+        "FlickerWaveform.Evolution.PseudoLucasLimiters"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 59,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.FTDMWaveform",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/FTDMWaveform.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform",
+        "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 60,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PrimePulseWaveSampler.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.FTDMWaveform",
+        "PrimePulseGenerator.PrimePulseGeneratorSource"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 61,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PrimeEX_oscilloscope.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler",
+        "ExactSpecies.PrimeEX.RehydratingPrimeEx"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 62,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PrimeLike_Raster.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
+        "ExactSpecies.FourRailPrimeSpecies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 63,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PseudoPrimeLike_Raster.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
+        "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 64,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/FTDMPulseLocalSet.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster",
+        "FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 65,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.CompositeKnowledgeRules",
+      "stub_path": "LimitsAndBounds/CompositeKnowledgeRules.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+        "PrimePulseGenerator.PrimeKnowledgeRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 66,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.LPFownershipRules",
+      "stub_path": "LimitsAndBounds/LPFownershipRules.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.CompositeKnowledgeRules",
+        "ExactSpecies.PvenDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 67,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PseudoLPFownershipRules",
+      "stub_path": "LimitsAndBounds/PseudoLPFownershipRules.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.LPFownershipRules",
+        "ExactSpecies.PseudoExactSpeciesDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 68,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.GPFownershipRules",
+      "stub_path": "LimitsAndBounds/GPFownershipRules.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.CompositeKnowledgeRules",
+        "ExactSpecies.RSC_canonicalDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 69,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PseudoGPFownershipRules",
+      "stub_path": "LimitsAndBounds/PseudoGPFownershipRules.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.GPFownershipRules",
+        "LimitsAndBounds.PseudoLPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 70,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.UniversalModularRestrictions",
+      "stub_path": "LimitsAndBounds/UniversalModularRestrictions.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.CompositeKnowledgeRules",
+        "Topologies.ModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 71,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.LocalModularRestrictions",
+      "stub_path": "LimitsAndBounds/LocalModularRestrictions.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.UniversalModularRestrictions",
+        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 72,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.UniversalExactSpeciesDensities",
+      "stub_path": "LimitsAndBounds/UniversalExactSpeciesDensities.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.GPFownershipRules",
+        "LimitsAndBounds.PseudoGPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 73,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeProgressionPnPlusOneRules",
+      "stub_path": "LimitsAndBounds/PrimeProgressionPnPlusOneRules.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.PrimeKnowledgeRules",
+        "FlickerWaveform.ExactFlicker",
+        "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 74,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimorialProgressionPnPlusOneRules",
+      "stub_path": "LimitsAndBounds/PrimorialProgressionPnPlusOneRules.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeProgressionPnPlusOneRules",
+        "LimitsAndBounds.LocalModularRestrictions",
+        "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 75,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
+      "stub_path": "LimitsAndBounds/Shield_AntiShield/BilateralShieldCoalescence.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.LPFownershipRules",
+        "LimitsAndBounds.LocalModularRestrictions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 76,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover",
+      "stub_path": "LimitsAndBounds/Shield_AntiShield/AntiShieldCountercaseCover.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
+        "LimitsAndBounds.GPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 77,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer",
+      "stub_path": "LimitsAndBounds/Shield_AntiShield/ThreePrimeHorizonPincer.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
+        "LimitsAndBounds.PrimeProgressionPnPlusOneRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 78,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+      "stub_path": "LimitsAndBounds/PrimeGaps/MaxNextPrimeGap.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.GPFownershipRules",
+        "LimitsAndBounds.UniversalExactSpeciesDensities"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 79,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity",
+      "stub_path": "LimitsAndBounds/PrimeGaps/MaxNextPrimeGapInjectivity.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+        "LimitsAndBounds.LPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 80,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
+      "stub_path": "LimitsAndBounds/PrimeGaps/MaxPrimeGapGenerator.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 81,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate",
+      "stub_path": "LimitsAndBounds/PrimeGaps/FibonacciGapGrowthRate.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
+        "FlickerWaveform.Evolution.LucasLimiters"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 82,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.ReciprocityRules.ReciprocityRules",
+      "stub_path": "Operations/ReciprocityRules/ReciprocityRules.leanholder",
+      "direct_public_imports": [
+        "Topologies.GeometricTopologies",
+        "LimitsAndBounds.GPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 83,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.ReciprocityRules.ReciprocalRules",
+      "stub_path": "Operations/ReciprocityRules/ReciprocalRules.leanholder",
+      "direct_public_imports": [
+        "Operations.ReciprocityRules.ReciprocityRules",
+        "LimitsAndBounds.PrimeProgressionPnPlusOneRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 84,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.ReciprocityRules.ModularComplementRules",
+      "stub_path": "Operations/ReciprocityRules/ModularComplementRules.leanholder",
+      "direct_public_imports": [
+        "Operations.ReciprocityRules.ReciprocityRules",
+        "Topologies.ModularTopologies"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 85,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.ReciprocityRules.ComplexReciprocalRules",
+      "stub_path": "Operations/ReciprocityRules/ComplexReciprocalRules.leanholder",
+      "direct_public_imports": [
+        "Operations.ReciprocityRules.ReciprocityRules",
+        "Topologies.ComplexExtensionTopology"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 86,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.OMC5iBER_Definition",
+      "stub_path": "Operations/OMC/OMC5iBER_Definition.leanholder",
+      "direct_public_imports": [
+        "Operations.ReciprocityRules.ModularComplementRules",
+        "LimitsAndBounds.LPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 87,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.OMCsubgroupDefinitions",
+      "stub_path": "Operations/OMC/OMCsubgroupDefinitions.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.OMC5iBER_Definition",
+        "FlickerWaveform.PrefixCoset_Definition"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 88,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.QuotientWaveShearCRT",
+      "stub_path": "Operations/OMC/QuotientWaveShearCRT.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.OMCsubgroupDefinitions",
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 89,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.OMCBitwiseOperations",
+      "stub_path": "Operations/OMC/OMCBitwiseOperations.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.QuotientWaveShearCRT"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 90,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.OMCPairwiseOperations",
+      "stub_path": "Operations/OMC/OMCPairwiseOperations.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.OMCBitwiseOperations",
+        "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 91,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.O_5iBER_Topology_Extension",
+      "stub_path": "Operations/OMC/O_5iBER_Topology_Extension.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.OMCPairwiseOperations",
+        "Topologies.CoordinateGridTopology"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 92,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.MUR.MURminWindowRules",
+      "stub_path": "Operations/MUR/MURminWindowRules.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.OMCPairwiseOperations",
+        "LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 93,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.MUR.MURmaxWindowRules",
+      "stub_path": "Operations/MUR/MURmaxWindowRules.leanholder",
+      "direct_public_imports": [
+        "Operations.MUR.MURminWindowRules",
+        "LimitsAndBounds.UniversalExactSpeciesDensities"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 94,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.MUR.MURVariableWindowRules",
+      "stub_path": "Operations/MUR/MURVariableWindowRules.leanholder",
+      "direct_public_imports": [
+        "Operations.MUR.MURmaxWindowRules",
+        "Operations.OMC.O_5iBER_Topology_Extension"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 95,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.MUR.MURWaveSymmetricSumRules",
+      "stub_path": "Operations/MUR/MURWaveSymmetricSumRules.leanholder",
+      "direct_public_imports": [
+        "Operations.MUR.MURVariableWindowRules",
+        "Topologies.PureBaseN"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 96,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.MUR.MURsummation",
+      "stub_path": "Operations/MUR/MURsummation.leanholder",
+      "direct_public_imports": [
+        "Operations.MUR.MURWaveSymmetricSumRules",
+        "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 97,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OvercomingSelbergParity",
+      "stub_path": "Operations/OvercomingSelbergParity.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.QuotientWaveShearCRT",
+        "Operations.MUR.MURsummation",
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 98,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.limits.EvenToMidpointRelationships",
+      "stub_path": "Goldbach/limits/EvenToMidpointRelationships.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.SixRail_EvenSpecies",
+        "Operations.MUR.MURmaxWindowRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 99,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.limits.EvenToPrimeComplementRelationships",
+      "stub_path": "Goldbach/limits/EvenToPrimeComplementRelationships.leanholder",
+      "direct_public_imports": [
+        "Goldbach.limits.EvenToMidpointRelationships",
+        "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 100,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.limits.MidpointToPrimeComplementRelationships",
+      "stub_path": "Goldbach/limits/MidpointToPrimeComplementRelationships.leanholder",
+      "direct_public_imports": [
+        "Goldbach.limits.EvenToPrimeComplementRelationships",
+        "Operations.MUR.MURVariableWindowRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 101,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.limits.PrimeToPrimeComplementRelationships",
+      "stub_path": "Goldbach/limits/PrimeToPrimeComplementRelationships.leanholder",
+      "direct_public_imports": [
+        "Goldbach.limits.MidpointToPrimeComplementRelationships",
+        "Operations.OMC.QuotientWaveShearCRT"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 102,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.limits.PureNDyadicPrimeSupply",
+      "stub_path": "Goldbach/limits/PureNDyadicPrimeSupply.leanholder",
+      "direct_public_imports": [
+        "Goldbach.limits.MidpointToPrimeComplementRelationships"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 103,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.limits.FibonacciAndEulerRelationships",
+      "stub_path": "Goldbach/limits/FibonacciAndEulerRelationships.leanholder",
+      "direct_public_imports": [
+        "Goldbach.limits.PureNDyadicPrimeSupply",
+        "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate",
+        "ExactSpecies.Catalan.CatalanWeightingFunctions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 104,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.GoldbachEvenSpecies",
+      "stub_path": "Goldbach/GoldbachEvenSpecies.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.SixRail_EvenSpecies",
+        "Goldbach.limits.PrimeToPrimeComplementRelationships"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 105,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.ValidGoldbachEvenRules",
+      "stub_path": "Goldbach/ValidGoldbachEvenRules.leanholder",
+      "direct_public_imports": [
+        "Goldbach.GoldbachEvenSpecies",
+        "Operations.MUR.MURminWindowRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 106,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.CountercaseGoldbachRules",
+      "stub_path": "Goldbach/CountercaseGoldbachRules.leanholder",
+      "direct_public_imports": [
+        "Goldbach.ValidGoldbachEvenRules",
+        "LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 107,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.SemiprimeWitness",
+      "stub_path": "Goldbach/SemiprimeWitness.leanholder",
+      "direct_public_imports": [
+        "Goldbach.GoldbachEvenSpecies",
+        "Topologies.PureBaseN"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 108,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.SemiprimeWitnessLock",
+      "stub_path": "Goldbach/SemiprimeWitnessLock.leanholder",
+      "direct_public_imports": [
+        "Goldbach.SemiprimeWitness",
+        "Operations.OvercomingSelbergParity"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 109,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.SecantParabola",
+      "stub_path": "Goldbach/SecantParabola.leanholder",
+      "direct_public_imports": [
+        "Goldbach.SemiprimeWitnessLock",
+        "Operations.ReciprocityRules.ReciprocityRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 110,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.CayleyTrianglesPyelotomy",
+      "stub_path": "Goldbach/CayleyTrianglesPyelotomy.leanholder",
+      "direct_public_imports": [
+        "Goldbach.SecantParabola",
+        "Operations.ReciprocityRules.ModularComplementRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 111,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.OtherLocalLawsAndLimits",
+      "stub_path": "Goldbach/OtherLocalLawsAndLimits.leanholder",
+      "direct_public_imports": [
+        "Goldbach.CayleyTrianglesPyelotomy",
+        "LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 112,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.FubiniCellTranspose6dPlacement",
+      "stub_path": "Goldbach/FubiniCellTranspose6dPlacement.leanholder",
+      "direct_public_imports": [
+        "Goldbach.OtherLocalLawsAndLimits",
+        "Goldbach.limits.FibonacciAndEulerRelationships",
+        "Operations.MUR.MURsummation",
+        "Operations.OvercomingSelbergParity"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 113,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.ExactFlickerGeneralizedGoldbachBinary",
+      "stub_path": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+        "FlickerWaveform.ExactFlicker",
+        "Goldbach.FubiniCellTranspose6dPlacement",
+        "Goldbach.CountercaseGoldbachRules",
+        "Operations.OvercomingSelbergParity"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 114,
+      "stage": 8,
+      "folder": "Goldbach",
+      "module": "Goldbach.TernaryCrossover",
+      "stub_path": "Goldbach/TernaryCrossover.leanholder",
+      "direct_public_imports": [
+        "Goldbach.ExactFlickerGeneralizedGoldbachBinary"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 115,
+      "stage": 9,
+      "folder": "TwinPrimes",
+      "module": "TwinPrimes.TwinWaveFunctions",
+      "stub_path": "TwinPrimes/TwinWaveFunctions.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+        "Topologies.PrimeModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 116,
+      "stage": 9,
+      "folder": "TwinPrimes",
+      "module": "TwinPrimes.TwinReciprocalSegmentReduction",
+      "stub_path": "TwinPrimes/TwinReciprocalSegmentReduction.leanholder",
+      "direct_public_imports": [
+        "TwinPrimes.TwinWaveFunctions",
+        "Operations.ReciprocityRules.ReciprocalRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 117,
+      "stage": 9,
+      "folder": "TwinPrimes",
+      "module": "TwinPrimes.TwinMod24ParityExclusion",
+      "stub_path": "TwinPrimes/TwinMod24ParityExclusion.leanholder",
+      "direct_public_imports": [
+        "TwinPrimes.TwinReciprocalSegmentReduction",
+        "LimitsAndBounds.UniversalModularRestrictions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 118,
+      "stage": 9,
+      "folder": "TwinPrimes",
+      "module": "TwinPrimes.TwinSegmentRelayAndBisection",
+      "stub_path": "TwinPrimes/TwinSegmentRelayAndBisection.leanholder",
+      "direct_public_imports": [
+        "TwinPrimes.TwinMod24ParityExclusion",
+        "Operations.OMC.QuotientWaveShearCRT",
+        "Operations.OvercomingSelbergParity",
+        "FlickerWaveform.NumberLine_ObstructionDensity_Bisection"
+      ],
+      "quarantined_rc": false
+    }
+  ]
+}

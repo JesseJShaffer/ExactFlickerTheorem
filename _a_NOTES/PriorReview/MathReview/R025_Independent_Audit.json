@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "independent_targets": 61,
+  "cutoffs_checked": 412,
+  "max_E": 6006002,
+  "method": "SPF b-position semiprime scan; independent combinations of active prime hits; direct source and cofactor clear screening",
+  "samples": [
+    {
+      "E": 500,
+      "source_count": 20,
+      "capacity_count": 8,
+      "exact_margin": 12,
+      "tested_cutoffs": 7,
+      "unique_occupied_conductors": 4
+    },
+    {
+      "E": 100000,
+      "source_count": 1308,
+      "capacity_count": 666,
+      "exact_margin": 642,
+      "tested_cutoffs": 7,
+      "unique_occupied_conductors": 334
+    },
+    {
+      "E": 1000000,
+      "source_count": 8824,
+      "capacity_count": 5030,
+      "exact_margin": 3794,
+      "tested_cutoffs": 7,
+      "unique_occupied_conductors": 3269
+    },
+    {
+      "E": 1200000,
+      "source_count": 20606,
+      "capacity_count": 11418,
+      "exact_margin": 9188,
+      "tested_cutoffs": 7,
+      "unique_occupied_conductors": 2506
+    },
+    {
+      "E": 6006002,
+      "source_count": 32106,
+      "capacity_count": 18357,
+      "exact_margin": 13749,
+      "tested_cutoffs": 7,
+      "unique_occupied_conductors": 22939
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+﻿{
+  "schema_version": "1.0",
+  "date": "2026-09-25",
+  "project": "5UP-MUR-Space",
+  "kernel_baseline": "FiberSpace-Sept25_V1_3",
+  "track": {
+    "name": "Track B",
+    "definition": "Assume the exact Goldbach countercase, derive all forced finite structure, then prove that configuration impossible or construct it.",
+    "current_state": "formal architecture compiled through exact phase compatibility; strict phase-capacity inequality remains open"
+  },
+  "status_policy": {
+    "compiled_label": "user-reported compiled",
+    "standard_axioms_seen": [
+      "propext",
+      "choice",
+      "Quot.sound"
+    ],
+    "project_proof_escapes": {
+      "sorry": false,
+      "project_axiom": false,
+      "admit": false,
+      "native_decide": false
+    },
+    "goldbach_status": "not yet unconditional; closure is conditional on the strict capacity theorem"
+  },
+  "physical_pair": {
+    "midpoint": "M",
+    "offset": "R",
+    "lower": "L = GoldbachL(M,R) = M - R",
+    "upper": "U = GoldbachU(M,R) = M + R",
+    "sum_identity": "L + U = 2*M"
+  },
+  "countercase": {
+    "predicate": "AntiShieldAllBlocked M N",
+    "meaning": "antiShieldFinalOffsets M N is empty",
+    "forced_relation": "under all-blocked, base survivors are tail-blocked"
+  },
+  "canonical_ray": {
+    "residue": "a_{M,N} = pairedPrimorialCRTResidue (2*M) N",
+    "primorial_base": "P_N = antiShieldPrimorialBase N",
+    "ray_point": "X_k = k*P_N + a_{M,N}",
+    "offset": "R_k = M - X_k",
+    "finite_population": "R_{M,N} = antiShieldCanonicalCRTRayOffsets M N",
+    "base_safety": "X_k and complement avoid strict paired obstruction by every base prime p <= N when physically placed"
+  },
+  "tail_slot": {
+    "type": "(endpoint side, first owner, cofactor)",
+    "fields": {
+      "upper": "Bool; false=lower endpoint, true=upper endpoint",
+      "owner": "strict first owner / active tail stage",
+      "cofactor": "nontrivial endpoint cofactor"
+    },
+    "admissibility": [
+      "owner belongs to antiShieldTailStages M N",
+      "2 <= cofactor",
+      "owner is FactorialFirstOwner.IsFirstOwner of encoded endpoint",
+      "EndpointObstructs owner endpoint"
+    ],
+    "reconstruction": "a fixed (side, owner, cofactor) slot determines at most one physical midpoint offset"
+  },
+  "injection": {
+    "domain": "antiShieldCanonicalCRTRayOffsets M N",
+    "codomain": "antiShieldCountercaseAdmissibleTailSlots M N",
+    "hypothesis": "AntiShieldAllBlocked M N",
+    "result": "|R_{M,N}| <= |S_{M,N}|"
+  },
+  "capacity": {
+    "components": {
+      "C_slot": "|antiShieldCountercaseAdmissibleTailSlots M N|",
+      "C_fiber": "|taggedOwnerExponentFiber (2*M)|",
+      "C_raw": "tailRawFirstMoment M N"
+    },
+    "combined": "C_B(M,N) = min(C_slot, min(C_fiber, C_raw))",
+    "countercase_bound": "|R_{M,N}| <= C_B(M,N)",
+    "contradiction_condition": "C_B(M,N) < |R_{M,N}|"
+  },
+  "closure": {
+    "module": "AntiShieldCountercaseImpossible.lean",
+    "chain": [
+      "strict capacity inequality",
+      "not AntiShieldAllBlocked",
+      "antiShieldFinalOffsets nonempty",
+      "goldbachSet M nonempty"
+    ],
+    "global_certificate": "explicit cutoff policy N(M), proof N(M)>=2, and strict capacity theorem for every M>=3"
+  },
+  "v1_3_additions": {
+    "relevant_modules": [
+      "FactorialPhysicalCRTPhaseBridge.lean",
+      "AntiShieldPhysicalCRTCapacityProfile.lean",
+      "AntiShieldPrimorialSquareGap.lean",
+      "AntiShieldAllBlockedSquareRegimes.lean"
+    ],
+    "key_math": {
+      "factorial_phase": "for supported p, X mod p = (X mod (sqrt(2*M))!) mod p",
+      "square_gap": "if X avoids every prime p<=N then Prime(X) or (N+1)^2 <= X",
+      "all_blocked_square_regime": "for every all-blocked physical canonical-ray member, (N+1)^2 <= L or (N+1)^2 <= U"
+    }
+  },
+  "phase_compatibility": {
+    "module": "AntiShieldCountercasePhaseCompatibility.lean",
+    "compiled_jobs": 9072,
+    "primorial_predicate": {
+      "physical_bounds": "3 <= X <= M",
+      "local_phase": "for every p in antiShieldPrimeSetUpTo N, X ≡ a_{M,N} (mod p)"
+    },
+    "factorial_predicate": {
+      "cutoff_condition": "N <= sqrt(2*M)",
+      "local_phase": "(X mod (sqrt(2*M))!) mod p = a_{M,N} mod p"
+    },
+    "equivalence": "PrimorialPhaseCompatible iff FactorialPhaseCompatible under N <= sqrt(2*M)",
+    "phase_slot_population": "S_phase(M,N) = antiShieldCountercasePhaseCompatibleTailSlots M N",
+    "phase_injection": "R_{M,N} injects into S_phase(M,N) under AntiShieldAllBlocked",
+    "phase_cardinality": "|R_{M,N}| <= |S_phase(M,N)|"
+  },
+  "phase_capacity": {
+    "definition": "C_phase(M,N) = min(C_B(M,N), |S_phase(M,N)|)",
+    "countercase_bound": "|R_{M,N}| <= C_phase(M,N)",
+    "strictness_target": "C_phase(M,N(M)) < |R_{M,N(M)}|",
+    "closure_result_if_proved": "goldbachSet M is nonempty"
+  },
+  "compiled_track_b_modules": [
+    "AntiShieldCountercaseRayReduction.lean",
+    "AntiShieldCountercaseRayOwnerStructure.lean",
+    "AntiShieldCountercaseRayPopulation.lean",
+    "AntiShieldCountercaseTailSlot.lean",
+    "AntiShieldCountercaseRayInjection.lean",
+    "AntiShieldCountercaseTailCapacity.lean",
+    "AntiShieldCountercaseImpossible.lean",
+    "AntiShieldCountercasePhaseCompatibility.lean"
+  ],
+  "simultaneous_countercase_constraints": [
+    "physical canonical-ray membership",
+    "base-prime paired safety",
+    "tail saturation under all-blocked",
+    "strict first owner r > N",
+    "exact side/owner/cofactor factorization",
+    "exact canonical CRT residue for every base prime",
+    "equivalent physical factorial phase when N <= sqrt(2*M)",
+    "complement relation U = 2*M - L",
+    "square-regime alternative: (N+1)^2 <= L or (N+1)^2 <= U"
+  ],
+  "open_theorem": {
+    "name_proposal": "AntiShieldCountercaseStrictPhaseCapacity",
+    "target": "C_phase(M,N(M)) < |R_{M,N(M)}|",
+    "required": "explicit cutoff policy N(M)",
+    "not_yet_proved": true
+  },
+  "next_module": {
+    "file": "AntiShieldCountercaseStrictPhaseCapacity.lean",
+    "recommended_plan": [
+      "choose an explicit cutoff policy compatible with N <= sqrt(2*M)",
+      "split phase-compatible slots into lower-square-large and upper-square-large regimes",
+      "bound each regime using exact CRT/factorial phase, first-owner, cofactor, and physical interval constraints",
+      "intersect with owner-exponent fiber information instead of relying only on independent minimum bounds",
+      "exploit complement coupling U = 2*M - L",
+      "derive a strict finite bound below the canonical ray population",
+      "feed the theorem into the already compiled phase/countercase closure"
+    ]
+  },
+  "candidate_strictness_mechanisms": [
+    {
+      "name": "phase collision / reconstruction",
+      "idea": "show multiple nominal owner/cofactor assignments cannot realize distinct physical canonical phases"
+    },
+    {
+      "name": "square-regime cofactor bound",
+      "idea": "combine r>N, x=r*z, first ownership, and x>=(N+1)^2 to restrict feasible products"
+    },
+    {
+      "name": "factorial bracket occupancy",
+      "idea": "within A=qB+r brackets, one remainder determines all supported local phases; bound feasible owner products per bracket"
+    },
+    {
+      "name": "owner-exponent intersection",
+      "idea": "bound the actual intersection of phase-compatible slots with tagged owner-exponent fibers"
+    },
+    {
+      "name": "two-endpoint complement coupling",
+      "idea": "lower-endpoint phase fixes upper-endpoint complement phase, eliminating endpoint-wise admissible but jointly impossible slots"
+    }
+  ],
+  "theorem_spine": [
+    "canonical paired-safe CRT ray",
+    "finite physical ray population R_{M,N}",
+    "assume AntiShieldAllBlocked",
+    "every ray member becomes a conditional tail loss",
+    "strict first-owner/cofactor structure",
+    "inject R_{M,N} into admissible tail slots",
+    "|R| <= C_B",
+    "filter by exact primorial/factorial phase",
+    "inject R_{M,N} into phase-compatible slots",
+    "|R| <= C_phase",
+    "prove C_phase < |R|",
+    "contradiction",
+    "not AntiShieldAllBlocked",
+    "final offset exists",
+    "goldbachSet M nonempty"
+  ]
+}

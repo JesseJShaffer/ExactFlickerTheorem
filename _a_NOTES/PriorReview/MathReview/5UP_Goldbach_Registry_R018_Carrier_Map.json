@@ -1,0 +1,13 @@
+{
+  "revision": "R018",
+  "physical": "E=2M>=6, odd lower endpoint x in [3,M], upper E−x",
+  "base": "A_z: all p<=z avoid 0 and E residues; deliberately conservative subset of actual native base due prime self exceptions",
+  "period": "W=primorial<=z; Phi_z(E)=product (p-1 if p|E else p-2) for odd p",
+  "owner": "S_q: q|x with q²<=x OR q|E−x with q²<=E−x, q>z to sqrt(E−3)",
+  "resonance": "q|E means same congruence, upper square clipping dominates on x<=M",
+  "credit": "disjoint distinct-tail-q matching intersections of owner strike sets",
+  "certificate": "B_rawWheel<=B18<=Goldbach witness count",
+  "fixed_z_nogo": "B18<=Phi_z[(N/W)(1−H_z(sqrt M)+4/z)+1+3sqrt(E−3)]; B18 eventually negative for each fixed z",
+  "native": "S02-09B base/tail, S02-09C conditional capacity, S02-09D1 canonical-ray injection; typed inclusion needed; host Lean pending",
+  "universal_status": "ALL_EVEN_MARGIN_OPEN"
+}

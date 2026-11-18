@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "domain": "Even E=6..6000 and six larger even samples, exact physical prime source / smaller-prime owner",
+  "counts": {
+    "targets": 3004,
+    "source_rows": 701254,
+    "divisor_phase_checks": 42473,
+    "owner_checks": 701254,
+    "resonant_checks": 3424,
+    "nonresonant_phase_floor_checks": 39098,
+    "independent_oracle_checks": 701254,
+    "first_owner_partition_checks": 3004,
+    "wave_plateau_checks": 53654,
+    "hybrid_checks": 45526,
+    "bare_positive": 69,
+    "half_sieved_positive": 222,
+    "early_positive": 3004,
+    "pair_intersection_checks": 38850
+  },
+  "selected_examples": [
+    {
+      "E": 6,
+      "M": 3,
+      "prime_sources": 1,
+      "owner_mass": 0,
+      "witness_count": 1,
+      "raw_phase_ceiling": 1,
+      "half_sieve_floor": 1,
+      "first_positive_exact_stage": 0,
+      "number_of_possible_divisors": 0,
+      "resonant_divisor_count": 0
+    },
+    {
+      "E": 10,
+      "M": 5,
+      "prime_sources": 2,
+      "owner_mass": 0,
+      "witness_count": 2,
+      "raw_phase_ceiling": 2,
+      "half_sieve_floor": 2,
+      "first_positive_exact_stage": 0,
+      "number_of_possible_divisors": 0,
+      "resonant_divisor_count": 0
+    },
+    {
+      "E": 20,
+      "M": 10,
+      "prime_sources": 3,
+      "owner_mass": 1,
+      "witness_count": 2,
+      "raw_phase_ceiling": 2,
+      "half_sieve_floor": 2,
+      "first_positive_exact_stage": 0,
+      "number_of_possible_divisors": 1,
+      "resonant_divisor_count": 0
+    },
+    {
+      "E": 100,
+      "M": 50,
+      "prime_sources": 14,
+      "owner_mass": 8,
+      "witness_count": 6,
+      "raw_phase_ceiling": 2,
+      "half_sieve_floor": 4,
+      "first_positive_exact_stage": 0,
+      "number_of_possible_divisors": 3,
+      "resonant_divisor_count": 1
+    },
+    {
+      "E": 1000,
+      "M": 500,
+      "prime_sources": 94,
+      "owner_mass": 66,
+      "witness_count": 28,
+      "raw_phase_ceiling": -120,
+      "half_sieve_floor": -20,
+      "first_positive_exact_stage": 7,
+      "number_of_possible_divisors": 10,
+      "resonant_divisor_count": 1
+    },
+    {
+      "E": 10000,
+      "M": 5000,
+      "prime_sources": 668,
+      "owner_mass": 541,
+      "witness_count": 127,
+      "raw_phase_ceiling": -2087,
+      "half_sieve_floor": -303,
+      "first_positive_exact_stage": 20,
+      "number_of_possible_divisors": 24,
+      "resonant_divisor_count": 1
+    },
+    {
+      "E": 14002,
+      "M": 7001,
+      "prime_sources": 900,
+      "owner_mass": 767,
+      "witness_count": 133,
+      "raw_phase_ceiling": -3825,
+      "half_sieve_floor": -494,
+      "first_positive_exact_stage": 25,
+      "number_of_possible_divisors": 29,
+      "resonant_divisor_count": 0
+    },
+    {
+      "E": 39998,
+      "M": 19999,
+      "prime_sources": 2261,
+      "owner_mass": 1938,
+      "witness_count": 323,
+      "raw_phase_ceiling": -10800,
+      "half_sieve_floor": -1264,
+      "first_positive_exact_stage": 39,
+      "number_of_possible_divisors": 45,
+      "resonant_divisor_count": 1
+    }
+  ],
+  "source_primality": "Euler sieve",
+  "secondary_oracle": "independent trial-divided primality and least odd proper divisor",
+  "claims_not_tested": "No all-even positive reserve theorem or Lean host compilation."
+}

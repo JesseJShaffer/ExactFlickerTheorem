@@ -1,0 +1,37 @@
+{
+  "scope": "E=2M≥6; A odd lower [3,M]; x↔R=M−x",
+  "four_cells": {
+    "PP": "lower prime, upper prime; G",
+    "PC": "lower prime, upper composite",
+    "CP": "lower composite, upper prime",
+    "CC": "lower composite, upper composite"
+  },
+  "identities": [
+    "A=PP⊔PC⊔CP⊔CC",
+    "Ubad=PC⊔CC",
+    "P=PP⊔PC",
+    "G=|A|-|C|-|Ubad|+|CC|",
+    "G=|T_b|-|T_b∩C|-|T_b∩Ubad|+|T_b∩CC|"
+  ],
+  "source_prefix": {
+    "T": "self-prime rescued lower Prefix",
+    "X": "T∩C",
+    "Y": "T∩Ubad",
+    "Jstar": "T∩CC",
+    "b_le_z_rule": "D_z⊆T_b whenever b≤z"
+  },
+  "native_C12": {
+    "Raw": "native guarded aligned lower carrier, no equality with T or P asserted",
+    "Qstar": "native source-screened aligned subset, no equality with P asserted",
+    "K": "native lower-composite resonant remainder, distinct from prime-source singleton",
+    "carrier_floor": "C12= C11+boundary+prime recovery, staged host accepted",
+    "status": "HOST_ACCEPTED_ISOLATED_STAGING"
+  },
+  "native_C13": {
+    "J": "counted guarded disjoint owner pair subset of arithmetic double-composite semiprime D_z under actual C11/C13 source hypotheses",
+    "do_not_conflate": "D_z can include TailClear-rejected rows, e.g. E234 L91",
+    "status": "PROOFFIX1_SOURCE_PREPARED_PENDING_HOST"
+  },
+  "typed_bridge": "Prove x=M−R parity, clipping, cutoff, owner, TailClear, and phase before cardinal transfer. R006 resonant singleton ONLY on prime sources.",
+  "strict_lower_bound": "For J⊆T∩CC and certified Xcap≥|T∩C|, Ucap≥|T∩Ubad|: |T|−Xcap−Ucap+|J|≤Goldbach(E); positivity open"
+}

@@ -1,0 +1,15 @@
+{
+  "revision": "R022",
+  "status": "PASS",
+  "parent_sha256": "e912d78e31cab0f404fc6e428a3e095ae3a69e09585d842a3476b866d566ef61",
+  "registry_sha256": "243add5fc3ddacf2e10d004fc4fef5262e61fd5eef517b10d1672b4645dc4827",
+  "inherited": 611,
+  "added": 22,
+  "theorems": 634,
+  "sources": 134,
+  "dependency_links": 1378,
+  "primary_targets": 113,
+  "independent_targets": 15,
+  "global_strict_margin_proved": false,
+  "lean_compiled": false
+}

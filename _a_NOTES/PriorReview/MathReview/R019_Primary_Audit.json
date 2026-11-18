@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "targets": 1204,
+  "configurations": 14192,
+  "monotonicity_checks": 10587,
+  "exact_if_K_reaches_owners": 6207,
+  "positive": 14192,
+  "nonpositive": 0,
+  "raw_negative": 13208,
+  "regression_2000_no_CRT_credit": {
+    "E": 2000,
+    "N": 12,
+    "K": 12,
+    "L": 1,
+    "cube_guard": true,
+    "carrier": 79,
+    "mass": 79,
+    "lower": 16,
+    "upper": 31,
+    "cross_all": 5,
+    "cross_K": 0,
+    "low_bound": 32,
+    "raw_lower_cap": 85,
+    "raw_upper_cap": 165,
+    "raw_bound": -171,
+    "weighted_actual": 37,
+    "lower_count": 16,
+    "upper_count": 31,
+    "selected_cross_count": 0
+  },
+  "counterexamples": [],
+  "cube_break_example": {
+    "E": 690,
+    "x": 343,
+    "N": 5,
+    "prime_factors": [
+      7,
+      7,
+      7
+    ]
+  },
+  "projected_Lean_status": "UNCOMPILED",
+  "uniform_margin_proved": false
+}

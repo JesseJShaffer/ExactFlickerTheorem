@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "pair_oracle_cases": 12739,
+  "complete_catalogues": 96,
+  "equal_owner_resonances": 327,
+  "triple_event_cases_seen": 3,
+  "counterexample_pair_only": {
+    "event_count": 3,
+    "S1": 3,
+    "S2": 3,
+    "union": 1
+  },
+  "monotonic_R015_ge_R014": true
+}

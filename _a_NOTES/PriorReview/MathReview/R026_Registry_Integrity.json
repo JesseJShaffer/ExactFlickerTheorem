@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "revision": "R026",
+  "parent_sha256": "ce52cc44b2202d4049608eec06586743c6407430890e68942c60e609a4bfbe19",
+  "registry_sha256": "2565c6c0b1a82b4ad40552f0adc2f5e8333daf95a104108731a2c4322710af34",
+  "inherited": 713,
+  "added": 24,
+  "total_theorems": 737,
+  "inherited_sources": 149,
+  "total_sources": 155,
+  "dependency_links": 1618,
+  "ancestry_R019C_to_R026": true,
+  "tamper_tests_rejected": [
+    "inherited_theorem_mutated",
+    "inherited_source_mutated",
+    "duplicate_theorem",
+    "missing_dependency",
+    "missing_source",
+    "duplicate_source"
+  ],
+  "lean_compiled": false,
+  "universal_margin_proved": false
+}

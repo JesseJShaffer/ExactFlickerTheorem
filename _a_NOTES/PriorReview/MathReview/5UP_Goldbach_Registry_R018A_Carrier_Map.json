@@ -1,0 +1,16 @@
+{
+  "revision": "R018A",
+  "physical": "E=2M≥6; x odd in [3,M], mirror y=E−x",
+  "strict_base": "no small prime r≤z divides either endpoint; excludes prime-self ≤z",
+  "strict_base_wheel": "P_z=∏p≤z p; allowed residues count ∏(p−1−1_{p∤E}); full blocks plus clipped terminal remainder",
+  "lower_owner": "x=p t, t≥p odd, r<p nondivide t; y avoids r≤z",
+  "upper_owner": "y=q t, t≥q odd, r<q nondivide t; x avoids r≤z",
+  "cofactor_crt": "modulus ∏_{r<p}r; small r≤z exclude t=0 and t=E/p; larger prior r exclude 0; clipped affine H5 first moments",
+  "cross_credit": "R017 D17(p,q)≤exact first-owner L_p∩U_q for z<p,q≤K disjoint",
+  "lower_bound": "B18=baseWeighted−lowerOwned−upperOwned+partialCrossCredit≤weighted strict-base Goldbach success",
+  "native": "H5 and Track B conditions source reviewed; new V72 BC10 host-staged and calculation argument unproved by R018",
+  "exact_species": "await Director documents for R019",
+  "global_status": "UNIFORM_POSITIVITY_OPEN",
+  "canonical_parent": "R018 Oct17 paired-safe wheel-square",
+  "strict_base_vs_canonical": "R018A strict B_z is separately typed; canonical R018 uses paired wheel and conditional tail charges. No numerical dominance asserted."
+}

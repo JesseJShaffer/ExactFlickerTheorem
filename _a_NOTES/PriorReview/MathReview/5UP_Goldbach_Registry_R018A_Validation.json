@@ -1,0 +1,14 @@
+{
+  "revision": "R018A",
+  "status": "PASS",
+  "parent_sha256": "38949dcca4b4668b34cdfd06a191c6d3773970ecdc98ede95972842c72e8e3e7",
+  "registry_sha256": "f78774577a77d1d266a9af9ac204bd9cdbc264a6fee9fc4b0a1f0473cd883408",
+  "theorems": 522,
+  "sources": 100,
+  "canonical_inherited": 496,
+  "added": 26,
+  "primary_configs": 2142,
+  "independent_configs": 270,
+  "lean_compiled": false,
+  "universal_margin_proved": false
+}

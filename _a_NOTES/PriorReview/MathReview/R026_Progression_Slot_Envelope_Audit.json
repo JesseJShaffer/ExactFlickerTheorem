@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "cases": 12,
+  "all_uppers_verified": true,
+  "rows": [
+    {
+      "E": 10000,
+      "D": 441,
+      "z": 21,
+      "lower_source_odd_slot_upper": 31,
+      "upper_cofactor_odd_slot_upper": 0,
+      "boundary_charge_slot_upper": 31,
+      "subset_band_terms": 15,
+      "actual_charge": 11,
+      "certified_lower": 103,
+      "raw_slot_margin_lower": 83
+    },
+    {
+      "E": 10000,
+      "D": 312,
+      "z": 21,
+      "lower_source_odd_slot_upper": 48,
+      "upper_cofactor_odd_slot_upper": 8,
+      "boundary_charge_slot_upper": 56,
+      "subset_band_terms": 15,
+      "actual_charge": 20,
+      "certified_lower": 102,
+      "raw_slot_margin_lower": 66
+    },
+    {
+      "E": 1000000,
+      "D": 10000,
+      "z": 100,
+      "lower_source_odd_slot_upper": 8754,
+      "upper_cofactor_odd_slot_upper": 1827,
+      "boundary_charge_slot_upper": 10581,
+      "subset_band_terms": 1642,
+      "actual_charge": 1038,
+      "certified_lower": 2809,
+      "raw_slot_margin_lower": -6734
+    },
+    {
+      "E": 1000000,
+      "D": 31250,
+      "z": 100,
+      "lower_source_odd_slot_upper": 3299,
+      "upper_cofactor_odd_slot_upper": 2419,
+      "boundary_charge_slot_upper": 5718,
+      "subset_band_terms": 1960,
+      "actual_charge": 449,
+      "certified_lower": 3150,
+      "raw_slot_margin_lower": -2119
+    },
+    {
+      "E": 1200000,
+      "D": 11236,
+      "z": 106,
+      "lower_source_odd_slot_upper": 10218,
+      "upper_cofactor_odd_slot_upper": 455,
+      "boundary_charge_slot_upper": 10673,
+      "subset_band_terms": 1950,
+      "actual_charge": 1383,
+      "certified_lower": 8243,
+      "raw_slot_margin_lower": -1047
+    },
+    {
+      "E": 1200000,
+      "D": 37500,
+      "z": 106,
+      "lower_source_odd_slot_upper": 4162,
+      "upper_cofactor_odd_slot_upper": 1341,
+      "boundary_charge_slot_upper": 5503,
+      "subset_band_terms": 2200,
+      "actual_charge": 501,
+      "certified_lower": 8709,
+      "raw_slot_margin_lower": 3707
+    },
+    {
+      "E": 2000002,
+      "D": 15625,
+      "z": 125,
+      "lower_source_odd_slot_upper": 20432,
+      "upper_cofactor_odd_slot_upper": 9548,
+      "boundary_charge_slot_upper": 29980,
+      "subset_band_terms": 3282,
+      "actual_charge": 2675,
+      "certified_lower": 2243,
+      "raw_slot_margin_lower": -25062
+    },
+    {
+      "E": 2000002,
+      "D": 62500,
+      "z": 125,
+      "lower_source_odd_slot_upper": 6101,
+      "upper_cofactor_odd_slot_upper": 8840,
+      "boundary_charge_slot_upper": 14941,
+      "subset_band_terms": 4947,
+      "actual_charge": 1209,
+      "certified_lower": 3472,
+      "raw_slot_margin_lower": -10260
+    },
+    {
+      "E": 6006002,
+      "D": 32761,
+      "z": 181,
+      "lower_source_odd_slot_upper": 67363,
+      "upper_cofactor_odd_slot_upper": 30151,
+      "boundary_charge_slot_upper": 97514,
+      "subset_band_terms": 9416,
+      "actual_charge": 7623,
+      "certified_lower": 5619,
+      "raw_slot_margin_lower": -84272
+    },
+    {
+      "E": 6006002,
+      "D": 187687,
+      "z": 181,
+      "lower_source_odd_slot_upper": 17997,
+      "upper_cofactor_odd_slot_upper": 25571,
+      "boundary_charge_slot_upper": 43568,
+      "subset_band_terms": 15859,
+      "actual_charge": 3297,
+      "certified_lower": 9454,
+      "raw_slot_margin_lower": -30817
+    },
+    {
+      "E": 10000002,
+      "D": 46225,
+      "z": 215,
+      "lower_source_odd_slot_upper": 109084,
+      "upper_cofactor_odd_slot_upper": 30933,
+      "boundary_charge_slot_upper": 140017,
+      "subset_band_terms": 13739,
+      "actual_charge": 12419,
+      "certified_lower": 29827,
+      "raw_slot_margin_lower": -97771
+    },
+    {
+      "E": 10000002,
+      "D": 312500,
+      "z": 215,
+      "lower_source_odd_slot_upper": 24379,
+      "upper_cofactor_odd_slot_upper": 34640,
+      "boundary_charge_slot_upper": 59019,
+      "subset_band_terms": 25491,
+      "actual_charge": 4111,
+      "certified_lower": 35137,
+      "raw_slot_margin_lower": -19771
+    }
+  ]
+}

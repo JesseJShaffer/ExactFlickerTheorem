@@ -1,0 +1,16 @@
+{
+  "revision": "R024",
+  "target": "E=2M even≥6",
+  "cubic": "z=floor(cuberoot E)",
+  "active": "odd prime r≤z with r∤E",
+  "unscreened_prime_source": "a prime z<a≤M; NOT necessarily proper screened",
+  "source_sixfold": "D six active primes; d=ΠD; a=E−k d; k odd clipped to exact physical range",
+  "source_error": "LA=Σ_{prime a,m>=6}C(m−1,5)",
+  "lower_source_credit": "LA_K subset accepted 6-subset max r≤K; C23+LA_K≤S−U",
+  "source_partial_interval": "a prime and E−a proper clear and a≥ceil(tau M); S_tau⊆S",
+  "cofactor": "full upper semiprime population U with lower ProperClear_z",
+  "strict_margin": "S_tau−U≤S−U≤G; >0 implies Goldbach",
+  "asymptotic": "P_tau−T~(1−tau−log2)M/logE; critical tau=1−log2",
+  "native": "BC15/BC16 mapping pending; Lean uncompiled",
+  "uniform": "OPEN"
+}

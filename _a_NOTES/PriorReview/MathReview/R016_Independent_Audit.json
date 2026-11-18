@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "tested_cells": 4938,
+  "actual_owner_checks": 4938,
+  "nonzero_fourfold_cases": 2,
+  "fifth_vs_third_not_monotone_examples": 0,
+  "exact_bonf_excess_cases": 2,
+  "examples": [
+    {
+      "E": 646680,
+      "L": 1,
+      "p": 19,
+      "q": 23,
+      "brute": [
+        89,
+        93,
+        93,
+        8,
+        198,
+        9
+      ],
+      "crt15": 89,
+      "crt16": 93
+    },
+    {
+      "E": 646680,
+      "L": 64668,
+      "p": 19,
+      "q": 23,
+      "brute": [
+        4797884,
+        4797956,
+        4797956,
+        8,
+        10207498,
+        9
+      ],
+      "crt15": 4797884,
+      "crt16": 4797956
+    }
+  ]
+}

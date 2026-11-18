@@ -1,0 +1,147 @@
+{
+  "schema": "5UP.idea.v1",
+  "idea_id": "5UP-FACTORIAL-ANCHOR-PRIMORIAL-BRIDGE-2026-09-22",
+  "date": "2026-09-22",
+  "project": "5UP / MUR",
+  "title": "Factorial Anchor to Primorial Bridge via Reverse Coset Full Modular Signatures",
+  "status": "research_candidate",
+  "summary": "Use n! as a prime-free universal modular reset anchor. Reverse-coset residues from n!-k preserve exact zero-residual/divisor incidence for every modulus d<=n. Define primality arithmetically by the singular terminal (1,0) signature condition, derive the prime generator set from that condition, and only then reconstruct the primorial.",
+  "construction_order": [
+    "factorial_anchor",
+    "reverse_coset_signature",
+    "zero_residual_support",
+    "singular_terminal_zero_predicate",
+    "derived_prime_generators",
+    "derived_primorial",
+    "prime_indexed_MUR_geometry"
+  ],
+  "definitions": {
+    "factorial_anchor": "F(n) = n!",
+    "full_signature": "Sig(k) = {(d, floor(k/d), k mod d) : 2 <= d <= k}",
+    "zero_support": "Z(k) = {d : 2 <= d <= k and k mod d = 0}",
+    "singular_terminal_zero": "STZ(k) iff Z(k) = {k}",
+    "reverse_signature": "RevSig_n(k,d) = (n! - k) mod d",
+    "derived_prime_generators": "G_n = {k in [2,n] : STZ(k)}",
+    "common_anchor": "CommonAnchor(A,n) iff for every d with 2 <= d <= n, d divides A"
+  },
+  "established_facts": [
+    "For 1 <= d <= n, d divides n!.",
+    "For k <= n, n!-k is congruent to -k modulo d.",
+    "For relevant d, d divides (n!-k) iff d divides k.",
+    "For k >= 2, k is prime iff no d with 2 <= d < k divides k.",
+    "The terminal signature at modulus k is always quotient/residual (1,0).",
+    "A composite k has at least one additional zero-residual signature entry before modulus k."
+  ],
+  "main_hypothesis_to_test": "A substantial subset of current primorial-anchored 5UP/MUR reverse-coset and symmetry lemmas may require only a common modular reset anchor, allowing n! to replace n# until a later derived-prime projection.",
+  "proof_targets": [
+    "reverse_factorial_zero_iff",
+    "STZ_iff_prime",
+    "reverse_factorial_STZ_iff_prime",
+    "derivedPrimeGenerators_eq_primeGenerators",
+    "derivedPrimorial_eq_primorial",
+    "CommonAnchor_factorial",
+    "anchor_substitution_for_reverse_coset_lemmas"
+  ],
+  "research_tracks": [
+    {
+      "topic": "factorial_and_common_periods",
+      "questions": [
+        "Which proofs need only an anchor divisible by every active modulus?",
+        "Would lcm(1,...,n) provide a useful intermediate anchor?"
+      ]
+    },
+    {
+      "topic": "primorial_and_square_free_kernel",
+      "questions": [
+        "Use rad(n!) = n# only as supporting mathematics unless radical is defined prime-dependently.",
+        "Can the square-free reduction be formulated through the derived generator set?"
+      ]
+    },
+    {
+      "topic": "CRT_and_reduced_residue_systems",
+      "questions": [
+        "Which coordinates require pairwise coprime moduli?",
+        "Can those steps occur only after the derived-prime projection?"
+      ]
+    },
+    {
+      "topic": "wheel_sieve_and_period_minimality",
+      "questions": [
+        "Distinguish common reset from minimal wheel period.",
+        "Identify any symmetry theorem that fails when the anchor is a nonminimal multiple."
+      ]
+    },
+    {
+      "topic": "mathlib_formalization",
+      "questions": [
+        "Find existing factorial divisibility lemmas.",
+        "Find exact Nat.Prime proper-divisor characterizations.",
+        "Find modular subtraction/congruence lemmas.",
+        "Find finite-product tools needed for generator-set equality."
+      ]
+    },
+    {
+      "topic": "5iBER_integration",
+      "questions": [
+        "Model all moduli 2..n as a redundant factorial bundle.",
+        "Model STZ-selected prime fibers as a reduced generator basis.",
+        "Model the factorial-to-prime projection as a 5iBER relation."
+      ]
+    }
+  ],
+  "experiment": {
+    "type": "deterministic_exact_python",
+    "prime_list_used_for_construction": false,
+    "validation_prime_test_allowed": true,
+    "checks": [
+      "zero-support equivalence between k and n!-k",
+      "STZ classification equals deterministic prime classification",
+      "product of STZ-classified values equals conventional primorial",
+      "coordinate invariance under projection from all moduli to derived prime moduli"
+    ]
+  },
+  "lean_module_plan": [
+    "FactorialAnchor.lean",
+    "FactorialReverseCoset.lean",
+    "SignaturePrimality.lean",
+    "DerivedPrimeGenerators.lean",
+    "FactorialPrimorialBridge.lean",
+    "AnchorSubstitutionAudit.lean"
+  ],
+  "kernel_constraints": {
+    "sorry": false,
+    "axioms_added": false,
+    "decide_as_proof": false,
+    "native_decide_as_proof": false,
+    "experiments_inside_proof_kernel": false
+  },
+  "risk_checks": [
+    "minimal-period dependency",
+    "composite-modulus double counting in weighted formulas",
+    "premature CRT dependence on pairwise coprimality",
+    "quotient-sensitive information not preserved by reverse transformation",
+    "5UP coordinate invariants changed by factorial substitution"
+  ],
+  "success_condition": "Prime-independent construction of the foundational anchor, exact arithmetic recovery of prime generators, theorem-level reconstruction of the primorial, and a documented boundary between common-anchor lemmas and genuinely prime/minimal-period-dependent lemmas.",
+  "next_actions": [
+    "Search Mathlib theorem names.",
+    "Build FactorialAnchor.lean.",
+    "Build FactorialReverseCoset.lean.",
+    "Define STZ and prove STZ iff Nat.Prime.",
+    "Define derivedPrimeGenerators and prove equality to current prime generator set.",
+    "Prove derived primorial equals current primorial.",
+    "Audit existing MUR reverse-coset and palindromic lemmas against CommonAnchor.",
+    "Run deterministic Python validation.",
+    "Integrate only the lemmas whose dependency audit succeeds."
+  ],
+  "related_framework_terms": [
+    "5UP",
+    "MUR",
+    "5iBER",
+    "quotient/residual",
+    "reverse coset",
+    "primorial anchor",
+    "factorial anchor",
+    "full modular signature"
+  ]
+}

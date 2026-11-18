@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "revision": "R018A",
+  "zip_sha256": "58bfa0ba0ff7946fb408555dcd25455a083a953f6d3b12aa8c9b29d94cc96ff1",
+  "members": 47,
+  "verified_content_hashes": 46,
+  "ancestry_R001_to_R018A": true,
+  "canonical_R018_preserved": true,
+  "math_dependencies_vendored": true,
+  "lean_compiled": false
+}

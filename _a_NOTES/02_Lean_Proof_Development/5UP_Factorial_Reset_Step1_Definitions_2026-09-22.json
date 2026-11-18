@@ -1,0 +1,97 @@
+{
+  "schema": "5UP.step1.definitions.v2",
+  "date": "2026-09-22",
+  "project": "5UP / MUR / 5iBER",
+  "step": 1,
+  "title": "Revised Factorial Reset Definition Layer",
+  "status": "definition_freeze_candidate",
+  "primary_change": "Replace the single-factorial-anchor foundation with the positive reset class FactorialReset(A,n) := 0<A and n! divides A.",
+  "architecture": {
+    "upstream": [
+      "integer arithmetic",
+      "factorial reset class",
+      "quotient/residual state",
+      "vertical shield depth",
+      "factorial bracket",
+      "forward/reverse gaps"
+    ],
+    "downstream_preserved": [
+      "primeGenerators",
+      "oddPrimeGenerators",
+      "crtOrbitPeriod",
+      "crtAnchorFamily",
+      "FiberSpace",
+      "MUR",
+      "OMC"
+    ]
+  },
+  "definitions": {
+    "factorialAnchor": "F(n)=n!",
+    "factorialMultipleAnchor": "A(n,c)=c*n!",
+    "FactorialReset": "0<A and n! divides A",
+    "FactorialBracket": "n! < P < (n+1)!",
+    "lowerGap": "Delta=P-n!",
+    "upperGap": "R=(n+1)!-P",
+    "fullModularDomain": "D(N)={d:2<=d<=N}",
+    "modularCoordinate": "C(N,d)=(floor(N/d), N mod d)",
+    "fullModularSignature": "S_N(d)=C(N,d)",
+    "zeroResidualSupport": "Z0(N)={d in D(N):N mod d=0}",
+    "singularTerminalZero": "Z0(N)={N}",
+    "reverseCosetPoint": "X_A(k)=A-k",
+    "quotientIter": "Q_b^0(N)=N; Q_b^(e+1)(N)=floor(Q_b^e(N)/b)",
+    "residualAtDepth": "R_b^e(N)=Q_b^e(N) mod b",
+    "VerticalShieldDepth": "N>0, b>=2, b^e|N, and b^(e+1) does not divide N",
+    "strippedCore": "N / b^e"
+  },
+  "modulo_1_field": {
+    "role": "historical representation/storage slot for exponent metadata",
+    "arithmetic_redefinition": false,
+    "literal_modulo_1": "N mod 1 = 0",
+    "preferred_semantic_names": [
+      "verticalExponent",
+      "verticalShieldDepth",
+      "exponentField"
+    ]
+  },
+  "vertical_shield": {
+    "primitive_or_derived": "derived",
+    "derived_from": "recursive quotient/residual procession",
+    "prime_base": "equals v_p(N)",
+    "composite_base": "largest e such that b^e divides N",
+    "important_distinction": "After stripping maximal b^e for composite b, the core is not divisible by b, but need not be coprime to every prime factor of b."
+  },
+  "factorial_reset_family": {
+    "formula": "A=c*n!, c>=1",
+    "horizontal_property": "all moduli d<=n reset to residual zero",
+    "vertical_property": "multiplier c changes exponent depth",
+    "square_subfamily": "A=c^2*n!; prime valuation contributions from c are even",
+    "square_subfamily_status": "research_only"
+  },
+  "step2_targets": [
+    "FactorialReset(A,n) and d<=n imply d|A",
+    "A mod d = 0 throughout reset range",
+    "(A-k) mod d = (-k) mod d",
+    "d|(A-k) iff d|k",
+    "factorial bracket target identities",
+    "forward/reverse modular-coordinate reconstruction"
+  ],
+  "later_targets": [
+    "quotient-depth equivalence with VerticalShieldDepth",
+    "singularTerminalZero iff Nat.Prime",
+    "valuation multiplication law",
+    "derived prime generators equal existing prime generators",
+    "derived primorial bridge to crtOrbitPeriod"
+  ],
+  "kernel_constraints": {
+    "Nat.Prime_required_for_step1_definitions": false,
+    "sorry": false,
+    "project_added_axioms": false,
+    "decide_as_proof": false,
+    "native_decide_as_proof": false
+  },
+  "integration_status": {
+    "lean_candidate_created": true,
+    "compiled_in_user_kernel": false,
+    "next_action": "Compile FactorialResetDefinitions.lean in current Third Run / FiberSpace environment."
+  }
+}

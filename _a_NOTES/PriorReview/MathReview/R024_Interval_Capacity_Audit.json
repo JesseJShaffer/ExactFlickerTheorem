@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "targets": 14,
+  "configurations": 98,
+  "positives_by_cutoff": {
+    "0/1": 14,
+    "1/10": 14,
+    "1/5": 14,
+    "1/4": 14,
+    "1/3": 14,
+    "2/5": 9,
+    "1/2": 0
+  },
+  "max_E": 10000002,
+  "source_and_upper_populations_counted_separately": true,
+  "all_selected_targets_positive_exact_margin": true,
+  "samples": [
+    {
+      "E": 10000,
+      "z": 21,
+      "M": 5000,
+      "total_source": 205,
+      "total_capacity": 95,
+      "exact_margin": 110,
+      "upper_pairs": 95,
+      "source_self_count": 1
+    },
+    {
+      "E": 100000,
+      "z": 46,
+      "M": 50000,
+      "total_source": 1308,
+      "total_capacity": 666,
+      "exact_margin": 642,
+      "upper_pairs": 666,
+      "source_self_count": 2
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "M": 500000,
+      "total_source": 8824,
+      "total_capacity": 5030,
+      "exact_margin": 3794,
+      "upper_pairs": 5030,
+      "source_self_count": 6
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "M": 600000,
+      "total_source": 20606,
+      "total_capacity": 11418,
+      "exact_margin": 9188,
+      "upper_pairs": 11418,
+      "source_self_count": 12
+    },
+    {
+      "E": 1500002,
+      "z": 114,
+      "M": 750001,
+      "total_source": 11045,
+      "total_capacity": 6038,
+      "exact_margin": 5007,
+      "upper_pairs": 6038,
+      "source_self_count": 5
+    },
+    {
+      "E": 2000002,
+      "z": 125,
+      "M": 1000001,
+      "total_source": 12132,
+      "total_capacity": 6938,
+      "exact_margin": 5194,
+      "upper_pairs": 6938,
+      "source_self_count": 3
+    },
+    {
+      "E": 3000002,
+      "z": 144,
+      "M": 1500001,
+      "total_source": 16822,
+      "total_capacity": 9644,
+      "exact_margin": 7178,
+      "upper_pairs": 9644,
+      "source_self_count": 3
+    },
+    {
+      "E": 5000002,
+      "z": 170,
+      "M": 2500001,
+      "total_source": 33355,
+      "total_capacity": 19272,
+      "exact_margin": 14083,
+      "upper_pairs": 19272,
+      "source_self_count": 6
+    },
+    {
+      "E": 6006002,
+      "z": 181,
+      "M": 3003001,
+      "total_source": 32106,
+      "total_capacity": 18357,
+      "exact_margin": 13749,
+      "upper_pairs": 18357,
+      "source_self_count": 7
+    },
+    {
+      "E": 10000002,
+      "z": 215,
+      "M": 5000001,
+      "total_source": 98069,
+      "total_capacity": 57224,
+      "exact_margin": 40845,
+      "upper_pairs": 57224,
+      "source_self_count": 14
+    }
+  ]
+}

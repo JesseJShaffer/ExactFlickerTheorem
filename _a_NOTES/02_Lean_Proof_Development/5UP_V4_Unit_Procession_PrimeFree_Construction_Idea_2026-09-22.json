@@ -1,0 +1,85 @@
+{
+  "schema": "5UP.idea.v1",
+  "idea_id": "5UP-V4-UNIT-PROCESSION-PRIMEFREE-CONSTRUCTION-2026-09-22",
+  "date": "2026-09-22",
+  "project": "5UP-MUR-Space / 5UP-Mod-Space / 5iBER / Track B",
+  "title": "Construct Unit and Squares processions from common all-integer zero-residual support",
+  "status": "PROPOSED",
+  "evidence_level": "EXACT_FORMALIZABLE theorem targets; uncompiled proposal",
+  "associated_markdown": "5UP_V4_Unit_Procession_PrimeFree_Construction_Proposal_2026-09-22.md",
+  "principal_decision": "Refactor the Unit Procession constructor, not its XYZ meaning; preserve legacy kernel declarations until equivalence theorems compile.",
+  "primitive_state": "C(N,d)=(N//d, N%d), d>=1",
+  "domain": "N>=2; D_N={d:2<=d<=isqrt(N)}",
+  "zero_support": "Z_N={d in D_N:N%d=0}",
+  "unit_constructor": {
+    "Y": "N if Z_N is empty else min(Z_N)",
+    "Z": "N//Y",
+    "prime_convention": "For prime N, Y=N and Z=1",
+    "compatibility_goal": "unitYV4(N)=lpf(N), unitZV4(N)=N/lpf(N)"
+  },
+  "inverse_constructor": "X=N, Y=N//unitYV4(N), Z=unitYV4(N)",
+  "squares_constructor": {
+    "Y": "1 if Z_N is empty else max(Z_N)",
+    "Z": "N//Y",
+    "perfect_square_test": "Y==Z iff isqrt(N)^2==N",
+    "compatibility_goal": "squareYV4(N)=max{d:d|N and 1<=d<=isqrt(N)}"
+  },
+  "first_owner_bridge": {
+    "owner_layer": "E_d(B)={m in [2,B]:d|m and no j in [2,d) divides m}",
+    "layer_definition_range": "2<=d<=B",
+    "extraction_cutoff": "2<=d<=isqrt(B)",
+    "stage_characterization_target": "E_d(B) nonempty iff d prime for 2<=d<=B",
+    "composite_unit_owner": "min(Z_N) equals unique first owner for composite N",
+    "prime_unit_fallback": "N if no detection zero"
+  },
+  "factorial_relation_policy": {
+    "magnitude_bracket": "Location only: k!<=N<(k+1)!",
+    "factorial_divisor_pillar": "Largest j with j! dividing N, distinct from magnitude pillar",
+    "factoradic": "Derived additive position and modular transport",
+    "exponent_fibers": "Derived multiplicity data attached without changing the horizontal owner",
+    "reset_guard": "Simplify modulo d from a factorial anchor only if d divides that anchor"
+  },
+  "planned_lean_modules": [
+    "V4ZeroSupport.lean",
+    "V4UnitProcession.lean",
+    "V4SquareProcession.lean",
+    "V4FirstOwnerBridge.lean",
+    "V4ProcessionCompatibility.lean",
+    "V4FactorialSignatureAdapter.lean"
+  ],
+  "validation": {
+    "finite_cases": [2, 3, 4, 9, 25, 49, 72, 77, 97],
+    "checks": [
+      "Legacy Unit/Inverse/Squares coordinates match new outputs",
+      "N=Y*Z for all three projections",
+      "Y_Square<=Z_Square",
+      "Y_Square==Z_Square iff isqrt(N)^2==N",
+      "Owner layers disjoint and composite stage labels empty",
+      "Factorial bracket is not mistaken for factorial reset",
+      "Benchmark rather than assume runtime improvement"
+    ]
+  },
+  "anti_shield_connection": "Reuse common zero support to assign unique base/tail first owners; exponent fibers retain multiplicity. A strict independent T(E)<K_base(E) bound remains open.",
+  "downstream_preserved": [
+    "Unit and Inverse XYZ semantics",
+    "existing Square Procession semantics",
+    "primeGenerators",
+    "crtOrbitPeriod",
+    "MUR/OMC first ownership",
+    "FiberSpace proof spine"
+  ],
+  "nonclaims": [
+    "No compilation or Lean theorem completion asserted",
+    "No improvement in factorization speed asserted",
+    "Factorial numerical bracket is not a universal sqrt(N) reset",
+    "Unique ownership is exact accounting, not an independent Goldbach capacity bound"
+  ],
+  "source_documents": [
+    "5UP_Factorial_FirstOwner_Step1_V4_2026-09-22.md",
+    "5UP_Factorial_FirstOwner_Step1_V4_2026-09-22.json",
+    "5UP_Factorial_Coordinate_Step1_V3_2026-09-22.md",
+    "5UP_Factorial_Anchor_Step1_Definition_Audit_2026-09-22.md",
+    "build_5up_space.py"
+  ],
+  "ledger_policy": "copy-only; do not overwrite prior research records"
+}

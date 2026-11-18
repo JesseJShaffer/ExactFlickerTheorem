@@ -1,0 +1,1382 @@
+{
+  "schema": "5UP.FiberSpace.NativeAPIGuide.v0.3.0",
+  "document_date": "2026-10-09",
+  "release": {
+    "name": "MURHPC Native Testing API",
+    "version": "0.3.0",
+    "status": "HOST_ACCEPTED_PASS",
+    "based_on": "0.2.0",
+    "distribution": "murhpc-native-api",
+    "python_import": "from murhpc_native_api import NativeLeanHPC",
+    "client_class": "NativeLeanHPC",
+    "service_version": "0.3.0",
+    "protocol": "murhpc-native-api-v1",
+    "scope": "native_bounded_research",
+    "kernel_checkpoint": "FiberSpace-Oct8_Combined_v3_C4_ES12A",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "lean_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "working_checkout": "~/Fork/FiberSpaceCombined",
+    "backend": "interpreter (only)",
+    "operation_count": 25,
+    "new_in_v030": [
+      "inverse_phase",
+      "primeex_qr_projection",
+      "semiprime_witness",
+      "source_pair_page"
+    ],
+    "ownership_checked": false,
+    "accepted_at_utc": "2026-10-09T08:53:40.990362+00:00"
+  },
+  "source_of_truth": {
+    "accepted_host_archive": "20261009T084626Z.zip",
+    "host_receipt": "MURHPCNativeAPIReceipt.json",
+    "receipt_schema": "MURHPC.NativeAPIReceipt.v1",
+    "baseline_sha256": "b3b045062df4682eacbdf50542e99fab0393f056d2fc308223267e5f2121b822",
+    "source_package": "MURHPC_Native_Testing_API_v0_3_0.zip",
+    "lean_service_source": "API/Lean/MURHPCNativeAPIService.lean",
+    "lean_arithmetic_source": "API/Lean/MURHPCNativeAPIArithmetic.lean",
+    "lean_audit_source": "Verification/API/MURHPCNativeAPIAudit.lean",
+    "python_client_source": "python/murhpc_native_api/client.py",
+    "prior_guide": "5UP_FiberSpace_Kernel_API_Guide_C4_Fix2_2026-10-06.json"
+  },
+  "acceptance": {
+    "axiom_reports": 21,
+    "live_checks": 1421,
+    "live_checks_passed": true,
+    "baseline_preserved": true,
+    "build_stages_passed": 12,
+    "build_stages_total": 12,
+    "compiler_errors_total": 0,
+    "max_stage_rss_bytes": 7769382912,
+    "smoke_reported_peak_group_rss_bytes": 7774556160,
+    "axiom_policy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "transport": {
+    "mode": "persistent serialized JSON Lines via stdin/stdout",
+    "network_port": false,
+    "protocol": "murhpc-native-api-v1",
+    "request_shape": {
+      "protocol": "murhpc-native-api-v1",
+      "id": "1",
+      "op": "source_prefix_card",
+      "args": {
+        "M": "25",
+        "N": "3"
+      }
+    },
+    "success_shape": {
+      "protocol": "murhpc-native-api-v1",
+      "id": "1",
+      "ok": true,
+      "result": {
+        "description": "operation-specific object"
+      }
+    },
+    "error_shape": {
+      "protocol": "murhpc-native-api-v1",
+      "id": "1",
+      "ok": false,
+      "error": {
+        "code": "invalid_request",
+        "message": "error description"
+      }
+    },
+    "integer_wire_encoding": "canonical base-10 decimal strings, including negative signed values",
+    "integer_input_python_type": "int only; bool and float rejected",
+    "numeric_output_high_level": "Recursive Python int conversion for native methods; legacy dataclasses for paired methods",
+    "raw_request_method": "api.request(op, **args) (stringified integers required)",
+    "request_id": "string <=64 chars",
+    "frame_max_bytes": 4096,
+    "response_max_bytes": 8388608,
+    "request_integer_max_digits": 128,
+    "response_integer_max_characters": 1024,
+    "threading": "calls serialized per NativeLeanHPC instance"
+  },
+  "resource_limits": {
+    "max_cpus": 6,
+    "aggregate_group_rss_bytes": 12000000000,
+    "max_session_seconds": 14400,
+    "default_request_timeout_seconds": 120,
+    "timeout_range_seconds": "0 < timeout <=14400",
+    "platform": "Linux with /proc and sched_setaffinity",
+    "requires_taskset": true,
+    "requires_lake": true,
+    "build_worker_default": 1
+  },
+  "bounds": {
+    "readTarget": {
+      "M_min": 3,
+      "M_max": 4096,
+      "N_min": 2,
+      "N_max": 1024,
+      "strict_cube_cutoff": "2*M < (N+1)^3"
+    },
+    "wave_fiber": {
+      "q_min": 1,
+      "q_max": 4096,
+      "max_interval_positions": 4096,
+      "residual": "0 <= rho < q"
+    },
+    "prefix_wave_mask": {
+      "D_max": 1024,
+      "max_stored_positions": 4096,
+      "start_max": 4096,
+      "length_max": 4096,
+      "segments_max_items": 128,
+      "segment_length_max": 4096
+    },
+    "trackc": {
+      "D": "0..N",
+      "r": "2..8192 for stage_cost",
+      "S_max_items": 128,
+      "S_max_element": 4096
+    },
+    "arithmetic_signature": {
+      "n_min": 0,
+      "n_max": 8192
+    },
+    "source_pair_page": {
+      "limit_min": 1,
+      "limit_max": 128,
+      "offset_max": 4096,
+      "offset_must_be_lte_total": true
+    },
+    "family_page": {
+      "limit_min": 1,
+      "limit_max": 4096
+    },
+    "general_integer_max_digits": 128
+  },
+  "species_tags": [
+    "below_two",
+    "prime",
+    "mixed_semiprime",
+    "prime_square",
+    "three_factor_squarefree",
+    "squarelike_three",
+    "prime_cube",
+    "higher_squarefree_complex",
+    "higher_repeated_prime_complex"
+  ],
+  "python_dataclasses": {
+    "Bezout": [
+      "q",
+      "s",
+      "gcd",
+      "u",
+      "v",
+      "identity"
+    ],
+    "Bounds": [
+      "lower",
+      "upper",
+      "count"
+    ],
+    "Family": [
+      "branch",
+      "E",
+      "M",
+      "q",
+      "s",
+      "a0",
+      "b0",
+      "endpoint_step",
+      "lower",
+      "upper",
+      "count",
+      "k_parity",
+      "index_parity",
+      "first_odd_k",
+      "odd_count",
+      "ownership_checked"
+    ],
+    "Point": [
+      "k",
+      "a",
+      "b",
+      "left",
+      "right",
+      "radius",
+      "index",
+      "physical",
+      "odd",
+      "odd_physical"
+    ],
+    "Page": [
+      "family",
+      "offset",
+      "total",
+      "points",
+      "next_offset"
+    ]
+  },
+  "operation_inventory": [
+    "health",
+    "bezout",
+    "affine_bounds",
+    "paired_family",
+    "family_point",
+    "family_page",
+    "parameter_at",
+    "parameter_index",
+    "signed_qr",
+    "natural_qr",
+    "wave_coordinate",
+    "shear_transport",
+    "wave_ray",
+    "wave_fiber",
+    "prefix_wave_mask",
+    "source_prefix_card",
+    "source_species_counts",
+    "trackc_stage_cost",
+    "trackc_capacity",
+    "signed_owner_spectrum",
+    "arithmetic_signature",
+    "inverse_phase",
+    "primeex_qr_projection",
+    "semiprime_witness",
+    "source_pair_page"
+  ],
+  "operations": [
+    {
+      "name": "health",
+      "category": "service",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.health()",
+      "summary": "Runtime status, 25-operation capability discovery and resource-contract handshake.",
+      "arguments": {
+        "required": {},
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "backend",
+          "version",
+          "kernel_checkpoint",
+          "scope",
+          "rss_limit_bytes",
+          "cpu_limit",
+          "max_session_seconds",
+          "ownership_checked",
+          "operations"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.NativeAPI.Service.dispatch"
+      ],
+      "notes": [
+        "health returns the raw result dictionary. Its numeric policy strings are not automatically decoded.",
+        "Use health()['operations'] as the authoritative operation inventory."
+      ]
+    },
+    {
+      "name": "bezout",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.bezout(q, s)",
+      "summary": "Compute a native Bézout certificate for positive integers.",
+      "arguments": {
+        "required": {
+          "q": "nonnegative integer / Python int; >0",
+          "s": "nonnegative integer / Python int; >0"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "Bezout dataclass",
+        "fields": [
+          "q",
+          "s",
+          "gcd",
+          "u",
+          "v",
+          "identity"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PairedOwnerBezout.bezoutLeft",
+        "MURHPC.PairedOwnerBezout.bezoutRight"
+      ],
+      "notes": [
+        "identity = q*u + s*v = gcd(q,s)."
+      ]
+    },
+    {
+      "name": "affine_bounds",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.affine_bounds(lower, upper, c, d)",
+      "summary": "Native finite affine interval bounds.",
+      "arguments": {
+        "required": {
+          "lower": "signed decimal integer / Python int",
+          "upper": "signed decimal integer / Python int",
+          "c": "signed decimal integer / Python int",
+          "d": "signed decimal integer / Python int; >0"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "Bounds dataclass",
+        "fields": [
+          "lower",
+          "upper",
+          "count"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PythonAPI.interval"
+      ],
+      "notes": []
+    },
+    {
+      "name": "paired_family",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.paired_family(E, q, s, *, a0=None, b0=None)",
+      "summary": "Return a native paired affine-family descriptor.",
+      "arguments": {
+        "required": {
+          "E": "signed decimal integer / Python int; even and >=6",
+          "q": "nonnegative integer / Python int; odd and >=3",
+          "s": "nonnegative integer / Python int; odd and >=3"
+        },
+        "optional": {
+          "a0": "optional signed decimal integer / Python int; must accompany b0; q*a0+s*b0=E",
+          "b0": "optional signed decimal integer / Python int; must accompany a0"
+        }
+      },
+      "returns": {
+        "python_type": "Family dataclass",
+        "fields": [
+          "branch",
+          "E",
+          "M",
+          "q",
+          "s",
+          "a0",
+          "b0",
+          "endpoint_step",
+          "lower",
+          "upper",
+          "count",
+          "k_parity",
+          "index_parity",
+          "first_odd_k",
+          "odd_count",
+          "ownership_checked"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PairedOwnerBezout.baseLeft/baseRight",
+        "MURHPC.PythonAPI.interval"
+      ],
+      "notes": [
+        "When q=s, q must divide E; when distinct, gcd(q,s)=1. q and s are not primality tested.",
+        "ownership_checked is false."
+      ]
+    },
+    {
+      "name": "family_point",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.family_point(E, q, s, k, *, a0=None, b0=None)",
+      "summary": "Evaluate one parameter of the paired family.",
+      "arguments": {
+        "required": {
+          "E": "signed decimal integer / Python int; even and >=6",
+          "q": "nonnegative integer / Python int; odd and >=3",
+          "s": "nonnegative integer / Python int; odd and >=3",
+          "k": "signed decimal integer / Python int"
+        },
+        "optional": {
+          "a0": "optional signed decimal integer / Python int; must accompany b0; q*a0+s*b0=E",
+          "b0": "optional signed decimal integer / Python int; must accompany a0"
+        }
+      },
+      "returns": {
+        "python_type": "Point dataclass",
+        "fields": [
+          "k",
+          "a",
+          "b",
+          "left",
+          "right",
+          "radius",
+          "index",
+          "physical",
+          "odd",
+          "odd_physical"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PairedOwnerBezout.samePoint/distinctPoint"
+      ],
+      "notes": [
+        "A point may be nonphysical and index may be null; it does not certify first ownership."
+      ]
+    },
+    {
+      "name": "family_page",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.family_page(E, q, s, *, offset=0, limit=256, odd_only=True, a0=None, b0=None)",
+      "summary": "Page through a complete or odd-only paired family.",
+      "arguments": {
+        "required": {
+          "E": "signed decimal integer / Python int; even and >=6",
+          "q": "nonnegative integer / Python int; odd and >=3",
+          "s": "nonnegative integer / Python int; odd and >=3"
+        },
+        "optional": {
+          "a0": "optional signed decimal integer / Python int; must accompany b0; q*a0+s*b0=E",
+          "b0": "optional signed decimal integer / Python int; must accompany a0",
+          "offset": "nonnegative integer / Python int; default 0; <= selected count",
+          "limit": "nonnegative integer / Python int; default 256; 1..4096",
+          "odd_only": "boolean; default true"
+        }
+      },
+      "returns": {
+        "python_type": "Page dataclass",
+        "fields": [
+          "family",
+          "offset",
+          "total",
+          "points",
+          "next_offset"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PythonAPI.oddAt/parameterAt",
+        "MURHPC.PairedOwnerBezout.samePoint/distinctPoint"
+      ],
+      "notes": [
+        "Result family is a Family object, points are Point objects, next_offset=None when complete.",
+        "iter_family(...) is a Python convenience generator, not a separate service operation."
+      ]
+    },
+    {
+      "name": "parameter_at",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.parameter_at(lower, n)",
+      "summary": "Map an index into an affine parameter k.",
+      "arguments": {
+        "required": {
+          "lower": "signed decimal integer / Python int",
+          "n": "nonnegative integer / Python int"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "int (k)",
+        "fields": [
+          "k"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PythonAPI.parameterAt"
+      ],
+      "notes": []
+    },
+    {
+      "name": "parameter_index",
+      "category": "paired_geometry",
+      "introduced_in": "0.1.0",
+      "python_method": "NativeLeanHPC.parameter_index(lower, k)",
+      "summary": "Map an affine parameter into its index.",
+      "arguments": {
+        "required": {
+          "lower": "signed decimal integer / Python int",
+          "k": "signed decimal integer / Python int; k>=lower"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "int (index)",
+        "fields": [
+          "index"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.PythonAPI.parameterIndex"
+      ],
+      "notes": []
+    },
+    {
+      "name": "signed_qr",
+      "category": "modular",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.signed_qr(n, d)",
+      "summary": "Signed Euclidean quotient and canonical nonnegative remainder.",
+      "arguments": {
+        "required": {
+          "n": "signed decimal integer / Python int",
+          "d": "signed decimal integer / Python int; >0"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "n",
+          "d",
+          "quotient",
+          "residual",
+          "decoded"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.SignedQR.encode/decode"
+      ],
+      "notes": [
+        "The decoded value equals n even for negative n."
+      ]
+    },
+    {
+      "name": "natural_qr",
+      "category": "modular",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.natural_qr(n, d)",
+      "summary": "Natural-number quotient, remainder and exact reconstruction.",
+      "arguments": {
+        "required": {
+          "n": "nonnegative integer / Python int",
+          "d": "nonnegative integer / Python int; >0"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "n",
+          "d",
+          "quotient",
+          "residual",
+          "decoded"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "FiveUP.UnitModular.qrEncode/qrDecode"
+      ],
+      "notes": []
+    },
+    {
+      "name": "wave_coordinate",
+      "category": "wave_shear",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.wave_coordinate(q, j, Gamma, W, a, t)",
+      "summary": "Native modular Wave coordinate and represented value.",
+      "arguments": {
+        "required": {
+          "q": "signed decimal integer / Python int; positive modulus",
+          "j": "signed decimal integer / Python int",
+          "Gamma": "signed decimal integer / Python int",
+          "W": "signed decimal integer / Python int",
+          "a": "signed decimal integer / Python int",
+          "t": "signed decimal integer / Python int"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "value",
+          "quotient",
+          "residual",
+          "t"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.ShearWave.coordinate",
+        "MURHPC.PairedOwnerCoordinates.waveValue"
+      ],
+      "notes": []
+    },
+    {
+      "name": "shear_transport",
+      "category": "wave_shear",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.shear_transport(q, j, Gamma, W, a, t, h)",
+      "summary": "Native signed coordinate-preserving Shear transport.",
+      "arguments": {
+        "required": {
+          "q": "signed decimal integer / Python int; positive modulus",
+          "j": "signed decimal integer / Python int",
+          "Gamma": "signed decimal integer / Python int",
+          "W": "signed decimal integer / Python int",
+          "a": "signed decimal integer / Python int",
+          "t": "signed decimal integer / Python int",
+          "h": "signed decimal integer / Python int"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "before",
+          "after",
+          "j",
+          "t",
+          "coordinate_preserved"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.ShearWave.segment_transport (verified identity)",
+        "MURHPC.ShearWave.coordinate"
+      ],
+      "notes": [
+        "The transport (j,t)->(j+h,t-h*Gamma) preserves represented value; it is not physical endpoint translation."
+      ]
+    },
+    {
+      "name": "wave_ray",
+      "category": "wave_shear",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.wave_ray(q, j, Gamma, W, a, t, k)",
+      "summary": "Native q-step ray (t -> t+k*q).",
+      "arguments": {
+        "required": {
+          "q": "signed decimal integer / Python int; positive modulus",
+          "j": "signed decimal integer / Python int",
+          "Gamma": "signed decimal integer / Python int",
+          "W": "signed decimal integer / Python int",
+          "a": "signed decimal integer / Python int",
+          "t": "signed decimal integer / Python int",
+          "k": "signed decimal integer / Python int"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "before",
+          "after",
+          "quotient_delta",
+          "phase_step",
+          "ray_kind"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.ShearWave.coordinate_ray",
+        "MURHPC.ShearWave.coordinate"
+      ],
+      "notes": [
+        "quotient_delta is k*W; ray_kind is q_step."
+      ]
+    },
+    {
+      "name": "wave_fiber",
+      "category": "wave_shear",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.wave_fiber(q, j, Gamma, W, a, rho, lo, hi)",
+      "summary": "Enumerate and count every residual hit in a bounded signed parameter interval.",
+      "arguments": {
+        "required": {
+          "q": "signed decimal integer / Python int; positive modulus",
+          "j": "signed decimal integer / Python int",
+          "Gamma": "signed decimal integer / Python int",
+          "W": "signed decimal integer / Python int",
+          "a": "signed decimal integer / Python int",
+          "rho": "signed decimal integer / Python int; 0<=rho<q",
+          "lo": "signed decimal integer / Python int",
+          "hi": "signed decimal integer / Python int"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "lo",
+          "hi",
+          "span",
+          "gcd",
+          "period",
+          "phase",
+          "solvable",
+          "count",
+          "points"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.NativeAPI.waveFiberCount",
+        "MURHPC.ShearWave.residual",
+        "MURHPC.FiniteOwnerPrefix (bounded count refinement)"
+      ],
+      "notes": [
+        "q<=4096 and max(hi-lo+1,0)<=4096.",
+        "phase is the first matching phase in the native period (or null); all requested hits appear in points.",
+        "Allows noncoprime or zero-step Wave configurations; inverse_phase has a separate gcd-one certificate requirement."
+      ]
+    },
+    {
+      "name": "prefix_wave_mask",
+      "category": "prefix",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.prefix_wave_mask(E, r, lo, hi, D, *, start=0, length=4096, segments=())",
+      "summary": "C3b native finite PrefixMask on a caller-chosen signed affine window.",
+      "arguments": {
+        "required": {
+          "E": "signed decimal integer / Python int",
+          "r": "signed decimal integer / Python int; >0",
+          "lo": "signed decimal integer / Python int",
+          "hi": "signed decimal integer / Python int",
+          "D": "nonnegative integer / Python int; <=1024"
+        },
+        "optional": {
+          "start": "nonnegative integer / Python int; default 0; <=4096",
+          "length": "nonnegative integer / Python int; default 4096; <=4096",
+          "segments": "list or tuple of up to 128 natural lengths each <=4096; default empty"
+        }
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "lo",
+          "hi",
+          "span",
+          "query",
+          "segment_count",
+          "segment_sum",
+          "cutoff",
+          "primes",
+          "bits",
+          "equality_indices"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.FiniteOwnerPrefix.buildWindow/query/segmentCount",
+        "FiveUP.UnitModular.TrackC.sourceWheelPrimes",
+        "MURHPC.NativeAPI.prefixWaveBits"
+      ],
+      "notes": [
+        "max(hi-lo+1,0)<=4096; counts clip against stored mask.",
+        "This is a native finite mask of the specified affine divisibility predicate, not automatic first-owner certification.",
+        "segment_sum is the sum of lengths supplied by the caller; do not confuse it with the counted bit total."
+      ]
+    },
+    {
+      "name": "source_prefix_card",
+      "category": "source_species",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.source_prefix_card(M, N)",
+      "summary": "Count and enumerate canonical prefix-safe physical lower sources on both endpoints.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "M",
+          "N",
+          "E",
+          "card",
+          "physical_lower",
+          "physical_upper",
+          "sources",
+          "equality_sources",
+          "canonical_surface"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.NativeAPI.prefixSources",
+        "FiveUP.UnitModular.TrackC.sourceSmallPrimeClear"
+      ],
+      "notes": [
+        "Defines H in the pilot; physical lower window 2..M; not a prime-pair count."
+      ]
+    },
+    {
+      "name": "source_species_counts",
+      "category": "source_species",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.source_species_counts(M, N)",
+      "summary": "Partition canonical lower-source population by exact ES12A arithmetic species.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "M",
+          "N",
+          "H",
+          "L",
+          "composite",
+          "mixed_semiprime",
+          "prime_square",
+          "counts",
+          "equality_sources",
+          "canonical_surface",
+          "external_es12c_imported"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.NativeAPI.speciesSources",
+        "FiveUP.TrackF.ExactSpecies.NamedSpeciesOf"
+      ],
+      "notes": [
+        "L is prime lower-source count within H; counts contains all nine named species.",
+        "external_es12c_imported=false; this does not import standalone ES12C results."
+      ]
+    },
+    {
+      "name": "trackc_stage_cost",
+      "category": "trackc",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.trackc_stage_cost(M, N, r, *, D=None, S=())",
+      "summary": "Native factor-capped Track C stage cost and owner diagnostics.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3",
+          "r": "nonnegative integer / Python int; 2..8192"
+        },
+        "optional": {
+          "D": "nonnegative integer / Python int; default N; 0<=D<=N",
+          "S": "list or tuple of up to 128 naturals each <=4096; default empty"
+        }
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "r",
+          "physical_lower",
+          "physical_upper",
+          "physical_count",
+          "in_owner_support",
+          "resonant",
+          "raw",
+          "excluded",
+          "retained",
+          "raw_capped",
+          "cost",
+          "effective_credit",
+          "actual_owner",
+          "retained_multipliers",
+          "equality_multipliers"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "FiveUP.UnitModular.TrackC.factorCappedStageCost",
+        "MURHPC.NativeAPI.stageCost (proved equal to canonical)",
+        "MURHPC.NativeAPI.spectrumCount"
+      ],
+      "notes": [
+        "S is de-duplicated as a finite set; r need not be in the owner support; check in_owner_support.",
+        "Cost includes resonance capping: cost need not equal len(retained_multipliers).",
+        "effective_credit=raw_capped-cost; actual_owner follows GPF owner convention."
+      ]
+    },
+    {
+      "name": "trackc_capacity",
+      "category": "trackc",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.trackc_capacity(M, N, *, D=None, S=())",
+      "summary": "Native summed factor-capped capacity over canonical GPF stage support.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3"
+        },
+        "optional": {
+          "D": "nonnegative integer / Python int; default N; 0<=D<=N",
+          "S": "list or tuple of up to 128 naturals each <=4096; default empty"
+        }
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "M",
+          "N",
+          "D",
+          "S",
+          "capacity",
+          "stages",
+          "canonical_surface",
+          "owner_convention",
+          "strict_capacity_proved"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "FiveUP.UnitModular.TrackC.factorCappedCapacity",
+        "MURHPC.NativeAPI.capacity (proved equal to canonical)"
+      ],
+      "notes": [
+        "stages contains stage-cost objects; owner_convention=GPF.",
+        "strict_capacity_proved=false; capacity need not equal counts of composite complements or retained multipliers."
+      ]
+    },
+    {
+      "name": "signed_owner_spectrum",
+      "category": "trackc",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.signed_owner_spectrum(M, N, M_next, N_next)",
+      "summary": "Native signed GPF owner-spectrum changes between two targets.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3",
+          "M_next": "nonnegative integer / Python int; 3..4096",
+          "N_next": "nonnegative integer / Python int; 2..1024; requires 2*M_next < (N_next+1)^3"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "M",
+          "N",
+          "M_next",
+          "N_next",
+          "rise",
+          "fall",
+          "distance",
+          "net",
+          "stages",
+          "owner_convention",
+          "canonical_surface"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "FiveUP.UnitModular.TrackC.ownerSpectrumCount/Rise/Fall",
+        "MURHPC.NativeAPI.spectrumRise/spectrumFall"
+      ],
+      "notes": [
+        "Stages range over the union of old and next GPF stage supports.",
+        "net=rise-fall and distance=rise+fall; stage deltas are signed."
+      ]
+    },
+    {
+      "name": "arithmetic_signature",
+      "category": "source_species",
+      "introduced_in": "0.2.0",
+      "python_method": "NativeLeanHPC.arithmetic_signature(n)",
+      "summary": "Native prime support and exponent profile with ES12A named arithmetic species.",
+      "arguments": {
+        "required": {
+          "n": "nonnegative integer / Python int; 0..8192"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "n",
+          "omega",
+          "big_omega",
+          "species",
+          "exponent_profile",
+          "primeex_available"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "FiveUP.TrackF.ExactSpecies.omega5UP/bigOmega5UP",
+        "nativePrimeSupport/nativeExponentValue",
+        "NamedSpeciesOf"
+      ],
+      "notes": [
+        "exponent_profile rows carry prime and exponent.",
+        "primeex_available=false: not the full proposed PrimeEX signature."
+      ]
+    },
+    {
+      "name": "inverse_phase",
+      "category": "wave_shear",
+      "introduced_in": "0.3.0",
+      "python_method": "NativeLeanHPC.inverse_phase(q, j, Gamma, W, a, rho, u, v)",
+      "summary": "Native inverse phase and inverse quotient from an explicit Bézout certificate.",
+      "arguments": {
+        "required": {
+          "q": "signed decimal integer / Python int; positive modulus",
+          "j": "signed decimal integer / Python int",
+          "Gamma": "signed decimal integer / Python int",
+          "W": "signed decimal integer / Python int",
+          "a": "signed decimal integer / Python int",
+          "rho": "signed decimal integer / Python int; 0<=rho<q",
+          "u": "signed decimal integer / Python int",
+          "v": "signed decimal integer / Python int"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "q",
+          "rho",
+          "u",
+          "v",
+          "bezout_identity",
+          "phase",
+          "inverse_quotient",
+          "coordinate",
+          "phase_is_canonical",
+          "reconstruction_verified",
+          "canonical_surface"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.ShearWave.inversePhase/inverseQuotient",
+        "MURHPC.ShearWave.coordinate"
+      ],
+      "notes": [
+        "Requires W*u+q*v=1; callers supply u,v, the service does not search for a certificate.",
+        "If gcd(W,q) != 1 an identity of 1 does not exist; use bounded wave_fiber.",
+        "coordinate is native value, quotient, residual, phase t."
+      ]
+    },
+    {
+      "name": "primeex_qr_projection",
+      "category": "modular",
+      "introduced_in": "0.3.0",
+      "python_method": "NativeLeanHPC.primeex_qr_projection(n, d)",
+      "summary": "Native two-stage quotient/remainder projection of n using the same modulus d.",
+      "arguments": {
+        "required": {
+          "n": "nonnegative integer / Python int",
+          "d": "nonnegative integer / Python int; >0"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "n",
+          "modulus",
+          "Q",
+          "r",
+          "eQ",
+          "er",
+          "er_zero",
+          "decoded",
+          "primeex_full_available",
+          "canonical_surface"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "FiveUP.UnitModular.qrEncode/qrDecode applied twice"
+      ],
+      "notes": [
+        "(Q,r)=qrEncode(n,d); (eQ,er)=qrEncode(Q,d).",
+        "er_zero means d divides Q; eQ is not automatically a verified prime-exponent depth.",
+        "primeex_full_available=false; this is not a complete PrimeEX prime-power certification."
+      ]
+    },
+    {
+      "name": "semiprime_witness",
+      "category": "witness",
+      "introduced_in": "0.3.0",
+      "python_method": "NativeLeanHPC.semiprime_witness(M, N, p)",
+      "summary": "Expose a native semiprime factorization witness for the physical reflected complement 2*M-p.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3",
+          "p": "nonnegative integer / Python int; 2<=p<=M"
+        },
+        "optional": {}
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "M",
+          "N",
+          "p",
+          "E",
+          "complement",
+          "q",
+          "r",
+          "lower_source_prime",
+          "in_source_prefix",
+          "q_prime",
+          "r_prime",
+          "ordered_factors",
+          "factorization_exact",
+          "semiprime",
+          "square_case",
+          "above_prefix_cutoff",
+          "fresh_tail_membership_checked",
+          "ownership_checked",
+          "canonical_surface"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "Lean Nat.minFac",
+        "Lean Nat.Prime",
+        "MURHPC.NativeAPI.prefixSources"
+      ],
+      "notes": [
+        "semiprime means both factors q,r are prime, q<=r, and q*r=complement; diagonal prime squares count as semiprime.",
+        "fresh_tail_membership_checked=false and ownership_checked=false.",
+        "In-source-prefix is reported, not assumed; a physical lower p need not belong to H."
+      ]
+    },
+    {
+      "name": "source_pair_page",
+      "category": "source_species",
+      "introduced_in": "0.3.0",
+      "python_method": "NativeLeanHPC.source_pair_page(M, N, *, offset=0, limit=128)",
+      "summary": "Page canonical prefix-safe lower sources with reflected complement primality and ES12A named species.",
+      "arguments": {
+        "required": {
+          "M": "nonnegative integer / Python int; 3..4096",
+          "N": "nonnegative integer / Python int; 2..1024; requires 2*M < (N+1)^3"
+        },
+        "optional": {
+          "offset": "nonnegative integer / Python int; default 0; <=4096 and <= total",
+          "limit": "nonnegative integer / Python int; default 128; 1..128"
+        }
+      },
+      "returns": {
+        "python_type": "dict",
+        "fields": [
+          "M",
+          "N",
+          "E",
+          "population",
+          "total",
+          "offset",
+          "limit",
+          "rows",
+          "next_offset",
+          "canonical_surface"
+        ]
+      },
+      "canonical_lean_surfaces": [
+        "MURHPC.NativeAPI.prefixSources",
+        "FiveUP.TrackF.ExactSpecies.NamedSpeciesOf",
+        "Lean Nat.Prime"
+      ],
+      "notes": [
+        "Each row has lower,upper,lower_prime,upper_prime,lower_species,upper_species.",
+        "next_offset is null after final page.",
+        "It does not assert Goldbach success, owner multiplicity, or a relationship between capacity and pair classes."
+      ]
+    }
+  ],
+  "nested_result_shapes": {
+    "coordinate": [
+      "value",
+      "quotient",
+      "residual",
+      "t"
+    ],
+    "trackc_stage": [
+      "r",
+      "physical_lower",
+      "physical_upper",
+      "physical_count",
+      "in_owner_support",
+      "resonant",
+      "raw",
+      "excluded",
+      "retained",
+      "raw_capped",
+      "cost",
+      "effective_credit",
+      "actual_owner",
+      "retained_multipliers",
+      "equality_multipliers"
+    ],
+    "source_species_counts.counts": [
+      "below_two",
+      "prime",
+      "mixed_semiprime",
+      "prime_square",
+      "three_factor_squarefree",
+      "squarelike_three",
+      "prime_cube",
+      "higher_squarefree_complex",
+      "higher_repeated_prime_complex"
+    ],
+    "arithmetic_signature.exponent_profile_row": [
+      "prime",
+      "exponent"
+    ],
+    "signed_owner_spectrum.stage": [
+      "r",
+      "old",
+      "next",
+      "delta",
+      "rise",
+      "fall",
+      "old_resonant",
+      "next_resonant",
+      "old_in_support",
+      "next_in_support"
+    ],
+    "source_pair_page.row": [
+      "lower",
+      "upper",
+      "lower_prime",
+      "upper_prime",
+      "lower_species",
+      "upper_species"
+    ]
+  },
+  "exposed_but_not_certified": {
+    "paired_family_first_ownership": false,
+    "semiprime_fresh_tail_membership": false,
+    "semiprime_first_owner": false,
+    "primeex_full_exponent_classifier": false,
+    "trackc_strict_capacity_proof": false,
+    "standalone_ES12C_proof_import": false
+  },
+  "known_out_of_scope": [
+    "full PrimeEX taxonomy / exponent certification",
+    "canonical freshTailBlocked membership / first-owner theorem as public endpoint",
+    "optimized unbounded million-midpoint counting",
+    "unconditional Goldbach/Twin-prime proof",
+    "unsupported automatically inferred equalities such as capacity == PC + CC",
+    "network/HTTP deployment",
+    "native compiled executable backend"
+  ],
+  "test_commands": {
+    "host_reacceptance": "python3 install_native_api.py ~/Fork/FiberSpaceCombined --install --build --cpus 6",
+    "install_wheel": "python3 -m pip install --upgrade --force-reinstall --no-deps dist/murhpc_native_api-0.3.0-py3-none-any.whl",
+    "example": "python3 example_v03.py ~/Fork/FiberSpaceCombined",
+    "smoke": "python3 smoke_native.py ~/Fork/FiberSpaceCombined",
+    "api_health": "python3 -c \"from murhpc_native_api import NativeLeanHPC; print(NativeLeanHPC)\""
+  },
+  "deployment": {
+    "archive": "MURHPC_Native_Testing_API_v0_3_0.zip",
+    "project_receipt": "~/Fork/FiberSpaceCombined/MURHPCNativeAPIReceipt.json",
+    "build_log_example": "~/Downloads/MURHPC_Native_Testing_API_v0_3_0/build-results/20261009T084626Z",
+    "additive_sources": [
+      "API/Lean/MURHPCNativeAPIArithmetic.lean",
+      "API/Lean/MURHPCNativeAPIService.lean",
+      "Verification/API/MURHPCNativeAPIAudit.lean"
+    ],
+    "existing_API_preserved": true,
+    "Lake_configuration_preserved": true,
+    "rollback_script": "rollback_native_api.py",
+    "upgrade_backup_directory": "upgrade-backups/<timestamp>"
+  },
+  "exceptions": {
+    "LeanAPIError": "invalid op or rejected input at Lean service",
+    "ProtocolError": "unexpected protocol/version/request ID/type or malformed response",
+    "BackendError": "missing/modified receipt/fingerprints, process startup, timeout, RSS cap or interpreter failure",
+    "TypeError": "non-Python-int input or nonbool odd_only",
+    "ValueError": "local limits, invalid timeout, oversized request frame"
+  },
+  "examples": {
+    "python_basic": "from murhpc_native_api import NativeLeanHPC\nwith NativeLeanHPC(\"~/Fork/FiberSpaceCombined\",timeout=300) as api:\n    health=api.health()\n    assert health[\"version\"]==\"0.3.0\"\n    print(api.source_prefix_card(25,3)[\"card\"])\n    print(api.source_species_counts(25,3)[\"L\"])\n    print(api.trackc_capacity(25,3)[\"capacity\"])",
+    "python_new_operations": "from murhpc_native_api import NativeLeanHPC\nwith NativeLeanHPC(\"~/Fork/FiberSpaceCombined\",timeout=300) as api:\n    print(api.inverse_phase(5,0,2,2,3,0,3,-1))\n    print(api.primeex_qr_projection(36,3))\n    print(api.semiprime_witness(42,4,35))\n    print(api.source_pair_page(42,4,offset=0,limit=3))",
+    "pagination": "with NativeLeanHPC(\"~/Fork/FiberSpaceCombined\") as api:\n    offset=0\n    while True:\n        page=api.source_pair_page(42,4,offset=offset,limit=128)\n        for row in page[\"rows\"]: print(row)\n        if page[\"next_offset\"] is None: break\n        offset=page[\"next_offset\"]",
+    "observed_v030_results": {
+      "inverse_phase": {
+        "q": 5,
+        "rho": 0,
+        "u": 3,
+        "v": -1,
+        "bezout_identity": 1,
+        "phase": 1,
+        "inverse_quotient": 1,
+        "coordinate": {
+          "value": 5,
+          "quotient": 1,
+          "residual": 0,
+          "t": 1
+        },
+        "phase_is_canonical": true,
+        "reconstruction_verified": true,
+        "canonical_surface": "MURHPC.ShearWave.inversePhase/inverseQuotient"
+      },
+      "primeex_qr_projection": {
+        "n": 36,
+        "modulus": 3,
+        "Q": 12,
+        "r": 0,
+        "eQ": 4,
+        "er": 0,
+        "er_zero": true,
+        "decoded": 36,
+        "primeex_full_available": false,
+        "canonical_surface": "FiveUP.UnitModular.qrEncode/qrDecode applied twice"
+      },
+      "semiprime_witness": {
+        "M": 42,
+        "N": 4,
+        "p": 35,
+        "E": 84,
+        "complement": 49,
+        "q": 7,
+        "r": 7,
+        "lower_source_prime": false,
+        "in_source_prefix": true,
+        "q_prime": true,
+        "r_prime": true,
+        "ordered_factors": true,
+        "factorization_exact": true,
+        "semiprime": true,
+        "square_case": true,
+        "above_prefix_cutoff": true,
+        "fresh_tail_membership_checked": false,
+        "ownership_checked": false,
+        "canonical_surface": "Lean Nat.minFac / Nat.Prime on physical reflected complement; freshTailBlocked untested"
+      },
+      "source_pair_page": {
+        "M": 42,
+        "N": 4,
+        "E": 84,
+        "population": "TrackC.sourceSmallPrimeClear on both endpoints",
+        "offset": 0,
+        "limit": 3,
+        "total": 13,
+        "next_offset": 3,
+        "rows": [
+          {
+            "lower": 5,
+            "upper": 79,
+            "lower_prime": true,
+            "upper_prime": true,
+            "lower_species": [
+              "prime"
+            ],
+            "upper_species": [
+              "prime"
+            ]
+          },
+          {
+            "lower": 7,
+            "upper": 77,
+            "lower_prime": true,
+            "upper_prime": false,
+            "lower_species": [
+              "prime"
+            ],
+            "upper_species": [
+              "mixed_semiprime"
+            ]
+          },
+          {
+            "lower": 11,
+            "upper": 73,
+            "lower_prime": true,
+            "upper_prime": true,
+            "lower_species": [
+              "prime"
+            ],
+            "upper_species": [
+              "prime"
+            ]
+          }
+        ],
+        "canonical_surface": "MURHPC.NativeAPI.prefixSources / TrackF.ES12A.NamedSpeciesOf"
+      }
+    }
+  }
+}

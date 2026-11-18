@@ -1,0 +1,42 @@
+{
+  "revision": "R016",
+  "parent": "R015",
+  "parent_sha256": "a754d8f7429f22b53817574445dff06a2bdfe8102249bdb5b665f5dfc20fc4b4",
+  "registry_sha256": "85b44b842c585ff2be147df1f3d1eef62bc43e347562f11bc4ff6fc0274f07dc",
+  "inherited_theorems_unchanged": 419,
+  "new_theorem_ids": [
+    "GBC-R016-0001",
+    "GBC-R016-0002",
+    "GBC-R016-0003",
+    "GBC-R016-0004",
+    "GBC-R016-0005",
+    "GBC-R016-0006",
+    "GBC-R016-0007",
+    "GBC-R016-0008",
+    "GBC-R016-0009",
+    "GBC-R016-0010",
+    "GBC-R016-0011",
+    "GBC-R016-0012",
+    "GBC-R016-0013",
+    "GBC-R016-0014",
+    "GBC-R016-0015",
+    "GBC-R016-0016",
+    "GBC-R016-0017",
+    "GBC-R016-0018",
+    "GBC-R016-0019",
+    "GBC-R016-0020",
+    "GBC-R016-0021",
+    "GBC-R016-0022",
+    "GBC-R016-0023",
+    "GBC-R016-0024"
+  ],
+  "new_sources": [
+    "R016-PRIMARY",
+    "R016-INDEPENDENT",
+    "R016-ANALYTIC"
+  ],
+  "total_theorems": 443,
+  "total_sources": 81,
+  "lean_compiled": false,
+  "universal_margin_proved": false
+}

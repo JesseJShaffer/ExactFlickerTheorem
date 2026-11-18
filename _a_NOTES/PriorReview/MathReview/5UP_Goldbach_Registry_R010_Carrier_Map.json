@@ -1,0 +1,14 @@
+{
+  "revision": "R010",
+  "R009_residual": "R=T_b\\(L_done union U_done)",
+  "tail_owner": "separate side-tagged prime divisor p with proper endpoint guard, actual clipped A_i subset R",
+  "run": "maximal physical odd-lattice x=a+2j blocks of R",
+  "single_wave": "q=floor(n/p),r=n%p, raw H=q+[i0<r], proper selfprime correction",
+  "pair_wave": "distinct p,q local modular inverse period p*q; same p resonance iff p|E; proper selfprime correction",
+  "matching": "disjoint label pairs; sum clipped pair intersections",
+  "bound": "B10=|R|-sum|A_i|+sum_matching|A_i cap A_j| <= actual witness count",
+  "KR_H1": "shifted residue count related by odd-index affine map, not yet proved native",
+  "KR_H2": "sliding owner first weighted pair ledger, NOT definitional equality to R010 matching",
+  "V71_C12_C13": "cutoff/owner/phase/TailClear and host receipt guards remain open",
+  "universal_positive": "OPEN"
+}

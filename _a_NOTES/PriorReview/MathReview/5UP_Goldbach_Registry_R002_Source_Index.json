@@ -1,0 +1,237 @@
+{
+  "revision": "R002",
+  "immutable_parent_hash": "2f4f8bc4ea6b1850dd17658515d1884ea6b0219372ae442309ffa02663512926",
+  "current_hash": "57a69f71a2d70fc267f165db0e543776f682d3ccfcd16b79bee0f64cff872eed",
+  "source_count": 27,
+  "new_sources": [
+    {
+      "id": "WV-GRID",
+      "title": "Original full modular signature grid and diagonal research",
+      "drive_id": "1uFCECMKUBsKd4HrixwNu6ZTWb7IX6C-6",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/1uFCECMKUBsKd4HrixwNu6ZTWb7IX6C-6/view",
+      "evidence_boundary": "source-derived mathematical geometry, not host proof"
+    },
+    {
+      "id": "WV-PREFIX",
+      "title": "PrefixSet/Bitmap/WaveSet/MUR geometry checkpoint",
+      "drive_id": "17rrBI3SIoow-gigGMAyd8fI91L7gEfVP",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/17rrBI3SIoow-gigGMAyd8fI91L7gEfVP/view",
+      "evidence_boundary": "source-derived exact identities and research hypotheses"
+    },
+    {
+      "id": "WV-STEP1",
+      "title": "V3 Step 1 prefix-conditioned Wave specification",
+      "drive_id": "1AHt-8rBOcj7hQeWZy9KiUftdIS_UbBl3",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/1AHt-8rBOcj7hQeWZy9KiUftdIS_UbBl3/view",
+      "evidence_boundary": "arithmetic specification, no new host replay"
+    },
+    {
+      "id": "WV-REFLECT",
+      "title": "Reflected Prefix/Wave MUR physical windows",
+      "drive_id": "11JmsjmehdIHwGHBrwBXJIrB2tGPJEHMF",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/11JmsjmehdIHwGHBrwBXJIrB2tGPJEHMF/view",
+      "evidence_boundary": "source-defined reflected intervals and transport"
+    },
+    {
+      "id": "KR-D1",
+      "title": "KernelReview S02-08D1 Goldbach/Surplus correction finite",
+      "drive_id": "1FHuoj-Wy-NkrnAeO-kYTS6Yj8_Oma0hl",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/1FHuoj-Wy-NkrnAeO-kYTS6Yj8_Oma0hl/view",
+      "evidence_boundary": "six source paths static byte audit; no new Lean compile"
+    },
+    {
+      "id": "KR-D1-LEDGER",
+      "title": "KernelReview S02-08D1 source registry",
+      "drive_id": "1cpywYlsK0T82d2tXRvc_BxMAGSqFBYlI",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/1cpywYlsK0T82d2tXRvc_BxMAGSqFBYlI/view",
+      "evidence_boundary": "source registry audit; no new Lean compile"
+    },
+    {
+      "id": "WV-FMS-DRAFT",
+      "title": "Native grid/Wave rebase staged Lean draft",
+      "drive_id": "1E1ZORdispkpCnzo84vDnaLlcvOhj4ZYj",
+      "kind": "primary_math_or_kernelreview",
+      "url": "https://drive.google.com/file/d/1E1ZORdispkpCnzo84vDnaLlcvOhj4ZYj/view",
+      "evidence_boundary": "staged uncompiled; interface proposal only"
+    }
+  ],
+  "latest_kernelreview": {
+    "snapshot": "S02-08D1",
+    "source_url": "https://drive.google.com/file/d/1FHuoj-Wy-NkrnAeO-kYTS6Yj8_Oma0hl/view",
+    "latest_path_reviewed": "TrackA/Goldbach_and_Surplus six alpha files through FiniteCertificates.lean",
+    "coverage": "226/541 carried-forward source paths; 69/145 TrackA; Goldbach_and_Surplus 6/16",
+    "evidence_boundary": "V67/V69/V70 SHA256 source-byte static review only; no fresh Lean compile or axiom replay; C10 separately host-accepted staged",
+    "active_phase": "OPERATIONS",
+    "next_kernel_review": "S02-08D2 planned (Goldbach.lean onward)",
+    "observed_from": "Live KernelReview folder at R002 preflight"
+  },
+  "existing_sources": [
+    {
+      "drive_id": "1uv9PGj1o3HA7FwWgJkyDXvic9LBtCQaW",
+      "evidence_boundary": "derived secondary archive",
+      "id": "PR-SYN1",
+      "kind": "arith_synthesis",
+      "title": "ProjectReview 001–025 synthesis",
+      "url": "https://drive.google.com/file/d/1uv9PGj1o3HA7FwWgJkyDXvic9LBtCQaW/view"
+    },
+    {
+      "drive_id": "1q630km_3eKWgOdLLPq7Ks2Q--TPCt-jk",
+      "evidence_boundary": "derived secondary archive",
+      "id": "PR-SYN2",
+      "kind": "arith_synthesis",
+      "title": "ProjectReview 026–050 synthesis",
+      "url": "https://drive.google.com/file/d/1q630km_3eKWgOdLLPq7Ks2Q--TPCt-jk/view"
+    },
+    {
+      "drive_id": "1FZnlYfT40IpZA_D0s7ic6yEmh3JDZ6s0",
+      "evidence_boundary": "derived secondary archive",
+      "id": "PR-SYN3",
+      "kind": "arith_synthesis",
+      "title": "ProjectReview 051–075 synthesis",
+      "url": "https://drive.google.com/file/d/1FZnlYfT40IpZA_D0s7ic6yEmh3JDZ6s0/view"
+    },
+    {
+      "drive_id": "14AzyTvzc7TYjAKgoMewCIp_b7t3HsqqO",
+      "evidence_boundary": "read-only historical source text",
+      "id": "PR-V69",
+      "kind": "mathematics_and_lean_handoff",
+      "title": "ProjectReview V69 final closure review",
+      "url": "https://drive.google.com/file/d/14AzyTvzc7TYjAKgoMewCIp_b7t3HsqqO/view"
+    },
+    {
+      "drive_id": "1WGY2bqAdIWefFlfb2DcF8HmnHZc9bS3X",
+      "evidence_boundary": "finite arithmetic and universal identities",
+      "id": "PR-B111",
+      "kind": "theorem_register",
+      "title": "ProjectReview B111 physical edge census",
+      "url": "https://drive.google.com/file/d/1WGY2bqAdIWefFlfb2DcF8HmnHZc9bS3X/view"
+    },
+    {
+      "drive_id": "1FEjb_WXk7CKcFrwKPSRZq5LeIW-2H5am",
+      "evidence_boundary": "not host-compiled",
+      "id": "PR-B118",
+      "kind": "theorem_register",
+      "title": "ProjectReview B118 theorem register",
+      "url": "https://drive.google.com/file/d/1FEjb_WXk7CKcFrwKPSRZq5LeIW-2H5am/view"
+    },
+    {
+      "drive_id": "1YycNvJuvOrugOM6DexLMGDfuqRQ04HVK",
+      "evidence_boundary": "uncompiled draft",
+      "id": "PR-REBASE",
+      "kind": "architecture",
+      "title": "Native Grid/Wave rebase checkpoint",
+      "url": "https://drive.google.com/file/d/1YycNvJuvOrugOM6DexLMGDfuqRQ04HVK/view"
+    },
+    {
+      "drive_id": "14mYOZCSoPLVFsV_CaBtsrxP-Zijm_RAa",
+      "evidence_boundary": "snapshot Oct 13 only",
+      "id": "PR-INVENTORY",
+      "kind": "custody",
+      "title": "LedgerLog original 467-source inventory",
+      "url": "https://drive.google.com/file/d/14mYOZCSoPLVFsV_CaBtsrxP-Zijm_RAa/view"
+    },
+    {
+      "drive_id": "1wpaLnqpvo8wwVBT2dly78hV0eYUgC3iV",
+      "evidence_boundary": "43 additional source IDs",
+      "id": "PR-INTAKE",
+      "kind": "custody",
+      "title": "LedgerLog post-manifest additional-source intake",
+      "url": "https://drive.google.com/file/d/1wpaLnqpvo8wwVBT2dly78hV0eYUgC3iV/view"
+    },
+    {
+      "drive_id": "1p7bR-4iq4tKMSgtrstDP2SqboBkMQ66J",
+      "evidence_boundary": "94 curated source occurrences",
+      "id": "PR-LL2",
+      "kind": "custody",
+      "title": "LedgerLog2 missed-source audit",
+      "url": "https://drive.google.com/file/d/1p7bR-4iq4tKMSgtrstDP2SqboBkMQ66J/view"
+    },
+    {
+      "drive_id": "1IBsZh6yS82AeobKu3l0lMlX-Swd6AFax",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C1",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C1 exact prefix and flicker",
+      "url": "https://drive.google.com/file/d/1IBsZh6yS82AeobKu3l0lMlX-Swd6AFax/view"
+    },
+    {
+      "drive_id": "1XKTjQwMN0-NqXJoTJpF6_AXo7unONAGV",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C4",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C4 physical capacity closure",
+      "url": "https://drive.google.com/file/d/1XKTjQwMN0-NqXJoTJpF6_AXo7unONAGV/view"
+    },
+    {
+      "drive_id": "1wdgoCSX2BcMKqxVWauwn1nVABAyyRrBx",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C5",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C5 primorial population and transfer",
+      "url": "https://drive.google.com/file/d/1wdgoCSX2BcMKqxVWauwn1nVABAyyRrBx/view"
+    },
+    {
+      "drive_id": "1W5uz0uWsD7IdfFobNvUQ4IL4A81avvUl",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C6",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C6 primorial signatures/species",
+      "url": "https://drive.google.com/file/d/1W5uz0uWsD7IdfFobNvUQ4IL4A81avvUl/view"
+    },
+    {
+      "drive_id": "1OF5INYOPIXzfVMUJrKQ8mtyTe0-720Rh",
+      "evidence_boundary": "source-byte-audited; no new Lean compilation",
+      "id": "KR-C7",
+      "kind": "static_kernel_review",
+      "title": "KernelReview S02-08C7 restricted frame and signed advance",
+      "url": "https://drive.google.com/file/d/1OF5INYOPIXzfVMUJrKQ8mtyTe0-720Rh/view"
+    },
+    {
+      "drive_id": "1_o0Xu2Cz_qEeAG7J_OEHpdczjXkLowa2",
+      "evidence_boundary": "original report says awaiting host, later C10 parent establishes C9 accepted",
+      "id": "V71-C9",
+      "kind": "staged_lean",
+      "title": "V71 C9 even-target countercase source handoff",
+      "url": "https://drive.google.com/file/d/1_o0Xu2Cz_qEeAG7J_OEHpdczjXkLowa2/view"
+    },
+    {
+      "drive_id": "1oJdAbjIMPkRcTCnuljQRynEDUfh-Ded6",
+      "evidence_boundary": "C10 isolated host accepted 168 core 4 consumer, not installed",
+      "id": "V71-C10",
+      "kind": "host_acceptance",
+      "title": "V71 C10 host acceptance and C11 plan",
+      "url": "https://drive.google.com/file/d/1oJdAbjIMPkRcTCnuljQRynEDUfh-Ded6/view"
+    },
+    {
+      "drive_id": "1UilCCiqmJx_RbFDhhMs7P8JDO3dvMuG7",
+      "evidence_boundary": "arithmetic source definition",
+      "id": "WV-REF",
+      "kind": "native_architecture",
+      "title": "Full Modular Wave reference",
+      "url": "https://drive.google.com/file/d/1UilCCiqmJx_RbFDhhMs7P8JDO3dvMuG7/view"
+    },
+    {
+      "drive_id": "12oSnec2mkpJekEZb2GyQcB-fQ26Tr0iE",
+      "evidence_boundary": "exact identities with conditional closure",
+      "id": "WV-FLICKER",
+      "kind": "native_architecture",
+      "title": "Exact segment Flicker formulation",
+      "url": "https://drive.google.com/file/d/12oSnec2mkpJekEZb2GyQcB-fQ26Tr0iE/view"
+    },
+    {
+      "drive_id": "1JtrdNvlW3-qq96z0au57utJpiQBHzDJp",
+      "evidence_boundary": "finite next-prime cycle acceptance distinct from Lean",
+      "id": "WV-NEXTPRIME",
+      "kind": "native_architecture",
+      "title": "Next-prime cycle and multi-prime return",
+      "url": "https://drive.google.com/file/d/1JtrdNvlW3-qq96z0au57utJpiQBHzDJp/view"
+    }
+  ],
+  "citations_policy": "Each theorem sources refers to source id; new review observations do not retroactively alter source-proven theorem status."
+}

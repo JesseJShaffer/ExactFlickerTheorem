@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "canonical_parent_sha256": "38949dcca4b4668b34cdfd06a191c6d3773970ecdc98ede95972842c72e8e3e7",
+  "registry_sha256": "61912d65e98b817b3300ac2544c722f2dcb58446ec571be75b1d33061460ac22",
+  "total_theorems": 522,
+  "inherited_theorems_unchanged": 496,
+  "total_sources": 98,
+  "inherited_sources_unchanged": 92,
+  "dependency_links": 1149,
+  "ancestry": [
+    {
+      "revision": "R001",
+      "sha256": "2f4f8bc4ea6b1850dd17658515d1884ea6b0219372ae442309ffa02663512926",
+      "theorems": 20,
+      "sources": 20
+    },
+    {
+      "revision": "R002",
+      "sha256": "57a69f71a2d70fc267f165db0e543776f682d3ccfcd16b79bee0f64cff872eed",
+      "theorems": 55,
+      "sources": 27
+    },
+    {
+      "revision": "R003",
+      "sha256": "5c419bbaaa2afe4b1378db25cb06b15b51484c55cc5eb5cd6d8fc3d90e465567",
+      "theorems": 89,
+      "sources": 30
+    },
+    {
+      "revision": "R004",
+      "sha256": "b81ed84bffd9e81fac4a64066eb510816b5763310eb53910afb4a41d0d04151f",
+      "theorems": 120,
+      "sources": 33
+    },
+    {
+      "revision": "R005",
+      "sha256": "a0959d48da0a030ae7b6a67e77c8d0bcf5d2da3da922ee52ef7ba4ff6bc74a45",
+      "theorems": 141,
+      "sources": 40
+    },
+    {
+      "revision": "R006",
+      "sha256": "2f590628373223e6c51d3df7510e2e7a19f4462ac5fa9574e9df34c4b0dcea5d",
+      "theorems": 173,
+      "sources": 48
+    },
+    {
+      "revision": "R007",
+      "sha256": "23c12ee22bb24c933f6e9702b93892e372b1fd5191e98d8deafdd9c35a845cc6",
+      "theorems": 202,
+      "sources": 52
+    },
+    {
+      "revision": "R008",
+      "sha256": "782ccb675dacebc8064e2dc21bf0753bbfafd4fb862f429bac9c61781d4b884d",
+      "theorems": 237,
+      "sources": 55
+    },
+    {
+      "revision": "R009",
+      "sha256": "e46d840c65fe8d1793a906689cf83d104ef236720094ab0617a07b7ab4fbb6c5",
+      "theorems": 265,
+      "sources": 57
+    },
+    {
+      "revision": "R010",
+      "sha256": "97e5554c3fc3053fded643006cc922b73113d369aaf4452281b59ab8d9bacfc9",
+      "theorems": 291,
+      "sources": 63
+    },
+    {
+      "revision": "R011",
+      "sha256": "9a13ba330493262d06000f5840bdcd696e1f4b8d24169511738d9ee780d8250f",
+      "theorems": 315,
+      "sources": 65
+    },
+    {
+      "revision": "R012",
+      "sha256": "9cb844a815a402d5977f666042507ba8eb617c68fd7c5ff37626a17369eec109",
+      "theorems": 339,
+      "sources": 70
+    },
+    {
+      "revision": "R013",
+      "sha256": "9253ff277be1869738cd05e1da7e8c8316481341e582f7c54bebcfdee0012383",
+      "theorems": 366,
+      "sources": 72
+    },
+    {
+      "revision": "R014",
+      "sha256": "cc2f16347f698f58a9d3c19276262a008fdbe5f7f7a941cce4b637b555657d81",
+      "theorems": 395,
+      "sources": 75
+    },
+    {
+      "revision": "R015",
+      "sha256": "a754d8f7429f22b53817574445dff06a2bdfe8102249bdb5b665f5dfc20fc4b4",
+      "theorems": 419,
+      "sources": 78
+    },
+    {
+      "revision": "R016",
+      "sha256": "85b44b842c585ff2be147df1f3d1eef62bc43e347562f11bc4ff6fc0274f07dc",
+      "theorems": 443,
+      "sources": 81
+    },
+    {
+      "revision": "R017",
+      "sha256": "5c979d346e4dce94c8c4aa02e43bd582576d8904408cfefe39e3b2fa10d666cd",
+      "theorems": 467,
+      "sources": 86
+    },
+    {
+      "revision": "R018",
+      "sha256": "38949dcca4b4668b34cdfd06a191c6d3773970ecdc98ede95972842c72e8e3e7",
+      "theorems": 496,
+      "sources": 92
+    },
+    {
+      "revision": "R019",
+      "sha256": "61912d65e98b817b3300ac2544c722f2dcb58446ec571be75b1d33061460ac22",
+      "theorems": 522,
+      "sources": 98
+    }
+  ],
+  "negative_checks": [
+    "historical_theorem",
+    "historical_source",
+    "duplicate_theorem",
+    "duplicate_source",
+    "missing_dependency",
+    "missing_source"
+  ]
+}

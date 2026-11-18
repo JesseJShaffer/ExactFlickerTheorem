@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "method": "Independent SPF physical endpoint traversal; no primary module imports",
+  "even_targets_checked": 605,
+  "all_even_6_to_1200": true,
+  "additional_large_targets": 7,
+  "physical_proper_base_rows": 73358,
+  "diagonal_midpoints": 108,
+  "examples": [
+    {
+      "E": 6,
+      "z": 2,
+      "source": 1,
+      "upper_cap": 0,
+      "margin": 1,
+      "PP": 1,
+      "PS": 0,
+      "SP": 0,
+      "SS": 0
+    },
+    {
+      "E": 8,
+      "z": 2,
+      "source": 1,
+      "upper_cap": 0,
+      "margin": 1,
+      "PP": 1,
+      "PS": 0,
+      "SP": 0,
+      "SS": 0
+    },
+    {
+      "E": 12,
+      "z": 2,
+      "source": 2,
+      "upper_cap": 1,
+      "margin": 1,
+      "PP": 1,
+      "PS": 1,
+      "SP": 0,
+      "SS": 0
+    },
+    {
+      "E": 500,
+      "z": 7,
+      "source": 20,
+      "upper_cap": 8,
+      "margin": 12,
+      "PP": 13,
+      "PS": 7,
+      "SP": 3,
+      "SS": 1
+    },
+    {
+      "E": 2000,
+      "z": 12,
+      "source": 63,
+      "upper_cap": 31,
+      "margin": 32,
+      "PP": 37,
+      "PS": 26,
+      "SP": 11,
+      "SS": 5
+    },
+    {
+      "E": 10000,
+      "z": 21,
+      "source": 205,
+      "upper_cap": 95,
+      "margin": 110,
+      "PP": 127,
+      "PS": 78,
+      "SP": 40,
+      "SS": 17
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "source": 8824,
+      "upper_cap": 5030,
+      "margin": 3794,
+      "PP": 5402,
+      "PS": 3422,
+      "SP": 2411,
+      "SS": 1608
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "source": 20606,
+      "upper_cap": 11418,
+      "margin": 9188,
+      "PP": 12677,
+      "PS": 7929,
+      "SP": 5634,
+      "SS": 3489
+    }
+  ]
+}

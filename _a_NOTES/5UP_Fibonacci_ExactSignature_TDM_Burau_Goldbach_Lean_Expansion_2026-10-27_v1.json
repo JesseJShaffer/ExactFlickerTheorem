@@ -1,0 +1,655 @@
+{
+  "schema": "5up.research.handoff.fibonacci_tdm_burau.v1",
+  "title": "Fibonacci / ExactSignature / TDM / Burau / Goldbach — Mathematical and Lean Expansion",
+  "date": "2026-10-27",
+  "version": "1.0",
+  "project": "5UP-MUR-Space",
+  "baseline": "FiberSpace-Oct26_ES-RH (reviewed Google Drive source snapshot; not freshly built here)",
+  "artifact_id": "5UP_Fibonacci_ExactSignature_TDM_Burau_Goldbach_Lean_Expansion_2026-10-27_v1",
+  "provenance_policy": "SOURCE=existing files/declarations; DERIVED=shown algebraic consequence; PROPOSED=new development; BOUNDED=finite tests",
+  "custody": "Read-only research sources. No source kernel or historical Drive record modified.",
+  "files": {
+    "markdown": "5UP_Fibonacci_ExactSignature_TDM_Burau_Goldbach_Lean_Expansion_2026-10-27_v1.md",
+    "json": "5UP_Fibonacci_ExactSignature_TDM_Burau_Goldbach_Lean_Expansion_2026-10-27_v1.json"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Fibonacci Exact Species / index valuations / gap geometry (2026-10-24 v3)",
+      "url": "https://drive.google.com/file/d/19FW4Tn52YvXIB7P2DsT3knL4mivwN2ma/view",
+      "kind": "research_ledger"
+    },
+    {
+      "id": "S2",
+      "title": "Fibonacci ExactGap / PrefixWave / joint owner / Lean review (2026-10-24 v3)",
+      "url": "https://drive.google.com/file/d/1Y2Pml6uY_HlAoTok4QvgueYgEb54aLkd/view",
+      "kind": "audit"
+    },
+    {
+      "id": "S3",
+      "title": "2026-10-27 Burau and Exact Species kernel audit",
+      "url": "https://drive.google.com/file/d/1F8GaZ4M8-ZONsWjxKCuv3GVoK-V00VGE/view",
+      "kind": "source_audit"
+    },
+    {
+      "id": "S4",
+      "title": "Track A four principles: 420k / Prefix Flicker / Burau / TDM",
+      "url": "https://drive.google.com/file/d/1nhT9CYnxcylKrqS17X6x_Tu-oNjAq0BL/view",
+      "kind": "research_checkpoint"
+    },
+    {
+      "id": "S5",
+      "title": "Burau / four principles reconciliation (2026-10-27)",
+      "url": "https://drive.google.com/file/d/1PUgWl8IBJdXQBFinfkwIvbqTqkO1N9pq/view",
+      "kind": "reconciliation"
+    },
+    {
+      "id": "S6",
+      "title": "VMC Fibonacci Full-Prime independent results audit (2026-10-24)",
+      "url": "https://drive.google.com/file/d/1M-Pjiz4Z0x-ad2a87HgbShwiweqzW7vH/view",
+      "kind": "finite_audit"
+    },
+    {
+      "id": "S7",
+      "title": "2026-10-27 Track A secant / parabola / angular / OMC integration",
+      "url": "https://drive.google.com/file/d/1x2EVC5_lIhk3KP7gjqpSXrpciwASRM-H/view",
+      "kind": "source_register"
+    },
+    {
+      "id": "S8",
+      "title": "TDM / Burau-inspired Prefix-Wave-Shear / ExactSignature (2026-10-25)",
+      "url": "https://drive.google.com/file/d/1G3BcRJ5fWi874X-4YOU1z5e4NYacto-_/view",
+      "kind": "preceding_handoff"
+    }
+  ],
+  "mathematical_conventions": {
+    "F0": 0,
+    "F1": 1,
+    "index_domain": "n>=1 for v_p(F_n); F0 additive zero",
+    "native_exact_signature": "ordered ascending (p,e) for each actual prime source p in physical integer n>1",
+    "gpf_view": "reverse the native (p,e) order, do not change exponents",
+    "exact_gap_signature": "open interior gaps x_(i+1)-x_i-1 within one explicitly selected sorted physical population",
+    "goldbach": "E=2M; endpoints M-r and M+r; ensure both >1 and parity constraints",
+    "p2_handling": "Separate p=2 parity channel; odd p^e lock iff p^e divides M",
+    "goldbach_counting": "strict off-diagonal both-prefix-safe witnesses + strict off-diagonal prime-header witnesses + one diagonal iff midpoint prime; never double count diagonal",
+    "symbol_separation": {
+      "e": "prime exponent depth",
+      "Q": "quotient/carry count",
+      "h": "wave/operator displacement",
+      "z_p": "rank of apparition",
+      "z_Laurent": "formal quotient-shift marker"
+    }
+  },
+  "identities": [
+    {
+      "id": "FIB-E01",
+      "name": "fibonacci_recurrence",
+      "status": "classical_identity",
+      "statement": "F_0=0, F_1=1, F_(n+2)=F_(n+1)+F_n for n>=0",
+      "hypotheses": [
+        "n>=0"
+      ],
+      "proof": "Definition of Fibonacci numbers."
+    },
+    {
+      "id": "FIB-E02",
+      "name": "fibonacci_companion_matrix",
+      "status": "derived_identity",
+      "statement": "[[1,1],[1,0]]^n = [[F_(n+1), F_n],[F_n,F_(n-1)]] for n>=1",
+      "hypotheses": [
+        "n>=1"
+      ],
+      "proof": "Induction using F_(n+2)=F_(n+1)+F_n."
+    },
+    {
+      "id": "FIB-E03",
+      "name": "fibonacci_index_divides",
+      "status": "classical_identity",
+      "statement": "a|b and a>=1 implies F_a|F_b",
+      "hypotheses": [
+        "1<=a",
+        "a|b"
+      ],
+      "proof": "Standard addition identity F_(u+v)=F_(u-1)F_v+F_u F_(v+1), or matrix-divisibility formulation."
+    },
+    {
+      "id": "FIB-E04",
+      "name": "fibonacci_source2_valuation",
+      "status": "classical_identity",
+      "statement": "v_2(F_n)=0 if n=1,2,4,5 mod 6; =1 if n=3 mod 6; =3+v_2(n/6) if 6|n",
+      "hypotheses": [
+        "n>=1"
+      ],
+      "proof": "Classical Fibonacci 2-adic valuation formula; target formal proof via native valuation API."
+    },
+    {
+      "id": "FIB-E05",
+      "name": "fibonacci_source3_valuation",
+      "status": "classical_identity",
+      "statement": "v_3(F_n)=1+v_3(n) if 4|n, else 0",
+      "hypotheses": [
+        "n>=1"
+      ],
+      "proof": "z(3)=4 and v_3(F_4)=1; odd-prime lifting law."
+    },
+    {
+      "id": "FIB-E06",
+      "name": "fibonacci_source5_valuation",
+      "status": "classical_identity",
+      "statement": "v_5(F_n)=v_5(n)",
+      "hypotheses": [
+        "n>=1"
+      ],
+      "proof": "Special prime 5 valuation identity."
+    },
+    {
+      "id": "FIB-E07",
+      "name": "fibonacci_rank_of_apparition",
+      "status": "classical_identity",
+      "statement": "For prime p, z(p)=min{m>=1:p|F_m}; p|F_n iff z(p)|n",
+      "hypotheses": [
+        "p prime",
+        "n>=1"
+      ],
+      "proof": "Strong divisibility gcd(F_m,F_n)=F_gcd(m,n), with divisibility index minimality."
+    },
+    {
+      "id": "FIB-E08",
+      "name": "fibonacci_oddprime_valuation",
+      "status": "classical_identity",
+      "statement": "For odd prime p!=5, b_p=v_p(F_z); v_p(F_n)=0 if z(p)∤n, else b_p+v_p(n/z(p))",
+      "hypotheses": [
+        "p odd prime",
+        "p!=5",
+        "n>=1",
+        "z=z(p)"
+      ],
+      "proof": "Odd-prime Fibonacci valuation lifting from the first divisible term."
+    },
+    {
+      "id": "FIB-E09",
+      "name": "fibonacci_v2_6k_species",
+      "status": "source_plus_derived",
+      "statement": "n=6k, k>=1 => v_2(F_n)=3+v_2(k); expB(v_2(F_n))>=2 iff v_2(k)=1 or >=3",
+      "hypotheses": [
+        "k>=1",
+        "native expB as in CanonicalRS2C3"
+      ],
+      "proof": "Combine FIB-E04 with existing two_le_expB_iff and fib2Val6k_alt_history_iff."
+    },
+    {
+      "id": "FIB-E10",
+      "name": "fibonacci_cubic_subsequence",
+      "status": "derived_identity",
+      "statement": "a_j=F_(6+12j); a_(j+2)=322a_(j+1)-a_j; G_j=a_(j+1)-a_j-1 => G_(j+2)=322G_(j+1)-G_j+320",
+      "hypotheses": [
+        "j>=0"
+      ],
+      "proof": "Companion matrix has det -1; 12-step eigenvalue sum L_12=322 and product 1, followed by taking first differences."
+    },
+    {
+      "id": "FIB-E11",
+      "name": "fibonacci_wave_coordinates",
+      "status": "source_exact_identity",
+      "statement": "A=N!, W=N#, Gamma=A/W; x=jA+u=jA+cW+a; open_gap=(j2-j1)A+(u2-u1)-1",
+      "hypotheses": [
+        "N>=2",
+        "W|A",
+        "0<=u<A",
+        "0<=c<Gamma",
+        "0<=a<W",
+        "x1<x2"
+      ],
+      "proof": "Euclidean division and subtraction in Int."
+    },
+    {
+      "id": "FIB-E12",
+      "name": "goldbach_reflected_primepower_phases",
+      "status": "derived_identity",
+      "statement": "p^e|(M+r) iff r=-M mod p^e; p^e|(M-r) iff r=M mod p^e; phases coincide iff p^e|2M",
+      "hypotheses": [
+        "p prime",
+        "e>=1",
+        "0<=r<=M-3",
+        "M>=3"
+      ],
+      "proof": "Linear congruences; equality of +M and -M residues iff 2M=0 mod p^e."
+    },
+    {
+      "id": "FIB-E13",
+      "name": "oddprime_fibonacci_phase_lock",
+      "status": "derived_identity",
+      "statement": "For odd p, E=2F_n: paired p^e strike phases coincide iff p^e|F_n iff v_p(F_n)>=e",
+      "hypotheses": [
+        "n>=1",
+        "p odd prime",
+        "e>=1"
+      ],
+      "proof": "Use invertibility of 2 modulo odd p^e and FIB-E12."
+    },
+    {
+      "id": "FIB-E14",
+      "name": "fibonacci_index_phase_clock",
+      "status": "derived_identity",
+      "statement": "For odd p!=5: phase lock depth e iff z(p)|n and v_p(n/z(p)) >= max(0,e-b_p), b_p=v_p(F_z)",
+      "hypotheses": [
+        "n>=1",
+        "p odd prime",
+        "p!=5",
+        "e>=1"
+      ],
+      "proof": "FIB-E08 plus inequality; note if e<=b_p, the valuation threshold is automatically met once z|n."
+    },
+    {
+      "id": "FIB-E15",
+      "name": "fibonacci_pisano_matrix_clock",
+      "status": "derived_identity",
+      "statement": "For m>=2, exists pi(m)>0 with H^pi = I (mod m), hence F_(n+pi)=F_n (mod m)",
+      "hypotheses": [
+        "m>=2",
+        "n>=0"
+      ],
+      "proof": "H has determinant -1, hence invertible modulo m; finite GL(2,Z/mZ) implies finite multiplicative order."
+    },
+    {
+      "id": "FIB-E16",
+      "name": "weighted_shear",
+      "status": "source_exact_identity",
+      "statement": "T_m(z)e_r=z^[floor((r+1)/m)]e_((r+1)mod m), T_m(z)^h(z^Q e_r)=z^(Q+floor((r+h)/m))e_((r+h)mod m)",
+      "hypotheses": [
+        "m>=1",
+        "0<=r<m",
+        "h>=0",
+        "Q integer"
+      ],
+      "proof": "Induct on h; or quotient/remainder uniqueness. Signed negative shifts use Laurent inverse."
+    },
+    {
+      "id": "FIB-E17",
+      "name": "prefix_next_prime_lift",
+      "status": "source_exact_identity",
+      "statement": "For squarefree W, q prime not dividing W, paired admissible residue x of E: exactly q-1 of its q lifts survive if q|E, else q-2; proper prime-self endpoint cases are separate",
+      "hypotheses": [
+        "q odd prime",
+        "q∤W",
+        "x and E-x prime-to-W"
+      ],
+      "proof": "CRT: q divides x at one residue and E-x at one; they coincide exactly if q|E."
+    },
+    {
+      "id": "FIB-E18",
+      "name": "zeckendorf_modular_bridge",
+      "status": "classical_plus_derived",
+      "statement": "Every M>=1 is uniquely sum of nonconsecutive Fibonacci F_i (i>=2); for all m>=1, M mod m = (sum F_i mod m) mod m",
+      "hypotheses": [
+        "M>=1",
+        "canonical Zeckendorf index set"
+      ],
+      "proof": "Zeckendorf theorem, then reduction modulo m. No valuation additivity is asserted."
+    },
+    {
+      "id": "FIB-E19",
+      "name": "mirrored_survivor_inclusion_exclusion",
+      "status": "source_exact_identity",
+      "statement": "|A\\(B_L union B_R)|=|A|-|B_L|-|B_R|+|B_L intersect B_R| for B_L,B_R subset A",
+      "hypotheses": [
+        "A finite",
+        "B_L subset A",
+        "B_R subset A"
+      ],
+      "proof": "Finite set inclusion-exclusion; project theorem in ContinuanceParabolaGapAndFibonacciBridge.lean."
+    },
+    {
+      "id": "FIB-E20",
+      "name": "fibonacci_indexed_coverage_certificate",
+      "status": "proposed_target",
+      "statement": "For all selected n with F_n>=3, W_safe_strict(2F_n)+W_prime_header_strict(2F_n)+1_[F_n prime]>0, where strict means r>0 and the two strict sets are disjoint",
+      "hypotheses": [
+        "finite channels complete to sqrt endpoint or exact LPF tail accounting",
+        "separate header/diagonal handling"
+      ],
+      "proof": "Requires new strict noncoverage bound or constructive witness on each index; not implied by periodicity or FIB-E09 alone."
+    },
+    {
+      "id": "FIB-E21",
+      "name": "all_midpoints_coverage_certificate",
+      "status": "proposed_target",
+      "statement": "For all M>=3, total Goldbach witness count at E=2M is positive",
+      "hypotheses": [
+        "native physical candidate carrier",
+        "complete disjoint obstruction accounting",
+        "small prime / diagonal branches"
+      ],
+      "proof": "Requires a uniform placement/overlap theorem beyond Zeckendorf modular reconstruction."
+    }
+  ],
+  "native_lean_snapshot": {
+    "folder": "FiberSpace-Oct26_ES-RH",
+    "review_basis": "source texts + 2026-10-27 kernel audits, without fresh lake build",
+    "sources": [
+      {
+        "source": "ESRH/ContinuanceParabolaGapAndFibonacciBridge.lean",
+        "verified_text_in_session": true,
+        "declarations": [
+          "exactGapSignature",
+          "exactGapSignature_telescoping_span",
+          "wave_coordinate_gap_displacement",
+          "two_le_expB_iff",
+          "expB_four_five_six",
+          "fib2Val6k",
+          "fib2Val6k_alt_history_iff",
+          "telescopeSurplus_reverse_eq",
+          "mirrored_goldbach_survivor_inclusion_exclusion",
+          "master_parabola_pincer_continuance_certificate"
+        ],
+        "scope": "The fib2Val6k theorem receives v2(k) as arbitrary input; no theorem here equates that input to valuation of Nat.fib (6*k). The master Goldbach certificate assumes explicit capacity/pincer hypotheses."
+      },
+      {
+        "source": "ESRH/Step36_SignedLaurentShearAndTDMChannelBraid_v1.lean",
+        "verified_text_in_session": true,
+        "declarations": [
+          "reverseModularShear",
+          "signedModularShear_compose",
+          "advanceWaveSets_full_slot_and_q_cycle_invariance",
+          "tdm_two_channel_inversion_induces_burau_crossing_and_energy_drop"
+        ],
+        "scope": "Signed QR transport and local TDM-to-Burau crossing algebra."
+      },
+      {
+        "source": "ESRH/Step38_MasterWaveOwnerTelescopeAndSpeciesGenerator_v1.lean",
+        "verified_text_in_session": true,
+        "declarations": [
+          "physical_first_owner_partition",
+          "wave_segment_species_owner_partition",
+          "same_source_subscript_merge_and_canonical_rs2c3",
+          "exactSignature_transport_owner"
+        ],
+        "scope": "Generic first-owner marked generator and same-source merge; exactSignature_transport_owner is a fixed finite benchmark, not a universal transported full canonical signature theorem."
+      },
+      {
+        "source": "ESRH/BurauBraidGapInterleaving_v1.lean",
+        "verified_text_in_session": false,
+        "declarations": [
+          "burauLocal3",
+          "burauLocal3_reconstructs_sorted_gaps_after_crossing"
+        ],
+        "scope": "Reviewed by October 27 audit; full native Exact Signature remains to be connected."
+      }
+    ],
+    "known_interface_gap": "fib2Val6k_alt_history_iff takes abstract v2k; no actual Nat.fib valuation adapter shown",
+    "legacy_omega_present_in_inspected_sources": true
+  },
+  "stage_plan": [
+    {
+      "id": "L1",
+      "candidate": "FibonacciNativeIndexAndMatrixBridge.lean",
+      "goal": "Fibonacci value/index recurrence, companion H matrix and Pisano mod-clock; supply audited Nat.fib/value recurrence connector",
+      "dependencies": [
+        "native 5UP Nat/int arithmetic",
+        "FIB-E01",
+        "FIB-E02",
+        "FIB-E15"
+      ],
+      "acceptance": "Compiled import probe, tests F_0,F_1,F_12, modular periods, axioms audited"
+    },
+    {
+      "id": "L2",
+      "candidate": "FibonacciNativePrimeEXValuations.lean",
+      "goal": "actual v_p(F_n) with native exponent values, 2/3/5 and general z(p) rank lifting",
+      "dependencies": [
+        "L1",
+        "nativeExponentValue",
+        "nativePrimeSupport",
+        "FIB-E04 through FIB-E08"
+      ],
+      "acceptance": "Proofs reference Nat.fib and native exponent API; independent samples; no new axioms"
+    },
+    {
+      "id": "L3",
+      "candidate": "FibonacciD6ExactSignatureNativeBridge.lean",
+      "goal": "actual valuation -> canonical source map -> local species + D6 flags, source-2 exponent-5 reset",
+      "dependencies": [
+        "L2",
+        "CanonicalRS2C3",
+        "ContinuanceParabolaGapAndFibonacciBridge",
+        "Step38"
+      ],
+      "acceptance": "Native exact signature reconstructs F_n; LPF/GPF reverse; D6=source-local not full classification unless complete source set"
+    },
+    {
+      "id": "L4",
+      "candidate": "FibonacciMirroredPrimePowerTDM.lean",
+      "goal": "E=2F_n: q^e phase coincidence and distinct-phase counts; anchor, odd-slot, finite truncation",
+      "dependencies": [
+        "L2",
+        "Step36",
+        "Step34 TDM",
+        "FIB-E12 through FIB-E17"
+      ],
+      "acceptance": "Exactly matches naive modular masks, locked/split conditions, prime-header handling, signed carry"
+    },
+    {
+      "id": "L5",
+      "candidate": "FibonacciLabelledBurauEventTransport.lean",
+      "goal": "physical value + checked native signature/LPF/GPF + owner + gap; crossings carry full labels; wave advance recomputes factors",
+      "dependencies": [
+        "L3",
+        "L4",
+        "BurauBraidGapInterleaving",
+        "Step38",
+        "Step29",
+        "Step42"
+      ],
+      "acceptance": "Permutation preserves labels; same gaps/different species counterexample survives; collisions unique credit"
+    },
+    {
+      "id": "L6",
+      "candidate": "FibonacciGoldbachSurvivorCertificate.lean",
+      "goal": "exact physically restricted counts and conditional noncoverage certificates for E=2F_n",
+      "dependencies": [
+        "L4",
+        "L5",
+        "mirrored_goldbach_survivor_inclusion_exclusion"
+      ],
+      "acceptance": "Real finite sets instantiate generic theorem; demonstrate strict margin or case-specific certificate; no circular witness hypothesis"
+    },
+    {
+      "id": "L7",
+      "candidate": "ZeckendorfArbitraryMidpointPhaseAdapter.lean",
+      "goal": "all M modular phase reconstruction from nonconsecutive Fibonacci index set; test whether provable occupancy bound improves",
+      "dependencies": [
+        "L1",
+        "L4",
+        "L6",
+        "FIB-E18"
+      ],
+      "acceptance": "Every M represented exactly, carries correct, theorem stated separately from Goldbach positivity"
+    }
+  ],
+  "verified_examples": {
+    "fibonacci_prime_exponent": [
+      {
+        "n": 6,
+        "F_n": 8,
+        "v2": 3,
+        "source2_state": "C-A"
+      },
+      {
+        "n": 12,
+        "F_n": 144,
+        "v2": 4,
+        "source2_state": "SQ-B"
+      },
+      {
+        "n": 18,
+        "F_n": 2584,
+        "v2": 3,
+        "source2_state": "C-A"
+      },
+      {
+        "n": 24,
+        "F_n": 46368,
+        "v2": 5,
+        "source2_state": "SQ-A/C-A; depth reset"
+      },
+      {
+        "n": 30,
+        "F_n": 832040,
+        "v2": 3,
+        "source2_state": "C-A"
+      },
+      {
+        "n": 36,
+        "F_n": 14930352,
+        "v2": 4,
+        "source2_state": "SQ-B"
+      }
+    ],
+    "source2_C_A_subsequence": {
+      "index_formula": "n_j=6+12*j",
+      "values": [
+        8,
+        2584,
+        832040,
+        267914296
+      ],
+      "open_gaps": [
+        2575,
+        829455,
+        267082255
+      ],
+      "coefficient": 322,
+      "gap_affine_constant": 320
+    },
+    "midpoint_fibonacci": {
+      "n": 8,
+      "midpoint": 21,
+      "even_target": 42,
+      "radius_window": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "locked_prime_channels": [
+        3,
+        7
+      ],
+      "split_prime_channels": [
+        5
+      ],
+      "raw_CRT_modulus": 105,
+      "raw_CRT_safe_residue_classes": 36,
+      "raw_both_safe_radii": [
+        2,
+        8,
+        10
+      ],
+      "prime_header_radii": [
+        16
+      ],
+      "prime_pairs": [
+        [
+          19,
+          23,
+          2
+        ],
+        [
+          13,
+          29,
+          8
+        ],
+        [
+          11,
+          31,
+          10
+        ],
+        [
+          5,
+          37,
+          16
+        ]
+      ]
+    },
+    "zeckendorf": {
+      "integer": 42,
+      "terms": [
+        {
+          "index": 9,
+          "value": 34
+        },
+        {
+          "index": 6,
+          "value": 8
+        }
+      ]
+    },
+    "finite_audit": {
+      "explicit_prime_checks": 1500,
+      "odd_prime_rank_checks": 1800,
+      "total_prime_valuation_comparisons": 3300,
+      "selected_fibonacci_gap_checks": 5,
+      "midpoint_radius_checks": 10,
+      "all_assertions_passed": true
+    }
+  },
+  "proof_obligations": [
+    {
+      "id": "P1",
+      "statement": "Native factor exponent of actual Nat.fib n is linked to rank and valuation laws",
+      "state": "proposed"
+    },
+    {
+      "id": "P2",
+      "statement": "Partial source-2 D6 flags are not mistaken for full Global/Exact Species",
+      "state": "proposed"
+    },
+    {
+      "id": "P3",
+      "statement": "Actual p^e phase lock/split and clipped physical finite counts with header cases",
+      "state": "proposed"
+    },
+    {
+      "id": "P4",
+      "statement": "Burau transports full labelled native source maps across crossings; wave advance re-certifies physical signatures",
+      "state": "proposed"
+    },
+    {
+      "id": "P5",
+      "statement": "Fibonacci-indexed strict survivor bound from real physical owner sets",
+      "state": "open_research_target"
+    },
+    {
+      "id": "P6",
+      "statement": "Uniform all-midpoint strict survivor bound / valid transfer theorem",
+      "state": "open_research_target"
+    }
+  ],
+  "proof_risk_notes": [
+    "Raw divisibility strike may be prime-self; it must not be credited as composite.",
+    "Same numerical gaps need not imply same prime species; actual source labels required.",
+    "Fibonacci source-local valuations may not classify every prime contributor of a term.",
+    "Matrix/periodicity formulas encode residues and do not imply Goldbach witness positivity.",
+    "Zeckendorf digit sum is additive only for residues/carries; v_p of a sum is not sum of v_p.",
+    "A finite set inclusion-exclusion identity becomes closure only after a strict physical bound.",
+    "No new Lean module compiled in this handoff; legacy source snippets may contain Mathlib omega."
+  ],
+  "acceptance_policy": {
+    "artifact_creation": "created and locally checked",
+    "project_files": "read_only",
+    "kernel_installation": "none",
+    "lean_new_modules": "requires separate host build and axiom audit",
+    "no_sorry": true,
+    "native_PrimeEX": true,
+    "native_Omega_required": true,
+    "max_memory_gib": 8,
+    "local_runs_restartable": true,
+    "upload_destination_when_requested": "5UP-MUR-Space/Working/5UP-Project-Coordination-Folders/LedgerLog/2026-10-27"
+  }
+}

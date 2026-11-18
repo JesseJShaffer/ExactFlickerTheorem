@@ -1,0 +1,414 @@
+{
+  "status": "PASS",
+  "targets": 119,
+  "configurations": 179,
+  "nonzero_full_source_credits": 6,
+  "max_E": 10000002,
+  "positive_C24": 143,
+  "monotonic_cutoffs": true,
+  "source_only_primality": true,
+  "all_baseline_identity_checks": true,
+  "samples": [
+    {
+      "E": 1000000,
+      "z": 100,
+      "source_cutoff": 100,
+      "active_count": 23,
+      "moduli6": 1,
+      "progression_paths": 1,
+      "singleton_paths": 1,
+      "multislot_paths": 0,
+      "raw_odd_slots": 1,
+      "distinct_odd_candidates": 1,
+      "confirmed_source_primes": 0,
+      "source_sixfold_credit": 0,
+      "first_sources": []
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "source_cutoff": 106,
+      "active_count": 24,
+      "moduli6": 0,
+      "progression_paths": 0,
+      "singleton_paths": 0,
+      "multislot_paths": 0,
+      "raw_odd_slots": 0,
+      "distinct_odd_candidates": 0,
+      "confirmed_source_primes": 0,
+      "source_sixfold_credit": 0,
+      "first_sources": []
+    },
+    {
+      "E": 1500002,
+      "z": 114,
+      "source_cutoff": 114,
+      "active_count": 28,
+      "moduli6": 12,
+      "progression_paths": 11,
+      "singleton_paths": 11,
+      "multislot_paths": 0,
+      "raw_odd_slots": 11,
+      "distinct_odd_candidates": 11,
+      "confirmed_source_primes": 5,
+      "source_sixfold_credit": 5,
+      "first_sources": [
+        [
+          4937,
+          6,
+          1
+        ],
+        [
+          51347,
+          6,
+          1
+        ],
+        [
+          150797,
+          6,
+          1
+        ],
+        [
+          318107,
+          6,
+          1
+        ],
+        [
+          442517,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "E": 2000002,
+      "z": 125,
+      "source_cutoff": 125,
+      "active_count": 28,
+      "moduli6": 191,
+      "progression_paths": 160,
+      "singleton_paths": 156,
+      "multislot_paths": 4,
+      "raw_odd_slots": 164,
+      "distinct_odd_candidates": 164,
+      "confirmed_source_primes": 60,
+      "source_sixfold_credit": 60,
+      "first_sources": [
+        [
+          11197,
+          6,
+          1
+        ],
+        [
+          26947,
+          6,
+          1
+        ],
+        [
+          28087,
+          6,
+          1
+        ],
+        [
+          60757,
+          6,
+          1
+        ],
+        [
+          63067,
+          6,
+          1
+        ],
+        [
+          71647,
+          6,
+          1
+        ],
+        [
+          84697,
+          6,
+          1
+        ],
+        [
+          90787,
+          6,
+          1
+        ],
+        [
+          102337,
+          6,
+          1
+        ],
+        [
+          106747,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "E": 3000002,
+      "z": 144,
+      "source_cutoff": 144,
+      "active_count": 33,
+      "moduli6": 408,
+      "progression_paths": 346,
+      "singleton_paths": 337,
+      "multislot_paths": 9,
+      "raw_odd_slots": 356,
+      "distinct_odd_candidates": 356,
+      "confirmed_source_primes": 130,
+      "source_sixfold_credit": 130,
+      "first_sources": [
+        [
+          17477,
+          6,
+          1
+        ],
+        [
+          18947,
+          6,
+          1
+        ],
+        [
+          33857,
+          6,
+          1
+        ],
+        [
+          51287,
+          6,
+          1
+        ],
+        [
+          52057,
+          6,
+          1
+        ],
+        [
+          52967,
+          6,
+          1
+        ],
+        [
+          67247,
+          6,
+          1
+        ],
+        [
+          69767,
+          6,
+          1
+        ],
+        [
+          76367,
+          6,
+          1
+        ],
+        [
+          89237,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "E": 5000002,
+      "z": 170,
+      "source_cutoff": 170,
+      "active_count": 36,
+      "moduli6": 131,
+      "progression_paths": 114,
+      "singleton_paths": 113,
+      "multislot_paths": 1,
+      "raw_odd_slots": 115,
+      "distinct_odd_candidates": 115,
+      "confirmed_source_primes": 49,
+      "source_sixfold_credit": 49,
+      "first_sources": [
+        [
+          4297,
+          6,
+          1
+        ],
+        [
+          17167,
+          6,
+          1
+        ],
+        [
+          37957,
+          6,
+          1
+        ],
+        [
+          54787,
+          6,
+          1
+        ],
+        [
+          135571,
+          6,
+          1
+        ],
+        [
+          170047,
+          6,
+          1
+        ],
+        [
+          176557,
+          6,
+          1
+        ],
+        [
+          187597,
+          6,
+          1
+        ],
+        [
+          214507,
+          6,
+          1
+        ],
+        [
+          223087,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "E": 6006002,
+      "z": 181,
+      "source_cutoff": 181,
+      "active_count": 39,
+      "moduli6": 1035,
+      "progression_paths": 858,
+      "singleton_paths": 813,
+      "multislot_paths": 45,
+      "raw_odd_slots": 927,
+      "distinct_odd_candidates": 915,
+      "confirmed_source_primes": 335,
+      "source_sixfold_credit": 340,
+      "first_sources": [
+        [
+          1367,
+          6,
+          1
+        ],
+        [
+          15017,
+          6,
+          1
+        ],
+        [
+          17327,
+          6,
+          1
+        ],
+        [
+          17747,
+          6,
+          1
+        ],
+        [
+          34757,
+          6,
+          1
+        ],
+        [
+          50129,
+          6,
+          1
+        ],
+        [
+          55057,
+          6,
+          1
+        ],
+        [
+          56597,
+          6,
+          1
+        ],
+        [
+          57917,
+          6,
+          1
+        ],
+        [
+          62207,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "E": 10000002,
+      "z": 215,
+      "source_cutoff": 215,
+      "active_count": 44,
+      "moduli6": 162,
+      "progression_paths": 141,
+      "singleton_paths": 140,
+      "multislot_paths": 1,
+      "raw_odd_slots": 142,
+      "distinct_odd_candidates": 142,
+      "confirmed_source_primes": 52,
+      "source_sixfold_credit": 52,
+      "first_sources": [
+        [
+          71237,
+          6,
+          1
+        ],
+        [
+          73547,
+          6,
+          1
+        ],
+        [
+          249107,
+          6,
+          1
+        ],
+        [
+          313897,
+          6,
+          1
+        ],
+        [
+          385397,
+          6,
+          1
+        ],
+        [
+          395407,
+          6,
+          1
+        ],
+        [
+          535547,
+          6,
+          1
+        ],
+        [
+          571037,
+          6,
+          1
+        ],
+        [
+          723917,
+          6,
+          1
+        ],
+        [
+          725737,
+          6,
+          1
+        ]
+      ]
+    }
+  ]
+}

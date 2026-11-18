@@ -1,0 +1,13 @@
+{
+  "revision": "R023",
+  "physical": "E=2M≥6; upper rough semiprime b=pq, z<p≤q, M≤pq≤E−3, lower x=E−pq odd",
+  "cubic": "z=floor cube root E; q<(z+1)^2",
+  "rough_prime": "q prime iff gcd(q, primorial(z))=1 under cubic physical guards",
+  "CRT": "fivefold d|E−pq and q odd, modular inverse p exists; each D yields arithmetic progression mod 2d",
+  "slot_union": "unique ordered (p,q) candidate cells; multiplicity C(m,5)",
+  "coalesced_loss": "Σ distinct candidate C(m−1,4); multiplicity correction C(m−1,5)",
+  "wheel": "W0⊆primes<=z; full wheel exact primality and LB; partial wheel upper",
+  "source6": "LA=0 when fewer than 6 active or d6min>E−z−1",
+  "signed": "C23=C2+LB≤S−U≤C23+H6raw",
+  "status": "UNIVERSAL_ELEMENTARY_IDENTITY; BOUNDED_C23_POSITIVE; UNIFORM_C23_POSITIVITY_OPEN; LEAN_UNCOMPILED"
+}

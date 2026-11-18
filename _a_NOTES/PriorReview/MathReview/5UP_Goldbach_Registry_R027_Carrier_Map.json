@@ -1,0 +1,15 @@
+{
+  "revision": "R027",
+  "source": "R025 prime source a odd z<a<=M",
+  "cofactor": "R025 upper rough semiprime b=pq in [M,E-3], z<p<=q primes",
+  "active": "r odd prime<=z, r∤E, r|E-a or E-b",
+  "band": "D/r<e<=D, e|g/r",
+  "tail": "t_D(n)=Σ_{d|g,d>D}μ(d)=−Σ_band μ(e)",
+  "sitecharge": "H27site=Σ_A max(0,−t_D)+Σ_B max(0,t_D)",
+  "group": "Unique first pivot r of active hits, T_A(r)=Σ_A_r t_D, T_B(r)=Σ_B_r t_D",
+  "groupcharge": "H27grp=Σ_r[max(0,−T_A(r))+max(0,T_B(r))]",
+  "CRT": "T_A(r)=−Σ_band μ(e)*N_A(r,e) with re|E-a and gcd(E-a,W_<r)=1; analogous B",
+  "bound": "L26<=L27site<=L27grp<=S_z-U_z<=Goldbach weighted success",
+  "asymptotic": "OPEN uniform positivity for L27grp(E,z²)",
+  "lean": "R027 staged uncompiled"
+}

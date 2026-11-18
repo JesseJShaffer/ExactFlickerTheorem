@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "counts": {
+    "configs": 1603,
+    "even_targets": 229
+  },
+  "method": "trial divisor enumeration, explicit unions and direct primality; independent from primary SPF cached factors",
+  "regressions": [
+    "E18,q3 hits both lower x3 and x9 on unsieved odd carrier",
+    "E234,x91 double-semiprime exists but TailClear source excludes C13 credit",
+    "A processed owner-pair credit can include x91 without claiming C13 completeness"
+  ],
+  "samples": [
+    {
+      "E": 234,
+      "b": 5,
+      "l": 11,
+      "u": 11,
+      "tuple": [
+        32,
+        3,
+        15,
+        2,
+        16,
+        0,
+        1,
+        15,
+        15
+      ]
+    },
+    {
+      "E": 234,
+      "b": 5,
+      "l": 11,
+      "u": 19,
+      "tuple": [
+        32,
+        3,
+        16,
+        2,
+        15,
+        0,
+        0,
+        15,
+        15
+      ]
+    },
+    {
+      "E": 5000,
+      "b": 5,
+      "l": 11,
+      "u": 11,
+      "tuple": [
+        667,
+        145,
+        407,
+        81,
+        196,
+        76,
+        86,
+        34,
+        76
+      ]
+    },
+    {
+      "E": 5000,
+      "b": 5,
+      "l": 11,
+      "u": 19,
+      "tuple": [
+        667,
+        145,
+        454,
+        93,
+        161,
+        64,
+        49,
+        48,
+        76
+      ]
+    },
+    {
+      "E": 10000,
+      "b": 5,
+      "l": 11,
+      "u": 11,
+      "tuple": [
+        1335,
+        293,
+        815,
+        164,
+        391,
+        182,
+        202,
+        7,
+        127
+      ]
+    },
+    {
+      "E": 10000,
+      "b": 5,
+      "l": 11,
+      "u": 19,
+      "tuple": [
+        1335,
+        293,
+        905,
+        186,
+        323,
+        154,
+        120,
+        49,
+        127
+      ]
+    }
+  ],
+  "universal_proof": false
+}

@@ -1,0 +1,14 @@
+{
+  "revision": "R026",
+  "physical": "Even E=2M≥6, prime source a:z<a≤M, rough upper semiprime b:pq in [M,E−3]",
+  "rad": "g=product active r|E−a or r|E−b",
+  "pivot": "one active r|n; d=e,re pair, μ(re)=−μ(e)",
+  "band": "D/r<e≤D and e|g/r",
+  "tail": "Σ_{d|g,d>D}μ(d)=−Σ_{band}μ(e)",
+  "charge": "H26=sum source μ(e)>0 band plus cofactor μ(e)<0 band",
+  "cert": "L25≤L26=V_D−H26+s−u≤S−U≤G",
+  "monotonicity": "L26 may decrease as D increases (E128 D4→D5 3→1); finite running-max envelope monotone",
+  "sparse": "d>M cofactor vanishes, source singleton possible",
+  "analytic": "OPEN filtered joint-conductor prime-source versus cofactor progression estimate at D=z²",
+  "lean": "STAGED_UNCOMPILED"
+}

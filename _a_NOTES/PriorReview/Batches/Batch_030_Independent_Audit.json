@@ -1,0 +1,80 @@
+{
+  "all_passed": true,
+  "baseline_mod12": {
+    "0": [
+      166,
+      41417,
+      6528
+    ],
+    "10": [
+      166,
+      41417,
+      3547
+    ],
+    "2": [
+      166,
+      41583,
+      3224
+    ],
+    "4": [
+      166,
+      41583,
+      3512
+    ],
+    "6": [
+      167,
+      41750,
+      6546
+    ],
+    "8": [
+      167,
+      41750,
+      3193
+    ]
+  },
+  "batch": 30,
+  "counts": {
+    "exact_species_frontier_configurations": 50,
+    "full_prime_factor_incidence_reconciliations": 249500,
+    "gate6_cutoff_set_bounds": 3992,
+    "gate6_exact_cutoff_rows": 281149,
+    "gatex_phase_congruence_and_sphere": 249500,
+    "integer_factor_and_divisor_reconstructions": 1999,
+    "physical_radius_membership_and_geometry": 249500,
+    "reflected_divisor_pair_assertions": 15517,
+    "sqrt_E_endpoint_factor_reconstructions": 499000,
+    "target_complete_shells": 998,
+    "trial_prime_factor_reconstructions": 1999,
+    "twin_mod4_fullslot_phase_checks": 4620,
+    "twin_structural_capacity_controls": 4
+  },
+  "domain": "Complete E=6,8,...,2000; all n=2,...,2000 for divisor reconstruction; twin W in 6,30,210,2310; species m<=7",
+  "finite_totals": {
+    "blocked_rows": 222950,
+    "distinct_proper_row_prime_incidence": 667833,
+    "first_owned_blocked_rows": 222950,
+    "gatex_mixed_label_signatures": 607,
+    "gatex_unique_signatures": 1155,
+    "gatex_unit_sphere_rows": 219,
+    "physical_rows": 249500,
+    "prime_equality_side_hits": 163492,
+    "prime_pair_rows": 26550,
+    "proper_side_hits": 717187,
+    "raw_side_factor_hits": 880679
+  },
+  "gate6": {
+    "positive_by_cutoff": {
+      "3": 175,
+      "5": 643,
+      "7": 998,
+      "11": 998
+    },
+    "sum_of_positive_lower_bounds": {
+      "3": 716,
+      "5": 4827,
+      "7": 14934,
+      "11": 19625
+    }
+  },
+  "scope_note": "Every universal identity in the companion report is derived algebraically for its stated domain; these counters record independent bounded arithmetic verification."
+}

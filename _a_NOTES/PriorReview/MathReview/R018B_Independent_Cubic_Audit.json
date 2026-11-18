@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "independent_cubic_configurations": 280,
+  "double_tail_sites": 749,
+  "method": "independent trial LPF and complete physical residual, separate from divisor-stage algorithm"
+}

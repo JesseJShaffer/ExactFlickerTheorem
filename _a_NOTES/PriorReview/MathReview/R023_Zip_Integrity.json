@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "zip_sha256": "4b219c4ca9e14d4c5fdf31dba1c6f608363f92e0c3abb226dffbf7eaba5a4cc7",
+  "zip_bytes": 774735,
+  "members": 30,
+  "verified_content_hashes": 29,
+  "parent_sha256": "243add5fc3ddacf2e10d004fc4fef5262e61fd5eef517b10d1672b4645dc4827",
+  "registry_sha256": "972fe324a4d5a4b158a3dfeec84cf977558505deb1d971ebd13088c7e9674962"
+}

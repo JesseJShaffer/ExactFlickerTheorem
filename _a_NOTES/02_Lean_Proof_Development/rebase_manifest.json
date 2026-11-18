@@ -1,0 +1,223 @@
+{
+  "baseline": "FiberSpace-Sept26_V2",
+  "drive_folder": "https://drive.google.com/drive/folders/1Arce5ZAzCMwEs7WxpmKjJpN232dcE-z5",
+  "retrieved_utc": "2026-09-27",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "reviewed_kernel_files": {
+    "AffineScaleCore.lean": {
+      "sha256": "51ccee7f290cf1363090b9a258721d8ce640e3f3b884a52370ec66e7ad46a46b",
+      "drive_id": "1rVeCbhCuUYjzhVKbn-7JxSCkTmXZ04lS",
+      "url": "https://drive.google.com/file/d/1rVeCbhCuUYjzhVKbn-7JxSCkTmXZ04lS/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "AnchoredPhaseTranslation.lean": {
+      "sha256": "3d9196b4f459d5b08e46a900cb160f6d872e25da334fee3723688ce3bc4ab7e2",
+      "drive_id": "123tfk7aDyHRc7ulSgGQrKLM9lTv-kjcn",
+      "url": "https://drive.google.com/file/d/123tfk7aDyHRc7ulSgGQrKLM9lTv-kjcn/view?usp=drivesdk",
+      "modified_time": "2026-09-25T14:32:20.000Z"
+    },
+    "BasePowerScaleDepthEquiv.lean": {
+      "sha256": "08dbe8f3aaab634a116d8bc9e15cd030dba015182d3383e423a7bbf688f49b9e",
+      "drive_id": "1KhGjBDISxOFUH0hMvwYqtlvj_E_50f3n",
+      "url": "https://drive.google.com/file/d/1KhGjBDISxOFUH0hMvwYqtlvj_E_50f3n/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "ExponentFiber.lean": {
+      "sha256": "00f920e2bc8d74196e8b89142007d3dff55ba2214a081ab749374a65df2ab979",
+      "drive_id": "1UyNR9W0Lmo7lE7BjeSc1F1_yJyq9LulU",
+      "url": "https://drive.google.com/file/d/1UyNR9W0Lmo7lE7BjeSc1F1_yJyq9LulU/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "ExponentFiberInitialInterval.lean": {
+      "sha256": "c9c58941df07f6fc9b75fcb6a8bb0ce59d48291bb2c37f9ab63751b058088b2a",
+      "drive_id": "19JsmpjlZ6Ndu2oIbMMKxE0I14XspGblF",
+      "url": "https://drive.google.com/file/d/19JsmpjlZ6Ndu2oIbMMKxE0I14XspGblF/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "FactorialModularZeroSupport.lean": {
+      "sha256": "99fa00a89409d9869f7f1686e85c070f0b4a826caeb5c1c85308f8ebe5dde324",
+      "drive_id": "1v1_f19elYUBV7lamKUnu-G4i9NwJeHS1",
+      "url": "https://drive.google.com/file/d/1v1_f19elYUBV7lamKUnu-G4i9NwJeHS1/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "LPFMidpointParitySpace.lean": {
+      "sha256": "ac82c1b0740a2dc26c536bb705d965ac0f422105ee551e9369ec1f47ecbed06d",
+      "drive_id": "19MhowCRmKMXL-sU_rqCObwbfGIB1WMIV",
+      "url": "https://drive.google.com/file/d/19MhowCRmKMXL-sU_rqCObwbfGIB1WMIV/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "LPFPairedOwnerExponentFiber.lean": {
+      "sha256": "75bae1b818b41858954146c1cb901be047aec346d44317d6d781a218945347a1",
+      "drive_id": "1qJpnhpI3pqem3SbTj9krb5xna222HtHu",
+      "url": "https://drive.google.com/file/d/1qJpnhpI3pqem3SbTj9krb5xna222HtHu/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "MURZeroFiberAnchorPhase.lean": {
+      "sha256": "46d6f7df94c303280108a7fc5a0205d11ed154a91bc8a01e52903f6712c5edd4",
+      "drive_id": "1x5n11eT2Fnw6f0nKpLXAf8ZnAADaxzcw",
+      "url": "https://drive.google.com/file/d/1x5n11eT2Fnw6f0nKpLXAf8ZnAADaxzcw/view?usp=drivesdk",
+      "modified_time": "2026-09-26T08:27:33.102Z"
+    },
+    "MURZeroFiberExponentPhase.lean": {
+      "sha256": "b5f47a699dfcbc58ee0c346e54f0527c516de68c892103968840da554455c23b",
+      "drive_id": "1bymDdY99QfB3bVJEdCnCAitIhOdHYihF",
+      "url": "https://drive.google.com/file/d/1bymDdY99QfB3bVJEdCnCAitIhOdHYihF/view?usp=drivesdk",
+      "modified_time": "2026-09-26T08:45:47.989Z"
+    },
+    "MURZeroFiberOwnerPartition.lean": {
+      "sha256": "02320bede3a76aae528414bdd57a98f728e87d85006674bc48f1043538ac3b04",
+      "drive_id": "1fRv6kOlLkSBxNVJ9guCkZddbmHjglkhN",
+      "url": "https://drive.google.com/file/d/1fRv6kOlLkSBxNVJ9guCkZddbmHjglkhN/view?usp=drivesdk",
+      "modified_time": "2026-09-26T08:15:38.313Z"
+    },
+    "MURZeroFiberPhysicalSets.lean": {
+      "sha256": "ab83cfd2a1ef958476fbfd4f712f8742cb15828a5d8ce8dec6c668a4b0786270",
+      "drive_id": "1sG4Wf14N0Q7dxARHEVxFWcr2KrlDw_If",
+      "url": "https://drive.google.com/file/d/1sG4Wf14N0Q7dxARHEVxFWcr2KrlDw_If/view?usp=drivesdk",
+      "modified_time": "2026-09-26T08:03:26.511Z"
+    },
+    "ModularSignatureCrossFieldArithmetic_v2.lean": {
+      "sha256": "e81f44c9ae346c0f30d8583b69f57e7eae2a48a12ee5a69bad4ee5f772a070ba",
+      "drive_id": "1Kn6IrWdSY5AJNLNU4BtM0QncrwLlaFLH",
+      "url": "https://drive.google.com/file/d/1Kn6IrWdSY5AJNLNU4BtM0QncrwLlaFLH/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:26:46.000Z"
+    },
+    "ModularSignatureDirectArithmetic_v3.lean": {
+      "sha256": "f5f41f0ff100488328b93d1011617821cb2e3387563f2053c1f3eee18f749f4f",
+      "drive_id": "1jw-a0RsSOHbYche7Bf1Di5tk3WaT4IrO",
+      "url": "https://drive.google.com/file/d/1jw-a0RsSOHbYche7Bf1Di5tk3WaT4IrO/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:26:46.000Z"
+    },
+    "ModularSignatureKernelOperations.lean": {
+      "sha256": "8ba48e7676ca4a9a1b84f4ced6a7bf10f763581d57e9b9a07fab7802f5b5dc33",
+      "drive_id": "19LSiEwgruAtyZDQpV-gTK2eHnanpPSPy",
+      "url": "https://drive.google.com/file/d/19LSiEwgruAtyZDQpV-gTK2eHnanpPSPy/view?usp=drivesdk",
+      "modified_time": "2026-09-24T11:28:28.000Z"
+    },
+    "OwnerExponentFiber.lean": {
+      "sha256": "9e9a422a700fbb7a211c58a529e8daf1b1700313f55a7c5bd25ec19306b7ad07",
+      "drive_id": "1SAB2Q-k14b2_4tgdJv9eS9AGJMdkYZ4-",
+      "url": "https://drive.google.com/file/d/1SAB2Q-k14b2_4tgdJv9eS9AGJMdkYZ4-/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "PairedObstruction.lean": {
+      "sha256": "63a3b26e827cccf12f6fd30d4a0ff1028202834d757522a18ffe4fe78e12fafe",
+      "drive_id": "1Qct2n6dnAH_36Bz3RT9eRzfV8USk7Y0p",
+      "url": "https://drive.google.com/file/d/1Qct2n6dnAH_36Bz3RT9eRzfV8USk7Y0p/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "UnitModularMURAdapter.lean": {
+      "sha256": "aed86eb42189930d46652d0e13726199b130ca582a298b275fae017f128dde72",
+      "drive_id": "1uBshSCjxmV6zGKknvftRejs9QXiA2We7",
+      "url": "https://drive.google.com/file/d/1uBshSCjxmV6zGKknvftRejs9QXiA2We7/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "UnitModularSignatureComplementBridge.lean": {
+      "sha256": "0329df4e22c45304f4f053b973b98e9bffcfe8c401be5f715d6cbbd40bf46070",
+      "drive_id": "1Uq0Wn-8d9Ha1facfcMzwJmPNqpQInvuV",
+      "url": "https://drive.google.com/file/d/1Uq0Wn-8d9Ha1facfcMzwJmPNqpQInvuV/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "UnitModularZeroDefs.lean": {
+      "sha256": "7f611d26d8199734ac4fa820c12ce95b067cf072336c6d86a83584ace106210d",
+      "drive_id": "1tSgPFeZifAA6S870nCgGjQNe-Kl-YOpS",
+      "url": "https://drive.google.com/file/d/1tSgPFeZifAA6S870nCgGjQNe-Kl-YOpS/view?usp=drivesdk",
+      "modified_time": "2026-09-24T06:28:48.000Z"
+    },
+    "lake-manifest.json": {
+      "sha256": "49beb4afe6edda211dc5d1877d152b10d3663a1d087a9d85f1b0ba68f338082d",
+      "drive_id": "1A9iBx-JgkADXxs1u8y36lDbsLYE7V4fd",
+      "url": "https://drive.google.com/file/d/1A9iBx-JgkADXxs1u8y36lDbsLYE7V4fd/view?usp=drivesdk",
+      "modified_time": "2026-09-26T07:51:47.701Z"
+    },
+    "lakefile.toml": {
+      "sha256": "624f5366d2458f25d8b8e55ce4c3e328a879ffd746e0d73d2832b18ad6ad9c4a",
+      "drive_id": "1_Hn8uT1B5eqQp00rfTvmB0wW3XudzMly",
+      "url": "https://drive.google.com/file/d/1_Hn8uT1B5eqQp00rfTvmB0wW3XudzMly/view?usp=drivesdk",
+      "modified_time": "2026-09-26T09:34:41.245Z"
+    },
+    "lean-toolchain": {
+      "sha256": "fe01b15878e13f2e8ea907e8fa578aa59cca379a189394a60b7048045537f19f",
+      "drive_id": "1fync8Je4u4w74lyEj4koVvA1rQhIrgvi",
+      "url": "https://drive.google.com/file/d/1fync8Je4u4w74lyEj4koVvA1rQhIrgvi/view?usp=drivesdk",
+      "modified_time": "2026-09-25T05:31:52.000Z"
+    }
+  },
+  "overlay_files": {
+    "MURHPC.lean": {
+      "sha256": "6513bec74f202cc932216e71ebf81454726a09d59c076bd908fd1d6d39c11fd8",
+      "predecessor_sha256": "c98335cad347c6ad9da8d8a4d7e135c07e18bb95e434ffe2247e89c800f32a4d"
+    },
+    "MURHPCAPIAudit.lean": {
+      "sha256": "95f0f2ace89b26f9996012e905ca3df5c6e1583744eab40fc114f2e7a0fe4cf5"
+    },
+    "MURHPCAffineCoverage.lean": {
+      "sha256": "a1115fc64e30f10e945ece5f14424a3bcdf6e17318c07279c7568569baa9430a",
+      "predecessor_sha256": "f1dbf019056431fba71e5e2edeca77044fdffad63c16f137def3cb7c6d9efc23"
+    },
+    "MURHPCDomain.lean": {
+      "sha256": "80c0c13d45109a9d2690a56d3e8b9275d4d0c9e07c506f0314a903c9f2bb9cc3",
+      "predecessor_sha256": "1ef93ad7617a35d5a36a3fa73d02910bbfbd8043cbce319551b8b9587f46ddfd"
+    },
+    "MURHPCExecutionModes.lean": {
+      "sha256": "478c3dce7b4c39ae2df842d4727a6ffdde414648e15df60fc265c615e462cfc6",
+      "predecessor_sha256": "1611b3d6bcb01d4f858e54fb831895b53870cfe320f76c5f442a8134ebc0b5ed"
+    },
+    "MURHPCExponentFibers.lean": {
+      "sha256": "59f5af622ab5d7a409577eac356bc13bff608e20d4958558d8d28dfa5f070a23",
+      "predecessor_sha256": "50a522f3fd2010fd45c235e599916d6835a514f895673b007eb0532a8b5ce631"
+    },
+    "MURHPCFiniteLedger.lean": {
+      "sha256": "de561239ef3f7824de0777852c5bdb4fc21e8c615e9bd897009c61b98e15f617",
+      "predecessor_sha256": "5839b5cbb1c6d4511a85c39ea9f8865874715ac0be202e4c149acc3a0797b56b"
+    },
+    "MURHPCIncidence.lean": {
+      "sha256": "892f547393a810d2b5ae4225310fee1079136380013b202aeb853bd7694dfc76",
+      "predecessor_sha256": "3fa6a4523390d6b63dac9ff3bf40b68fd99e7b75636702fb9ab1b8e5ec957aa2"
+    },
+    "MURHPCOMCBridge.lean": {
+      "sha256": "b36e7196d5ee30b8994c70a849d0acb1310944988120ed1f702288aa901c8a3a",
+      "predecessor_sha256": "bc30823b76e7792abfd02b882e98c4e2ff936dbbeac701110cc55e2b018651e6"
+    },
+    "MURHPCPhaseCache.lean": {
+      "sha256": "8819c00ce85c871fcf1ceb7127d7d3290d7488cdd5a89bd7fdc1809393d96655",
+      "predecessor_sha256": "c0a41047c880db3383b68ab6264197465a69f05d6e22ba9ddfee6e3f8ac30e10"
+    },
+    "MURHPCProgressions.lean": {
+      "sha256": "c5b946678b83792b797a19f79cea2a6b37bee887f846de4c454415d7e076361e",
+      "predecessor_sha256": "0fbbea9c85a733cf1efd4a6f68bd4665953ab0dd30a0c420234fd088c3c94c96"
+    },
+    "MURHPCRefinement.lean": {
+      "sha256": "7c5b786a1d9c2f53d1d6cec670023e3862be3852564d67ee2ebea66eeee556d8",
+      "predecessor_sha256": "298e2e0949438d077b12b4474457fa86c2ecb370f5146b0125b8d38f62f63d5f"
+    },
+    "MURHPCRegeneration.lean": {
+      "sha256": "3d52b8641c0903bde905a12f3bdd8d90a95229f38e279bcd7f0bace1d4149d7c",
+      "predecessor_sha256": "d66ade1c1e705ad3ad154a2cc94be81d2b86ad1ed69bf60f8675a0f07ce23f6f"
+    },
+    "MURHPCSegmentFold.lean": {
+      "sha256": "c2f7719eefe1e8a47cd61a578b01187fd131bdeaaffc8ea0ea7238fc61984db9",
+      "predecessor_sha256": "887cefd7a9f2fae866529834f5ebb504c17a8fee4d41dbb679e99cb7c177e0a9"
+    },
+    "MURHPCSignatureArithmetic.lean": {
+      "sha256": "ebd6aa499110af0df43072b23ec192dbac20bce3af0bfdb178e38400a3b3348f"
+    },
+    "MURHPCZeroFiberBridge.lean": {
+      "sha256": "58159357aa5eef9fa043b11018b55fe737bcc81f6dd9377120456c3a64bd38cb",
+      "prior_overlay_sha256s": [
+        "2c2c91d39f31e0822db5a9de8cd3bd83a78498e76839b215466f8666593af9dd"
+      ]
+    }
+  },
+  "compiled_here": false,
+  "installation_lockfile_variants": [
+    {
+      "label": "FiberSpaceB diagnostic runs 2 and 3, Mathlib 3cb72cfd416d1b5ec4b930d67648ef036a5df24f",
+      "sha256": "f8402d76ff2ca9dbf46eff9a3e37ff1ddcda4c8400148d8f454c0846a602a8fc",
+      "mathlib_revision": "3cb72cfd416d1b5ec4b930d67648ef036a5df24f",
+      "difference_from_baseline": "Only packages[name=mathlib].rev differs; all other parsed fields match.",
+      "validation_status": "Accepted for installation and local compilation testing; not compiler-validated here.",
+      "source": "User-uploaded MURHPC_FiberSpaceB_diagnostic_2.zip and _3.zip"
+    }
+  ]
+}

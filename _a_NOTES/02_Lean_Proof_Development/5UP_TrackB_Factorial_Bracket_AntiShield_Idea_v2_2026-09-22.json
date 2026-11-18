@@ -1,0 +1,137 @@
+{
+  "schema": "5up-ledger-research-idea-v2",
+  "idea_id": "5UP-TRACK-B-FACTORIAL-BRACKET-ANTI-SHIELD-2026-09-22-V2",
+  "date_local": "2026-09-22",
+  "project": "5UP-MUR-Space / 5UP-Mod-Space / Track B",
+  "title": "Two-Sided Consecutive-Factorial Bracket of Indexed Primorials for Anti-Shield Construction",
+  "status": "OPEN",
+  "evidence_level": "EXACT_FORMALIZABLE identities plus OPEN capacity/placement hypotheses",
+  "associated_markdown": "5UP_TrackB_Factorial_Bracket_AntiShield_v2_2026-09-22.md",
+  "corrects_version_one": "The factorial k! used here is the numerically adjacent lower factorial to A_n; (p_n)! is a different common-reset/factor-support comparator, not the bracket.",
+  "notation": {
+    "p_n": "nth prime",
+    "A_n": "P_n# = product of first n primes",
+    "k_n": "unique k such that k! < A_n < (k+1)!",
+    "L": "k!",
+    "U": "(k+1)!",
+    "x": "A_n - L (forward distance, not necessarily canonical remainder)",
+    "y": "U - A_n (reverse distance)",
+    "E": "m*A_n + Delta",
+    "C": "E - p, Goldbach complement"
+  },
+  "exact_integer_brackets": [
+    {
+      "n": 100,
+      "p_n": 541,
+      "k": 129,
+      "lower": "129!",
+      "upper": "130!",
+      "verified": true
+    },
+    {
+      "n": 1000,
+      "p_n": 7919,
+      "k": 1270,
+      "lower": "1270!",
+      "upper": "1271!",
+      "verified": true
+    }
+  ],
+  "source_distinctions": {
+    "factorial_bracket": "k! < A_n < (k+1)!; two-sided numerical target coordinates",
+    "factorial_generator_bridge": "(p_n)! universal common reset through p_n; derive prime factors/STZ; not adjacent bracket",
+    "exponent_outline": "zero-residual prefix on affine carrier determines derived scale depth"
+  },
+  "exact_identities": [
+    {
+      "name": "bracket",
+      "formula": "A=L+x=U-y; x+y=U-L=k*k!",
+      "conditions": "L=k!, U=(k+1)!, L<A<U"
+    },
+    {
+      "name": "complement_bracket",
+      "formula": "A-p=L+(x-p)=U-(y+p)",
+      "conditions": "integer arithmetic; x-p may be negative"
+    },
+    {
+      "name": "forward_reset",
+      "formula": "d|L => (A-p) mod d=(x-p) mod d"
+    },
+    {
+      "name": "reverse_reset",
+      "formula": "d|U => (A-p) mod d=-(y+p) mod d"
+    },
+    {
+      "name": "common_reset",
+      "formula": "d|L => x mod d=(-y) mod d"
+    },
+    {
+      "name": "primorial_only_prime",
+      "formula": "q|A and q not|L,U => x mod q=(-L) mod q; y mod q=U mod q; (A-p) mod q=(-p) mod q"
+    },
+    {
+      "name": "multiple_shift",
+      "formula": "q|A => (m*A+Delta-p) mod q=(Delta-p) mod q"
+    },
+    {
+      "name": "base_prime_valuation",
+      "formula": "q|A => v_q(m*A)=1+v_q(m)"
+    },
+    {
+      "name": "factorial_valuation",
+      "formula": "v_q(k!)=sum_{j>=1}floor(k/q^j)"
+    },
+    {
+      "name": "canonical_quotient",
+      "formula": "A=t*L+r, 0<=r<L; x=(t-1)*L+r; x is not necessarily r"
+    }
+  ],
+  "three_prime_layers": [
+    "common factorial-reset primes q<=k",
+    "primorial-only primes q>k up to p_n that divide A but not factorial endpoints",
+    "later primes q>p_n capable of proper complement factorization"
+  ],
+  "research_hypothesis": "Two-sided factorial quotient-band placement plus primorial phase and disjoint first-owner capacity may predict final Anti-Shield configurations and yield an independently justified upper bound on distinct later-prime eliminations.",
+  "proof_target": "For arbitrary even E in specified bracket/offset classes, derive independent B(E,m,Delta) with T(E)<=B(E,m,Delta)<K_base(E), then prove target-class coverage.",
+  "experiment_steps": [
+    "exact bracket selection",
+    "distance/quotient/remainder audit",
+    "forward/reverse/direct residue agreement",
+    "factorial-only/primorial-only/tail ownership partition",
+    "blind CRT Anti-Shield configuration selection",
+    "conditional tail coverage and placement scoring",
+    "controlled m=1,2,4 and prime-power/new-prime multiplier comparisons",
+    "exact reference at small n",
+    "bounded candidate windows at A_100 and A_1000 with certified witnesses",
+    "falsify/refine independent capacity bound"
+  ],
+  "negative_controls": [
+    "Do not equate forward distance x with A mod L",
+    "Do not assert x=y=0 mod q for primorial-only q not dividing factorials",
+    "Do not assume E=m*A+Delta stays in A bracket",
+    "Do not count composite modulus incidence as a new prime eliminator",
+    "Do not count a factor q=C as proof of compositeness",
+    "Do not equate extra q-adic depth with extra distinct eliminations",
+    "Do not interpret bounded huge-anchor windows as exhaustive Goldbach coverage",
+    "Do not confuse algebraic equivalence of forward/reverse with independent survivor lower bound"
+  ],
+  "proposed_script": "5up_track_b_factorial_bracket_v2.py",
+  "proposed_lean_modules": [
+    "indexedPrimorial_factorialBracket_exists_unique",
+    "bracket_forward_reverse_eq",
+    "factorial_bracket_distance_sum",
+    "forward_reverse_complement_mod_eq",
+    "factorial_reset_forward_mod",
+    "factorial_reset_reverse_mod",
+    "primorial_only_prime_distance_residues",
+    "primorial_multiple_shift_base_phase",
+    "bracket_firstOwner_partition",
+    "bracket_tail_capacity_bound_OPEN"
+  ],
+  "links": {
+    "factorial_bridge": "https://drive.google.com/file/d/18sftGJias8CR0E6x0ENeL4XqHFi49gz8/view",
+    "exponential_outline": "https://drive.google.com/file/d/18gTpmTYMGFcUEpOW1au5J-yVhlBKtVG0/view",
+    "v1": "https://drive.google.com/file/d/1aqhMZ5B8fqRysAtzQ5ZpnJqsxZdRQ2tD/view"
+  },
+  "preservation_policy": "copy-only; create new v2 files in the existing LedgerLog/2026-09-22/; preserve v1 and factorial materials"
+}

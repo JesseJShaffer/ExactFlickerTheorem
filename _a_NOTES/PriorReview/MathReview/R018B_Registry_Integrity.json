@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "revision": "R018B",
+  "canonical_parent": "R018A",
+  "parent_sha256": "f78774577a77d1d266a9af9ac204bd9cdbc264a6fee9fc4b0a1f0473cd883408",
+  "registry_sha256": "0c49e0e626f28886ff8c638c34d4b96e34a749aa336f2a81dde55f4f044592ab",
+  "theorems": 551,
+  "sources": 109,
+  "dependency_links": 1194,
+  "historical_theorems_preserved": 522,
+  "historical_sources_preserved": 100,
+  "ancestry": "R001\u2013R018\u2013R018A\u2013R018B",
+  "tamper_rejections": [
+    "historical_theorem_changed",
+    "historical_source_changed",
+    "duplicate_theorem",
+    "broken_dependency",
+    "broken_source",
+    "duplicate_source"
+  ]
+}

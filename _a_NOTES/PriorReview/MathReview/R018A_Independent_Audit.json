@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "targets": 90,
+  "configs": 270,
+  "modulus_checks": 198,
+  "owner_checks": 14011,
+  "credit_checks": 270,
+  "zero_witness_false_positive": 0,
+  "examples": [
+    {
+      "E": 1000,
+      "z": 3,
+      "K": 11,
+      "certificate": 21,
+      "actual": 27
+    },
+    {
+      "E": 1000,
+      "z": 5,
+      "K": 13,
+      "certificate": 23,
+      "actual": 27
+    },
+    {
+      "E": 2000,
+      "z": 3,
+      "K": 11,
+      "certificate": 18,
+      "actual": 36
+    },
+    {
+      "E": 2000,
+      "z": 5,
+      "K": 13,
+      "certificate": 22,
+      "actual": 36
+    },
+    {
+      "E": 5000,
+      "z": 3,
+      "K": 11,
+      "certificate": 5,
+      "actual": 76
+    },
+    {
+      "E": 5000,
+      "z": 5,
+      "K": 13,
+      "certificate": 14,
+      "actual": 76
+    },
+    {
+      "E": 10000,
+      "z": 3,
+      "K": 11,
+      "certificate": -34,
+      "actual": 127
+    },
+    {
+      "E": 10000,
+      "z": 5,
+      "K": 13,
+      "certificate": -13,
+      "actual": 127
+    }
+  ],
+  "runtime_sec": 2.231
+}

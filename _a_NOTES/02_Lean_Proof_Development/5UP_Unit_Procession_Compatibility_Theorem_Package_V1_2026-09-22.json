@@ -1,0 +1,234 @@
+{
+  "schema": "5UP.compatibility.unit_procession.v1",
+  "date": "2026-09-22",
+  "status": "mathematical_proofs_supplied_lean_uncompiled",
+  "sources": [
+    "5UP_Factorial_FirstOwner_Step1_V4_2026-09-22.md",
+    "5UP_Factorial_FirstOwner_Step1_V4_2026-09-22.json",
+    "CheckPoint-Sept09-2338.txt (historical symbol audit only)"
+  ],
+  "domain": "N >= 2; n >= 2; full owner layers 2 <= d <= n; extraction stages 2 <= d <= floor(sqrt(n))",
+  "definitions": {
+    "fullDomain": "{d : 2 <= d <= N}",
+    "modularCoordinate": "C(N,d)=(floor(N/d), N mod d)",
+    "detectionDomain": "{d : 2 <= d <= floor(sqrt(N))}",
+    "fullZeroSupport": "{d in fullDomain : N mod d = 0}",
+    "detectionZeroSupport": "{d in detectionDomain : N mod d = 0}",
+    "unitY": "min(detectionZeroSupport), else N if empty",
+    "unitZ": "N/unitY",
+    "inverse": "(N,unitZ,unitY)",
+    "squareY": "max({1} union detectionZeroSupport)",
+    "squareZ": "N/squareY",
+    "fullOwner": "min{d : 2 <= d <= m and d|m}",
+    "ownerLayer": "E_d(n)={m in {2..n}:d|m and no j in {2..d-1} divides m}",
+    "extraction": "union of E_d(n) over 2<=d<=floor(sqrt(n))",
+    "survivors": "{2..n} minus extraction",
+    "exponentStack": "V_N(b)={e>=1:b^e divides N}",
+    "exponentLayer": "L_e(N)={b>=2:b^e divides N}"
+  },
+  "theorems": [
+    {
+      "id": "C01",
+      "title": "detection-composite equivalence",
+      "statement": "detectionZeroSupport(N) nonempty iff N composite",
+      "requires": []
+    },
+    {
+      "id": "C02",
+      "title": "full owner equals LPF",
+      "statement": "fullOwner(N)=lpf(N)",
+      "requires": []
+    },
+    {
+      "id": "C03",
+      "title": "Unit coordinate compatibility",
+      "statement": "unitY(N)=fullOwner(N)=lpf(N); unitZ(N)=N/lpf(N)",
+      "requires": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "prime terminal",
+      "statement": "Prime(N) iff detection zero support empty iff unitY(N)=N iff unitZ(N)=1",
+      "requires": [
+        "C01",
+        "C03"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Inverse compatibility",
+      "statement": "inverse=(N,N/lpf(N),lpf(N))",
+      "requires": [
+        "C03"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "square selector",
+      "statement": "squareY(N)=max{d|N : 1<=d<=floor(sqrt(N))}",
+      "requires": []
+    },
+    {
+      "id": "C07",
+      "title": "square diagonal",
+      "statement": "squareY(N)=squareZ(N) iff N=t^2 for t>=2; prime square iff diagonal side prime",
+      "requires": [
+        "C06"
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "owner layer correspondence",
+      "statement": "2<=d<=n, 2<=m<=n: m in E_d(n) iff fullOwner(m)=d iff unitY(m)=d",
+      "requires": [
+        "C02",
+        "C03"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "owner disjointness",
+      "statement": "2<=d,j<=n and d != j implies E_d(n) intersect E_j(n) empty",
+      "requires": [
+        "C08"
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "prime stages emerge",
+      "statement": "2<=d<=n: E_d(n) nonempty iff Prime(d)",
+      "requires": [
+        "C08"
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "sqrt composite coverage",
+      "statement": "every composite m in {2..n} belongs to an E_d(n) at d<=floor(sqrt(n))",
+      "requires": [
+        "C01",
+        "C03",
+        "C08"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "survivor classification",
+      "statement": "survivors after sqrt extraction equal primes p with sqrt(n)<p<=n",
+      "requires": [
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "factorial-to-primorial bridge",
+      "statement": "extractedProduct*survivorProduct=n!; lowNonemptyStageProduct*survivorProduct=n#",
+      "requires": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ]
+    },
+    {
+      "id": "C14",
+      "title": "exponent incidence duality",
+      "statement": "e in V_N(b) iff b in L_e(N), stacks downward closed",
+      "requires": []
+    },
+    {
+      "id": "C15",
+      "title": "existing kernel adapters",
+      "statement": "new Y/Z and inverse axes equal existing values; no existing symbol redefinition",
+      "requires": [
+        "C03",
+        "C05",
+        "C06"
+      ]
+    }
+  ],
+  "lean_sequence": [
+    "UnitModularZeroDefs.lean",
+    "UnitModularOwnerPrime.lean",
+    "UnitModularProcessionCompatibility.lean",
+    "UnitModularOwnerLayers.lean",
+    "UnitModularFactorialBridge.lean",
+    "UnitModularExponentFiber.lean",
+    "UnitModularMURAdapter.lean"
+  ],
+  "compatibility_constraints": {
+    "preserve": [
+      "Y",
+      "Z",
+      "Y_inv",
+      "Z_inv",
+      "primeGenerators",
+      "crtOrbitPeriod",
+      "MUR",
+      "OMC",
+      "FiberSpace"
+    ],
+    "prime_list_for_construction": false,
+    "no_sorry": true,
+    "no_project_axioms": true,
+    "no_decide_as_proof": true,
+    "lean_compiled": false,
+    "eliminates_all_MUR_PIE": false,
+    "modulo_one_redefined": false
+  },
+  "regression_cases": {
+    "2": {
+      "unit": [
+        2,
+        2,
+        1
+      ],
+      "square": [
+        2,
+        1,
+        2
+      ]
+    },
+    "12": {
+      "unit": [
+        12,
+        2,
+        6
+      ],
+      "square": [
+        12,
+        3,
+        4
+      ]
+    },
+    "25": {
+      "unit": [
+        25,
+        5,
+        5
+      ],
+      "square": [
+        25,
+        5,
+        5
+      ]
+    },
+    "36": {
+      "unit": [
+        36,
+        2,
+        18
+      ],
+      "square": [
+        36,
+        6,
+        6
+      ]
+    }
+  },
+  "open_bridge": "Prove the exact correspondence between first-owner x exponent-fiber states and proof-critical paired MUR obstruction families before replacing PIE/Bonferroni bounds."
+}

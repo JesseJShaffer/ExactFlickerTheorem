@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "revision": "R018",
+  "archive": "5UP_Goldbach_Registry_R018_Reproducibility_and_Source_Audit.zip",
+  "archive_sha256": "4c807912a9a355d3c7d43cd9cc05bbf31c890ac7fbc1debec3b39adfeb62c623",
+  "zip_members": 52,
+  "hashed_content_members": 51,
+  "all_member_sha256_valid": true,
+  "all_r001_r018_registry_json_included": true,
+  "filesystem_source_integrity_not_kernel_compilation": true
+}

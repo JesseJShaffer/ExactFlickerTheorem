@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "targets": 4,
+  "checkpoints": 24,
+  "partial_owner_monotone": true,
+  "full_first_factor_catalog_recovers_exact_upper_cofactor_loss": true,
+  "rows": [
+    {
+      "E": 250000,
+      "z": 62,
+      "K": 62,
+      "certified_loss_credit": 0,
+      "lower_margin": 1305,
+      "actual_loss_ceiling": 4
+    },
+    {
+      "E": 250000,
+      "z": 62,
+      "K": 72,
+      "certified_loss_credit": 1,
+      "lower_margin": 1306,
+      "actual_loss_ceiling": 4
+    },
+    {
+      "E": 250000,
+      "z": 62,
+      "K": 87,
+      "certified_loss_credit": 2,
+      "lower_margin": 1307,
+      "actual_loss_ceiling": 4
+    },
+    {
+      "E": 250000,
+      "z": 62,
+      "K": 112,
+      "certified_loss_credit": 3,
+      "lower_margin": 1308,
+      "actual_loss_ceiling": 4
+    },
+    {
+      "E": 250000,
+      "z": 62,
+      "K": 162,
+      "certified_loss_credit": 4,
+      "lower_margin": 1309,
+      "actual_loss_ceiling": 4
+    },
+    {
+      "E": 250000,
+      "z": 62,
+      "K": 499,
+      "certified_loss_credit": 4,
+      "lower_margin": 1309,
+      "actual_loss_ceiling": 4
+    },
+    {
+      "E": 500000,
+      "z": 79,
+      "K": 79,
+      "certified_loss_credit": 0,
+      "lower_margin": 2288,
+      "actual_loss_ceiling": 17
+    },
+    {
+      "E": 500000,
+      "z": 79,
+      "K": 89,
+      "certified_loss_credit": 1,
+      "lower_margin": 2289,
+      "actual_loss_ceiling": 17
+    },
+    {
+      "E": 500000,
+      "z": 79,
+      "K": 104,
+      "certified_loss_credit": 4,
+      "lower_margin": 2292,
+      "actual_loss_ceiling": 17
+    },
+    {
+      "E": 500000,
+      "z": 79,
+      "K": 129,
+      "certified_loss_credit": 5,
+      "lower_margin": 2293,
+      "actual_loss_ceiling": 17
+    },
+    {
+      "E": 500000,
+      "z": 79,
+      "K": 179,
+      "certified_loss_credit": 8,
+      "lower_margin": 2296,
+      "actual_loss_ceiling": 17
+    },
+    {
+      "E": 500000,
+      "z": 79,
+      "K": 707,
+      "certified_loss_credit": 17,
+      "lower_margin": 2305,
+      "actual_loss_ceiling": 17
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "K": 100,
+      "certified_loss_credit": 0,
+      "lower_margin": 3728,
+      "actual_loss_ceiling": 66
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "K": 110,
+      "certified_loss_credit": 6,
+      "lower_margin": 3734,
+      "actual_loss_ceiling": 66
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "K": 125,
+      "certified_loss_credit": 8,
+      "lower_margin": 3736,
+      "actual_loss_ceiling": 66
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "K": 150,
+      "certified_loss_credit": 13,
+      "lower_margin": 3741,
+      "actual_loss_ceiling": 66
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "K": 200,
+      "certified_loss_credit": 25,
+      "lower_margin": 3753,
+      "actual_loss_ceiling": 66
+    },
+    {
+      "E": 1000000,
+      "z": 100,
+      "K": 999,
+      "certified_loss_credit": 66,
+      "lower_margin": 3794,
+      "actual_loss_ceiling": 66
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "K": 106,
+      "certified_loss_credit": 0,
+      "lower_margin": 9186,
+      "actual_loss_ceiling": 2
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "K": 116,
+      "certified_loss_credit": 0,
+      "lower_margin": 9186,
+      "actual_loss_ceiling": 2
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "K": 131,
+      "certified_loss_credit": 1,
+      "lower_margin": 9187,
+      "actual_loss_ceiling": 2
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "K": 156,
+      "certified_loss_credit": 1,
+      "lower_margin": 9187,
+      "actual_loss_ceiling": 2
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "K": 206,
+      "certified_loss_credit": 1,
+      "lower_margin": 9187,
+      "actual_loss_ceiling": 2
+    },
+    {
+      "E": 1200000,
+      "z": 106,
+      "K": 1095,
+      "certified_loss_credit": 2,
+      "lower_margin": 9188,
+      "actual_loss_ceiling": 2
+    }
+  ]
+}

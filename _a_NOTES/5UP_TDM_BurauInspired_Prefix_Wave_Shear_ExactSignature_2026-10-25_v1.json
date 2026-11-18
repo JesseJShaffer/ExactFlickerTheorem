@@ -1,0 +1,382 @@
+{
+  "schema": "5up.ledgerlog.tdm_burau_prefix_wave_shear.v1",
+  "date": "2026-10-25",
+  "timezone": "America/Phoenix",
+  "version": "v1",
+  "title": "TDM and Burau-inspired operators for 5UP Prefix/Wave/Shear and Exact Signature",
+  "project": [
+    "5UP-MUR-Space",
+    "5iBER",
+    "FiberSpace",
+    "TrackC",
+    "TrackBC"
+  ],
+  "companion_markdown": "5UP_TDM_BurauInspired_Prefix_Wave_Shear_ExactSignature_2026-10-25_v1.md",
+  "destination": "5UP-MUR-Space/Working/5UP-Project-Coordination-Folders/LedgerLog/2026-10-25/",
+  "custody": {
+    "new_artifact_only": true,
+    "modify_existing_drive_files": false,
+    "modify_kernels": false,
+    "status": "research proposal, not benchmark or Goldbach proof"
+  },
+  "definitions": {
+    "qr": "X=m*Q_m(X)+r_m(X), Q=floor(X/m), r=X mod m, 0<=r<m",
+    "full_modular_signature": "FMS(X)=[(m,Q_m(X),r_m(X)) for selected moduli m] including composite moduli",
+    "prime_modular_signature": "PMS(X)=FMS(X) restricted to prime moduli",
+    "exact_signature": "ExactSignature(n)=ascending normalized (prime, exponent) list; GPF view is reverse",
+    "global_species": "order-independent projection of normalized prime-exponent map",
+    "prefix": "periodic lower-prime sieve mask; admissible does not imply prime",
+    "wave": "physical segment and joint quotient/residual evolution",
+    "shear": "quotient-governed exact modular residual transport",
+    "tdm": "computational scheduling of phase/owner channels; distinct from physical integer slot index",
+    "pdm": "forward/reflected modular phase channel comparison",
+    "raw_strike": "divisible endpoint, with separate header/self-zero rule for compositeness",
+    "first_owner": "least prime factor of an actually composite endpoint, no double ownership"
+  },
+  "exact_identities": [
+    {
+      "id": "euclidean_qr",
+      "expression": "X=m*Q+r, 0<=r<m",
+      "assumptions": [
+        "m>0"
+      ],
+      "status": "elementary exact"
+    },
+    {
+      "id": "shear",
+      "expression": "Shear_m((Q,r),h)=(Q+floor((r+h)/m),(r+h) mod m)",
+      "assumptions": [
+        "m>0",
+        "valid integer coordinate"
+      ],
+      "status": "elementary exact"
+    },
+    {
+      "id": "shear_compose",
+      "expression": "Shear_m(Shear_m(s,h),k)=Shear_m(s,h+k)",
+      "assumptions": [
+        "m>0",
+        "valid signed coordinate states"
+      ],
+      "status": "elementary exact"
+    },
+    {
+      "id": "weighted_cycle_step",
+      "expression": "T_m(z)e_r=z^floor((r+1)/m)*e_((r+1) mod m)",
+      "assumptions": [
+        "m>=2",
+        "Laurent polynomial ring"
+      ],
+      "status": "derived proposed operator"
+    },
+    {
+      "id": "weighted_cycle_power",
+      "expression": "T_m(z)^h e_r=z^floor((r+h)/m)*e_((r+h) mod m)",
+      "assumptions": [
+        "m>=2",
+        "h integer",
+        "0<=r<m"
+      ],
+      "status": "derived exact"
+    },
+    {
+      "id": "weighted_cycle_turn",
+      "expression": "T_m(z)^m=z*I",
+      "assumptions": [
+        "m>=2"
+      ],
+      "status": "derived exact"
+    },
+    {
+      "id": "higher_prime_cycle",
+      "expression": "T_q(z)^(q*W)=z^W*I",
+      "assumptions": [
+        "q>=2",
+        "W positive"
+      ],
+      "status": "derived exact"
+    },
+    {
+      "id": "prefix_phase",
+      "expression": "(j*W+a) mod p=a mod p",
+      "assumptions": [
+        "p divides W"
+      ],
+      "status": "elementary exact"
+    },
+    {
+      "id": "goldbach_strike",
+      "expression": "q divides (M-R) iff R equiv M mod q; q divides (M+R) iff R equiv -M mod q",
+      "assumptions": [
+        "q>0"
+      ],
+      "status": "elementary exact"
+    },
+    {
+      "id": "paired_prefix_next_prime",
+      "expression": "sum_(j=0..q-1) Prefix_(qW)(x+jW)=(q-2)*Prefix_W(x)",
+      "assumptions": [
+        "q odd prime",
+        "q coprime W",
+        "admitted +2 pair under W"
+      ],
+      "status": "project source exact"
+    },
+    {
+      "id": "odd_slot_count",
+      "expression": "H(K,q,c)=floor(K/q)+1[c<=K mod q]",
+      "assumptions": [
+        "q>0",
+        "1<=c<=q",
+        "c=q stands for zero residue"
+      ],
+      "status": "elementary exact"
+    },
+    {
+      "id": "phase_separation",
+      "expression": "c_minus(E)-c_plus equiv E*inverse(2) equiv E/2 mod q",
+      "assumptions": [
+        "q odd"
+      ],
+      "status": "project source exact"
+    }
+  ],
+  "example": {
+    "W": 30,
+    "q": 7,
+    "base_pair": [
+      17,
+      19
+    ],
+    "transport_wave_count": 7,
+    "pairs": [
+      [
+        17,
+        19
+      ],
+      [
+        47,
+        49
+      ],
+      [
+        77,
+        79
+      ],
+      [
+        107,
+        109
+      ],
+      [
+        137,
+        139
+      ],
+      [
+        167,
+        169
+      ],
+      [
+        197,
+        199
+      ]
+    ],
+    "q_strike_indices": [
+      1,
+      2
+    ],
+    "q_admitted_indices": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "prime_pair_caveat": "169=13^2 is composite; q-admitted does not imply both endpoints prime"
+  },
+  "scheduler": [
+    {
+      "stage": "T1",
+      "name": "Prefix",
+      "input": [
+        "W",
+        "A",
+        "slots"
+      ],
+      "output": [
+        "reused prefix mask"
+      ],
+      "strategy": "cached wheel/bitset"
+    },
+    {
+      "stage": "T2",
+      "name": "Wave/PDM",
+      "input": [
+        "wave_index",
+        "higher primes",
+        "endpoints"
+      ],
+      "output": [
+        "residue and strike channels"
+      ],
+      "strategy": "incremental modular clocks"
+    },
+    {
+      "stage": "T3",
+      "name": "Shear",
+      "input": [
+        "QR state",
+        "signed displacement"
+      ],
+      "output": [
+        "transported QR/physical certificates"
+      ],
+      "strategy": "divmod carry"
+    },
+    {
+      "stage": "T4",
+      "name": "Owner/Exact",
+      "input": [
+        "actual endpoints",
+        "strike events"
+      ],
+      "output": [
+        "LPF owner",
+        "factorization exact signature",
+        "species"
+      ],
+      "strategy": "segmented factorization and source-preserving labels"
+    },
+    {
+      "stage": "T5",
+      "name": "MUR",
+      "input": [
+        "paired masks",
+        "owner ledger"
+      ],
+      "output": [
+        "exact counts",
+        "witnesses"
+      ],
+      "strategy": "bitset intersection and disjoint population ledger"
+    }
+  ],
+  "benchmark": {
+    "engines": [
+      "direct divmod/factorization reference",
+      "TDM cached mask and phase clocks",
+      "small sparse Laurent operator oracle"
+    ],
+    "parameters": {
+      "primorial_W": [
+        30,
+        210,
+        2310
+      ],
+      "factorial_A": [
+        120,
+        5040
+      ],
+      "targets_E": [
+        60,
+        62,
+        94
+      ],
+      "signed_displacements": true
+    },
+    "resource_limits": {
+      "seconds_per_run_max": 570,
+      "working_ram_gib_less_than": 8,
+      "chunk_mb_less_than": 50,
+      "heavy_runs_in_assistant_environment": false
+    },
+    "acceptance_gates": [
+      "exact QR equality and inverse reconstruction",
+      "signed Shear composition",
+      "weighted cycle operator oracle equality",
+      "Prefix strike flags and prime headers",
+      "locked/split phase correctness",
+      "finite-window carry-bit cardinalities",
+      "single LPF owner per composite",
+      "LPF/GPF ExactSignature and species agree with reference",
+      "complete next-prime cycle q-2 counts",
+      "MUR paired counts exact",
+      "independent verifier, hashes and logs"
+    ],
+    "metrics": [
+      "wall_seconds",
+      "cpu_seconds",
+      "peak_rss_bytes",
+      "output_bytes",
+      "rows_per_second",
+      "verified_row_count",
+      "mismatch_count"
+    ],
+    "status": "not run"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Incremental wave phase updates reduce repeated modular divisions",
+      "state": "untested"
+    },
+    {
+      "id": "H2",
+      "claim": "Bitpacked masks improve memory use for paired MUR intersections",
+      "state": "untested"
+    },
+    {
+      "id": "H3",
+      "claim": "Small polynomial operators assist proof audit, dense Burau matrices do not accelerate production",
+      "state": "untested"
+    },
+    {
+      "id": "H4",
+      "claim": "Segmented factorization is superior to inferring exact prime exponent maps from lower masks",
+      "state": "untested"
+    },
+    {
+      "id": "H5",
+      "claim": "Closed-form complete-cycle occupancy beats enumerating all rows for aggregate-only questions",
+      "state": "untested"
+    }
+  ],
+  "lean_candidates": [
+    "modularShear_compose",
+    "weightedCyclicOperator_step",
+    "weightedCyclicOperator_full_turn",
+    "prefix_wave_shift_invariant",
+    "nextPrimePairedPrefix_cycle",
+    "finitePhaseCount_exact",
+    "goldbachLockedSplitPhase",
+    "ownerPartition_disjoint",
+    "ownerMURConservation"
+  ],
+  "known_non_claims": [
+    "not a classical braid-group Burau representation",
+    "not a measured performance improvement",
+    "not a primality inference from lower Prefix",
+    "not a Goldbach closure theorem",
+    "no modifications to existing files"
+  ],
+  "sources": [
+    {
+      "title": "5UP_Modular_Wave_Shears_Rays_Flicker_Reference_2026-10-03.txt",
+      "drive_file_id": "1KRZFjYZa2RIHKg5nTjRBx5p6H3iyL2a6"
+    },
+    {
+      "title": "5UP_Shear_Wave_Complete_Modular_Map_Prime_Interference_2026-10-05.md.txt",
+      "drive_file_id": "1xd3xJDjR8uZPfrh9-Gb44PcN63Q9Ttkn"
+    },
+    {
+      "title": "CC04_5iBER_Native_Prefix_Wave_Shear_Mathematical_Handoff_2026-10-18.md.txt",
+      "drive_file_id": "1VRvF-mWtx56fG3hWezh2KIW3_h2jEi-b"
+    },
+    {
+      "title": "5UP_Anchor_Reciprocity_TDM_Flicker_ExactSpecies_Unified_Research_2026-10-25_v1.md",
+      "drive_file_id": "1PEXyhvg9fYNAk7wQP5VKFDDKHNZCYtM5"
+    },
+    {
+      "title": "5UP_LPF_GPF_ExactSignature_GlobalSpecies_ExactGapSignature_2026-10-24_v2.md",
+      "drive_file_id": "1SBj4zRAcNMtoJlG0WkqFYpVOVSoM-xx6"
+    }
+  ]
+}

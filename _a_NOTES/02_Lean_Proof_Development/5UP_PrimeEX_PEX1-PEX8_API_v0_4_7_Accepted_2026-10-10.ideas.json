@@ -1,0 +1,394 @@
+{
+  "schema": "5UP.LedgerLog.PrimeEXAcceptedCheckpoint.v1",
+  "date": "2026-10-10",
+  "title": "PrimeEX PEX1–PEX8 + Native API v0.4.7 accepted checkpoint",
+  "status": "ACCEPTED_INSTALLED_CLIENT_VERIFIED",
+  "scope": "PrimeEX modular signature, proof certification, and native Lean/Python API integration; not an unconditional Goldbach or Twin Primes proof",
+  "checkpoint": {
+    "name": "FiberSpace-Oct10_CMB_API_0_4_7_PrimeEX_Accepted",
+    "git_upload": "reported_complete_by_user",
+    "git_commit_hash": null,
+    "git_remote_url": null,
+    "kernel_project": "~/Fork/FiberSpaceCombined"
+  },
+  "definitions": {
+    "base_conditions": {
+      "N": "natural number",
+      "x": "natural modulus; x>=2 for certified depth and logarithm"
+    },
+    "four_field_coordinate": {
+      "Q": "N / x (natural division)",
+      "r": "N % x",
+      "eQ": "Q / x",
+      "er": "Q % x"
+    },
+    "six_field_coordinate": [
+      "Q",
+      "r",
+      "eQ",
+      "er",
+      "eDepth",
+      "eMax"
+    ],
+    "eDepth": "Maximum k with x^k dividing N, for N>0 and x>=2; stops on first nonzero residual",
+    "eMax": "Nat.log x N = floor(log base x of N) for N>0 and x>=2",
+    "edge_cases": {
+      "N_zero": "eDepth = null; eMax = null",
+      "x_below_2": "not a valid certified depth/log base"
+    },
+    "clarification": "eQ is the second quotient, not an exponent; for composite x, eDepth is x-adic base-power depth, not a prime valuation"
+  },
+  "lean": {
+    "modules": [
+      {
+        "number": 1,
+        "module": "PEX1_PrimeEXCoordinate.lean",
+        "purpose": "Four-field coordinate (Q,r,eQ,er), qrEncode pairing and domain groundwork",
+        "status": "compiled"
+      },
+      {
+        "number": 2,
+        "module": "PEX2_PrimeEXAlgebra.lean",
+        "purpose": "Arithmetic identities and reconstruction for the two quotient/residual layers",
+        "status": "compiled"
+      },
+      {
+        "number": 3,
+        "module": "PEX3_PrimeEXQuotientBridge.lean",
+        "purpose": "Bridge quotient iteration and residual coordinates to native modular arithmetic",
+        "status": "compiled_after_v0_1_2_repair"
+      },
+      {
+        "number": 4,
+        "module": "PEX4_PrimeEXDepthBridge.lean",
+        "purpose": "Base-power divisibility / exact-scale-depth correspondence through existing HasExactScaleDepth",
+        "status": "compiled"
+      },
+      {
+        "number": 5,
+        "module": "PEX5_PrimeEXPrimeArithmetic.lean",
+        "purpose": "PrimeDepth, prime-power exactness and uniqueness",
+        "status": "compiled"
+      },
+      {
+        "number": 6,
+        "module": "PEX6_PrimeEXSpeciesBridge.lean",
+        "purpose": "Bridge PrimeEX prime depth to Track F ExactSpecies native exponent/support",
+        "status": "compiled"
+      },
+      {
+        "number": 7,
+        "module": "PEX7_PrimeEXVisible.lean",
+        "purpose": "Six-field visible encode6 and executable eDepth/eMax, Lean API projection",
+        "status": "compiled"
+      },
+      {
+        "number": 8,
+        "module": "PEX8_PrimeEXDepthCertified.lean",
+        "purpose": "Prove computed eDepth equals exact-scale certificate and maximal power divisor; Nat.log eMax bridge",
+        "status": "compiled_after_v0_3_1_proof_repair"
+      }
+    ],
+    "namespaces": [
+      "FiveUP.UnitModular.PrimeEX",
+      "FiveUP",
+      "FiveUP.TrackF.ExactSpecies"
+    ],
+    "core_theorems": [
+      {
+        "name": "eDepth_eq_some_iff_hasExactScaleDepth",
+        "statement": "For 0<N and 2<=x: eDepth N x = some e iff FiveUP.HasExactScaleDepth x N e",
+        "status": "host_compiled"
+      },
+      {
+        "name": "eDepth_eq_some_iff_pow_dvd",
+        "statement": "For 0<N and 2<=x: eDepth N x = some e iff x^e divides N and not x^(e+1) divides N",
+        "status": "host_compiled"
+      },
+      {
+        "name": "eMax_eq_natLog",
+        "statement": "For 0<N and 2<=x: eMax N x = some (Nat.log x N)",
+        "status": "host_compiled"
+      },
+      {
+        "name": "es_native_exponent_eq_visibleDepth",
+        "statement": "On nativePrimeSupport n, encode6 n p eDepth equals ExactSpecies.nativeExponentValue n p",
+        "status": "host_compiled"
+      }
+    ],
+    "axiom_audit": {
+      "allowed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "forbidden_unexpected_axioms_reported": false,
+      "reviewed_api_axiom_reports": 27,
+      "note": "PEX8 printed theorem dependencies show standard Lean axioms only; compilation does not prove Goldbach/Twin Primes"
+    },
+    "known_nonblocking_warnings": [
+      "if_neg deprecated in PEX8; suggestion ite_eq_right",
+      "mathlib and batteries local working tree changes reported in Lean logs"
+    ]
+  },
+  "api": {
+    "python_distribution": "murhpc-native-api",
+    "python_client_version": "0.4.7",
+    "lean_service_version": "0.4.6",
+    "protocol": "murhpc-native-api-v1",
+    "operation_count": 32,
+    "operations": [
+      "health",
+      "bezout",
+      "affine_bounds",
+      "paired_family",
+      "family_point",
+      "family_page",
+      "parameter_at",
+      "parameter_index",
+      "signed_qr",
+      "natural_qr",
+      "wave_coordinate",
+      "shear_transport",
+      "wave_ray",
+      "wave_fiber",
+      "prefix_wave_mask",
+      "source_prefix_card",
+      "source_species_counts",
+      "trackc_stage_cost",
+      "trackc_capacity",
+      "signed_owner_spectrum",
+      "arithmetic_signature",
+      "inverse_phase",
+      "primeex_qr_projection",
+      "primeex_six_fields",
+      "semiprime_witness",
+      "source_pair_page",
+      "source_window_summary",
+      "source_window_page",
+      "prefix_wave_window_count",
+      "trackc_capacity_summary",
+      "signed_owner_spectrum_summary",
+      "source_window_count_cached"
+    ],
+    "new_operation": "primeex_six_fields",
+    "call_example": "api.request(\"primeex_six_fields\", n=\"180\", d=\"3\")",
+    "output_fields": [
+      "Q",
+      "r",
+      "eQ",
+      "er",
+      "eDepth",
+      "eMax"
+    ],
+    "old_operation_retained": "primeex_qr_projection",
+    "limits": {
+      "cpus": 6,
+      "aggregate_rss_bytes": 12000000000,
+      "seconds": 14400
+    },
+    "integration_status": "INSTALLED_CLIENT_ACCEPTED",
+    "validation": {
+      "old_source_pins": 427,
+      "old_pins_matched": 424,
+      "old_pins_changed": 3,
+      "old_pins_missing": 0,
+      "changed_old_pins": [
+        "API/Lean/MURHPCNativeAPIService.lean",
+        "TrackC/Integration/TrackC.lean",
+        "lakefile.toml"
+      ],
+      "new_candidate_source_control_pins": 438,
+      "reviewed_artifacts": 445,
+      "review_stages_passed": 7,
+      "legacy_regression_checks_passed": 1883,
+      "primeex_live_cases_passed": 17,
+      "api_axiom_reports": 27,
+      "operations": 32
+    },
+    "acceptance_receipt": {
+      "path": "~/Fork/FiberSpaceCombined/MURHPCNativeAPIReceipt_v047.json",
+      "sha256": "b31e331f4abecaece72cebcb789833fd2594c449388070197975cb6e82850414",
+      "status": "PASS_ISSUED_AND_STAGED_CLIENT_ACCEPTED"
+    },
+    "installed_client_receipt_status": "INSTALLED_CLIENT_ACCEPTED",
+    "rollback": {
+      "old_installed_version": "0.4.6",
+      "old_legacy_receipt_preserved": true,
+      "original_wheel_path": "~/Downloads/MURHPC_Native_API_v0_4_6_paired_phase_candidate/dist/murhpc_native_api-0.4.6-py3-none-any.whl"
+    }
+  },
+  "runtime_examples": [
+    {
+      "N": 0,
+      "x": 3,
+      "Q": 0,
+      "r": 0,
+      "eQ": 0,
+      "er": 0,
+      "eDepth": null,
+      "eMax": null
+    },
+    {
+      "N": 1,
+      "x": 2,
+      "Q": 0,
+      "r": 1,
+      "eQ": 0,
+      "er": 0,
+      "eDepth": 0,
+      "eMax": 0
+    },
+    {
+      "N": 180,
+      "x": 3,
+      "Q": 60,
+      "r": 0,
+      "eQ": 20,
+      "er": 0,
+      "eDepth": 2,
+      "eMax": 4
+    },
+    {
+      "N": 243,
+      "x": 3,
+      "Q": 81,
+      "r": 0,
+      "eQ": 27,
+      "er": 0,
+      "eDepth": 5,
+      "eMax": 5
+    },
+    {
+      "N": 72,
+      "x": 2,
+      "Q": 36,
+      "r": 0,
+      "eQ": 18,
+      "er": 0,
+      "eDepth": 3,
+      "eMax": 6
+    },
+    {
+      "N": 36,
+      "x": 6,
+      "Q": 6,
+      "r": 0,
+      "eQ": 1,
+      "er": 0,
+      "eDepth": 2,
+      "eMax": 2
+    },
+    {
+      "N": 531441,
+      "x": 9,
+      "Q": 59049,
+      "r": 0,
+      "eQ": 6561,
+      "er": 0,
+      "eDepth": 6,
+      "eMax": 6
+    },
+    {
+      "N": 1152921504606846976,
+      "x": 2,
+      "Q": 576460752303423488,
+      "r": 0,
+      "eQ": 288230376151711744,
+      "er": 0,
+      "eDepth": 60,
+      "eMax": 60
+    }
+  ],
+  "milestones": [
+    {
+      "phase": "PEX1–PEX6",
+      "result": "Additive math foundation and bridges compiled; targeted PEX3 repair applied"
+    },
+    {
+      "phase": "PEX7",
+      "result": "Six-field visible signature, direct Lean service extension, smoke compiled"
+    },
+    {
+      "phase": "PEX8 v0.3.0",
+      "result": "First proof draft failed on one quotient positivity proof and two option guards; no underlying arithmetic failure identified"
+    },
+    {
+      "phase": "PEX8 v0.3.1",
+      "result": "Targeted proof repair compiled; theorem smoke and standard axiom audit passed"
+    },
+    {
+      "phase": "Native v0.4.6/PrimeEX live",
+      "result": "Direct Lean health + 17 six-field outputs and QR compatibility passed"
+    },
+    {
+      "phase": "Client baseline drift",
+      "result": "Three of 427 old pins changed: TrackC import aggregator, Lean service and lakefile; old client rejected TrackC by source hash"
+    },
+    {
+      "phase": "v0.4.7 candidate",
+      "result": "438 pinned inputs, seven review stages passed"
+    },
+    {
+      "phase": "Legacy compatibility",
+      "result": "Unmodified 1,883 substantive checks passed using staged reviewed v0.4.7 client; two-line harness compatibility adjustment"
+    },
+    {
+      "phase": "Final acceptance",
+      "result": "Distinct v0.4.7 receipt generated; staged client PASS; v0.4.7 wheel installed and installed-client PASS"
+    },
+    {
+      "phase": "Checkpoint",
+      "result": "FiberSpace-Oct10_CMB_API_0_4_7_PrimeEX_Accepted checkpoint created and uploaded to Git per user report"
+    }
+  ],
+  "follow_on_work": {
+    "status": "optional_not_part_of_acceptance",
+    "items": [
+      "Use proven six-field signature in exact-species/modular-signature research without changing the accepted API",
+      "Preserve the v0.4.6 rollback wheel and receipts",
+      "Record Git commit SHA/remote if user provides them",
+      "Treat Goldbach/Twin Primes goals as open until separate unconditional theorem proof is checked"
+    ]
+  },
+  "evidence": [
+    {
+      "artifact": "BUILD_PEX_DepthCertifiedSmoke.log",
+      "claim": "Lean theorem signatures and #print axioms show only standard axioms"
+    },
+    {
+      "artifact": "LIVE_API_DIRECT_RESULTS.json",
+      "claim": "17 real Lean six-field results + backwards-compatible QR, 32-operation health"
+    },
+    {
+      "artifact": "PRIMEEX_V047_REACCEPTANCE_MATRIX.json",
+      "claim": "427 original pins: 424 match, 3 changed, 0 missing; 31 original names present"
+    },
+    {
+      "artifact": "REACCEPTANCE_REVIEW_RESULTS(1).json",
+      "claim": "Seven Lean/API review stages passed; legacy harness initially blocked"
+    },
+    {
+      "artifact": "legacy_1883.log",
+      "claim": "Original v0.4.6 harness rejected newer TrackC hash before running tests"
+    },
+    {
+      "artifact": "LEGACY_V047_RECHECK.json",
+      "claim": "1,883 unchanged legacy test assertions pass with the staged v0.4.7 client"
+    },
+    {
+      "artifact": "FINAL_V047_ACCEPTANCE_REPORT.json",
+      "claim": "438 pins, 7 review stages, 1,883 legacy checks, 17 PrimeEX cases, 445 artifacts, 27 axiom reports; v0.4.7 acceptance receipt issued"
+    },
+    {
+      "artifact": "INSTALLED_V047_VERIFICATION.json",
+      "claim": "Installed Python client v0.4.7 accepted with 32 operations and service 0.4.6"
+    }
+  ],
+  "provenance": {
+    "source": "User-supplied host terminal logs and uploaded JSON/Lean smoke evidence from this conversation",
+    "host_accepted": "Supported by final v0.4.7 receipt + installed verification files",
+    "git_upload": "User-reported, not independently verified by this record"
+  },
+  "companion_markdown": "5UP_PrimeEX_PEX1-PEX8_API_v0_4_7_Accepted_2026-10-10.md"
+}

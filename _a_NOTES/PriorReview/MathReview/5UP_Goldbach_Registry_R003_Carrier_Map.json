@@ -1,0 +1,105 @@
+{
+  "version": "R003",
+  "items": [
+    {
+      "id": "CM-01",
+      "from": "odd MUR physical radii R_M",
+      "to": "odd lower prime-source X_M",
+      "map": "R↦M−R; x↦M−x",
+      "status": "UNIVERSAL_EXACT",
+      "theorem": "GBC-REL-0001"
+    },
+    {
+      "id": "CM-02",
+      "from": "native zero-obstruction offset witness subset",
+      "to": "UnitProgression.goldbachSet M",
+      "map": "R↦M−R",
+      "status": "KERNELREVIEW_SOURCE_DECLARATION_STATIC_NOT_NEW_COMPILE",
+      "theorems": [
+        "GBC-REL-0003",
+        "GBC-REL-0004"
+      ]
+    },
+    {
+      "id": "CM-03",
+      "from": "odd physical blocked carrier B_M",
+      "to": "lower-proper-hit ∪ upper-proper-hit",
+      "map": "membership equivalence",
+      "status": "UNIVERSAL_EXACT",
+      "theorem": "GBC-REL-0008"
+    },
+    {
+      "id": "CM-04",
+      "from": "odd blocked carrier B_M",
+      "to": "disjoint first-owner (side,p) fibers",
+      "map": "deterministic LPF and tie-left selection",
+      "status": "UNIVERSAL_EXACT_MATH; NATIVE_ADAPTER_REQUIRED",
+      "theorems": [
+        "GBC-REL-0011",
+        "GBC-REL-0012"
+      ]
+    },
+    {
+      "id": "CM-05",
+      "from": "prime-conditional factorial Wave cells",
+      "to": "physical odd sources and MUR radii",
+      "map": "clipped x=jN!+cW+r, R=M−x",
+      "status": "UNIVERSAL_EXACT_GEOMETRY",
+      "theorems": [
+        "GBC-REL-0018",
+        "GBC-REL-0019"
+      ]
+    },
+    {
+      "id": "CM-06",
+      "from": "full-gcd Prefix survivor",
+      "to": "proper physical sieve survivor",
+      "map": "inclusion, not equality; prime-self rescue",
+      "status": "PROPER_SUBSET_POSSIBLE",
+      "theorems": [
+        "GBC-REL-0016",
+        "GBC-REL-0017"
+      ]
+    },
+    {
+      "id": "CM-07",
+      "from": "native unfiltered M−1 offset frame",
+      "to": "odd-MUR physical radius frame",
+      "map": "filter by odd lower source and physical lower bound; retain complement incidence",
+      "status": "BRIDGE_PREMISE_REQUIRED_FOR_LEAN",
+      "theorems": [
+        "GBC-REL-0033",
+        "GBC-REL-0034"
+      ]
+    },
+    {
+      "id": "CM-08",
+      "from": "V70 native Raw",
+      "to": "disjoint Q* and K resonance remainder",
+      "map": "native partition at same midpoint and z",
+      "status": "SOURCE_REPORTED; NEED PINNED API REPLAY",
+      "theorem": "GBC-REL-0024"
+    },
+    {
+      "id": "CM-09",
+      "from": "Batch111 triples",
+      "to": "blocked physical keys",
+      "map": "(q,r,s)↦min(qr,E−qr) then radius M−key",
+      "status": "UNIVERSAL_INTO_NOT_ONTO",
+      "theorems": [
+        "GBC-REL-0027",
+        "GBC-REL-0028"
+      ]
+    },
+    {
+      "id": "CM-10",
+      "from": "Batch118 generic raw CRT counts",
+      "to": "V70 Raw/Q*/J first-owner budget",
+      "map": "no established all-carrier bijection",
+      "status": "OPEN_NO_CARRIER_EQUIVALENCE",
+      "theorem": "GBC-REL-0030"
+    }
+  ],
+  "all_maps_have_typed_carriers": true,
+  "source_root": "5UP_Goldbach_Living_Theorem_Registry_R003.json"
+}

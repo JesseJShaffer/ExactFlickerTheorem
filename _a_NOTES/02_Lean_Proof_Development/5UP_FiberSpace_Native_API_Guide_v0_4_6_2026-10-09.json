@@ -1,0 +1,242 @@
+{
+  "schema": "5UP.FiberSpace.NativeAPI.Guide.v0.4.6.2026-10-09",
+  "release": "0.4.6",
+  "release_status": "HOST_ACCEPTED",
+  "api_module": "murhpc_native_api",
+  "api_client": "NativeLeanHPC",
+  "protocol": "murhpc-native-api-v1",
+  "reported_kernel_checkpoint": "FiberSpace-Oct8_Combined_v3_C4_ES12A",
+  "backend": "Lean interpreter via local Lake; no Python arithmetic fallback",
+  "operations": [
+    {
+      "name": "health",
+      "definition": "def health(self)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "bezout",
+      "definition": "def bezout(self, q, s)",
+      "returns": "legacy typed dataclass"
+    },
+    {
+      "name": "affine_bounds",
+      "definition": "def affine_bounds(self, lower, upper, c, d)",
+      "returns": "legacy typed dataclass"
+    },
+    {
+      "name": "paired_family",
+      "definition": "def paired_family(self, E, q, s, *, a0=None, b0=None)",
+      "returns": "legacy typed dataclass"
+    },
+    {
+      "name": "family_point",
+      "definition": "def family_point(self, E, q, s, k, *, a0=None, b0=None)",
+      "returns": "legacy typed dataclass"
+    },
+    {
+      "name": "family_page",
+      "definition": "def family_page(self, E, q, s, *, offset=0, limit=256, odd_only=True, a0=None, b0=None)",
+      "returns": "legacy typed dataclass"
+    },
+    {
+      "name": "parameter_at",
+      "definition": "def parameter_at(self, lower, n)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "parameter_index",
+      "definition": "def parameter_index(self, lower, k)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "signed_qr",
+      "definition": "def signed_qr(self, n, d)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "natural_qr",
+      "definition": "def natural_qr(self, n, d)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "wave_coordinate",
+      "definition": "def wave_coordinate(self, q, j, Gamma, W, a, t)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "shear_transport",
+      "definition": "def shear_transport(self, q, j, Gamma, W, a, t, h)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "wave_ray",
+      "definition": "def wave_ray(self, q, j, Gamma, W, a, t, k)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "wave_fiber",
+      "definition": "def wave_fiber(self, q, j, Gamma, W, a, rho, lo, hi)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "prefix_wave_mask",
+      "definition": "def prefix_wave_mask(self, E, r, lo, hi, D, *, start=0, length=4096, segments=())",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "source_prefix_card",
+      "definition": "def source_prefix_card(self, M, N)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "source_species_counts",
+      "definition": "def source_species_counts(self, M, N)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "trackc_stage_cost",
+      "definition": "def trackc_stage_cost(self, M, N, r, *, D=None, S=())",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "trackc_capacity",
+      "definition": "def trackc_capacity(self, M, N, *, D=None, S=())",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "signed_owner_spectrum",
+      "definition": "def signed_owner_spectrum(self, M, N, M_next, N_next)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "arithmetic_signature",
+      "definition": "def arithmetic_signature(self, n)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "inverse_phase",
+      "definition": "def inverse_phase(self, q, j, Gamma, W, a, rho, u, v)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "primeex_qr_projection",
+      "definition": "def primeex_qr_projection(self, n, d)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "semiprime_witness",
+      "definition": "def semiprime_witness(self, M, N, p)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "source_pair_page",
+      "definition": "def source_pair_page(self, M, N, *, offset=0, limit=128)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "source_window_summary",
+      "definition": "def source_window_summary(self, M, N, lo, hi)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "source_window_page",
+      "definition": "def source_window_page(self, M, N, lo, hi, *, offset=0, limit=128)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "prefix_wave_window_count",
+      "definition": "def prefix_wave_window_count(self, E, r, lo, hi, D)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "trackc_capacity_summary",
+      "definition": "def trackc_capacity_summary(self, M, N, *, D=None, S=())",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "signed_owner_spectrum_summary",
+      "definition": "def signed_owner_spectrum_summary(self, M, N, M_next, N_next)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    {
+      "name": "source_window_count_cached",
+      "definition": "def source_window_count_cached(self, M, N, lo, hi)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    }
+  ],
+  "operation_count": 31,
+  "helpers": {
+    "scan_source_summary": {
+      "definition": "def scan_source_summary(self, M, N, *, chunk_size=4096)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    "iter_family": {
+      "definition": "def iter_family(self, E, q, s, *, odd_only=True, page_size=256, a0=None, b0=None)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    },
+    "request": {
+      "definition": "def request(self, op, **args)",
+      "returns": "native JSON decoded to Python types / scalar as described in guide"
+    }
+  },
+  "limits": {
+    "cpu_affinity_max": 6,
+    "lean_process_group_rss_bytes_max": 12000000000,
+    "session_seconds_max": 14400,
+    "client_timeout_seconds_default": 120,
+    "client_input_integer_decimal_digits_max": 128,
+    "max_frame_bytes": 4096,
+    "response_line_bytes_max": 8388608,
+    "target_small_M": [
+      3,
+      4096
+    ],
+    "target_high_source_M": [
+      3,
+      1000000
+    ],
+    "target_capacity_summary_M": [
+      3,
+      65536
+    ],
+    "N": [
+      2,
+      1024
+    ],
+    "target_strict_cube_cutoff": "2*M < (N+1)^3",
+    "physical_window_bounds": "2<=lo<=hi<=M+1; hi exclusive, width<=4096",
+    "source_window_page_limit": [
+      1,
+      128
+    ],
+    "source_pair_page_limit": [
+      1,
+      128
+    ],
+    "arithmetic_signature_n_max": 8192,
+    "wave_fiber_q_max": 4096,
+    "wave_fiber_inclusive_span_max": 4096,
+    "prefix_wave_mask_inclusive_span_max": 4096
+  },
+  "flicker_definition": {
+    "prefix_role": "fixed admissible full factorial slot positions",
+    "slot": "u=c*(N#)+a; 0<=u<N!",
+    "wave_projection": "x_X(u)=X*N!+u",
+    "actual_flicker_pair": "Wave_X versus Wave_(X+1), same u slots",
+    "turnover": "loss + recovery = symmetric_difference(S_X,S_(X+1))",
+    "net_drift": "recovery - loss = |S_(X+1)|-|S_X|",
+    "incorrect_baseline": "Prefix versus first Wave is initial pruning, not flicker",
+    "next_prime_return": "Wave_X vs Wave_(X+p), p=P_next(N), separate cycle-return audit",
+    "zero_semantics": "proper prime-divisor zero certifies composite; self-zero, 0 and 1 need exception handling",
+    "one_semantics": "survivor; not a prime certificate unless square-root complete",
+    "standalone_public_flicker_operation": false
+  },
+  "data_cautions": {
+    "PrimeEX": "primeex_qr_projection is not full prime-power/exponent certification",
+    "species": "arithmetic_signature uses theorem-connected zero-fiber support",
+    "TrackC_owner": "GPF stage convention differs from Flicker first proper LPF owner",
+    "source_window": "source_window_summary returns species of lower p, page returns lower & upper",
+    "proof": "bounded tests do not prove Goldbach, twin primes, or universal Flicker decay",
+    "weights": "experimental only, no weight-based exclusions"
+  }
+}

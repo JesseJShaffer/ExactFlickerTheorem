@@ -1,0 +1,32 @@
+{
+  "classification_counts": {
+    "DEFINITION": 3,
+    "FINITE_BASE_EXACT": 1,
+    "OPEN_PROOF_OBLIGATION": 1,
+    "SOURCE_REPORTED_LEAN": 5,
+    "UNIVERSAL_CONDITIONAL": 4,
+    "UNIVERSAL_EXACT": 6
+  },
+  "original_file_custody": "All external source records read only",
+  "publication_files": [],
+  "queue_count": 8,
+  "registry_name": "5UP_Goldbach_Living_Theorem_Registry_R001.json",
+  "registry_sha256": "2f4f8bc4ea6b1850dd17658515d1884ea6b0219372ae442309ffa02663512926",
+  "revision": "R001",
+  "source_count": 20,
+  "source_review": {
+    "audited_carried_forward_paths": 220,
+    "delta_policy": "Refresh folder before each registry batch. New C8/C9 or changes yield candidate delta only; never retroactively mark old source host accepted.",
+    "exact_prefix_and_advance_audited": 14,
+    "exact_prefix_and_advance_total": 14,
+    "latest_handoff_source": "KR-C7",
+    "mode": "STATIC_SOURCE_BYTE_COMPARISON_AND_DECLARATION_INSPECTION; NO_FRESH_HOST_LEAN_COMPILATION",
+    "most_recent_source_review": "S02-08C7",
+    "ongoing": true,
+    "remaining_carried_forward_paths": 321,
+    "total_carried_forward_paths": 541,
+    "trackA_audited": 63,
+    "trackA_total": 145
+  },
+  "theorem_count": 20
+}

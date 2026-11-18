@@ -1,0 +1,13 @@
+{
+  "revision": "R011",
+  "physical_lower": "x=M−R, x odd in [3,M]; target=2M",
+  "window": "a∈Finset.Icc 2 (M+1-L), x∈[a,a+L), 1≤L≤M−1",
+  "clipped_weight": "max(0,min(x,M+1−L)−max(2,x+1−L)+1)",
+  "R009_residual": "lower prime-source-permitted T_b minus processed lower/upper owner strikes",
+  "tail_owners": "labelled (side,prime), proper divisor only; no prime-source resonance singleton on composite Prefix",
+  "credit": "one edge for each distinct label pair; disjoint matching for pointwise nonovercharge",
+  "H2": "different sliding-window full-offset pair/nested ledger; typed map pending",
+  "H3": "source-authored slidingStartCoverageMultiplicity_eq; match exactly after reflection and carrier guards",
+  "V71_C12_C13": "typed native Raw/Q*/K/J guard and host status pending",
+  "uniform_positive": "OPEN"
+}

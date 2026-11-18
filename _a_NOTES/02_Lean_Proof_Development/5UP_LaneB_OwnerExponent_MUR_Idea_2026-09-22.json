@@ -1,0 +1,113 @@
+{
+  "schema": "5UP.idea.v1",
+  "date": "2026-09-22",
+  "title": "Owner-Exponent Fiber Bridge for MUR Prior-Overlap Accounting",
+  "project": [
+    "5UP",
+    "MUR",
+    "5iBER",
+    "FiberSpace"
+  ],
+  "status": "active_research_compiled_checkpoint",
+  "objective": "Represent the physical MUR obstruction ledger in an exact state space with unique horizontal endpoint ownership, divisibility-base incidence, exponent depth, and endpoint side, then test whether prior obstruction multiplicity admits a collision-free capacity bound.",
+  "proof_constraints": {
+    "project_sorry": false,
+    "proof_closing_decide": false,
+    "native_decide": false,
+    "project_added_axioms": false,
+    "preserve_existing_fiberspace_spine": true
+  },
+  "compiled_spine": [
+    "FactorialFirstOwnerDefs",
+    "FactorialFirstOwnerExistence",
+    "FactorialOwnerStageCharacterization",
+    "FactorialSqrtCoverage",
+    "FactorialSurvivorPrimes",
+    "FactorialDerivedGenerators",
+    "FactorialPrimorialFactorization",
+    "FactorialPrimorialCRTAdapter",
+    "ExponentFiber",
+    "ExponentFiberInitialInterval",
+    "OwnerExponentFiber",
+    "OwnerExponentFiberIncidence",
+    "LPFNewHitOwnerExponentBridge",
+    "LPFNewHitOwnerExponentInjection",
+    "LPFPriorHitOverlapClassification",
+    "LPFLeastEarlierOwnerBridge",
+    "LPFPriorHitMinFacSplit"
+  ],
+  "core_structures": {
+    "first_owner": "IsFirstOwner m d",
+    "vertical_stack": "exponentStack N b = {e in [1,N] : b^e | N}",
+    "owner_exponent_state": "IsFirstOwner m d AND b in [2,m] AND e in exponentStack m b",
+    "physical_new_hit": "stageNewHitsOdd M p",
+    "physical_prior_hit": "stagePriorHitsOdd M p",
+    "canonical_current_endpoint": "canonicalObstructionEndpoint M p R",
+    "same_branch": "minFac(canonical current endpoint) < p",
+    "cross_branch": "minFac(canonical current endpoint) = p"
+  },
+  "compiled_key_results": [
+    "derivedGenerators n = standardPrimeSet n",
+    "derivedPrimeGenerators M = primeGenerators M",
+    "derivedOddPrimeGenerators M = oddPrimeGenerators M",
+    "VerticalShieldDepth N b e implies exponentStack N b = Icc 1 e",
+    "distinct ownerExponentFiber n d are horizontally disjoint",
+    "card(firstOwnerLayer n d) <= card(ownerExponentFiber n d)",
+    "stageNewHitsOdd M p injects into ownerExponentFiber (2*M) p",
+    "every prior hit has an earlier odd obstruction q < p",
+    "least earlier obstruction is first owner of its canonical endpoint",
+    "stagePriorHitsOdd = sameEndpointPriorHits disjoint-union crossEndpointPriorHits",
+    "card(stagePriorHitsOdd) = card(sameEndpointPriorHits) + card(crossEndpointPriorHits)",
+    "sameEndpointPriorHits injects into taggedOwnerExponentFiber (2*M)"
+  ],
+  "next_gates": [
+    {
+      "gate": "B1",
+      "file": "LPFCrossEndpointOwnerBridge.lean",
+      "goal": "For R in crossEndpointPriorHits M p, prove the least earlier obstruction lies on the endpoint opposite the current canonical p-endpoint."
+    },
+    {
+      "gate": "B2",
+      "file": "LPFPairedOwnerExponentFiber.lean",
+      "goal": "Introduce explicit lower/upper endpoint-side tag and a paired owner/base/exponent state."
+    },
+    {
+      "gate": "B3",
+      "file": "LPFCrossEndpointPriorInjection.lean",
+      "goal": "Inject cross-endpoint prior hits into the side-tagged paired fiber."
+    },
+    {
+      "gate": "B4",
+      "file": "LPFPriorHitOwnerExponentInjection.lean",
+      "goal": "Combine same- and cross-endpoint branches into one disjoint prior-hit injection."
+    },
+    {
+      "gate": "B5",
+      "file": "LPFPriorObstructionIncidence.lean",
+      "goal": "Move from prior-hit offsets to prior obstruction incidences (R,p) and prove the incidence count equals sum_R(obstructionMultiplicity M R - 1)."
+    },
+    {
+      "gate": "B6",
+      "file": "LPFWindowOwnerExponentBridge.lean",
+      "goal": "Restrict the incidence reindexing to combined windows and connect to combinedWindowPriorMultiplicity."
+    },
+    {
+      "gate": "B7",
+      "file": "LPFOwnerExponentCapacity.lean",
+      "goal": "Search for and formalize an exact capacity/injection inequality strong enough to replace or sharpen the existing overlap correction."
+    }
+  ],
+  "critical_distinctions": [
+    "offset R is not the same object as endpoint M-R or M+R",
+    "first owner d is not the same coordinate as later obstruction base p",
+    "base p at exponent level 1 is not automatically a higher power of the owner",
+    "prior-hit offset count is not the same object as prior obstruction multiplicity",
+    "same-endpoint and cross-endpoint overlap must remain separate until a side-aware injection is proved"
+  ],
+  "next_file": "LPFCrossEndpointOwnerBridge.lean",
+  "next_theorem_target": "R in crossEndpointPriorHits M p -> the least earlier obstruction owns the endpoint opposite canonicalObstructionEndpoint M p R",
+  "epistemic_status": {
+    "compiled": "All claims listed under compiled_key_results have compiled in the active Lean kernel.",
+    "open": "No claim is yet made that total MUR prior multiplicity is bounded by owner-exponent capacity. That requires incidence-level and side-aware bridges first."
+  }
+}

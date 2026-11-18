@@ -1,0 +1,191 @@
+{
+  "artifact": "5UP Lean Map JSON Ideas",
+  "date": "2026-09-22",
+  "checkpoint": {
+    "folder": "Third Round/FiberSpace-Sept22_V8_2",
+    "latest_confirmed_module": "Scale5iBERBridge.lean",
+    "latest_confirmed_build_jobs": 8962,
+    "status": "FORMALIZED_COMPILED",
+    "proof_policy": {
+      "forbid": [
+        "sorry",
+        "admit",
+        "project-added mathematical axioms",
+        "native_decide",
+        "proof-producing by decide"
+      ],
+      "accepted_foundational_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "environment": {
+    "lean_family": "4.35.0-rc2",
+    "manifest_present": true,
+    "lean_toolchain_in_drive_snapshot_observed": true,
+    "mathlib_revision": "83bde34a7519c937fb5070c1016923d55b5e42ae"
+  },
+  "compiled_affine_lane": [
+    {
+      "module": "AffineScaleCore.lean",
+      "jobs": 8952
+    },
+    {
+      "module": "RecursiveQuotientProcession.lean",
+      "jobs": 8954
+    },
+    {
+      "module": "ScaleDepthFromQuotients.lean",
+      "jobs": 8955
+    },
+    {
+      "module": "BasePowerScaleDepthEquiv.lean",
+      "jobs": 8956
+    },
+    {
+      "module": "AffinePrimeRegimes.lean",
+      "jobs": 8957
+    },
+    {
+      "module": "AffineExponentResidues.lean",
+      "jobs": 8958
+    },
+    {
+      "module": "AffineExponentPeriodicity.lean",
+      "jobs": 8959
+    },
+    {
+      "module": "AffineExponentOrder.lean",
+      "jobs": 8960
+    },
+    {
+      "module": "FullModularQuotientBands.lean",
+      "jobs": 8961
+    },
+    {
+      "module": "Scale5iBERBridge.lean",
+      "jobs": 8962
+    }
+  ],
+  "lanes": {
+    "physical_first_owner": [
+      "LPFMidpointParitySpace",
+      "LPFStageTwoParityReduction",
+      "LPFOddStageSurvivors",
+      "PairedFirstOwnerBridge",
+      "LPFPhysicalOwnerUnion",
+      "LPFLeastEarlierOwnerBridge",
+      "LPFPriorHitOverlapClassification",
+      "LPFPriorHitMinFacSplit",
+      "LPFCrossEndpointOwnerBridge",
+      "LPFPairedOwnerExponentFiber",
+      "LPFCrossEndpointPriorInjection"
+    ],
+    "affine_scale": [
+      "AffineScaleCore",
+      "RecursiveQuotientProcession",
+      "ScaleDepthFromQuotients",
+      "BasePowerScaleDepthEquiv",
+      "AffinePrimeRegimes",
+      "AffineExponentResidues",
+      "AffineExponentPeriodicity",
+      "AffineExponentOrder",
+      "FullModularQuotientBands",
+      "Scale5iBERBridge"
+    ]
+  },
+  "verified_core_identities": {
+    "affine": [
+      "N = M*B^e + C",
+      "C = N mod B",
+      "carrier = N - C = M*B^e",
+      "ZeroResidualPrefix(B,Y,k) iff B^k divides Y",
+      "HasExactScaleDepth(B,Y,e) iff B^e divides Y and B^(e+1) does not divide Y"
+    ],
+    "prime_regimes": [
+      "p|B => baseLocked",
+      "p∤B and p|M => coreLocked",
+      "p∤B and p∤M => exponentOrbit",
+      "locked regimes imply M*B^e+C ≡ C (mod p)"
+    ],
+    "exponent_orbit": [
+      "M*B^e+C ≡ T (mod p) iff B^e = (T-C) M^-1 in ZMod p",
+      "one hit e0 implies all hits are exactly e ≡ e0 mod orderOf(B mod p)"
+    ],
+    "quotient_bands": [
+      "N/m=q iff N/(q+1)<m<=N/q for q,m>0",
+      "band cardinality = floor(N/q)-floor(N/(q+1))",
+      "inside band: F_N(m)=(q,N-qm)"
+    ],
+    "physical": [
+      "U_<p = midpointParitySpace \\ survivorsBeforeOdd",
+      "U_<=p = U_<p disjoint_union pairedFirstOwnerSet",
+      "|U_<p| + S_p = capacity",
+      "|GoldbachSet(M)| = A(M)-D(M)",
+      "|GoldbachSet(M)|>0 iff D(M)<A(M)"
+    ]
+  },
+  "important_distinctions": [
+    {
+      "name": "two exponent notions",
+      "general": "e in exponentStack(N,b) iff b^e divides N",
+      "canonical_affine": "HasExactScaleDepth(B,N-C,e)",
+      "rule": "Do not identify them without the carrier bridge."
+    },
+    {
+      "name": "coset vs first owner",
+      "rule": "A raw modular obstruction class is not the same as stageNewHitsOdd; first-owner exclusion of earlier primes must remain explicit."
+    },
+    {
+      "name": "full-period vs short-window",
+      "rule": "CRT positivity on a complete period does not imply a survivor in an arbitrary short physical window."
+    }
+  ],
+  "historical_routes": [
+    "FiberSpaceMasterTheorem",
+    "FiberSpaceTerminal",
+    "FiberSpaceUnconditional",
+    "LPFDirectCertificate"
+  ],
+  "configuration_notes": {
+    "duplicate_default_targets": [
+      "FactorialUnitCoordinateBridge",
+      "FactorialSurvivorPrimes"
+    ],
+    "build_status_document": "stale relative to current V8_2 kernel"
+  },
+  "next_module": {
+    "name": "LPFAffineCosetResidues.lean",
+    "status": "NEXT",
+    "purpose": "Join affine modular/exponent geometry to physical paired obstruction semantics.",
+    "targets": [
+      "Lower endpoint obstruction p | (M-R) as residue/coset condition.",
+      "Upper endpoint obstruction p | (M+R) as reflected residue/coset condition.",
+      "Forbidden cosets coincide iff p | 2M.",
+      "For odd prime p, translate coincidence to p | M.",
+      "Recover localRayCount/nuOdd = 1 or 2.",
+      "Bridge exact cosets to PairedObstructs and stageStrictHitsOdd.",
+      "Do not claim disjointness across different primes.",
+      "Do not claim short-window existence from complete CRT periods."
+    ]
+  },
+  "future_path": [
+    "LPFAffineCosetResidues",
+    "LPFCRTCosetIntersections",
+    "LPFFiniteBonferroni",
+    "PhysicalBonferroniSpecialization",
+    "LPFCosetBlockRemainder",
+    "OwnerRefinedGeometricBound",
+    "LPFPhysicalBudgetClosure"
+  ],
+  "status_vocabulary": [
+    "FORMALIZED_COMPILED",
+    "FORMALIZED_PENDING_BUILD",
+    "VERIFIED_IDENTITY",
+    "OBSERVED",
+    "OPEN",
+    "HISTORICAL / RETIRED ROUTE"
+  ]
+}

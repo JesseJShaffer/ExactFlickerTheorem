@@ -1,0 +1,15 @@
+{
+  "revision": "R016",
+  "physical": "E=2M even >=6; odd 3<=x<=M, n=(x-3)/2",
+  "H5_weight": "slidingStartCoverageMultiplicity M L (M-x) = min(L,M-L,x-1,M-x+1)",
+  "H8_native": "obstructionMultiplicity_eq_goldbachObstructionMultiplicity on genuine offset carrier",
+  "raw_owner": "CRT p|x, q|E-x and p²<=x, q²<=E-x: not itself proper first-owner",
+  "S1_to_S5": "labeled true earlier-prime violation intersection moments",
+  "U15": "R015 valid union upper",
+  "U16": "min(U15,S1−S2+S3−S4+S5,S1−S2+S3−Q4)",
+  "Q4": "weighted intersection credit from pairwise disjoint four-event-label groups",
+  "credits": "D15<=D16<=proper owner cell",
+  "certificate": "B15<=B16<=R013 partial signed bound<=weighted Goldbach success",
+  "asymptotic": "P=111546435 raw 19/23 screen 3/5 gives >=n//2+1 third-order absolute excess",
+  "status": "MATH_CHECKED; LEAN_UNCOMPILED; ALL_EVEN_MARGIN_OPEN"
+}

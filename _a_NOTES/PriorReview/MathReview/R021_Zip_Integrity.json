@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "revision": "R021",
+  "zip_sha256": "a01a4a71d199f8b14004e5fba33ff15d99b300ac5697328af9189b4ff88607d9",
+  "archive_members": 24,
+  "verified_content_hashes": 23,
+  "zip_bytes": 509480,
+  "parent_registries_included": [
+    "R019C",
+    "R020C"
+  ]
+}

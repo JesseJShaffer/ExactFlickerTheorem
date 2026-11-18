@@ -1,0 +1,17 @@
+{
+  "revision": "R013",
+  "E": "2M even ≥6",
+  "x": "odd 3≤x≤M",
+  "weight": "H3/H5 physical sliding starts",
+  "prefix": "T_z excludes proper q≤z paired obstructions, preserves q=x prime-self",
+  "lower_owner": "A_L: LPF(x)>z and x composite",
+  "upper_owner": "A_U: LPF(E−x)>z and E−x composite",
+  "cross": "C=A_L∩A_U ⊆ T_z",
+  "exit": "F=(A_L∪A_U)\\T_z; disjoint from C",
+  "catalog": "C_K: both owners ≤K; F_K: eligible owner ≤K",
+  "exact": "Success=reserve−R012U+w(C)+w(F)",
+  "partial": "B13=reserve−R012U+w(C_K)+w(F_K)≤Success",
+  "raw_CRT": "odd index period lcm(p,q); terminal remainder phase",
+  "C13_native": "guarded strict subset of arithmetic double-composite cross-owner carrier; Lean map pending",
+  "uniform_margin": "OPEN"
+}

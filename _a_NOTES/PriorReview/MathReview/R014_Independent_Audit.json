@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "compared_pairs": 22736,
+  "compared_catalogues": 628,
+  "exact_weighted_owner_checks": 22736,
+  "resonant_equal_prime_cases": 445,
+  "counterexamples": [
+    {
+      "E": 500,
+      "z": 5,
+      "K": 7,
+      "cross_floor": 0,
+      "exit_floor": 8
+    },
+    {
+      "E": 500,
+      "z": 5,
+      "K": 17,
+      "cross_floor": 2,
+      "exit_floor": 17
+    },
+    {
+      "E": 1000,
+      "z": 5,
+      "K": 7,
+      "cross_floor": 0,
+      "exit_floor": 19
+    },
+    {
+      "E": 1000,
+      "z": 5,
+      "K": 17,
+      "cross_floor": 6,
+      "exit_floor": 44
+    },
+    {
+      "E": 2000,
+      "z": 5,
+      "K": 7,
+      "cross_floor": 0,
+      "exit_floor": 37
+    },
+    {
+      "E": 2000,
+      "z": 5,
+      "K": 17,
+      "cross_floor": 11,
+      "exit_floor": 82
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "schema_version": "1.0",
+  "title": "5UP Track A geometric sets, dual-outcome countercase and inversion — revised Lean/Python path",
+  "date": "2026-10-12",
+  "document_type": "research_roadmap_and_theorem_registry",
+  "paired_markdown_filename": "5UP_TrackA_Geometric_Sets_DualOutcome_Lean_and_Python_Path_2026-10-12.md",
+  "paired_markdown_sha256": "452dbea43c3a75fc6378abe6de853ee654d41a1fcfd8c326466429990f333aad",
+  "supersedes_only_proposed_path": "5UP_Geometric_Coset_Inversion_TrackA_A6_Research_Lean_Path_2026-10-11.md",
+  "active_kernel_read_only": "FiberSpace-Oct11_A6_v58",
+  "work_authorized": {
+    "documentation_creation": true,
+    "upload_to_LedgerLog": true,
+    "edit_lean_kernel": false,
+    "implement_new_Lean_modules": false,
+    "run_python_experiments": false,
+    "edit_native_api": false,
+    "overwrite_old_checkpoint": false
+  },
+  "mathematical_posture": {
+    "objective": "construct exact sets without assuming either is nonempty",
+    "positive": "existence of R in witnessRadii M, every M>=3 for universal claim",
+    "negative": "existence of M in counterMidpoints with complete verified no-witness proof",
+    "countercase_cover": "nonempty total coverAssignments(M) iff witnessRadii(M) empty",
+    "do_not_assume_goldbach": true,
+    "do_not_assume_counterexample": true,
+    "success_either_direction": true,
+    "counterexample_requires_full_domain": true
+  },
+  "notation": {
+    "E": "2M",
+    "R": "midpoint radius",
+    "L": "M-R",
+    "U": "M+R",
+    "C": "L*U=M^2-R^2",
+    "role_a": "prime pair witness product semiprime, Omega(C)=2",
+    "role_b": "composite semiprime endpoint, not a witness",
+    "Omega_native": "prime factor count with multiplicity, native bigOmega5UP",
+    "omega_native": "distinct prime support size, native omega5UP",
+    "b": "number of distinct proper endpoint-divisor primes",
+    "zero_fiber": "all multiples of one prime, not the global counterexample target set",
+    "Z": "global counterexample midpoint set"
+  },
+  "exact_sets": {
+    "M": {
+      "type": "Nat",
+      "guard": "M >= 3",
+      "meaning": "midpoint; E=2M"
+    },
+    "physicalRadii": {
+      "type": "Finset Nat",
+      "definition": "{R | 0<=R<=M-3 and (R mod 2)!=(M mod 2)}",
+      "native": "FiveUP.midpointParitySpace M",
+      "status": "exact algebraic/native correspondence"
+    },
+    "endpointL": {
+      "type": "Nat",
+      "definition": "M - R",
+      "guard": "R in physicalRadii M"
+    },
+    "endpointU": {
+      "type": "Nat",
+      "definition": "M + R",
+      "guard": "R in physicalRadii M"
+    },
+    "physicalProduct": {
+      "type": "Nat",
+      "definition": "endpointL*endpointU = M^2-R^2"
+    },
+    "witnessRadii": {
+      "type": "Finset Nat",
+      "definition": "{R in physicalRadii M | Prime(L) and Prime(U)}",
+      "may_be_empty": true
+    },
+    "blockedRadii": {
+      "type": "Finset Nat",
+      "definition": "{R in physicalRadii M | composite(L) or composite(U)}",
+      "may_be_empty": true
+    },
+    "witnessProducts": {
+      "type": "Finset Nat",
+      "definition": "image physicalProduct of witnessRadii",
+      "may_be_empty": true
+    },
+    "properOwnerPrimes": {
+      "type": "Finset Nat",
+      "definition": "{prime p<=sqrt(2M) | p<L and p|L, or p<U and p|U}"
+    },
+    "obstructionDepth": {
+      "type": "Nat",
+      "definition": "card properOwnerPrimes",
+      "not_identical_to": [
+        "bigOmega5UP",
+        "canonical first owner"
+      ]
+    },
+    "coverAssignments": {
+      "type": "Set of finite dependent assignments",
+      "definition": "each physical R assigned a side and prime proper divisor, with proofs",
+      "may_be_empty": true
+    },
+    "counterMidpoints": {
+      "type": "Set Nat",
+      "definition": "{M | M>=3 and witnessRadii(M) is empty}",
+      "may_be_empty": true,
+      "not_same_as": "ZeroFiber p = multiples of p"
+    }
+  },
+  "theorem_registry": [
+    {
+      "id": "EX01",
+      "statement": "physicalRadii_card(M) = floor((M-1)/2)",
+      "guard": "M>=3",
+      "status": "native/algebraic exact"
+    },
+    {
+      "id": "EX02",
+      "statement": "L+U=2M and L*U=M^2-R^2 and 6M-9<=L*U<=M^2",
+      "guard": "R in physicalRadii M",
+      "status": "algebraic exact"
+    },
+    {
+      "id": "EX03",
+      "statement": "R -> physicalProduct M R is injective on physicalRadii M",
+      "guard": "M>=3",
+      "status": "algebraic exact"
+    },
+    {
+      "id": "EX04",
+      "statement": "physicalRadii M = witnessRadii M disjoint_union blockedRadii M",
+      "guard": "M>=3",
+      "status": "theorem candidate from primality-or-composite endpoint dichotomy"
+    },
+    {
+      "id": "EX05",
+      "statement": "witnessRadii M empty iff every physical R has at least one proper endpoint prime divisor",
+      "guard": "M>=3; complete finite prime horizon",
+      "status": "theorem candidate with known prime factor criterion"
+    },
+    {
+      "id": "EX06",
+      "statement": "coverAssignments M nonempty iff witnessRadii M empty",
+      "guard": "M>=3; cover certificates exact and total",
+      "status": "theorem candidate; does not imply either outcome"
+    },
+    {
+      "id": "EX07",
+      "statement": "counterMidpoints empty iff every M>=3 has a witness",
+      "guard": "definition of counterMidpoints",
+      "status": "logical equivalence, no existence claim"
+    },
+    {
+      "id": "EX08",
+      "statement": "counterMidpoints nonempty iff exists M>=3 with no physical witness",
+      "guard": "definition of counterMidpoints",
+      "status": "logical equivalence, no counterexample claim"
+    },
+    {
+      "id": "EX09",
+      "statement": "Omega(L*U)=2 iff both endpoints prime",
+      "guard": "L,U>1; native Omega bridge",
+      "status": "arithmetic theorem candidate/native known"
+    },
+    {
+      "id": "EX10",
+      "statement": "proper hit on L iff p|L and p<L and R congruent M modulo p",
+      "guard": "p prime; R physical",
+      "status": "exact modular arithmetic with properness"
+    },
+    {
+      "id": "EX11",
+      "statement": "proper hit on U iff p|U and p<U and R congruent -M modulo p",
+      "guard": "p prime; R physical",
+      "status": "exact modular arithmetic with properness"
+    },
+    {
+      "id": "EX12",
+      "statement": "if E<(y+1)^3 and no proper divisor <=y, Omega(endpoint)<=2",
+      "guard": "endpoint 1<x<E; y>=2",
+      "status": "conditional availability theorem"
+    },
+    {
+      "id": "EX13",
+      "statement": "native ES class minimum > M^2 implies no physical product has that class",
+      "guard": "native certified class minimum applies to same product carrier",
+      "status": "conditional actual-class exclusion"
+    },
+    {
+      "id": "EX14",
+      "statement": "certificate embedding inversion fixed iff obstructionDepth=0 iff witnessRadii membership",
+      "guard": "unit direction, nonzero vector, physical radius",
+      "status": "constructible exact recoding, not existence"
+    }
+  ],
+  "lean_stages": [
+    {
+      "gate": "L0",
+      "proposed_module": "TrackA_GeometricCarrierSets_v0_8_2",
+      "objective": "construct physical geometric carrier without primality",
+      "theorem_ids": [
+        "EX01",
+        "EX02",
+        "EX03"
+      ],
+      "dependencies": [
+        "FiveUP.midpointParitySpace",
+        "Track A3",
+        "Track A v0.5.1"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    },
+    {
+      "gate": "L1",
+      "proposed_module": "TrackA_WitnessCounterSets_v0_8_2",
+      "objective": "define witness, blocked, products and counterexample target set whether empty or not",
+      "theorem_ids": [
+        "EX04",
+        "EX07",
+        "EX08",
+        "EX09"
+      ],
+      "dependencies": [
+        "L0",
+        "native Omega",
+        "Goldbach bridge"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    },
+    {
+      "gate": "L2",
+      "proposed_module": "TrackA_ProperZeroFiberCover_v0_8_2",
+      "objective": "proper owner primes, exact cover certificate set and two-way empty-set equivalence",
+      "theorem_ids": [
+        "EX05",
+        "EX06",
+        "EX10",
+        "EX11"
+      ],
+      "dependencies": [
+        "L1",
+        "V58",
+        "Zero Fiber",
+        "A4"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    },
+    {
+      "gate": "L3",
+      "proposed_module": "TrackA_ActualSpeciesPlacement_v0_8_2",
+      "objective": "cube availability vs ES actual number-class independent bounds",
+      "theorem_ids": [
+        "EX12",
+        "EX13"
+      ],
+      "dependencies": [
+        "L0",
+        "L2",
+        "Track F ES",
+        "PEX8",
+        "Track BC"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    },
+    {
+      "gate": "L4",
+      "proposed_module": "TrackA_InversePlacedClassEquiv_v0_8_2",
+      "objective": "filtering and inverse placement as exact sets of tuples",
+      "theorem_ids": [
+        "EX02",
+        "EX03",
+        "EX10",
+        "EX11"
+      ],
+      "dependencies": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "native Wave/Shear"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    },
+    {
+      "gate": "L5",
+      "proposed_module": "TrackA_CounterCoverGeometry_v0_8_2",
+      "objective": "construct complete compatible countercase-configuration set, not assuming it exists",
+      "theorem_ids": [
+        "EX05",
+        "EX06",
+        "EX07",
+        "EX08"
+      ],
+      "dependencies": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "A6",
+        "V58"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    },
+    {
+      "gate": "LX",
+      "proposed_module": "TrackA_SphereInversionClassification_v0_1_0",
+      "objective": "optional certificate embedding and separate proposed phase-only embedding",
+      "theorem_ids": [
+        "EX14"
+      ],
+      "dependencies": [
+        "L1",
+        "L2",
+        "Mathlib R4"
+      ],
+      "status": "proposed_not_compiled",
+      "mutation_authorized": false
+    }
+  ],
+  "empirical_python_plan": [
+    {
+      "gate": "P0",
+      "name": "Carrier tuple sets",
+      "procedure": "Direct R and independent odd-L construction; second difference; diagonal parity",
+      "acceptance": "6..2000 even; all tuples match",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P1",
+      "name": "Dual outcomes and proper owners",
+      "procedure": "Independent sieve/trial division, PP iff b=0, complete owner partition, p=x rescues",
+      "acceptance": "No misclassified witness/blocked row; same full carrier",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P2",
+      "name": "Arithmetic inverse",
+      "procedure": "isqrt(M^2-C), square root guard, physical parity/range, compare tuples",
+      "acceptance": "Exact inverse set match and rejection of spurious products",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P3",
+      "name": "Cube/ES actual classes",
+      "procedure": "Independent endpoint factorizations; omega/Omega/profile; cube safe carrier; product and endpoint floors",
+      "acceptance": "Exact class cells; all declared excluded classes truly empty",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P4",
+      "name": "Goldbach Shear / Zero Fiber",
+      "procedure": "Raw vs proper quotient residual; collapsed p|M phase; V58 owner fibers",
+      "acceptance": "Zero discrepancies; no duplicate canonical owners",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P5",
+      "name": "Counterexample certificates",
+      "procedure": "Materialize witness set and exact complete cover; verify no-witness target using independent oracle",
+      "acceptance": "Full target only; emit owner-list certificate upon candidate",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P6",
+      "name": "S3 inversion exploration",
+      "procedure": "Certificate-encoded radius and independently designed phase-only embedding; norm/involution/FP/FN",
+      "acceptance": "Model X exact recoding; Model Y honestly logs errors/noncircularity",
+      "status": "proposal_only_not_executed"
+    },
+    {
+      "gate": "P7",
+      "name": "Adversarial expansion",
+      "procedure": "cutoff transitions, square/cube rails, modulus 30/210/2310, signed changes, large historical controls",
+      "acceptance": "Reproducible minimal failing cases and set-level records",
+      "status": "proposal_only_not_executed"
+    }
+  ],
+  "empirical_fixtures": [
+    {
+      "E": 6,
+      "cases": [
+        "(3,3) diagonal PP"
+      ]
+    },
+    {
+      "E": 10,
+      "cases": [
+        "(3,7) PP with raw product mod3 zero",
+        "(5,5) diagonal PP"
+      ]
+    },
+    {
+      "E": 16,
+      "cases": [
+        "(7,9) fully blocked subwindow",
+        "(5,11) PP",
+        "(3,13) PP"
+      ]
+    },
+    {
+      "E": 18,
+      "cases": [
+        "(9,9) diagonal SS",
+        "(7,11) PP",
+        "(3,15) PS"
+      ]
+    },
+    {
+      "E": 92,
+      "cases": [
+        "(15,77) SS actual Omega product 4; cube scope conditional"
+      ]
+    },
+    {
+      "E": 100,
+      "cases": [
+        "(3,97)",
+        "(11,89)",
+        "(17,83) role A products"
+      ]
+    },
+    {
+      "E": 761378,
+      "cases": [
+        "historic square-resonant structural target"
+      ],
+      "status": "prior_record_only_not_rerun"
+    },
+    {
+      "E": 808942,
+      "cases": [
+        "historic two shared-prime class structural target"
+      ],
+      "status": "prior_record_only_not_rerun"
+    }
+  ],
+  "four_d_hypotheses": {
+    "ambient": "R^4",
+    "boundary": "S^3; ||v||=1",
+    "inversion": "I(v)=v/||v||^2 for v!=0",
+    "certificate_embedding": "Phi_cert=(1+b_M(R))*u_M(R), ||u||=1",
+    "certificate_model_status": "exact classification target; uses existing proper owner test so not independent existence proof",
+    "phase_only_embedding_status": "unconstructed research hypothesis; must not use witness indicator or b as input to noncircular proof",
+    "fixed_point_statement": "only points in image(Phi) are interpreted as physical states; I(Phi)=Phi iff PP for certificate model",
+    "false_claims_guarded": [
+      "zero residual of product does not always mean composite",
+      "global complex phase sum alone is R^2 not R^4",
+      "inversion does not preserve physical integer image automatically",
+      "continuous interior volume does not force integer point",
+      "not established parity barrier bypass"
+    ]
+  },
+  "known_status": [
+    {
+      "name": "A1 v0.7.0",
+      "status": "host staged compile/axiom PASS"
+    },
+    {
+      "name": "A2 v0.7.1",
+      "status": "host staged compile/axiom PASS"
+    },
+    {
+      "name": "A3 v0.7.2",
+      "status": "host staged compile/axiom PASS"
+    },
+    {
+      "name": "A4 v0.7.3",
+      "status": "host staged compile/axiom PASS",
+      "theorems": 42
+    },
+    {
+      "name": "A5 v0.7.4 ProofFix1",
+      "status": "host staged compile/axiom PASS",
+      "theorems": 22
+    },
+    {
+      "name": "A6 v0.8.0",
+      "status": "host staged compile/axiom PASS; uniform inequality OPEN",
+      "theorems": 12
+    },
+    {
+      "name": "A6 clipped v0.8.1",
+      "status": "host staged compile/axiom PASS; uniform inequality OPEN",
+      "theorems": 8
+    },
+    {
+      "name": "V58",
+      "status": "source reviewed read-only; not recompiled this turn"
+    }
+  ],
+  "lean_acceptance": {
+    "allowed_axioms": [
+      "propext",
+      "choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "sorryAx",
+      "admit",
+      "user axioms",
+      "decide",
+      "native_decide"
+    ],
+    "compile_required_on_host": true,
+    "kernel_unchanged": true
+  },
+  "compute_policy": {
+    "max_cpus": 6,
+    "aggregate_ram_gib": 12,
+    "initial_E_range": "even 6..2000 proposed",
+    "later_expansion": "separately authorized"
+  },
+  "sources": [
+    {
+      "kind": "LedgerLog predecessor MD",
+      "url": "https://drive.google.com/file/d/1PIRairhlXbjfCvuZ8Ez_XYC4--IRzd83/view"
+    },
+    {
+      "kind": "LedgerLog predecessor JSON",
+      "url": "https://drive.google.com/file/d/1CecYNjKXldKThnoMoz89esAWzGsdMcWI/view"
+    },
+    {
+      "kind": "read-only kernel V58",
+      "url": "https://drive.google.com/drive/folders/1KY9PhKR0x16i1RFFsIafI8sTtJi2wwJm"
+    },
+    {
+      "kind": "ES bound upgrades",
+      "url": "https://drive.google.com/file/d/1GdGrn-Pxt9O9tziv0OimFvdH-UDqV8qM/view"
+    },
+    {
+      "kind": "ES12C final checkpoint",
+      "url": "https://drive.google.com/file/d/1_cd7qftOxNtr-LYj4teHio68271145t8/view"
+    },
+    {
+      "kind": "Zero Fiber",
+      "url": "https://drive.google.com/file/d/1MULM-z92h7bmjILzDKt-9qv4W_hmDUdx/view"
+    },
+    {
+      "kind": "Shears and Rays",
+      "url": "https://drive.google.com/file/d/18sOvsZ08tlql3FaPIKAPz6_8zjhUBYHT/view"
+    },
+    {
+      "kind": "Cube Lighthouse",
+      "url": "https://drive.google.com/file/d/1IO76sKBbKI7t_SR5tzn4XVbIB8fM4Ub5/view"
+    },
+    {
+      "kind": "user supplied",
+      "name": "5UP_TrackA_Lean_Path_Primorial_Flicker_Exact_Populations_2026-10-11(1).md"
+    },
+    {
+      "kind": "user supplied",
+      "name": "geometric_inversion_and_semiprime_witnesses (1)(1).md"
+    },
+    {
+      "kind": "user supplied",
+      "name": "5up_zero_fiber_research_and_lean_4_roadmap (1)(1).md"
+    }
+  ]
+}

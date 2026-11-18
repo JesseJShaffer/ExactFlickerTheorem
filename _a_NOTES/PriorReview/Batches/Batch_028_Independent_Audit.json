@@ -1,0 +1,51 @@
+{
+  "all_passed": true,
+  "batch": 28,
+  "classification": "finite independent controls (source reports are a separate evidence class)",
+  "et5_source_reported_stage_counts": [
+    54724082,
+    45794076,
+    25816009,
+    16007441,
+    11796364,
+    11668916
+  ],
+  "et6_external_14_shells_independently_recomputed": {
+    "all_match_source": true,
+    "full_physical_rows": 26987,
+    "phase_mod12_joint_excess_members": 1574,
+    "phase_only_excess_members": 10818
+  },
+  "et6_source_reported_controls": {
+    "baseline_E_6_2000_targets": 998,
+    "baseline_rows": 249500,
+    "external_rows": 26987,
+    "external_shells": 14,
+    "joint_excess": 1574,
+    "phase_excess": 10818
+  },
+  "independent_check_counts": {
+    "et4_factorial_slots": 7080,
+    "et4_raw_phase_checks": 3742500,
+    "et4_reflected_sides": 22386,
+    "et4_source_transports": 748500,
+    "et5_actual_profile_necessary": 10062,
+    "et5_stage_telescope": 1,
+    "et6_physical_phase_rows": 2247001,
+    "et6_threshold_shelves": 6,
+    "fixed_gpf_exponent_counts": 81,
+    "json_md_exact_mirror": 1,
+    "paired_primorial_periods": 788,
+    "proper_divisor_sets": 3998,
+    "signed_qr_add_multiply": 12000
+  },
+  "method": "independent exact Python arithmetic and sympy factorization, with fixed deterministic seed",
+  "source_domain_correction": {
+    "classification": "source wording restricted to valid theorem domain; unguarded claim not accepted",
+    "counterexample": "n=2: |Z_F \\ Z_P|=0, tau(2)-2-omega(2)=-1",
+    "printed_scope": "n >= 2, with Z_F excluding n and Z_P including n when prime",
+    "source": "5UP_5iBER_Complete_Arithmetic_Reference_2026-10-12.md section 3.1",
+    "valid_scope": "n composite >=4"
+  },
+  "total": 6794404
+}

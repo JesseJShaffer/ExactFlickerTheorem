@@ -1,0 +1,14 @@
+{
+  "revision": "R009",
+  "source_carrier": "T_b subset of odd physical [3,M] with proper self-prime rescue",
+  "lower_processed": "Union proper lower prime-divisor strike sets with p<=cL and p<=sqrt(M)",
+  "upper_processed": "Union proper upper prime-divisor strike sets with q<=cU and q<=sqrt(E-3)",
+  "joint_residual": "T_b \\ (lowerProcessed ∪ upperProcessed)",
+  "overlap_credit": "lowerProcessed ∩ upperProcessed subset composite/composite; disjoint owner-pair cells possible",
+  "left_tail": "sum remaining proper p-strikes only on joint residual",
+  "right_tail": "sum remaining proper q-strikes only on joint residual",
+  "certificate": "|R|-L_tail-U_tail <= |GoldbachSet|",
+  "native_C12": "Typed Raw/Qstar/K guards must be proved, NO equality to T_b or sourcePrime",
+  "native_C13": "Possible guarded injection to processed credit under b<=z, owner cutoffs and TailClear; C13 host acceptance pending",
+  "closure": "uniform independent B_two>=1 unproved"
+}

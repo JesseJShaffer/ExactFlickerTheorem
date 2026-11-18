@@ -1,0 +1,12 @@
+{'E': 10000, 'D': 441, 'boundary_charge_slot_upper': 31, 'actual_charge': 11, 'subset_band_terms': 15}
+{'E': 10000, 'D': 312, 'boundary_charge_slot_upper': 56, 'actual_charge': 20, 'subset_band_terms': 15}
+{'E': 1000000, 'D': 10000, 'boundary_charge_slot_upper': 10581, 'actual_charge': 1038, 'subset_band_terms': 1642}
+{'E': 1000000, 'D': 31250, 'boundary_charge_slot_upper': 5718, 'actual_charge': 449, 'subset_band_terms': 1960}
+{'E': 1200000, 'D': 11236, 'boundary_charge_slot_upper': 10673, 'actual_charge': 1383, 'subset_band_terms': 1950}
+{'E': 1200000, 'D': 37500, 'boundary_charge_slot_upper': 5503, 'actual_charge': 501, 'subset_band_terms': 2200}
+{'E': 2000002, 'D': 15625, 'boundary_charge_slot_upper': 29980, 'actual_charge': 2675, 'subset_band_terms': 3282}
+{'E': 2000002, 'D': 62500, 'boundary_charge_slot_upper': 14941, 'actual_charge': 1209, 'subset_band_terms': 4947}
+{'E': 6006002, 'D': 32761, 'boundary_charge_slot_upper': 97514, 'actual_charge': 7623, 'subset_band_terms': 9416}
+{'E': 6006002, 'D': 187687, 'boundary_charge_slot_upper': 43568, 'actual_charge': 3297, 'subset_band_terms': 15859}
+{'E': 10000002, 'D': 46225, 'boundary_charge_slot_upper': 140017, 'actual_charge': 12419, 'subset_band_terms': 13739}
+{'E': 10000002, 'D': 312500, 'boundary_charge_slot_upper': 59019, 'actual_charge': 4111, 'subset_band_terms': 25491}

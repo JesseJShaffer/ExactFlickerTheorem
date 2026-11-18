@@ -1,0 +1,97 @@
+{
+  "all_passed": true,
+  "baseline": {
+    "blocked": 222950,
+    "rows": 249500,
+    "targets": 998,
+    "witnesses": 26550
+  },
+  "batch": 34,
+  "by_shift": {
+    "12": {
+      "entrant_gain": 397,
+      "entrant_rows": 2976,
+      "kept_witness": 10033,
+      "matched": 246512,
+      "matched_gain": 16111,
+      "matched_loss": 16268,
+      "transitions": 992
+    },
+    "2": {
+      "entrant_gain": 166,
+      "entrant_rows": 498,
+      "kept_witness": 4728,
+      "matched": 249001,
+      "matched_gain": 21655,
+      "matched_loss": 21785,
+      "transitions": 997
+    },
+    "6": {
+      "entrant_gain": 239,
+      "entrant_rows": 1492,
+      "kept_witness": 10463,
+      "matched": 248004,
+      "matched_gain": 15844,
+      "matched_loss": 15966,
+      "transitions": 995
+    }
+  },
+  "counts": {
+    "crt_two_endpoint_solvability": 42772,
+    "l4_chord_deficit": 2976,
+    "l4_product_secant_delta": 2976,
+    "l4_secant_affine_pivot": 5952,
+    "paired_prime_phase_checks": 27750,
+    "per_target_signed_conservation": 2984,
+    "physical_row_geometry_and_species": 249500,
+    "species_minima_exhaustive_cases": 51,
+    "threelevel_coordinate_reconstruction": 7200,
+    "threelevel_prime_depth": 40200,
+    "transport_and_flip_checks": 743517
+  },
+  "mod12": {
+    "0": {
+      "rows": 41417,
+      "witness": 6528
+    },
+    "10": {
+      "rows": 41417,
+      "witness": 3547
+    },
+    "2": {
+      "rows": 41583,
+      "witness": 3224
+    },
+    "4": {
+      "rows": 41583,
+      "witness": 3512
+    },
+    "6": {
+      "rows": 41750,
+      "witness": 6546
+    },
+    "8": {
+      "rows": 41750,
+      "witness": 3193
+    }
+  },
+  "scope": {
+    "increment_families": [
+      2,
+      6,
+      12
+    ],
+    "prime_classes": "All six even residues modulo 12",
+    "targets": "998 complete even E=6..2000; finite L4, CRT, 3-level and species-minimum grids"
+  },
+  "signed_totals": {
+    "entrant_gain": 802,
+    "entrant_rows": 4966,
+    "kept_witness": 25224,
+    "matched": 743517,
+    "matched_gain": 53610,
+    "matched_loss": 54019,
+    "transitions": 2984
+  },
+  "total_events": 1125878
+}

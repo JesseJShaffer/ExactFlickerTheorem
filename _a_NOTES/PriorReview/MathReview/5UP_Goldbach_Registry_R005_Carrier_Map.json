@@ -1,0 +1,52 @@
+{
+  "native_full_offsets": {
+    "definition": "F(M)=Icc 0 (M−2)",
+    "card": "M−1 (M≥2)",
+    "source": [
+      "KR-D2",
+      "KR-D3"
+    ]
+  },
+  "native_odd_offsets": {
+    "definition": "O={R∈F:Odd(M−R)}",
+    "card": "floor((M−1)/2) (M≥3)",
+    "source": [
+      "KR-D2",
+      "GBC-R005-0003"
+    ]
+  },
+  "excluded_even_source": {
+    "definition": "X=F\\O",
+    "card": "M−1−floor((M−1)/2)",
+    "result": "positive proper obstruction multiplicity, cancel as |X|+R(X)=I(X)"
+  },
+  "native_witness": {
+    "definition": "goldbachZeroMultiplicitySet M",
+    "equivalent_to": "zero obstruction set of O",
+    "source": [
+      "KR-D2"
+    ]
+  },
+  "midpoint_countercase": {
+    "definition": "R004 Cmid",
+    "equivalent_to": "Z(O)=∅; full strict deficit zero",
+    "source": [
+      "V71-C9-ACCEPTED"
+    ]
+  },
+  "bilateral_V71_raw_Qstar_J": {
+    "definition": "native C12 aligned carrier, cap and credit",
+    "status": "typed adapter to native only; not identified with F/O without bridge",
+    "source": [
+      "V71-C12-ACCEPTED"
+    ]
+  },
+  "wave_prefix": {
+    "definition": "(j,c,r) conditional prefix and Flicker",
+    "status": "requires source-prime/first owner correction; not pointwise equal proper sieve",
+    "source": [
+      "KR-F4",
+      "KR-G1"
+    ]
+  }
+}

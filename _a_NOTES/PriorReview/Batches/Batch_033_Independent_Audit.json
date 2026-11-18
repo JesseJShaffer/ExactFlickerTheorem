@@ -1,0 +1,109 @@
+{
+  "all_passed": true,
+  "batch": 33,
+  "components": [
+    [
+      6,
+      30,
+      60,
+      720
+    ],
+    [
+      8,
+      210,
+      840,
+      40320
+    ],
+    [
+      9,
+      210,
+      2520,
+      362880
+    ],
+    [
+      11,
+      2310,
+      27720,
+      39916800
+    ],
+    [
+      13,
+      30030,
+      360360,
+      6227020800
+    ]
+  ],
+  "counts": {
+    "crt_physical_exclusion_examples": 2,
+    "distinct_owner_incidence_redundancy_checks": 249500,
+    "endpoint_factor_and_owner_checks": 499000,
+    "et7_et9_named_fixtures": 4,
+    "external_twin_phase_checks": 62,
+    "gpf_root_depth_cases": 48,
+    "nested_coordinate_checks": 4990,
+    "nested_depth_and_shift_checks": 21956,
+    "physical_rows": 249500,
+    "source_preserved_component_join_checks": 2230551,
+    "source_preserved_transports": 743517,
+    "structural_infinity_fixtures": 16,
+    "witness_rows": 26550
+  },
+  "matched_total": 743517,
+  "scope": {
+    "independent_oracles": "SPF factorization, exact integer quotient/residue, physical projection, valuations, CRT, direct set comparison",
+    "nested_cutoffs": [
+      6,
+      8,
+      9,
+      11,
+      13
+    ],
+    "physical_rows": 249500,
+    "retained_targets": "+2,+6,+12, each complete successor shell",
+    "targets": "All 998 even E in 6..2000"
+  },
+  "target_transitions": 2984,
+  "total_events": 4025696,
+  "transport_metrics": {
+    "12": {
+      "entrant_witnesses": 397,
+      "factorial_only_changed_13": 36589,
+      "factorial_only_changed_6": 54780,
+      "factorial_only_changed_9": 18267,
+      "factorial_only_owner_stable_6": 54780,
+      "gained_matched": 16111,
+      "lost_matched": 16268,
+      "matched": 246512,
+      "owner_changes": 137212,
+      "owner_only_change_6": 137212,
+      "retained_witnesses": 10033
+    },
+    "2": {
+      "entrant_witnesses": 166,
+      "factorial_only_changed_13": 37044,
+      "factorial_only_changed_6": 55337,
+      "factorial_only_changed_9": 18457,
+      "factorial_only_owner_stable_6": 0,
+      "gained_matched": 21655,
+      "lost_matched": 21785,
+      "matched": 249001,
+      "owner_changes": 236209,
+      "owner_only_change_6": 180872,
+      "retained_witnesses": 4728
+    },
+    "6": {
+      "entrant_witnesses": 239,
+      "factorial_only_changed_13": 36867,
+      "factorial_only_changed_6": 55113,
+      "factorial_only_changed_9": 18381,
+      "factorial_only_owner_stable_6": 55112,
+      "gained_matched": 15844,
+      "lost_matched": 15966,
+      "matched": 248004,
+      "owner_changes": 136945,
+      "owner_only_change_6": 136944,
+      "retained_witnesses": 10463
+    }
+  },
+  "witness_rows": 26550
+}

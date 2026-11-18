@@ -1,0 +1,534 @@
+Today 7:44 PM
+" lake build LPFPriorOverlapEnvelope.lean 
+⣷ [2891/2913] Running Mathlib.CategoryTheory.Shift.InducedShiftSequence (+ 6 mor⣾ [3517/3524] Running Mathlib.CategoryTheory.Abelian.Projective.Resolution (+ 3 ⣟ [5211/5218] Running Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim (+⡿ [5303/5321] Running Mathlib.AlgebraicTopology.ModelCategory.Transport (+ 6 mor⢿ [5400/5417] Running Mathlib.CategoryTheory.Monoidal.Limits.Shapes.Pullback (+ ⣻ [5465/5478] Running Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric (⣯ [5813/5830] Running Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic (+ 6⢿ [6077/6089] Running Mathlib.Analysis.InnerProductSpace.SingularValues (+ 7 mor⣽ [6250/6257] Running Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummatio⣷ [6434/6444] Running Mathlib.CategoryTheory.Enriched.Limits.HasConicalLimits (+⣟ [6622/6631] Running Mathlib.CategoryTheory.ObjectProperty.ClosureShift (+ 6 mo⣻ [7605/7613] Running Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum (+ 3 mo⣾ [7792/7797] Running Mathlib.Topology.ContinuousMap.SecondCountableSpace (+ 5 m⡿ [8153/8162] Running Mathlib.NumberTheory.NumberField.Ideal.Asymptotics (+ 5 mo⣾ [8525/8529] Running Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities⡿ [8863/8869] Running Mathlib.Topology.Separation.LinearUpperLowerSetTopology (+⚠ [8910/8944] Replayed LocalSurplus
+warning: LocalSurplus.lean:81:29: if_neg has been deprecated: Use ite_eq_right instead
+warning: LocalSurplus.lean:83:4: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+⚠ [8915/8944] Replayed IncidenceIdentity
+warning: IncidenceIdentity.lean:36:8: if_neg has been deprecated: Use ite_eq_right instead
+⚠ [8918/8944] Replayed CorrectionProductTail
+warning: CorrectionProductTail.lean:73:4: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+⚠ [8926/8944] Replayed LocalResidueCount
+warning: LocalResidueCount.lean:39:8: if_pos has been deprecated: Use ite_eq_left instead
+warning: LocalResidueCount.lean:56:8: if_neg has been deprecated: Use ite_eq_right instead
+⚠ [8932/8944] Replayed LPFResidueCount
+warning: LPFResidueCount.lean:95:8: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFResidueCount.lean:179:8: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFResidueCount.lean:193:8: if_neg has been deprecated: Use ite_eq_right instead
+⚠ [8935/8944] Replayed LPFRawResidueBound
+warning: LPFRawResidueBound.lean:78:32: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFRawResidueBound.lean:78:45: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFRawResidueBound.lean:110:32: if_neg has been deprecated: Use ite_eq_right instead
+warning: LPFRawResidueBound.lean:110:45: if_neg has been deprecated: Use ite_eq_right instead
+warning: LPFRawResidueBound.lean:147:6: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+⚠ [8941/8944] Replayed LPFOverlapCRTUnionCount
+warning: LPFOverlapCRTUnionCount.lean:53:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCRTUnionCount.lean:67:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCRTUnionCount.lean:83:15: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+⚠ [8942/8944] Replayed LPFOverlapCellCRTBridge
+warning: LPFOverlapCellCRTBridge.lean:30:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+⚠ [8943/8944] Replayed LPFOverlapCellLowerBound
+warning: LPFOverlapCellLowerBound.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCellLowerBound.lean:83:15: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+warning: LPFOverlapCellLowerBound.lean:135:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCellLowerBound.lean:136:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+Build completed successfully (8944 jobs).
+"
+
+The next module is ready: 
+LPFOverlapCorrectionDecomposition.lean
+
+It proves every raw-to-LPF correction arises from exactly these causes:
+
+endpoint equality at the earlier generator \(q\);
+endpoint equality at the later generator \(p\);
+genuine obstruction by an even earlier generator.
+
+It also gives the corresponding summed cardinality bound. No empirical estimate is introduced.
+
+Run:
+
+lake build LPFOverlapCorrectionDecomposition.lean
+
+grep -nE '\b(sorry|axiom|(native_)?decide)\b' \
+  LPFOverlapCorrectionDecomposition.lean
+
+Once verified, we can bound the two endpoint components directly and isolate the nested-prior component as the only remaining higher-order overlap term.
+
+"lake build LPFOverlapCorrectionDecomposition.lean 
+⣻ [906/921] Running Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes (+⣻ [2279/2288] Running Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting (+ 5⡿ [2725/2742] Running Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs (+ 7 mo⣻ [2899/2927] Running Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors (⣾ [3078/3108] Running Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule (+ 7⢿ [3516/3524] Running Mathlib.CategoryTheory.Preadditive.Projective.Resolution (⣻ [4296/4315] Running Mathlib.Topology.Compactness.CompactlyCoherentSpace (+ 5 m⡿ [4774/4815] Running Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass (+ 5 m⣾ [5129/5146] Running Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Presheaf⣷ [5218/5225] Running Mathlib.CategoryTheory.Limits.Shapes.Preorder.Fin (+ 5 mor⣾ [5787/5808] Running Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex (+⣯ [5967/5972] Running Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceC⡿ [6140/6144] Running Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded (+ 4⢿ [6228/6239] Running Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean ⣻ [6316/6333] Running Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Cosepa⣽ [6411/6417] Running Mathlib.CategoryTheory.CopyDiscardCategory.Basic (+ 6 more⣯ [6683/6693] Running Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebr⣷ [7449/7457] Running Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable (+ ⣯ [7529/7536] Running Mathlib.GroupTheory.GroupAction.DomAct.ActionHom (+ 6 more⣻ [7872/7878] Running Mathlib.MeasureTheory.Measure.LevyProkhorovMetric (+ 4 mor⣾ [8605/8608] Running Mathlib.RingTheory.Valuation.ValuativeRel.Trivial (+ 3 mor⣷ [8646/8651] Running Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Pre⚠ [8910/8945] Replayed LocalSurplus
+warning: LocalSurplus.lean:81:29: if_neg has been deprecated: Use ite_eq_right instead
+warning: LocalSurplus.lean:83:4: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+⚠ [8915/8945] Replayed IncidenceIdentity
+warning: IncidenceIdentity.lean:36:8: if_neg has been deprecated: Use ite_eq_right instead
+⚠ [8923/8945] Replayed CorrectionProductTail
+warning: CorrectionProductTail.lean:73:4: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+⚠ [8926/8945] Replayed LocalResidueCount
+warning: LocalResidueCount.lean:39:8: if_pos has been deprecated: Use ite_eq_left instead
+warning: LocalResidueCount.lean:56:8: if_neg has been deprecated: Use ite_eq_right instead
+⚠ [8932/8945] Replayed LPFResidueCount
+warning: LPFResidueCount.lean:95:8: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFResidueCount.lean:179:8: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFResidueCount.lean:193:8: if_neg has been deprecated: Use ite_eq_right instead
+⚠ [8935/8945] Replayed LPFRawResidueBound
+warning: LPFRawResidueBound.lean:78:32: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFRawResidueBound.lean:78:45: if_pos has been deprecated: Use ite_eq_left instead
+warning: LPFRawResidueBound.lean:110:32: if_neg has been deprecated: Use ite_eq_right instead
+warning: LPFRawResidueBound.lean:110:45: if_neg has been deprecated: Use ite_eq_right instead
+warning: LPFRawResidueBound.lean:147:6: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+⚠ [8941/8945] Replayed LPFOverlapCRTUnionCount
+warning: LPFOverlapCRTUnionCount.lean:53:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCRTUnionCount.lean:67:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCRTUnionCount.lean:83:15: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+⚠ [8942/8945] Replayed LPFOverlapCellCRTBridge
+warning: LPFOverlapCellCRTBridge.lean:30:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+⚠ [8943/8945] Replayed LPFOverlapCellLowerBound
+warning: LPFOverlapCellLowerBound.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCellLowerBound.lean:83:15: Used tac1 <;> tac2 where (tac1; tac2) would suffice
+
+Note: This linter can be disabled with set_option linter.unnecessarySeqFocus false
+warning: LPFOverlapCellLowerBound.lean:135:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFOverlapCellLowerBound.lean:136:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+Build completed successfully (8945 jobs).
+"
+
+The endpoint-bound module is ready: 
+LPFOverlapEndpointBounds.lean
+
+It proves:
+
+Each generator has at most two endpoint-equality offsets:
+
+$$ \operatorname{card}(\text{endpoint corrections})\le2. $$
+Each earlier/later generator cell has at most four total endpoint corrections.
+
+Locally,
+
+$$ \text{correction volume} \le 4\,|\text{earlier generators}|+\text{nested-prior volume}. $$
+The corresponding global summed bound.
+
+Run:
+
+lake build LPFOverlapEndpointBounds.lean
+
+grep -nE '\b(sorry|axiom|(native_)?decide)\b' \
+  LPFOverlapEndpointBounds.lean
+
+If successful, the endpoint bookkeeping is discharged and only the nested higher-order overlap remains.
+
+"lake build LPFOverlapEndpointBounds.lean 
+⢿ [2170/2213] Running Mathlib.CategoryTheory.MorphismProperty.Composition (+ 7 m⣻ ...
+Build completed successfully (8946 jobs).
+"
+
+Next module: 
+LPFNestedPriorLedger.lean
+
+It proves:
+
+Every nested correction decomposes into disjoint least-owner cells.
+
+The remaining correction is exactly an ordered triple sum over
+
+$$ r<q<p. $$
+Every genuine triple cell is contained in its raw three-generator divisibility cell.
+
+Run:
+
+lake build LPFNestedPriorLedger.lean
+
+grep -nE '\b(sorry|axiom|(native_)?decide)\b' \
+  LPFNestedPriorLedger.lean
+
+If successful, the next module will count those raw triple cells through CRT. That result will also reveal whether the hierarchy gives a convergent bound or is reproducing unrestricted inclusion–exclusion.
+
+Build completed successfully (8947 jobs).
+you seem a little stuck. You have been thinking and saying nothing for about 20 minutes now. What can I assist with?
+
+Thanks for the nudge. I was over-scoping the next bridge; the work is now split into auditable pieces.
+
+The next module is ready:
+
+LPFTripleCRTResidues.lean
+
+It deductively proves:
+
+\((r q)\) is coprime to \(p\) for ordered prime generators \(r<q<p\).
+The three-generator forbidden CRT residue set has coordinatewise semantics.
+Its exact collision-sensitive cardinality is the product of the three local one-or-two-branch counts.
+
+Please run:
+
+lake build LPFTripleCRTResidues.lean
+
+grep -nE '\b(sorry|axiom|(native_)?decide)\b' \
+  LPFTripleCRTResidues.lean
+
+The local source passes the banned-token scan. Your most useful assistance is the Lean build output. If this compiles, the next module will transfer each triple CRT residue class to the finite Goldbach interval and establish the corresponding interval-cardinality bound.
+
+triple_diagnostic.py
+Python
+Diagnostic_CSV_Generation_Setup.py
+Python
+Lpf Triple Diagnostics Extended
+Lpf Triple Diagnostics
+I had a researcher design a quick script for your enquire and provided the information. Let me know if this is sufficient or you have a better survey method -- Here is the build results "js-one@Dextop04:~/Documents/Working/StrikeviewPro/TEsting/Working/Postulates/Level2/Level 3/leandecide/Decide$ lake build LPFTripleEnvelope.lean
+
+grep -nE '\b(sorry|axiom|(native_)?decide)\b' \
+  LPFTripleEnvelope.lean
+⣟ [3389/3393] Running Mathlib.AlgebraicTopology.SimplicialSet.NerveNondegenerate⣻ [3922/3926] Running Mathlib.Order.ConditionallyCompleteLattice.Group (+ 2 more⣽ [4099/4102] Running Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated (⢿ [5155/5160] Running Mathlib.CategoryTheory.Bicategory.Adjunction.Mate (+ 1 mor⣟ [7576/7577] Running Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer⢿ [7912/7913] Running Mathlib.MeasureTheory.VectorMeasure.Variation.Semivariatio⚠ [8910/8951] Replayed LocalSurplus
+....
+⚠ [8950/8951] Replayed LPFTripleCellCRTBridge
+warning: LPFTripleCellCRTBridge.lean:31:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFTripleCellCRTBridge.lean:138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFTripleCellCRTBridge.lean:139:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+warning: LPFTripleCellCRTBridge.lean:140:2: Try this: 
+  letI̵
+
+The goal is a proposition, so let is preferred over letI.
+The difference between let and letI is that letI inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with set_option linter.style.haveILetI false
+Build completed successfully (8951 jobs).
+js-one@Dextop04:~/Documents/Working/StrikeviewPro/TEsting/Working/Postulates/Level2/Level 3/leandecide/Decide$ 
+"
+lpf_triple_exact_metadata.json
+File
+Lpf Triple Exact Failures
+Lpf Triple Exact Multiplicity Histogram
+Lpf Triple Exact Summary
+"python3 lpf_triple_diagnostic.py 
+Exact LPF nested-triple ledger probe
+Midpoints: 100, 500, 1,000, 5,000, 10,000, 50,000, 100,000
+SPF sieve limit: 200,000
+Estimated SPF memory: 0.001 GiB
+Real backend: gmpy2 2.3.1 (MPFR, 256 bits)
+Building smallest-prime-factor table...
+M=100: nested=42; main=6.5274725274725274725274725274725274725274725274725; nested/main=6.4343434343434343434343434343434343434343434343434; envelope/main=22.430568309356188144066931945719824507703295582083; self-check=failed; 0.01s
+M=500: nested=485; main=20.655779593551794038986775385978161500417350421041; nested/main=23.480111113860093300455506348774366290880801383288; envelope/main=82.056630832109867710932359950928979904216832885981; self-check=failed; 0.00s
+M=1,000: nested=1,208; main=35.478806772631372946211381220591188987178144650579; nested/main=34.04849570453594230457513493636035931417732972374; envelope/main=116.67031514919829761414907996696311110350850083483; self-check=failed; 0.01s
+M=5,000: nested=8,975; main=127.63127232301242631535176853582666269362942969234; nested/main=70.319756566289214869048952919039401364202036794956; envelope/main=240.42216365902765488180754138269416598454522240343; self-check=not_run; 0.00s
+M=10,000: nested=21,025; main=218.56444352509762175280079644825131636263554381468; nested/main=96.195884659462974693048577276630209360629882152581; envelope/main=360.09110915867204049190647707550207565290893877625; self-check=not_run; 0.00s
+M=50,000: nested=137,197; main=820.37021992198628489330555223294915024770158631936; nested/main=167.23790877373248698631859412000801730895083776321; envelope/main=700.59823204791448373984988142205269060851353036367; self-check=not_run; 0.01s
+M=100,000: nested=301,278; main=1469.0653175286386643520148160655183283352756579332; nested/main=205.08141905278268341864415464170421161623226923858; envelope/main=906.30647275517042460594363463127069006485380564121; self-check=not_run; 0.01s
+Completed in 0.05s
+{
+  "method": "exact offset obstruction multiplicities plus exact triple-envelope weights",
+  "warning": "Empirical falsification and proof-design aid only; not a proof",
+  "midpoints": [
+    100,
+    500,
+    1000,
+    5000,
+    10000,
+    50000,
+    100000
+  ],
+  "max_midpoint": 100000,
+  "spf_sieve_limit": 200000,
+  "estimated_spf_gib": 0.0007450617849826813,
+  "chunk_size": 1000000,
+  "precision_bits": 256,
+  "real_backend": "gmpy2 2.3.1 (MPFR, 256 bits)",
+  "self_check_max": 1000,
+  "random_count": 0,
+  "stratify_modulus": 0,
+  "samples_per_residue": 0,
+  "random_min": 100000,
+  "random_max": 5000000,
+  "seed": 20260909,
+  "elapsed_seconds": 0.04753527301363647,
+  "python": "3.12.3",
+  "numpy": "2.5.3",
+  "failure_row_count": 3,
+  "outputs": [
+    "lpf_triple_exact_summary.csv",
+    "lpf_triple_exact_multiplicity_histogram.csv",
+    "lpf_triple_exact_failures.csv",
+    "lpf_triple_exact_metadata.json"
+  ]
+}" -- Does that help?
+lpf_triple_recheck_metadata.json
+File
+
+Lpf Triple Recheck Failures
+
+Unable to display visualization
+Lpf Triple Recheck Multiplicity Histogram
+Lpf Triple Recheck Summary
+I should be clear you can use self-compute to verify lean files. It is the python calculations I am concerned with - Here is the results "python3 lpf_triple_exact_probe.py   --m-values 100 500 1000   --self-check-max 1000   --precision-bits 256   --output-prefix lpf_triple_recheck
+Exact LPF nested-triple ledger probe
+Midpoints: 100, 500, 1,000
+SPF sieve limit: 2,000
+Estimated SPF memory: 0.000 GiB
+Real backend: gmpy2 2.3.1 (MPFR, 256 bits)
+Building smallest-prime-factor table...
+M=100: nested=44; main=6.5274725274725274725274725274725274725274725274725; nested/main=6.7407407407407407407407407407407407407407407407407; envelope/main=22.430568309356188144066931945719824507703295582083; self-check=passed; 0.00s
+M=500: nested=485; main=20.655779593551794038986775385978161500417350421041; nested/main=23.480111113860093300455506348774366290880801383288; envelope/main=82.056630832109867710932359950928979904216832885981; self-check=passed; 0.00s
+M=1,000: nested=1,211; main=35.478806772631372946211381220591188987178144650579; nested/main=34.133053226980981896391132788023505901878101237955; envelope/main=116.67031514919829761414907996696311110350850083483; self-check=passed; 0.01s
+Completed in 0.01s
+{
+  "method": "exact offset obstruction multiplicities plus exact triple-envelope weights",
+  "warning": "Empirical falsification and proof-design aid only; not a proof",
+  "midpoints": [
+    100,
+    500,
+    1000
+  ],
+  "max_midpoint": 1000,
+  "spf_sieve_limit": 2000,
+  "estimated_spf_gib": 7.45430588722229e-06,
+  "chunk_size": 1000000,
+  "precision_bits": 256,
+  "real_backend": "gmpy2 2.3.1 (MPFR, 256 bits)",
+  "self_check_max": 1000,
+  "random_count": 0,
+  "stratify_modulus": 0,
+  "samples_per_residue": 0,
+  "random_min": 100000,
+  "random_max": 5000000,
+  "seed": 20260909,
+  "elapsed_seconds": 0.011747957003535703,
+  "python": "3.12.3",
+  "numpy": "2.5.3",
+  "failure_row_count": 0,
+  "outputs": [
+    "lpf_triple_recheck_summary.csv",
+    "lpf_triple_recheck_multiplicity_histogram.csv",
+    "lpf_triple_recheck_failures.csv",
+    "lpf_triple_recheck_metadata.json"
+  ]
+}" 
+
+Understood: I can use computation freely for Lean compilation and proof checking; large Python surveys should run on your system.
+
+The corrected survey now passes all self-checks, so the result is reliable. It gives a decisive architectural conclusion:
+
+\(M\)	Exact nested correction	Correlated main	Ratio
+500	485	20.656	23.48
+1,000	1,211	35.479	34.13
+
+This does not refute the signed overlap method. It refutes treating the positive nested-triple correction as a small error independently bounded by the main term. Each offset obstructed by \(k\) primes contributes \(\binom{k-1}{2}\), so this quantity naturally counts the same offset many times. The required cancellation occurs only when the inclusion–exclusion layers retain their signs.
+
+Therefore:
+
+Do not revert the verified Lean files; their structural and CRT results remain valid.
+Do not attempt totalNestedPriorCorrectionVolume ≤ c * correlatedGoldbachMain for a small constant \(c\). The verified cases already disprove such a universal bound.
+Do not spend time on the larger triple survey unless it is useful for your broader empirical research.
+Stop the positive-envelope branch at LPFTripleEnvelope.lean.
+Return to the exact signed ledger before any absolute-value or positive-term bounds are introduced.
+
+The next Lean module should be LPFObstructionMultiplicity.lean. Its targets are:
+
+Define the generator obstruction set \(S_M(R)\) and multiplicity \(k_M(R)\).
+Formalize that the nested triple ledger contributes \(\binom{k_M(R)-1}{2}\) at an obstructed offset.
+Reindex the global triple sum as an offset sum.
+
+Prepare the alternating identity
+
+$$ \sum_{j=1}^{k}(-1)^{j+1}\binom{k}{j}=1, $$
+
+ensuring triple and higher overlap terms cancel instead of becoming independent positive errors.
+
+Reassemble totalPriorOverlapSignedDefect directly from this signed offset ledger.
+
+That is the mathematically sound continuation. The hard quantitative problem will then be exposed honestly: bounding the remaining signed interval discrepancy without invoking an axiom, sorry, or computational decide.
+
+Mathematics of 5UP Overlap Removal(1).pdf
+PDF
+Take a look at this conversation - then see if this can assist. I already have gigbytes of survey data. I am not sure if it is usable. Let me know what you think.
+
+Yes, parts of the dataset are useful—but the 85 GB modulo library is mainly a computational cache, not new mathematical evidence.
+
+What is mathematically useful
+The LPF baseplate \((X,\operatorname{lpf}(X),X/\operatorname{lpf}(X))\) can validate:
+primality classifications;
+Goldbach endpoint pairs;
+obstruction multiplicities;
+least-obstruction ownership;
+exact signed inclusion–exclusion ledgers.
+The \(p^2\) threshold is real: \(p^2\) is the first composite whose least prime factor can be \(p\).
+Starting a modulus-\(p\) table at \(X=p\) is harmless for divisibility detection because no positive \(X<p\) is divisible by \(p\).
+The observation that the first common positive multiple of distinct primes \(p,q\) is \(pq\) is correct.
+What does not solve the overlap bound
+
+The PDF overstates several conclusions:
+
+Moving the recorded origin from \(0\) to \(p\) does not change the underlying congruence class. It suppresses irrelevant rows but does not remove later intersections.
+In Goldbach offset space, CRT intersections depend on \(M\), the choices of signs, and the residue \(R\). Their first occurrence need not correspond geometrically to \(X=pq\).
+LPF ownership removes double-counting from the final partition, but calculating an LPF slice still requires excluding every smaller obstruction.
+Nonzero residues modulo \(3,5,7,11\) do not prove primality. In the dial example, primality was actually supplied by the precomputed Z_Cofactor = 1 baseplate.
+Finding the pair at \(M=5{,}000{,}000\) is a valid finite verification, not evidence that every midpoint has a survivor.
+GPF “reflections” are ordinary \(p\)-smooth cofactors. The terminology is geometrically suggestive but supplies no inequality.
+Is the 85 GB library worth keeping?
+
+Keep it temporarily, but do not upload or analyze all of it. Most modulo files store only
+
+$$ W=\lfloor X/p\rfloor,\qquad V=X\bmod p, $$
+
+which are completely determined by \(X\) and \(p\). They can be regenerated cheaply. A compact smallest-prime-factor array contains substantially more useful information and can replace most of the CSV volume.
+
+Before deleting anything, audit the database for:
+
+exact \(X\)-range coverage;
+duplicate or missing \(X\) values;
+sortedness;
+interrupted/truncated files;
+\(Y\mid X\), \(YZ=X\), and \(Y=\operatorname{lpf}(X)\);
+\(W=X//p\) and \(V=X\bmod p\);
+headers, row counts, sizes, and generation parameters.
+
+Do not send the raw data. A small inventory CSV plus sampled validation failures would be sufficient for me to determine which files are trustworthy and reusable.
+
+Effect on our Lean roadmap
+
+This conversation reinforces rather than changes the recommended direction:
+
+Preserve the completed LPF/CRT modules.
+Stop treating nested triple mass as an independent positive error.
+Build LPFObstructionMultiplicity.lean.
+Reindex overlaps by offset multiplicity \(k_M(R)\).
+retain alternating inclusion–exclusion signs so the \(\binom{k}{j}\) layers cancel.
+Use the existing data only to falsify candidate bounds and identify difficult residue classes.
+
+The database can help us discover the correct signed inequality. It cannot replace the deductive all-\(M\) bound required by your axiom-, sorry-, and decide-free directive.
+
+Then Lets continue -- And yes "The database can help us discover the correct signed inequality. " this is exactly what I was proposing. We use the estimated data (which has been empirically verified accurate at low numbers under 10^9 in most cases with documented exceptions) - We can use that to find the proper variable, then do the empirical validation after. -- Proceed with the next step please
+You've hit your usage limit. Upgrade your plan or add credits to continue, or try again at Sep 9, 2026, 12:30 AM.
+You’re out of Work usage for now
+Upgrade or add credits to keep using Work now, or wait for your usage to reset tomorrow at 12:30 AM
+Upgrade
+Add credits

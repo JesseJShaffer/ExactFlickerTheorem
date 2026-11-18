@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "archive_sha256": "35b8a1d792181b20a4b0fe0430ca5284e35c7846a198ba5e1ddb6b93c77e77e8",
+  "file_count": 21,
+  "content_hashes_verified": 20,
+  "archive_bytes": 616489,
+  "parent_sha256": "9cb844a815a402d5977f666042507ba8eb617c68fd7c5ff37626a17369eec109",
+  "registry_sha256": "9253ff277be1869738cd05e1da7e8c8316481341e582f7c54bebcfdee0012383"
+}

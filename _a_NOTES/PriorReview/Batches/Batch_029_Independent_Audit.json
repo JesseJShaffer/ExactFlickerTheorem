@@ -1,0 +1,229 @@
+{
+  "all_passed": true,
+  "baseline_positive_margin_by_cutoff": {
+    "3": 175,
+    "5": 643,
+    "7": 998,
+    "11": 998,
+    "17": 998,
+    "31": 998
+  },
+  "batch": 29,
+  "carrier": {
+    "blocked_rows": 222950,
+    "even_targets": "6..2000 inclusive step 2",
+    "physical_rows": 249500,
+    "target_count": 998,
+    "witness_rows": 26550
+  },
+  "checks": {
+    "cutoff_capacity_rows": 5988,
+    "cutoff_partition_assertions": 29940,
+    "endpoint_congruences": 998000,
+    "et4_smoke_scope_fixtures": 2,
+    "phase_target_prime_sets": 4990,
+    "physical_rows": 249500,
+    "proper_full_horizon": 249500,
+    "source_shell_and_frontier": 10,
+    "source_stage_classifications": 525,
+    "targets": 998,
+    "transitions_plus_12": 992,
+    "transitions_plus_2": 997,
+    "transitions_plus_4": 996,
+    "transitions_plus_6": 995,
+    "transport_rows": 992019,
+    "transport_set_balance": 3980
+  },
+  "et4_smoke_scope": {
+    "actual_rows": 35,
+    "actual_sparse_target_shells": [
+      6,
+      8,
+      10,
+      16,
+      18,
+      100
+    ],
+    "historical_v1_contiguous_row_comparison": 870,
+    "historical_v1_contiguous_target_comparison": 58
+  },
+  "gate6_capacity_example_reproductions": {
+    "1000:11": {
+      "actual_witness": 28,
+      "margin": 21,
+      "reserve": 42,
+      "tail_capacity": 21,
+      "tail_union": 14
+    },
+    "1000:3": {
+      "actual_witness": 28,
+      "margin": -16,
+      "reserve": 84,
+      "tail_capacity": 100,
+      "tail_union": 56
+    },
+    "1000:5": {
+      "actual_witness": 28,
+      "margin": 2,
+      "reserve": 67,
+      "tail_capacity": 65,
+      "tail_union": 39
+    },
+    "1000:7": {
+      "actual_witness": 28,
+      "margin": 17,
+      "reserve": 49,
+      "tail_capacity": 32,
+      "tail_union": 21
+    },
+    "100:11": {
+      "actual_witness": 6,
+      "margin": 6,
+      "reserve": 6,
+      "tail_capacity": 0,
+      "tail_union": 0
+    },
+    "100:3": {
+      "actual_witness": 6,
+      "margin": 5,
+      "reserve": 9,
+      "tail_capacity": 4,
+      "tail_union": 3
+    },
+    "100:5": {
+      "actual_witness": 6,
+      "margin": 6,
+      "reserve": 7,
+      "tail_capacity": 1,
+      "tail_union": 1
+    },
+    "100:7": {
+      "actual_witness": 6,
+      "margin": 6,
+      "reserve": 6,
+      "tail_capacity": 0,
+      "tail_union": 0
+    },
+    "18:11": {
+      "actual_witness": 2,
+      "margin": 2,
+      "reserve": 2,
+      "tail_capacity": 0,
+      "tail_union": 0
+    },
+    "18:3": {
+      "actual_witness": 2,
+      "margin": 2,
+      "reserve": 2,
+      "tail_capacity": 0,
+      "tail_union": 0
+    },
+    "18:5": {
+      "actual_witness": 2,
+      "margin": 2,
+      "reserve": 2,
+      "tail_capacity": 0,
+      "tail_union": 0
+    },
+    "18:7": {
+      "actual_witness": 2,
+      "margin": 2,
+      "reserve": 2,
+      "tail_capacity": 0,
+      "tail_union": 0
+    },
+    "2000:11": {
+      "actual_witness": 37,
+      "margin": 21,
+      "reserve": 79,
+      "tail_capacity": 58,
+      "tail_union": 42
+    },
+    "2000:3": {
+      "actual_witness": 37,
+      "margin": -62,
+      "reserve": 167,
+      "tail_capacity": 229,
+      "tail_union": 130
+    },
+    "2000:5": {
+      "actual_witness": 37,
+      "margin": -23,
+      "reserve": 134,
+      "tail_capacity": 157,
+      "tail_union": 97
+    },
+    "2000:7": {
+      "actual_witness": 37,
+      "margin": 10,
+      "reserve": 96,
+      "tail_capacity": 86,
+      "tail_union": 59
+    }
+  },
+  "mod12_class_counts": {
+    "0": {
+      "rows": 41417,
+      "targets": 166,
+      "witnesses": 6528
+    },
+    "2": {
+      "rows": 41583,
+      "targets": 166,
+      "witnesses": 3224
+    },
+    "4": {
+      "rows": 41583,
+      "targets": 166,
+      "witnesses": 3512
+    },
+    "6": {
+      "rows": 41750,
+      "targets": 167,
+      "witnesses": 6546
+    },
+    "8": {
+      "rows": 41750,
+      "targets": 167,
+      "witnesses": 3193
+    },
+    "10": {
+      "rows": 41417,
+      "targets": 166,
+      "witnesses": 3547
+    }
+  },
+  "mod4_class_counts": {
+    "0": {
+      "rows": 124750,
+      "targets": 499,
+      "witnesses": 13233
+    },
+    "2": {
+      "rows": 124750,
+      "targets": 499,
+      "witnesses": 13317
+    }
+  },
+  "provenance": "Independently executed finite Python exact arithmetic; original Gate8 archival and Lean receipts retained as source-reported evidence",
+  "source_reported_separate_validation": {
+    "ET3_extended_physical_rows": "frozen selection.json source receipt",
+    "ET3_extended_source_blind_targets": 216,
+    "ET4_smoke_verifier": "six-target Fix1 source receipt",
+    "Gate8_csv_reconciliation": "frozen Gate8 source receipt",
+    "Lean4_build": "source-reported staged checkpoint"
+  },
+  "source_stage_targets": [
+    24,
+    26,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    216,
+    218
+  ],
+  "total_assertion_and_population_events": 2539432
+}

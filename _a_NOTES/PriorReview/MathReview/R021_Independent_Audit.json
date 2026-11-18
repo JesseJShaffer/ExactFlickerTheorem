@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "method": "Separate Eratosthenes; independent ordered prime-product enumeration; integer sitewise Bonferroni",
+  "targets": 307,
+  "max_E": 1200000,
+  "all_bound_exact_gaps": true,
+  "all_parent_core_counts_matched": true,
+  "all_product_caps_valid": true,
+  "samples": [
+    {
+      "E": 32,
+      "prime_source": 4,
+      "rough_semiprimes": 1,
+      "exact_margin": 2,
+      "lower5_upper4": 2,
+      "source_overcount": 0,
+      "cofactor_overcount": 0
+    },
+    {
+      "E": 10000,
+      "prime_source": 661,
+      "rough_semiprimes": 300,
+      "exact_margin": 110,
+      "lower5_upper4": 110,
+      "source_overcount": 0,
+      "cofactor_overcount": 0
+    },
+    {
+      "E": 100000,
+      "prime_source": 5119,
+      "rough_semiprimes": 2665,
+      "exact_margin": 642,
+      "lower5_upper4": 642,
+      "source_overcount": 0,
+      "cofactor_overcount": 0
+    },
+    {
+      "E": 500000,
+      "prime_source": 22022,
+      "rough_semiprimes": 11796,
+      "exact_margin": 2305,
+      "lower5_upper4": 2288,
+      "source_overcount": 0,
+      "cofactor_overcount": 17
+    },
+    {
+      "E": 1000000,
+      "prime_source": 41513,
+      "rough_semiprimes": 23528,
+      "exact_margin": 3794,
+      "lower5_upper4": 3728,
+      "source_overcount": 0,
+      "cofactor_overcount": 66
+    },
+    {
+      "E": 1200000,
+      "prime_source": 49071,
+      "rough_semiprimes": 27397,
+      "exact_margin": 9188,
+      "lower5_upper4": 9186,
+      "source_overcount": 0,
+      "cofactor_overcount": 2
+    }
+  ]
+}

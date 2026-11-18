@@ -1,0 +1,24 @@
+{
+  "revision": "R019C",
+  "E": "even ≥6",
+  "M": "E/2",
+  "odd_lower": "3≤x≤M, x odd",
+  "upper": "E−x",
+  "proper_clear": "forall prime p≤z, p divides n -> n=p",
+  "z": "floor_cuberoot(E) ≥2",
+  "cubic": "E−3<(z+1)^3",
+  "proper_base": "both endpoints ProperClear_z",
+  "four_species": [
+    "PP",
+    "PS",
+    "SP",
+    "SS"
+  ],
+  "prime_source": "S=PP⊔PS",
+  "upper_semiprime_envelope": "U=PS⊔SS; u=q*k primes z<q≤k, lower E−u properly z-screened",
+  "difference": "S-U=PP-SS",
+  "independent_strict": "S_low(E)>U_high(E) implies Goldbach if S_low≤S and U≤U_high",
+  "native": "BC15 source rows prime-lower; BC16 Raw/Qstar/K native guards, typed bridge",
+  "species": "R,S,C exponent normalization actual prime-indexed; construction histories separate",
+  "status": "UNIVERSAL_IDENTITY; FINITE_POSITIVE; HOST_LEAN_STAGED; UNIFORM_STRICT_OPEN"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "counts": {
+    "singleton": 11760,
+    "pair": 5880,
+    "resonance": 278,
+    "nonresonance": 5602,
+    "selfprime": 2009,
+    "zero_wave": 211
+  },
+  "bounds": "Local run odd-grid n, 3<=left, left+2(n-1)<=E/2; p,q odd primes, including p=q; selfprime proper-source subtraction.",
+  "note": "Testing finite only; formulas derived by Euclidean division and local modular inversion."
+}

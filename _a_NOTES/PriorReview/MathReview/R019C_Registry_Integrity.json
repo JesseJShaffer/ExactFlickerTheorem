@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "revision": "R019C",
+  "immediate_parent": "R018B",
+  "parent_sha256": "0c49e0e626f28886ff8c638c34d4b96e34a749aa336f2a81dde55f4f044592ab",
+  "registry_sha256": "bc7ce5a32692cf4f69a3d91249f78d63daa789aae440279615640598eb472cda",
+  "unchanged_theorems": 551,
+  "new_theorems": 24,
+  "total_theorems": 575,
+  "unchanged_sources": 109,
+  "total_sources": 119,
+  "dependency_links": 1244,
+  "negative_tests_rejected": [
+    "mutate_inherited_theorem",
+    "mutate_inherited_source",
+    "duplicate_theorem",
+    "duplicate_source",
+    "broken_dependency",
+    "missing_source"
+  ],
+  "ancestry_validation": "Direct R018B child plus retained inherited ancestor metadata; full upstream byte replay not performed",
+  "lean_compiled": false,
+  "all_even_strict_analytic_proved": false
+}

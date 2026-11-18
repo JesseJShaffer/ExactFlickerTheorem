@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "revision": "R009",
+  "parent_sha256": "782ccb675dacebc8064e2dc21bf0753bbfafd4fb862f429bac9c61781d4b884d",
+  "registry_sha256": "e46d840c65fe8d1793a906689cf83d104ef236720094ab0617a07b7ab4fbb6c5",
+  "full_ancestry": "R001-R009 PASSED",
+  "record_count": 265,
+  "new_records": 28,
+  "old_theorem_objects_unchanged": 237,
+  "source_count": 57,
+  "parent_source_objects_unchanged": 55,
+  "dependency_links_total": 569,
+  "topological_dependency_graph": "PASS",
+  "source_id_references": "PASS",
+  "negative_mutation_duplicate_missing_dep": "ALL_REJECTED",
+  "primary_configurations": 54000,
+  "secondary_configurations": 1603,
+  "new_lean_host_compile": false,
+  "C13_acceptance_receipt_found": false,
+  "universal_margin_proved": false
+}

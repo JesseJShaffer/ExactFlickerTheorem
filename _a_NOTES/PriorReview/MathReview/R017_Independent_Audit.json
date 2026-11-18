@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "owner_cells": 520,
+  "raw_coordinates_checked": 21670,
+  "product_bound_checks": 9100,
+  "resonance_checks": 34368,
+  "sharp_cells": 83
+}

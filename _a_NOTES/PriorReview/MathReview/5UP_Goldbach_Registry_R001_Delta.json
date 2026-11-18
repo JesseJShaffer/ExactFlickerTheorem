@@ -1,0 +1,43 @@
+{
+  "backlog_declared": [
+    "GBC-OP-0001",
+    "GBC-OP-0002",
+    "GBC-OP-0003",
+    "GBC-OP-0004",
+    "GBC-REL-0001",
+    "GBC-REL-0002",
+    "GBC-FINAL-0001",
+    "GBC-FINAL-0002"
+  ],
+  "event": "R001_BASELINE_INITIALIZATION",
+  "evidence_status_prohibition": "SOURCE_REPORTED status may not be promoted to HOST_ACCEPTED without a matching host receipt",
+  "id": "GBC-R001-GENESIS",
+  "invariant_preservation": "No historical ProjectReview or KernelReview files edited; new R-series is an additional review layer",
+  "parent_registry": "5UP_Native_Grid_Wave_Rebase_Registry_2026-10-16_v1.json",
+  "parent_sha256": "d6dc3fd4080d6e4b5a823609361b363faa678ff81a54e72b3a9c0d1b0006078a",
+  "review_window": "ProjectReview synthesis 001–075; new 111/118; KernelReview through S02-08C7; V71 C10 accepted staged and C11 planned",
+  "target_registry": "5UP_Goldbach_Living_Theorem_Registry_R001.json",
+  "target_sha256": "2f4f8bc4ea6b1850dd17658515d1884ea6b0219372ae442309ffa02663512926",
+  "theorems_added": [
+    "GBC-MATH-0001",
+    "GBC-MATH-0002",
+    "GBC-MATH-0003",
+    "GBC-MATH-0004",
+    "GBC-MATH-0005",
+    "GBC-MATH-0006",
+    "GBC-MATH-0007",
+    "GBC-MATH-0008",
+    "GBC-MATH-0009",
+    "GBC-MATH-0010",
+    "GBC-MATH-0011",
+    "GBC-MATH-0012",
+    "GBC-MATH-0013",
+    "GBC-MATH-0014",
+    "GBC-MATH-0015",
+    "GBC-MATH-0016",
+    "GBC-MATH-0017",
+    "GBC-MATH-0018",
+    "GBC-MATH-0019",
+    "GBC-MATH-0020"
+  ]
+}

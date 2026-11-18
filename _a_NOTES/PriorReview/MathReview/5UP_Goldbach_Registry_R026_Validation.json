@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "revision": "R026",
+  "parent_sha256": "ce52cc44b2202d4049608eec06586743c6407430890e68942c60e609a4bfbe19",
+  "registry_sha256": "2565c6c0b1a82b4ad40552f0adc2f5e8333daf95a104108731a2c4322710af34",
+  "theorems": 737,
+  "inherited": 713,
+  "added": 24,
+  "sources": 155,
+  "source_parent": 149,
+  "primary_cutoffs": 1268,
+  "independent_cutoffs": 170,
+  "lean_compiled": false,
+  "universal_margin_proved": false
+}

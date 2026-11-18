@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "revision": "R020C",
+  "parent": "R019C",
+  "parent_sha256": "bc7ce5a32692cf4f69a3d91249f78d63daa789aae440279615640598eb472cda",
+  "registry_sha256": "ec8c2d0b9c4e9ff4eb11e7db98ce6a72f911d605c010699fadc7dcb73e1629ef",
+  "inherited_theorems": 575,
+  "inherited_sources": 119,
+  "added_theorems": 15,
+  "added_sources": 5,
+  "total_theorems": 590,
+  "total_sources": 124,
+  "dependency_links": 1278,
+  "negative_tamper_tests": [
+    "mutate_parent_theorem",
+    "mutate_parent_source",
+    "duplicate_theorem_id",
+    "duplicate_source_id",
+    "broken_theorem_dependency",
+    "missing_source_link"
+  ],
+  "lean_compiled_this_batch": false,
+  "uniform_coupled_analytic_bound_proved": false
+}

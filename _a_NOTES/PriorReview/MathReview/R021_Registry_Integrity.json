@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "revision": "R021",
+  "parent_sha256": "ec8c2d0b9c4e9ff4eb11e7db98ce6a72f911d605c010699fadc7dcb73e1629ef",
+  "registry_sha256": "e912d78e31cab0f404fc6e428a3e095ae3a69e09585d842a3476b866d566ef61",
+  "inherited": 590,
+  "new_records": 21,
+  "theorems": 611,
+  "inherited_sources": 124,
+  "sources": 129,
+  "dependency_links": 1326,
+  "parent_R019C_to_R020C_to_R021_verified": true,
+  "negative_tamper_tests_rejected": [
+    "tamper_parent_theorem",
+    "tamper_parent_source",
+    "duplicate_theorem_id",
+    "missing_dependency",
+    "missing_source",
+    "duplicate_source_id"
+  ],
+  "lean_compiled": false,
+  "uniform_goldbach_closure": false
+}

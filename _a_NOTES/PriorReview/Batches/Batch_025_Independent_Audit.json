@@ -1,0 +1,13 @@
+{
+  "species_n_k_pairs": 64,
+  "exponent_signature_cases": 377,
+  "primeex_instances": 40000,
+  "second_residual_zero_first_nonzero": 5096,
+  "canonical_greatest_proper_parent_composites": 8770,
+  "shared_prime_depth_add_cases": 39122,
+  "flicker_rows": 7,
+  "flicker_direct_log_fit_exponent": -0.4780790831336873,
+  "flicker_direct_log_fit_constant": 0.06458431219382134,
+  "flicker_direct_log_fit_r2": 0.9578632610266667,
+  "all_passed": true
+}
