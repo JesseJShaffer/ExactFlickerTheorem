@@ -1947,7 +1947,7 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
       and why any parity-blind symmetric bound `B` cancels to `0` margin (`B - B = 0`). -/
   def binaryDivisibilityShadow (z n : ℕ) : Finset ℕ :=
     (Finset.Icc 2 z).filter
-      (fun q => (Topologies.Domains.PvenDomains.detectionZeroSupport q).isEmpty && (n % q == 0))
+      (fun q => (Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅) && (n % q == 0))
 
   structure Symmetric1DSieveTrap where
     A_supply : ℕ

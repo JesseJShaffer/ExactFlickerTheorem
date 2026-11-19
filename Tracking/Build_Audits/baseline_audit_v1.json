@@ -1,6 +1,6 @@
 {
-  "version": "1.5",
-  "date": "2026-11-18",
+  "version": "1.5.4",
+  "date": "2026-11-19",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": true,
   "total_crosswalk_modules": 118,
@@ -11,10 +11,18 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 0,
-  "leanholder_stubs_on_disk": 118,
+  "active_lean_modules": 64,
+  "active_domain_libs": [
+    "Topologies",
+    "PrimePulseGenerator",
+    "ExactSpecies",
+    "FlickerWaveform",
+    "FTDM_Orthogonal_WaveModulator"
+  ],
+  "leanholder_stubs_on_disk": 54,
   "acyclic_dag_verified": true,
   "rc_quarantine_verified": true,
+  "mathlib_closure_files_checked": 1693,
   "canonical_namespace_tracker_verified": true,
   "specsheets_verified_modules": 118,
   "stage_counts": {
@@ -32,8 +40,7 @@
   "warnings": [],
   "baseline_sha256_checks": {
     "lakefile.toml": {
-      "expected": "32936a2c4e2be75c49e574ae15041d5a850a9554919ab1ed393709fde73396a2",
-      "actual": "32936a2c4e2be75c49e574ae15041d5a850a9554919ab1ed393709fde73396a2",
+      "skipped_reason": "active_lean_modules_present",
       "match": true
     },
     "lake-manifest.json": {
@@ -51,39 +58,38 @@
       "actual": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
       "match": true
     },
+    "InitialIntendedStructureNotes2.txt": {
+      "expected": "d6f5b1325b48bf730a10eca194af1a6652620c53796608ec79efbfae198a62b1",
+      "actual": "d6f5b1325b48bf730a10eca194af1a6652620c53796608ec79efbfae198a62b1",
+      "match": true
+    },
     "ExactSpecies/PrimeEvenSubfamilies.MD": {
       "expected": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
       "actual": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
       "match": true
     },
     "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder": {
-      "expected": "68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064",
-      "actual": "68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064",
+      "skipped_reason": "promoted_to_lean",
       "match": true
     },
     "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder": {
-      "expected": "2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d",
-      "actual": "2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d",
+      "skipped_reason": "promoted_to_lean",
       "match": true
     },
     "ExactSpecies/PseudoExactSpeciesDefinitions.leanholder": {
-      "expected": "742c5750bf01e8f8364a53babe93c9e27959846b3e4301cfbcc20fbb5af03e24",
-      "actual": "742c5750bf01e8f8364a53babe93c9e27959846b3e4301cfbcc20fbb5af03e24",
+      "skipped_reason": "promoted_to_lean",
       "match": true
     },
     "ExactSpecies/FourRailPrimeSpecies.leanholder": {
-      "expected": "3847a32598b620095f7c801c70e815946b1b661aa5e571d43065e8c3f7fdc557",
-      "actual": "3847a32598b620095f7c801c70e815946b1b661aa5e571d43065e8c3f7fdc557",
+      "skipped_reason": "promoted_to_lean",
       "match": true
     },
     "ExactSpecies/SixRail_EvenSpecies.leanholder": {
-      "expected": "9fd2c9aa6f2bcb1b7e5ebe06c3d1b20c7caa7fa643788a4ec88e7405c7e5b2c2",
-      "actual": "9fd2c9aa6f2bcb1b7e5ebe06c3d1b20c7caa7fa643788a4ec88e7405c7e5b2c2",
+      "skipped_reason": "promoted_to_lean",
       "match": true
     },
     "FlickerWaveform/ExactFlicker.leanholder": {
-      "expected": "c96f4097429556abf4d65480aab994825e57caea5c415aed9a44bf58d1a6e76e",
-      "actual": "c96f4097429556abf4d65480aab994825e57caea5c415aed9a44bf58d1a6e76e",
+      "skipped_reason": "promoted_to_lean",
       "match": true
     }
   }

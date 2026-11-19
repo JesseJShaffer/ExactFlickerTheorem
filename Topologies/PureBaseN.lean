@@ -1,8 +1,6 @@
 module
 
 public import Topologies.Domains.NaturalNumbers
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
@@ -58,14 +56,14 @@ theorem scaleInvariantProcession_reconstruct {N : ℕ} (hN : 1 ≤ N) :
   rw [hn0]
   simp only [Bool.false_eq_true, ↓reduceIte, Finset.mem_Ico]
   have hp : 2 ^ (Domains.NaturalNumbers.ilog2Exec N + 1) =
-      2 * 2 ^ Domains.NaturalNumbers.ilog2Exec N := by ring
+      2 ^ Domains.NaturalNumbers.ilog2Exec N + 2 ^ Domains.NaturalNumbers.ilog2Exec N := by ring
   refine ⟨Nat.add_sub_of_le hlo, ?_, hlo, hhi⟩
-  linarith
+  exact Nat.sub_lt_left_of_lt_add hlo (hp ▸ hhi)
 
 theorem affineScaleRel_offset_and_carrier {N B e M C : ℕ} (h : AffineScaleRel N B e M C) :
     affineOffset B N = C ∧ affineCarrier B N = M * B ^ e := by
   obtain ⟨_, _, he, hCB, _, rfl⟩ := h
-  unfold affineOffset affineCarrier affineValue
+  unfold affineCarrier affineOffset affineValue
   have hdvd : B ∣ M * B ^ e :=
     dvd_mul_of_dvd_right (dvd_pow_self B (Nat.ne_of_gt he)) M
   obtain ⟨k, hk⟩ := hdvd
@@ -166,6 +164,11 @@ theorem diff_sq_eq_two_mul_sumFromTo_sub {A B : ℕ} (hle : A ≤ B) :
     have hsq_le : A * A ≤ (A + g) * (A + g) :=
       Nat.mul_le_mul (Nat.le_add_right A g) (Nat.le_add_right A g)
     linarith
+  have hsub2 :
+      2 * Domains.NaturalNumbers.sumFromTo (fun k => k) A (g + 1) - (A + (A + g)) +
+        (A + (A + g)) =
+        2 * Domains.NaturalNumbers.sumFromTo (fun k => k) A (g + 1) :=
+    Nat.sub_add_cancel h2_le
   linarith
 
 private theorem sumFromTo_split_first (f : ℕ → ℕ) (a len : ℕ) :
@@ -197,12 +200,14 @@ theorem diff_sq_eq_endpoints_add_two_mul_interiorGapSum {A B : ℕ} (hlt : A < B
   have hAd : A + (d + 1) = B := by linarith
   rw [hAd] at hsum
   have hint : interiorGapSum A B = Domains.NaturalNumbers.sumFromTo (fun k => k) (A + 1) d := rfl
+  have hsq_le : A * A ≤ B * B := Nat.mul_le_mul (Nat.le_of_lt hlt) (Nat.le_of_lt hlt)
+  have hsub : B * B - A * A + A * A = B * B := Nat.sub_add_cancel hsq_le
   have hmain : B * B - A * A = (A + B) + 2 * interiorGapSum A B := by
     rw [hint]
     linarith
   refine ⟨hmain, ?_⟩
   unfold trapezoidWaveSum
-  rw [if_pos hlt]
+  simp only [hlt, ↓reduceIte]
   exact hmain
 
 end

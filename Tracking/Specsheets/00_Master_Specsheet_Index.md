@@ -1,8 +1,8 @@
-# ExactFlickerTheorem — Master Declaration-Level Specsheet Index (`v1.5`)
+# ExactFlickerTheorem — Master Declaration-Level Specsheet Index (`v1.5.4`)
 
-- **Date:** `2026-11-18`
+- **Date:** `2026-11-19`
 - **Toolchain Contract:** `leanprover/lean4:v4.36.0` + pinned Mathlib (`v4.36.0`)
-- **Total Specified Modules:** **`118`** (`114` Main Backbone Stages 1–8 + `4` Parked Stage 9 `TwinPrimes`)
+- **Total Specified Modules:** **`118`** (`64` active `.lean` Stages 1–5 `#001`–`#064` + `54` staged `.leanholder` Stages 6–9 `#065`–`#118`; `114` Main Backbone + `4` Parked Stage 9 `TwinPrimes`)
 - **Authoritative Architecture & Crosswalk:**
   - [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md)
   - [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md) / [Crosswalk_Ledger_v1.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.json)

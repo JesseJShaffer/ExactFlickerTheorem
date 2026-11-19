@@ -40,7 +40,7 @@
 ---
 
 ## `#001` — `Topologies.Domains.NaturalNumbers`
-- **Stub:** [NaturalNumbers.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/NaturalNumbers.leanholder)
+- **Live Module:** [NaturalNumbers.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/NaturalNumbers.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Topology.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/Coordinates/Topology.lean) (Tier 1, `0` `omega`), [SquareOnsetWaveSumBridge_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/SquareOnsetWaveSumBridge_v1.lean) (`natMin`, `sumFromTo`), `Step256a` (`isqrtExec`), and `5UP Procession Registry` §7 (`ProcessionMap`, `UnionSetBaseplate`).
 - **Exact Module Header:**
@@ -54,6 +54,9 @@
   public import Mathlib.Data.Finset.Sort
   public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
   public import Mathlib.Algebra.Order.Field.Rat
+  public import Mathlib.Tactic.Linarith
+  public import Mathlib.Tactic.Ring
+  public import Mathlib.Tactic.NormNum
 
   set_option autoImplicit false
 
@@ -126,7 +129,7 @@
 ---
 
 ## `#002` — `Topologies.Domains.PvenDomains`
-- **Stub:** [PvenDomains.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/PvenDomains.leanholder)
+- **Live Module:** [PvenDomains.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/PvenDomains.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **Prime-Free V4 Zero Support & Unit/Inverse Procession Constructors (`C01`–`C05`, `C08`–`C13`, `C15`):** [FactorialModularZeroSupport.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/FactorialModularZeroSupport.lean), [V4ZeroSupport.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/V4ZeroSupport.lean) (Tier 1, `0` `omega`!), [UnitModularProcessionCompatibility.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/UnitModularProcessionCompatibility.lean), [Topology.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/Coordinates/Topology.lean), [UnitProgression.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/Coordinates/UnitProgression.lean), and [InverseProcession.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/Coordinates/InverseProcession.lean) (`inverse_truncation`, Tier 1 `0` `omega`!).
@@ -138,6 +141,7 @@
   public import Topologies.Domains.NaturalNumbers
   public import Mathlib.Data.Nat.Prime.Basic
   public import Mathlib.Algebra.Squarefree.Basic
+  public import Mathlib.Tactic.NormNum.Prime
 
   set_option autoImplicit false
 
@@ -183,13 +187,20 @@
   def IsFirstOwner (m d : ℕ) : Prop :=
     2 ≤ d ∧ d ∣ m ∧ ∀ j : ℕ, 2 ≤ j → j < d → ¬ (j ∣ m)
 
-  noncomputable def firstOwnerLayerFinset (n d : ℕ) : Finset ℕ :=
+  instance instDecidableIsFirstOwner (m d : ℕ) : Decidable (IsFirstOwner m d) :=
+    decidable_of_iff
+      (2 ≤ d ∧ d ∣ m ∧ ∀ j ∈ Finset.Ico 2 d, ¬ (j ∣ m))
+      ⟨fun ⟨hd, hdvd, hj⟩ => ⟨hd, hdvd, fun j h2 hlt => hj j (Finset.mem_Ico.mpr ⟨h2, hlt⟩)⟩,
+       fun ⟨hd, hdvd, hj⟩ => ⟨hd, hdvd, fun j hmem =>
+         hj j (Finset.mem_Ico.mp hmem).1 (Finset.mem_Ico.mp hmem).2⟩⟩
+
+  def firstOwnerLayerFinset (n d : ℕ) : Finset ℕ :=
     (Finset.Icc 2 n).filter (fun m => IsFirstOwner m d)
 
-  noncomputable def extractedCompositeSet (n : ℕ) : Finset ℕ :=
+  def extractedCompositeSet (n : ℕ) : Finset ℕ :=
     (Finset.Icc 2 (NaturalNumbers.isqrtExec n)).biUnion (firstOwnerLayerFinset n)
 
-  noncomputable def highStageSurvivorSet (n : ℕ) : Finset ℕ :=
+  def highStageSurvivorSet (n : ℕ) : Finset ℕ :=
     (Finset.Icc 2 n) \ extractedCompositeSet n
 
   def pvenRaySet (d : ℕ) : Set ℕ := {m : ℕ | 1 ≤ m ∧ d ∣ m}
@@ -224,7 +235,7 @@
 ---
 
 ## `#003` — `Topologies.Domains.ExactExponentDomains_PrimeEx`
-- **Stub:** [ExactExponentDomains_PrimeEx.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/ExactExponentDomains_PrimeEx.leanholder)
+- **Live Module:** [ExactExponentDomains_PrimeEx.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/ExactExponentDomains_PrimeEx.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** `Unit Procession Compatibility` `C14` (`V_N(b) ↔ L_e(N)`), `Step255a` (`eDepthExec`), `Step72` (`primeEXChart`), and `2026-10-05` §§2, 7, 9 (`OmegaProcession`, `(Ω, ω, Δ, τ, λ)`, and **T5**).
 - **Exact Module Header:**
@@ -297,13 +308,13 @@
   def primeEXChart (n p : ℕ) : ℕ × ℕ × ℕ := (n / p, n % p, eDepthExec n p)
 
   /-- Combined horizontal-owner + vertical-exponent fiber `{(m, b, e) | IsFirstOwner m d ∧ b^e ∣ m}` (`Native Prime Gen` §11). -/
-  noncomputable def ownerExponentFiberFinset (N d : ℕ) : Finset (ℕ × ℕ × ℕ) :=
+  def ownerExponentFiberFinset (N d : ℕ) : Finset (ℕ × ℕ × ℕ) :=
     (Finset.Icc 2 N ×ˢ (Finset.Icc 2 N ×ˢ Finset.Icc 1 N)).filter
       (fun mbe => PvenDomains.IsFirstOwner mbe.1 d ∧ (mbe.2.1 ^ mbe.2.2) ∣ mbe.1)
 
   /-- Computable prime divisor support `{p ∈ [2, n] | detectionZeroSupport p = ∅ ∧ p ∣ n}` (`C04` prime-free V4 detector). -/
   def primeDivisorSupport (n : ℕ) : Finset ℕ :=
-    (Finset.Icc 2 n).filter (fun p => (PvenDomains.detectionZeroSupport p).isEmpty && (n % p == 0))
+    (Finset.Icc 2 n).filter (fun p => (PvenDomains.detectionZeroSupport p == ∅) && (n % p == 0))
 
   /-- **`OmegaProcession` (`#7` in 5UP Registry) & Canonical Factor-State `(Ω, ω, Δ, τ, λ)` (`2026-10-05` §2 & §7):** -/
   def bigOmega (n : ℕ) : ℕ :=
@@ -373,7 +384,7 @@
 ---
 
 ## `#004` — `Topologies.Domains.RealNumbers` `[QUARANTINED ℝ/ℂ]`
-- **Stub:** [RealNumbers.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/RealNumbers.leanholder)
+- **Live Module:** [RealNumbers.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/Domains/RealNumbers.lean)
 - **Quarantine Status:** **`[QUARANTINED ℝ/ℂ]` (`quarantined_rc: true`)** — Strictly isolated off the discrete spine; imported **only** by `#015` `Topologies.ComplexExtensionTopology` (`GUARD-06`, `GUARD-30`).
 - **Exact Module Header:**
   ```lean
@@ -406,7 +417,7 @@
 ---
 
 ## `#005` — `Topologies.PureBaseN`
-- **Stub:** [PureBaseN.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/PureBaseN.leanholder)
+- **Live Module:** [PureBaseN.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/PureBaseN.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **`ScaleInvariantProcession` (`#9` in 5UP Registry):** Exact dyadic shell `(N, ⌊log_2 N⌋, N - 2^{⌊log_2 N⌋})` (`5UP Registry` §9).
@@ -487,9 +498,9 @@
 ---
 
 ## `#006` — `Topologies.AbsorbersNeutralElementsAndExclusions`
-- **Stub:** [AbsorbersNeutralElementsAndExclusions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/AbsorbersNeutralElementsAndExclusions.leanholder) (`18` bytes read and preserved)
+- **Live Module:** [AbsorbersNeutralElementsAndExclusions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/AbsorbersNeutralElementsAndExclusions.lean) (`18` bytes read and preserved)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** `AbsorbersNeutralElementsAndExclusions.leanholder` + **Disjoint 7-Class Composite Factor Taxonomy & `IsPerfectSquare` Flag (`2026-10-05` §6)**.
+- **Allowed Source Provenance:** [AbsorbersNeutralElementsAndExclusions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/AbsorbersNeutralElementsAndExclusions.lean) + **Disjoint 7-Class Composite Factor Taxonomy & `IsPerfectSquare` Flag (`2026-10-05` §6)**.
 - **Exact Module Header:**
   ```lean
   module
@@ -552,7 +563,7 @@
 ---
 
 ## `#007` — `Topologies.ArithmeticTopologies`
-- **Stub:** [ArithmeticTopologies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ArithmeticTopologies.leanholder)
+- **Live Module:** [ArithmeticTopologies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ArithmeticTopologies.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **New Comparative Geometric LPF-Rail Procession (`2026-10-05` §§3–5, `T1`–`T4`)** unifying `UnitProcession` (`#1`), `InverseProcession` (`#3`), `GeometricLPFRailProcession` (`#14`), and arithmetic progression cylinders.
 - **Exact Module Header:**
@@ -633,7 +644,7 @@
 ---
 
 ## `#008` — `Topologies.ModularTopologies`
-- **Stub:** [ModularTopologies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ModularTopologies.leanholder)
+- **Live Module:** [ModularTopologies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ModularTopologies.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **`ModularProcession` (`#4` in 5UP Registry) & Lossless `QRCoordinate` Direct/Cross-Field Space:** [ModularSignatureDirectArithmetic_v3.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Computational_and_Arithmetic/Modular_Signatures/ModularSignatureDirectArithmetic_v3.lean), [ModularSignatureKernelOperations.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Computational_and_Arithmetic/Modular_Signatures/ModularSignatureKernelOperations.lean), and [ModularSignatureCrossFieldArithmetic_v2.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Computational_and_Arithmetic/Modular_Signatures/ModularSignatureCrossFieldArithmetic_v2.lean) (**all Tier 1, `0` `omega` in `FiberSpace/`!**) + `Step72` `mod5DProcessionChart`.
@@ -720,7 +731,7 @@
 ---
 
 ## `#009` — `Topologies.GeometricTopologies`
-- **Stub:** [GeometricTopologies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/GeometricTopologies.leanholder)
+- **Live Module:** [GeometricTopologies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/GeometricTopologies.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **`SquaresProcession` (`Procession of Squares`, `#2` in 5UP Registry, `C06`–`C07` & `T9`):** [FactorialSquareCoordinateBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/FactorialSquareCoordinateBridge.lean), [V4ZeroSupport.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/V4ZeroSupport.lean) (`squarePointV4`), [UnitModularProcessionCompatibility.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/UnitModularProcessionCompatibility.lean) (`square_diagonal_iff_square`), and `2026-10-05` §§10–11 (`squareGap`, `squareRatioQ`, `T9` prime-power ladder, `squareShellOffset`).
@@ -802,7 +813,7 @@
 ---
 
 ## `#010` — `Topologies.CoordinateGridTopology`
-- **Stub:** [CoordinateGridTopology.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/CoordinateGridTopology.leanholder)
+- **Live Module:** [CoordinateGridTopology.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/CoordinateGridTopology.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** `IdeasConvoContinued.pdf` Prefix `[1, A) ⊔ ⨆_{t ≥ 1} [tA, (t+1)A)` & 6D `alpha6DLift` + Diagonal Stack Shear (`diagX`, `lighthouse_reflected_linear_residual`) from [ModularLighthouseAndPhaseCapacityBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/ModularLighthouseAndPhaseCapacityBridge.lean).
 - **Exact Module Header:**
@@ -885,7 +896,7 @@
 ---
 
 ## `#011` — `Topologies.ModularSignatures`
-- **Stub:** [ModularSignatures.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ModularSignatures.leanholder)
+- **Live Module:** [ModularSignatures.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ModularSignatures.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **`FullModularSignature` (`FMS`) & Multi-Modulus Vector Signatures:** [ModularLighthouseAndPhaseCapacityBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/ModularLighthouseAndPhaseCapacityBridge.lean) (`FullModularSignature`), [MURHPCSignatureArithmetic.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Computational_and_Arithmetic/HPC/Phase_and_Arithmetic/MURHPCSignatureArithmetic.lean) (Tier 1, **`0` `omega`**!), and `2026-10-05` §§8, 20 (**`T7` Proper FMS Zero Count** `|F_0^*(n)| = τ(n) - 2`).
@@ -957,7 +968,7 @@
 ---
 
 ## `#012` — `Topologies.PrimeModularSignatures`
-- **Stub:** [PrimeModularSignatures.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/PrimeModularSignatures.leanholder)
+- **Live Module:** [PrimeModularSignatures.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/PrimeModularSignatures.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **`PrimeModularSignature` (`PMS`) vs. `FullModularSignature` (`FMS`), Zero Surplus `Σ_0(n)` & Central Semiprime Theorem (`T6` & `T8`):** [ModularLighthouseAndPhaseCapacityBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/ModularLighthouseAndPhaseCapacityBridge.lean) + `2026-10-05` §§8–9, 16, 20 (`properPMSZeroSet`, `compositeZeroFiberSet`, `fmsPmsZeroSurplus`, `T6`, `T8`).
@@ -982,16 +993,17 @@
     ModularSignatures.FullModularSignature n p.1
 
   /-- **Proper Prime-Modular Zero Set `P_0^*(n) = {p prime : p < n ∧ p ∣ n}` (`2026-10-05` §8).** -/
-  noncomputable def properPMSZeroSet (n : ℕ) : Finset ℕ :=
-    (ModularSignatures.properFMSZeroSet n).filter Nat.Prime
+  def properPMSZeroSet (n : ℕ) : Finset ℕ :=
+    (ModularSignatures.properFMSZeroSet n).filter
+      (fun p => Domains.PvenDomains.detectionZeroSupport p == ∅)
 
   /-- **Structured FMS \ PMS Composite Zero-Fiber Excess Set (`2026-10-05` §16):**
       All proper **composite** moduli `m < n` at which `FullModularSignature n m` has zero residual. -/
-  noncomputable def compositeZeroFiberSet (n : ℕ) : Finset ℕ :=
+  def compositeZeroFiberSet (n : ℕ) : Finset ℕ :=
     ModularSignatures.properFMSZeroSet n \ properPMSZeroSet n
 
   /-- **Full/Prime Zero Surplus `Σ_0(n) = |F_0^*(n)| - |P_0^*(n)|` (`2026-10-05` §8):** -/
-  noncomputable def fmsPmsZeroSurplus (n : ℕ) : ℕ :=
+  def fmsPmsZeroSurplus (n : ℕ) : ℕ :=
     (ModularSignatures.properFMSZeroSet n).card - (properPMSZeroSet n).card
 
   /-- First-primorial prefix primes `P_Lower = {2, 3, 5}` (`p < 6 = P_2#`) and mod-12 unit rails `{1, 5, 7, 11}`. -/
@@ -1002,6 +1014,8 @@
   ```lean
   theorem primeModularSignature_eq_restriction (n : ℕ) (p : {p : ℕ // Nat.Prime p}) :
       PrimeModularSignature n p = ModularSignatures.FullModularSignature n p.1
+  theorem mem_properPMSZeroSet_iff {n m : ℕ} :
+      m ∈ properPMSZeroSet n ↔ m ∈ ModularSignatures.properFMSZeroSet n ∧ Nat.Prime m
   /-- `T6`: For composite `n ≥ 4`, `|P_0^*(n)| = ω(n)` and `Σ_0(n) = (compositeZeroFiberSet n).card = τ(n) - 2 - ω(n)`. -/
   theorem t6_properPMSZeroSet_card_eq_smallOmega_of_composite {n : ℕ}
       (hn : 2 ≤ n) (h_comp : ¬ Nat.Prime n) :
@@ -1025,7 +1039,7 @@
 ---
 
 ## `#013` — `Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard`
-- **Stub:** [FiveUP_WaveShear_Quotient_CRT_BridgeGuard.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/FiveUP_WaveShear_Quotient_CRT_BridgeGuard.leanholder)
+- **Live Module:** [FiveUP_WaveShear_Quotient_CRT_BridgeGuard.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/FiveUP_WaveShear_Quotient_CRT_BridgeGuard.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **`GUARD-44` (`Rule 16` — NO CRT-ALONE)** covering-space bundle guard welding `ModularProcession` / `QRCoordinate` (`#008`) to `CoordinateGridTopology` (`#010`).
 - **Exact Module Header:**
@@ -1081,7 +1095,7 @@
 ---
 
 ## `#014` — `Topologies.FiveUP_19UPSpace`
-- **Stub:** [FiveUP_19UPSpace.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/FiveUP_19UPSpace.leanholder)
+- **Live Module:** [FiveUP_19UPSpace.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/FiveUP_19UPSpace.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **Complete Canonical 13-Procession (+ Geometric LPF-Rail = 14) `5UP` / `19UP` / `5iBER` Registry (`5UP Procession Registry Checkpoint` `2026-10-03`):**
@@ -1122,7 +1136,7 @@
   /-- `#6` `ProximityProcession`: `(N, N - P_prev(N), P_next(N) - N)` measuring external prime-desert span
       (`prevPrimeBelow N = max {p ∈ [2, N) | Prime p}` with `0` for `N ≤ 2`; `nextPrimeAbove N = min {p > N | Prime p}`). -/
   def prevPrimeBelow (N : ℕ) : ℕ :=
-    let S := (Finset.Ico 2 N).filter (fun p => (Domains.PvenDomains.detectionZeroSupport p).isEmpty)
+    let S := (Finset.Ico 2 N).filter (fun p => Domains.PvenDomains.detectionZeroSupport p == ∅)
     if h : S.Nonempty then S.max' h else 0
 
   noncomputable def nextPrimeAbove (N : ℕ) : ℕ :=
@@ -1131,14 +1145,23 @@
   noncomputable def proximityProcessionChart (N : ℕ) : ℕ × ℕ × ℕ :=
     (N, N - prevPrimeBelow N, nextPrimeAbove N - N)
 
+  /-- `#13` `ComplementaryProcession`: layered Goldbach candidate space `(E, p, E - p)` over `3 ≤ p ≤ E / 2`. -/
+  def complementaryProcessionLayer (E : ℕ) : Finset (ℕ × ℕ × ℕ) :=
+    ((Finset.Icc 3 (E / 2)).filter
+      (fun p => Domains.PvenDomains.detectionZeroSupport p == ∅)).image (fun p => (E, p, E - p))
+
   /-- `#8` `PartitionProcession`: indexed by `(E, R ∈ ℚ)` with mirror fracture anchors `M_1 = (1/2 - R)E`, `M_2 = (1/2 + R)E` and `K_min`. -/
   def partitionLowerAnchorQ (E : ℕ) (R : ℚ) : ℚ := ((1 : ℚ) / 2 - R) * (E : ℚ)
   def partitionUpperAnchorQ (E : ℕ) (R : ℚ) : ℚ := ((1 : ℚ) / 2 + R) * (E : ℚ)
-  noncomputable def partitionKMinQ (E : ℕ) (R : ℚ) : Option ℚ
+  def partitionKMinQ (E : ℕ) (R : ℚ) : Option ℚ :=
+    let W := (complementaryProcessionLayer E).filter
+      (fun t => Domains.PvenDomains.detectionZeroSupport t.2.2 == ∅)
+    let D := W.image (fun t => |(t.2.1 : ℚ) - partitionLowerAnchorQ E R|)
+    if h : D.Nonempty then some (D.min' h) else none
 
   /-- `#10` `SqrtPrimeBoundaryProcession` (`19UP` branch — distinct from `SquaresProcession`!):
       selects least prime divisor `p > ⌊√X⌋` and additive complement `X - Y` (`none` if none exists). -/
-  noncomputable def sqrtPrimeBoundaryProcession (X : ℕ) : Option (ℕ × ℕ) :=
+  def sqrtPrimeBoundaryProcession (X : ℕ) : Option (ℕ × ℕ) :=
     let S := (Domains.ExactExponentDomains_PrimeEx.primeDivisorSupport X).filter
       (fun p => Domains.NaturalNumbers.isqrtExec X < p)
     if h : S.Nonempty then
@@ -1147,7 +1170,7 @@
     else none
 
   /-- `#11` `LeastOddFactorProcession` (`19UP` branch): least odd prime divisor `W > 2` and additive complement `X - W`. -/
-  noncomputable def leastOddFactorProcession (X : ℕ) : Option (ℕ × ℕ) :=
+  def leastOddFactorProcession (X : ℕ) : Option (ℕ × ℕ) :=
     let S := (Domains.ExactExponentDomains_PrimeEx.primeDivisorSupport X).filter (fun p => 2 < p)
     if h : S.Nonempty then
       let W := S.min' h
@@ -1159,12 +1182,13 @@
     let S := nextPrimeAbove (E / 2)
     (E, S, E - S)
 
-  /-- `#13` `ComplementaryProcession`: layered Goldbach candidate space `(E, p, E - p)` over `3 ≤ p ≤ E / 2`. -/
-  def complementaryProcessionLayer (E : ℕ) : Finset (ℕ × ℕ × ℕ) :=
-    ((Finset.Icc 3 (E / 2)).filter Nat.Prime).image (fun p => (E, p, E - p))
-
   /-- Dual GPF ownership view `(N, GPF(N), N / GPF(N))` (`Step72` Class 3B; retained as dual view, not replacing LPF). -/
-  noncomputable def gpfDualChart (N : ℕ) : ℕ × ℕ × ℕ
+  def gpfDualChart (N : ℕ) : ℕ × ℕ × ℕ :=
+    if N == 0 then (0, 0, 0)
+    else
+      let S := Domains.ExactExponentDomains_PrimeEx.primeDivisorSupport N
+      let g := if h : S.Nonempty then S.max' h else 1
+      (N, g, N / g)
 
   /-- **`NumericSignature5UP`:** heterogeneous bundle of compatible procession states over shared cardinal `X`
       (explicitly typed rather than forced into a fixed 19D Euclidean vector). -/
@@ -1178,7 +1202,15 @@
     scaleState : ℕ × ℕ × ℕ
     fmsZeroSurplus : ℕ
 
-  noncomputable def numericSignature5UPOf (X : ℕ) : NumericSignature5UP X
+  def numericSignature5UPOf (X : ℕ) : NumericSignature5UP X :=
+    { unitState := Domains.PvenDomains.unitProcessionChart X
+      inverseState := Domains.PvenDomains.inverseProcessionChart X
+      squaresState := GeometricTopologies.squaresProcessionChart X
+      geometricRailState := ArithmeticTopologies.combinedGeometricStateOf X
+      omegaState := Domains.ExactExponentDomains_PrimeEx.omegaProcessionChart X
+      totientState := ModularTopologies.totientProcessionChart X
+      scaleState := PureBaseN.scaleInvariantProcessionChart X
+      fmsZeroSurplus := PrimeModularSignatures.fmsPmsZeroSurplus X }
 
   /-- **`FiberEmbeddedRelation` (`5iBER` — 5UP Indexed Bundle of Embedded Relations):**
       Typed relational bridge between two indexed procession maps `P₁ : I₁ → S₁` and `P₂ : I₂ → S₂`. -/
@@ -1223,12 +1255,31 @@
             d = Domains.PvenDomains.unitYV4 N))
   theorem primorialLadder_pos_and_dvd_succ (s : Fin 7) :
       1 ≤ primorialLadder s.castSucc ∧ primorialLadder s.castSucc ∣ primorialLadder s.succ
+  theorem gpfDualChart_reconstruct {N : ℕ} (hN : 2 ≤ N) :
+      let (x, g, u) := gpfDualChart N
+      x = N ∧ Nat.Prime g ∧ g * u = N ∧
+        ∀ p ∈ Domains.ExactExponentDomains_PrimeEx.primeDivisorSupport N, p ≤ g
+  theorem numericSignature5UPOf_fields (X : ℕ) :
+      (numericSignature5UPOf X).unitState = Domains.PvenDomains.unitProcessionChart X ∧
+      (numericSignature5UPOf X).inverseState = Domains.PvenDomains.inverseProcessionChart X ∧
+      (numericSignature5UPOf X).squaresState = GeometricTopologies.squaresProcessionChart X ∧
+      (numericSignature5UPOf X).geometricRailState = ArithmeticTopologies.combinedGeometricStateOf X ∧
+      (numericSignature5UPOf X).omegaState = Domains.ExactExponentDomains_PrimeEx.omegaProcessionChart X ∧
+      (numericSignature5UPOf X).totientState = ModularTopologies.totientProcessionChart X ∧
+      (numericSignature5UPOf X).scaleState = PureBaseN.scaleInvariantProcessionChart X ∧
+      (numericSignature5UPOf X).fmsZeroSurplus = PrimeModularSignatures.fmsPmsZeroSurplus X
+  theorem partitionKMinQ_eq_none_iff_and_le_witness (E : ℕ) (R : ℚ) :
+      (partitionLowerAnchorQ E R + partitionUpperAnchorQ E R = (E : ℚ)) ∧
+      (partitionKMinQ E R = none ↔
+        ∀ p : ℕ, 3 ≤ p → p ≤ E / 2 → ¬ (Nat.Prime p ∧ Nat.Prime (E - p))) ∧
+      (∀ p : ℕ, 3 ≤ p → p ≤ E / 2 → Nat.Prime p → Nat.Prime (E - p) →
+        ∃ d : ℚ, partitionKMinQ E R = some d ∧ d ≤ |(p : ℚ) - partitionLowerAnchorQ E R|)
   ```
 
 ---
 
 ## `#015` — `Topologies.ComplexExtensionTopology` `[QUARANTINED ℝ/ℂ]`
-- **Stub:** [ComplexExtensionTopology.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ComplexExtensionTopology.leanholder)
+- **Live Module:** [ComplexExtensionTopology.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ComplexExtensionTopology.lean)
 - **Quarantine Status:** **`[QUARANTINED ℝ/ℂ]` (`quarantined_rc: true`)** — Consumed **only** by `#085` `Operations.ReciprocityRules.ComplexReciprocalRules` (`0` downstream consumers on the discrete backbone).
 - **Exact Module Header:**
   ```lean

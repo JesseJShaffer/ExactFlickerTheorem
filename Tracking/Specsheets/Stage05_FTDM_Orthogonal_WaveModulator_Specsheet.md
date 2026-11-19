@@ -16,7 +16,7 @@
 ---
 
 ## `#049` — `FTDM_Orthogonal_WaveModulator.BurauGapRepresentation`
-- **Stub:** [BurauGapRepresentation.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/BurauGapRepresentation.leanholder)
+- **Live Module:** [BurauGapRepresentation.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/BurauGapRepresentation.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step229_ExactFlickerOrthogonalBurau_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step229_ExactFlickerOrthogonalBurau_v1.lean) (Tier 1, **`0` `omega`** across all `579` lines!) + [BurauMultiStrandBraidAndEnergy_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/BurauMultiStrandBraidAndEnergy_v1.lean) (scrub `3` trivial `omega`s on list lengths) + [Step231](file:///home/nothideokuze/NewMagik/ES_Zeros/Step231_ExactFlickerSpeciesGapAndGear_v1.lean) (`physicalStepPolynomial_derivatives_eq_energy`, `reflectedShift_tdmCarry`) + `IdeasConvoContinued.pdf` p. 9 (`F7`–`F12`).
 - **Exact Module Header:**
@@ -214,7 +214,7 @@
 ---
 
 ## `#050` — `FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation`
-- **Stub:** [BurauPseudoGapRepresentation.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/BurauPseudoGapRepresentation.leanholder)
+- **Live Module:** [BurauPseudoGapRepresentation.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/BurauPseudoGapRepresentation.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Folded Dual-Band / Triadic (`Band1_PA`, `Band2_SQA`, `Band3_CA`) Burau projection + **3-Channel Kronecker Operator $B_t \otimes I_3$** (`README_5UP_RecordGap_BurauPrefixTensor_v4` §4) + **Labelled Gap Event Transport, `directedGapPairs` & `markedInteriorGapPolynomial`** ([Step232](file:///home/nothideokuze/NewMagik/ES_Zeros/Step232_ExactFlickerGapAndFibonacciSeries_v1.lean) & `2026-10-27` §9.C).
 - **Exact Module Header:**
@@ -244,9 +244,17 @@
     ∑ b ∈ Finset.range D, BurauGapRepresentation.depthBand p (2 * b + 1) x
 
   /-- **3-Channel Kronecker Burau Action `B_t ⊗ I_3` (`BurauPrefixTensor_v4` §4):**
-      Acts simultaneously on `(Band1_PA, Band2_SQA, Band3_CA)` 3-channel step vectors `List (R × R × R)`. -/
-  def burauAtChannel3 {R : Type*} [CommRing R] (t : R) (k : ℕ)
-      (ds : List (R × R × R)) : List (R × R × R)
+      Acts simultaneously by direct structural recursion on `(Band1_PA, Band2_SQA, Band3_CA)` 3-channel step vectors `List (R × R × R)`. -/
+  def burauHead3Channel3 {R : Type*} [CommRing R] (t : R) : List (R × R × R) → List (R × R × R)
+    | (a₁, b₁, c₁) :: (a₂, b₂, c₂) :: (a₃, b₃, c₃) :: rest =>
+      (a₁ + a₂, b₁ + b₂, c₁ + c₂) :: (-t * a₂, -t * b₂, -t * c₂) ::
+        (t * a₂ + a₃, t * b₂ + b₃, t * c₂ + c₃) :: rest
+    | ds => ds
+
+  def burauAtChannel3 {R : Type*} [CommRing R] (t : R) : ℕ → List (R × R × R) → List (R × R × R)
+    | 0, ds => burauHead3Channel3 t ds
+    | _ + 1, [] => []
+    | k + 1, d :: rest => d :: burauAtChannel3 t k rest
 
   /-- **Complete Physical Gap Event Label (`Step232.PhysicalGapLabel` & `2026-10-27` §9.C):**
       Retains `(indexedRSC5, species14, pseudoRankA, pseudoRankB, lpf, gpf)` at every coordinate so identically-spaced
@@ -274,8 +282,15 @@
     (source ×ˢ destination).filter (fun ij =>
       ij.1 < ij.2 ∧ Disjoint (Finset.Ioo ij.1 ij.2) destination)
 
+  noncomputable def interiorGapDegrees {Species : Type*} [DecidableEq Species]
+      (label : ℕ → Species) (base step i j : ℕ) : Option Species →₀ ℕ :=
+    Finsupp.single none (step * (j - i)) +
+      ∑ k ∈ Finset.Ioo i j, Finsupp.single (some (label (base + step * k))) 1
+
   noncomputable def markedInteriorGapPolynomial {Species : Type*} [DecidableEq Species]
-      (G : Finset ℕ) (label : ℕ → Species) (base step : ℕ) : MvPolynomial (Option Species) ℕ
+      (G : Finset ℕ) (label : ℕ → Species) (base step : ℕ) : MvPolynomial (Option Species) ℕ :=
+    ∑ ij ∈ directedGapPairs G G,
+      MvPolynomial.monomial (interiorGapDegrees label base step ij.1 ij.2) 1
 
   /-- Odd-prime interior composite-run generator `Z_I(w) = ∑ w^{(q - p)/2 - 1}` (`Step232.oddCompositeRunPolynomial` & `BurauPrefixTensor_v4` §5). -/
   def oddPrimeIndices (lo hi : ℕ) : Finset ℕ :=
@@ -298,10 +313,24 @@
         ((p : ℤ) - 1) *
           ((p : ℤ) * (FlickerWaveform.PrimeFlicker_Definitions.shiftedClockCountNat A (p ^ (l + 1)) t_0 J u : ℤ) -
             (FlickerWaveform.PrimeFlicker_Definitions.shiftedClockCountNat A (p ^ l) t_0 J u : ℤ))
+  theorem burauAtChannel3_projections_eq_burauAt {R : Type*} [CommRing R]
+      (t : R) (k : ℕ) (ds : List (R × R × R)) :
+      (burauAtChannel3 t k ds).map (·.1) = BurauGapRepresentation.burauAt t k (ds.map (·.1)) ∧
+      (burauAtChannel3 t k ds).map (·.2.1) = BurauGapRepresentation.burauAt t k (ds.map (·.2.1)) ∧
+      (burauAtChannel3 t k ds).map (·.2.2) = BurauGapRepresentation.burauAt t k (ds.map (·.2.2))
   theorem burauAtChannel3_yang_baxter {R : Type*} [CommRing R]
       (t : R) (k : ℕ) (ds : List (R × R × R)) (hk : k + 4 ≤ ds.length) :
       burauAtChannel3 t k (burauAtChannel3 t (k + 1) (burauAtChannel3 t k ds)) =
         burauAtChannel3 t (k + 1) (burauAtChannel3 t k (burauAtChannel3 t (k + 1) ds))
+  theorem markedInteriorGapPolynomial_coeff {Species : Type*} [DecidableEq Species]
+      (G : Finset ℕ) (label : ℕ → Species) (base step : ℕ) (degree : Option Species →₀ ℕ) :
+      (markedInteriorGapPolynomial G label base step).coeff degree =
+        ((directedGapPairs G G).filter
+          (fun ij => interiorGapDegrees label base step ij.1 ij.2 = degree)).card
+  theorem interiorGapDegrees_speciesCount {Species : Type*} [DecidableEq Species]
+      (label : ℕ → Species) (base step i j : ℕ) (s : Species) :
+      interiorGapDegrees label base step i j (some s) =
+        ((Finset.Ioo i j).filter (fun k => label (base + step * k) = s)).card
   /-- `2026-10-27` §9.C Non-Conflation Witness: `[3, 5, 7, 11]` and `[91, 93, 95, 99]` share open gaps `[1, 1, 3]`,
       but `physicalGapLabelOf` separates them on every element! -/
   theorem same_gap_different_species_nonconflation :
@@ -319,7 +348,7 @@
 ---
 
 ## `#051` — `FTDM_Orthogonal_WaveModulator.CosetTensorBridge`
-- **Stub:** [CosetTensorBridge.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.leanholder)
+- **Live Module:** [CosetTensorBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Multi-source commuting tensor orthogonality (`Step229`), **Distinct-Prime Localized Cross-Term (`F13` from `5UP_ExactSpecies_Flicker_RSC_Formulations` §5)**, and **4-Axis Sparse `MajorPrefixCosetTensor` ($\mathcal{T}_{j,i,q,e} = [q^e \mid n_i]$, `BurauPrefixTensor_v4` §§3, 8)**.
 - **Exact Module Header:**
@@ -382,7 +411,7 @@
 ---
 
 ## `#052` — `FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor`
-- **Stub:** [TimeDivisionGapMultiplexor.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/TimeDivisionGapMultiplexor.leanholder)
+- **Live Module:** [TimeDivisionGapMultiplexor.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/TimeDivisionGapMultiplexor.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Bilateral forward/reflected `TDMTimeSlot` (`Step141` & `Step229.burauDepthTimeSlot`), pointwise `chiLPF` zero-crosstalk (`tdm_fdm_lpf_zero_crosstalk`), and left-weighted Catalan gap polynomial terminal-mass conservation ([Step232](file:///home/nothideokuze/NewMagik/ES_Zeros/Step232_ExactFlickerGapAndFibonacciSeries_v1.lean) `directedGapPolynomial_eval_one_add_terminal`).
 - **Exact Module Header:**
@@ -423,7 +452,7 @@
     { q := m, X := n, N := 2 * M
       Qf := n / m, rf := n % m
       Qref := (2 * M - n) / m, rref := (2 * M - n) % m
-      h_forward := Nat.mul_div_cancel' (Nat.dvd_sub' (dvd_refl _) (dvd_refl _)) ▸ Nat.div_add_mod n m
+      h_forward := Nat.div_add_mod n m
       h_rf_lt := Nat.mod_lt n hm
       h_reflected := Nat.div_add_mod (2 * M - n) m
       h_rref_lt := Nat.mod_lt (2 * M - n) hm }
@@ -455,7 +484,7 @@
 ---
 
 ## `#053` — `FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor`
-- **Stub:** [OrthogonalFrequencyTDMmultiplexor.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/OrthogonalFrequencyTDMmultiplexor.leanholder)
+- **Live Module:** [OrthogonalFrequencyTDMmultiplexor.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/OrthogonalFrequencyTDMmultiplexor.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step141_TwoDimensionalTDMFDMOrthogonalMultiplexer_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step141_TwoDimensionalTDMFDMOrthogonalMultiplexer_v1.lean) (`wOrth`, `fdm_carrier_frame_identities`, `tdm_fdm_shear_covariance`, `localized_window_parseval_qr_tail_energy`) + [Step229](file:///home/nothideokuze/NewMagik/ES_Zeros/Step229_ExactFlickerOrthogonalBurau_v1.lean) (`depthBand_eq_gated_wOrth`).
 - **Exact Module Header:**
@@ -514,7 +543,7 @@
 ---
 
 ## `#054` — `FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge`
-- **Stub:** [PrimeWavePulseFrequencyBridge.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PrimeWavePulseFrequencyBridge.leanholder)
+- **Live Module:** [PrimeWavePulseFrequencyBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PrimeWavePulseFrequencyBridge.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room bridge proving `wOrth q X 0 + 1 = q * bPulse q X 0` for `X ≥ 1, q ≥ 1`.
 - **Exact Module Header:**
@@ -549,7 +578,7 @@
 ---
 
 ## `#055` — `FTDM_Orthogonal_WaveModulator.ExactRSCBridge`
-- **Stub:** [ExactRSCBridge.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/ExactRSCBridge.leanholder)
+- **Live Module:** [ExactRSCBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/ExactRSCBridge.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step229](file:///home/nothideokuze/NewMagik/ES_Zeros/Step229_ExactFlickerOrthogonalBurau_v1.lean) & [Step230](file:///home/nothideokuze/NewMagik/ES_Zeros/Step230_ExactFlickerPhysicalClosure_v1.lean) (`bandDecodedIndexedRSC_eq_native`, `bandDecodedSpeciesRows_eq_native`, `bandDecodedSpeciesBurauGaps_eq_native`, `0` `omega`).
 - **Exact Module Header:**
@@ -605,7 +634,7 @@
 ---
 
 ## `#056` — `FTDM_Orthogonal_WaveModulator.PseudoRSCBridge`
-- **Stub:** [PseudoRSCBridge.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PseudoRSCBridge.leanholder)
+- **Live Module:** [PseudoRSCBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PseudoRSCBridge.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step231_ExactFlickerSpeciesGapAndGear_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step231_ExactFlickerSpeciesGapAndGear_v1.lean) (`decodedPseudoRanks_eq_native`, `0` `omega`).
 - **Exact Module Header:**
@@ -648,7 +677,7 @@
 ---
 
 ## `#057` — `FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform`
-- **Stub:** [ExactFTDMWaveform.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/ExactFTDMWaveform.leanholder)
+- **Live Module:** [ExactFTDMWaveform.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/ExactFTDMWaveform.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room synthesis combining `ExactRSCBridge` and `PrimeWavePulseFrequencyBridge` into the exact 14-species FTDM waveform.
 - **Exact Module Header:**
@@ -684,7 +713,7 @@
 ---
 
 ## `#058` — `FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform`
-- **Stub:** [PseudoFTDMWaveform.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PseudoFTDMWaveform.leanholder)
+- **Live Module:** [PseudoFTDMWaveform.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PseudoFTDMWaveform.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room dual-band / Coarse-9 pseudo-waveform paired with `PseudoLucasLimiters`.
 - **Exact Module Header:**
@@ -719,7 +748,7 @@
 ---
 
 ## `#059` — `FTDM_Orthogonal_WaveModulator.FTDMWaveform`
-- **Stub:** [FTDMWaveform.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/FTDMWaveform.leanholder)
+- **Live Module:** [FTDMWaveform.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/FTDMWaveform.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room master FTDM waveform welding `ExactFTDMWaveform` and `PseudoFTDMWaveform` (`Step141` Stage 4 Dual-Band 4-Way Spectral Balance + `IdeasConvoContinued.pdf` pp. 29–33 4-Stage Phase-Ray & `q_shear` Exact Closure + **`Step253a` Progressive 3-Regime Lighthouse + OFM Species Bridge** from [ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 5–7, 73–74).
 - **Exact Module Header:**
@@ -805,7 +834,7 @@
 ---
 
 ## `#060` — `FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler`
-- **Stub:** [PrimePulseWaveSampler.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimePulseWaveSampler.leanholder)
+- **Live Module:** [PrimePulseWaveSampler.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimePulseWaveSampler.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Sequential channel power-up sampler (`W_0 → W_1 → ... → W_s`, activating one prime channel `q` at a time from unit `1`) modeled on `WaveCaterpillar` (`TP-CC.pdf` pp. 11–13) + `FTDMWaveform`.
 - **Exact Module Header:**
@@ -839,7 +868,7 @@
 ---
 
 ## `#061` — `FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope`
-- **Stub:** [PrimeEX_oscilloscope.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimeEX_oscilloscope.leanholder)
+- **Live Module:** [PrimeEX_oscilloscope.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimeEX_oscilloscope.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room PrimeEX multi-trace depth oscilloscope inspecting `(linExp, sqExp, cbExp)` traces across a localized coordinate stretch `[lo, hi]`.
 - **Exact Module Header:**
@@ -892,7 +921,7 @@
 ---
 
 ## `#062` — `FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster`
-- **Stub:** [PrimeLike_Raster.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimeLike_Raster.leanholder)
+- **Live Module:** [PrimeLike_Raster.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimeLike_Raster.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room 2D `(t_wave, mod12Rail)` raster of exact primes (`P_A`) partitioned across the 4 mod-12 unit rails `{1, 5, 7, 11}`.
 - **Exact Module Header:**
@@ -915,7 +944,7 @@
       (rail : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail) (t_0 J : ℕ) : Finset ℕ :=
     let r := ExactSpecies.FourRailPrimeSpecies.mod12RailResidue rail
     ((Finset.Ico t_0 (t_0 + J)).image (fun t => 12 * t + r)).filter
-      (fun n => (Topologies.Domains.PvenDomains.detectionZeroSupport n).isEmpty)
+      (fun n => 2 ≤ n && Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
   ```
 - **Exported Theorems:**
   ```lean
@@ -928,7 +957,7 @@
 ---
 
 ## `#063` — `FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster`
-- **Stub:** [PseudoPrimeLike_Raster.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PseudoPrimeLike_Raster.leanholder)
+- **Live Module:** [PseudoPrimeLike_Raster.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PseudoPrimeLike_Raster.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room 2D mod-12 / mod-24 raster of Chain-2 PseudoSquares (`PS_SQ`) and higher `W_s`-rough pseudo-primes, proving **mod-12 rail-`1` confinement** (`S^2 % 12 = 1` for all `gcd(S, 6) = 1`, leaving rails `5, 7, 11` 100% immune to Chain-2 PseudoSquares!).
 - **Exact Module Header:**
@@ -966,7 +995,7 @@
 ---
 
 ## `#064` — `FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet`
-- **Stub:** [FTDMPulseLocalSet.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/FTDMPulseLocalSet.leanholder)
+- **Live Module:** [FTDMPulseLocalSet.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/FTDMPulseLocalSet.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room Stage 5 terminal gateway bundling localized FTDM survivors, LPF-orthogonal composite channels, and mod-12 rail-separated Prime / PseudoPrime rasters for Stages 6, 8, and 9.
 - **Exact Module Header:**
@@ -1039,7 +1068,24 @@
     h_disj : Disjoint primeSet compositeSet
     h_union : primeSet ∪ compositeSet = Finset.Icc lo hi
 
-  def buildFTDMLocalWindowSet (A lo hi : ℕ) (hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi
+  def buildFTDMLocalWindowSet (A lo hi : ℕ) (_hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi :=
+    let C := Finset.Icc lo hi
+    let P_set := C.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+    let Comp_set := C.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
+    { carrier := C
+      activeChannels := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter
+        (fun q => Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)
+      primeSet := P_set
+      compositeSet := Comp_set
+      lpfFiber := fun q => Comp_set.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
+      speciesFiber := fun sp => C.filter
+        (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
+      deconstruction := FTDMWaveform.buildFTDMWindowDeconstruction C
+      sampleAt := decodeFTDMSample A
+      h_disj := Finset.disjoint_filter.mpr (fun _ _ h1 h2 => by simp [h1] at h2)
+      h_union := by
+        ext n; simp only [C, P_set, Comp_set, Finset.mem_union, Finset.mem_filter]
+        by_cases hd : Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅ <;> simp [hd] }
   ```
 - **Exported Theorems:**
   ```lean
@@ -1057,5 +1103,8 @@
       L.primeSet = (Finset.Icc lo hi).filter
         (fun n => n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier) ∧
       L.compositeSet.card =
-        ∑ q ∈ L.activeChannels, (L.lpfFiber q).card
+        ∑ q ∈ L.activeChannels, (L.lpfFiber q).card ∧
+      (∀ sp, L.speciesFiber sp = (Finset.Icc lo hi).filter
+        (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)) ∧
+      L.sampleAt = decodeFTDMSample A
   ```

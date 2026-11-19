@@ -7,7 +7,7 @@
 ---
 
 ## `#016` — `PrimePulseGenerator.PrimePulseGeneratorSource`
-- **Stub:** [PrimePulseGeneratorSource.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/PrimePulseGeneratorSource.leanholder)
+- **Live Module:** [PrimePulseGeneratorSource.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/PrimePulseGeneratorSource.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [ArithmeticPulsePrimeSquareGenerator.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/ArithmeticPulsePrimeSquareGenerator.lean) (Tier 2: `635` lines, `0` `decide`, scrub `3` `omega` calls via `Nat.div_add_mod` and `Nat.sub_add_cancel`).
 - **Exact Module Header:**
@@ -94,7 +94,7 @@
 ---
 
 ## `#017` — `PrimePulseGenerator.FactorialPrimorialGeneratorSource`
-- **Stub:** [FactorialPrimorialGeneratorSource.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/FactorialPrimorialGeneratorSource.leanholder)
+- **Live Module:** [FactorialPrimorialGeneratorSource.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [FactorialDerivedGenerators.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/FactorialDerivedGenerators.lean), [FactorialCompositeOwners.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/FactorialCompositeOwners.lean), and [FactorialPrimorialCollapse.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/FactorialPrimorialCollapse.lean) (Tier 2: scrub small `omega` counts via `Nat.dvd_factorial`).
 - **Exact Module Header:**
@@ -118,11 +118,11 @@
     | n + 1 => (n + 1) * factorialExec n
 
   /-- Derived first-owner generators up to `N`: `{d ∈ [2, N] | IsFirstOwner d d}` (no prime table assumed). -/
-  noncomputable def derivedGeneratorFinset (N : ℕ) : Finset ℕ :=
+  def derivedGeneratorFinset (N : ℕ) : Finset ℕ :=
     (Finset.Icc 2 N).filter (fun d => Topologies.Domains.PvenDomains.IsFirstOwner d d)
 
   /-- Constructive primorial `P#(N) = ∏_{d ∈ derivedGeneratorFinset N} d` derived purely from first-ownership. -/
-  noncomputable def primorialUpTo (N : ℕ) : ℕ :=
+  def primorialUpTo (N : ℕ) : ℕ :=
     ∏ d ∈ derivedGeneratorFinset N, d
 
   /-- Global set of relational first-owner generators `{d : ℕ | IsFirstOwner d d}`. -/
@@ -136,14 +136,14 @@
     Nat.Prime q ∧ N < q ∧ ∀ m : ℕ, N < m → m < q → ¬ Nat.Prime m
 
   /-- **`FactorialDerivedGenerators` Low/High Partition & Pure-`ℚ` First-Owner Plane Density (`Native Prime Gen` §§4–5, 8):** -/
-  noncomputable def lowOwnerGenerators (N : ℕ) : Finset ℕ :=
+  def lowOwnerGenerators (N : ℕ) : Finset ℕ :=
     (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec N)).filter
       (fun d => (Topologies.Domains.PvenDomains.firstOwnerLayerFinset N d).Nonempty)
 
-  noncomputable def derivedGeneratorsLowHigh (N : ℕ) : Finset ℕ :=
+  def derivedGeneratorsLowHigh (N : ℕ) : Finset ℕ :=
     lowOwnerGenerators N ∪ Topologies.Domains.PvenDomains.highStageSurvivorSet N
 
-  noncomputable def firstOwnerDensityQ (p : ℕ) : ℚ :=
+  def firstOwnerDensityQ (p : ℕ) : ℚ :=
     (1 / (p : ℚ)) * ∏ q ∈ derivedGeneratorFinset (p - 1), (1 - 1 / (q : ℚ))
   ```
 - **Exported Theorems:**
@@ -198,7 +198,7 @@
 ---
 
 ## `#018` — `PrimePulseGenerator.PrimeKnowledgeRules`
-- **Stub:** [PrimeKnowledgeRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/PrimeKnowledgeRules.leanholder)
+- **Live Module:** [PrimeKnowledgeRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/PrimeKnowledgeRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** √$N$ sufficiency and Bertrand-window pulse survivor bridge from [ArithmeticPulsePrimeSquareGenerator.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/ArithmeticPulsePrimeSquareGenerator.lean) (`pulse_survivor_iff_prime`) + [GeometricTopologies](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage01_Topologies_Specsheet.md).
 - **Exact Module Header:**
@@ -254,7 +254,7 @@
 ---
 
 ## `#019` — `PrimePulseGenerator.PrimeWavePulseGeneratorSource`
-- **Stub:** [PrimeWavePulseGeneratorSource.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/PrimeWavePulseGeneratorSource.leanholder)
+- **Live Module:** [PrimeWavePulseGeneratorSource.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/PrimeWavePulseGeneratorSource.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [PrefixWaveRecurrence.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/PrefixWaveRecurrence.lean) (Tier 2: `140` lines, scrub `2` `omega` calls via `Nat.zero_lt_two`).
 - **Exact Module Header:**
@@ -369,7 +369,7 @@
 ---
 
 ## `#020` — `PrimePulseGenerator.FTDMPrimeSourceGenerator`
-- **Stub:** [FTDMPrimeSourceGenerator.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/FTDMPrimeSourceGenerator.leanholder)
+- **Live Module:** [FTDMPrimeSourceGenerator.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/PrimePulseGenerator/FTDMPrimeSourceGenerator.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room 4-way `Set.ext` unification weld (`GUARD-07`, modeled on `Step242` single-carrier weld without importing `ES_Zeros` debt).
 - **Exact Module Header:**
@@ -406,7 +406,7 @@
   def tdmSquareOnsetFactor (q n : ℕ) : ℕ :=
     if q * q ≤ n ∧ n % q = 0 then 0 else 1
 
-  noncomputable def tdmEndpointPulse (cut n : ℕ) : ℕ :=
+  def tdmEndpointPulse (cut n : ℕ) : ℕ :=
     ∏ q ∈ FactorialPrimorialGeneratorSource.derivedGeneratorFinset cut,
       tdmSquareOnsetFactor q n
   ```

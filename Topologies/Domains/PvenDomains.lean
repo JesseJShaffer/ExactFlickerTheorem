@@ -3,8 +3,7 @@ module
 public import Topologies.Domains.NaturalNumbers
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Algebra.Squarefree.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum.Prime
 
 set_option autoImplicit false
 
@@ -48,14 +47,20 @@ def inverseProcessionChart (n : ℕ) : ℕ × ℕ × ℕ := (n, inverseYV4 n, in
 def IsFirstOwner (m d : ℕ) : Prop :=
   2 ≤ d ∧ d ∣ m ∧ ∀ j : ℕ, 2 ≤ j → j < d → ¬ (j ∣ m)
 
-open Classical in
-noncomputable def firstOwnerLayerFinset (n d : ℕ) : Finset ℕ :=
+instance instDecidableIsFirstOwner (m d : ℕ) : Decidable (IsFirstOwner m d) :=
+  decidable_of_iff
+    (2 ≤ d ∧ d ∣ m ∧ ∀ j ∈ Finset.Ico 2 d, ¬ (j ∣ m))
+    ⟨fun ⟨hd, hdvd, hj⟩ => ⟨hd, hdvd, fun j h2 hlt => hj j (Finset.mem_Ico.mpr ⟨h2, hlt⟩)⟩,
+     fun ⟨hd, hdvd, hj⟩ => ⟨hd, hdvd, fun j hmem =>
+       hj j (Finset.mem_Ico.mp hmem).1 (Finset.mem_Ico.mp hmem).2⟩⟩
+
+def firstOwnerLayerFinset (n d : ℕ) : Finset ℕ :=
   (Finset.Icc 2 n).filter (fun m => IsFirstOwner m d)
 
-noncomputable def extractedCompositeSet (n : ℕ) : Finset ℕ :=
+def extractedCompositeSet (n : ℕ) : Finset ℕ :=
   (Finset.Icc 2 (NaturalNumbers.isqrtExec n)).biUnion (firstOwnerLayerFinset n)
 
-noncomputable def highStageSurvivorSet (n : ℕ) : Finset ℕ :=
+def highStageSurvivorSet (n : ℕ) : Finset ℕ :=
   (Finset.Icc 2 n) \ extractedCompositeSet n
 
 def pvenRaySet (d : ℕ) : Set ℕ := {m : ℕ | 1 ≤ m ∧ d ∣ m}
@@ -71,7 +76,7 @@ private theorem le_isqrtExec_of_sq_le {d n : ℕ} (h : d * d ≤ n) :
   have hle : NaturalNumbers.isqrtExec n + 1 ≤ d := Nat.succ_le_of_lt (Nat.lt_of_not_ge h_gt)
   have hsq : (NaturalNumbers.isqrtExec n + 1) * (NaturalNumbers.isqrtExec n + 1) ≤ d * d :=
     Nat.mul_le_mul hle hle
-  linarith
+  exact (Nat.not_lt_of_ge (hsq.trans h)) hhi
 
 private theorem minFac_sq_le_of_composite {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n) :
     n.minFac * n.minFac ≤ n := by
@@ -80,7 +85,7 @@ private theorem minFac_sq_le_of_composite {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat
   have hp_dvd : n.minFac ∣ n := Nat.minFac_dvd n
   set q := n / n.minFac
   have hmul : n.minFac * q = n := Nat.mul_div_cancel' hp_dvd
-  have hq_pos : 0 < q := by
+  have hq_pos : 1 ≤ q := by
     by_contra hq0
     have hq_eq : q = 0 := Nat.eq_zero_of_not_pos hq0
     rw [hq_eq, mul_zero] at hmul
@@ -89,7 +94,7 @@ private theorem minFac_sq_le_of_composite {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat
     intro hq1
     rw [hq1, mul_one] at hmul
     exact hnp (hmul ▸ hp)
-  have hq2 : 2 ≤ q := by linarith
+  have hq2 : 2 ≤ q := Nat.succ_le_of_lt (lt_of_le_of_ne hq_pos hq_ne1.symm)
   have hqm_prime : Nat.Prime q.minFac := Nat.minFac_prime (by linarith)
   have hqm_dvd_n : q.minFac ∣ n := dvd_trans (Nat.minFac_dvd q) ⟨n.minFac, by linarith⟩
   have hmin_le_qm : n.minFac ≤ q.minFac := Nat.minFac_le_of_dvd hqm_prime.two_le hqm_dvd_n
@@ -109,7 +114,8 @@ theorem c01_detectionZeroSupport_nonempty_iff_composite {n : ℕ} (hn : 2 ≤ n)
       (Nat.mul_le_mul hd_le hd_le).trans (NaturalNumbers.isqrtExec_spec n).1
     rcases hp.eq_one_or_self_of_dvd d hdvd with rfl | rfl
     · linarith
-    · nlinarith
+    · have h2d : 2 * d ≤ d * d := Nat.mul_le_mul_right d hd2
+      linarith
   · intro hnp
     have hn1 : n ≠ 1 := by linarith
     have hp : Nat.Prime n.minFac := Nat.minFac_prime hn1
@@ -121,9 +127,10 @@ theorem c03_unitYV4_eq_minFac_and_unitZV4_eq_div {n : ℕ} (hn : 2 ≤ n) :
     unitYV4 n = n.minFac ∧ unitZV4 n = n / n.minFac ∧ unitYV4 n * unitZV4 n = n := by
   have hy : unitYV4 n = n.minFac := by
     unfold unitYV4
-    rw [if_neg (by linarith : ¬ n ≤ 1)]
+    have hn_not1 : ¬ n ≤ 1 := by linarith
+    simp only [hn_not1, ↓reduceIte]
     by_cases hne : (detectionZeroSupport n).Nonempty
-    · rw [dif_pos hne]
+    · simp only [hne, ↓reduceDIte]
       have hnp : ¬ Nat.Prime n := (c01_detectionZeroSupport_nonempty_iff_composite hn).mp hne
       have hmem_min : (detectionZeroSupport n).min' hne ∈ detectionZeroSupport n :=
         Finset.min'_mem _ hne
@@ -135,7 +142,7 @@ theorem c03_unitYV4_eq_minFac_and_unitZV4_eq_div {n : ℕ} (hn : 2 ≤ n) :
           ⟨hp.two_le, le_isqrtExec_of_sq_le (minFac_sq_le_of_composite hn hnp), Nat.minFac_dvd n⟩
       have h2 : (detectionZeroSupport n).min' hne ≤ n.minFac := Finset.min'_le _ _ hmin_in
       exact le_antisymm h2 h1
-    · rw [dif_neg hne]
+    · simp only [hne, ↓reduceDIte]
       have hp : Nat.Prime n := by
         by_contra hnp
         exact hne ((c01_detectionZeroSupport_nonempty_iff_composite hn).mpr hnp)
@@ -143,8 +150,8 @@ theorem c03_unitYV4_eq_minFac_and_unitZV4_eq_div {n : ℕ} (hn : 2 ≤ n) :
   have hz : unitZV4 n = n / n.minFac := by
     unfold unitZV4
     have hn0 : (n == 0) = false := beq_false_of_ne (by linarith)
-    rw [hn0, cond_false]
-    · rw [hy]
+    rw [hn0]
+    simp [hy]
   refine ⟨hy, hz, ?_⟩
   rw [hy, hz]
   exact Nat.mul_div_cancel' (Nat.minFac_dvd n)
@@ -154,22 +161,23 @@ theorem c04_prime_iff_unit_terminal {n : ℕ} (hn : 2 ≤ n) :
     (Nat.Prime n ↔ detectionZeroSupport n = ∅) ∧
     (detectionZeroSupport n = ∅ ↔ unitYV4 n = n) ∧
     (unitYV4 n = n ↔ unitZV4 n = 1) := by
-  obtain ⟨hy, hz, hprod⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn
+  obtain ⟨hy, _, hprod⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn
   have hc01 := c01_detectionZeroSupport_nonempty_iff_composite hn
   have h1 : Nat.Prime n ↔ detectionZeroSupport n = ∅ := by
     rw [← Finset.not_nonempty_iff_eq_empty, hc01, not_not]
   have h2 : detectionZeroSupport n = ∅ ↔ unitYV4 n = n := by
     rw [← h1, hy]
-    exact ⟨fun hp => hp.minFac_eq, fun hmin => by
-      by_contra hnp
-      have hsq := minFac_sq_le_of_composite hn hnp
-      rw [hmin] at hsq
-      nlinarith⟩
+    refine ⟨fun hp => hp.minFac_eq, fun hmin => ?_⟩
+    by_contra hnp
+    have hsq := minFac_sq_le_of_composite hn hnp
+    rw [hmin] at hsq
+    have h2n : 2 * n ≤ n * n := Nat.mul_le_mul_right n hn
+    linarith
   have h3 : unitYV4 n = n ↔ unitZV4 n = 1 := by
     constructor
     · intro hyn
       rw [hyn] at hprod
-      nlinarith
+      exact Nat.eq_of_mul_eq_mul_left (by linarith : 0 < n) (hprod.trans (mul_one n).symm)
     · intro hz1
       rw [hz1, mul_one] at hprod
       exact hprod
@@ -178,8 +186,9 @@ theorem c04_prime_iff_unit_terminal {n : ℕ} (hn : 2 ≤ n) :
 /-- `C05`: Inverse Procession compatibility & Geometric Truncation Lemma (`InverseProcession.lean`). -/
 theorem c05_inverseProcession_truncation {n : ℕ} (hn : 2 ≤ n) (h_comp : 2 ≤ inverseYV4 n) :
     inverseZV4 n ≤ (inverseYV4 n).minFac := by
-  obtain ⟨hy, hz, hprod⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn
-  unfold inverseZV4 inverseYV4 at h_comp ⊢
+  obtain ⟨hy, _, hprod⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn
+  unfold inverseYV4 at h_comp
+  unfold inverseZV4 inverseYV4
   set p := (unitZV4 n).minFac
   have hp_prime : Nat.Prime p := Nat.minFac_prime (by linarith)
   have hp_dvd_z : p ∣ unitZV4 n := Nat.minFac_dvd (unitZV4 n)
@@ -203,8 +212,7 @@ private theorem isFirstOwner_iff_unitYV4 {m d : ℕ} (hm2 : 2 ≤ m) :
     have hp : Nat.Prime m.minFac := Nat.minFac_prime (by linarith)
     refine ⟨hp.two_le, Nat.minFac_dvd m, ?_⟩
     intro j hj2 hj_lt hj_dvd
-    have hle : m.minFac ≤ j := Nat.minFac_le_of_dvd hj2 hj_dvd
-    linarith
+    exact (Nat.not_le_of_gt hj_lt) (Nat.minFac_le_of_dvd hj2 hj_dvd)
 
 /-- `C08`–`C10`: Full owner layer correspondence, pairwise disjointness, and prime-stage nonemptiness. -/
 theorem c08_c10_ownerLayer_laws {n d j m : ℕ} (hd2 : 2 ≤ d) (hdn : d ≤ n) (hm2 : 2 ≤ m) :
@@ -277,7 +285,7 @@ theorem c12_highStageSurvivorSet_eq_primes_above_sqrt (n : ℕ) :
     have hy : unitYV4 p = d := (isFirstOwner_iff_unitYV4 hp2).mp hmem.2
     obtain ⟨hyp, _, _⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hp2
     have hd_eq : d = p := hy.symm.trans (hyp.trans hhp.minFac_eq)
-    linarith
+    exact (Nat.not_le_of_gt hgt) (hd_eq ▸ hd_sqrt)
 
 end
 

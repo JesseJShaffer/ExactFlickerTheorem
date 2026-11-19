@@ -2,7 +2,7 @@
 
 - **Folder:** [FlickerWaveform/](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform) (`10` root modules + `5` in `Evolution/`)
 - **Authoritative Sources:**
-  - [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) (pp. 1–15, 16–20, 29, 52; per [ExactFlicker.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/ExactFlicker.leanholder): *"IdeasConvoContinued.pdf — It has all the formulas"*)
+  - [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) (pp. 1–15, 16–20, 29, 52; per [ExactFlicker.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/ExactFlicker.lean): *"IdeasConvoContinued.pdf — It has all the formulas"*)
   - [5UP_ExactSpecies_Flicker_RSC_Formulations_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Flicker_RSC_Formulations_2026-11-09_v1.md) (`F1`–`F48`)
   - [5UP_Fibonacci_Gear_Equations_Species_Gaps_Catalan_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Fibonacci_Gear_Equations_Species_Gaps_Catalan_2026-11-09_v1.md) (§§1–13)
   - [5UP_Fibonacci_ExactSignature_TDM_Burau_Goldbach_Lean_Expansion_2026-10-27_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Fibonacci_ExactSignature_TDM_Burau_Goldbach_Lean_Expansion_2026-10-27_v1.md) (§§1–11)
@@ -42,7 +42,7 @@
 ---
 
 ## `#034` — `FlickerWaveform.PrefixCoset_Definition`
-- **Stub:** [PrefixCoset_Definition.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/PrefixCoset_Definition.leanholder)
+- **Live Module:** [PrefixCoset_Definition.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/PrefixCoset_Definition.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [PrefixWaveRecurrence.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/PrefixWaveRecurrence.lean) + `5UP_ExactSpecies_Flicker_RSC_Formulations` §1 (`b_W(r) = [gcd(r, W) = 1]`, $Q_A = \frac{A}{W}\varphi(W)$) + `Step224` / `Step228` (`0` `omega`).
 - **Exact Module Header:**
@@ -111,7 +111,7 @@
 ---
 
 ## `#035` — `FlickerWaveform.WaveSegmentDefinition`
-- **Stub:** [WaveSegmentDefinition.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/WaveSegmentDefinition.leanholder)
+- **Live Module:** [WaveSegmentDefinition.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/WaveSegmentDefinition.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [CoordinateGridTopology](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage01_Topologies_Specsheet.md) + `IdeasConvoContinued.pdf` Wave Segment $[tA, (t+1)A)$, First-Wave Square-Horizon $[p_n^2, p_{n+1}^2)$, and 3-level Factorial/Primorial signed gap displacement $x = jA + cW + a$ (`2026-10-27` §6).
 - **Exact Module Header:**
@@ -182,7 +182,7 @@
 ---
 
 ## `#036` — `FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse`
-- **Stub:** [FactorialPrimorial_Anchor_Lighthouse.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.leanholder)
+- **Live Module:** [FactorialPrimorial_Anchor_Lighthouse.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [FactorialDipoleCancellation.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/Dipole/FactorialDipoleCancellation.lean) (Tier 2: scrub `omega`) + `5UP_ExactSpecies_Flicker_RSC_Formulations` §10 (`A = 120 = 5!, W = 30 = 5#` spatial power restrictions `F35`–`F36`).
 - **Exact Module Header:**
@@ -201,7 +201,7 @@
 - **Exported Definitions & Types:**
   ```lean
   /-- Primorial Lighthouse `L_prim(N) = primorialUpTo N` and Factorial Lighthouse `L_fact(N) = factorialExec N`. -/
-  noncomputable def primorialLighthouse (N : ℕ) : ℕ :=
+  def primorialLighthouse (N : ℕ) : ℕ :=
     PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo N
 
   def factorialLighthouse (N : ℕ) : ℕ :=
@@ -312,7 +312,7 @@
 ---
 
 ## `#037` — `FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse`
-- **Stub:** [SquariorialCuborial_Anchor_Lighthouse.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/SquariorialCuborial_Anchor_Lighthouse.leanholder)
+- **Live Module:** [SquariorialCuborial_Anchor_Lighthouse.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/SquariorialCuborial_Anchor_Lighthouse.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step141_TwoDimensionalTDMFDMOrthogonalMultiplexer_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step141_TwoDimensionalTDMFDMOrthogonalMultiplexer_v1.lean) (`squareorial_dual_band_period_and_qr_carry_lock`) + Cuborial `Cb#` & numeric-stage `A_P, A_{SQ}, A_C` anchors (`README_5UP_RecordGap_BurauPrefixTensor_v4` §3) + **`Step253b` Generalized Stage-`s` Squareorial & Cuborial Unit-Group Compression & Difference-of-Powers Mod-24 Laws** ([ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 33, 74–75).
 - **Exact Module Header:**
@@ -321,6 +321,9 @@
 
   public import FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse
   public import Topologies.GeometricTopologies
+  public import Topologies.ModularSignatures
+  public import Mathlib.FieldTheory.Finite.Basic
+  public import Mathlib.Algebra.Polynomial.Roots
 
   set_option autoImplicit false
 
@@ -331,31 +334,32 @@
 - **Exported Definitions & Types:**
   ```lean
   /-- Full Squareorial Lighthouse `Sq#(N) = (primorialUpTo N)^2 = ∏_{p ≤ N} p^2`. -/
-  noncomputable def squareorialLighthouse (N : ℕ) : ℕ :=
+  def squareorialLighthouse (N : ℕ) : ℕ :=
     (FactorialPrimorial_Anchor_Lighthouse.primorialLighthouse N) ^ 2
 
   /-- Full Cuborial Lighthouse `Cb#(N) = (primorialUpTo N)^3 = ∏_{p ≤ N} p^3`. -/
-  noncomputable def cuborialLighthouse (N : ℕ) : ℕ :=
+  def cuborialLighthouse (N : ℕ) : ℕ :=
     (FactorialPrimorial_Anchor_Lighthouse.primorialLighthouse N) ^ 3
 
   /-- Horizon-graded Squariorial `A_{SQ}(N) = (∏_{p ≤ N} p) * (∏_{p^2 ≤ N} p^2)` and Cubeorial `A_C(N) = A_{SQ}(N) * (∏_{p^3 ≤ N} p^3)`
       (`BurauPrefixTensor_v4` §3: at `N = 10`, `A_P = 210, A_{SQ} = 210 * 36 = 7560, A_C = 7560 * 8 = 60480`). -/
   def horizonGradedSquariorial (N : ℕ) : ℕ :=
-    let P1 := (Finset.Icc 2 N).filter (fun p => (Topologies.Domains.PvenDomains.detectionZeroSupport p).isEmpty)
+    let P1 := (Finset.Icc 2 N).filter (fun p => Topologies.Domains.PvenDomains.detectionZeroSupport p == ∅)
     let P2 := P1.filter (fun p => p * p ≤ N)
     (∏ p ∈ P1, p) * (∏ p ∈ P2, p ^ 2)
 
   def horizonGradedCubeorial (N : ℕ) : ℕ :=
-    let P3 := ((Finset.Icc 2 N).filter (fun p => (Topologies.Domains.PvenDomains.detectionZeroSupport p).isEmpty)).filter
+    let P3 := ((Finset.Icc 2 N).filter (fun p => Topologies.Domains.PvenDomains.detectionZeroSupport p == ∅)).filter
       (fun p => p ^ 3 ≤ N)
     horizonGradedSquariorial N * (∏ p ∈ P3, p ^ 3)
 
-  /-- Unit quadratic residue tracks `QRUnits(W) = {u^2 mod W | u ∈ U_W}` and unit cubic residue tracks `CubeUnits(W) = {u^3 mod W | u ∈ U_W}`. -/
-  def qrUnitResidues (W : ℕ) : Finset ℕ :=
-    (Topologies.ModularTopologies.unitResidueFinset W).image (fun u => (u * u) % W)
+  /-- Unit quadratic residue tracks `QRUnits(W)` and unit cubic residue tracks `CubeUnits(W)`,
+      definitional aliases (`abbrev`) of `Topologies.ModularSignatures.unitQuadraticResidues` / `unitCubicResidues`. -/
+  abbrev qrUnitResidues : ℕ → Finset ℕ :=
+    Topologies.ModularSignatures.unitQuadraticResidues
 
-  def cubeUnitResidues (W : ℕ) : Finset ℕ :=
-    (Topologies.ModularTopologies.unitResidueFinset W).image (fun u => (u ^ 3) % W)
+  abbrev cubeUnitResidues : ℕ → Finset ℕ :=
+    Topologies.ModularSignatures.unitCubicResidues
   ```
 - **Exported Theorems:**
   ```lean
@@ -391,7 +395,7 @@
 ---
 
 ## `#038` — `FlickerWaveform.VariableAnchor`
-- **Stub:** [VariableAnchor.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/VariableAnchor.leanholder)
+- **Live Module:** [VariableAnchor.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/VariableAnchor.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room formalization of Anchor Refinement & Variable Anchor Transport (`A₁ ∣ A₂` with magnification factor `κ = A₂ / A₁`) from `IdeasConvoContinued.pdf`.
 - **Exact Module Header:**
@@ -460,7 +464,7 @@
 ---
 
 ## `#039` — `FlickerWaveform.NumberLine_ObstructionDensity_Bisection`
-- **Stub:** [NumberLine_ObstructionDensity_Bisection.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/NumberLine_ObstructionDensity_Bisection.leanholder)
+- **Live Module:** [NumberLine_ObstructionDensity_Bisection.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/NumberLine_ObstructionDensity_Bisection.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **Primary Stage-Selector Bisection Hub** — [ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) (pp. 31–34, 43–48, 72–77: `Step253a` / `Step253b` Pure Stage-Selector Primorial Tower $s \mapsto W_s = P_s\#$ with `0` hardcoded constants, Rescued Coset `inStageCoset s n`, 1D vs. 2D Bilateral Odd-MUR Coverage crossing `> 90%` at $s \ge 6$ (`P_6#, P_7# = 510,510, P_8# = 9,699,690`), 4-Chain Pseudoprime Timing with `modelB_rank_one_iff_prime_xor_pseudoSquare` & Artifact-1 `pseudoCube_pure_vs_shared_split`, and Square-Horizon Caterpillar Gait Guard) + Clean-Room Cascading Combinatorial Exponent Staircase (`2026-10-12` §9) + **Post-Cube-Root Species Collapse** (`IdeasConvoContinued.pdf` pp. 4–5) + **`P(n+1)` Version 16 Prime-Successor Cubic-Cutoff Criterion** (`OEIS F0238`).
 - **Exact Module Header:**
@@ -559,7 +563,8 @@
       (`P_6#, P_7#, P_8#, ...`), `bilateralOddMURSurvivalQ s < (1 : ℚ) / 10` (`> 90%` of odd MUR slots and `> 95%` of all integers eliminated by the wheel)! -/
   theorem stage_coverage_strict_antitone_and_ninety_pct_threshold {s : ℕ} :
       (2 ≤ s → bilateralOddMURSurvivalQ (s + 1) < bilateralOddMURSurvivalQ s) ∧
-      (6 ≤ s → bilateralOddMURSurvivalQ s < (1 : ℚ) / 10)
+      (6 ≤ s → bilateralOddMURSurvivalQ s < (1 : ℚ) / 10) ∧
+      (1 ≤ s → singleRailWheelSurvivalQ (s + 1) < singleRailWheelSurvivalQ s)
   /-- **Stage-`s` Composite Species First-Birth Pushouts (`ResearchConvoBisections.pdf` p. 32):**
       For `1 ≤ s`, `q₁ = stageNextPrime s`, `q₂ = stageNextPrime (s + 1)`, `q₃ = stageNextPrime (s + 2)`, and any `W_s`-rough composite `n ≥ 2`:
       - Global / `.SQ_A`: `q₁ ^ 2 ≤ n`,
@@ -641,7 +646,7 @@
 ---
 
 ## `#040` — `FlickerWaveform.PrimeFlicker_Definitions`
-- **Stub:** [PrimeFlicker_Definitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/PrimeFlicker_Definitions.leanholder)
+- **Live Module:** [PrimeFlicker_Definitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/PrimeFlicker_Definitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step225_NativeFlickerClockAndPrimeEXPlacement_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step225_NativeFlickerClockAndPrimeEXPlacement_v1.lean) (`0` `omega`!) + `5UP_ExactSpecies_Flicker_RSC_Formulations` §§2–4 (`F1`–`F6`) + `IdeasConvoContinued.pdf` p. 9 §1 (**Guarded Depth Pulse $D_{p,e}(t, r)$, Valuation Selector $V_{p,e}(t, r)$, Quotient-Digit Tower `F2`, and `+T_{p,e}`-Shifted `ℕ`-Safe Window Count $C_{p,e}(t_0, J, r)$**).
 - **Exact Module Header:**
@@ -650,6 +655,8 @@
 
   public import FlickerWaveform.NumberLine_ObstructionDensity_Bisection
   public import ExactSpecies.PvenDefinitions
+  public import Mathlib.Data.Int.Interval
+  public import Mathlib.Data.Int.ModEq
 
   set_option autoImplicit false
 
@@ -720,11 +727,16 @@
       (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec X p = e ↔
         (∀ i < e, quotientTowerDigit X p i = 0) ∧ quotientTowerDigit X p e ≠ 0) ∧
       X = p ^ e * quotientTowerQ X p e + ∑ i ∈ Finset.range e, p ^ i * quotientTowerDigit X p i
+  theorem clockPeriod_pos {A m : ℕ} (hm : 0 < m) : 0 < clockPeriod A m
+  theorem clockPhaseInt_bounds {A m : ℕ} (u : ℤ) (hm : 0 < m) :
+      0 ≤ clockPhaseInt A m u ∧ clockPhaseInt A m u < (clockPeriod A m : ℤ)
   theorem clockPhaseNat_lt_period {A m : ℕ} (u : ℤ) (hm : 0 < m) :
       clockPhaseNat A m u < clockPeriod A m
   theorem dvd_wave_iff_clock {A m : ℕ} (j u : ℤ) (hm : 0 < m) :
       (m : ℤ) ∣ (A : ℤ) * j + u ↔
         (A.gcd m : ℤ) ∣ u ∧ j ≡ clockPhaseInt A m u [ZMOD (clockPeriod A m : ℤ)]
+  theorem wavesetDepthPulse_eq_dvd_indicator {A p e t r : ℕ} (hp : 0 < p) :
+      wavesetDepthPulse A p e t r = if p ^ e ∣ A * t + r then 1 else 0
   /-- `F1` & `F4`: `wavesetDepthPulse` matches `[p^e ∣ At + r]`, `wavesetExactSelector` is pairwise orthogonal across `e ≠ f`,
       and for external primes `p ∤ A`, higher phases project onto lower phases `β_{p,e+1}(r) % p^e = β_{p,e}(r)`. -/
   theorem wavesetExactSelector_orthogonality_and_projection {A p e f t r : ℕ}
@@ -747,7 +759,7 @@
 ---
 
 ## `#041` — `FlickerWaveform.PrimeWavePulseFlickerBridge`
-- **Stub:** [PrimeWavePulseFlickerBridge.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/PrimeWavePulseFlickerBridge.leanholder)
+- **Live Module:** [PrimeWavePulseFlickerBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/PrimeWavePulseFlickerBridge.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Welds Stage 2 `bPulse` / `UnifiedPrimeCarrier` and `Step230.tdmEndpointPulse` ($\Pi(n) = \prod_{q \le \lfloor\sqrt{n}\rfloor}(1 - [q^2 \le n] B_q(n))$) directly to Stage 4B `shiftedClockCountNat` (`J = 1`).
 - **Exact Module Header:**
@@ -766,13 +778,13 @@
 - **Exported Definitions & Types:**
   ```lean
   /-- Total proper P-ven clock hit sum across active primes `p ≤ isqrtExec X_hi` on slot `(A, t_0, J, r)`. -/
-  noncomputable def windowPrimeWaveHitMass (A t_0 J r X_hi : ℕ) : ℕ :=
+  def windowPrimeWaveHitMass (A t_0 J r X_hi : ℕ) : ℕ :=
     ∑ p ∈ (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec X_hi)).filter Nat.Prime,
       PrimeFlicker_Definitions.shiftedClockCountNat A p t_0 J (r : ℤ)
 
   /-- Finite square-onset Flicker prime indicator `Π(n) = ∏_{p ≤ cut prime} (1 - [p^2 ≤ n] * D_{p,1}(A, t, r))`
       (`5UP_Generalized_Goldbach_Pair_Selector` §3 eq. 78 & `Step230.tdmEndpointPulse`). -/
-  noncomputable def squareOnsetPrimePulse (A cut t r : ℕ) : ℤ :=
+  def squareOnsetPrimePulse (A cut t r : ℕ) : ℤ :=
     ∏ p ∈ (Finset.Icc 2 cut).filter Nat.Prime,
       (1 - (if p * p ≤ A * t + r then PrimeFlicker_Definitions.wavesetDepthPulse A p 1 t r else 0))
 
@@ -823,7 +835,7 @@
 ---
 
 ## `#042` — `FlickerWaveform.ExactSpeciesBridge`
-- **Stub:** [ExactSpeciesBridge.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/ExactSpeciesBridge.leanholder)
+- **Live Module:** [ExactSpeciesBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/ExactSpeciesBridge.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) pp. 9–10, 12, 20 (`F16a`–`F22`, `F37`–`F42`: **Taxonomy-Aligned Pulse Registers with $J_{p,0} = J_p - s_p$, 5-Marker $\Phi_{A;t,r}^{\mathrm{corr}}$ & 6-Marker $\Psi_{A;t,r}(\mathbf{u}, a)$ WaveSet Flicker Polynomials, $\sqrt{X}$ Quotient-Shear Realization `F22`, Per-Species Pseudo-Model A & B 13-Row Table, Mirrored MUR Goldbach Flicker Generator $\mathcal{M}_E$, $B_\tau^{\mathrm{odd}}(E)$, $K(E)$, and Bilateral Phase Locks $\nu_{q,e}^{\mathrm{odd}}(E)$**) + [Step230](file:///home/nothideokuze/NewMagik/ES_Zeros/Step230_ExactFlickerPhysicalClosure_v1.lean) (`0` `omega`).
 - **Exact Module Header:**
@@ -857,34 +869,83 @@
 
   /-- **Corrected 5-Marker Pointwise WaveSet Flicker Monomial `Φ^{corr}_{A;t,r}(u, v_0, w, h, a)` (`IdeasConvoContinued.pdf` p. 9 §1):**
       Uses `v_0` to mark purely even-exponent `j_0 = j - s` (recoverable to total `j` via `h ↦ v_0 * h`)! -/
-  noncomputable def wavesetFlicker5MarkerPoly (A t r : ℕ) : MvPolynomial (Fin 5) ℤ
+  noncomputable def wavesetFlicker5MarkerPoly (A t r : ℕ) : MvPolynomial (Fin 5) ℤ :=
+    let I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of (A * t + r)
+    (MvPolynomial.X 0) ^ I.k *
+    (MvPolynomial.X 1) ^ I.j0 *
+    (MvPolynomial.X 2) ^ I.ell *
+    (MvPolynomial.X 3) ^ I.s *
+    (MvPolynomial.X 4) ^ I.B
+
+  noncomputable def fiveMarkerDeg (k j0 ell s B : ℕ) : Fin 5 →₀ ℕ :=
+    Finsupp.equivFunOnFinite.symm (fun i : Fin 5 =>
+      match i.1 with
+      | 0 => k
+      | 1 => j0
+      | 2 => ell
+      | 3 => s
+      | _ => B)
 
   /-- Conditional indexed Flicker indicator `F^{corr}_{k, j_0, ℓ, s; B}(A, W, t, r) = b_W(r) * [u^k v_0^{j_0} w^ℓ h^s a^B] Φ^{corr}_{A;t,r}`. -/
   noncomputable def conditionalIndexedFlickerSelector
-      (A W t r k j0 ell s B : ℕ) : ℤ
+      (A W t r k j0 ell s B : ℕ) : ℤ :=
+    (PrefixCoset_Definition.bFilterW W r : ℤ) *
+      (wavesetFlicker5MarkerPoly A t r).coeff (fiveMarkerDeg k j0 ell s B)
 
   /-- **6-Marker Local-Species + Amplitude WaveSet Generator `Ψ_{A;t,r}(u_P, u_{SQA}, u_{SQB}, u_{CA}, u_{SQACA}, u_{SQBCA}, a)` (p. 9 §1):**
       Uses `ψ_{PA}=V_1, ψ_{SQA}=V_2, ψ_{SQB}=J_{p,0}-V_2, ψ_{CA}=V_3, ψ_{SQACA}=V_5, ψ_{SQBCA}=s_p-V_5` in `MvPolynomial (Fin 7) ℤ`. -/
-  noncomputable def wavesetLocalSpecies7MarkerPoly (A t r : ℕ) : MvPolynomial (Fin 7) ℤ
+  noncomputable def wavesetLocalSpecies7MarkerPoly (A t r : ℕ) : MvPolynomial (Fin 7) ℤ :=
+    let X := A * t + r
+    let S := ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset X
+    ∏ p ∈ S,
+      let e := Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec X p
+      (MvPolynomial.X 0) ^ (if e == 1 then 1 else 0) *
+      (MvPolynomial.X 1) ^ (if e == 2 then 1 else 0) *
+      (MvPolynomial.X 2) ^ (if 4 ≤ e ∧ e % 2 == 0 then 1 else 0) *
+      (MvPolynomial.X 3) ^ (if e == 3 then 1 else 0) *
+      (MvPolynomial.X 4) ^ (if e == 5 then 1 else 0) *
+      (MvPolynomial.X 5) ^ (if 7 ≤ e ∧ e % 2 == 1 then 1 else 0) *
+      (MvPolynomial.X 6) ^ (ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp e)
 
   /-- **Page 10 Table: Complete 13-Row Per-Species Pseudo-Model A (`D̃_{τ, A}(r)`) & Pseudo-Model B (`D̃_{τ, B}(r)`) Formula Bundles:** -/
   def mkPseudoModelASpeciesFormulas {R : Type*} [CommRing R]
       (S : Finset ℕ) (z : ℕ → R) (r : R) (B_max : ℕ) :
-      ExactSpecies.ExactSpecies_canonicalDefinitions.GlobalExactSpeciesFormulaBundle R
+      ExactSpecies.ExactSpecies_canonicalDefinitions.GlobalExactSpeciesFormulaBundle R :=
+    ExactSpecies.ExactSpecies_canonicalDefinitions.mkGlobalExactSpeciesFormulas S
+      (fun p => r * z p)
+      (fun p => if 1 ≤ B_max then r * (z p) ^ 2 else 0)
+      (fun p => ∑ b ∈ Finset.Icc 2 B_max, r ^ b * (z p) ^ (2 * b))
+      (fun p => r ^ 2 * (z p) ^ 3)
+      (fun p => if 1 ≤ B_max then r ^ 3 * (z p) ^ 5 else 0)
+      (fun p => ∑ b ∈ Finset.Icc 2 B_max, r ^ (b + 2) * (z p) ^ (2 * b + 3))
 
   def mkPseudoModelBSpeciesFormulas {R : Type*} [CommRing R]
       (S : Finset ℕ) (z : ℕ → R) (r : R) (B_max : ℕ) :
-      ExactSpecies.ExactSpecies_canonicalDefinitions.GlobalExactSpeciesFormulaBundle R
+      ExactSpecies.ExactSpecies_canonicalDefinitions.GlobalExactSpeciesFormulaBundle R :=
+    let base := ExactSpecies.ExactSpecies_canonicalDefinitions.mkGlobalExactSpeciesFormulas S
+      (fun p => r * z p)
+      (fun p => if 1 ≤ B_max then (z p) ^ 2 else 0)
+      (fun p => ∑ b ∈ Finset.Icc 2 B_max, (z p) ^ (2 * b))
+      (fun p => r * (z p) ^ 3)
+      (fun p => if 1 ≤ B_max then r * (z p) ^ 5 else 0)
+      (fun p => ∑ b ∈ Finset.Icc 2 B_max, r * (z p) ^ (2 * b + 3))
+    { H_P := base.H_P, H_Q := base.H_Q, H_C := base.H_C, H_PQ := base.H_PQ
+      H_PC := base.H_PC, H_QC := base.H_QC, H_PQC := base.H_PQC
+      D_PA := base.D_PA, D_PB := base.D_PB, D_SQA := r * base.D_SQA, D_SQB := r * base.D_SQB
+      D_SQSQ := r * base.D_SQSQ, D_CA := r * base.D_CA, D_SQACA := r * base.D_SQACA
+      D_SQBCA := r * base.D_SQBCA, D_CC := r * base.D_CC, D_PSQ := r * base.D_PSQ
+      D_PC := r * base.D_PC, D_SQC := r * base.D_SQC, D_PSQC := r * base.D_PSQC
+      D_PP_distinct := base.D_PP_distinct, D_SP_semiprime := base.D_PP_distinct + r * base.D_SQA }
 
   /-- Exact 14-species count on affine progression `{A * t + r | t ∈ [t_0, t_0 + J)}`. -/
-  noncomputable def affineExactSpeciesQuota
+  def affineExactSpeciesQuota
       (sp : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14)
       (A t_0 J r : ℕ) : ℕ :=
     ((Finset.Ico t_0 (t_0 + J)).filter
       (fun t => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf (A * t + r) = sp)).card
 
   /-- Full odd-corridor reflected species count `#{x ∈ [3, 2M - 3] odd | exactSpeciesOf (2M - x) = sp}`. -/
-  noncomputable def oddReflectedGoldbachSpeciesQuota
+  def oddReflectedGoldbachSpeciesQuota
       (sp : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14)
       (M : ℕ) : ℕ :=
     (((Finset.Icc 3 (2 * M - 3)).filter (fun x => x % 2 = 1)).filter
@@ -892,7 +953,7 @@
 
   /-- **Corrected Prime-Conditioned Reflected Obstruction Bucket `B_τ^{odd}(E)` (`IdeasConvoContinued.pdf` p. 1 & p. 12):**
       `{3 ≤ p ≤ M : p odd prime ∧ exactSpeciesOf (2 * M - p) = sp}` (`E = 2M ≥ 6`, strictly excluding `p = 2`!). -/
-  noncomputable def primeConditionedReflectedBucket
+  def primeConditionedReflectedBucket
       (sp : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14)
       (M : ℕ) : Finset ℕ :=
     ((Finset.Icc 3 M).filter Nat.Prime).filter
@@ -901,7 +962,9 @@
   /-- **Corrected Mirrored MUR Goldbach Flicker Polynomial `M_E(z; u, v_0, w, h, a)` (`IdeasConvoContinued.pdf` p. 12):**
       `∑_{3 ≤ p ≤ M, p odd prime} z^p * Φ^{corr}_{A; ⌊(2M-p)/A⌋, (2M-p) mod A}(u, v_0, w, h, a)`. -/
   noncomputable def mirroredGoldbachFlickerPoly (A M : ℕ) :
-      Polynomial (MvPolynomial (Fin 5) ℤ)
+      Polynomial (MvPolynomial (Fin 5) ℤ) :=
+    ∑ p ∈ (Finset.Icc 3 M).filter Nat.Prime,
+      Polynomial.monomial p (wavesetFlicker5MarkerPoly A ((2 * M - p) / A) ((2 * M - p) % A))
 
   /-- **Positive Catalan Goldbach Pair Mass `K(E)` on Odd Primes `3 ≤ p ≤ M` (`IdeasConvoContinued.pdf` p. 12):** -/
   def catalanGoldbachPairMassK (M : ℕ) : ℚ :=
@@ -915,7 +978,7 @@
     else if e ≤ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec E q then 1 else 2
 
   /-- **Two-Sided `13 × 13` Mirrored Species-Pair Tensor `T_E(σ, τ)` (`F41` & `IdeasConvoContinued.pdf` p. 27):** -/
-  noncomputable def mirroredSpeciesPairTensor
+  def mirroredSpeciesPairTensor
       (M : ℕ) (D_radii : Finset ℕ)
       (spL spU : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14) : ℕ :=
     (D_radii.filter (fun d =>
@@ -944,7 +1007,7 @@
         | ⟨4, _⟩ => MvPolynomial.X 2 * MvPolynomial.X 3
         | ⟨5, _⟩ => MvPolynomial.X 2 * MvPolynomial.X 3
         | ⟨6, _⟩ => MvPolynomial.X 4
-      MvPolynomial.bind₁ map7to5 (wavesetLocalSpecies7MarkerPoly A t r) =
+      MvPolynomial.aeval map7to5 (wavesetLocalSpecies7MarkerPoly A t r) =
         wavesetFlicker5MarkerPoly A t r
   /-- **`F22` (`√X` Quotient-Shear Horizon Realization, `IdeasConvoContinued.pdf` p. 29):**
       Stripping `p ≤ isqrtExec X` leaves `q_shear = 1` or a single certified prime `> isqrtExec X` contributing `u^1`. -/
@@ -964,6 +1027,15 @@
       ∑ p ∈ (Finset.Icc 2 X_hi).filter Nat.Prime,
         ∑ e ∈ Finset.Icc 1 X_hi,
           PrimeFlicker_Definitions.shiftedClockCountNat A (p ^ e) t_0 J (r : ℤ)
+  theorem exactSpeciesOf_ne_unit_of_ge_two {n : ℕ} (hn : 2 ≤ n) :
+      ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .UNIT
+  theorem mem_thirteen_species_of_ne_unit
+      {sp : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14} (h : sp ≠ .UNIT) :
+      sp ∈ ([.P_A, .P_B, .SQ_A, .SQ_B, .SQ_SQ, .C_A, .SQ_A_C_A,
+             .SQ_B_C_A, .C_C, .P_SQ, .P_C, .SQ_C, .P_SQ_C] :
+               List ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14).toFinset
+  theorem exactSpeciesOf_eq_PA_iff_prime {n : ℕ} (hn : 2 ≤ n) :
+      ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A ↔ Nat.Prime n
   theorem oddReflectedGoldbachSpeciesQuota_partition {M : ℕ} (hM : 3 ≤ M) :
       ((Finset.Icc 3 (2 * M - 3)).filter (fun x => x % 2 = 1)).card =
         ∑ sp ∈ ([.P_A, .P_B, .SQ_A, .SQ_B, .SQ_SQ, .C_A, .SQ_A_C_A,
@@ -990,12 +1062,32 @@
       let h := Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec (2 * M) p
       (a ≠ b → Topologies.Domains.NaturalNumbers.natMin a b = h) ∧
       (a = b → a ≤ h)
+  /-- **Page 10 Table 14-Term Partition Law (`CHG-R4-02`):**
+      Pseudo-Model A sums to `B_A.H_PQC`, while Pseudo-Model B (`P-A, P-B` unscaled, `11` non-`P` species scaled by `r`)
+      sums to `r * B_B.H_PQC + (1 - r) * B_B.H_P` (matching `#028` `CC-3`). -/
+  theorem pseudoModelAB_speciesFormulas_partition {R : Type*} [CommRing R]
+      (S : Finset ℕ) (z : ℕ → R) (r : R) (B_max : ℕ) :
+      let B_A := mkPseudoModelASpeciesFormulas S z r B_max
+      let B_B := mkPseudoModelBSpeciesFormulas S z r B_max
+      1 + B_A.D_PA + B_A.D_PB + B_A.D_SQA + B_A.D_SQB + B_A.D_SQSQ
+        + B_A.D_CA + B_A.D_SQACA + B_A.D_SQBCA + B_A.D_CC
+        + B_A.D_PSQ + B_A.D_PC + B_A.D_SQC + B_A.D_PSQC = B_A.H_PQC ∧
+      1 + B_B.D_PA + B_B.D_PB + B_B.D_SQA + B_B.D_SQB + B_B.D_SQSQ
+        + B_B.D_CA + B_B.D_SQACA + B_B.D_SQBCA + B_B.D_CC
+        + B_B.D_PSQ + B_B.D_PC + B_B.D_SQC + B_B.D_PSQC =
+        r * B_B.H_PQC + (1 - r) * B_B.H_P
+  /-- **Page 12 Forward `M_E` Evaluation & `P_A` Selector Bridge (`CHG-R4-02`, valid for all `A M : ℕ`):** -/
+  theorem mirroredGoldbachFlickerPoly_eval_one_PA_and_total (A M : ℕ) :
+      ((mirroredGoldbachFlickerPoly A M).eval 1).coeff (fiveMarkerDeg 1 0 0 0 0) =
+        ((primeConditionedReflectedBucket .P_A M).card : ℤ) ∧
+      MvPolynomial.eval (fun _ => (1 : ℤ)) ((mirroredGoldbachFlickerPoly A M).eval 1) =
+        (((Finset.Icc 3 M).filter Nat.Prime).card : ℤ)
   ```
 
 ---
 
 ## `#043` — `FlickerWaveform.ExactFlicker`
-- **Stub:** [ExactFlicker.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/ExactFlicker.leanholder) (`IdeasConvoContinued.pdf — It has all the formulas`)
+- **Live Module:** [ExactFlicker.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/ExactFlicker.lean) (`IdeasConvoContinued.pdf — It has all the formulas`)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) pp. 11–12 §§3–4 + `5UP_ExactSpecies_Flicker_RSC_Formulations` §§8, 13 (`F23`–`F27`, `F47`–`F48`) + [Step230](file:///home/nothideokuze/NewMagik/ES_Zeros/Step230_ExactFlickerPhysicalClosure_v1.lean) (`0` `omega`).
 - **Exact Module Header:**
@@ -1061,8 +1153,22 @@
       Physical step `G_{F,I}(y) = ∑ w_{ep}(b_i) y^{Δ_i}`, integer open gap `H^ℤ_{F,I}(z) = ∑ w_{ep}(b_i) z^{Δ_i - 1}`,
       and odd-slot interior count `Z^{odd}_{F,I}(w) = ∑ w_{ep}(b_i) w^{Δ_i / 2 - 1}`! -/
   noncomputable def oddCarrierStepPolyG (w_ep : ℕ → ℚ) : List ℕ → Polynomial ℚ
+    | [] | [_] => 0
+    | x :: y :: xs =>
+      Polynomial.C (w_ep x) * (Polynomial.X : Polynomial ℚ) ^ (y - x) +
+        oddCarrierStepPolyG w_ep (y :: xs)
+
   noncomputable def oddCarrierIntGapPolyH (w_ep : ℕ → ℚ) : List ℕ → Polynomial ℚ
+    | [] | [_] => 0
+    | x :: y :: xs =>
+      Polynomial.C (w_ep x) * (Polynomial.X : Polynomial ℚ) ^ (y - x - 1) +
+        oddCarrierIntGapPolyH w_ep (y :: xs)
+
   noncomputable def oddCarrierInteriorPolyZ (w_ep : ℕ → ℚ) : List ℕ → Polynomial ℚ
+    | [] | [_] => 0
+    | x :: y :: xs =>
+      Polynomial.C (w_ep x) * (Polynomial.X : Polynomial ℚ) ^ ((y - x) / 2 - 1) +
+        oddCarrierInteriorPolyZ w_ep (y :: xs)
 
   /-- **Parent-Prime-to-Composite TDM Genealogical Generators (`IdeasConvoContinued.pdf` p. 12 top!):**
       `T_{LPF → τ, I}(y) = ∑_{n ∈ τ ∩ I} w(n) y^{n - LPF(n)}` and
@@ -1084,11 +1190,11 @@
       2. `offsetFromGPF n = (gpfCofactorOne n - 1) * gpfMaxPrime n` (largest-prime Quotient-Shear distance `n - GPF(n)`),
       3. `powerStepOffset n = n - n / n.minFac` (pure prime-power ladder step `p^e - p^{e-1} = p^{e-1} * (p - 1)`). -/
   def offsetFromLPF (n : ℕ) : ℕ := n - n.minFac
-  noncomputable def offsetFromGPF (n : ℕ) : ℕ := (gpfCofactorOne n - 1) * gpfMaxPrime n
+  def offsetFromGPF (n : ℕ) : ℕ := (gpfCofactorOne n - 1) * gpfMaxPrime n
   def powerStepOffset (n : ℕ) : ℕ := n - n / n.minFac
 
   /-- **Wave-to-Wave Flicker Species Turnover Matrix `K_{σ, τ}(A, W, t)` & `Turn(A, W, t)` (`F47`–`F48`):** -/
-  noncomputable def waveSpeciesTurnoverEntry
+  def waveSpeciesTurnoverEntry
       (A W t : ℕ)
       (spCurr spNext : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14) : ℕ :=
     ((Finset.range A).filter (fun r =>
@@ -1096,7 +1202,11 @@
       ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf (A * t + r) = spCurr ∧
       ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf (A * (t + 1) + r) = spNext)).card
 
-  noncomputable def waveTotalSpeciesSwitching (A W t : ℕ) : ℕ
+  def waveTotalSpeciesSwitching (A W t : ℕ) : ℕ :=
+    ((Finset.range A).filter (fun r =>
+      r.gcd W = 1 ∧
+      ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf (A * t + r) ≠
+        ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf (A * (t + 1) + r))).card
 
   /-- **Master Exact Flicker Window Ledger (`ExactFlickerCertificate`):** -/
   structure ExactFlickerCertificate (A t_0 J r : ℕ) where
@@ -1134,7 +1244,7 @@
   /-- **Standardized Odd-Lattice Gap Bridge (`IdeasConvoContinued.pdf` p. 11 §4):**
       For any strictly increasing list `bs` of odd integers, `G_{F,I}(y) = y * H^ℤ_{F,I}(y) = y^2 * Z^{odd}_{F,I}(y^2)`. -/
   theorem oddCarrier_gap_three_tier_identities (w_ep : ℕ → ℚ) {bs : List ℕ}
-      (h_inc : List.Chain' (· < ·) bs) (h_odd : ∀ b ∈ bs, b % 2 = 1) :
+      (h_inc : List.IsChain (· < ·) bs) (h_odd : ∀ b ∈ bs, b % 2 = 1) :
       oddCarrierStepPolyG w_ep bs = Polynomial.X * oddCarrierIntGapPolyH w_ep bs ∧
       oddCarrierStepPolyG w_ep bs =
         (Polynomial.X : Polynomial ℚ) ^ 2 *
@@ -1144,12 +1254,14 @@
   theorem tdm_parent_to_composite_offset_laws {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n) :
       n.minFac * (n.minFac - 1) ≤ n - n.minFac ∧
       n - gpfMaxPrime n = (gpfCofactorOne n - 1) * gpfMaxPrime n
-  /-- `F47`–`F48`: Wave-to-wave turnover marginal conservation on `t ≥ 1, W ∣ A`. -/
+  /-- `F47`–`F48`: Wave-to-wave turnover marginal & diagonal-plus-switching conservation on `t ≥ 1, W ∣ A`. -/
   theorem waveSpeciesTurnover_marginals_and_sum {A W t : ℕ}
       (hA : 2 ≤ A) (hW : 1 ≤ W) (hdvd : W ∣ A) (ht : 1 ≤ t) :
       let S13 : List ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 :=
         [.P_A, .P_B, .SQ_A, .SQ_B, .SQ_SQ, .C_A, .SQ_A_C_A, .SQ_B_C_A, .C_C, .P_SQ, .P_C, .SQ_C, .P_SQ_C]
       (∑ sp₁ ∈ S13.toFinset, ∑ sp₂ ∈ S13.toFinset, waveSpeciesTurnoverEntry A W t sp₁ sp₂) =
+        PrefixCoset_Definition.conditionalAnchorCapacity A W ∧
+      (∑ sp ∈ S13.toFinset, waveSpeciesTurnoverEntry A W t sp sp) + waveTotalSpeciesSwitching A W t =
         PrefixCoset_Definition.conditionalAnchorCapacity A W
   /-- **`Step35` Bridge F (`F01`–`F03` — Adjacent-Wave Flicker Net Drift, Symmetric-Difference Turnover & OMC Slot Conservation):** -/
   theorem wave_adjacent_flicker_net_drift_and_turnover {α : Type*} [DecidableEq α]
@@ -1177,7 +1289,7 @@
 ---
 
 ## `#044` — `FlickerWaveform.Evolution.FibonacciGearTransitions`
-- **Stub:** [FibonacciGearTransitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/FibonacciGearTransitions.leanholder)
+- **Live Module:** [FibonacciGearTransitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/FibonacciGearTransitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) pp. 2, 12, 52 + [5UP_Fibonacci_Gear_Equations_Species_Gaps_Catalan_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Fibonacci_Gear_Equations_Species_Gaps_Catalan_2026-11-09_v1.md) §§1–4, 6, 8, 12 (`F43`–`F46`) + [Step231](file:///home/nothideokuze/NewMagik/ES_Zeros/Step231_ExactFlickerSpeciesGapAndGear_v1.lean) & [Step232](file:///home/nothideokuze/NewMagik/ES_Zeros/Step232_ExactFlickerGapAndFibonacciSeries_v1.lean) (`0` `omega`!).
 - **Exact Module Header:**
@@ -1214,7 +1326,7 @@
      s.1 + 3 * s.2.1 + 3 * s.2.2.1 + s.2.2.2)
 
   /-- Truncated Fibonacci power-gear timing polynomial `S_{d, N}(t) = ∑_{n=0}^N F_n^d t^n ∈ Polynomial ℤ` (`d = 1, 2, 3, ...`). -/
-  def fibGearTimingPolyTrunc (d N : ℕ) : Polynomial ℤ :=
+  noncomputable def fibGearTimingPolyTrunc (d N : ℕ) : Polynomial ℤ :=
     ∑ n ∈ Finset.range (N + 1), Polynomial.C ((fibExec n : ℤ) ^ d) * (Polynomial.X : Polynomial ℤ) ^ n
 
   /-- Fibonacci midpoint shell cover `(n, s)` for `M = F_n + s` (`0 ≤ s < F_{n-1}`) and reflected endpoint `X_{n,s}(a) = 2(F_n + s) - a` (`p. 12`). -/
@@ -1224,6 +1336,14 @@
   ```lean
   theorem fibGearStep_iter (n : ℕ) :
       fibGearStep^[n] (0, 1) = (fibExec n, fibExec (n + 1))
+  /-- **`F44` & `5UP_Fibonacci_Gear_Equations` §2–§3:** Iterated second (`3 × 3` square) and third (`4 × 4` cube)
+      Fibonacci gear operators generate `(F_n^2, F_n F_{n+1}, F_{n+1}^2)` and `(F_n^3, F_n^2 F_{n+1}, F_n F_{n+1}^2, F_{n+1}^3)`. -/
+  theorem fibSquareGearStep_and_cubeGearStep_iter (n : ℕ) :
+      fibSquareGearStep^[n] (0, 0, 1) =
+        (fibExec n ^ 2, fibExec n * fibExec (n + 1), fibExec (n + 1) ^ 2) ∧
+      fibCubeGearStep^[n] (0, 0, 0, 1) =
+        (fibExec n ^ 3, fibExec n ^ 2 * fibExec (n + 1),
+         fibExec n * fibExec (n + 1) ^ 2, fibExec (n + 1) ^ 3)
   theorem fibExec_coprime_succ (n : ℕ) :
       Nat.Coprime (fibExec n) (fibExec (n + 1))
   theorem fibExec_cassini_int (n : ℕ) :
@@ -1231,6 +1351,8 @@
   theorem fibExec_pos_of_pos {n : ℕ} (hn : 1 ≤ n) : 1 ≤ fibExec n
   theorem fib_weighted_gap_generating_rec (n : ℕ) :
       fibExec (n + 2) = fibExec (n + 1) + fibExec n
+  theorem fibExec_add (m n : ℕ) :
+      fibExec (m + n + 1) = fibExec m * fibExec n + fibExec (m + 1) * fibExec (n + 1)
   /-- **`F43` & `F46` (`Step231.fibonacci_square_cube_recurrences`):**
       Square recurrence `F_{n+3}^2 + F_n^2 = 2(F_{n+2}^2 + F_{n+1}^2)` and cube recurrence
       `F_{n+4}^3 = 3 F_{n+3}^3 + 6 F_{n+2}^3 - 3 F_{n+1}^3 - F_n^3`! -/
@@ -1296,7 +1418,7 @@
 ---
 
 ## `#045` — `FlickerWaveform.Evolution.LucasLimiters`
-- **Stub:** [LucasLimiters.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/LucasLimiters.leanholder)
+- **Live Module:** [LucasLimiters.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/LucasLimiters.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) pp. 2, 12 (**4-Step Lucas-Square Factorization $F_{n+4}^2 - F_n^2 = 3 F_{n+2} L_{n+2}$, Reflected MUR Jumps, 2/3-Step Persistence, Unconditional 4-Step Lucas Escape $X_{n+4} - X_n = 2 L_{n+2}$, and Stride-$h$ Lucas Gap Recurrence $g_{j+2} = L_h g_{j+1} - \varepsilon g_j + L_h - \varepsilon - 1$**) + [LucasPullbackSquareorialBridge_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/LucasPullbackSquareorialBridge_v1.lean) & [SquareOnsetWaveSumBridge_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/SquareOnsetWaveSumBridge_v1.lean) (`0` `omega`!).
 - **Exact Module Header:**
@@ -1388,7 +1510,7 @@
 ---
 
 ## `#046` — `FlickerWaveform.Evolution.PseudoFibonacciGearTransitions`
-- **Stub:** [PseudoFibonacciGearTransitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/PseudoFibonacciGearTransitions.leanholder)
+- **Live Module:** [PseudoFibonacciGearTransitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/PseudoFibonacciGearTransitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step231](file:///home/nothideokuze/NewMagik/ES_Zeros/Step231_ExactFlickerSpeciesGapAndGear_v1.lean) & `5UP_Fibonacci_Gear_Equations` §§4, 5, 9, 11 (**Power-Gear Coordinate $Y_n = B_0 F_n^d$, Step Factorization $\Delta_n^{(d)} = B_0 F_{n-1}\sum F_{n+1}^{d-1-h} F_n^h$, Pseudo-Ranks $\rho_B(F_n^{2b}) = 1, \rho_A(F_n^{2b}) = b \cdot \Omega(F_n)$, and One-Step Exponent Promotion**).
 - **Exact Module Header:**
@@ -1409,7 +1531,18 @@
   /-- One-step prime-factor promotion on `IndexedRSC5Tuple` when multiplying by a prime `q`:
       tracks exact `(e = 0 → 1 → 2 → 3 → 4 → 2b+1 → 2b+2)` transitions (`IdeasConvoContinued.pdf` pp. 32–33). -/
   def promoteExponent5Tuple (oldExp : ℕ) (I : ExactSpecies.RSC_canonicalDefinitions.IndexedRSC5Tuple) :
-      ExactSpecies.RSC_canonicalDefinitions.IndexedRSC5Tuple
+      ExactSpecies.RSC_canonicalDefinitions.IndexedRSC5Tuple :=
+    let k' := I.k - ExactSpecies.PrimeEX.PrimeExDefinitions.linExp oldExp +
+                ExactSpecies.PrimeEX.PrimeExDefinitions.linExp (oldExp + 1)
+    let j' := I.j - ExactSpecies.PrimeEX.PrimeExDefinitions.sqInd oldExp +
+                ExactSpecies.PrimeEX.PrimeExDefinitions.sqInd (oldExp + 1)
+    let ell' := I.ell - ExactSpecies.PrimeEX.PrimeExDefinitions.cbExp oldExp +
+                  ExactSpecies.PrimeEX.PrimeExDefinitions.cbExp (oldExp + 1)
+    let s' := I.s - ExactSpecies.PrimeEX.PrimeExDefinitions.sharedInd oldExp +
+                ExactSpecies.PrimeEX.PrimeExDefinitions.sharedInd (oldExp + 1)
+    let B' := I.B - ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp oldExp +
+                ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp (oldExp + 1)
+    { k := k', j := j', j0 := j' - s', ell := ell', c0 := ell' - s', s := s', B := B' }
 
   /-- Power-gear coordinate `Y_n(B_0, d) = B_0 * F_n^d` and physical step `Δ_n^{(d)} = B_0 * (F_{n+1}^d - F_n^d)` (`Gear` §9). -/
   def powerGearCoord (B_0 d n : ℕ) : ℕ := B_0 * (FibonacciGearTransitions.fibExec n) ^ d
@@ -1447,7 +1580,7 @@
 ---
 
 ## `#047` — `FlickerWaveform.Evolution.PseudoLucasLimiters`
-- **Stub:** [PseudoLucasLimiters.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/PseudoLucasLimiters.leanholder)
+- **Live Module:** [PseudoLucasLimiters.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/PseudoLucasLimiters.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room pseudo-rank / squareorial Lucas envelope + `5UP_ExactSpecies_Flicker_RSC_Formulations` §9 (`F30`–`F32` pure `p^e` root-interval & minimum-separation cap `1 + ⌊(U - L)/Δ_e⌋` with `Δ_e = (q_min + 2)^e - q_min^e`).
 - **Exact Module Header:**
@@ -1496,7 +1629,7 @@
 ---
 
 ## `#048` — `FlickerWaveform.Evolution.PnPlusOneFlickerEvolution`
-- **Stub:** [PnPlusOneFlickerEvolution.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.leanholder)
+- **Live Module:** [PnPlusOneFlickerEvolution.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **Master Stage 4C `P(n+1)` / `P_{next}(N)` Continuance Hub** uniting [PrefixWaveAndSegmentGenerator.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/PrefixWaveAndSegmentGenerator.lean), [Step24_PrimorialTransportFlickerPhaseBridge_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step24_PrimorialTransportFlickerPhaseBridge_v1.lean), [Step35_PrimePulsePrefixWaveFlickerAndPositiveSignature_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step35_PrimePulsePrefixWaveFlickerAndPositiveSignature_v1.lean), and [Step228_PrefixCosetPn1Continuance_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step228_PrefixCosetPn1Continuance_v1.lean) (`0` `omega` across all declarations!) + `IdeasConvoContinued.pdf` pp. 29–31:
   - **Inside-Prefix Continuance (`P(n+1)` V4–V5):** Unique-struck-copy `j_q(a) = (-a * W_n^{-1}) mod q`, survivor multiplication `(q - 1) * |U_{W_n}|`, and bilateral `pn1ClockCoset` `(q - ν_q(E)) * |C|`,

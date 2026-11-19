@@ -1,6 +1,6 @@
 {
-  "version": "1.5",
-  "date": "2026-11-18",
+  "version": "1.5.4",
+  "date": "2026-11-19",
   "total_modules": 118,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
@@ -21,7 +21,10 @@
         "Mathlib.Data.Finset.Prod",
         "Mathlib.Data.Finset.Sort",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-        "Mathlib.Algebra.Order.Field.Rat"
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
       ],
       "quarantined_rc": false
     },
@@ -35,7 +38,8 @@
       "direct_public_imports": [
         "Topologies.Domains.NaturalNumbers",
         "Mathlib.Data.Nat.Prime.Basic",
-        "Mathlib.Algebra.Squarefree.Basic"
+        "Mathlib.Algebra.Squarefree.Basic",
+        "Mathlib.Tactic.NormNum.Prime"
       ],
       "quarantined_rc": false
     },
@@ -61,7 +65,7 @@
       "direct_public_imports": [
         "Topologies.Domains.NaturalNumbers",
         "Mathlib.Topology.Instances.Real.Lemmas",
-        "Mathlib.Data.Real.Sqrt"
+        "Mathlib.Analysis.Real.Sqrt"
       ],
       "quarantined_rc": true
     },
@@ -203,7 +207,7 @@
       "direct_public_imports": [
         "Topologies.Domains.RealNumbers",
         "Topologies.ModularTopologies",
-        "Mathlib.Data.Complex.Basic"
+        "Mathlib.Basic.Complex.Basic"
       ],
       "quarantined_rc": true
     },
@@ -493,7 +497,10 @@
       "stub_path": "FlickerWaveform/SquariorialCuborial_Anchor_Lighthouse.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
-        "Topologies.GeometricTopologies"
+        "Topologies.GeometricTopologies",
+        "Topologies.ModularSignatures",
+        "Mathlib.FieldTheory.Finite.Basic",
+        "Mathlib.Algebra.Polynomial.Roots"
       ],
       "quarantined_rc": false
     },
@@ -534,7 +541,9 @@
       "stub_path": "FlickerWaveform/PrimeFlicker_Definitions.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
-        "ExactSpecies.PvenDefinitions"
+        "ExactSpecies.PvenDefinitions",
+        "Mathlib.Data.Int.Interval",
+        "Mathlib.Data.Int.ModEq"
       ],
       "quarantined_rc": false
     },

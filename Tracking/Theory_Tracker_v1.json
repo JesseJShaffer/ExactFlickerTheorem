@@ -1,10 +1,10 @@
 {
-  "version": "1.5",
-  "date": "2026-11-18",
+  "version": "1.5.4",
+  "date": "2026-11-19",
   "toolchain": "leanprover/lean4:v4.36.0",
-  "default_targets_staged_empty": true,
+  "default_targets_staged_empty": false,
   "total_modules": 118,
-  "active_lean_modules": 0,
+  "active_lean_modules": 64,
   "stage_counts": {
     "Topologies": 15,
     "PrimePulseGenerator": 5,
@@ -28,6 +28,7 @@
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
+    "InitialIntendedStructureNotes2.txt": "d6f5b1325b48bf730a10eca194af1a6652620c53796608ec79efbfae198a62b1",
     "ExactSpecies/PrimeEvenSubfamilies.MD": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
     "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder": "68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064",
     "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder": "2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d",

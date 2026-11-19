@@ -2,8 +2,11 @@ name = "ExactFlickerTheorem"
 version = "0.5.0"
 buildDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/build"
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
-# Stage 1 activated: Topologies library target live.
-defaultTargets = ["Topologies"]
+# Stage 1–5 activated: Topologies, PrimePulseGenerator, ExactSpecies, FlickerWaveform & FTDM_Orthogonal_WaveModulator library targets live.
+defaultTargets = ["Topologies", "PrimePulseGenerator", "ExactSpecies", "FlickerWaveform", "FTDM_Orthogonal_WaveModulator"]
+
+[leanOptions]
+autoImplicit = false
 
 [[require]]
 name = "mathlib"
@@ -13,18 +16,22 @@ scope = "leanprover-community"
 [[lean_lib]]
 name = "Topologies"
 globs = ["Topologies.+"]
-#
-# [[lean_lib]]
-# name = "PrimePulseGenerator"
-#
-# [[lean_lib]]
-# name = "ExactSpecies"
-#
-# [[lean_lib]]
-# name = "FlickerWaveform"
-#
-# [[lean_lib]]
-# name = "FTDM_Orthogonal_WaveModulator"
+
+[[lean_lib]]
+name = "PrimePulseGenerator"
+globs = ["PrimePulseGenerator.+"]
+
+[[lean_lib]]
+name = "ExactSpecies"
+globs = ["ExactSpecies.+"]
+
+[[lean_lib]]
+name = "FlickerWaveform"
+globs = ["FlickerWaveform.+"]
+
+[[lean_lib]]
+name = "FTDM_Orthogonal_WaveModulator"
+globs = ["FTDM_Orthogonal_WaveModulator.+"]
 #
 # [[lean_lib]]
 # name = "LimitsAndBounds"

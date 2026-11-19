@@ -16,7 +16,7 @@ def InRationalBracket (lo hi : ℚ) (y : ℝ) : Prop :=
   ((lo : ℚ) : ℝ) ≤ y ∧ y ≤ ((hi : ℚ) : ℝ)
 
 theorem natToRealEmbed_strictMono : StrictMono natToRealEmbed :=
-  Nat.cast_strictMono
+  fun _ _ h => Nat.cast_lt.mpr h
 
 theorem certified_sqrt_bracket {a b lo hi : ℚ}
     (_hlo : (0 : ℚ) ≤ lo) (hhi : (0 : ℚ) ≤ hi)

@@ -1,9 +1,6 @@
 module
 
 public import Topologies.Domains.PvenDomains
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
 
@@ -67,14 +64,13 @@ def encodePrimeEX6 (N x : ℕ) : PrimeEXSixField :=
 def primeEXChart (n p : ℕ) : ℕ × ℕ × ℕ := (n / p, n % p, eDepthExec n p)
 
 /-- Combined horizontal-owner + vertical-exponent fiber `{(m, b, e) | IsFirstOwner m d ∧ b^e ∣ m}` (`Native Prime Gen` §11). -/
-open Classical in
-noncomputable def ownerExponentFiberFinset (N d : ℕ) : Finset (ℕ × ℕ × ℕ) :=
+def ownerExponentFiberFinset (N d : ℕ) : Finset (ℕ × ℕ × ℕ) :=
   (Finset.Icc 2 N ×ˢ (Finset.Icc 2 N ×ˢ Finset.Icc 1 N)).filter
     (fun mbe => PvenDomains.IsFirstOwner mbe.1 d ∧ (mbe.2.1 ^ mbe.2.2) ∣ mbe.1)
 
 /-- Computable prime divisor support `{p ∈ [2, n] | detectionZeroSupport p = ∅ ∧ p ∣ n}` (`C04` prime-free V4 detector). -/
 def primeDivisorSupport (n : ℕ) : Finset ℕ :=
-  (Finset.Icc 2 n).filter (fun p => (PvenDomains.detectionZeroSupport p).isEmpty && (n % p == 0))
+  (Finset.Icc 2 n).filter (fun p => (PvenDomains.detectionZeroSupport p == ∅) && (n % p == 0))
 
 /-- **`OmegaProcession` (`#7` in 5UP Registry) & Canonical Factor-State `(Ω, ω, Δ, τ, λ)` (`2026-10-05` §2 & §7):** -/
 def bigOmega (n : ℕ) : ℕ :=
@@ -99,8 +95,8 @@ def omegaProcessionChart (n : ℕ) : ℕ × ℕ × ℕ :=
 theorem mem_primeDivisorSupport_iff {n p : ℕ} (hn : 1 ≤ n) :
     p ∈ primeDivisorSupport n ↔ Nat.Prime p ∧ p ∣ n := by
   unfold primeDivisorSupport
-  simp only [Finset.mem_filter, Finset.mem_Icc, Bool.and_eq_true, Finset.isEmpty_iff_eq_empty,
-    beq_iff_eq, ← Nat.dvd_iff_mod_eq_zero]
+  simp only [Finset.mem_filter, Finset.mem_Icc, Bool.and_eq_true, beq_iff_eq,
+    ← Nat.dvd_iff_mod_eq_zero]
   constructor
   · rintro ⟨⟨hp2, _⟩, hemp, hdvd⟩
     exact ⟨(PvenDomains.c04_prime_iff_unit_terminal hp2).1.mpr hemp, hdvd⟩
@@ -120,8 +116,7 @@ private theorem eDepthAux_spec {p fuel m : ℕ} (hp : 2 ≤ p) (hm : 1 ≤ m) (h
   | succ fuel ih =>
     unfold eDepthAux
     by_cases hdiv : m % p = 0
-    · have hcond : 2 ≤ p ∧ 1 ≤ m ∧ m % p = 0 := ⟨hp, hm, hdiv⟩
-      rw [if_pos hcond]
+    · simp only [hp, hm, hdiv, and_self, ↓reduceIte]
       have hdvd : p ∣ m := Nat.dvd_of_mod_eq_zero hdiv
       have hmul : p * (m / p) = m := Nat.mul_div_cancel' hdvd
       have hq1 : 1 ≤ m / p := by
@@ -129,22 +124,22 @@ private theorem eDepthAux_spec {p fuel m : ℕ} (hp : 2 ≤ p) (hm : 1 ≤ m) (h
         have hq_eq : m / p = 0 := Nat.eq_zero_of_not_pos hq0
         rw [hq_eq, mul_zero] at hmul
         linarith
-      have hq_lt : m / p < m := by
+      have hq_fuel : m / p ≤ fuel := by
         have h2q : 2 * (m / p) ≤ p * (m / p) := Nat.mul_le_mul_right (m / p) hp
         linarith
-      obtain ⟨hd1, hd2⟩ := ih hq1 (Nat.le_of_lt_succ (lt_of_lt_of_le hq_lt hfuel))
-      have hp_pos : 0 < p := by linarith
+      obtain ⟨hd1, hd2⟩ := ih hq1 hq_fuel
+      have hp_ne0 : p ≠ 0 := by linarith
       refine ⟨?_, ?_⟩
       · rw [Nat.add_comm 1 _, pow_succ']
-        rw [← hmul]
+        conv_rhs => rw [← hmul]
         exact mul_dvd_mul_left p hd1
       · intro hbad
         have hpow : p ^ (1 + eDepthAux p fuel (m / p) + 1) =
             p * p ^ (eDepthAux p fuel (m / p) + 1) := by ring
-        rw [hpow, ← hmul] at hbad
-        exact hd2 ((mul_dvd_mul_iff_left hp_pos).mp hbad)
-    · have hcond : ¬ (2 ≤ p ∧ 1 ≤ m ∧ m % p = 0) := fun h => hdiv h.2.2
-      rw [if_neg hcond]
+        rw [hpow] at hbad
+        conv_rhs at hbad => rw [← hmul]
+        exact hd2 ((mul_dvd_mul_iff_left hp_ne0).mp hbad)
+    · simp only [hdiv, and_false, ↓reduceIte]
       refine ⟨by simp, ?_⟩
       simp only [zero_add, pow_one]
       exact fun hdvd => hdiv (Nat.mod_eq_zero_of_dvd hdvd)
@@ -174,27 +169,32 @@ theorem eDepthExec_mul {x y p : ℕ} (hx : 1 ≤ x) (hy : 1 ≤ y) (hp : Nat.Pri
   · rw [pow_add]
     exact mul_dvd_mul hdx hdy
   · intro hbad
-    obtain ⟨ux, rfl⟩ := hdx
-    obtain ⟨uy, rfl⟩ := hdy
+    obtain ⟨ux, hux⟩ := hdx
+    obtain ⟨uy, huy⟩ := hdy
     have hux_ndvd : ¬ (p ∣ ux) := by
       intro hpu
       apply hnx
       rw [pow_succ]
+      conv_rhs => rw [hux]
       exact mul_dvd_mul_left (p ^ eDepthExec x p) hpu
     have huy_ndvd : ¬ (p ∣ uy) := by
       intro hpu
       apply hny
       rw [pow_succ]
+      conv_rhs => rw [huy]
       exact mul_dvd_mul_left (p ^ eDepthExec y p) hpu
     have hprod_eq :
-        p ^ eDepthExec x p * ux * (p ^ eDepthExec y p * uy) =
-          p ^ (eDepthExec x p + eDepthExec y p) * (ux * uy) := by ring
+        x * y = p ^ (eDepthExec x p + eDepthExec y p) * (ux * uy) := by
+      conv_lhs => rw [hux, huy]
+      ring
     have hpow_eq :
         p ^ (eDepthExec x p + eDepthExec y p + 1) =
           p ^ (eDepthExec x p + eDepthExec y p) * p := by ring
-    rw [hprod_eq, hpow_eq] at hbad
-    have hpos : 0 < p ^ (eDepthExec x p + eDepthExec y p) := pow_pos hp.pos _
-    have hp_dvd_prod : p ∣ ux * uy := (mul_dvd_mul_iff_left hpos).mp hbad
+    rw [hpow_eq] at hbad
+    conv_rhs at hbad => rw [hprod_eq]
+    have hne0 : p ^ (eDepthExec x p + eDepthExec y p) ≠ 0 :=
+      Nat.ne_of_gt (pow_pos hp.pos _)
+    have hp_dvd_prod : p ∣ ux * uy := (mul_dvd_mul_iff_left hne0).mp hbad
     rcases hp.dvd_mul.mp hp_dvd_prod with h1 | h2
     · exact hux_ndvd h1
     · exact huy_ndvd h2
@@ -232,7 +232,13 @@ theorem repeatIndexDelta_eq_zero_iff_all_exp_one {n : ℕ} (hn : 1 ≤ n) :
   rw [t5_repeatIndexDelta_eq_sum_pred_eDepth hn, Finset.sum_eq_zero_iff]
   refine forall₂_congr fun p hp => ?_
   have hpos := eDepthExec_pos_of_mem_support hn hp
-  constructor <;> intro h <;> linarith
+  constructor
+  · intro h
+    have hsub := Nat.sub_add_cancel hpos
+    linarith
+  · intro h
+    rw [h]
+    norm_num
 
 private theorem primeDivisorSupport_eq_two_three {n : ℕ}
     (hn : 1 ≤ n) (h2 : 2 ∣ n) (h3 : 3 ∣ n)
@@ -249,14 +255,7 @@ private theorem primeDivisorSupport_eq_two_three {n : ℕ}
     · exact ⟨by norm_num, h3⟩
 
 private theorem sort_two_three : ({2, 3} : Finset ℕ).sort (· ≤ ·) = [2, 3] := by
-  apply List.eq_of_perm_of_sorted
-  · rw [← Multiset.coe_eq_coe]
-    have hnodup : ({2, 3} : Finset ℕ).val = ↑([2, 3] : List ℕ) := by
-      have hne : (2 : ℕ) ≠ 3 := by norm_num
-      simp [Finset.insert_val_of_notMem, hne]
-    exact (Finset.sort_eq (· ≤ ·) {2, 3}).trans hnodup
-  · exact Finset.sort_sorted (· ≤ ·) {2, 3}
-  · simp
+  rw [Finset.sort_insert (· ≤ ·) (by simp) (by norm_num), Finset.sort_singleton]
 
 theorem exponentPartitionLambda_separates_36_and_24 :
     bigOmega 36 = 4 ∧ smallOmega 36 = 2 ∧ exponentPartitionLambda 36 = [2, 2] ∧
@@ -319,28 +318,26 @@ private theorem eMaxAux_spec {x fuel m : ℕ} (hx : 2 ≤ x) (hm : 1 ≤ m) (hfu
   | succ fuel ih =>
     unfold eMaxAux
     by_cases hxm : x ≤ m
-    · rw [if_pos ⟨hx, hxm⟩]
+    · simp only [hx, hxm, and_self, ↓reduceIte]
       have hdm : x * (m / x) + m % x = m := Nat.div_add_mod m x
-      have hrem : m % x < x := Nat.mod_lt m (by linarith)
+      have hrem_le : m % x + 1 ≤ x := Nat.succ_le_of_lt (Nat.mod_lt m (by linarith))
       have hq1 : 1 ≤ m / x := Nat.div_pos hxm (by linarith)
-      have hq_lt : m / x < m := by
+      have hxm_div_le : x * (m / x) ≤ m := Nat.mul_div_le m x
+      have hq_fuel : m / x ≤ fuel := by
         have h2q : 2 * (m / x) ≤ x * (m / x) := Nat.mul_le_mul_right (m / x) hx
         linarith
-      obtain ⟨hlo, hhi⟩ := ih hq1 (Nat.le_of_lt_succ (lt_of_lt_of_le hq_lt hfuel))
+      obtain ⟨hlo, hhi⟩ := ih hq1 hq_fuel
       have hp1 : x ^ (1 + eMaxAux x fuel (m / x)) = x * x ^ eMaxAux x fuel (m / x) := by ring
       have hp2 : x ^ (1 + eMaxAux x fuel (m / x) + 1) =
           x * x ^ (eMaxAux x fuel (m / x) + 1) := by ring
       rw [hp1, hp2]
       constructor
-      · have hmul_le : x * x ^ eMaxAux x fuel (m / x) ≤ x * (m / x) :=
-          Nat.mul_le_mul_left x hlo
-        linarith
+      · exact (Nat.mul_le_mul_left x hlo).trans hxm_div_le
       · have hq_le : m / x + 1 ≤ x ^ (eMaxAux x fuel (m / x) + 1) := Nat.succ_le_of_lt hhi
         have hmul_le : x * (m / x + 1) ≤ x * x ^ (eMaxAux x fuel (m / x) + 1) :=
           Nat.mul_le_mul_left x hq_le
-        linarith
-    · rw [if_neg (fun h => hxm h.2)]
-      simp only [pow_zero, zero_add, pow_one]
+        exact Nat.lt_of_succ_le (by linarith)
+    · simp only [hxm, and_false, ↓reduceIte, pow_zero, zero_add, pow_one]
       exact ⟨hm, Nat.lt_of_not_ge hxm⟩
 
 private theorem eDepthExec_pow {x j p : ℕ} (hx : 1 ≤ x) (hp : Nat.Prime p) :
@@ -352,23 +349,24 @@ private theorem eDepthExec_pow {x j p : ℕ} (hx : 1 ≤ x) (hp : Nat.Prime p) :
       simp only [zero_add, pow_one]
       exact hp.not_dvd_one)
   | succ j ih =>
-    rw [pow_succ', eDepthExec_mul hx (pow_pos hx j) hp, ih]
+    rw [pow_succ', eDepthExec_mul hx (Nat.one_le_pow j x hx) hp, ih]
     ring
 
 private theorem prod_primePower_eq_self :
     ∀ m : ℕ, 1 ≤ m → ∏ p ∈ primeDivisorSupport m, p ^ eDepthExec m p = m := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro hm1
     rcases eq_or_lt_of_le hm1 with rfl | hm_gt1
     · have hemp : primeDivisorSupport 1 = ∅ := by
         ext p
         rw [mem_primeDivisorSupport_iff le_rfl]
-        simp [Nat.Prime.not_dvd_one]
+        simp only [Finset.notMem_empty, iff_false, not_and]
+        intro hp hdvd
+        exact absurd hdvd hp.not_dvd_one
       rw [hemp, Finset.prod_empty]
-    · have hm2 : 2 ≤ m := hm_gt1
-      set p := m.minFac
+    · set p := m.minFac
       have hp : Nat.Prime p := Nat.minFac_prime (by linarith)
       obtain ⟨hpe_dvd, hpe_not⟩ := eDepthExec_spec hm1 hp.two_le
       set u := m / p ^ eDepthExec m p
@@ -376,20 +374,23 @@ private theorem prod_primePower_eq_self :
       have hp_mem : p ∈ primeDivisorSupport m :=
         (mem_primeDivisorSupport_iff hm1).mpr ⟨hp, Nat.minFac_dvd m⟩
       have he_pos : 1 ≤ eDepthExec m p := eDepthExec_pos_of_mem_support hm1 hp_mem
-      have hpe_gt1 : 1 < p ^ eDepthExec m p := by
+      have hpe_ge2 : 2 ≤ p ^ eDepthExec m p := by
         calc
-          1 < p ^ 1 := by simp [hp.one_lt]
+          2 ≤ p ^ 1 := by simp [hp.two_le]
           _ ≤ p ^ eDepthExec m p := Nat.pow_le_pow_right hp.pos he_pos
       have hu1 : 1 ≤ u := by
         by_contra hu0
         have hu_eq : u = 0 := Nat.eq_zero_of_not_pos hu0
         rw [hu_eq, mul_zero] at hmul
         linarith
-      have hu_lt : u < m := by nlinarith
+      have hu_lt : u < m := by
+        have h2u : 2 * u ≤ p ^ eDepthExec m p * u := Nat.mul_le_mul_right u hpe_ge2
+        exact Nat.lt_of_succ_le (by linarith)
       have hp_not_dvd_u : ¬ (p ∣ u) := by
         intro hpu
         apply hpe_not
-        rw [pow_succ, ← hmul]
+        rw [pow_succ]
+        conv_rhs => rw [← hmul]
         exact mul_dvd_mul_left (p ^ eDepthExec m p) hpu
       have hsupp_eq : primeDivisorSupport m = insert p (primeDivisorSupport u) := by
         ext q
@@ -426,7 +427,9 @@ private theorem prod_primePower_eq_self :
             simp only [zero_add, pow_one]
             exact fun hqp_dvd => hqp ((Nat.prime_dvd_prime_iff_eq hq hp).mp hqp_dvd)
           rw [he0, mul_zero]
-        rw [← hmul, eDepthExec_mul (pow_pos hp.pos _) hu1 hq, he_pow_q, zero_add]
+        have heq_m : eDepthExec m q = eDepthExec (p ^ eDepthExec m p * u) q :=
+          congrArg (fun z => eDepthExec z q) hmul.symm
+        rw [heq_m, eDepthExec_mul (Nat.one_le_pow _ p hp.pos) hu1 hq, he_pow_q, zero_add]
       rw [hprod_congr, ih u hu_lt hu1, hmul]
 
 /-- **`PEX1`–`PEX8` Six-Field Reconstruction, Depth vs. Height Bracket, Composite-Base Valuation Minimum & Owner-Exponent Fiber Laws:** -/
@@ -459,30 +462,31 @@ theorem pex_sixField_reconstruct_compositeBase_and_ownerExpFiber
   have hsq_dvd : N % x = 0 ∧ (N / x) % x = 0 ↔ x ^ 2 ∣ N := by
     constructor
     · rintro ⟨hr0, her0⟩
-      refine ⟨(N / x) / x, ?_⟩
-      linarith
+      have hrec0 := hrec
+      rw [hr0, her0, mul_zero, add_zero, add_zero] at hrec0
+      exact ⟨(N / x) / x, hrec0.symm⟩
     · rintro ⟨q, hNq⟩
-      have hr_lt : N % x < x := Nat.mod_lt N hx_pos
-      have her_lt : (N / x) % x < x := Nat.mod_lt (N / x) hx_pos
-      have hlow_lt : x * ((N / x) % x) + N % x < x ^ 2 := by
-        have her_le : (N / x) % x + 1 ≤ x := Nat.succ_le_of_lt her_lt
-        have hmul_le : x * ((N / x) % x + 1) ≤ x * x := Nat.mul_le_mul_left x her_le
-        nlinarith
+      have hr_le : N % x + 1 ≤ x := Nat.succ_le_of_lt (Nat.mod_lt N hx_pos)
+      have her_le : (N / x) % x + 1 ≤ x := Nat.succ_le_of_lt (Nat.mod_lt (N / x) hx_pos)
+      have hmul_le : x * ((N / x) % x + 1) ≤ x * x := Nat.mul_le_mul_left x her_le
+      have hlow_lt : x * ((N / x) % x) + N % x < x ^ 2 :=
+        Nat.lt_of_succ_le (by nlinarith)
       have hmod_sq : (x ^ 2 * ((N / x) / x) + (x * ((N / x) % x) + N % x)) % (x ^ 2) = 0 := by
         have heq : x ^ 2 * ((N / x) / x) + (x * ((N / x) % x) + N % x) = x ^ 2 * q := by linarith
         rw [heq, Nat.mul_mod_right]
       rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hlow_lt] at hmod_sq
-      exact ⟨by nlinarith, by nlinarith⟩
+      obtain ⟨hmul0, hr0⟩ := Nat.add_eq_zero_iff.mp hmod_sq
+      have her0 : (N / x) % x = 0 :=
+        (mul_eq_zero.mp hmul0).resolve_left (Nat.ne_of_gt hx_pos)
+      exact ⟨hr0, her0⟩
   have hed_opt : eDepthOpt N x = some (eDepthExec N x) := by
     unfold eDepthOpt
-    rw [if_neg]
-    simp only [Bool.or_eq_true, beq_iff_eq]
-    rintro (rfl | hlt) <;> linarith
+    simp only [Bool.or_eq_true, beq_iff_eq, ite_eq_right_iff, reduceCtorEq, imp_false, not_or]
+    exact ⟨by linarith, fun h => (Nat.not_le_of_gt (by simpa using h)) hx2⟩
   have hem_opt : eMaxOpt N x = some (eMaxExec N x) := by
     unfold eMaxOpt
-    rw [if_neg]
-    simp only [Bool.or_eq_true, beq_iff_eq]
-    rintro (rfl | hlt) <;> linarith
+    simp only [Bool.or_eq_true, beq_iff_eq, ite_eq_right_iff, reduceCtorEq, imp_false, not_or]
+    exact ⟨by linarith, fun h => (Nat.not_le_of_gt (by simpa using h)) hx2⟩
   have hed_le_N : x ^ eDepthExec N x ≤ N :=
     Nat.le_of_dvd hN1 (eDepthExec_spec hN1 hx2).1
   obtain ⟨hem_lo, hem_hi⟩ := eMaxAux_spec hx2 hN1 le_rfl
@@ -491,7 +495,7 @@ theorem pex_sixField_reconstruct_compositeBase_and_ownerExpFiber
     have hle : eMaxExec N x + 1 ≤ eDepthExec N x := Nat.succ_le_of_lt (Nat.lt_of_not_ge hgt)
     have hpow : x ^ (eMaxExec N x + 1) ≤ x ^ eDepthExec N x :=
       Nat.pow_le_pow_right hx_pos hle
-    linarith
+    exact (Nat.not_lt_of_ge (hpow.trans hed_le_N)) hem_hi
   have hcomp_val :
       ∀ j : ℕ, x ^ j ∣ N ↔ ∀ p ∈ primeDivisorSupport x, j * eDepthExec x p ≤ eDepthExec N p := by
     intro j
@@ -504,25 +508,29 @@ theorem pex_sixField_reconstruct_compositeBase_and_ownerExpFiber
         have hk_eq : k = 0 := Nat.eq_zero_of_not_pos hk0
         rw [hk_eq, mul_zero] at hNk
         linarith
-      rw [hNk, eDepthExec_mul (pow_pos hx1 j) hk1 hp, eDepthExec_pow hx1 hp]
+      rw [hNk, eDepthExec_mul (Nat.one_le_pow j x hx1) hk1 hp, eDepthExec_pow hx1 hp]
       exact Nat.le_add_right _ _
     · intro hall
       rcases eq_or_lt_of_le (Nat.zero_le j) with rfl | hj_pos
-      · simp
-      · have hsub : primeDivisorSupport x ⊆ primeDivisorSupport N := by
+      · rw [pow_zero]
+        exact one_dvd N
+      · have hj1_le : 1 ≤ j := Nat.succ_le_of_lt hj_pos
+        have hsub : primeDivisorSupport x ⊆ primeDivisorSupport N := by
           intro p hp_mem
           obtain ⟨hp, _⟩ := (mem_primeDivisorSupport_iff hx1).mp hp_mem
           have h1 : 1 ≤ eDepthExec x p := eDepthExec_pos_of_mem_support hx1 hp_mem
-          have hj1 : 1 ≤ j * eDepthExec x p := by nlinarith
+          have hj1 : 1 ≤ j * eDepthExec x p := Nat.mul_pos hj1_le h1
           have heN_pos : 1 ≤ eDepthExec N p := hj1.trans (hall p hp_mem)
           have hp_dvd_N : p ∣ N :=
-            dvd_trans (pow_dvd_pow p heN_pos) (eDepthExec_spec hN1 hp.two_le).1
+            dvd_trans (dvd_pow_self p (Nat.ne_of_gt heN_pos))
+              (eDepthExec_spec hN1 hp.two_le).1
           exact (mem_primeDivisorSupport_iff hN1).mpr ⟨hp, hp_dvd_N⟩
         have hxj : x ^ j = ∏ p ∈ primeDivisorSupport x, p ^ (j * eDepthExec x p) := by
           calc
             x ^ j = (∏ p ∈ primeDivisorSupport x, p ^ eDepthExec x p) ^ j := by
               rw [prod_primePower_eq_self x hx1]
-            _ = ∏ p ∈ primeDivisorSupport x, (p ^ eDepthExec x p) ^ j := Finset.prod_pow _ j _
+            _ = ∏ p ∈ primeDivisorSupport x, (p ^ eDepthExec x p) ^ j :=
+              (Finset.prod_pow _ j _).symm
             _ = ∏ p ∈ primeDivisorSupport x, p ^ (j * eDepthExec x p) := by
               refine Finset.prod_congr rfl fun p _ => ?_
               rw [← pow_mul, mul_comm]
@@ -541,9 +549,9 @@ theorem pex_sixField_reconstruct_compositeBase_and_ownerExpFiber
     refine Finset.card_le_card_of_injOn (fun m => (m, m, 1)) ?_ ?_
     · intro m hm
       unfold PvenDomains.firstOwnerLayerFinset at hm
-      simp only [Finset.mem_filter, Finset.mem_Icc] at hm
+      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc] at hm
       unfold ownerExponentFiberFinset
-      simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, pow_one]
+      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, pow_one]
       exact ⟨⟨hm.1, hm.1, ⟨le_rfl, by linarith⟩⟩, hm.2, dvd_refl m⟩
     · intro a _ b _ hab
       exact congrArg Prod.fst hab

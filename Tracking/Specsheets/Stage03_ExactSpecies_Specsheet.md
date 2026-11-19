@@ -3,18 +3,18 @@
 - **Folder:** [ExactSpecies/](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies) (`4` in `PrimeEX/`, `7` root, `2` in `Catalan/`)
 - **Stage Role (All Six Exact Species Formula Families & Explicit Cross-Correlations):**
   Stage 3 does **not** merely assign enum tags to integers — it formalizes the **complete algebraic generating-function, combinatorial, cardinal-position, and gap-transition formula sets** across all iterations of the research notes and proves their **exact cross-correlations**:
-  1. **Formula Set I — Iteration 1 (`ExactExtract.md` / [ExactSpecies_canonicalDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder) & [ExactSpeciesGlobalFactorization.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/ExactSpeciesGlobalFactorization.lean)):**
+  1. **Formula Set I — Iteration 1 (`ExactExtract.md` / [ExactSpecies_Equations.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/ExactSpecies_Equations.md) & [ExactSpeciesGlobalFactorization.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/ExactSpeciesGlobalFactorization.lean)):**
      - Prime-local 7-state formulas (`1`, `P-A = z_p`, `SQ-A = z_p^2`, `SQ-B = z_p^4/(1-z_p^2)`, `C-A = z_p^3`, `SQ-A/C-A = z_p^5`, `SQ-B/C-A = z_p^7/(1-z_p^2)`), local factorization $1 + P_p + Q_p + C_p = (1 + P_p)(1 + Q_p) = (1 - z_p)^{-1}$,
      - Subset Euler products $H_T = \prod_{p \in S}(1 + \sum_{t \in T} t_p)$, all **13 canonical global species formulas** (`D_PA`, `D_PB`, `D_SQA`, `D_SQB`, `D_SQSQ`, `D_CA`, `D_SQACA`, `D_SQBCA`, `D_CC`, `D_PSQ`, `D_PC`, `D_SQC`, `D_PSQC`), overlapping semiprime comparison $D_{\mathrm{SP}} = D_{\mathrm{PP}} + D_{\mathrm{SQA}}$, 6-marker Euler generator $\mathcal{D}_6(\mathbf{u})$, and the **Master 14-Term Partition & `H_P * H_Q` Decoupling Theorem**.
   2. **Formula Set II — Iteration 2 ([5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md) & [SpecSheet 3.0](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Native_Omega_SpecSheet_3_0_IndexedRSC_DecomposerCrosswalk_2026-11-05.md)):**
      - Advanced Indexed RSC $\mathcal{I}(n) = \mathrm{P}_k / \mathrm{SQ}_j / \mathrm{C}_\ell \, [s]; B$ (`j_0 = j - s`, `c_0 = ℓ - s`), refining `P-A`/`P-B` into **exact prime-count layers `P-1, P-2, P-3, ..., P-k`** (`PureP(k)` for $S = C = 1$ and mixed `PDepth(k)`),
      - Elementary symmetric `PureP(k)` formula $D_{\mathrm{PureP}(k)} = [u^k]\prod(1 + u z_p)$ + Newton–Girard formulas for `P-2`, `P-3`,
      - **5-Marker Master Indexed RSC Euler Generator** $\mathcal{D}_{\mathrm{RSC}}(u, v, w, h, a)$, multinomial + stars-and-bars source-assignment count $\frac{N!}{(N-t)! k! (j-s)! (\ell-s)! s!} \binom{B-1}{j-1}$, minimal primorial births (`p_k#`, `(p_j#)^2`, `(p_ℓ#)^3`, `(p_s#)^5`), and one-step LPF cofactor transition laws (`e ↦ e - 1`).
-  3. **Formula Set III — Physical Cardinal Position & Marked Power-Series Formulas (`ExactExtract.md` Part 2 & [PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) §§4, 12):**
+  3. **Formula Set III — Physical Cardinal Position & Marked Power-Series Formulas (`ExactExtract.md` Part 2 & [5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §§4, 12):**
      - 5-marker cardinal position generator $\Phi_I(x; u, v, w, h, a) = \sum_{n \in I} x^n M(n)$, 6-marker Catalan integer-indexed series $\mathcal{F}_I(x; \mathbf{u})$, individual species cardinal series $F_{\mathcal{S}, I}(x)$, marker derivative $\partial_{u_P}\mathcal{F}_I|_{\mathbf{1}}$, and GPF-shell position recurrence $\Phi_{q, U}(x) = \Phi_{p, U}(x) + \sum_{q^e \le U} \eta_{q, e} \Phi_{p, \lfloor U/q^e \rfloor}(x^{q^e})$.
-  4. **Formula Set IV — Pseudo-Exact Species Generating Functions (`PseudoExactSpeciesDefinitions.leanholder` §§3, 10):**
+  4. **Formula Set IV — Pseudo-Exact Species Generating Functions ([5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §§3, 10):**
      - Model A ($\rho_A = k + B + 2\ell$) Euler generator $\widetilde{\mathcal{D}}_A(r) = \prod_p \frac{1 + r z_p}{1 - r z_p^2}$, Model B ($\rho_B = k + \ell + [B + \ell > 0]$) Euler generator $\widetilde{\mathcal{D}}_B(r) = E(r)(1 + r(Z_2 - 1))$, rank-marked $\Phi_{A,I}(x;r), \Phi_{B,I}(x;r)$, and closed whole-square gap rational functions ($\frac{y^5}{1-y^2}$ on $\mathbb{N}$; $\frac{y^{16}}{1-y^8}, \frac{z^{15}}{1-z^8}, \frac{w^7}{1-w^4}$ on odds).
-  5. **Formula Set V — `ExactGapSignature`, Consecutive Selector, Interior-Species & Directed Transition Formulas (`PseudoExactSpeciesDefinitions.leanholder` §§5–9, 11–12):**
+  5. **Formula Set V — `ExactGapSignature`, Consecutive Selector, Interior-Species & Directed Transition Formulas ([5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §§5–9, 11–12):**
      - $\mathcal{G}_{F,I}(y) = y \mathcal{H}_{F,I}(y) = y^\lambda \mathcal{V}_{F,I}(y^\lambda)$, start-marked $\mathcal{O}_{F,I}(x, y)$, universal one-hot consecutive-member selector $\sum_{i<j} f_i f_j \prod(1 - f_m) y^{\lambda(j-i)}$, prime-gap interior species-composition generator $\mathcal{K}_I(y; \mathbf{u})$, directed transition $\mathcal{T}_{F \to G, I}(y)$, fixed-source step $\Delta_i = B_0(q_{i+1}^e - q_i^e)$, strike-coalescence update, and Burau quadratic energy $\mathcal{E} = \mathcal{G}''(1) + \mathcal{G}'(1)$.
   6. **Formula Set VI — Prime-Step Catalan Euler Recurrence, $\Omega$-Depth Series $\mathcal{E}_q(t)$ & Anchor Sign Laws (`ExactExtract.md` Parts 2 & 4):**
      - $\mathcal{E}_q(t) = \prod_{3 \le p \le q} (1 - \chi_4(p) t / p^2)^{-1} = \sum_k a_k(q) t^k$, next-prime increment $\Delta_{q'}(\mathbf{u}) = \mathcal{D}_q(\mathbf{u})(L_{q'}(\mathbf{u}) - 1)$, factorial-offset LPF polynomial $\mathcal{A}_{B, L, r}(x; \mathbf{u})$, and Factorial vs. Primorial $\chi_4$ sign inversion ($\chi_4(m! + s) = \chi_4(s)$ vs. $\chi_4(P_n\# + s) = -\chi_4(s)$).
@@ -64,7 +64,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#021` — `ExactSpecies.PrimeEX.PrimeExDefinitions`
-- **Stub:** [PrimeExDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/PrimeExDefinitions.leanholder)
+- **Live Module:** [PrimeExDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/PrimeExDefinitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [CanonicalRS2C3.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/CanonicalRS2C3.lean), [Step185_NativeOmegaV3IndexedRSCDecomposerAndOMCCrosswalk_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step185_NativeOmegaV3IndexedRSCDecomposerAndOMCCrosswalk_v1.lean), [TrackF_EX_BoundedDepthCoordinates.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackF/Bounded_Depth_and_Coordinates/TrackF_EX_BoundedDepthCoordinates.lean) (`PrimeEXSpecies9` precursor, `visibleDepth`, Legendre `v_p(n!)`), [PEX6_ModularSignatureBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/PrimeEX/Core/PEX6_ModularSignatureBridge.lean) (complete QR `N^2`, `N^3` & TDM cycle carry), and [5UP_ExactSpecies_Flicker_RSC_Formulations_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Flicker_RSC_Formulations_2026-11-09_v1.md) §§6 (`F14`–`F17`).
 - **Exact Module Header:**
@@ -213,7 +213,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#022` — `ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers`
-- **Stub:** [ExSquareExCubeAbsorbers.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/ExSquareExCubeAbsorbers.leanholder)
+- **Live Module:** [ExSquareExCubeAbsorbers.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/ExSquareExCubeAbsorbers.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [ExactSpeciesGlobalFactorization.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/ExactSpeciesGlobalFactorization.lean) §1 (`local_seven_species_factorization`, `local_square_split_cleared`, `local_cube_split_cleared`, Tier-1 `0`-`omega`!) + `SpecSheet 3.0` §2.1 & `PrimeEX` §7 (**Reversible Square-Root Bridge `R * S^2 * C^3 = U^2 * D` $\leftrightarrow$ `C = gcd(U, D), R = D / C, S = U / C`**).
 - **Exact Module Header:**
@@ -287,7 +287,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#023` — `ExactSpecies.PrimeEX.DehydratingPrimeEx`
-- **Stub:** [DehydratingPrimeEx.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/DehydratingPrimeEx.leanholder)
+- **Live Module:** [DehydratingPrimeEx.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/DehydratingPrimeEx.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** `ExactExtract.md` Part 3 (`Spec(N)` sorted subscript convention, `SQ/C-AA` same-source vs. `SQ/C-AB` distinct-source normalization eliminating alternate construction histories like $7^4 \cdot 7^3 = 7^2 \cdot 7^2 \cdot 7^3 = 7^7$) + `SpecSheet 3.0` §1 (`LPF ExactSignature` vs. `GPF ExactSignature`).
 - **Exact Module Header:**
@@ -357,7 +357,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#024` — `ExactSpecies.PrimeEX.RehydratingPrimeEx`
-- **Stub:** [RehydratingPrimeEx.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/RehydratingPrimeEx.leanholder)
+- **Live Module:** [RehydratingPrimeEx.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEX/RehydratingPrimeEx.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** `5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md` §8 & `SpecSheet 3.0` §8 (**Universal One-Step LPF Cofactor Exponent & Role Ladder** `e ↦ e - 1` at `q = LPF(n)`) + multiplicative round-trip `R * S^2 * C^3 = n`.
 - **Exact Module Header:**
@@ -414,9 +414,9 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#025` — `ExactSpecies.PvenDefinitions`
-- **Stub:** [PvenDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PvenDefinitions.leanholder)
+- **Live Module:** [PvenDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PvenDefinitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** [Step238_SetTheoreticPVenEratosthenesAndK2ExactSpeciesClosure_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step238_SetTheoreticPVenEratosthenesAndK2ExactSpeciesClosure_v1.lean) (single-carrier P-ven decomposition $V_q = \{q\} \sqcup V_q^{\mathrm{comp}}$ & `PureP(k)` P-ven slices $V_q^{(k)}$) + `PseudoExactSpeciesDefinitions.leanholder` §12 eq. (355) (**GPF-Shell Physical Position Recurrence** $\Phi_{q, U}(x)$).
+- **Allowed Source Provenance:** [Step238_SetTheoreticPVenEratosthenesAndK2ExactSpeciesClosure_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step238_SetTheoreticPVenEratosthenesAndK2ExactSpeciesClosure_v1.lean) (single-carrier P-ven decomposition $V_q = \{q\} \sqcup V_q^{\mathrm{comp}}$ & `PureP(k)` P-ven slices $V_q^{(k)}$) + [5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §12 eq. (355) (**GPF-Shell Physical Position Recurrence** $\Phi_{q, U}(x)$).
 - **Exact Module Header:**
   ```lean
   module
@@ -452,6 +452,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
   ```
 - **Exported Theorems:**
   ```lean
+  open Classical in
   theorem disjointOwnedCompositePven_partition (N : ℕ) :
       let P_sqrt := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec N)).filter Nat.Prime
       (Finset.Icc 2 N) \ (P_sqrt.biUnion (disjointOwnedCompositePven N)) =
@@ -469,9 +470,9 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#026` — `ExactSpecies.RSC_canonicalDefinitions`
-- **Stub:** [RSC_canonicalDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/RSC_canonicalDefinitions.leanholder)
+- **Live Module:** [RSC_canonicalDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/RSC_canonicalDefinitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** **Formula Set II — Advanced Indexed RSC (`P-1, P-2, P-3, ..., P-k / SQ-j / C-ℓ [s]; B`)** from [5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md), [SpecSheet 3.0](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Native_Omega_SpecSheet_3_0_IndexedRSC_DecomposerCrosswalk_2026-11-05.md), [PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) §2 eqs. (63)–(78), and [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf).
+- **Allowed Source Provenance:** **Formula Set II — Advanced Indexed RSC (`P-1, P-2, P-3, ..., P-k / SQ-j / C-ℓ [s]; B`)** from [5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md), [SpecSheet 3.0](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Native_Omega_SpecSheet_3_0_IndexedRSC_DecomposerCrosswalk_2026-11-05.md), [5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §2 eqs. (63)–(78), and [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf).
 - **Exact Module Header:**
   ```lean
   module
@@ -497,6 +498,17 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
     K_odd : ℕ
     h_eq : R * (S ^ 2) * (C ^ 3) = n
     h_cop_eq : R * (S0 ^ 2) * K_odd = n
+    hR_sqf : Squarefree R
+    hC_sqf : Squarefree C
+    hR_SC_cop : Nat.Coprime R (S * C)
+    h_cop_R_S0 : Nat.Coprime R S0
+    h_cop_R_K : Nat.Coprime R K_odd
+    h_cop_S0_K : Nat.Coprime S0 K_odd
+    hK_odd_exp : ∀ p : ℕ, Nat.Prime p → p ∣ K_odd →
+      3 ≤ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec K_odd p ∧
+      Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec K_odd p % 2 = 1
+
+  def canonicalRSCOf {n : ℕ} (hn : 1 ≤ n) : CanonicalRSC n
 
   /-- **Authoritative Indexed RSC Record `P-k / SQ-j / C-ℓ [shared=s]; B` (`5UP_ExactSpecies_Indexed_RSC` §2):**
       - `k` (`ω(R)`): count of exponent-1 `P` sources (`PDepth(k)`),
@@ -542,9 +554,19 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 
   /-- **5-Marker Master Indexed RSC Euler Factor & Product (`PseudoExactSpeciesDefinitions` §2 eq. 70):**
       `L_{RSC, p}(u, v, w, h, a) = 1 + u z_p + v (∑_{b=1}^{B_max} a^b z_p^{2b}) + w z_p^3 + v w h (∑_{b=1}^{B_max} a^b z_p^{2b+3})`
-      in `MvPolynomial (Fin 5) R`, whose `[u^k v^j w^ℓ h^s a^B]` coefficient is `D_{(k,j,ℓ,s;B)}`. -/
+      in `MvPolynomial (Fin 5) R` (`0=u, 1=v, 2=w, 3=h, 4=a`), whose `[u^k v^j w^ℓ h^s a^B]` coefficient is `D_{(k,j,ℓ,s;B)}`. -/
   noncomputable def masterIndexedRSCEulerProduct {R : Type*} [CommRing R]
-      (S : Finset ℕ) (z : ℕ → R) (B_max : ℕ) : MvPolynomial (Fin 5) R
+      (S : Finset ℕ) (z : ℕ → R) (B_max : ℕ) : MvPolynomial (Fin 5) R :=
+    ∏ p ∈ S,
+      (1 +
+        MvPolynomial.C (z p) * MvPolynomial.X 0 +
+        MvPolynomial.X 1 *
+          (∑ b ∈ Finset.Icc 1 B_max,
+            MvPolynomial.C ((z p) ^ (2 * b)) * (MvPolynomial.X 4) ^ b) +
+        MvPolynomial.C ((z p) ^ 3) * MvPolynomial.X 2 +
+        MvPolynomial.X 1 * MvPolynomial.X 2 * MvPolynomial.X 3 *
+          (∑ b ∈ Finset.Icc 1 B_max,
+            MvPolynomial.C ((z p) ^ (2 * b + 3)) * (MvPolynomial.X 4) ^ b))
 
   /-- **Exact Domain-Guarded Source-Assignment Multinomial + Stars-and-Bars Formula (eq. 78):**
       Guarded against `ℕ` subtraction truncation (`s ≤ j`, `s ≤ ell`, `t = k + (j - s) + ell ≤ N`, and `(j = 0 ∧ B = 0) ∨ (1 ≤ j ∧ j ≤ B)`). -/
@@ -621,11 +643,11 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#027` — `ExactSpecies.ExactSpecies_canonicalDefinitions`
-- **Stub:** [ExactSpecies_canonicalDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder) (`38,230` bytes = `ExactExtract.md`)
+- **Live Module:** [ExactSpecies_canonicalDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/ExactSpecies_canonicalDefinitions.lean) (`38,230` bytes = `ExactExtract.md`)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:**
   - **Formula Set I (`ExactExtract.md` §§2–7 & [ExactSpeciesGlobalFactorization.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/ExactSpeciesGlobalFactorization.lean)):** All 13 global species `H_T` formulas, semiprime comparison formulas, 6-marker Euler generator $\mathcal{D}_6(\mathbf{u})$, and `H_P * H_Q` global decoupling.
-  - **Formula Set III & Set V ([PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) §§4–9, 11–12 & [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf)):** 5-marker physical cardinal position polynomial $\Phi_I(x; u, v, w, h, a)$, `ExactGapSignature`, $\mathcal{G}_{F,I}, \mathcal{H}_{F,I}, \mathcal{V}_{F,I}, \mathcal{O}_{F,I}$, one-hot consecutive selector, interior species-composition $\mathcal{K}_I(y; \mathbf{u})$, directed transitions $\mathcal{T}_{F \to G, I}(y)$, fixed-source steps $\Delta_i = B_0(q_{i+1}^e - q_i^e)$, strike coalescence, and Burau quadratic gap energy $\mathcal{E} = \mathcal{G}''(1) + \mathcal{G}'(1)$.
+  - **Formula Set III & Set V ([5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §§4–9, 11–12 & [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf)):** 5-marker physical cardinal position polynomial $\Phi_I(x; u, v, w, h, a)$, `ExactGapSignature`, $\mathcal{G}_{F,I}, \mathcal{H}_{F,I}, \mathcal{V}_{F,I}, \mathcal{O}_{F,I}$, one-hot consecutive selector, interior species-composition $\mathcal{K}_I(y; \mathbf{u})$, directed transitions $\mathcal{T}_{F \to G, I}(y)$, fixed-source steps $\Delta_i = B_0(q_{i+1}^e - q_i^e)$, strike coalescence, and Burau quadratic gap energy $\mathcal{E} = \mathcal{G}''(1) + \mathcal{G}'(1)$.
 - **Exact Module Header:**
   ```lean
   module
@@ -668,24 +690,87 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
   /-- **Formula Set I (`ExactExtract.md` §§3–6): Complete 14-Term Ring-Generic Formula Bundle over `[CommRing R]`:**
       Given prime support `S` and local `(P_p, SQ_A_p, SQ_B_p, C_A_p, SQA_CA_p, SQB_CA_p)` with `Q_p = SQ_A_p + SQ_B_p`, `C_p = C_A_p + SQA_CA_p + SQB_CA_p`: -/
   structure GlobalExactSpeciesFormulaBundle (R : Type*) [CommRing R] where
-    H_P : R; H_Q : R; H_C : R; H_PQ : R; H_PC : R; H_QC : R; H_PQC : R
-    D_PA : R; D_PB : R
-    D_SQA : R; D_SQB : R; D_SQSQ : R
-    D_CA : R; D_SQACA : R; D_SQBCA : R; D_CC : R
-    D_PSQ : R; D_PC : R; D_SQC : R; D_PSQC : R
-    D_PP_distinct : R; D_SP_semiprime : R
+    H_P : R
+    H_Q : R
+    H_C : R
+    H_PQ : R
+    H_PC : R
+    H_QC : R
+    H_PQC : R
+    D_PA : R
+    D_PB : R
+    D_SQA : R
+    D_SQB : R
+    D_SQSQ : R
+    D_CA : R
+    D_SQACA : R
+    D_SQBCA : R
+    D_CC : R
+    D_PSQ : R
+    D_PC : R
+    D_SQC : R
+    D_PSQC : R
+    D_PP_distinct : R
+    D_SP_semiprime : R
 
   def mkGlobalExactSpeciesFormulas {R : Type*} [CommRing R]
       (S : Finset ℕ) (P SQ_A SQ_B C_A SQA_CA SQB_CA : ℕ → R) :
-      GlobalExactSpeciesFormulaBundle R
+      GlobalExactSpeciesFormulaBundle R :=
+    let Q : ℕ → R := fun p => SQ_A p + SQ_B p
+    let C : ℕ → R := fun p => C_A p + SQA_CA p + SQB_CA p
+    let H_P := ∏ p ∈ S, (1 + P p)
+    let H_Q := ∏ p ∈ S, (1 + Q p)
+    let H_C := ∏ p ∈ S, (1 + C p)
+    let H_PQ := ∏ p ∈ S, (1 + P p + Q p)
+    let H_PC := ∏ p ∈ S, (1 + P p + C p)
+    let H_QC := ∏ p ∈ S, (1 + Q p + C p)
+    let H_PQC := ∏ p ∈ S, (1 + P p + Q p + C p)
+    let D_PA := ∑ p ∈ S, P p
+    let D_PB := H_P - 1 - D_PA
+    let D_SQA := ∑ p ∈ S, SQ_A p
+    let D_SQB := ∑ p ∈ S, SQ_B p
+    let D_SQSQ := H_Q - 1 - (D_SQA + D_SQB)
+    let D_CA := ∑ p ∈ S, C_A p
+    let D_SQACA := ∑ p ∈ S, SQA_CA p
+    let D_SQBCA := ∑ p ∈ S, SQB_CA p
+    let D_CC := H_C - 1 - (D_CA + D_SQACA + D_SQBCA)
+    let D_PSQ := H_PQ - H_P - H_Q + 1
+    let D_PC := H_PC - H_P - H_C + 1
+    let D_SQC := H_QC - H_Q - H_C + 1
+    let D_PSQC := H_PQC - H_PQ - H_PC - H_QC + H_P + H_Q + H_C - 1
+    let D_PP_distinct := ∑ p ∈ S, ∑ q ∈ S.filter (p < ·), P p * P q
+    let D_SP_semiprime := D_PP_distinct + D_SQA
+    { H_P := H_P, H_Q := H_Q, H_C := H_C, H_PQ := H_PQ, H_PC := H_PC, H_QC := H_QC, H_PQC := H_PQC
+      D_PA := D_PA, D_PB := D_PB
+      D_SQA := D_SQA, D_SQB := D_SQB, D_SQSQ := D_SQSQ
+      D_CA := D_CA, D_SQACA := D_SQACA, D_SQBCA := D_SQBCA, D_CC := D_CC
+      D_PSQ := D_PSQ, D_PC := D_PC, D_SQC := D_SQC, D_PSQC := D_PSQC
+      D_PP_distinct := D_PP_distinct, D_SP_semiprime := D_SP_semiprime }
 
   /-- **6-Marker Master Local-Species Euler Product `D_6(u)` (`ExactExtract.md` §7):** -/
   noncomputable def sixMarkerSpeciesEulerProduct {R : Type*} [CommRing R]
-      (S : Finset ℕ) (P SQ_A SQ_B C_A SQA_CA SQB_CA : ℕ → R) : MvPolynomial (Fin 6) R
+      (S : Finset ℕ) (P SQ_A SQ_B C_A SQA_CA SQB_CA : ℕ → R) : MvPolynomial (Fin 6) R :=
+    ∏ p ∈ S,
+      (1 +
+        MvPolynomial.C (P p) * MvPolynomial.X 0 +
+        MvPolynomial.C (SQ_A p) * MvPolynomial.X 1 +
+        MvPolynomial.C (SQ_B p) * MvPolynomial.X 2 +
+        MvPolynomial.C (C_A p) * MvPolynomial.X 3 +
+        MvPolynomial.C (SQA_CA p) * MvPolynomial.X 4 +
+        MvPolynomial.C (SQB_CA p) * MvPolynomial.X 5)
 
   /-- **Formula Set III (`PseudoExactSpeciesDefinitions` §4): 5-Marker Physical Cardinal Position Generator `Φ_I(x; u,v,w,h,a)`:** -/
   noncomputable def cardinalPosition5MarkerPoly (I : Finset ℕ) :
-      Polynomial (MvPolynomial (Fin 5) ℤ)
+      Polynomial (MvPolynomial (Fin 5) ℤ) :=
+    ∑ n ∈ I,
+      let rsc := RSC_canonicalDefinitions.indexedRSC5Of n
+      Polynomial.C
+        ((MvPolynomial.X 0 : MvPolynomial (Fin 5) ℤ) ^ rsc.k *
+         (MvPolynomial.X 1 : MvPolynomial (Fin 5) ℤ) ^ rsc.j *
+         (MvPolynomial.X 2 : MvPolynomial (Fin 5) ℤ) ^ rsc.ell *
+         (MvPolynomial.X 3 : MvPolynomial (Fin 5) ℤ) ^ rsc.s *
+         (MvPolynomial.X 4 : MvPolynomial (Fin 5) ℤ) ^ rsc.B) *
+        (Polynomial.X : Polynomial (MvPolynomial (Fin 5) ℤ)) ^ n
 
   noncomputable def familyCardinalPositionPoly (pred : ℕ → Bool) (I : Finset ℕ) : Polynomial ℤ :=
     ∑ n ∈ I, if pred n then (Polynomial.X : Polynomial ℤ) ^ n else 0
@@ -716,13 +801,25 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
     | x :: y :: xs => (Polynomial.X : Polynomial ℤ) ^ (((y - x) / lam) - 1) + gapLatticePolyV lam (y :: xs)
 
   noncomputable def leftWeightedGapPolynomial (c : ℕ → ℚ) : List ℕ → Polynomial ℚ
+    | [] | [_] => 0
+    | x :: y :: xs =>
+      Polynomial.C (c x) * (Polynomial.X : Polynomial ℚ) ^ (y - x) +
+        leftWeightedGapPolynomial c (y :: xs)
 
   /-- Universal One-Hot Consecutive-Member Selector Gap Sum (`PseudoExactSpeciesDefinitions` §6 eq. 196):
       `∑_{i < j} f_i f_j (∏_{i < m < j} (1 - f_m)) y^{λ(j - i)}`. -/
-  noncomputable def selectorConsecutiveGapPoly (lam K : ℕ) (f : ℕ → ℤ) : Polynomial ℤ
+  noncomputable def selectorConsecutiveGapPoly (lam K : ℕ) (f : ℕ → ℤ) : Polynomial ℤ :=
+    ∑ i ∈ Finset.range K,
+      ∑ j ∈ Finset.Ico (i + 1) K,
+        Polynomial.C (f i * f j * ∏ m ∈ Finset.Ioo i j, (1 - f m)) *
+          (Polynomial.X : Polynomial ℤ) ^ (lam * (j - i))
 
   /-- Directed Family-to-Family First-Target Transition Generator `T_{F → G, I}(y)` (§8 eq. 245). -/
-  noncomputable def directedTransitionGapPoly (lam K : ℕ) (f g : ℕ → ℤ) : Polynomial ℤ
+  noncomputable def directedTransitionGapPoly (lam K : ℕ) (f g : ℕ → ℤ) : Polynomial ℤ :=
+    ∑ i ∈ Finset.range K,
+      ∑ j ∈ Finset.Ico (i + 1) K,
+        Polynomial.C (f i * g j * ∏ m ∈ Finset.Ioo i j, (1 - g m)) *
+          (Polynomial.X : Polynomial ℤ) ^ (lam * (j - i))
   ```
 - **Exported Theorems (`ExactExtract.md` Partition, `H_P * H_Q` Decoupling, & Cross-Correlations `CC-1`, `CC-4`):**
   ```lean
@@ -747,7 +844,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
         2 * B.D_SP_semiprime = (∑ p ∈ S, P p) ^ 2 + ∑ p ∈ S, SQ_A p)
   /-- **`CC-4` (Gap Transformations, One-Hot Selector Equivalence, Coalescence & Burau Energy):** -/
   theorem cc4_gap_polynomial_identities_and_burau_energy {xs : List ℕ}
-      (h_inc : List.Chain' (· < ·) xs) :
+      (h_inc : List.IsChain (· < ·) xs) :
       gapStepPolyG xs = Polynomial.X * gapOpenPolyH xs ∧
       (∀ d₁ d₂ : ℕ, (Polynomial.X : Polynomial ℤ) ^ (d₁ + d₂) - (Polynomial.X ^ d₁ + Polynomial.X ^ d₂) =
         (Polynomial.X ^ d₁ - 1) * (Polynomial.X ^ d₂ - 1) - 1) ∧
@@ -758,14 +855,33 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
   theorem fixed_source_species_gap_factorization {B_0 q_lo q_hi e : ℕ} (hle : q_lo ≤ q_hi) :
       B_0 * (q_hi ^ e - q_lo ^ e) =
         B_0 * (q_hi - q_lo) * ∑ h ∈ Finset.range e, q_hi ^ (e - 1 - h) * q_lo ^ h
+  theorem sixMarkerSpeciesEulerProduct_eval_one_eq_H_PQC {R : Type*} [CommRing R]
+      (S : Finset ℕ) (P SQ_A SQ_B C_A SQA_CA SQB_CA : ℕ → R) :
+      MvPolynomial.eval (fun _ => 1)
+        (sixMarkerSpeciesEulerProduct S P SQ_A SQ_B C_A SQA_CA SQB_CA) =
+      (mkGlobalExactSpeciesFormulas S P SQ_A SQ_B C_A SQA_CA SQB_CA).H_PQC
+  theorem cardinalPosition5MarkerPoly_coeff (I : Finset ℕ) (n : ℕ) :
+      (cardinalPosition5MarkerPoly I).coeff n =
+        if n ∈ I then
+          let rsc := RSC_canonicalDefinitions.indexedRSC5Of n
+          (MvPolynomial.X 0) ^ rsc.k * (MvPolynomial.X 1) ^ rsc.j *
+          (MvPolynomial.X 2) ^ rsc.ell * (MvPolynomial.X 3) ^ rsc.s * (MvPolynomial.X 4) ^ rsc.B
+        else 0
+  theorem cc4_selector_and_weighted_gap_bridges
+      (lam K : ℕ) (f : ℕ → ℤ) (xs : List ℕ) {S : Finset ℕ} (hS : S ⊆ Finset.range K) :
+      leftWeightedGapPolynomial (fun _ => (1 : ℚ)) xs =
+        Polynomial.map (Int.castRingHom ℚ) (gapStepPolyG xs) ∧
+      directedTransitionGapPoly lam K f f = selectorConsecutiveGapPoly lam K f ∧
+      selectorConsecutiveGapPoly 1 K (fun k => if k ∈ S then 1 else 0) =
+        gapStepPolyG (S.sort (· ≤ ·))
   ```
 
 ---
 
 ## `#028` — `ExactSpecies.PseudoRSC_canonicalDefinitions`
-- **Stub:** [PseudoRSC_canonicalDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoRSC_canonicalDefinitions.leanholder)
+- **Live Module:** [PseudoRSC_canonicalDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoRSC_canonicalDefinitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** **Formula Set IV (Part A — Algebraic & Euler Pseudo-Generators) & Cross-Correlation `CC-3`** from [PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) §3 eqs. (89)–(121) + [Step231_ExactFlickerSpeciesGapAndGear_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step231_ExactFlickerSpeciesGapAndGear_v1.lean).
+- **Allowed Source Provenance:** **Formula Set IV (Part A — Algebraic & Euler Pseudo-Generators) & Cross-Correlation `CC-3`** from [5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §3 eqs. (89)–(121) + [Step231_ExactFlickerSpeciesGapAndGear_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step231_ExactFlickerSpeciesGapAndGear_v1.lean).
 - **Exact Module Header:**
   ```lean
   module
@@ -792,11 +908,20 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 
   /-- **Model A Truncated Euler Generator `D̃_A(r) = ∏_{p ∈ S} (1 + r z_p) * (∑_{m=0}^{B_max} (r z_p^2)^m)` (eq. 95):** -/
   noncomputable def pseudoModelAEulerProduct {R : Type*} [CommRing R]
-      (S : Finset ℕ) (z : ℕ → R) (B_max : ℕ) : Polynomial R
+      (S : Finset ℕ) (z : ℕ → R) (B_max : ℕ) : Polynomial R :=
+    ∏ p ∈ S,
+      (1 + Polynomial.C (z p) * Polynomial.X) *
+        (∑ m ∈ Finset.range (B_max + 1), (Polynomial.C ((z p) ^ 2) * Polynomial.X) ^ m)
 
-  /-- **Model B Truncated Euler Generator `D̃_B(r) = E(r) * (1 + r * (Z_2 - 1))` (eq. 100):** -/
+  /-- **Model B Truncated Euler Generator `D̃_B(r) = E(r) + r * (Z_{kernel}(r) - E(r))` (eq. 100 & §3 kernel-marking table):** -/
   noncomputable def pseudoModelBEulerProduct {R : Type*} [CommRing R]
-      (S : Finset ℕ) (z : ℕ → R) (B_max : ℕ) : Polynomial R
+      (S : Finset ℕ) (z : ℕ → R) (B_max : ℕ) : Polynomial R :=
+    let E_r : Polynomial R := ∏ p ∈ S, (1 + Polynomial.C (z p) * Polynomial.X)
+    let Z_kernel : Polynomial R :=
+      ∏ p ∈ S,
+        (Polynomial.C (∑ m ∈ Finset.range (B_max + 1), (z p) ^ (2 * m)) +
+         Polynomial.C (∑ m ∈ Finset.range (B_max + 2), (z p) ^ (2 * m + 1)) * Polynomial.X)
+    E_r + Polynomial.X * (Z_kernel - E_r)
   ```
 - **Exported Theorems (`CC-3`: `D_RSC` Specializes Directly to `D̃_A` & `D̃_B`):**
   ```lean
@@ -819,7 +944,8 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
         (1 + r * z_p) * (∑ m ∈ Finset.range (B_max + 1), (r * z_p ^ 2) ^ m) +
           r ^ (B_max + 2) * z_p ^ (2 * B_max + 3) ∧
       (let evalAt := fun (u v w h a : Polynomial R) =>
-         MvPolynomial.eval (![u, v, w, h, a])
+         MvPolynomial.eval
+           (fun i : Fin 5 => match i.1 with | 0 => u | 1 => v | 2 => w | 3 => h | _ => a)
            (RSC_canonicalDefinitions.masterIndexedRSCEulerProduct S (fun p => Polynomial.C (z p)) B_max)
        Polynomial.X * evalAt Polynomial.X 1 Polynomial.X 1 1 +
          (1 - Polynomial.X) * evalAt Polynomial.X 0 0 1 1 =
@@ -829,9 +955,9 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#029` — `ExactSpecies.PseudoExactSpeciesDefinitions`
-- **Stub:** [PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) (`16,874` bytes)
+- **Live Module:** [PseudoExactSpeciesDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.lean) (`16,874` bytes)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** [PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) §§3, 4, 10 (rank-marked physical position polynomials $\Phi_{A,I}(x;r), \Phi_{B,I}(x;r)$ and **closed whole-square pseudo-prime gap rational functions** $\frac{y^5}{1-y^2}$, $\frac{y^{16}}{1-y^8}$, $\frac{z^{15}}{1-z^8}$, $\frac{w^7}{1-w^4}$) + `SpecSheet 3.0` §§4–5 (`PresenceCoarse9` & `Step79` `Triadic8` projections).
+- **Allowed Source Provenance:** [5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Exact_Pseudo_Species_and_Gap_Generating_Functions_2026-11-09_v1.md) §§3, 4, 10 (rank-marked physical position polynomials $\Phi_{A,I}(x;r), \Phi_{B,I}(x;r)$ and **closed whole-square pseudo-prime gap rational functions** $\frac{y^5}{1-y^2}$, $\frac{y^{16}}{1-y^8}$, $\frac{z^{15}}{1-z^8}$, $\frac{w^7}{1-w^4}$) + `SpecSheet 3.0` §§4–5 (`PresenceCoarse9` & `Step79` `Triadic8` projections).
 - **Exact Module Header:**
   ```lean
   module
@@ -867,13 +993,35 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
     else if I.k == 0 then .PS_SQ_C
     else .PS_P_SQ_C
 
-  def triadicOccupancy8Of (I : RSC_canonicalDefinitions.IndexedRSC5Tuple) : TriadicOccupancy8
+  def triadicOccupancy8Of (I : RSC_canonicalDefinitions.IndexedRSC5Tuple) : TriadicOccupancy8 :=
+    if I.k == 0 && I.j == 0 && I.ell == 0 then .UnitNeutral
+    else if I.j == 0 && I.ell == 0 then .PurePrime
+    else if I.k == 0 && I.ell == 0 then .PureSquare
+    else if I.k == 0 && I.j == 0 then .PureCube
+    else if I.ell == 0 then .SqPlusPrime
+    else if I.j == 0 then .CbPlusPrime
+    else if I.k == 0 then .CbPlusSq
+    else .FullTriadic
+
   def pseudoSpeciesOf (n : ℕ) : PseudoSpecies9 :=
     presenceCoarse9Of (RSC_canonicalDefinitions.indexedRSC5Of n)
 
   /-- Rank-marked physical position generators `Φ_{A, I}(x; r) = ∑_{n ∈ I} x^n r^{ρ_A(n)}` and `Φ_{B, I}(x; r)` (§4). -/
-  noncomputable def pseudoModelAPositionPoly (I : Finset ℕ) : Polynomial (Polynomial ℤ)
-  noncomputable def pseudoModelBPositionPoly (I : Finset ℕ) : Polynomial (Polynomial ℤ)
+  noncomputable def pseudoModelAPositionPoly (I : Finset ℕ) : Polynomial (Polynomial ℤ) :=
+    ∑ n ∈ I,
+      Polynomial.C
+        ((Polynomial.X : Polynomial ℤ) ^
+          PseudoRSC_canonicalDefinitions.pseudoRankModelA
+            (RSC_canonicalDefinitions.indexedRSC5Of n)) *
+        (Polynomial.X : Polynomial (Polynomial ℤ)) ^ n
+
+  noncomputable def pseudoModelBPositionPoly (I : Finset ℕ) : Polynomial (Polynomial ℤ) :=
+    ∑ n ∈ I,
+      Polynomial.C
+        ((Polynomial.X : Polynomial ℤ) ^
+          PseudoRSC_canonicalDefinitions.pseudoRankModelB
+            (RSC_canonicalDefinitions.indexedRSC5Of n)) *
+        (Polynomial.X : Polynomial (Polynomial ℤ)) ^ n
 
   /-- Symmetric cardinal location list and gap polynomials for any `PseudoSpecies9`. -/
   def pseudoCardinalList (ps : PseudoSpecies9) (N : ℕ) : List ℕ :=
@@ -900,7 +1048,16 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
       ExactSpecies_canonicalDefinitions.exactSpeciesOf 96 = .P_C ∧
       pseudoSpeciesOf 96 = .PS_P_SQ_C ∧
       ExactSpecies_canonicalDefinitions.exactSpeciesOf 32 = .SQ_A_C_A ∧
-      pseudoSpeciesOf 32 = .PS_SQ_C
+      pseudoSpeciesOf 32 = .PS_SQ_C ∧
+      triadicOccupancy8Of (RSC_canonicalDefinitions.indexedRSC5Of 32) = .CbPlusSq ∧
+      triadicOccupancy8Of (RSC_canonicalDefinitions.indexedRSC5Of 96) = .FullTriadic
+  theorem pseudoModelPositionPoly_coeff_eq_rank_monomial (I : Finset ℕ) (n : ℕ) :
+      (pseudoModelAPositionPoly I).coeff n =
+        (if n ∈ I then (Polynomial.X : Polynomial ℤ) ^
+          (PseudoRSC_canonicalDefinitions.pseudoRankModelA (RSC_canonicalDefinitions.indexedRSC5Of n)) else 0) ∧
+      (pseudoModelBPositionPoly I).coeff n =
+        (if n ∈ I then (Polynomial.X : Polynomial ℤ) ^
+          (PseudoRSC_canonicalDefinitions.pseudoRankModelB (RSC_canonicalDefinitions.indexedRSC5Of n)) else 0)
   /-- `PseudoExactSpeciesDefinitions` §10 eqs. (305)–(315): Cleared-denominator closed rational forms
       `(1 - y^2) * G_{pseudoSQ} = y^5 - y^{2M+3}`, `(1 - y^8) * G_{pseudoSQ,odd} = y^{16} - y^{8M+16}`,
       `(1 - z^8) * H_{pseudoSQ,odd} = z^{15} - z^{8M+15}`, and `(1 - w^4) * V_{pseudoSQ,odd} = w^7 - w^{4M+7}`! -/
@@ -919,9 +1076,9 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#030` — `ExactSpecies.FourRailPrimeSpecies`
-- **Stub:** [FourRailPrimeSpecies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/FourRailPrimeSpecies.leanholder) (`4,724` bytes)
+- **Live Module:** [FourRailPrimeSpecies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/FourRailPrimeSpecies.lean) (`4,724` bytes)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** [FourRailPrimeSpecies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/FourRailPrimeSpecies.leanholder) + [PrimeEvenSubfamilies.MD](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEvenSubfamilies.MD) (`P_Lower = {2, 3, 5}`, $p < 6 = P_2\#$) + **`Primes Minus One Modulo` pp. 1–3, 14–15, 41–42 (`p - 1` 4-Way Mod-4 / Mod-6 Partition, Klein 4-Group Semiprime Obstruction Orthogonality, & `(6a - 1)`-Chiral Parity)**.
+- **Allowed Source Provenance:** [FourRailPrimeSpecies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/FourRailPrimeSpecies.lean) + [PrimeEvenSubfamilies.MD](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEvenSubfamilies.MD) (`P_Lower = {2, 3, 5}`, $p < 6 = P_2\#$) + **`Primes Minus One Modulo` pp. 1–3, 14–15, 41–42 (`p - 1` 4-Way Mod-4 / Mod-6 Partition, Klein 4-Group Semiprime Obstruction Orthogonality, & `(6a - 1)`-Chiral Parity)**.
 - **Exact Module Header:**
   ```lean
   module
@@ -1029,9 +1186,9 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#031` — `ExactSpecies.SixRail_EvenSpecies`
-- **Stub:** [SixRail_EvenSpecies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/SixRail_EvenSpecies.leanholder) (`6,036` bytes)
+- **Live Module:** [SixRail_EvenSpecies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/SixRail_EvenSpecies.lean) (`6,036` bytes)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** [SixRail_EvenSpecies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/SixRail_EvenSpecies.leanholder) + **`Primes Minus One Modulo` pp. 4–13, 29, 40–43 (Zero-Vacuity 6-Lane `EvenRailMod12` $\times$ `OddCoreSpecies5` `1 + 6 × 4 = 25` Taxonomy, `E_R2` `(R5, R11)` Routing Correction, & Exact Closed-Form Chords `A_ge7(E)`)** + `SpecSheet 3.0` §6 (`Step165` 36-cell crosswalk retaining explicit identification of the 6 vacuous cells `{6, 9, 18, 21, 30, 33}`).
+- **Allowed Source Provenance:** [SixRail_EvenSpecies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/SixRail_EvenSpecies.lean) + **`Primes Minus One Modulo` pp. 4–13, 29, 40–43 (Zero-Vacuity 6-Lane `EvenRailMod12` $\times$ `OddCoreSpecies5` `1 + 6 × 4 = 25` Taxonomy, `E_R2` `(R5, R11)` Routing Correction, & Exact Closed-Form Chords `A_ge7(E)`)** + `SpecSheet 3.0` §6 (`Step165` 36-cell crosswalk retaining explicit identification of the 6 vacuous cells `{6, 9, 18, 21, 30, 33}`).
 - **Exact Module Header:**
   ```lean
   module
@@ -1126,8 +1283,43 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
     else if E % 12 == 8 then k
     else k
 
-  def classifyEven36Cell (E : ℕ) : DyadicChiral6 × OddCoreClass6
-  def even36CellIndex (E : ℕ) : Fin 36
+  def classifyEven36Cell (E : ℕ) : DyadicChiral6 × OddCoreClass6 :=
+    let α := evenTwoAdicDepth E
+    let U := evenOddCore E
+    let dc : DyadicChiral6 :=
+      if α == 1 then (if U % 4 == 1 then .E2_Pos else .E2_Neg)
+      else if α == 2 then (if U % 4 == 1 then .E4_Pos else .E4_Neg)
+      else (if U % 4 == 1 then .E8_Pos else .E8_Neg)
+    let oc : OddCoreClass6 :=
+      if U ≤ 1 then .U0_Neutral
+      else
+        let I := RSC_canonicalDefinitions.indexedRSC5Of U
+        if I.j == 0 && I.ell == 0 then
+          if I.k == 1 then .UP_Singleton else .UB_MultiPrime
+        else if I.k == 0 && I.ell == 0 then .UQ_PureSquare
+        else if I.k == 0 then .UC_CubeFamily
+        else .UM_MixedCore
+    (dc, oc)
+
+  def even36CellIndex (E : ℕ) : Fin 36 :=
+    let (dc, oc) := classifyEven36Cell E
+    let i : Fin 6 :=
+      match dc with
+      | .E2_Pos => ⟨0, by norm_num⟩
+      | .E2_Neg => ⟨1, by norm_num⟩
+      | .E4_Pos => ⟨2, by norm_num⟩
+      | .E4_Neg => ⟨3, by norm_num⟩
+      | .E8_Pos => ⟨4, by norm_num⟩
+      | .E8_Neg => ⟨5, by norm_num⟩
+    let j : Fin 6 :=
+      match oc with
+      | .U0_Neutral    => ⟨0, by norm_num⟩
+      | .UP_Singleton  => ⟨1, by norm_num⟩
+      | .UB_MultiPrime => ⟨2, by norm_num⟩
+      | .UQ_PureSquare => ⟨3, by norm_num⟩
+      | .UC_CubeFamily => ⟨4, by norm_num⟩
+      | .UM_MixedCore  => ⟨5, by norm_num⟩
+    ⟨6 * i.1 + j.1, by have hi := i.2; have hj := j.2; linarith⟩
   ```
 - **Exported Theorems (6-Rail Routing Soundness, Closed-Form Chords, Threeven `2×` Doubling & `CC-6`):**
   ```lean
@@ -1154,12 +1346,14 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
   theorem cc6_even36_cell_72_and_96 :
       classifyEven36Cell 72 = (.E8_Pos, .UQ_PureSquare) ∧
       classifyEven36Cell 96 = (.E8_Neg, .UP_Singleton)
+  theorem even36CellIndex_not_mem_six_vacuous_cells {E : ℕ} (hE : 1 ≤ E) :
+      (even36CellIndex E).1 ∉ ({6, 9, 18, 21, 30, 33} : Finset ℕ)
   ```
 
 ---
 
 ## `#032` — `ExactSpecies.Catalan.CatalanWeightingFunctions`
-- **Stub:** [CatalanWeightingFunctions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/Catalan/CatalanWeightingFunctions.leanholder)
+- **Live Module:** [CatalanWeightingFunctions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/Catalan/CatalanWeightingFunctions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)` — **Strictly `ℤ` / `ℚ` (`0` `ℝ`/`ℂ`).**
 - **Allowed Source Provenance:** `ExactExtract.md` Parts 1–3 (Catalan specializations $z_p = \chi_4(p) / p^2 \in \mathbb{Q}$ of Formula Sets I, II & III: $\mathcal{G}_N(x)$, 6-marker Catalan power series $\mathcal{F}_N(x; \mathbf{u})$, marker derivative $\partial_{u_P}\mathcal{F}_N|_{\mathbf{1}}$, and finite Euler product $G_q$) + `Step231` reflected Goldbach Catalan sign law.
 - **Exact Module Header:**
@@ -1182,23 +1376,42 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
     (Topologies.ModularSignatures.chi4Nat n : ℚ) / ((n : ℚ) ^ 2)
 
   /-- Truncated Catalan power series `G_N(x) = ∑_{n ≤ N odd} (χ_4(n) / n^2) x^n` in `Polynomial ℚ` (`ExactExtract.md` Part 2 §1). -/
-  def catalanPowerSeriesTrunc (N : ℕ) : Polynomial ℚ :=
+  noncomputable def catalanPowerSeriesTrunc (N : ℕ) : Polynomial ℚ :=
     ∑ n ∈ (Finset.Icc 1 N).filter (fun m => m % 2 == 1),
       Polynomial.C (catalanWeightQ n) * (Polynomial.X : Polynomial ℚ) ^ n
 
+  /-- Canonical 6-marker variable assignment (`u_P, u_{SQA}, u_{SQB}, u_{CA}, u_{SQACA}, u_{SQBCA}`) in `MvPolynomial (Fin 6) ℚ`. -/
+  noncomputable def localSpeciesMarker6 :
+      PrimeEX.PrimeExDefinitions.LocalPrimeExSpecies → MvPolynomial (Fin 6) ℚ
+    | .Neutral        => 1
+    | .PA_Single      => MvPolynomial.X 0
+    | .SQA_Square     => MvPolynomial.X 1
+    | .SQB_Even _     => MvPolynomial.X 2
+    | .CA_Cube        => MvPolynomial.X 3
+    | .SQACA_Shared5  => MvPolynomial.X 4
+    | .SQBCA_Shared _ => MvPolynomial.X 5
+
   /-- **6-Marker Catalan Integer-Indexed Power Series `F_N(x; u)` (`ExactExtract.md` Part 2 §4 eq. 312 & Part 3 §7):** -/
   noncomputable def markedCatalanPowerSeriesTrunc (N : ℕ) :
-      Polynomial (MvPolynomial (Fin 6) ℚ)
+      Polynomial (MvPolynomial (Fin 6) ℚ) :=
+    ∑ n ∈ (Finset.Icc 1 N).filter (fun m => m % 2 == 1),
+      Polynomial.C
+        (MvPolynomial.C (catalanWeightQ n) *
+          ∏ p ∈ PrimeEX.DehydratingPrimeEx.primeSupportFinset n,
+            localSpeciesMarker6
+              (PrimeEX.PrimeExDefinitions.classifyLocalExponent
+                (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p))) *
+        (Polynomial.X : Polynomial (MvPolynomial (Fin 6) ℚ)) ^ n
 
   /-- Finite odd-prime Catalan Euler product `G_q = ∏_{3 ≤ p ≤ q prime} (1 - χ_4(p) / p^2)^{-1} ∈ ℚ` (`ExactExtract.md` Part 4 §4),
       paired with `List.foldl` evaluator `catalanEulerProductExec` so `G_3 = 9/10, G_5 = 15/16, G_7 = 147/160` reduce constructively (`0` `decide`). -/
   def catalanEulerProductUpTo (q : ℕ) : ℚ :=
-    ∏ p ∈ (Finset.Icc 3 q).filter (fun r => (Topologies.Domains.PvenDomains.detectionZeroSupport r).isEmpty),
+    ∏ p ∈ (Finset.Icc 3 q).filter (fun r => Topologies.Domains.PvenDomains.detectionZeroSupport r == ∅),
       (1 - catalanWeightQ p)⁻¹
 
   def catalanEulerProductExec (q : ℕ) : ℚ :=
     (((List.range (q + 1)).drop 3).filter
-      (fun r => (Topologies.Domains.PvenDomains.detectionZeroSupport r).isEmpty)).foldl
+      (fun r => Topologies.Domains.PvenDomains.detectionZeroSupport r == ∅)).foldl
       (fun acc p => acc * (1 - catalanWeightQ p)⁻¹) 1
   ```
 - **Exported Theorems:**
@@ -1225,7 +1438,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 ---
 
 ## `#033` — `ExactSpecies.Catalan.AdditionalCatalan`
-- **Stub:** [AdditionalCatalan.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/Catalan/AdditionalCatalan.leanholder)
+- **Live Module:** [AdditionalCatalan.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/Catalan/AdditionalCatalan.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)` — **Strictly `ℤ` / `ℚ` (`0` `ℝ`/`ℂ`).**
 - **Allowed Source Provenance:** **Formula Set VI & Cross-Correlation `CC-2` (`ExactExtract.md` Part 2 §5, Part 3 §§4–6 & Part 4 §§4–5):** $\Omega$-depth Catalan series $\mathcal{E}_q(t)$, next-prime marked Euler increment $\Delta_{q'}(\mathbf{u}) = \mathcal{D}_q(\mathbf{u})(L_{q'}(\mathbf{u}) - 1)$, factorial-offset LPF-owned polynomial $\mathcal{A}_{B, L, r}(x; \mathbf{u})$, Factorial vs. Primorial $\chi_4$ sign inversion, and the `GPF ≤ q` Cardinal $\leftrightarrow$ Euler equivalence!
 - **Exact Module Header:**
@@ -1245,19 +1458,46 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 - **Exported Definitions & Types (Formula Set VI):**
   ```lean
   /-- `Ω`-depth graded Catalan coefficient `a_k(q, U) = ∑_{N ≤ U odd, GPF(N) ≤ q, Ω(N) = k} χ_4(N) / N^2` (`ExactExtract.md` eq. 339). -/
-  noncomputable def catalanBigOmegaCoeff (q U k : ℕ) : ℚ
+  def catalanBigOmegaCoeff (q U k : ℕ) : ℚ :=
+    ∑ n ∈ (Finset.Icc 1 U).filter (fun m =>
+        m % 2 == 1 ∧
+        (∀ r ∈ Topologies.Domains.ExactExponentDomains_PrimeEx.primeDivisorSupport m, r ≤ q) ∧
+        Topologies.Domains.ExactExponentDomains_PrimeEx.bigOmega m = k),
+      CatalanWeightingFunctions.catalanWeightQ n
 
   /-- Truncated `Ω`-depth Catalan polynomial `E_{q, K}(t) = ∏_{3 ≤ p ≤ q} (∑_{e=0}^K (χ_4(p) t / p^2)^e)` (`ExactExtract.md` eq. 331). -/
-  def catalanOmegaDepthPoly (q K : ℕ) : Polynomial ℚ
+  noncomputable def catalanOmegaDepthPoly (q K : ℕ) : Polynomial ℚ :=
+    ∏ p ∈ (Finset.Icc 3 q).filter (fun r => Topologies.Domains.PvenDomains.detectionZeroSupport r == ∅),
+      (∑ e ∈ Finset.range (K + 1),
+        (Polynomial.C (CatalanWeightingFunctions.catalanWeightQ p) * (Polynomial.X : Polynomial ℚ)) ^ e)
+
+  /-- Finite smooth odd population `{n ≥ 1 odd | ∀ p ∣ n, p ∈ S ∧ v_p(n) ≤ E_max}` and 6-marker local truncated Euler factor. -/
+  def oddSmoothBoundedSet (S : Finset ℕ) (E_max : ℕ) : Finset ℕ :=
+    (Finset.Icc 1 (∏ p ∈ S.filter (2 ≤ ·), p ^ E_max)).filter (fun n =>
+      n % 2 == 1 ∧
+      ∀ p ∈ Topologies.Domains.ExactExponentDomains_PrimeEx.primeDivisorSupport n,
+        p ∈ S ∧ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p ≤ E_max)
+
+  noncomputable def localCatalan6MarkerTrunc (p E_max : ℕ) : MvPolynomial (Fin 6) ℚ :=
+    1 + ∑ e ∈ Finset.Icc 1 E_max,
+      MvPolynomial.C (CatalanWeightingFunctions.catalanWeightQ (p ^ e)) *
+        CatalanWeightingFunctions.localSpeciesMarker6
+          (PrimeEX.PrimeExDefinitions.classifyLocalExponent e)
+
+  noncomputable def integerCatalan6MarkerTerm (n : ℕ) : MvPolynomial (Fin 6) ℚ :=
+    MvPolynomial.C (CatalanWeightingFunctions.catalanWeightQ n) *
+      ∏ p ∈ PrimeEX.DehydratingPrimeEx.primeSupportFinset n,
+        CatalanWeightingFunctions.localSpeciesMarker6
+          (PrimeEX.PrimeExDefinitions.classifyLocalExponent
+            (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p))
 
   /-- **Factorial-Offset LPF-Owned Marked Catalan Window Polynomial `A_{B, L, r}(x; u)` (`ExactExtract.md` eq. 676):** -/
   noncomputable def factorialOffsetLPFCatalanPoly (B L r : ℕ) :
-      Polynomial (MvPolynomial (Fin 6) ℚ)
-
-  /-- Finite smooth odd population `{n ≥ 1 odd | ∀ p ∣ n, p ∈ S ∧ v_p(n) ≤ E_max}` and 6-marker local truncated Euler factor. -/
-  noncomputable def oddSmoothBoundedSet (S : Finset ℕ) (E_max : ℕ) : Finset ℕ
-  noncomputable def localCatalan6MarkerTrunc (p E_max : ℕ) : MvPolynomial (Fin 6) ℚ
-  noncomputable def integerCatalan6MarkerTerm (n : ℕ) : MvPolynomial (Fin 6) ℚ
+      Polynomial (MvPolynomial (Fin 6) ℚ) :=
+    ∑ n ∈ (Finset.Icc (B + 1) (B + L)).filter (fun m =>
+        r < m ∧ Topologies.Domains.PvenDomains.unitYV4 m = r),
+      Polynomial.C (integerCatalan6MarkerTerm n) *
+        (Polynomial.X : Polynomial (MvPolynomial (Fin 6) ℚ)) ^ (n - B)
 
   /-- **`P(n+1)` Version 13 (`S1ML-EQ-150`): Finite Primorial Catalan Prefix Polynomial `C_W(x)` & Window Mass `C_W`:**
       `C_W(x) = ∑_{a ∈ U_W} (χ_4(a) / a^2) * x^a` (explicitly distinguished from the infinite-exponent smooth Euler product `G_q`). -/
@@ -1265,7 +1505,7 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
     ∑ a ∈ PrimePulseGenerator.PrimeWavePulseGeneratorSource.prefixSurvivors W,
       Polynomial.C (CatalanWeightingFunctions.catalanWeightQ a) * (Polynomial.X : Polynomial ℚ) ^ a
 
-  noncomputable def catalanPrefixWindowMass (W : ℕ) : ℚ :=
+  def catalanPrefixWindowMass (W : ℕ) : ℚ :=
     ∑ a ∈ PrimePulseGenerator.PrimeWavePulseGeneratorSource.prefixSurvivors W,
       CatalanWeightingFunctions.catalanWeightQ a
 
@@ -1322,6 +1562,16 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
       (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p ∧ 3 ≤ p) (E_max : ℕ) :
       (∑ n ∈ oddSmoothBoundedSet S E_max, integerCatalan6MarkerTerm n) =
         ∏ p ∈ S, localCatalan6MarkerTrunc p E_max
+  theorem catalanOmegaDepthPoly_coeff_eq_catalanBigOmegaCoeff {q K U k : ℕ}
+      (hkK : k ≤ K)
+      (hU : (∏ p ∈ (Finset.Icc 3 q).filter
+        (fun r => Topologies.Domains.PvenDomains.detectionZeroSupport r == ∅), p ^ K) ≤ U) :
+      (catalanOmegaDepthPoly q K).coeff k = catalanBigOmegaCoeff q U k
+  theorem factorialOffsetLPFCatalanPoly_coeff {B L r d : ℕ} (hd1 : 1 ≤ d) :
+      (factorialOffsetLPFCatalanPoly B L r).coeff d =
+        if d ≤ L ∧ r < B + d ∧ Topologies.Domains.PvenDomains.unitYV4 (B + d) = r then
+          integerCatalan6MarkerTerm (B + d)
+        else 0
   /-- **`ExactExtract.md` lines 870–880 (Factorial vs. Primorial `χ_4` Sign Inversion Law):**
       For `m ≥ 4`, `4 ∣ m!`, so `χ_4(m! + s) = χ_4(s)` for every odd `s`;
       whereas for any `W ≡ 2 (mod 4)` (every primorial `P_n#` with `n ≥ 1`, e.g. `30 = 5#`), `χ_4(W + s) = -χ_4(s)` for every odd `s`! -/
