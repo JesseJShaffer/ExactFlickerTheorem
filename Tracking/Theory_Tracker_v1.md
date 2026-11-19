@@ -1,16 +1,19 @@
-# Theory Tracker v1.0 — `ExactFlickerTheorem` Master Architecture, Signal-Flow Spine, Guardrail Register & Baseline Manifest
+# Theory Tracker v1.5 — `ExactFlickerTheorem` Master Architecture, Signal-Flow Spine, Guardrail Register & Baseline Manifest
 
-- **Version:** `v1.0` (Initial Clean-Room Architecture & `118`-Module Skeleton Lock)
-- **Date:** `2026-11-17`
+- **Version:** `v1.5` (Pre-Activation Compiler Closure, Counterexample Hardening, Canonical Namespace Structure & `PREF-1/2/4` Carrier Continuity)
+- **Date:** `2026-11-18`
 - **Repository:** [ExactFlickerTheorem](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem) (`leanprover/lean4:v4.36.0`, `defaultTargets = []` staged, `118` normalized `.leanholder` stubs, `0` `.lean` files activated)
 - **Companion Ledgers:**
   - [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md) & [Crosswalk_Ledger_v1.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.json) (`118`-module import DAG, exports & `OSP-01`–`OSP-06` spec)
+  - [Canonical_Namespace_Tracker.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md) & [Canonical_Namespace_Tracker.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.json) (formal `CanonicalNamespaceStructure` & normalized naming conventions across all `118` modules)
+  - [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md) (`7`-step pre-activation audit logging `CHG-S1`–`CHG-S7`, `R1`–`R18` & `PREF-1/2/4`)
+  - [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md) (`9` per-folder declaration-level Lean 4.36 specsheets covering all `118 / 118` modules)
   - [FiberSpace_Module_Triage_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/FiberSpace_Module_Triage_Ledger.md) (`3`-tier triage across all `857` `FiberSpace/` `.lean` files, including full `109`-file `Computational_and_Arithmetic/` audit)
   - [ES_Zeros_Allow_And_Quarantine_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/ES_Zeros_Allow_And_Quarantine_Ledger.md) (`3`-tier triage across all `338` `ES_Zeros/` root `.lean` files)
   - [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (automated DAG, quarantine, SHA-256 & zero-forbidden-token verifier)
 - **Authoritative Upstream Research & Reference Logs:**
   - **Signal-Flow Outline:** [InitialIntendedStructureNotes.txt](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/InitialIntendedStructureNotes.txt)
-  - **Stage 3–4 Canonical Species, Gap & Flicker Equations:** [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) *(supersedes `ExactExtract.MD`)*
+  - **Stage 3–4 Canonical Species, Indexed RSC & Flicker Equations (All Cross-Correlated):** [ExactSpecies_Equations.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/ExactSpecies_Equations.md) (`ExactExtract.md` Iteration 1 formulas), [5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md) (`P-k / SQ-j / C-ℓ [s]; B` Iteration 2 formulas), [5UP_Native_Omega_SpecSheet_3_0_IndexedRSC_DecomposerCrosswalk_2026-11-05.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_Native_Omega_SpecSheet_3_0_IndexedRSC_DecomposerCrosswalk_2026-11-05.md), [5UP_ExactSpecies_Flicker_RSC_Formulations_2026-11-09_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Flicker_RSC_Formulations_2026-11-09_v1.md), and [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) (boundary guards & $+T_{p,e}$ WaveSet counts)
   - **Crosswalk & Parity-Bypass Discussions:** [NewMagik-Initial-Discussions-AndCrosswalk.pdf](file:///home/nothideokuze/NewMagik/NewMagik-Initial-Discussions-AndCrosswalk.pdf)
   - **Inherited Prior Kernel Audit Trail (`ES_Zeros`):** [Theory_Tracker_v8_1.md](file:///home/nothideokuze/NewMagik/ES_Zeros/logs/Theory_Tracker_v8_1.md), [Questions_Ledger_v4_1.md](file:///home/nothideokuze/NewMagik/ES_Zeros/logs/Questions_Ledger_v4_1.md), [Answers_Ledger_v4.md](file:///home/nothideokuze/NewMagik/ES_Zeros/logs/Answers_Ledger_v4.md)
   - **Extended Research Corpora:** [ExactFlickerTheorem/_a_NOTES](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES) & [PartialResearchData](file:///home/nothideokuze/NewMagik/PartialResearchData)
@@ -35,7 +38,7 @@
 
 | Stage | Folder (`[[lean_lib]]` Target) | Stubs | Active `.lean` | Architectural Role in Signal Flow |
 |:---:|:---|---:|---:|:---|
-| **Stage 1** | `Topologies/` (`Domains/` + root) | `15` | `0` | Defines carrier spaces ($\mathbb{N}, V_q, p^e\mathbb{N}$), contextual topologies (`PureBaseN` square shells, `ArithmeticTopologies` affine progressions, `ModularTopologies`, `GeometricTopologies`), initial grid/line split (`CoordinateGridTopology`), mod-12/30/420 chambers, and the `(Q, r)` CRT guard (`RealNumbers`/`ComplexExtensionTopology` quarantined). |
+| **Stage 1** | `Topologies/` (`Domains/` + root) | `15` | `0` | Defines the **14 canonical 5UP/19UP Spatial & Geometric Procession spaces** (`P_α : I_α → S_α`) over shared cardinal `X = N` (`UnitProcession` & `InverseProcession` via prime-free V4 `detectionZeroSupport` `C01`–`C15`, `SquaresProcession` `C06`–`C07` & `T9`, `GeometricLPFRailProcession` $W = 2(X + \mathrm{lpf}(X))$ `T1`–`T4`, `ModularProcession` & lossless `QRCoordinate` direct/cross-field arithmetic, `OmegaProcession` $(\Omega, \omega, \Delta, \tau, \lambda)$ `T5`, `ScaleInvariantProcession` + base-$B$ `AffineScaleRel`, `TotientProcession`, `Proximity`, `Partition`, `SqrtPrimeBoundary`, `LeastOddFactor`, `MidpointPrime`, `Complementary`), `CoordinateGridTopology` $[1, A) \sqcup \bigsqcup_{t \ge 1}[tA, (t+1)A)$ + diagonal stack shear + 6D $\alpha(r)$, **`FullModularSignature` vs. `PrimeModularSignature`** ($\Sigma_0 = 0 \iff \Omega = 2$, `T6`–`T8`), the `GUARD-44` `(Q, r)` CRT guard, and `5iBER` relations (`RealNumbers`/`ComplexExtensionTopology` quarantined). |
 | **Stage 2** | `PrimePulseGenerator/` | `5` | `0` | Generates primes with zero prior knowledge via three independent roots (`PrimePulseGeneratorSource`, `FactorialPrimorialGeneratorSource`, `PrimeWavePulseGeneratorSource`) welded into a single carrier at `FTDMPrimeSourceGenerator`. |
 | **Stage 3** | `ExactSpecies/` (`PrimeEX/`, `Catalan/`, root) | `13` | `0` | Decodes `PrimeEX` absorbers (`rfl` rehydration), builds the 13 disjoint canonical species (`j_0 = j - s`, `B` retained) + `PseudoRSC` (`\rho_A, \rho_B`), retains cardinal locations & symmetric gap series (`IdeasConvoContinued.pdf`), routes `P_Lower` ($p < 6 = P_2\#$, $\{2,3,5\}$) + 4 mod-12 prime rails into 6 even families, and defines rational $\mathbb{Q}$ Catalan weights. |
 | **Stage 4** | `FlickerWaveform/` (root + `Evolution/`) | `15` | `0` | **4A:** Bisects $\mathbb{N}$ into Prefix $[1, A)$ & Wave Segments $[tA, (t+1)A)$ across Factorial/Primorial/Squareorial/Cuborial Lighthouses and normalizes obstruction density (`NumberLine_ObstructionDensity_Bisection` seeing both normal & pseudo species). **4B:** Places Exact Species deterministically via $+T_{p,e}$-guarded Flicker counts. **4C:** Evolves Flicker across Fibonacci–Lucas gears and unbounded $P_n \to P_{n+1}$ steps (`PnPlusOneFlickerEvolution`). |
@@ -48,7 +51,7 @@
 
 ---
 
-## 3. Locked Design Decisions & Resolved Specifications (`v1.0`)
+## 3. Locked Design Decisions & Resolved Specifications (`v1.0` – `v1.5`)
 
 1. **Stage 3–4 Formula Baseline (`IdeasConvoContinued.pdf` Lock):**
    - Replaces 4-tuple species tags (which drop `B` and collapse 13 species to 11) with the exact 5-tuple `(k, j_0, \ell, s; B)` where `j_0 = j - s` gates multi-prime `SQ` membership (`1215 = 3^5 \cdot 5 \in \text{P/C}`, `4725 = 3^3 \cdot 5^2 \cdot 7 \in \text{P/SQ/C}`).
@@ -65,6 +68,12 @@
    - `Operations/MUR/MURWaveSymmetricSumRules.leanholder` (normalized `Symmetric`),
    - `FTDM_Orthogonal_WaveModulator/Experimental/PseudoPrimeLike_Raster.leanholder` (normalized PascalCase matching `PrimeLike_Raster.leanholder`),
    - Added `PrimePulseGenerator/FactorialPrimorialGeneratorSource.leanholder` and `FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.leanholder`.
+5. **Stage 1 `Topologies/` Spatial, Geometric & Procession Registry Lock (`v1.1` Specsheet Alignment):**
+   - Explicitly houses **all 14 canonical 5UP / 19UP Processions** (`2026-10-03` Registry + `2026-10-05` Comparative Geometric LPF-Rail Procession), prime-free V4 `UnitProcession` / `InverseProcession` / `SquaresProcession` constructors (`C01`–`C15`), LPF-rail theorems `T1`–`T4` ($W = 2(X + \mathrm{lpf}(X))$, birth at $p^2$), lossless `QRCoordinate` direct & cross-field modular arithmetic, and `FullModularSignature` (`FMS`) vs. `PrimeModularSignature` (`PMS`) with proper zero-surplus theorem **`T8` ($\Sigma_0(n) = 0 \iff \Omega(n) = 2$ for composite $n$)**, even for comparative/exploratory processions retained as reference spatial views.
+6. **Stage 3 `ExactSpecies/` Six Formula Sets & Cross-Correlations (`CC-1`–`CC-7`) Lock:**
+   - Retains **both** Iteration 1 (`ExactExtract.md`: 14-term aggregate `H_T` formulas, `H_P * H_Q` decoupling, 6-marker Euler $\mathcal{D}_6(\mathbf{u})$ & marked Catalan power series $\mathcal{F}(x; \mathbf{u})$) **and** Iteration 2 (`5UP_ExactSpecies_Indexed_RSC`: `PureP(k)` `P-1, P-2, P-3, ...` Newton–Girard formulas, 5-marker $\mathcal{D}_{\mathrm{RSC}}(u, v, w, h, a)$, multinomial + stars-and-bars counts, minimal primorial births, one-step LPF peel transitions, and `CC-7` `PrimeEXSpecies9` / `U^2 D` crosswalk), alongside the Model A/B pseudo-generators ($\widetilde{\mathcal{D}}_A, \widetilde{\mathcal{D}}_B$), whole-square closed rational gap series ($y^5/(1-y^2)$, $y^{16}/(1-y^8)$, $z^{15}/(1-z^8)$, $w^7/(1-w^4)$), `ExactGapSignature` / Burau energy $\mathcal{E} = \mathcal{G}''(1) + \mathcal{G}'(1)$, and Factorial vs. Primorial $\chi_4$ sign laws.
+7. **`v1.5` Pre-Activation Audit, `PREF-1/2/4` Modulated Carrier Continuity & Canonical Namespace Normalization:**
+   - Completes a 7-step declaration-level audit across all `118` modules ([v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)): closes Lean `4.36.0` `module` Mathlib exports (`0` `ℝ`/`ℂ` leaks on the `115`-module discrete spine, pure-`ℕ` Kummer/Bertrand in `#073`/`#102`), eliminates edge-case counterexamples across `#020`, `#025`–`#027`, `#036`, `#043`, `#048`, `#059`, `#060`, `#069`, `#077`, `#079`, `#081`, `#087`, `#088`, `#098`, `#100`, `#102`, `#116`, and `#118`, threads untrimmed `(waveQuot, waveSlot)` quotients (`PREF-1`), `NativeOmega` OMC/MUR fibers (`PREF-2`), and band-decoded RSC identities (`PREF-4`) from `#064` (`FTDMPulseLocalSet`) through `#113` and `#115`, and locks the 4-part `CanonicalNamespaceStructure` in [Canonical_Namespace_Tracker.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md).
 
 ---
 
@@ -85,7 +94,7 @@ All `44` counterexample, kernel-precision, and proof-integrity guardrails establ
 
 ---
 
-## 5. Baseline File & SHA-256 Manifest (`v1.0`)
+## 5. Baseline File & SHA-256 Manifest (`v1.5`)
 
 - **Total `.leanholder` Stubs:** `118` (`112` zero-byte normalized stubs + `6` non-empty formula/note placeholders listed below).
 - **Activated `.lean` Modules:** `0` (`defaultTargets = []`).
@@ -96,7 +105,7 @@ All `44` counterexample, kernel-precision, and proof-integrity guardrails establ
 | [lake-manifest.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lake-manifest.json) | `3,192` | `aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb` |
 | [lean-toolchain](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lean-toolchain) | `24` | `9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567` |
 | [InitialIntendedStructureNotes.txt](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/InitialIntendedStructureNotes.txt) | `6,712` | `7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f` |
-| [ExactSpecies/PrimeEvenSubfamilies.MD](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEvenSubfamilies.MD) | `3,335` | `29c25993724cec9d9c75462664d45686faedce9f4f227379f19c316120e142c2` |
+| [ExactSpecies/PrimeEvenSubfamilies.MD](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PrimeEvenSubfamilies.MD) | `3,373` | `36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b` |
 | [Topologies/AbsorbersNeutralElementsAndExclusions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/AbsorbersNeutralElementsAndExclusions.leanholder) | `18` | `68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064` |
 | [ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder) | `38,230` | `2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d` |
 | [ExactSpecies/PseudoExactSpeciesDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/PseudoExactSpeciesDefinitions.leanholder) | `16,874` | `742c5750bf01e8f8364a53babe93c9e27959846b3e4301cfbcc20fbb5af03e24` |

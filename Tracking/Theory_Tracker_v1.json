@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "date": "2026-11-17",
+  "version": "1.5",
+  "date": "2026-11-18",
   "toolchain": "leanprover/lean4:v4.36.0",
   "default_targets_staged_empty": true,
   "total_modules": 118,
@@ -18,9 +18,9 @@
   },
   "enforced_laws": [
     "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
-    "LAW-2: GUARD-44 No CRT-Alone / Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
-    "LAW-3: Cardinal Location & Symmetric Gap Retention on Normal + Pseudo Species (IdeasConvoContinued.pdf)",
-    "LAW-4: Strict Pure-N/Q Spine with RealNumbers & ComplexExtensionTopology Quarantined",
+    "LAW-2: GUARD-44 / PREF-1 No CRT-Alone \u2014 Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
+    "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
+    "LAW-4: Strict Pure-N/Z/Q Spine with RealNumbers, ComplexExtensionTopology & ComplexReciprocalRules Quarantined",
     "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module"
   ],
   "pinned_baseline_sha256": {
@@ -28,7 +28,7 @@
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
-    "ExactSpecies/PrimeEvenSubfamilies.MD": "29c25993724cec9d9c75462664d45686faedce9f4f227379f19c316120e142c2",
+    "ExactSpecies/PrimeEvenSubfamilies.MD": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
     "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder": "68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064",
     "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder": "2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d",
     "ExactSpecies/PseudoExactSpeciesDefinitions.leanholder": "742c5750bf01e8f8364a53babe93c9e27959846b3e4301cfbcc20fbb5af03e24",

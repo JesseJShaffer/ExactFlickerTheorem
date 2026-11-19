@@ -1,5 +1,6 @@
 {
-  "version": "1.0",
+  "version": "1.5",
+  "date": "2026-11-18",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": true,
   "total_crosswalk_modules": 118,
@@ -14,6 +15,8 @@
   "leanholder_stubs_on_disk": 118,
   "acyclic_dag_verified": true,
   "rc_quarantine_verified": true,
+  "canonical_namespace_tracker_verified": true,
+  "specsheets_verified_modules": 118,
   "stage_counts": {
     "Topologies": 15,
     "PrimePulseGenerator": 5,
@@ -49,8 +52,8 @@
       "match": true
     },
     "ExactSpecies/PrimeEvenSubfamilies.MD": {
-      "expected": "29c25993724cec9d9c75462664d45686faedce9f4f227379f19c316120e142c2",
-      "actual": "29c25993724cec9d9c75462664d45686faedce9f4f227379f19c316120e142c2",
+      "expected": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
+      "actual": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
       "match": true
     },
     "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder": {

@@ -1,0 +1,199 @@
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.5`)
+
+- **Version:** `v1.5`
+- **Date:** `2026-11-18`
+- **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
+- **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
+- **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
+
+---
+
+## 1. Formal `NamespaceStructure` Specification
+
+Every module (`#001`–`#118`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+
+```lean
+/-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
+structure CanonicalNamespaceStructure where
+  moduleIndex        : Nat           -- 1..118
+  stageNumber        : Nat           -- 1..8 (Main Backbone) or 9 (Parked TwinPrimes)
+  kernelRoot         : String        -- Always "ExactFlickerTheorem"
+  domainLib          : String        -- One of the 9 [[lean_lib]] top-level folders
+  subpackage         : Option String -- Optional 2nd-level subtree (11 canonical subtrees)
+  moduleStem         : String        -- Exact .lean / .leanholder filename stem
+  importPath         : String        -- <domainLib>[.<subpackage>].<moduleStem>
+  canonicalNamespace : String        -- ExactFlickerTheorem.<importPath>
+  relDiskPath        : String        -- <domainLib>[/<subpackage>]/<moduleStem>.lean
+  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085
+```
+
+### Structural Invariants (`NS-1` – `NS-6`)
+
+1. **`NS-1` (`public import` vs. `namespace` Separation):**
+   - Because [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml) registers the `9` domain folders (`Topologies`, `PrimePulseGenerator`, `ExactSpecies`, `FlickerWaveform`, `FTDM_Orthogonal_WaveModulator`, `LimitsAndBounds`, `Operations`, `Goldbach`, `TwinPrimes`) as top-level `[[lean_lib]]` roots, **`public import` lines NEVER include `ExactFlickerTheorem.`**:
+     `public import <DomainLib>[.<Subpackage>].<ModuleStem>`
+   - Conversely, every file's **`namespace` and closing `end` line ALWAYS carry the `ExactFlickerTheorem.` prefix**:
+     `namespace ExactFlickerTheorem.<DomainLib>[.<Subpackage>].<ModuleStem>`
+2. **`NS-2` (Lean 4 Nested Scope Resolution & Cross-Folder Qualification):**
+   - In Lean 4, `namespace ExactFlickerTheorem.A.B.C` expands to nested `namespace ExactFlickerTheorem` $\to$ `namespace A` $\to$ `namespace B` $\to$ `namespace C`.
+   - **Cross-domain references** resolve directly via `<TargetDomainLib>[.<TargetSubpackage>].<TargetStem>.<decl>` (e.g., `Topologies.Domains.NaturalNumbers.isqrtExec`), because `ExactFlickerTheorem` is already open.
+   - **Same-domain, different-subpackage references** MUST include `<TargetSubpackage>.<TargetStem>.<decl>` (e.g., inside `Topologies.PureBaseN`, write `Domains.NaturalNumbers.ilog2Exec`, never bare `NaturalNumbers.ilog2Exec`).
+   - **Same-subpackage sibling references** resolve via `<TargetStem>.<decl>` (e.g., `MURminWindowRules.murProperScreenedRadii` inside `Operations.MUR.*`).
+   - Optional `open ExactFlickerTheorem` or explicit symbol-scoped opens (`open ExactFlickerTheorem.Topologies.Domains.NaturalNumbers (natMin)`) may appear immediately after `@[expose] public section`.
+3. **`NS-3` (Zero Legacy Namespace Contamination):**
+   - Legacy root namespaces (`ESZeros`, `ES_Zeros`, `FiveUP`, `FiberSpace`) are **hard-blocked** in all `.lean` files and specsheets.
+4. **`NS-4` (Declaration Identifier Casing & Type-Suffix Convention):**
+   - **Types (`structure`, `inductive`, `abbrev` of `Type`):** `UpperCamelCase` (`QRCoordinate`, `IndexedRSC5Tuple`, `FTDMCodedSample`, `ParityBypassCertificate`).
+   - **Constructive / Fuelled Pure Evaluators:** `lowerCamelCase` with `Exec` suffix (`isqrtExec`, `ilog2Exec`, `eDepthExec`, `isPrimeSqrtExec`, `catalanEulerProductExec`).
+   - **Rational & Signed-Integer Valued Functions:** Suffix `Q` for `: ℚ` (`catalanWeightQ`, `idealPhysicalMassQ`) and `Int` or `Z` for `: ℤ` (`stageSignedDiscrepancyInt`, `parabolaEvalZ`).
+   - **Theorems & Lemmas:** `lower_snake_case` stating input regime + mathematical conclusion (`obstructed_card_eq_quotientShear_sum_zero_slack`), with `cc1_`–`cc7_` / `osp01_`–`osp06_` / `c01_`–`c15_` prefixes for indexed catalog items.
+5. **`NS-5` (`GUARD-24` Prime-Target vs. Divisor Variable Discipline):**
+   - `p₁, p₂` (`p_1, p_2`) are reserved **exclusively** for prime–prime target pairs (`GoldbachPrimePair`).
+   - Composite P-ven divisors use `d` or `q` paired with cofactor `u` or `m` (`d * u = M + r`).
+6. **`NS-6` (Exact Filesystem Stem Preservation — Watchlist of `19` Underscore/Mixed-Case Stems):**
+   - Every namespace segment must match the on-disk directory/filename character-for-character. Note in particular:
+     - Lowercase subpackage: `Goldbach.limits.*` (`#098`–`#103`, matching `Goldbach/limits/`).
+     - Underscore subpackages/folders: `FTDM_Orthogonal_WaveModulator` (Stage 5), `Shield_AntiShield` (`#075`–`#077`).
+     - Underscore module stems (`19` total): `ExactExponentDomains_PrimeEx` (`#003`), `FiveUP_WaveShear_Quotient_CRT_BridgeGuard` (`#013`), `FiveUP_19UPSpace` (`#014`), `RSC_canonicalDefinitions` (`#026`), `ExactSpecies_canonicalDefinitions` (`#027`), `PseudoRSC_canonicalDefinitions` (`#028`), `SixRail_EvenSpecies` (`#031`), `PrefixCoset_Definition` (`#034`), `FactorialPrimorial_Anchor_Lighthouse` (`#036`), `SquariorialCuborial_Anchor_Lighthouse` (`#037`), `NumberLine_ObstructionDensity_Bisection` (`#039`), `PrimeFlicker_Definitions` (`#040`), `PrimeEX_oscilloscope` (`#061`), `PrimeLike_Raster` (`#062`), `PseudoPrimeLike_Raster` (`#063`), `OMC5iBER_Definition` (`#086`), `O_5iBER_Topology_Extension` (`#091`), plus mixed-case `PvenDomains` (`#002`), `PvenDefinitions` (`#025`), `OrthogonalFrequencyTDMmultiplexor` (`#053`), `LPFownershipRules` (`#066`), `PseudoLPFownershipRules` (`#067`), `GPFownershipRules` (`#068`), `PseudoGPFownershipRules` (`#069`), `OMCsubgroupDefinitions` (`#087`), `MURminWindowRules` (`#092`), `MURmaxWindowRules` (`#093`), `MURsummation` (`#096`).
+
+---
+
+## 2. Domain Library & Subpackage Summary (`9` Libraries, `11` Subpackages)
+
+| Stage | `domainLib` (`[[lean_lib]]`) | Root Modules | Canonical `subpackage`s (Count) | Total | Quarantined `ℝ`/`ℂ` |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| **1** | `Topologies` | `11` | `Domains` (`4`) | `15` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
+| **2** | `PrimePulseGenerator` | `5` | *(none)* | `5` | *(none)* |
+| **3** | `ExactSpecies` | `7` | `PrimeEX` (`4`), `Catalan` (`2`) | `13` | *(none)* |
+| **4** | `FlickerWaveform` | `10` | `Evolution` (`5`) | `15` | *(none)* |
+| **5** | `FTDM_Orthogonal_WaveModulator` | `12` | `Experimental` (`4`) | `16` | *(none)* |
+| **6** | `LimitsAndBounds` | `10` | `Shield_AntiShield` (`3`), `PrimeGaps` (`4`) | `17` | *(none)* |
+| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`6`), `MUR` (`5`) | `16` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
+| **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
+| **9** | `TwinPrimes` *(Parked)* | `4` | *(none)* | `4` | *(none)* |
+| **Total** | **`9` Libraries** | **`71`** | **`11` Subpackages (`47` modules)** | **`118`** | **`3` Quarantined / `115` Discrete** |
+
+---
+
+## 3. Complete `118`-Module Canonical Namespace Registry (`#001` – `#118`)
+
+| `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
+| ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| `#001` | 1 | `Topologies` | `Domains` | `NaturalNumbers` | `Topologies.Domains.NaturalNumbers` | `ExactFlickerTheorem.Topologies.Domains.NaturalNumbers` | `false` |
+| `#002` | 1 | `Topologies` | `Domains` | `PvenDomains` | `Topologies.Domains.PvenDomains` | `ExactFlickerTheorem.Topologies.Domains.PvenDomains` | `false` |
+| `#003` | 1 | `Topologies` | `Domains` | `ExactExponentDomains_PrimeEx` | `Topologies.Domains.ExactExponentDomains_PrimeEx` | `ExactFlickerTheorem.Topologies.Domains.ExactExponentDomains_PrimeEx` | `false` |
+| `#004` | 1 | `Topologies` | `Domains` | `RealNumbers` | `Topologies.Domains.RealNumbers` | `ExactFlickerTheorem.Topologies.Domains.RealNumbers` | **QUAR** |
+| `#005` | 1 | `Topologies` | `—` | `PureBaseN` | `Topologies.PureBaseN` | `ExactFlickerTheorem.Topologies.PureBaseN` | `false` |
+| `#006` | 1 | `Topologies` | `—` | `AbsorbersNeutralElementsAndExclusions` | `Topologies.AbsorbersNeutralElementsAndExclusions` | `ExactFlickerTheorem.Topologies.AbsorbersNeutralElementsAndExclusions` | `false` |
+| `#007` | 1 | `Topologies` | `—` | `ArithmeticTopologies` | `Topologies.ArithmeticTopologies` | `ExactFlickerTheorem.Topologies.ArithmeticTopologies` | `false` |
+| `#008` | 1 | `Topologies` | `—` | `ModularTopologies` | `Topologies.ModularTopologies` | `ExactFlickerTheorem.Topologies.ModularTopologies` | `false` |
+| `#009` | 1 | `Topologies` | `—` | `GeometricTopologies` | `Topologies.GeometricTopologies` | `ExactFlickerTheorem.Topologies.GeometricTopologies` | `false` |
+| `#010` | 1 | `Topologies` | `—` | `CoordinateGridTopology` | `Topologies.CoordinateGridTopology` | `ExactFlickerTheorem.Topologies.CoordinateGridTopology` | `false` |
+| `#011` | 1 | `Topologies` | `—` | `ModularSignatures` | `Topologies.ModularSignatures` | `ExactFlickerTheorem.Topologies.ModularSignatures` | `false` |
+| `#012` | 1 | `Topologies` | `—` | `PrimeModularSignatures` | `Topologies.PrimeModularSignatures` | `ExactFlickerTheorem.Topologies.PrimeModularSignatures` | `false` |
+| `#013` | 1 | `Topologies` | `—` | `FiveUP_WaveShear_Quotient_CRT_BridgeGuard` | `Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard` | `ExactFlickerTheorem.Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard` | `false` |
+| `#014` | 1 | `Topologies` | `—` | `FiveUP_19UPSpace` | `Topologies.FiveUP_19UPSpace` | `ExactFlickerTheorem.Topologies.FiveUP_19UPSpace` | `false` |
+| `#015` | 1 | `Topologies` | `—` | `ComplexExtensionTopology` | `Topologies.ComplexExtensionTopology` | `ExactFlickerTheorem.Topologies.ComplexExtensionTopology` | **QUAR** |
+| `#016` | 2 | `PrimePulseGenerator` | `—` | `PrimePulseGeneratorSource` | `PrimePulseGenerator.PrimePulseGeneratorSource` | `ExactFlickerTheorem.PrimePulseGenerator.PrimePulseGeneratorSource` | `false` |
+| `#017` | 2 | `PrimePulseGenerator` | `—` | `FactorialPrimorialGeneratorSource` | `PrimePulseGenerator.FactorialPrimorialGeneratorSource` | `ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource` | `false` |
+| `#018` | 2 | `PrimePulseGenerator` | `—` | `PrimeKnowledgeRules` | `PrimePulseGenerator.PrimeKnowledgeRules` | `ExactFlickerTheorem.PrimePulseGenerator.PrimeKnowledgeRules` | `false` |
+| `#019` | 2 | `PrimePulseGenerator` | `—` | `PrimeWavePulseGeneratorSource` | `PrimePulseGenerator.PrimeWavePulseGeneratorSource` | `ExactFlickerTheorem.PrimePulseGenerator.PrimeWavePulseGeneratorSource` | `false` |
+| `#020` | 2 | `PrimePulseGenerator` | `—` | `FTDMPrimeSourceGenerator` | `PrimePulseGenerator.FTDMPrimeSourceGenerator` | `ExactFlickerTheorem.PrimePulseGenerator.FTDMPrimeSourceGenerator` | `false` |
+| `#021` | 3 | `ExactSpecies` | `PrimeEX` | `PrimeExDefinitions` | `ExactSpecies.PrimeEX.PrimeExDefinitions` | `ExactFlickerTheorem.ExactSpecies.PrimeEX.PrimeExDefinitions` | `false` |
+| `#022` | 3 | `ExactSpecies` | `PrimeEX` | `ExSquareExCubeAbsorbers` | `ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers` | `ExactFlickerTheorem.ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers` | `false` |
+| `#023` | 3 | `ExactSpecies` | `PrimeEX` | `DehydratingPrimeEx` | `ExactSpecies.PrimeEX.DehydratingPrimeEx` | `ExactFlickerTheorem.ExactSpecies.PrimeEX.DehydratingPrimeEx` | `false` |
+| `#024` | 3 | `ExactSpecies` | `PrimeEX` | `RehydratingPrimeEx` | `ExactSpecies.PrimeEX.RehydratingPrimeEx` | `ExactFlickerTheorem.ExactSpecies.PrimeEX.RehydratingPrimeEx` | `false` |
+| `#025` | 3 | `ExactSpecies` | `—` | `PvenDefinitions` | `ExactSpecies.PvenDefinitions` | `ExactFlickerTheorem.ExactSpecies.PvenDefinitions` | `false` |
+| `#026` | 3 | `ExactSpecies` | `—` | `RSC_canonicalDefinitions` | `ExactSpecies.RSC_canonicalDefinitions` | `ExactFlickerTheorem.ExactSpecies.RSC_canonicalDefinitions` | `false` |
+| `#027` | 3 | `ExactSpecies` | `—` | `ExactSpecies_canonicalDefinitions` | `ExactSpecies.ExactSpecies_canonicalDefinitions` | `ExactFlickerTheorem.ExactSpecies.ExactSpecies_canonicalDefinitions` | `false` |
+| `#028` | 3 | `ExactSpecies` | `—` | `PseudoRSC_canonicalDefinitions` | `ExactSpecies.PseudoRSC_canonicalDefinitions` | `ExactFlickerTheorem.ExactSpecies.PseudoRSC_canonicalDefinitions` | `false` |
+| `#029` | 3 | `ExactSpecies` | `—` | `PseudoExactSpeciesDefinitions` | `ExactSpecies.PseudoExactSpeciesDefinitions` | `ExactFlickerTheorem.ExactSpecies.PseudoExactSpeciesDefinitions` | `false` |
+| `#030` | 3 | `ExactSpecies` | `—` | `FourRailPrimeSpecies` | `ExactSpecies.FourRailPrimeSpecies` | `ExactFlickerTheorem.ExactSpecies.FourRailPrimeSpecies` | `false` |
+| `#031` | 3 | `ExactSpecies` | `—` | `SixRail_EvenSpecies` | `ExactSpecies.SixRail_EvenSpecies` | `ExactFlickerTheorem.ExactSpecies.SixRail_EvenSpecies` | `false` |
+| `#032` | 3 | `ExactSpecies` | `Catalan` | `CatalanWeightingFunctions` | `ExactSpecies.Catalan.CatalanWeightingFunctions` | `ExactFlickerTheorem.ExactSpecies.Catalan.CatalanWeightingFunctions` | `false` |
+| `#033` | 3 | `ExactSpecies` | `Catalan` | `AdditionalCatalan` | `ExactSpecies.Catalan.AdditionalCatalan` | `ExactFlickerTheorem.ExactSpecies.Catalan.AdditionalCatalan` | `false` |
+| `#034` | 4 | `FlickerWaveform` | `—` | `PrefixCoset_Definition` | `FlickerWaveform.PrefixCoset_Definition` | `ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition` | `false` |
+| `#035` | 4 | `FlickerWaveform` | `—` | `WaveSegmentDefinition` | `FlickerWaveform.WaveSegmentDefinition` | `ExactFlickerTheorem.FlickerWaveform.WaveSegmentDefinition` | `false` |
+| `#036` | 4 | `FlickerWaveform` | `—` | `FactorialPrimorial_Anchor_Lighthouse` | `FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse` | `ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse` | `false` |
+| `#037` | 4 | `FlickerWaveform` | `—` | `SquariorialCuborial_Anchor_Lighthouse` | `FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse` | `ExactFlickerTheorem.FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse` | `false` |
+| `#038` | 4 | `FlickerWaveform` | `—` | `VariableAnchor` | `FlickerWaveform.VariableAnchor` | `ExactFlickerTheorem.FlickerWaveform.VariableAnchor` | `false` |
+| `#039` | 4 | `FlickerWaveform` | `—` | `NumberLine_ObstructionDensity_Bisection` | `FlickerWaveform.NumberLine_ObstructionDensity_Bisection` | `ExactFlickerTheorem.FlickerWaveform.NumberLine_ObstructionDensity_Bisection` | `false` |
+| `#040` | 4 | `FlickerWaveform` | `—` | `PrimeFlicker_Definitions` | `FlickerWaveform.PrimeFlicker_Definitions` | `ExactFlickerTheorem.FlickerWaveform.PrimeFlicker_Definitions` | `false` |
+| `#041` | 4 | `FlickerWaveform` | `—` | `PrimeWavePulseFlickerBridge` | `FlickerWaveform.PrimeWavePulseFlickerBridge` | `ExactFlickerTheorem.FlickerWaveform.PrimeWavePulseFlickerBridge` | `false` |
+| `#042` | 4 | `FlickerWaveform` | `—` | `ExactSpeciesBridge` | `FlickerWaveform.ExactSpeciesBridge` | `ExactFlickerTheorem.FlickerWaveform.ExactSpeciesBridge` | `false` |
+| `#043` | 4 | `FlickerWaveform` | `—` | `ExactFlicker` | `FlickerWaveform.ExactFlicker` | `ExactFlickerTheorem.FlickerWaveform.ExactFlicker` | `false` |
+| `#044` | 4 | `FlickerWaveform` | `Evolution` | `FibonacciGearTransitions` | `FlickerWaveform.Evolution.FibonacciGearTransitions` | `ExactFlickerTheorem.FlickerWaveform.Evolution.FibonacciGearTransitions` | `false` |
+| `#045` | 4 | `FlickerWaveform` | `Evolution` | `LucasLimiters` | `FlickerWaveform.Evolution.LucasLimiters` | `ExactFlickerTheorem.FlickerWaveform.Evolution.LucasLimiters` | `false` |
+| `#046` | 4 | `FlickerWaveform` | `Evolution` | `PseudoFibonacciGearTransitions` | `FlickerWaveform.Evolution.PseudoFibonacciGearTransitions` | `ExactFlickerTheorem.FlickerWaveform.Evolution.PseudoFibonacciGearTransitions` | `false` |
+| `#047` | 4 | `FlickerWaveform` | `Evolution` | `PseudoLucasLimiters` | `FlickerWaveform.Evolution.PseudoLucasLimiters` | `ExactFlickerTheorem.FlickerWaveform.Evolution.PseudoLucasLimiters` | `false` |
+| `#048` | 4 | `FlickerWaveform` | `Evolution` | `PnPlusOneFlickerEvolution` | `FlickerWaveform.Evolution.PnPlusOneFlickerEvolution` | `ExactFlickerTheorem.FlickerWaveform.Evolution.PnPlusOneFlickerEvolution` | `false` |
+| `#049` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `BurauGapRepresentation` | `FTDM_Orthogonal_WaveModulator.BurauGapRepresentation` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.BurauGapRepresentation` | `false` |
+| `#050` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `BurauPseudoGapRepresentation` | `FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation` | `false` |
+| `#051` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `CosetTensorBridge` | `FTDM_Orthogonal_WaveModulator.CosetTensorBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge` | `false` |
+| `#052` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `TimeDivisionGapMultiplexor` | `FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor` | `false` |
+| `#053` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `OrthogonalFrequencyTDMmultiplexor` | `FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor` | `false` |
+| `#054` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `PrimeWavePulseFrequencyBridge` | `FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge` | `false` |
+| `#055` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `ExactRSCBridge` | `FTDM_Orthogonal_WaveModulator.ExactRSCBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.ExactRSCBridge` | `false` |
+| `#056` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `PseudoRSCBridge` | `FTDM_Orthogonal_WaveModulator.PseudoRSCBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.PseudoRSCBridge` | `false` |
+| `#057` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `ExactFTDMWaveform` | `FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform` | `false` |
+| `#058` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `PseudoFTDMWaveform` | `FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform` | `false` |
+| `#059` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `FTDMWaveform` | `FTDM_Orthogonal_WaveModulator.FTDMWaveform` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.FTDMWaveform` | `false` |
+| `#060` | 5 | `FTDM_Orthogonal_WaveModulator` | `Experimental` | `PrimePulseWaveSampler` | `FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler` | `false` |
+| `#061` | 5 | `FTDM_Orthogonal_WaveModulator` | `Experimental` | `PrimeEX_oscilloscope` | `FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope` | `false` |
+| `#062` | 5 | `FTDM_Orthogonal_WaveModulator` | `Experimental` | `PrimeLike_Raster` | `FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster` | `false` |
+| `#063` | 5 | `FTDM_Orthogonal_WaveModulator` | `Experimental` | `PseudoPrimeLike_Raster` | `FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster` | `false` |
+| `#064` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `FTDMPulseLocalSet` | `FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet` | `false` |
+| `#065` | 6 | `LimitsAndBounds` | `—` | `CompositeKnowledgeRules` | `LimitsAndBounds.CompositeKnowledgeRules` | `ExactFlickerTheorem.LimitsAndBounds.CompositeKnowledgeRules` | `false` |
+| `#066` | 6 | `LimitsAndBounds` | `—` | `LPFownershipRules` | `LimitsAndBounds.LPFownershipRules` | `ExactFlickerTheorem.LimitsAndBounds.LPFownershipRules` | `false` |
+| `#067` | 6 | `LimitsAndBounds` | `—` | `PseudoLPFownershipRules` | `LimitsAndBounds.PseudoLPFownershipRules` | `ExactFlickerTheorem.LimitsAndBounds.PseudoLPFownershipRules` | `false` |
+| `#068` | 6 | `LimitsAndBounds` | `—` | `GPFownershipRules` | `LimitsAndBounds.GPFownershipRules` | `ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules` | `false` |
+| `#069` | 6 | `LimitsAndBounds` | `—` | `PseudoGPFownershipRules` | `LimitsAndBounds.PseudoGPFownershipRules` | `ExactFlickerTheorem.LimitsAndBounds.PseudoGPFownershipRules` | `false` |
+| `#070` | 6 | `LimitsAndBounds` | `—` | `UniversalModularRestrictions` | `LimitsAndBounds.UniversalModularRestrictions` | `ExactFlickerTheorem.LimitsAndBounds.UniversalModularRestrictions` | `false` |
+| `#071` | 6 | `LimitsAndBounds` | `—` | `LocalModularRestrictions` | `LimitsAndBounds.LocalModularRestrictions` | `ExactFlickerTheorem.LimitsAndBounds.LocalModularRestrictions` | `false` |
+| `#072` | 6 | `LimitsAndBounds` | `—` | `UniversalExactSpeciesDensities` | `LimitsAndBounds.UniversalExactSpeciesDensities` | `ExactFlickerTheorem.LimitsAndBounds.UniversalExactSpeciesDensities` | `false` |
+| `#073` | 6 | `LimitsAndBounds` | `—` | `PrimeProgressionPnPlusOneRules` | `LimitsAndBounds.PrimeProgressionPnPlusOneRules` | `ExactFlickerTheorem.LimitsAndBounds.PrimeProgressionPnPlusOneRules` | `false` |
+| `#074` | 6 | `LimitsAndBounds` | `—` | `PrimorialProgressionPnPlusOneRules` | `LimitsAndBounds.PrimorialProgressionPnPlusOneRules` | `ExactFlickerTheorem.LimitsAndBounds.PrimorialProgressionPnPlusOneRules` | `false` |
+| `#075` | 6 | `LimitsAndBounds` | `Shield_AntiShield` | `BilateralShieldCoalescence` | `LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence` | `ExactFlickerTheorem.LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence` | `false` |
+| `#076` | 6 | `LimitsAndBounds` | `Shield_AntiShield` | `AntiShieldCountercaseCover` | `LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover` | `ExactFlickerTheorem.LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover` | `false` |
+| `#077` | 6 | `LimitsAndBounds` | `Shield_AntiShield` | `ThreePrimeHorizonPincer` | `LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer` | `ExactFlickerTheorem.LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer` | `false` |
+| `#078` | 6 | `LimitsAndBounds` | `PrimeGaps` | `MaxNextPrimeGap` | `LimitsAndBounds.PrimeGaps.MaxNextPrimeGap` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MaxNextPrimeGap` | `false` |
+| `#079` | 6 | `LimitsAndBounds` | `PrimeGaps` | `MaxNextPrimeGapInjectivity` | `LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity` | `false` |
+| `#080` | 6 | `LimitsAndBounds` | `PrimeGaps` | `MaxPrimeGapGenerator` | `LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator` | `false` |
+| `#081` | 6 | `LimitsAndBounds` | `PrimeGaps` | `FibonacciGapGrowthRate` | `LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate` | `false` |
+| `#082` | 7 | `Operations` | `ReciprocityRules` | `ReciprocityRules` | `Operations.ReciprocityRules.ReciprocityRules` | `ExactFlickerTheorem.Operations.ReciprocityRules.ReciprocityRules` | `false` |
+| `#083` | 7 | `Operations` | `ReciprocityRules` | `ReciprocalRules` | `Operations.ReciprocityRules.ReciprocalRules` | `ExactFlickerTheorem.Operations.ReciprocityRules.ReciprocalRules` | `false` |
+| `#084` | 7 | `Operations` | `ReciprocityRules` | `ModularComplementRules` | `Operations.ReciprocityRules.ModularComplementRules` | `ExactFlickerTheorem.Operations.ReciprocityRules.ModularComplementRules` | `false` |
+| `#085` | 7 | `Operations` | `ReciprocityRules` | `ComplexReciprocalRules` | `Operations.ReciprocityRules.ComplexReciprocalRules` | `ExactFlickerTheorem.Operations.ReciprocityRules.ComplexReciprocalRules` | **QUAR** |
+| `#086` | 7 | `Operations` | `OMC` | `OMC5iBER_Definition` | `Operations.OMC.OMC5iBER_Definition` | `ExactFlickerTheorem.Operations.OMC.OMC5iBER_Definition` | `false` |
+| `#087` | 7 | `Operations` | `OMC` | `OMCsubgroupDefinitions` | `Operations.OMC.OMCsubgroupDefinitions` | `ExactFlickerTheorem.Operations.OMC.OMCsubgroupDefinitions` | `false` |
+| `#088` | 7 | `Operations` | `OMC` | `QuotientWaveShearCRT` | `Operations.OMC.QuotientWaveShearCRT` | `ExactFlickerTheorem.Operations.OMC.QuotientWaveShearCRT` | `false` |
+| `#089` | 7 | `Operations` | `OMC` | `OMCBitwiseOperations` | `Operations.OMC.OMCBitwiseOperations` | `ExactFlickerTheorem.Operations.OMC.OMCBitwiseOperations` | `false` |
+| `#090` | 7 | `Operations` | `OMC` | `OMCPairwiseOperations` | `Operations.OMC.OMCPairwiseOperations` | `ExactFlickerTheorem.Operations.OMC.OMCPairwiseOperations` | `false` |
+| `#091` | 7 | `Operations` | `OMC` | `O_5iBER_Topology_Extension` | `Operations.OMC.O_5iBER_Topology_Extension` | `ExactFlickerTheorem.Operations.OMC.O_5iBER_Topology_Extension` | `false` |
+| `#092` | 7 | `Operations` | `MUR` | `MURminWindowRules` | `Operations.MUR.MURminWindowRules` | `ExactFlickerTheorem.Operations.MUR.MURminWindowRules` | `false` |
+| `#093` | 7 | `Operations` | `MUR` | `MURmaxWindowRules` | `Operations.MUR.MURmaxWindowRules` | `ExactFlickerTheorem.Operations.MUR.MURmaxWindowRules` | `false` |
+| `#094` | 7 | `Operations` | `MUR` | `MURVariableWindowRules` | `Operations.MUR.MURVariableWindowRules` | `ExactFlickerTheorem.Operations.MUR.MURVariableWindowRules` | `false` |
+| `#095` | 7 | `Operations` | `MUR` | `MURWaveSymmetricSumRules` | `Operations.MUR.MURWaveSymmetricSumRules` | `ExactFlickerTheorem.Operations.MUR.MURWaveSymmetricSumRules` | `false` |
+| `#096` | 7 | `Operations` | `MUR` | `MURsummation` | `Operations.MUR.MURsummation` | `ExactFlickerTheorem.Operations.MUR.MURsummation` | `false` |
+| `#097` | 7 | `Operations` | `—` | `OvercomingSelbergParity` | `Operations.OvercomingSelbergParity` | `ExactFlickerTheorem.Operations.OvercomingSelbergParity` | `false` |
+| `#098` | 8 | `Goldbach` | `limits` | `EvenToMidpointRelationships` | `Goldbach.limits.EvenToMidpointRelationships` | `ExactFlickerTheorem.Goldbach.limits.EvenToMidpointRelationships` | `false` |
+| `#099` | 8 | `Goldbach` | `limits` | `EvenToPrimeComplementRelationships` | `Goldbach.limits.EvenToPrimeComplementRelationships` | `ExactFlickerTheorem.Goldbach.limits.EvenToPrimeComplementRelationships` | `false` |
+| `#100` | 8 | `Goldbach` | `limits` | `MidpointToPrimeComplementRelationships` | `Goldbach.limits.MidpointToPrimeComplementRelationships` | `ExactFlickerTheorem.Goldbach.limits.MidpointToPrimeComplementRelationships` | `false` |
+| `#101` | 8 | `Goldbach` | `limits` | `PrimeToPrimeComplementRelationships` | `Goldbach.limits.PrimeToPrimeComplementRelationships` | `ExactFlickerTheorem.Goldbach.limits.PrimeToPrimeComplementRelationships` | `false` |
+| `#102` | 8 | `Goldbach` | `limits` | `PureNDyadicPrimeSupply` | `Goldbach.limits.PureNDyadicPrimeSupply` | `ExactFlickerTheorem.Goldbach.limits.PureNDyadicPrimeSupply` | `false` |
+| `#103` | 8 | `Goldbach` | `limits` | `FibonacciAndEulerRelationships` | `Goldbach.limits.FibonacciAndEulerRelationships` | `ExactFlickerTheorem.Goldbach.limits.FibonacciAndEulerRelationships` | `false` |
+| `#104` | 8 | `Goldbach` | `—` | `GoldbachEvenSpecies` | `Goldbach.GoldbachEvenSpecies` | `ExactFlickerTheorem.Goldbach.GoldbachEvenSpecies` | `false` |
+| `#105` | 8 | `Goldbach` | `—` | `ValidGoldbachEvenRules` | `Goldbach.ValidGoldbachEvenRules` | `ExactFlickerTheorem.Goldbach.ValidGoldbachEvenRules` | `false` |
+| `#106` | 8 | `Goldbach` | `—` | `CountercaseGoldbachRules` | `Goldbach.CountercaseGoldbachRules` | `ExactFlickerTheorem.Goldbach.CountercaseGoldbachRules` | `false` |
+| `#107` | 8 | `Goldbach` | `—` | `SemiprimeWitness` | `Goldbach.SemiprimeWitness` | `ExactFlickerTheorem.Goldbach.SemiprimeWitness` | `false` |
+| `#108` | 8 | `Goldbach` | `—` | `SemiprimeWitnessLock` | `Goldbach.SemiprimeWitnessLock` | `ExactFlickerTheorem.Goldbach.SemiprimeWitnessLock` | `false` |
+| `#109` | 8 | `Goldbach` | `—` | `SecantParabola` | `Goldbach.SecantParabola` | `ExactFlickerTheorem.Goldbach.SecantParabola` | `false` |
+| `#110` | 8 | `Goldbach` | `—` | `CayleyTrianglesPyelotomy` | `Goldbach.CayleyTrianglesPyelotomy` | `ExactFlickerTheorem.Goldbach.CayleyTrianglesPyelotomy` | `false` |
+| `#111` | 8 | `Goldbach` | `—` | `OtherLocalLawsAndLimits` | `Goldbach.OtherLocalLawsAndLimits` | `ExactFlickerTheorem.Goldbach.OtherLocalLawsAndLimits` | `false` |
+| `#112` | 8 | `Goldbach` | `—` | `FubiniCellTranspose6dPlacement` | `Goldbach.FubiniCellTranspose6dPlacement` | `ExactFlickerTheorem.Goldbach.FubiniCellTranspose6dPlacement` | `false` |
+| `#113` | 8 | `Goldbach` | `—` | `ExactFlickerGeneralizedGoldbachBinary` | `Goldbach.ExactFlickerGeneralizedGoldbachBinary` | `ExactFlickerTheorem.Goldbach.ExactFlickerGeneralizedGoldbachBinary` | `false` |
+| `#114` | 8 | `Goldbach` | `—` | `TernaryCrossover` | `Goldbach.TernaryCrossover` | `ExactFlickerTheorem.Goldbach.TernaryCrossover` | `false` |
+| `#115` | 9 | `TwinPrimes` | `—` | `TwinWaveFunctions` | `TwinPrimes.TwinWaveFunctions` | `ExactFlickerTheorem.TwinPrimes.TwinWaveFunctions` | `false` |
+| `#116` | 9 | `TwinPrimes` | `—` | `TwinReciprocalSegmentReduction` | `TwinPrimes.TwinReciprocalSegmentReduction` | `ExactFlickerTheorem.TwinPrimes.TwinReciprocalSegmentReduction` | `false` |
+| `#117` | 9 | `TwinPrimes` | `—` | `TwinMod24ParityExclusion` | `TwinPrimes.TwinMod24ParityExclusion` | `ExactFlickerTheorem.TwinPrimes.TwinMod24ParityExclusion` | `false` |
+| `#118` | 9 | `TwinPrimes` | `—` | `TwinSegmentRelayAndBisection` | `TwinPrimes.TwinSegmentRelayAndBisection` | `ExactFlickerTheorem.TwinPrimes.TwinSegmentRelayAndBisection` | `false` |

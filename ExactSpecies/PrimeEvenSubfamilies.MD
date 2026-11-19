@@ -21,7 +21,7 @@ Every positive even integer $E$ maps uniquely onto one of the **6 residue lanes 
 
 | Even Family ($E \bmod 12$) | Primary High-Scale Rail Couplings ($p, q \ge 5$) | Lower-Prime Boundary Couplings (`P_Lower` $\{2, 3\}$) |
 | --- | --- | --- |
-| **`E_2` ($E \equiv 2 \pmod{12}$)** | `(R1, R1)`, `(R7, R7)`, `(R5, R11)` | None for $E > 4$ ($2+2=4$ is the sole `P_Lower` pair) |
+| **`E_2` ($E \equiv 2 \pmod{12}$)** | `(R1, R1)`, `(R7, R7)` (homo-rail self-couplings only; $5 + 11 \equiv 4 \pmod{12}$ routes to `E_4`) | None for $E > 10$ ($2+2=4$, $5+5=10$ in `P_Lower`) |
 | **`E_4` ($E \equiv 4 \pmod{12}$)** | `(R5, R11)` **only** (single locked cross-channel) | `3 + R1` (at most one witness using $p=3$) |
 | **`E_6` ($E \equiv 6 \pmod{12}$)** | `(R1, R5)`, `(R7, R11)` | `3 + 3 = 6` (single boundary case) |
 | **`E_8` ($E \equiv 8 \pmod{12}$)** | `(R1, R7)` **only** (single locked cross-channel) | `3 + R5` (at most one witness using $p=3$) |
@@ -36,4 +36,4 @@ Every positive even integer $E$ maps uniquely onto one of the **6 residue lanes 
 * **Boundary isolation:** Putting `P_Lower` ($\{2, 3\}$) in its own subfamily isolates every $p=2$ and $p=3$ edge-case witness ($3 + (E - 3)$) into a single boundary check, leaving the main asymptotic/shield machinery operating purely on the 4 Klein-group rails $\{R_1, R_5, R_7, R_{11}\}$.
 * **Optional Odd-Core Overlay:** If you still want to track the odd-core factor structure ($U = R \cdot S^2 \cdot C^3$) inside each of the 6 even families, it now attaches cleanly as a secondary property of $E$ without creating vacuous grid cells.
 
-One quick detail to lock down before writing code: do you want **`P_Lower` = $\{2, 3\}$** (primes $< 4$, so $5$ starts `R5` cleanly as the first element of $5 \pmod{12}$), or literally **$p < 6$** ($\{2, 3, 5\}$, making $5$ a boundary prime too)?
+One quick detail locked down in `ExactFlickerTheorem` (`v1.5`, `#030`–`#031`): **`P_Lower` = $\{2, 3, 5\}$** ($p < 6 = P_2\#$, aligning with the first Prefix/Wave boundary while $5$ retains mod-12 rail `5` compatibility).

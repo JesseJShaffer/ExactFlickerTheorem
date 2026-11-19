@@ -1,20 +1,27 @@
 {
-  "version": "1.0",
-  "date": "2026-11-17",
+  "version": "1.5",
+  "date": "2026-11-18",
   "total_modules": 118,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
   "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
+  "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
   "modules": [
     {
       "index": 1,
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.Domains.NaturalNumbers",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.Domains.NaturalNumbers",
       "stub_path": "Topologies/Domains/NaturalNumbers.leanholder",
       "direct_public_imports": [
         "Mathlib.Topology.Order",
-        "Mathlib.Data.Finset.Basic"
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.Field.Rat"
       ],
       "quarantined_rc": false
     },
@@ -23,10 +30,12 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.Domains.PvenDomains",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.Domains.PvenDomains",
       "stub_path": "Topologies/Domains/PvenDomains.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.NaturalNumbers",
-        "Mathlib.Data.Nat.Prime.Basic"
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Algebra.Squarefree.Basic"
       ],
       "quarantined_rc": false
     },
@@ -35,6 +44,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.Domains.ExactExponentDomains_PrimeEx",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.Domains.ExactExponentDomains_PrimeEx",
       "stub_path": "Topologies/Domains/ExactExponentDomains_PrimeEx.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.PvenDomains"
@@ -46,10 +56,12 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.Domains.RealNumbers",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.Domains.RealNumbers",
       "stub_path": "Topologies/Domains/RealNumbers.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.NaturalNumbers",
-        "Mathlib.Topology.Instances.Real"
+        "Mathlib.Topology.Instances.Real.Lemmas",
+        "Mathlib.Data.Real.Sqrt"
       ],
       "quarantined_rc": true
     },
@@ -58,6 +70,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.PureBaseN",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.PureBaseN",
       "stub_path": "Topologies/PureBaseN.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.NaturalNumbers"
@@ -69,6 +82,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.AbsorbersNeutralElementsAndExclusions",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.AbsorbersNeutralElementsAndExclusions",
       "stub_path": "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.ExactExponentDomains_PrimeEx"
@@ -80,6 +94,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.ArithmeticTopologies",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.ArithmeticTopologies",
       "stub_path": "Topologies/ArithmeticTopologies.leanholder",
       "direct_public_imports": [
         "Topologies.PureBaseN",
@@ -92,9 +107,11 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.ModularTopologies",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.ModularTopologies",
       "stub_path": "Topologies/ModularTopologies.leanholder",
       "direct_public_imports": [
-        "Topologies.ArithmeticTopologies"
+        "Topologies.ArithmeticTopologies",
+        "Mathlib.Data.Nat.Totient"
       ],
       "quarantined_rc": false
     },
@@ -103,6 +120,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.GeometricTopologies",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.GeometricTopologies",
       "stub_path": "Topologies/GeometricTopologies.leanholder",
       "direct_public_imports": [
         "Topologies.PureBaseN",
@@ -115,6 +133,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.CoordinateGridTopology",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.CoordinateGridTopology",
       "stub_path": "Topologies/CoordinateGridTopology.leanholder",
       "direct_public_imports": [
         "Topologies.ModularTopologies",
@@ -127,6 +146,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.ModularSignatures",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.ModularSignatures",
       "stub_path": "Topologies/ModularSignatures.leanholder",
       "direct_public_imports": [
         "Topologies.ModularTopologies",
@@ -139,6 +159,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.PrimeModularSignatures",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.PrimeModularSignatures",
       "stub_path": "Topologies/PrimeModularSignatures.leanholder",
       "direct_public_imports": [
         "Topologies.ModularSignatures",
@@ -151,6 +172,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
       "stub_path": "Topologies/FiveUP_WaveShear_Quotient_CRT_BridgeGuard.leanholder",
       "direct_public_imports": [
         "Topologies.CoordinateGridTopology",
@@ -163,6 +185,7 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.FiveUP_19UPSpace",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.FiveUP_19UPSpace",
       "stub_path": "Topologies/FiveUP_19UPSpace.leanholder",
       "direct_public_imports": [
         "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
@@ -175,10 +198,12 @@
       "stage": 1,
       "folder": "Topologies",
       "module": "Topologies.ComplexExtensionTopology",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.ComplexExtensionTopology",
       "stub_path": "Topologies/ComplexExtensionTopology.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.RealNumbers",
-        "Topologies.ModularTopologies"
+        "Topologies.ModularTopologies",
+        "Mathlib.Data.Complex.Basic"
       ],
       "quarantined_rc": true
     },
@@ -187,6 +212,7 @@
       "stage": 2,
       "folder": "PrimePulseGenerator",
       "module": "PrimePulseGenerator.PrimePulseGeneratorSource",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.PrimePulseGeneratorSource",
       "stub_path": "PrimePulseGenerator/PrimePulseGeneratorSource.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.PvenDomains",
@@ -199,6 +225,7 @@
       "stage": 2,
       "folder": "PrimePulseGenerator",
       "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource",
       "stub_path": "PrimePulseGenerator/FactorialPrimorialGeneratorSource.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.PvenDomains",
@@ -211,6 +238,7 @@
       "stage": 2,
       "folder": "PrimePulseGenerator",
       "module": "PrimePulseGenerator.PrimeKnowledgeRules",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.PrimeKnowledgeRules",
       "stub_path": "PrimePulseGenerator/PrimeKnowledgeRules.leanholder",
       "direct_public_imports": [
         "PrimePulseGenerator.PrimePulseGeneratorSource",
@@ -223,10 +251,12 @@
       "stage": 2,
       "folder": "PrimePulseGenerator",
       "module": "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.PrimeWavePulseGeneratorSource",
       "stub_path": "PrimePulseGenerator/PrimeWavePulseGeneratorSource.leanholder",
       "direct_public_imports": [
         "PrimePulseGenerator.PrimeKnowledgeRules",
-        "Topologies.ModularTopologies"
+        "Topologies.ModularTopologies",
+        "Mathlib.Algebra.Polynomial.Eval.Defs"
       ],
       "quarantined_rc": false
     },
@@ -235,6 +265,7 @@
       "stage": 2,
       "folder": "PrimePulseGenerator",
       "module": "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.FTDMPrimeSourceGenerator",
       "stub_path": "PrimePulseGenerator/FTDMPrimeSourceGenerator.leanholder",
       "direct_public_imports": [
         "PrimePulseGenerator.PrimePulseGeneratorSource",
@@ -249,6 +280,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PrimeEX.PrimeExDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PrimeEX.PrimeExDefinitions",
       "stub_path": "ExactSpecies/PrimeEX/PrimeExDefinitions.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.ExactExponentDomains_PrimeEx",
@@ -261,6 +293,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
       "stub_path": "ExactSpecies/PrimeEX/ExSquareExCubeAbsorbers.leanholder",
       "direct_public_imports": [
         "ExactSpecies.PrimeEX.PrimeExDefinitions",
@@ -273,6 +306,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PrimeEX.DehydratingPrimeEx",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PrimeEX.DehydratingPrimeEx",
       "stub_path": "ExactSpecies/PrimeEX/DehydratingPrimeEx.leanholder",
       "direct_public_imports": [
         "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers"
@@ -284,6 +318,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PrimeEX.RehydratingPrimeEx",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PrimeEX.RehydratingPrimeEx",
       "stub_path": "ExactSpecies/PrimeEX/RehydratingPrimeEx.leanholder",
       "direct_public_imports": [
         "ExactSpecies.PrimeEX.DehydratingPrimeEx"
@@ -295,6 +330,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PvenDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PvenDefinitions",
       "stub_path": "ExactSpecies/PvenDefinitions.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.PvenDomains",
@@ -308,10 +344,12 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.RSC_canonicalDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.RSC_canonicalDefinitions",
       "stub_path": "ExactSpecies/RSC_canonicalDefinitions.leanholder",
       "direct_public_imports": [
         "ExactSpecies.PrimeEX.RehydratingPrimeEx",
-        "ExactSpecies.PvenDefinitions"
+        "ExactSpecies.PvenDefinitions",
+        "Mathlib.Algebra.MvPolynomial.Monad"
       ],
       "quarantined_rc": false
     },
@@ -320,9 +358,11 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.ExactSpecies_canonicalDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.ExactSpecies_canonicalDefinitions",
       "stub_path": "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder",
       "direct_public_imports": [
-        "ExactSpecies.RSC_canonicalDefinitions"
+        "ExactSpecies.RSC_canonicalDefinitions",
+        "Mathlib.Algebra.Polynomial.Derivative"
       ],
       "quarantined_rc": false
     },
@@ -331,6 +371,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PseudoRSC_canonicalDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PseudoRSC_canonicalDefinitions",
       "stub_path": "ExactSpecies/PseudoRSC_canonicalDefinitions.leanholder",
       "direct_public_imports": [
         "ExactSpecies.RSC_canonicalDefinitions",
@@ -343,6 +384,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.PseudoExactSpeciesDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.PseudoExactSpeciesDefinitions",
       "stub_path": "ExactSpecies/PseudoExactSpeciesDefinitions.leanholder",
       "direct_public_imports": [
         "ExactSpecies.PseudoRSC_canonicalDefinitions",
@@ -355,6 +397,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.FourRailPrimeSpecies",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.FourRailPrimeSpecies",
       "stub_path": "ExactSpecies/FourRailPrimeSpecies.leanholder",
       "direct_public_imports": [
         "ExactSpecies.ExactSpecies_canonicalDefinitions",
@@ -367,6 +410,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.SixRail_EvenSpecies",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.SixRail_EvenSpecies",
       "stub_path": "ExactSpecies/SixRail_EvenSpecies.leanholder",
       "direct_public_imports": [
         "ExactSpecies.FourRailPrimeSpecies",
@@ -379,6 +423,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.Catalan.CatalanWeightingFunctions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.Catalan.CatalanWeightingFunctions",
       "stub_path": "ExactSpecies/Catalan/CatalanWeightingFunctions.leanholder",
       "direct_public_imports": [
         "ExactSpecies.ExactSpecies_canonicalDefinitions",
@@ -391,6 +436,7 @@
       "stage": 3,
       "folder": "ExactSpecies",
       "module": "ExactSpecies.Catalan.AdditionalCatalan",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.Catalan.AdditionalCatalan",
       "stub_path": "ExactSpecies/Catalan/AdditionalCatalan.leanholder",
       "direct_public_imports": [
         "ExactSpecies.Catalan.CatalanWeightingFunctions",
@@ -404,6 +450,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.PrefixCoset_Definition",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition",
       "stub_path": "FlickerWaveform/PrefixCoset_Definition.leanholder",
       "direct_public_imports": [
         "Topologies.ModularTopologies",
@@ -416,6 +463,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.WaveSegmentDefinition",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.WaveSegmentDefinition",
       "stub_path": "FlickerWaveform/WaveSegmentDefinition.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.PrefixCoset_Definition",
@@ -428,6 +476,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
       "stub_path": "FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.PrefixCoset_Definition",
@@ -440,6 +489,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
       "stub_path": "FlickerWaveform/SquariorialCuborial_Anchor_Lighthouse.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
@@ -452,6 +502,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.VariableAnchor",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.VariableAnchor",
       "stub_path": "FlickerWaveform/VariableAnchor.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
@@ -464,6 +515,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
       "stub_path": "FlickerWaveform/NumberLine_ObstructionDensity_Bisection.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.WaveSegmentDefinition",
@@ -478,6 +530,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.PrimeFlicker_Definitions",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.PrimeFlicker_Definitions",
       "stub_path": "FlickerWaveform/PrimeFlicker_Definitions.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
@@ -490,6 +543,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.PrimeWavePulseFlickerBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.PrimeWavePulseFlickerBridge",
       "stub_path": "FlickerWaveform/PrimeWavePulseFlickerBridge.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.PrimeFlicker_Definitions",
@@ -502,6 +556,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.ExactSpeciesBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.ExactSpeciesBridge",
       "stub_path": "FlickerWaveform/ExactSpeciesBridge.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.PrimeFlicker_Definitions",
@@ -516,6 +571,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.ExactFlicker",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.ExactFlicker",
       "stub_path": "FlickerWaveform/ExactFlicker.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.PrimeWavePulseFlickerBridge",
@@ -528,6 +584,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.Evolution.FibonacciGearTransitions",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.Evolution.FibonacciGearTransitions",
       "stub_path": "FlickerWaveform/Evolution/FibonacciGearTransitions.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.ExactFlicker",
@@ -540,6 +597,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.Evolution.LucasLimiters",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.Evolution.LucasLimiters",
       "stub_path": "FlickerWaveform/Evolution/LucasLimiters.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.Evolution.FibonacciGearTransitions",
@@ -552,6 +610,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.Evolution.PseudoFibonacciGearTransitions",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.Evolution.PseudoFibonacciGearTransitions",
       "stub_path": "FlickerWaveform/Evolution/PseudoFibonacciGearTransitions.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.Evolution.FibonacciGearTransitions",
@@ -564,6 +623,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.Evolution.PseudoLucasLimiters",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.Evolution.PseudoLucasLimiters",
       "stub_path": "FlickerWaveform/Evolution/PseudoLucasLimiters.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.Evolution.PseudoFibonacciGearTransitions",
@@ -576,6 +636,7 @@
       "stage": 4,
       "folder": "FlickerWaveform",
       "module": "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
       "stub_path": "FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.Evolution.LucasLimiters",
@@ -589,6 +650,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
       "stub_path": "FTDM_Orthogonal_WaveModulator/BurauGapRepresentation.leanholder",
       "direct_public_imports": [
         "FlickerWaveform.ExactFlicker",
@@ -603,6 +665,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation",
       "stub_path": "FTDM_Orthogonal_WaveModulator/BurauPseudoGapRepresentation.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
@@ -615,6 +678,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
       "stub_path": "FTDM_Orthogonal_WaveModulator/CosetTensorBridge.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
@@ -628,6 +692,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor",
       "stub_path": "FTDM_Orthogonal_WaveModulator/TimeDivisionGapMultiplexor.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
@@ -641,6 +706,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
       "stub_path": "FTDM_Orthogonal_WaveModulator/OrthogonalFrequencyTDMmultiplexor.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor"
@@ -652,6 +718,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge",
       "stub_path": "FTDM_Orthogonal_WaveModulator/PrimeWavePulseFrequencyBridge.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
@@ -664,6 +731,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.ExactRSCBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.ExactRSCBridge",
       "stub_path": "FTDM_Orthogonal_WaveModulator/ExactRSCBridge.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
@@ -676,6 +744,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.PseudoRSCBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.PseudoRSCBridge",
       "stub_path": "FTDM_Orthogonal_WaveModulator/PseudoRSCBridge.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
@@ -688,6 +757,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform",
       "stub_path": "FTDM_Orthogonal_WaveModulator/ExactFTDMWaveform.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.ExactRSCBridge",
@@ -700,6 +770,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform",
       "stub_path": "FTDM_Orthogonal_WaveModulator/PseudoFTDMWaveform.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.PseudoRSCBridge",
@@ -712,6 +783,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.FTDMWaveform",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.FTDMWaveform",
       "stub_path": "FTDM_Orthogonal_WaveModulator/FTDMWaveform.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform",
@@ -724,6 +796,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler",
       "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PrimePulseWaveSampler.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.FTDMWaveform",
@@ -736,6 +809,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
       "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PrimeEX_oscilloscope.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler",
@@ -748,6 +822,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster",
       "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PrimeLike_Raster.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
@@ -760,6 +835,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.Experimental.PseudoPrimeLike_Raster",
       "stub_path": "FTDM_Orthogonal_WaveModulator/Experimental/PseudoPrimeLike_Raster.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope",
@@ -772,6 +848,7 @@
       "stage": 5,
       "folder": "FTDM_Orthogonal_WaveModulator",
       "module": "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
       "stub_path": "FTDM_Orthogonal_WaveModulator/FTDMPulseLocalSet.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster",
@@ -784,6 +861,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.CompositeKnowledgeRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.CompositeKnowledgeRules",
       "stub_path": "LimitsAndBounds/CompositeKnowledgeRules.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
@@ -796,6 +874,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.LPFownershipRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.LPFownershipRules",
       "stub_path": "LimitsAndBounds/LPFownershipRules.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.CompositeKnowledgeRules",
@@ -808,6 +887,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PseudoLPFownershipRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PseudoLPFownershipRules",
       "stub_path": "LimitsAndBounds/PseudoLPFownershipRules.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.LPFownershipRules",
@@ -820,6 +900,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.GPFownershipRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules",
       "stub_path": "LimitsAndBounds/GPFownershipRules.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.CompositeKnowledgeRules",
@@ -832,6 +913,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PseudoGPFownershipRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PseudoGPFownershipRules",
       "stub_path": "LimitsAndBounds/PseudoGPFownershipRules.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.GPFownershipRules",
@@ -844,6 +926,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.UniversalModularRestrictions",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.UniversalModularRestrictions",
       "stub_path": "LimitsAndBounds/UniversalModularRestrictions.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.CompositeKnowledgeRules",
@@ -856,6 +939,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.LocalModularRestrictions",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.LocalModularRestrictions",
       "stub_path": "LimitsAndBounds/LocalModularRestrictions.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.UniversalModularRestrictions",
@@ -868,6 +952,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.UniversalExactSpeciesDensities",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.UniversalExactSpeciesDensities",
       "stub_path": "LimitsAndBounds/UniversalExactSpeciesDensities.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.GPFownershipRules",
@@ -880,6 +965,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PrimeProgressionPnPlusOneRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeProgressionPnPlusOneRules",
       "stub_path": "LimitsAndBounds/PrimeProgressionPnPlusOneRules.leanholder",
       "direct_public_imports": [
         "PrimePulseGenerator.PrimeKnowledgeRules",
@@ -893,6 +979,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PrimorialProgressionPnPlusOneRules",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimorialProgressionPnPlusOneRules",
       "stub_path": "LimitsAndBounds/PrimorialProgressionPnPlusOneRules.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.PrimeProgressionPnPlusOneRules",
@@ -906,6 +993,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
       "stub_path": "LimitsAndBounds/Shield_AntiShield/BilateralShieldCoalescence.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.LPFownershipRules",
@@ -918,6 +1006,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover",
       "stub_path": "LimitsAndBounds/Shield_AntiShield/AntiShieldCountercaseCover.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
@@ -930,6 +1019,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer",
       "stub_path": "LimitsAndBounds/Shield_AntiShield/ThreePrimeHorizonPincer.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
@@ -942,6 +1032,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
       "stub_path": "LimitsAndBounds/PrimeGaps/MaxNextPrimeGap.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.GPFownershipRules",
@@ -954,6 +1045,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity",
       "stub_path": "LimitsAndBounds/PrimeGaps/MaxNextPrimeGapInjectivity.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
@@ -966,6 +1058,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
       "stub_path": "LimitsAndBounds/PrimeGaps/MaxPrimeGapGenerator.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity",
@@ -978,6 +1071,7 @@
       "stage": 6,
       "folder": "LimitsAndBounds",
       "module": "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate",
       "stub_path": "LimitsAndBounds/PrimeGaps/FibonacciGapGrowthRate.leanholder",
       "direct_public_imports": [
         "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
@@ -990,6 +1084,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.ReciprocityRules.ReciprocityRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.ReciprocityRules.ReciprocityRules",
       "stub_path": "Operations/ReciprocityRules/ReciprocityRules.leanholder",
       "direct_public_imports": [
         "Topologies.GeometricTopologies",
@@ -1002,6 +1097,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.ReciprocityRules.ReciprocalRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.ReciprocityRules.ReciprocalRules",
       "stub_path": "Operations/ReciprocityRules/ReciprocalRules.leanholder",
       "direct_public_imports": [
         "Operations.ReciprocityRules.ReciprocityRules",
@@ -1014,6 +1110,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.ReciprocityRules.ModularComplementRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.ReciprocityRules.ModularComplementRules",
       "stub_path": "Operations/ReciprocityRules/ModularComplementRules.leanholder",
       "direct_public_imports": [
         "Operations.ReciprocityRules.ReciprocityRules",
@@ -1026,6 +1123,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.ReciprocityRules.ComplexReciprocalRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.ReciprocityRules.ComplexReciprocalRules",
       "stub_path": "Operations/ReciprocityRules/ComplexReciprocalRules.leanholder",
       "direct_public_imports": [
         "Operations.ReciprocityRules.ReciprocityRules",
@@ -1038,6 +1136,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OMC.OMC5iBER_Definition",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.OMC5iBER_Definition",
       "stub_path": "Operations/OMC/OMC5iBER_Definition.leanholder",
       "direct_public_imports": [
         "Operations.ReciprocityRules.ModularComplementRules",
@@ -1050,6 +1149,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OMC.OMCsubgroupDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.OMCsubgroupDefinitions",
       "stub_path": "Operations/OMC/OMCsubgroupDefinitions.leanholder",
       "direct_public_imports": [
         "Operations.OMC.OMC5iBER_Definition",
@@ -1062,6 +1162,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OMC.QuotientWaveShearCRT",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.QuotientWaveShearCRT",
       "stub_path": "Operations/OMC/QuotientWaveShearCRT.leanholder",
       "direct_public_imports": [
         "Operations.OMC.OMCsubgroupDefinitions",
@@ -1074,6 +1175,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OMC.OMCBitwiseOperations",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.OMCBitwiseOperations",
       "stub_path": "Operations/OMC/OMCBitwiseOperations.leanholder",
       "direct_public_imports": [
         "Operations.OMC.QuotientWaveShearCRT"
@@ -1085,6 +1187,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OMC.OMCPairwiseOperations",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.OMCPairwiseOperations",
       "stub_path": "Operations/OMC/OMCPairwiseOperations.leanholder",
       "direct_public_imports": [
         "Operations.OMC.OMCBitwiseOperations",
@@ -1097,6 +1200,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OMC.O_5iBER_Topology_Extension",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.O_5iBER_Topology_Extension",
       "stub_path": "Operations/OMC/O_5iBER_Topology_Extension.leanholder",
       "direct_public_imports": [
         "Operations.OMC.OMCPairwiseOperations",
@@ -1109,6 +1213,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.MUR.MURminWindowRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.MUR.MURminWindowRules",
       "stub_path": "Operations/MUR/MURminWindowRules.leanholder",
       "direct_public_imports": [
         "Operations.OMC.OMCPairwiseOperations",
@@ -1121,6 +1226,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.MUR.MURmaxWindowRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.MUR.MURmaxWindowRules",
       "stub_path": "Operations/MUR/MURmaxWindowRules.leanholder",
       "direct_public_imports": [
         "Operations.MUR.MURminWindowRules",
@@ -1133,6 +1239,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.MUR.MURVariableWindowRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.MUR.MURVariableWindowRules",
       "stub_path": "Operations/MUR/MURVariableWindowRules.leanholder",
       "direct_public_imports": [
         "Operations.MUR.MURmaxWindowRules",
@@ -1145,6 +1252,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.MUR.MURWaveSymmetricSumRules",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.MUR.MURWaveSymmetricSumRules",
       "stub_path": "Operations/MUR/MURWaveSymmetricSumRules.leanholder",
       "direct_public_imports": [
         "Operations.MUR.MURVariableWindowRules",
@@ -1157,6 +1265,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.MUR.MURsummation",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.MUR.MURsummation",
       "stub_path": "Operations/MUR/MURsummation.leanholder",
       "direct_public_imports": [
         "Operations.MUR.MURWaveSymmetricSumRules",
@@ -1169,6 +1278,7 @@
       "stage": 7,
       "folder": "Operations",
       "module": "Operations.OvercomingSelbergParity",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OvercomingSelbergParity",
       "stub_path": "Operations/OvercomingSelbergParity.leanholder",
       "direct_public_imports": [
         "Operations.OMC.QuotientWaveShearCRT",
@@ -1182,6 +1292,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.limits.EvenToMidpointRelationships",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.limits.EvenToMidpointRelationships",
       "stub_path": "Goldbach/limits/EvenToMidpointRelationships.leanholder",
       "direct_public_imports": [
         "ExactSpecies.SixRail_EvenSpecies",
@@ -1194,6 +1305,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.limits.EvenToPrimeComplementRelationships",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.limits.EvenToPrimeComplementRelationships",
       "stub_path": "Goldbach/limits/EvenToPrimeComplementRelationships.leanholder",
       "direct_public_imports": [
         "Goldbach.limits.EvenToMidpointRelationships",
@@ -1206,6 +1318,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.limits.MidpointToPrimeComplementRelationships",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.limits.MidpointToPrimeComplementRelationships",
       "stub_path": "Goldbach/limits/MidpointToPrimeComplementRelationships.leanholder",
       "direct_public_imports": [
         "Goldbach.limits.EvenToPrimeComplementRelationships",
@@ -1218,6 +1331,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.limits.PrimeToPrimeComplementRelationships",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.limits.PrimeToPrimeComplementRelationships",
       "stub_path": "Goldbach/limits/PrimeToPrimeComplementRelationships.leanholder",
       "direct_public_imports": [
         "Goldbach.limits.MidpointToPrimeComplementRelationships",
@@ -1230,6 +1344,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.limits.PureNDyadicPrimeSupply",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.limits.PureNDyadicPrimeSupply",
       "stub_path": "Goldbach/limits/PureNDyadicPrimeSupply.leanholder",
       "direct_public_imports": [
         "Goldbach.limits.MidpointToPrimeComplementRelationships"
@@ -1241,6 +1356,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.limits.FibonacciAndEulerRelationships",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.limits.FibonacciAndEulerRelationships",
       "stub_path": "Goldbach/limits/FibonacciAndEulerRelationships.leanholder",
       "direct_public_imports": [
         "Goldbach.limits.PureNDyadicPrimeSupply",
@@ -1254,6 +1370,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.GoldbachEvenSpecies",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.GoldbachEvenSpecies",
       "stub_path": "Goldbach/GoldbachEvenSpecies.leanholder",
       "direct_public_imports": [
         "ExactSpecies.SixRail_EvenSpecies",
@@ -1266,6 +1383,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.ValidGoldbachEvenRules",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.ValidGoldbachEvenRules",
       "stub_path": "Goldbach/ValidGoldbachEvenRules.leanholder",
       "direct_public_imports": [
         "Goldbach.GoldbachEvenSpecies",
@@ -1278,6 +1396,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.CountercaseGoldbachRules",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.CountercaseGoldbachRules",
       "stub_path": "Goldbach/CountercaseGoldbachRules.leanholder",
       "direct_public_imports": [
         "Goldbach.ValidGoldbachEvenRules",
@@ -1290,6 +1409,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.SemiprimeWitness",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.SemiprimeWitness",
       "stub_path": "Goldbach/SemiprimeWitness.leanholder",
       "direct_public_imports": [
         "Goldbach.GoldbachEvenSpecies",
@@ -1302,6 +1422,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.SemiprimeWitnessLock",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.SemiprimeWitnessLock",
       "stub_path": "Goldbach/SemiprimeWitnessLock.leanholder",
       "direct_public_imports": [
         "Goldbach.SemiprimeWitness",
@@ -1314,6 +1435,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.SecantParabola",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.SecantParabola",
       "stub_path": "Goldbach/SecantParabola.leanholder",
       "direct_public_imports": [
         "Goldbach.SemiprimeWitnessLock",
@@ -1326,6 +1448,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.CayleyTrianglesPyelotomy",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.CayleyTrianglesPyelotomy",
       "stub_path": "Goldbach/CayleyTrianglesPyelotomy.leanholder",
       "direct_public_imports": [
         "Goldbach.SecantParabola",
@@ -1338,6 +1461,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.OtherLocalLawsAndLimits",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.OtherLocalLawsAndLimits",
       "stub_path": "Goldbach/OtherLocalLawsAndLimits.leanholder",
       "direct_public_imports": [
         "Goldbach.CayleyTrianglesPyelotomy",
@@ -1350,6 +1474,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.FubiniCellTranspose6dPlacement",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.FubiniCellTranspose6dPlacement",
       "stub_path": "Goldbach/FubiniCellTranspose6dPlacement.leanholder",
       "direct_public_imports": [
         "Goldbach.OtherLocalLawsAndLimits",
@@ -1364,6 +1489,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.ExactFlickerGeneralizedGoldbachBinary",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.ExactFlickerGeneralizedGoldbachBinary",
       "stub_path": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
@@ -1379,6 +1505,7 @@
       "stage": 8,
       "folder": "Goldbach",
       "module": "Goldbach.TernaryCrossover",
+      "canonical_namespace": "ExactFlickerTheorem.Goldbach.TernaryCrossover",
       "stub_path": "Goldbach/TernaryCrossover.leanholder",
       "direct_public_imports": [
         "Goldbach.ExactFlickerGeneralizedGoldbachBinary"
@@ -1390,6 +1517,7 @@
       "stage": 9,
       "folder": "TwinPrimes",
       "module": "TwinPrimes.TwinWaveFunctions",
+      "canonical_namespace": "ExactFlickerTheorem.TwinPrimes.TwinWaveFunctions",
       "stub_path": "TwinPrimes/TwinWaveFunctions.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
@@ -1402,6 +1530,7 @@
       "stage": 9,
       "folder": "TwinPrimes",
       "module": "TwinPrimes.TwinReciprocalSegmentReduction",
+      "canonical_namespace": "ExactFlickerTheorem.TwinPrimes.TwinReciprocalSegmentReduction",
       "stub_path": "TwinPrimes/TwinReciprocalSegmentReduction.leanholder",
       "direct_public_imports": [
         "TwinPrimes.TwinWaveFunctions",
@@ -1414,6 +1543,7 @@
       "stage": 9,
       "folder": "TwinPrimes",
       "module": "TwinPrimes.TwinMod24ParityExclusion",
+      "canonical_namespace": "ExactFlickerTheorem.TwinPrimes.TwinMod24ParityExclusion",
       "stub_path": "TwinPrimes/TwinMod24ParityExclusion.leanholder",
       "direct_public_imports": [
         "TwinPrimes.TwinReciprocalSegmentReduction",
@@ -1426,6 +1556,7 @@
       "stage": 9,
       "folder": "TwinPrimes",
       "module": "TwinPrimes.TwinSegmentRelayAndBisection",
+      "canonical_namespace": "ExactFlickerTheorem.TwinPrimes.TwinSegmentRelayAndBisection",
       "stub_path": "TwinPrimes/TwinSegmentRelayAndBisection.leanholder",
       "direct_public_imports": [
         "TwinPrimes.TwinMod24ParityExclusion",

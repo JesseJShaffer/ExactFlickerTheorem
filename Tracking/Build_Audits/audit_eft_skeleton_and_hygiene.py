@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 audit_eft_skeleton_and_hygiene.py
-Automated DAG, Quarantine, SHA-256 Baseline & Zero-Forbidden-Token Audit
-for the ExactFlickerTheorem Clean-Room Kernel (v1.0).
+Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline &
+Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.5).
 """
 from __future__ import annotations
 
@@ -13,36 +13,61 @@ import json
 from pathlib import Path
 import re
 import sys
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 EFT_ROOT = Path(__file__).resolve().parents[2]
 TRACKING_DIR = EFT_ROOT / "Tracking"
 BUILD_AUDITS_DIR = TRACKING_DIR / "Build_Audits"
+SPECSHEETS_DIR = TRACKING_DIR / "Specsheets"
 
-# Complete 118-module DAG: (stage_num, stage_name, module_name, direct_imports, quarantined)
+# Complete 118-module DAG (v1.5): (stage_num, stage_name, module_name, direct_imports, quarantined)
 MODULES_118: List[Tuple[int, str, str, List[str], bool]] = [
     # Stage 1: Topologies (15)
-    (1, "Topologies", "Topologies.Domains.NaturalNumbers", ["Mathlib.Topology.Order", "Mathlib.Data.Finset.Basic"], False),
-    (1, "Topologies", "Topologies.Domains.PvenDomains", ["Topologies.Domains.NaturalNumbers", "Mathlib.Data.Nat.Prime.Basic"], False),
+    (1, "Topologies", "Topologies.Domains.NaturalNumbers", [
+        "Mathlib.Topology.Order",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.Field.Rat",
+    ], False),
+    (1, "Topologies", "Topologies.Domains.PvenDomains", [
+        "Topologies.Domains.NaturalNumbers",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Algebra.Squarefree.Basic",
+    ], False),
     (1, "Topologies", "Topologies.Domains.ExactExponentDomains_PrimeEx", ["Topologies.Domains.PvenDomains"], False),
-    (1, "Topologies", "Topologies.Domains.RealNumbers", ["Topologies.Domains.NaturalNumbers", "Mathlib.Topology.Instances.Real"], True),
+    (1, "Topologies", "Topologies.Domains.RealNumbers", [
+        "Topologies.Domains.NaturalNumbers",
+        "Mathlib.Topology.Instances.Real.Lemmas",
+        "Mathlib.Analysis.Real.Sqrt",
+    ], True),
     (1, "Topologies", "Topologies.PureBaseN", ["Topologies.Domains.NaturalNumbers"], False),
     (1, "Topologies", "Topologies.AbsorbersNeutralElementsAndExclusions", ["Topologies.Domains.ExactExponentDomains_PrimeEx"], False),
     (1, "Topologies", "Topologies.ArithmeticTopologies", ["Topologies.PureBaseN", "Topologies.AbsorbersNeutralElementsAndExclusions"], False),
-    (1, "Topologies", "Topologies.ModularTopologies", ["Topologies.ArithmeticTopologies"], False),
+    (1, "Topologies", "Topologies.ModularTopologies", ["Topologies.ArithmeticTopologies", "Mathlib.Data.Nat.Totient"], False),
     (1, "Topologies", "Topologies.GeometricTopologies", ["Topologies.PureBaseN", "Topologies.Domains.ExactExponentDomains_PrimeEx"], False),
     (1, "Topologies", "Topologies.CoordinateGridTopology", ["Topologies.ModularTopologies", "Topologies.GeometricTopologies"], False),
     (1, "Topologies", "Topologies.ModularSignatures", ["Topologies.ModularTopologies", "Topologies.GeometricTopologies"], False),
     (1, "Topologies", "Topologies.PrimeModularSignatures", ["Topologies.ModularSignatures", "Topologies.Domains.PvenDomains"], False),
     (1, "Topologies", "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard", ["Topologies.CoordinateGridTopology", "Topologies.ArithmeticTopologies"], False),
     (1, "Topologies", "Topologies.FiveUP_19UPSpace", ["Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard", "Topologies.PrimeModularSignatures"], False),
-    (1, "Topologies", "Topologies.ComplexExtensionTopology", ["Topologies.Domains.RealNumbers", "Topologies.ModularTopologies"], True),
+    (1, "Topologies", "Topologies.ComplexExtensionTopology", [
+        "Topologies.Domains.RealNumbers",
+        "Topologies.ModularTopologies",
+        "Mathlib.Basic.Complex.Basic",
+    ], True),
 
     # Stage 2: PrimePulseGenerator (5)
     (2, "PrimePulseGenerator", "PrimePulseGenerator.PrimePulseGeneratorSource", ["Topologies.Domains.PvenDomains", "Topologies.PureBaseN"], False),
     (2, "PrimePulseGenerator", "PrimePulseGenerator.FactorialPrimorialGeneratorSource", ["Topologies.Domains.PvenDomains", "Topologies.ModularTopologies"], False),
     (2, "PrimePulseGenerator", "PrimePulseGenerator.PrimeKnowledgeRules", ["PrimePulseGenerator.PrimePulseGeneratorSource", "Topologies.GeometricTopologies"], False),
-    (2, "PrimePulseGenerator", "PrimePulseGenerator.PrimeWavePulseGeneratorSource", ["PrimePulseGenerator.PrimeKnowledgeRules", "Topologies.ModularTopologies"], False),
+    (2, "PrimePulseGenerator", "PrimePulseGenerator.PrimeWavePulseGeneratorSource", [
+        "PrimePulseGenerator.PrimeKnowledgeRules",
+        "Topologies.ModularTopologies",
+        "Mathlib.Algebra.Polynomial.Eval.Defs",
+    ], False),
     (2, "PrimePulseGenerator", "PrimePulseGenerator.FTDMPrimeSourceGenerator", [
         "PrimePulseGenerator.PrimePulseGeneratorSource",
         "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
@@ -56,8 +81,15 @@ MODULES_118: List[Tuple[int, str, str, List[str], bool]] = [
     (3, "ExactSpecies", "ExactSpecies.PrimeEX.DehydratingPrimeEx", ["ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers"], False),
     (3, "ExactSpecies", "ExactSpecies.PrimeEX.RehydratingPrimeEx", ["ExactSpecies.PrimeEX.DehydratingPrimeEx"], False),
     (3, "ExactSpecies", "ExactSpecies.PvenDefinitions", ["Topologies.Domains.PvenDomains", "Topologies.CoordinateGridTopology", "PrimePulseGenerator.FTDMPrimeSourceGenerator"], False),
-    (3, "ExactSpecies", "ExactSpecies.RSC_canonicalDefinitions", ["ExactSpecies.PrimeEX.RehydratingPrimeEx", "ExactSpecies.PvenDefinitions"], False),
-    (3, "ExactSpecies", "ExactSpecies.ExactSpecies_canonicalDefinitions", ["ExactSpecies.RSC_canonicalDefinitions"], False),
+    (3, "ExactSpecies", "ExactSpecies.RSC_canonicalDefinitions", [
+        "ExactSpecies.PrimeEX.RehydratingPrimeEx",
+        "ExactSpecies.PvenDefinitions",
+        "Mathlib.Algebra.MvPolynomial.Monad",
+    ], False),
+    (3, "ExactSpecies", "ExactSpecies.ExactSpecies_canonicalDefinitions", [
+        "ExactSpecies.RSC_canonicalDefinitions",
+        "Mathlib.Algebra.Polynomial.Derivative",
+    ], False),
     (3, "ExactSpecies", "ExactSpecies.PseudoRSC_canonicalDefinitions", ["ExactSpecies.RSC_canonicalDefinitions", "Topologies.GeometricTopologies"], False),
     (3, "ExactSpecies", "ExactSpecies.PseudoExactSpeciesDefinitions", ["ExactSpecies.PseudoRSC_canonicalDefinitions", "ExactSpecies.ExactSpecies_canonicalDefinitions"], False),
     (3, "ExactSpecies", "ExactSpecies.FourRailPrimeSpecies", ["ExactSpecies.ExactSpecies_canonicalDefinitions", "Topologies.PrimeModularSignatures"], False),
@@ -159,19 +191,8 @@ MODULES_118: List[Tuple[int, str, str, List[str], bool]] = [
     (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap", ["LimitsAndBounds.GPFownershipRules", "LimitsAndBounds.UniversalExactSpeciesDensities"], False),
     (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity", ["LimitsAndBounds.PrimeGaps.MaxNextPrimeGap", "LimitsAndBounds.LPFownershipRules"], False),
     (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator", ["LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity", "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation"], False),
-    (6, "LimitsAndBounds", "LimitsAndBounds.FibonacciGapGrowthRate_Placeholder", [], False),  # replaced immediately below
-]
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate", ["LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator", "FlickerWaveform.Evolution.LucasLimiters"], False),
 
-# Fix entry 81 cleanly with exact module path LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate
-MODULES_118[-1] = (
-    6,
-    "LimitsAndBounds",
-    "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate",
-    ["LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator", "FlickerWaveform.Evolution.LucasLimiters"],
-    False,
-)
-
-MODULES_118.extend([
     # Stage 7: Operations (16)
     (7, "Operations", "Operations.ReciprocityRules.ReciprocityRules", ["Topologies.GeometricTopologies", "LimitsAndBounds.GPFownershipRules"], False),
     (7, "Operations", "Operations.ReciprocityRules.ReciprocalRules", ["Operations.ReciprocityRules.ReciprocityRules", "LimitsAndBounds.PrimeProgressionPnPlusOneRules"], False),
@@ -238,14 +259,14 @@ MODULES_118.extend([
         "Operations.OvercomingSelbergParity",
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
     ], False),
-])
+]
 
 PINNED_BASELINE_SHA256: Dict[str, str] = {
     "lakefile.toml": "32936a2c4e2be75c49e574ae15041d5a850a9554919ab1ed393709fde73396a2",
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
-    "ExactSpecies/PrimeEvenSubfamilies.MD": "29c25993724cec9d9c75462664d45686faedce9f4f227379f19c316120e142c2",
+    "ExactSpecies/PrimeEvenSubfamilies.MD": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
     "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder": "68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064",
     "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder": "2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d",
     "ExactSpecies/PseudoExactSpeciesDefinitions.leanholder": "742c5750bf01e8f8364a53babe93c9e27959846b3e4301cfbcc20fbb5af03e24",
@@ -253,6 +274,30 @@ PINNED_BASELINE_SHA256: Dict[str, str] = {
     "ExactSpecies/SixRail_EvenSpecies.leanholder": "9fd2c9aa6f2bcb1b7e5ebe06c3d1b20c7caa7fa643788a4ec88e7405c7e5b2c2",
     "FlickerWaveform/ExactFlicker.leanholder": "c96f4097429556abf4d65480aab994825e57caea5c415aed9a44bf58d1a6e76e",
 }
+
+LEGACY_NS_RE = re.compile(r"(?m)^\s*namespace\s+(?:ESZeros|ES_Zeros|FiveUP|FiberSpace)\b")
+MATHLIB_RC_RE = re.compile(r"(?:^Mathlib\.Analysis\.|\.(?:Real|Complex)(?:\.|$))")
+
+
+def build_canonical_namespace_entry(
+    idx: int, stg_num: int, stg_name: str, mod: str, quar: bool
+) -> Dict[str, object]:
+    parts = mod.split(".")
+    domain_lib = parts[0]
+    subpackage: Optional[str] = ".".join(parts[1:-1]) if len(parts) > 2 else None
+    module_stem = parts[-1]
+    return {
+        "moduleIndex": idx,
+        "stageNumber": stg_num,
+        "kernelRoot": "ExactFlickerTheorem",
+        "domainLib": domain_lib,
+        "subpackage": subpackage,
+        "moduleStem": module_stem,
+        "importPath": mod,
+        "canonicalNamespace": f"ExactFlickerTheorem.{mod}",
+        "relDiskPath": mod.replace(".", "/") + ".lean",
+        "quarantinedRC": quar,
+    }
 
 
 def strip_lean_comments_and_strings(src: str) -> str:
@@ -300,6 +345,31 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_markdown_fences(md_text: str, label: str, errors: List[str]) -> None:
+    in_fence = False
+    open_line = 0
+    for lineno, line in enumerate(md_text.splitlines(), start=1):
+        m = re.match(r"^(\s*)```(.*)$", line)
+        if not m:
+            continue
+        tag = m.group(2).strip()
+        if not in_fence:
+            if tag == "":
+                errors.append(
+                    f"{label}:{lineno}: unlabelled opening ``` fence (or stray prior closing fence)"
+                )
+            in_fence = True
+            open_line = lineno
+        else:
+            if tag != "":
+                errors.append(
+                    f"{label}:{lineno}: closing ``` fence has unexpected tag `{tag}` (opened at L{open_line})"
+                )
+            in_fence = False
+    if in_fence:
+        errors.append(f"{label}: unclosed ``` code fence opened at L{open_line}")
+
+
 def run_audit(write_json: bool = False) -> Dict[str, object]:
     errors: List[str] = []
     warnings: List[str] = []
@@ -308,10 +378,17 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         errors.append(f"Expected 118 modules in crosswalk, got {len(MODULES_118)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
-    for stg_num, stg_name, mod, imps, quar in MODULES_118:
+    namespace_entries: List[Dict[str, object]] = []
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_118, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
+        ns_entry = build_canonical_namespace_entry(idx, stg_num, stg_name, mod, quar)
+        if ns_entry["domainLib"] != stg_name:
+            errors.append(f"Module {mod}: domainLib {ns_entry['domainLib']} != stage folder {stg_name}")
+        if len(mod.split(".")) not in (2, 3):
+            errors.append(f"Module {mod}: expected 2 or 3 dot-separated segments")
+        namespace_entries.append(ns_entry)
 
     # 1. Check 1-to-1 parity against .leanholder / .lean files on disk
     bad_case = [
@@ -350,6 +427,9 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     dependents: Dict[str, List[str]] = {m: [] for m in mod_map}
     for mod, (stg_num, _, imps, _) in mod_map.items():
         for imp in imps:
+            if imp.startswith("ExactFlickerTheorem."):
+                errors.append(f"NS-1 violation: {mod} import `{imp}` must omit `ExactFlickerTheorem.`")
+                continue
             if imp.startswith("Mathlib."):
                 continue
             if imp not in mod_map:
@@ -374,14 +454,19 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         cyclic = sorted(set(mod_map) - set(topo_order))
         errors.append(f"Import cycle detected among: {cyclic}")
 
-    # 3. Verify R/C quarantine isolation
+    # 3. Verify R/C quarantine isolation (both internal DAG and direct Mathlib imports)
     quarantined_mods = {m for m, info in mod_map.items() if info[3]}
-    for m, (_, _, _, is_q) in mod_map.items():
+    for m, (_, _, imps, is_q) in mod_map.items():
         if is_q:
             continue
+        for imp in imps:
+            if imp.startswith("Mathlib.") and MATHLIB_RC_RE.search(imp):
+                errors.append(
+                    f"Quarantine leak: discrete module {m} directly imports continuous Mathlib module {imp}"
+                )
         # BFS upstream
         seen: Set[str] = set()
-        stack = list(mod_map[m][2])
+        stack = list(imps)
         while stack:
             u = stack.pop()
             if u.startswith("Mathlib.") or u in seen:
@@ -397,10 +482,15 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     if len(disk_leans) == 0 and 'defaultTargets = []' not in lakefile_txt:
         errors.append("lakefile.toml must keep defaultTargets = [] while 0 .lean files are active")
 
-    # 5. Audit any active .lean files for forbidden tokens & required headers
+    # 5. Audit any active .lean files for forbidden tokens, namespaces, imports & line caps
     for mod in sorted(disk_leans):
         lean_path = EFT_ROOT / (mod.replace(".", "/") + ".lean")
         raw = lean_path.read_text(encoding="utf-8")
+        line_count = len(raw.splitlines())
+        if line_count > 1200:
+            errors.append(f"{mod}: file length {line_count} lines exceeds hard cap 1200")
+        elif line_count > 900:
+            warnings.append(f"{mod}: file length {line_count} lines exceeds target cap 900")
         masked = strip_lean_comments_and_strings(raw)
         if not re.search(r"(?m)^\s*module\b", masked):
             errors.append(f"{mod}: missing `module` header")
@@ -408,15 +498,129 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             errors.append(f"{mod}: missing `set_option autoImplicit false`")
         if "@[expose] public section" not in masked:
             errors.append(f"{mod}: missing `@[expose] public section`")
+        if mod in mod_map:
+            lean_imps = re.findall(r"(?m)^\s*public import\s+(\S+)\s*$", masked)
+            if lean_imps != mod_map[mod][2]:
+                errors.append(
+                    f"{mod}: active .lean public imports {lean_imps} != expected {mod_map[mod][2]}"
+                )
+            priv_imps = re.findall(r"(?m)^\s*import\s+(\S+)\s*$", masked)
+            for pimp in priv_imps:
+                if not pimp.startswith("Mathlib."):
+                    errors.append(f"{mod}: private import `{pimp}` must use declared `public import` DAG")
+                elif not mod_map[mod][3] and MATHLIB_RC_RE.search(pimp):
+                    errors.append(
+                        f"Quarantine leak: discrete module {mod} privately imports `{pimp}`"
+                    )
+        if re.search(r"(?m)^\s*(?:public\s+)?import\s+ExactFlickerTheorem\.", masked):
+            errors.append(f"{mod}: NS-1 violation (`import ExactFlickerTheorem.*` forbidden)")
+        if f"namespace ExactFlickerTheorem.{mod}" not in masked:
+            errors.append(f"{mod}: missing canonical `namespace ExactFlickerTheorem.{mod}`")
+        if f"end ExactFlickerTheorem.{mod}" not in masked:
+            errors.append(f"{mod}: missing canonical `end ExactFlickerTheorem.{mod}`")
+        if LEGACY_NS_RE.search(masked):
+            errors.append(f"{mod}: NS-3 violation (legacy ESZeros/FiveUP/FiberSpace namespace found)")
         for bad_tok in ("omega", "sorry", "admit", "decide", "native_decide"):
             if re.search(rf"\b{bad_tok}\b", masked):
                 errors.append(f"{mod}: forbidden token `{bad_tok}` found in executable code")
         if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", masked):
             errors.append(f"{mod}: forbidden custom `axiom` declaration found")
 
-    # 6. Check baseline SHA-256 hashes on unactivated stubs & config files
+    # 6. Audit Declaration-Level Specsheets (118 modules across Stage01..Stage09)
+    spec_mods_seen: Dict[str, int] = {}
+    master_index = SPECSHEETS_DIR / "00_Master_Specsheet_Index.md"
+    if not master_index.exists():
+        errors.append("Missing Specsheets/00_Master_Specsheet_Index.md")
+    else:
+        idx_txt = master_index.read_text(encoding="utf-8")
+        check_markdown_fences(idx_txt, master_index.name, errors)
+        if ".gemini/" in idx_txt:
+            errors.append(f"{master_index.name}: ephemeral `.gemini/` path found")
+
+    stage_spec_files = sorted(SPECSHEETS_DIR.glob("Stage*_Specsheet.md"))
+    if len(stage_spec_files) != 9:
+        errors.append(f"Expected 9 Stage*_Specsheet.md files, found {len(stage_spec_files)}")
+    sec_re = re.compile(r"(?m)^## `#(\d{3})` — `([^`]+)`(.*)$")
+    lean_block_re = re.compile(r"```lean\n(.*?)```", re.DOTALL)
+    expected_by_idx = {
+        idx: (mod, imps, quar)
+        for idx, (_, _, mod, imps, quar) in enumerate(MODULES_118, start=1)
+    }
+    for sp_path in stage_spec_files:
+        sp_txt = sp_path.read_text(encoding="utf-8")
+        check_markdown_fences(sp_txt, sp_path.name, errors)
+        if re.search(r"[\x80-\x9f]", sp_txt):
+            errors.append(f"{sp_path.name}: C1 control characters (mojibake) found")
+        if ".gemini/" in sp_txt:
+            errors.append(f"{sp_path.name}: ephemeral `.gemini/` path found")
+        matches = list(sec_re.finditer(sp_txt))
+        for m_i, match in enumerate(matches):
+            idx_num = int(match.group(1))
+            mod_name = match.group(2)
+            tail = match.group(3)
+            sec_start = match.end()
+            sec_end = matches[m_i + 1].start() if m_i + 1 < len(matches) else len(sp_txt)
+            sec_body = sp_txt[sec_start:sec_end]
+            if mod_name in spec_mods_seen:
+                errors.append(f"Duplicate module in specsheets: {mod_name}")
+            spec_mods_seen[mod_name] = idx_num
+            if idx_num not in expected_by_idx:
+                errors.append(f"{sp_path.name}: invalid module index #{idx_num:03d}")
+                continue
+            exp_mod, exp_imps, exp_quar = expected_by_idx[idx_num]
+            if mod_name != exp_mod:
+                errors.append(
+                    f"{sp_path.name}: index #{idx_num:03d} expected {exp_mod}, got {mod_name}"
+                )
+            if exp_quar and "QUARANTINED" not in tail and "quarantined_rc: true" not in sec_body:
+                errors.append(f"{sp_path.name}: quarantined module {mod_name} not marked QUARANTINED")
+            if not exp_quar and "quarantined_rc: false" not in sec_body:
+                errors.append(f"{sp_path.name}: non-quarantined module {mod_name} missing quarantined_rc: false")
+            blocks = lean_block_re.findall(sec_body)
+            if len(blocks) < 2:
+                errors.append(f"{sp_path.name}: {mod_name} has fewer than 2 lean code blocks (header + decls)")
+                continue
+            hdr_masked = strip_lean_comments_and_strings(blocks[0])
+            hdr_imps = re.findall(r"(?m)^\s*public import\s+(\S+)\s*$", hdr_masked)
+            if hdr_imps != exp_imps:
+                errors.append(
+                    f"{sp_path.name}: {mod_name} public imports {hdr_imps} != expected {exp_imps}"
+                )
+            if f"namespace ExactFlickerTheorem.{mod_name}" not in hdr_masked:
+                errors.append(f"{sp_path.name}: {mod_name} missing canonical namespace")
+            for b_idx, blk in enumerate(blocks):
+                blk_masked = strip_lean_comments_and_strings(blk)
+                if re.search(r"[\U0001D400-\U0001D7FF]", blk_masked):
+                    errors.append(
+                        f"{sp_path.name}: {mod_name} block {b_idx} contains astral Mathematical Script char"
+                    )
+                if LEGACY_NS_RE.search(blk_masked):
+                    errors.append(
+                        f"{sp_path.name}: {mod_name} block {b_idx} contains legacy namespace (NS-3)"
+                    )
+                for bad_tok in ("omega", "sorry", "admit", "decide", "native_decide"):
+                    if re.search(rf"\b{bad_tok}\b", blk_masked):
+                        errors.append(
+                            f"{sp_path.name}: {mod_name} block {b_idx} contains forbidden token `{bad_tok}`"
+                        )
+                if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", blk_masked):
+                    errors.append(f"{sp_path.name}: {mod_name} block {b_idx} contains custom `axiom`")
+
+    missing_specs = sorted(expected_mods - set(spec_mods_seen.keys()))
+    if missing_specs:
+        errors.append(f"Modules missing from Specsheets/: {missing_specs}")
+
+    # 7. Check baseline SHA-256 hashes on unactivated stubs & config files
     hash_status: Dict[str, Dict[str, object]] = {}
     for rel_str, expected_hash in PINNED_BASELINE_SHA256.items():
+        if rel_str == "lakefile.toml" and len(disk_leans) > 0:
+            hash_status[rel_str] = {"skipped_reason": "active_lean_modules_present", "match": True}
+            continue
+        if rel_str.endswith(".leanholder"):
+            stub_mod = ".".join(Path(rel_str).with_suffix("").parts)
+            if stub_mod in disk_leans and not (EFT_ROOT / rel_str).exists():
+                hash_status[rel_str] = {"skipped_reason": "promoted_to_lean", "match": True}
+                continue
         fpath = EFT_ROOT / rel_str
         if not fpath.exists():
             errors.append(f"Baseline file missing: {rel_str}")
@@ -427,12 +631,37 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         if not ok:
             errors.append(f"SHA-256 mismatch on {rel_str}: expected {expected_hash}, got {actual_hash}")
 
+    # 8. Verify Canonical_Namespace_Tracker.md parity across all 118 modules
+    ns_tracker_md = TRACKING_DIR / "Canonical_Namespace_Tracker.md"
+    ns_tracker_verified = False
+    if not ns_tracker_md.exists():
+        errors.append("Missing Tracking/Canonical_Namespace_Tracker.md")
+    else:
+        ns_txt = ns_tracker_md.read_text(encoding="utf-8")
+        check_markdown_fences(ns_txt, ns_tracker_md.name, errors)
+        if ".gemini/" in ns_txt:
+            errors.append("Canonical_Namespace_Tracker.md: ephemeral `.gemini/` path found")
+        if "structure CanonicalNamespaceStructure" not in ns_txt:
+            errors.append("Canonical_Namespace_Tracker.md: missing `structure CanonicalNamespaceStructure`")
+        missing_ns_rows: List[str] = []
+        for entry in namespace_entries:
+            idx_tag = f"`#{entry['moduleIndex']:03d}`"
+            imp_tag = f"`{entry['importPath']}`"
+            ns_tag = f"`{entry['canonicalNamespace']}`"
+            if idx_tag not in ns_txt or imp_tag not in ns_txt or ns_tag not in ns_txt:
+                missing_ns_rows.append(str(entry["importPath"]))
+        if missing_ns_rows:
+            errors.append(f"Canonical_Namespace_Tracker.md missing entries: {missing_ns_rows}")
+        else:
+            ns_tracker_verified = True
+
     stage_counts: Dict[str, int] = {}
     for _, stg_name, _, _, _ in MODULES_118:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
     report: Dict[str, object] = {
-        "version": "1.0",
+        "version": "1.5",
+        "date": "2026-11-18",
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
         "total_crosswalk_modules": len(MODULES_118),
@@ -443,6 +672,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         "leanholder_stubs_on_disk": len(disk_stubs),
         "acyclic_dag_verified": len(topo_order) == len(MODULES_118),
         "rc_quarantine_verified": not any("Quarantine leak" in e for e in errors),
+        "canonical_namespace_tracker_verified": ns_tracker_verified,
+        "specsheets_verified_modules": len(spec_mods_seen),
         "stage_counts": stage_counts,
         "errors": errors,
         "warnings": warnings,
@@ -451,18 +682,20 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.0",
-            "date": "2026-11-17",
+            "version": "1.5",
+            "date": "2026-11-18",
             "total_modules": len(MODULES_118),
             "main_backbone_modules": 114,
             "parked_twin_primes_modules": 4,
             "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
+            "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
             "modules": [
                 {
                     "index": idx,
                     "stage": stg_num,
                     "folder": stg_name,
                     "module": mod,
+                    "canonical_namespace": f"ExactFlickerTheorem.{mod}",
                     "stub_path": mod.replace(".", "/") + ".leanholder",
                     "direct_public_imports": imps,
                     "quarantined_rc": quar,
@@ -473,19 +706,38 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         (TRACKING_DIR / "Crosswalk_Ledger_v1.json").write_text(
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
+        namespace_json = {
+            "version": "1.5",
+            "date": "2026-11-18",
+            "schema": "CanonicalNamespaceStructure",
+            "kernel_root": "ExactFlickerTheorem",
+            "total_modules": len(namespace_entries),
+            "rules": [
+                "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
+                "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
+                "NS-3: Legacy root namespaces (`ESZeros`, `ES_Zeros`, `FiveUP`, `FiberSpace`) are hard-blocked",
+                "NS-4: UpperCamelCase types; lowerCamelCase defs (`Exec`/`Q`/`Int`/`Z` suffixes); lower_snake_case theorems",
+                "NS-5: GUARD-24 reserves `p_1, p_2` exclusively for prime target pairs (`d, u` for composite divisors)",
+                "NS-6: Exact character-for-character directory/stem preservation across all 9 libs and 11 subpackages",
+            ],
+            "modules": namespace_entries,
+        }
+        (TRACKING_DIR / "Canonical_Namespace_Tracker.json").write_text(
+            json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
+        )
         tracker_json = {
-            "version": "1.0",
-            "date": "2026-11-17",
+            "version": "1.5",
+            "date": "2026-11-18",
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
-            "default_targets_staged_empty": True,
+            "default_targets_staged_empty": len(disk_leans) == 0,
             "total_modules": 118,
             "active_lean_modules": len(disk_leans),
             "stage_counts": stage_counts,
             "enforced_laws": [
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
-                "LAW-2: GUARD-44 No CRT-Alone / Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
-                "LAW-3: Cardinal Location & Symmetric Gap Retention on Normal + Pseudo Species (IdeasConvoContinued.pdf)",
-                "LAW-4: Strict Pure-N/Q Spine with RealNumbers & ComplexExtensionTopology Quarantined",
+                "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
+                "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
+                "LAW-4: Strict Pure-N/Z/Q Spine with RealNumbers, ComplexExtensionTopology & ComplexReciprocalRules Quarantined",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -501,17 +753,26 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 118-module DAG & hygiene")
-    parser.add_argument("--write-json", action="store_true", help="Write Crosswalk/Tracker/Audit v1 JSON files")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 118-module DAG & hygiene (v1.5)")
+    parser.add_argument(
+        "--write-json",
+        action="store_true",
+        help="Write Crosswalk, Canonical Namespace, Theory Tracker, and Baseline Audit JSON files",
+    )
     args = parser.parse_args()
     rep = run_audit(write_json=args.write_json)
     print(
-        f"ExactFlickerTheorem Audit v1.0: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.5: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "
+        f"specsheets={rep['specsheets_verified_modules']}/118 | "
+        f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | RC_quarantine={rep['rc_quarantine_verified']}"
     )
+    if rep["warnings"]:
+        for warn in rep["warnings"]:
+            print(f"  WARN: {warn}", file=sys.stderr)
     if rep["errors"]:
         for err in rep["errors"]:
             print(f"  ERROR: {err}", file=sys.stderr)

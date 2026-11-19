@@ -554,63 +554,7 @@ The Vertical Shield, in particular, is not a direct primality guarantee. Its his
 
 Source: [Factorial Reset and Vertical Shield Research](https://drive.google.com/file/d/1VWuofYAccDSrJdqzCzbxrr7BWBewDqdq/view?utm_source=chatgpt.com).
 
-## 7. Exactly when does the Shield ensure at least one pair?
 
-The research supports two equivalent ways of establishing the result.
-
-## Method 1 — Certify a particular pair
-
-Find an admissible \\(R\\) or a physically placed prime source \\(g\\), and establish that both reflected endpoints are prime.
-
-This can be accomplished through complete divisor clearance, the Target Shield square cutoff, the first-missing-prime frontier, or a certified obstruction-free prefix.
-
-\\[ \boxed{\exists R:\ \operatorname{Prime}(M-R)\land \operatorname{Prime}(M+R)} \\]
-
-## Method 2 — Prove the Shield cannot cover all candidates
-
-Establish independent source and obstruction bounds with a strict positive margin.
-
-\\[ \boxed{\text{Certified source lower bound}> \text{Certified obstruction upper bound}} \\]
-
-In the native candidate ledger, this reduces to the precise test
-
-\\[ \boxed{|\operatorname{primeCandidates}(M)|> \operatorname{blockedBudget}(M).} \\]
-
-The identity then forces the Goldbach witness count to be positive.
-
-These are the two fundamental mathematical forms underlying the more specialized certificates.
-
-There are also immediate special cases: \\(E=4\\) has \\(2+2\\); if \\(M\\) is prime then \\(M+M=2M\\); and if \\(2M-3\\) is prime then \\(3+(2M-3)=2M\\). The modern remaining-midpoint domain separates out such directly certifiable cases.
-
-## 8. What remains for universal Shield protection?
-
-The key outstanding condition identified in the V4 review is
-
-\\[ \boxed{ \forall M\in\mathcal R,\quad \exists i\in\\{1,\ldots,10\\}: \operatorname{MasterTenRouteBelongs}(i,M), } \\]
-
-where \\(\mathcal R\\) is the native remaining-midpoint set.
-
-Proving that coverage would let BC26 conclude the emptiness of the native Goldbach countercase sets and the existence of Goldbach pairs for all eligible even targets.
-
-There are however, many alternative solutions yet to be explored.
-
-Source: [October 27 V4 Kernel Review and Outstanding Coverage Theorem](https://drive.google.com/file/d/1LPlRH1nRZhR0G757QGuwOjLJ2TmxBZGu/view?utm_source=chatgpt.com).
-
-## 9. Recommended terminology going forward
-
-To keep the research definitions consistent, I would distinguish:
-
-Protective Shield: A structural condition that preserves a particular prime candidate against specified composite owners.
-
-Complete Shield Certificate: A protective condition strong enough to force both endpoints prime, such as the Target Shield plus square cutoff.
-
-Shield Capacity Certificate: A strict inequality proving that all candidate pairs cannot be blocked.
-
-Vertical Shield: The prime exponent/valuation layer, preserving the original 5iBER meaning.
-
-Perfect Anti-Shield: A hypothetical complete obstruction of the physical Goldbach candidate set.
-
-This separation would preserve the historical theorem names without requiring us to rename already accepted native modules.
 -------------------------------------------------------
 
 
@@ -1460,36 +1404,5 @@ Its exact ledger is
 \\[ \boxed{ G\_{\mathrm{next}}+\mathrm{Loss} = G\_{\mathrm{current}}+\mathrm{Gain}+\mathrm{Entrants}. } \\]
 
 The corresponding sufficient inequalities provide a second way to deliver Goldbach existence: preserve existing witness credit or establish enough replacement and entrant credit to maintain a positive population.
-
-## 6. The October 27 kernel: ten formal certification routes
-
-One of the document's most significant sections is its account of the Track BC certificate portfolio.
-
-According to the attachment, `TrackBC_V72BC25ExhaustiveCertificatePortfolio.lean` defines ten route classes under `MasterTenRouteClassIndex`.
-
-These are related to conditions A–J, but the kernel portfolio uses more specific native predicates and physical carrier definitions.
-
-| #  | Native route                  | What its certificate requires                                                    |
-| -- | ----------------------------- | -------------------------------------------------------------------------------- |
-| 1  | `window1InitialScreened`      | A screened physical radius before the first square onset                         |
-| 2  | `window2InterchannelScreened` | A screened radius between the first square onset and the mixed-factor onset      |
-| 3  | `window3SecondGapScreened`    | A screened radius in the next catalog gap                                        |
-| 4  | `obstructionFreePrefix`       | Prime-source occupancy in a prefix with zero active-owner obstruction            |
-| 5  | `positiveStridePrefix`        | More upper-prime source slots than the owner-stride ceiling                      |
-| 6  | `physicalCoalescence`         | A strict physical coalescence and pincer margin                                  |
-| 7  | `strictCountBounds`           | An independent upper bound on blockers below a lower bound on prime candidates   |
-| 8  | `rawCatalogCardLtScreened`    | A screened population larger than the coarse obstruction catalog                 |
-| 9  | `disjointCatalogExcessCredit` | Screened population plus disjoint credit exceeds catalog size                    |
-| 10 | `primeCofactorWindowEnvelope` | An exact cofactor-window envelope lies below the screened population plus credit |
-
-### Why the ten routes matter
-
-The portfolio creates a common interface between several distinct proof strategies.
-
-For instance, routes 1–3 exploit the physical intervals between successive composite catalog onsets.
-
-Routes 4–5 use a particularly strong local counting argument over an initial physical prefix.
-
-Routes 6–10 use increasingly sophisticated physical obstruction accounting, including coalescence, disjoint credit, and prime/cofactor interval envelopes.
 
 
