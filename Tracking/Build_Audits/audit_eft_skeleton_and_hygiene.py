@@ -446,6 +446,9 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         if ".lake" in p.parts or "_a_NOTES" in p.parts or "Tracking" in p.parts or not p.is_file():
             continue
         rel = p.relative_to(EFT_ROOT)
+        # The published stage manifest covers the backbone and parked TwinPrimes modules.
+        if rel.parts[:2] == ("Goldbach", "Research"):
+            continue
         if p.suffix == ".leanholder":
             disk_stubs.add(".".join(rel.with_suffix("").parts))
         elif p.suffix == ".lean":
@@ -540,6 +543,10 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         declared_libs: List[str] = []
         for lib_entry in lake_cfg.get("lean_lib", []):
             lname = lib_entry.get("name", "")
+            if lname == "GoldbachResearch":
+                if lib_entry.get("roots") != ["Goldbach.Research"] or lib_entry.get("globs") != ["Goldbach.Research.+"]:
+                    errors.append("GoldbachResearch must be scoped to Goldbach.Research")
+                continue
             if lname not in CANONICAL_DOMAIN_LIBS:
                 errors.append(f"lakefile.toml declares non-canonical [[lean_lib]] `{lname}`")
             declared_libs.append(lname)

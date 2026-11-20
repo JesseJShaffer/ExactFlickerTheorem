@@ -43,7 +43,25 @@ globs = ["Operations.+"]
 
 [[lean_lib]]
 name = "Goldbach"
-globs = ["Goldbach.+"]
+globs = [
+  "Goldbach.limits.+",
+  "Goldbach.CayleyTrianglesPyelotomy",
+  "Goldbach.CountercaseGoldbachRules",
+  "Goldbach.ExactFlickerGeneralizedGoldbachBinary",
+  "Goldbach.FubiniCellTranspose6dPlacement",
+  "Goldbach.GoldbachEvenSpecies",
+  "Goldbach.OtherLocalLawsAndLimits",
+  "Goldbach.SecantParabola",
+  "Goldbach.SemiprimeWitness",
+  "Goldbach.SemiprimeWitnessLock",
+  "Goldbach.TernaryCrossover",
+  "Goldbach.ValidGoldbachEvenRules",
+]
+
+[[lean_lib]]
+name = "GoldbachResearch"
+roots = ["Goldbach.Research"]
+globs = ["Goldbach.Research.+"]
 #
 # [[lean_lib]]
 # name = "TwinPrimes"
