@@ -14,7 +14,7 @@ def primeMod12RasterSlice
     (rail : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail) (t_0 J : ℕ) : Finset ℕ :=
   let r := ExactSpecies.FourRailPrimeSpecies.mod12RailResidue rail
   ((Finset.Ico t_0 (t_0 + J)).image (fun t => 12 * t + r)).filter
-    (fun n => 2 ≤ n && Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+    (fun n => Nat.ble 2 n && Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
 
 private theorem mem_primeMod12RasterSlice_iff
     (rail : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail) (t_0 J n : ℕ) :
@@ -26,9 +26,9 @@ private theorem mem_primeMod12RasterSlice_iff
   have hr_bounds : 1 ≤ r ∧ r < 12 := by
     cases rail <;> simp [r, ExactSpecies.FourRailPrimeSpecies.mod12RailResidue]
   have hbool : ∀ m : ℕ,
-      ((2 ≤ m && Topologies.Domains.PvenDomains.detectionZeroSupport m == ∅) = true) ↔
+      ((Nat.ble 2 m && Topologies.Domains.PvenDomains.detectionZeroSupport m == ∅) = true) ↔
         2 ≤ m ∧ Topologies.Domains.PvenDomains.detectionZeroSupport m = ∅ := by
-    intro m; by_cases hm : 2 ≤ m <;> simp [hm]
+    intro m; simp [Nat.ble_eq]
   unfold primeMod12RasterSlice
   simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_Ico, hbool]
   constructor

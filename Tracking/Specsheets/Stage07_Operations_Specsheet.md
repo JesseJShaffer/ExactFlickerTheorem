@@ -34,7 +34,7 @@
 ---
 
 ## `#082` — `Operations.ReciprocityRules.ReciprocityRules`
-- **Stub:** [ReciprocityRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ReciprocityRules.leanholder)
+- **Live Module:** [ReciprocityRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ReciprocityRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Non-binary zero-fiber Quotient-Cofactor Reciprocity ($t_{\mathrm{zero}}(d, u) = t_d u_Q + c(u_d, u_Q)$) from `TP-CC.pdf` p. 25 + **`SquareRootReciprocityAndShearWaveMap.lean` (`sqrt_quotient_reciprocity`, `true_factorization_fixed_point_iff`, `floor_quotient_fixed_point_iff`, `semiprime_qr_lpf_gpf`, `early_interference_lpf_inherited`)** (`OMC` §9.4 & `Complementary-Defect OMC` §5.2, §13.1; `0` `omega`).
 - **Exact Module Header:**
@@ -86,7 +86,7 @@
 ---
 
 ## `#083` — `Operations.ReciprocityRules.ReciprocalRules`
-- **Stub:** [ReciprocalRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ReciprocalRules.leanholder)
+- **Live Module:** [ReciprocalRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ReciprocalRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Reciprocal √$N$ First-Wave-Segment Reduction (`TP-CC.pdf` `active_prime_divisor_of_composite_in_segment`, scrubbed of `omega`).
 - **Exact Module Header:**
@@ -113,7 +113,7 @@
 ---
 
 ## `#084` — `Operations.ReciprocityRules.ModularComplementRules`
-- **Stub:** [ModularComplementRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ModularComplementRules.leanholder)
+- **Live Module:** [ModularComplementRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ModularComplementRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room target complement involution $x \mapsto E - x$, midpoint radius reflection $(M - r, M + r)$, **Lossless `(Q, d_m(N))` Complementary-Defect OMC Arithmetic & Defect Reciprocity** (`Complementary-Defect OMC` §§1–7, §11.2), **Full `QRCoordinate` Carry/Borrow + 2-Level PrimeEX Carries $(\kappa_0, \kappa_1)$ + Complementary Valuation Law** (`OMC` §§6.1–6.5, §7, §13.2), and **One-Cell Rational-Mirror Reflection Defect $\varepsilon_{k,m}(N)$ + Prime-Denominator Fan Identities** (`PrimeDenominatorAnchor.lean` & `Complementary-Defect OMC` §§7.1–7.7).
 - **Exact Module Header:**
@@ -272,7 +272,7 @@
 ---
 
 ## `#085` — `Operations.ReciprocityRules.ComplexReciprocalRules` `[QUARANTINED ℝ/ℂ]`
-- **Stub:** [ComplexReciprocalRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ComplexReciprocalRules.leanholder)
+- **Live Module:** [ComplexReciprocalRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ComplexReciprocalRules.lean)
 - **Quarantine Status:** **`[QUARANTINED ℝ/ℂ]` (`quarantined_rc: true`, Strict Leaf)** — Has **`0` downstream importers** anywhere in `ExactFlickerTheorem` (`GUARD-06`, `GUARD-30`). Isolates optional `ℂ` grid norm and roots-of-unity defect indicators (`Complementary-Defect OMC` §13.4) off the discrete backbone, which instead uses the integer-scaled Ramanujan comb `wOrth` (`#053`).
 - **Allowed Source Provenance:** Clean-room complex conjugation symmetry & finite Fourier defect-indicator leaf over `ComplexExtensionTopology`.
 - **Exact Module Header:**
@@ -298,7 +298,7 @@
 ---
 
 ## `#086` — `Operations.OMC.OMC5iBER_Definition`
-- **Stub:** [OMC5iBER_Definition.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMC5iBER_Definition.leanholder)
+- **Live Module:** [OMC5iBER_Definition.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMC5iBER_Definition.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Scale5iBERBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Computational_and_Arithmetic/Scale_and_Quotients/Scale5iBERBridge.lean) (Tier 1, `0` `omega`) + [OMCPincerBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/OMCPincerBridge.lean) + [Step19_UnrestrictedPincerAnd420CubeClassifier_v1.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/Step19_UnrestrictedPincerAnd420CubeClassifier_v1.lean) (scrubbed of hardcoded prime lists via symbolic `stagePrimorial 4`) + **`OMC — Omega-Modular-Complement` (`2026-10-29` §§2–4, §11, §12.1, §15.1) & `OMC–Physical MUR Adapter A` (`Ψ_E(s) = M - s`)**.
 - **Exact Module Header:**
@@ -431,12 +431,16 @@
       (p ∣ Nat.gcd (p * (p + 1) / 2) (p * (p - 1) / 2)) ∧
       ((Finset.range (2 * W4)).filter (fun r => isCubePincerEvenMod420 r)).card = 48 ∧
       ((Finset.range (2 * W4)).filter (fun r => r % 2 == 0 && !isCubePincerEvenMod420 r)).card = 162
+  theorem isOMCSaturatedCountercase_iff_and_adapterA_injOn {E M : ℕ} :
+      (IsOMCSaturatedCountercase E ↔
+        4 ≤ E ∧ E % 2 = 0 ∧ ∀ p ∈ omcCanonicalPrimeSources E, ¬ Nat.Prime (E - p)) ∧
+      Set.InjOn (omcSourceToRadius M) (↑(omcStrictOddPrimeSources M) : Set ℕ)
   ```
 
 ---
 
 ## `#087` — `Operations.OMC.OMCsubgroupDefinitions`
-- **Stub:** [OMCsubgroupDefinitions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMCsubgroupDefinitions.leanholder)
+- **Live Module:** [OMCsubgroupDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMCsubgroupDefinitions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room decomposition of wheel prime divisors vs. non-divisors + **Prime-Power Collision Hierarchy $\nu_{q,j}(E)$ & Zero-vs-Support Prime-Power Wheels** (`OMC` §§6.7–6.9, `Composite-Modulus CRT` §§5–6) + **Generalized Composite-Modulus `gcd`/`lcm` Compatibility with Full `QRCoordinate` Wave Rebase (`qrRebase`)** (`Composite-Modulus CRT` §§3–4, §7 — **zero bare residue-only CRT!**) + **First-Owner Wheel Cosets & Lighthouse Diagonal Constant-Defect Shear** (`Complementary-Defect OMC` §8, `Composite-Modulus CRT` §§16–17).
 - **Exact Module Header:**
@@ -585,7 +589,7 @@
 ---
 
 ## `#088` — `Operations.OMC.QuotientWaveShearCRT`
-- **Stub:** [QuotientWaveShearCRT.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/QuotientWaveShearCRT.leanholder)
+- **Live Module:** [QuotientWaveShearCRT.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/QuotientWaveShearCRT.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **`GUARD-44` Core Full Quotient-Residue (Prefix / Wave / Shear) Operator Module** — Clean-room synthesis of division-free `Q_shear` peeling (`TP-CC.pdf` pp. 12–15) + **`Step253a` Zero-Slack Top-Down Quotient-Shear Cofactor Partition** ([ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 2, 44, 73–74) + **[TrackBC_V58PhysicalWaveShear.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackBC/Capacity_and_Transfer/TrackBC_V58PhysicalWaveShear.lean) Paired Wave/Shear Address** + **[TrackA_ExactPlacedPrefix_v0_2_1.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackA/Exact_Prefix_and_Advance/TrackA_ExactPlacedPrefix_v0_2_1.lean) & [TrackA_FlickerPhysicalBridge_v0_6_0.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackA/Exact_Prefix_and_Advance/TrackA_FlickerPhysicalBridge_v0_6_0.lean) Placed-Prefix Complete-Block + Terminal-Shear + Proper-Source-Rescue Decomposition** + **General Noncoprime Wave-Quotient Flicker Clock, Anchor Quotient-to-Wave Transduction, Signed Stage-Discrepancy Recurrence, & `R13A` Split-Endpoint $(L_T, R_T, C_T)$ Owner-Wave Reconstruction** (`OMC` §§10, 15.2; `Composite-Modulus CRT` §§8, 18–19, Part V), welded directly to `Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard.WaveShearQuotientWitness`.
 - **Exact Module Header:**
@@ -604,12 +608,12 @@
 - **Exported Definitions & Types (Full Prefix / Wave / Shear Addresses, Placed-Prefix Rescue, `Q_shear` & Split-Endpoint Wave Cells):**
   ```lean
   /-- Largest prime factor `gpfMaxSupport n` and top-down Quotient-Shear cofactor `m(n) = n / gpfMaxSupport n` (`Step253a`). -/
-  noncomputable def gpfMaxSupport (n : ℕ) : ℕ :=
+  def gpfMaxSupport (n : ℕ) : ℕ :=
     if h : (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n).Nonempty then
       (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n).max' h
     else 1
 
-  noncomputable def quotientShearCofactor (n : ℕ) : ℕ := n / gpfMaxSupport n
+  def quotientShearCofactor (n : ℕ) : ℕ := n / gpfMaxSupport n
 
   /-- **Disjoint Top-Down Quotient-Shear Fiber (`Step253a.quotientShearCofactorFiber`, `ResearchConvoBisections.pdf` p. 73):**
       Enumerates obstructed upper mirrors `M + r` (`r ∈ R_s`) by their exact `W_s`-rough cofactor `m = (M + r) / GPF(M + r)` with `0` `+1` slack! -/
@@ -618,8 +622,18 @@
       LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r) ∧
       quotientShearCofactor (M + r) = m)
 
-  /-- **Division-Free Quotient-Wave-Shear Peeling State (`Q_shear`):**
-      Tracks a physical coordinate `n = d_peeled * q_shear` where `d_peeled` accumulates all prime-power hits `≤ √n`,
+  /-- Computable `≤ ⌊√n⌋` prime-power peeled divisor & surviving quotient shear (`CHG-S7-01` Repair 2, `0` `decide`). -/
+  def sqrtPeeledDivisor (n : ℕ) : ℕ :=
+    if n == 0 then 1
+    else
+      let P_le := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec n)).filter
+        (fun p => Topologies.Domains.PvenDomains.detectionZeroSupport p == ∅)
+      ∏ p ∈ P_le, p ^ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p
+
+  def sqrtQuotientShear (n : ℕ) : ℕ := n / sqrtPeeledDivisor n
+
+  /-- **Division-Free Quotient-Wave-Shear Peeling State (`Q_shear`, `CHG-S7-01` Repair 2):**
+      Tracks a physical coordinate `n = d_peeled * q_shear` where `d_peeled` accumulates only prime-power hits `≤ ⌊√n⌋`,
       leaving `q_shear = 1` (completely factored) or `q_shear > 1` (certified single large prime `gpfMaxSupport n = q_shear`!). -/
   structure QuotientShearPeelState (n : ℕ) where
     d_peeled : ℕ
@@ -627,6 +641,27 @@
     witness : Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard.WaveShearQuotientWitness
     h_cardinal : witness.cardinal = n
     h_prod : d_peeled * q_shear = n
+    h_peeled_le_sqrt : ∀ p : ℕ, Nat.Prime p → p ∣ d_peeled → d_peeled ≠ 0 →
+      p ≤ Topologies.Domains.NaturalNumbers.isqrtExec n
+
+  /-- Computable canonical `≤ ⌊√n⌋` peel state constructor (`4 ↦ (4, 1)`, `6 ↦ (2, 3)`, `7 ↦ (1, 7)` by `rfl`). -/
+  def buildSqrtQuotientShearPeelState (A : ℕ) (hA : 1 ≤ A) (n : ℕ) (hn : 1 ≤ n) :
+      QuotientShearPeelState n :=
+    let d := sqrtPeeledDivisor n
+    let q := sqrtQuotientShear n
+    have hd_spec := sqrtPeeledDivisor_dvd_and_pos hn
+    have hprod : d * q = n := Nat.mul_div_cancel' hd_spec.1
+    { d_peeled := d, q_shear := q
+      witness := { A := A, t_wave := n / A, r_slot := n % A, d := d, u_cof := q, rem := 0
+                   hA := hA, hd := hd_spec.2, hr_lt := Nat.mod_lt n hA, hrem_lt := hd_spec.2
+                   h_grid_eq := (Nat.div_add_mod n A).trans (by rw [add_zero]; exact hprod.symm) }
+      h_cardinal := Nat.div_add_mod n A, h_prod := hprod
+      h_peeled_le_sqrt := by
+        intro p hp hpd _; dsimp only [d] at hpd
+        have hn0 : (n == 0) = false := beq_false_of_ne (by linarith)
+        unfold sqrtPeeledDivisor at hpd; rw [hn0] at hpd; dsimp only at hpd
+        exact (prime_of_mem_sqrt_filter
+          (prime_dvd_finset_prod_pow hp (fun r hr => (prime_of_mem_sqrt_filter hr).1) hpd)).2 }
 
   /-- **`GUARD-44` Complete Paired Prefix / Wave / Shear Address (`TrackBC_V58PhysicalWaveShear` + `WaveSegmentDefinition`):**
       Retains BOTH endpoints' 3-level `(waveJ, cosetC, slotA)` coordinates AND `(lowerQR, upperQR)` modulo `W`
@@ -676,9 +711,36 @@
     L_T : Finset ℕ := T.filter (fun q => q ∣ a ∧ ¬ (q ∣ (E - a)))
     R_T : Finset ℕ := T.filter (fun q => ¬ (q ∣ a) ∧ q ∣ (E - a))
     C_T : Finset ℕ := T.filter (fun q => q ∣ a ∧ q ∣ (E - a))
+
+  /-- **`v1.5.5` Bilateral Modulated Pair Carrier (`BilateralFTDMPairCarrier`, `PREF-1/2/4` + `GUARD-44`):**
+      Threads `#064`'s `FTDMLocalWindowSet A 2 (2 * M)` across admissible physical radii `R_adm`,
+      pairing each `r` with `(loSample r, hiSample r) : FTDMCodedSample A × FTDMCodedSample A`,
+      `waveShearAddr r : PairedWaveShearAddress A W M r`, and `#052`'s bilateral `TDMTimeSlot`! -/
+  structure BilateralFTDMPairCarrier (A W M : ℕ) where
+    window : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMLocalWindowSet A 2 (2 * M)
+    radii : Finset ℕ
+    loSample : ℕ → FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A
+    hiSample : ℕ → FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A
+    waveShearAddr : (r : ℕ) → PairedWaveShearAddress A W M r
+    tdmSlot : ℕ → FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor.TDMTimeSlot
+
+  def buildBilateralFTDMPairCarrier (A W M : ℕ) (hW : 0 < W) (R_adm : Finset ℕ) :
+      BilateralFTDMPairCarrier A W M :=
+    let win := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.buildFTDMLocalWindowSet A 2 (2 * M) le_rfl
+    { window := win
+      radii := R_adm
+      loSample := fun r => win.sampleAt (M - r)
+      hiSample := fun r => win.sampleAt (M + r)
+      waveShearAddr := fun r => mkPairedWaveShearAddress A W M r
+      tdmSlot := fun r =>
+        FTDM_Orthogonal_WaveModulator.TimeDivisionGapMultiplexor.mkBurauDepthTimeSlot W M (M - r) hW }
   ```
 - **Exported Theorems:**
   ```lean
+  theorem buildSqrtQuotientShearPeelState_sqrt_clear {A n : ℕ} (hA : 1 ≤ A) (hn : 1 ≤ n) :
+      let S := buildSqrtQuotientShearPeelState A hA n hn
+      S.d_peeled = sqrtPeeledDivisor n ∧ S.q_shear = sqrtQuotientShear n ∧
+      ∀ p : ℕ, Nat.Prime p → p ≤ Topologies.Domains.NaturalNumbers.isqrtExec n → ¬ (p ∣ S.q_shear)
   theorem q_shear_gt_one_above_sqrt_is_prime {n : ℕ} (S : QuotientShearPeelState n)
       (hn : 2 ≤ n)
       (h_sqrt_peeled : ∀ p : ℕ, Nat.Prime p → p ≤ Topologies.Domains.NaturalNumbers.isqrtExec n →
@@ -758,12 +820,27 @@
       alloc.C_T = T.filter (fun q => q ∣ E) ∧
       alloc.L_T.card + alloc.R_T.card + alloc.C_T.card = T.card ∧
       Nat.gcd u v = R_ET ∧ R_ET ∣ E ∧ Nat.lcm u v = P_T ∧ u * v = P_T * R_ET
+  /-- **`v1.5.5` Carrier Continuity: `BilateralFTDMPairCarrier` Quotient-Shear Fiber Equivalence & Lossless Address Soundness:** -/
+  theorem bilateralFTDMPairCarrier_quotientShear_and_address_sound
+      {A W M m : ℕ} (hA : 1 ≤ A) (hW : 0 < W) (hM : 2 ≤ M)
+      (R_s : Finset ℕ) (hR : ∀ r ∈ R_s, r ≤ M - 2) :
+      let C := buildBilateralFTDMPairCarrier A W M hW R_s
+      quotientShearUpperFiber M R_s m =
+        R_s.filter (fun r => (C.hiSample r).species14 ≠ .P_A ∧ (C.hiSample r).gpfCofactor = m) ∧
+      (∀ r ∈ R_s,
+        A * (C.loSample r).waveQuot + (C.loSample r).waveSlot = M - r ∧
+        A * (C.hiSample r).waveQuot + (C.hiSample r).waveSlot = M + r ∧
+        Topologies.ModularTopologies.qrDecode W (C.waveShearAddr r).lowerQR = M - r ∧
+        Topologies.ModularTopologies.qrDecode W (C.waveShearAddr r).upperQR = M + r ∧
+        W * (C.tdmSlot r).Qref + (C.tdmSlot r).rref = M + r)
+  theorem gpfMaxSupport_eq_gpfOf (n : ℕ) :
+      gpfMaxSupport n = LimitsAndBounds.GPFownershipRules.gpfOf n := rfl
   ```
 
 ---
 
 ## `#089` — `Operations.OMC.OMCBitwiseOperations`
-- **Stub:** [OMCBitwiseOperations.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMCBitwiseOperations.leanholder)
+- **Live Module:** [OMCBitwiseOperations.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMCBitwiseOperations.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Pointwise `(0, 1)` Boolean / `ℕ` indicator algebra `(1 - c_lo) * (1 - c_hi) + c_lo + c_hi = 1 + c_lo * c_hi` (`0` subtraction underflow in `ℕ`!) + **Sitewise Window Identity $1 + \max(k - 1, 0) = k + \mathbf{1}_{k = 0}$** (`Window-Selection Theorem` §2 / §4) + **Truncated Inclusion–Exclusion Binomial Polynomials $t_r(k) = 1 + (-1)^{r+1}\binom{k-1}{r}$** (`OMC` §11.2, `Composite-Modulus CRT` §11).
 - **Exact Module Header:**
@@ -821,7 +898,7 @@
 ---
 
 ## `#090` — `Operations.OMC.OMCPairwiseOperations`
-- **Stub:** [OMCPairwiseOperations.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMCPairwiseOperations.leanholder)
+- **Live Module:** [OMCPairwiseOperations.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/OMCPairwiseOperations.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Zero-slack 4-cell OMC conservation law `N_PP + T_lo + T_hi = |A_E| + N_CC` + **`Adapter B` (`K07-002` [UnitModularMURAdapter.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Bridges/UnitModular_MUR/UnitModularMURAdapter.lean) + `V8.2` [UnitModularV82OwnerOverlapBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Bridges/UnitModular_MUR/UnitModularV82OwnerOverlapBridge.lean): 6 Exact Modular-to-Physical Stage Sets, 4-Part `New + Same + Cross + Endpoint` Ledger, & Pure-`ℤ`/`ℚ` Stage Signed Discrepancy)** + **Higher-Order Bonferroni Moments $S_j$, `Track C` $D_5$ Defect (`B48`), Cubic Cutoff $2M < (N+1)^3$ (`B38` [MURZeroFiberExactBonferroni.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackB/Zero_Fiber/MURZeroFiberExactBonferroni.lean)), Four-Prime Frontier (`G0.5`), & Owner-Refined Stage Bounds** (`Composite-Modulus CRT` §§10–14, §25).
 - **Exact Module Header:**
@@ -1030,12 +1107,21 @@
         OMCsubgroupDefinitions.pairedRayClassCount q_orb (2 * M) * S.card ∧
       (∑ a ∈ Finset.range P_per, translatedPhaseErrorInt S M q_orb a) = 0 ∧
       ((∑ a ∈ A_orb, D_fn a) < (A_orb.card : ℚ) * T_thresh → ∃ a ∈ A_orb, D_fn a < T_thresh)
+  theorem fourPrime_frontier_bonferroni_trunc3 {M : ℕ} (hM : 3 ≤ M)
+      (X_src I_up : Finset ℕ)
+      (hX : ∀ x ∈ X_src, 3 ≤ x ∧ x ≤ M)
+      (hI_prime : ∀ q ∈ I_up, Nat.Prime q)
+      (h_four : ∀ q₁ ∈ I_up, ∀ q₂ ∈ I_up, ∀ q₃ ∈ I_up, ∀ q₄ ∈ I_up,
+        q₁ < q₂ → q₂ < q₃ → q₃ < q₄ → 2 * M - 3 < q₁ * q₂ * q₃ * q₄) :
+      let A_up := fun q : ℕ => X_src.filter (fun x => q ∣ (2 * M - x))
+      let B_up := I_up.biUnion (fun q => X_src ∩ A_up q)
+      (B_up.card : ℤ) = bonferroniTruncation X_src I_up A_up 3
   ```
 
 ---
 
 ## `#091` — `Operations.OMC.O_5iBER_Topology_Extension`
-- **Stub:** [O_5iBER_Topology_Extension.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/O_5iBER_Topology_Extension.leanholder)
+- **Live Module:** [O_5iBER_Topology_Extension.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/O_5iBER_Topology_Extension.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** 6D `alpha6DLift` fibers (`CoordinateGridTopology`) + **`Adapter C` (`K07-001` [MURHPCRayBridge.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Bridges/HPC_MUR/MURHPCRayBridge.lean): HPC Row-Index Enumeration $R_j = f + 2j$, Order Reflection $t = n - 1 - j$, Half-Inverse Ray Phases $\lambda_p, \mu_p$, Ray Collapse, & Exact Clipped Segment Count `Q(b;p,r) - Q(a;p,r)`)** + **Coherent Prime-Power Defect Tower $d_b(N) \bmod a = d_a(N)$ & Path-Graph $\beta_0$ Connected-Run Count** (`Complementary-Defect OMC` §§10.5, 13.3; `Window-Selection` §17.1).
 - **Exact Module Header:**
@@ -1097,22 +1183,26 @@
   theorem adapterC_hpc_row_rays_and_coherent_defect_tower
       {M p j a b d₁ d₂ N : ℕ}
       (hM : 3 ≤ M) (hp : Nat.Prime p) (hp3 : 3 ≤ p) (hj : j < hpcRowCount M)
-      (hab : a ≤ b) (hb_row : b ≤ hpcRowCount M) (hd₁ : 1 ≤ d₁) (hdvd : d₁ ∣ d₂) :
-      let λ_p := hpcLowerRayPhase M p
+      (hab : a ≤ b) (hb_row : b ≤ hpcRowCount M) (hd₁ : 1 ≤ d₁) (hd₂ : 1 ≤ d₂) (hdvd : d₁ ∣ d₂) :
+      let lam_p := hpcLowerRayPhase M p
       let μ_p := hpcUpperRayPhase M p
       2 * oddHalfInverse p = p + 1 ∧
       hpcSourceRowReflect M (hpcSourceRowReflect M j) = j ∧
       (Finset.range (hpcRowCount M)).image (hpcRadiusAt M) =
         LimitsAndBounds.LPFownershipRules.midpointOddRadiusFinset M ∧
-      (p ∣ (M - hpcRadiusAt M j) ↔ j % p = λ_p) ∧
+      (p ∣ (M - hpcRadiusAt M j) ↔ j % p = lam_p) ∧
       (p ∣ (M + hpcRadiusAt M j) ↔ j % p = μ_p) ∧
-      (λ_p = μ_p ↔ p ∣ 2 * M) ∧
+      (lam_p = μ_p ↔ p ∣ 2 * M) ∧
       ((Finset.Ico a b).filter (fun i =>
           p ∣ (M - hpcRadiusAt M i) ∨ p ∣ (M + hpcRadiusAt M i))).card =
-        (hpcPrefixResidueCount b p λ_p - hpcPrefixResidueCount a p λ_p) +
+        (hpcPrefixResidueCount b p lam_p - hpcPrefixResidueCount a p lam_p) +
         (if p ∣ 2 * M then 0 else hpcPrefixResidueCount b p μ_p - hpcPrefixResidueCount a p μ_p) ∧
       ReciprocityRules.ModularComplementRules.omcDefect N d₂ % d₁ =
         ReciprocityRules.ModularComplementRules.omcDefect N d₁
+  theorem survivorConnectedRunsBeta0_bounds (surv : ℕ → Bool) (n : ℕ) :
+      let survSet := (Finset.range n).filter (fun j => surv j)
+      survivorConnectedRunsBeta0 surv n ≤ survSet.card ∧
+      (0 < survSet.card → 1 ≤ survivorConnectedRunsBeta0 surv n)
   ```
 
 ---
@@ -1146,7 +1236,7 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
 ---
 
 ## `#092` — `Operations.MUR.MURminWindowRules`
-- **Stub:** [MURminWindowRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURminWindowRules.leanholder)
+- **Live Module:** [MURminWindowRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURminWindowRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Near-midpoint minimum MUR window `[1, H_3(M) - M)` combining `ThreePrimeHorizonPincer` and `OMCPairwiseOperations` + **Fundamental 5UP Window-Selection Identity $K(S) + P(S) = I(S) + G(S)$, Certified Survival Margin $U(M, S) < K(S) + L(M, S) \implies G(S) \ge 1$, Prefix/Tail Cutoff Window Decomposition $G(S) = |V_z(S)| - |T_z(S)|$, & Class 14 Bilateral `QRCoordinate` Proper-Divisor Admissibility `Adm_z` ($A_{E,z} = R_{E,z} \sqcup X_{E,z}$) at $z = \lfloor\sqrt{2M - 3}\rfloor$** (`Window-Selection Theorem` §§2–3, §16; `MUR Review` §4.D & `Class 14`; [LPFSlidingWindow.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackA/Windows_and_Coverage/LPFSlidingWindow.lean)).
 - **Exact Module Header:**
@@ -1168,24 +1258,30 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
   def murCoprimeRadiusWindow (M r_cap : ℕ) : Finset ℕ :=
     (Finset.Icc 1 r_cap).filter (fun r => (M - r) % 2 = 1 ∧ Nat.Coprime M r)
 
-  /-- **Four Exact Window-Selection Statistics `(K, I, P, G)` on Any Finite Subset `S ⊆ R_M` (`Window-Selection` §§2, 4):**
-      Uses `pairProperSupport M R J` (`m_M(R) = card`) so a resonant prime striking both endpoints counts once! -/
+  /-- **Four Exact Window-Selection Statistics `(K, I, P, G)` on Any Finite Subset `S ⊆ R_M` (`Window-Selection` §§2, 4, `CHG-S7-03`):**
+      Computable proper-prime support `windowPairProperSupport M R J` (`= pairProperSupport M R J` by `rfl` in `#093`) so a resonant prime striking both endpoints counts once! -/
+  def windowProperPrimeSupport (J : Finset ℕ) (n : ℕ) : Finset ℕ :=
+    (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n ∩ J).filter (· < n)
+
+  def windowPairProperSupport (M R : ℕ) (J : Finset ℕ) : Finset ℕ :=
+    windowProperPrimeSupport J (M - R) ∪ windowProperPrimeSupport J (M + R)
+
   def windowCandidateCard (S : Finset ℕ) : ℕ := S.card
 
-  noncomputable def windowRawProperIncidence (M : ℕ) (J S : Finset ℕ) : ℕ :=
-    ∑ R ∈ S, (LimitsAndBounds.PseudoLPFownershipRules.pairProperSupport M R J).card
+  def windowRawProperIncidence (M : ℕ) (J S : Finset ℕ) : ℕ :=
+    ∑ R ∈ S, (windowPairProperSupport M R J).card
 
-  noncomputable def windowPriorOverlapCredit (M : ℕ) (J S : Finset ℕ) : ℕ :=
-    ∑ R ∈ S, ((LimitsAndBounds.PseudoLPFownershipRules.pairProperSupport M R J).card - 1)
+  def windowPriorOverlapCredit (M : ℕ) (J S : Finset ℕ) : ℕ :=
+    ∑ R ∈ S, ((windowPairProperSupport M R J).card - 1)
 
-  noncomputable def windowUnobstructedSurvivors (M : ℕ) (J S : Finset ℕ) : Finset ℕ :=
-    S.filter (fun R => (LimitsAndBounds.PseudoLPFownershipRules.pairProperSupport M R J).card = 0)
+  def windowUnobstructedSurvivors (M : ℕ) (J S : Finset ℕ) : Finset ℕ :=
+    S.filter (fun R => (windowPairProperSupport M R J).card = 0)
 
   /-- **Prefix/Tail Cutoff Window Survivors `V_z(S)` & Tail-Obstructed Subset `T_z(S)` (`Window-Selection` §16):** -/
-  noncomputable def windowPrefixSurvivors (M z : ℕ) (J S : Finset ℕ) : Finset ℕ :=
+  def windowPrefixSurvivors (M z : ℕ) (J S : Finset ℕ) : Finset ℕ :=
     windowUnobstructedSurvivors M (J.filter (· ≤ z)) S
 
-  noncomputable def windowTailObstructed (M z : ℕ) (J S : Finset ℕ) : Finset ℕ :=
+  def windowTailObstructed (M z : ℕ) (J S : Finset ℕ) : Finset ℕ :=
     (windowPrefixSurvivors M z J S) \ (windowUnobstructedSurvivors M J S)
 
   /-- **Class 14 Bilateral `QRCoordinate` Proper-Divisor Admissibility `Adm_z(n)` (`MUR Review` §4.D, `GUARD-44`):**
@@ -1259,7 +1355,7 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
 ---
 
 ## `#093` — `Operations.MUR.MURmaxWindowRules`
-- **Stub:** [MURmaxWindowRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURmaxWindowRules.leanholder)
+- **Live Module:** [MURmaxWindowRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURmaxWindowRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Full MUR corridor `[1, M - 3]` (`Step243.bertrandLowerClearRadii` bijection, Tier 1 `0` `omega`!) + **Canonical Source/Radius Bijection, Sliding Boundary-Exchange Recurrence, & Weighted Window-Coverage Theorem (`w_ℓ(j)` & 4-Way Normalized Minimum)** ([LPFSlidingWindow.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackA/Windows_and_Coverage/LPFSlidingWindow.lean), [LPFSlidingCoverageWeights.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackA/Windows_and_Coverage/LPFSlidingCoverageWeights.lean), `Window-Selection` §§1, 4–5, 7–8) + **Physical Zero-Fiber Set / First-Owner Partition (Properly Guarded for All $M \ge 2$), Arbitrary-Anchor `QRCoordinate` Phase Transport, & Off-Diagonal vs. Diagonal Reciprocal Quotient Lock** (`Classes 9, 10, 15, 16, 21`; [MURZeroFiberPhysicalSets.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackB/Zero_Fiber/MURZeroFiberPhysicalSets.lean), [MURZeroFiberOwnerPartition.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackB/Zero_Fiber/MURZeroFiberOwnerPartition.lean), [MURZeroFiberAnchorPhase.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackB/Zero_Fiber/MURZeroFiberAnchorPhase.lean)).
 - **Exact Module Header:**
@@ -1390,12 +1486,20 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
       ((murZeroFiberSurvivors M).Nonempty ↔ murZeroFiberBlocked M ≠ murLowerPrimeSources M) ∧
       (p < q → Topologies.ModularTopologies.qrEncode E q = (1, p)) ∧
       (p = q → 0 < p → Topologies.ModularTopologies.qrEncode E q = (2, 0))
+  theorem windowPairProperSupport_eq_pairProperSupport (M R : ℕ) (J : Finset ℕ) :
+      MURminWindowRules.windowPairProperSupport M R J =
+        LimitsAndBounds.PseudoLPFownershipRules.pairProperSupport M R J := rfl
+  theorem canonicalRow_and_integerSliding_window_laws {M a ℓ L : ℕ} (hM : 3 ≤ M) :
+      (a + ℓ ≤ (M - 1) / 2 →
+        canonicalRowRadiusWindow M a ℓ ⊆ LimitsAndBounds.LPFownershipRules.midpointOddRadiusFinset M ∧
+        (canonicalRowRadiusWindow M a ℓ).card = ℓ) ∧
+      integerSlidingRadiusWindow M a L ⊆ LimitsAndBounds.LPFownershipRules.midpointOddRadiusFinset M
   ```
 
 ---
 
 ## `#094` — `Operations.MUR.MURVariableWindowRules`
-- **Stub:** [MURVariableWindowRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURVariableWindowRules.leanholder)
+- **Live Module:** [MURVariableWindowRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURVariableWindowRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean) (`SR-01` **decoupled `(L_up d, L_low)` cofactor screens** + **$2 b_{\mathrm{hi}} < M$ resonant deletion**; Tier 1 `0` `omega`!) + **`R011` Disjoint Owner-Label Matched-Overlap Window Certificates $B_W(\mathcal{M}) \le G(W)$** (`Window-Selection` §6 / §9) + **`R16A` Prefix-Wave Quotient-Cell Later-Prime Reserve $b_0(M, z)$ & Second-Moment Overlap Credit $\lceil 2S_2 / K_*\rceil \le R_{\mathrm{overlap}}$** (`Window-Selection` §16.2, §§20–22) + **Base-Safe Fresh-Tail Cubic Overlap Credit (`Class 20`, [MURZeroFiberOverlapCredit.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackB/Zero_Fiber/MURZeroFiberOverlapCredit.lean)) & `Step56` Square-Predecessor `H = p^2 - 1` `QRCoordinate` Neighbor Lock** ([Step56_FibonacciCassiniRadiusLockAnd240WaveAtlas_v1.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/Step56_FibonacciCassiniRadiusLockAnd240WaveAtlas_v1.lean)).
 - **Exact Module Header:**
@@ -1495,7 +1599,7 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
       (hd_prime : Nat.Prime d) (hd_dvd_2M : d ∣ 2 * M) (hd3 : 3 ≤ d) :
       ¬ (d ∣ M + r)
   theorem sub_half_prime_lower_auto_coprime_zero_gcd
-      {M r : ℕ} (h_sub_half : 2 * r < M) (hp_low : Nat.Prime (M - r)) :
+      {M r : ℕ} (hr_pos : 1 ≤ r) (h_sub_half : 2 * r < M) (hp_low : Nat.Prime (M - r)) :
       Nat.Coprime M r
   /-- **`Step253a.unconditional_native_mirror_and_gpf_roughness` (`ResearchConvoBisections.pdf` pp. 44, 73–74 — Artifact 3 Fix):**
       Retires `Step252a`'s broken `W_s < M` cap! For any `r ≤ b_hi < M` with `Nat.Prime (M - r)` and `M + r = m * p`,
@@ -1581,12 +1685,19 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
       G_M.card + cofactorMass = (bc15PrimeLowerSources M z).card ∧
       (G_M.card = 0 ↔ cofactorMass = (bc15PrimeLowerSources M z).card) ∧
       (cofactorMass + 1 ≤ (bc15PrimeLowerSources M z).card → G_M.Nonempty)
+  theorem waveCellLaterPrimeReserve_bounds (M s : ℕ) (Q_lat : Finset ℕ) (N_cell : ℕ → ℕ) :
+      let W_s := FlickerWaveform.NumberLine_ObstructionDensity_Bisection.stagePrimorial s
+      let allow := OMC.OMCsubgroupDefinitions.omcBilateralRadiusCoset W_s M
+      waveCellLaterPrimeReserve M s Q_lat N_cell ≤ ∑ r ∈ allow, N_cell r ∧
+      ((∃ r ∈ allow,
+        (∑ q ∈ Q_lat, OMC.OMCsubgroupDefinitions.pairedRayClassCount q (2 * M) * ceilDivExec (N_cell r) q) < N_cell r) →
+        1 ≤ waveCellLaterPrimeReserve M s Q_lat N_cell)
   ```
 
 ---
 
 ## `#095` — `Operations.MUR.MURWaveSymmetricSumRules`
-- **Stub:** [MURWaveSymmetricSumRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURWaveSymmetricSumRules.leanholder)
+- **Live Module:** [MURWaveSymmetricSumRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURWaveSymmetricSumRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Symmetric MUR wave-pair sums `(M - r) + (M + r) = 2M` and quadratic secant sums `(M - r)(M + r) = M^2 - r^2` + **`Step33` ESR6 Source-Retaining vs. Complement-Retaining Target-Advance Wave/QR Transport** (`Window-Selection` §4.3) + **Parabola–Hypotenuse Identity $E^2 = H + 2N$, Ordered-Radius Product/Hypotenuse Displacements, & Pure-`ℚ` Secant Angle-Tangent Shear $\tan\theta = \frac{1 - \tan\phi}{1 + \tan\phi}$** (`OMC` §§12, 12.3; **`0` `ℝ` trigonometric imports!**) + **Master Endpoint Shear $L'U' - LU = 2kL + s(U - L + 2k) - s^2$, $+2W$ Prime-Self Expiration Turnover, & `Step56` Fibonacci–Cassini Dual Quotient Lock** (`Classes 8, 24, 27, 28`; [Step56_FibonacciCassiniRadiusLockAnd240WaveAtlas_v1.lean](file:///home/nothideokuze/NewMagik/FiberSpace/ESRH/Step56_FibonacciCassiniRadiusLockAnd240WaveAtlas_v1.lean)).
 - **Exact Module Header:**
@@ -1733,7 +1844,7 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
 ---
 
 ## `#096` — `Operations.MUR.MURsummation`
-- **Stub:** [MURsummation.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURsummation.leanholder)
+- **Live Module:** [MURsummation.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/MUR/MURsummation.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Master multi-band MUR summation ledger aggregating `MURminWindowRules`, `MURmaxWindowRules`, `MURVariableWindowRules`, and `MURWaveSymmetricSumRules` + **Unified Window-Selection & Weighted-Certificate Summation Consumer** (`Window-Selection` §22 / §26; `0` `omega`) + **Weighted MUR Mass Summation, Canonical `14 × 14` / `13 × 13` `ExactSpecies14` Endpoint-Pair Matrix Conservation, & Pure-`ℚ` Paired $+2$ Catalan Weight $B(x)$ + Construction-History Multiplicity** (`MUR Review` §§6, 8 & `Classes 1, 19, 26`).
 - **Exact Module Header:**
@@ -1917,12 +2028,26 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
       (L_in.G_ge7 + L_in.I_div = L_in.A_ge7 + L_in.P_self + L_in.R_intra + L_in.R_bilateral →
         L_in.I_div < L_in.A_ge7 + L_in.P_self + L_in.R_intra + L_in.R_bilateral →
         1 ≤ L_in.G_ge7)
+  /-- **`v1.5.5` Carrier Continuity: `BilateralFTDMPairCarrier` `13 × 13` Species Matrix & Reflected Catalan Product Conservation:** -/
+  theorem bilateralFTDM_speciesMatrix_and_catalan_conservation
+      {A W M : ℕ} (hW : 0 < W) (hM : 3 ≤ M)
+      (S : Finset ℕ) (hS : S ⊆ LimitsAndBounds.LPFownershipRules.midpointOddRadiusFinset M)
+      (spL spU : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14) :
+      let C := OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW S
+      murEndpointSpeciesCell M S spL spU =
+        S.filter (fun R => (C.loSample R).species14 = spL ∧ (C.hiSample R).species14 = spU) ∧
+      murEndpointSpeciesCell M S .P_A .P_A =
+        MURWaveSymmetricSumRules.murWitnessRadii M ∩ S ∧
+      (∀ R ∈ S,
+        (C.loSample R).catalanWeightQ * (C.hiSample R).catalanWeightQ =
+          ExactSpecies.Catalan.CatalanWeightingFunctions.catalanWeightQ (M - R) *
+          ExactSpecies.Catalan.CatalanWeightingFunctions.catalanWeightQ (M + R))
   ```
 
 ---
 
 ## `#097` — `Operations.OvercomingSelbergParity`
-- **Stub:** [OvercomingSelbergParity.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OvercomingSelbergParity.leanholder)
+- **Live Module:** [OvercomingSelbergParity.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OvercomingSelbergParity.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Explicit **`OSP-01`–`OSP-06` Specification** locked in [ProceedConfirmation.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ProceedConfirmation.pdf) and [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md) (`CANDIDATE-GUARD-43` + 4 discrete asymmetry-breaking mechanisms).
 - **Exact Module Header:**
@@ -2019,4 +2144,30 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
   /-- `OSP-06`: Master Parity-Bypass Producer Theorem (`C_asym < A_supply + C_credit → 1 ≤ N_winners`). -/
   theorem osp06_winners_pos_of_parity_bypass (P : ParityBypassCertificate) :
       1 ≤ P.N_winners
+  /-- **`v1.5.5` Carrier Continuity (`OSP-04`–`OSP-06` Directly on Modulated `FTDMCodedSample` & `BilateralFTDMPairCarrier`):** -/
+  theorem osp04_ftdm_sample_polarity_exclusion {A n : ℕ} :
+      let s := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A n
+      s.mod12Rail ∈ ({some .R5, some .R7, some .R11} :
+        Finset (Option ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail)) →
+        s.pseudo9 ≠ .PS_SQ
+  theorem osp05_ftdm_pair_omegaExcess_eq_zero_iff_PA_PA {A a b : ℕ}
+      (ha2 : 2 ≤ a) (hb2 : 2 ≤ b) :
+      let lo := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A a
+      let hi := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A b
+      (lo.bigOmega + hi.bigOmega) - 2 = 0 ↔ lo.species14 = .P_A ∧ hi.species14 = .P_A
+  theorem osp06_winners_of_bilateralFTDM_margin
+      {A W M C_asym : ℕ} (hW : 0 < W) (hM : 3 ≤ M)
+      (R_cand : Finset ℕ) (hR : ∀ r ∈ R_cand, r ≤ M - 2)
+      (h_dom : (R_cand.filter (fun r =>
+        ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A ∧
+        ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).hiSample r).species14 ≠ .P_A)).card ≤ C_asym)
+      (h_margin : C_asym < (R_cand.filter (fun r =>
+        ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A)).card) :
+      let C := OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand
+      let G_win := R_cand.filter (fun r => (C.loSample r).species14 = .P_A ∧ (C.hiSample r).species14 = .P_A)
+      (∃ P : ParityBypassCertificate, P.N_winners = G_win.card ∧ 1 ≤ P.N_winners) ∧
+      G_win.Nonempty ∧
+      (∀ r ∈ G_win,
+        (M - r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+        (M + r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)
   ```

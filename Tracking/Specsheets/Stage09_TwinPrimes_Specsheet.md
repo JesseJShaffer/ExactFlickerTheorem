@@ -138,6 +138,14 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
       (p ∣ x ↔ 1 ≤ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec x p) ∧
       Topologies.Domains.ExactExponentDomains_PrimeEx.smallOmega 27 = 1 ∧
       Topologies.Domains.ExactExponentDomains_PrimeEx.bigOmega 27 = 3
+  /-- **`v1.5.5` Carrier Continuity: `buildTwinModulatedWindow` Quotient Reconstruction & `.P_A × .P_A ↔ TwinAt` Soundness:** -/
+  theorem twinModulatedWindow_sound_and_PA_PA_iff_twinAt
+      {A lo hi : ℕ} (hA : 1 ≤ A) (hlo : 2 ≤ lo) :
+      ∀ P ∈ buildTwinModulatedWindow A lo hi hlo,
+        P.upper.n = P.lower.n + 2 ∧
+        A * P.lower.waveQuot + P.lower.waveSlot = P.lower.n ∧
+        A * P.upper.waveQuot + P.upper.waveSlot = P.upper.n ∧
+        ((P.lower.species14 = .P_A ∧ P.upper.species14 = .P_A) ↔ TwinAt P.lower.n)
   ```
 
 ---
@@ -298,6 +306,10 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
       TwinWaveFunctions.TwinMinus k ≠ T * T
   theorem twin_minus_chain2_pseudoSquare_immune {k : ℕ} (hk : 1 ≤ k) :
       ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf (TwinWaveFunctions.TwinMinus k) ≠ .PS_SQ
+  /-- **`v1.5.5` Carrier Continuity: Modulated Lower-Rail `6k - 1` `.PS_SQ` Polarity Immunity (`decodeFTDMSample`):** -/
+  theorem twinModulated_lower_6k_sub_1_pseudoSq_immune {A k : ℕ} (hk : 1 ≤ k) :
+      let s := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A (TwinWaveFunctions.TwinMinus k)
+      s.pseudo9 ≠ .PS_SQ ∧ (s.mod12Rail = some .R5 ∨ s.mod12Rail = some .R11)
   /-- **Mod-24 Upper-Rail Square Confinement:** any square `T * T` landing on `6k + 1` forces `k % 4 = 0` (`24 ∣ 6k`). -/
   theorem twin_plus_square_forces_four_dvd_k {k T : ℕ}
       (h_eq : TwinWaveFunctions.TwinPlus k = T * T) :

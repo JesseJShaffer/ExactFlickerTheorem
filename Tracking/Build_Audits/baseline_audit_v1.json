@@ -1,5 +1,5 @@
 {
-  "version": "1.5.4",
+  "version": "1.7.0",
   "date": "2026-11-19",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": true,
@@ -11,15 +11,18 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 64,
+  "active_lean_modules": 114,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
     "ExactSpecies",
     "FlickerWaveform",
-    "FTDM_Orthogonal_WaveModulator"
+    "FTDM_Orthogonal_WaveModulator",
+    "LimitsAndBounds",
+    "Operations",
+    "Goldbach"
   ],
-  "leanholder_stubs_on_disk": 54,
+  "leanholder_stubs_on_disk": 4,
   "acyclic_dag_verified": true,
   "rc_quarantine_verified": true,
   "mathlib_closure_files_checked": 1693,
