@@ -561,3 +561,93 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
   theorem singleSourcePrimePowerEnergy_satisfies_weilPositivityContract (N_cut : ℕ) :
       WeilExplicitPositivityContract (DualChannelSQABackbone.singleSourcePrimePowerEnergy N_cut)
   ```
+
+## GRH research note of 21 November 2026
+
+FiberSpace’s signed translated hit count defines an entire periodic L-function for each fixed midpoint, modulus and finite set of radii. For $N>1$, center $M=5N$ and radii $S=\{2N\}$ give $\Phi_N(a)=N\mathbf 1_{a=0}-1$. Its untwisted function equals $(N^{1-s}-1)\zeta(s)$ for $s\ne1$. The factor is nonzero on $\operatorname{Re}s<1$, giving exactly the zeta zeros there. The kernel’s own external-strike count gives the same coefficients with $A=W=2$, odd $N>1$, and initial block $(N-1)/2$. [Source inventory](../FiberSpace_ESRH_Research_Inventory_2026-11-21.md) · [Checked proofs on both Lean versions](../Build_Audits/FiberSpace_ESRH_Phase_Verification_2026-11-21.md)
+
+For every Dirichlet character $\chi\bmod N$ with $N>1$, the matching-modulus twist satisfies $\Phi_N(a)\chi(a)=-\chi(a)$, hence $L(\Phi_N\chi,s)=-L(s,\chi)$. This identifies the character function itself and transfers its zeros in both directions. Nonprincipal characters give entire functions. The principal character retains its pole at $s=1$. At modulus one the current kernel already identifies the principal L-function with zeta. The primitive-character symmetry also exchanges $\chi$ and $\chi^{-1}$ under $s\mapsto 1-s$. [Character proof](../Build_Audits/FiberSpace_ESRH_Phase_Verification_2026-11-21.md#periodiccontinuationlean) · [Modulus-one specialization](../../RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean#L326) · [Primitive symmetry](../../RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean#L359)
+
+The GRH target quantifies over all complex zeros with $0<\operatorname{Re}s<1$. Establishing $\operatorname{Re}s=1/2$ for those zeros remains open. The existing absorber identities assume a primitive, self-inverse character with root number one and integer-valued coordinates. Their real-interval exclusion additionally assumes character-specific positivity. The finite cancellation and the twist identity supply neither that positivity nor an off-line complex zero bound. [Full GRH target](../../RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean#L28) · [Even absorber](../../RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean#L793) · [Odd absorber](../../RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean#L913) · [Real-interval theorem](../../RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean#L1019)
+
+## Riemann’s prime-power jumps and the fourteen Exact Species
+
+Riemann began with Euler’s product for $\zeta(s)$ and used its logarithm to recover a counting function whose jump at $p^k$ is $1/k$. In his inversion formula the value at a jump is the mean of the two one-sided values. The six single-source Exact Species in Stage 10 identify exactly the positions $p^k$. If $w(n)$ is the kernel’s `singleSourceVonMangoldtR`, then $w(n)=\Lambda(n)$ at every coordinate. Weighting the same pulse by $j(n)=w(n)/\log n$ gives $j(p^k)=1/k$ for $k\ge1$ and zero elsewhere, with $j(1)=0$. Lean checks $\exp(\sum_{n\ge1}j(n)n^{-s})=\zeta(s)$ on $\operatorname{Re}s>1$. It checks the logarithmic derivative $-\zeta'(s)/\zeta(s)$ from $w$, the prefix sum $\psi(x)$ from those same coefficients, and $-L'(s,\chi)/L(s,\chi)$ after multiplying the coefficients by a Dirichlet character. [Riemann’s 1859 paper, English translation](https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf) · [Six single-source species](../../RiemannHypothesis/SingleSourceFlickerAndGaussBurau.lean#L27) · [Prime-power support theorem](../../RiemannHypothesis/SingleSourceFlickerAndGaussBurau.lean#L455) · [Kernel weight](../../RiemannHypothesis/ComplexBridge/DualChannelSQABackbone.lean#L210)
+
+The sum over **all fourteen** species uses a different weight. Each $n\ge1$ contributes $n^{-s}$ to the series for its unique FTDM tag, including the unit at $n=1$. The fourteen series together equal $\zeta(s)$ on $\operatorname{Re}s>1$. For instance, $9$ and $15$ both contribute to zeta. The prime-square species contains $9$, which contributes a jump of $1/2$ to Riemann’s staircase. The squarefree composite species contains $15$, where that staircase has no jump. Off-line zero exclusion would require an additional analytic bound on the recombined function or its prime-power counting error. [FTDM tag and exponent at each coordinate](../../FTDM_Orthogonal_WaveModulator/ExactRSCBridge.lean#L58) · [Checked fourteen-species identity](../ES_Zeros_ESRH_Research_Inventory_2026-11-21.md#L238)
+
+<details>
+<summary>Reproduce the seven prime-power and character identities on Lean 4.36.0</summary>
+
+The check imports the two Stage 10 files at their working-tree contents and uses the kernel’s pinned Mathlib. It passed with warnings treated as errors. Each printed theorem depended on `propext`, `Classical.choice` and `Quot.sound`.
+
+```lean
+import RiemannHypothesis.ComplexBridge.DualChannelSQABackbone
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
+
+set_option autoImplicit false
+open ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau
+open ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DualChannelSQABackbone
+
+namespace RiemannFlicker
+
+theorem weight_eq (n : ℕ) : singleSourceVonMangoldtR n = ArithmeticFunction.vonMangoldt n := by
+  have support : isSingleSourceFlicker n = true ↔ IsPrimePow n := by
+    rcases n.eq_zero_or_pos with rfl | hn
+    · rw [show isSingleSourceFlicker 0 = false by rfl]
+      simp [not_isPrimePow_zero]
+    · rw [isSingleSourceFlicker_iff_primePow hn, isPrimePow_nat_iff]
+      exact exists_congr fun _ => exists_congr fun _ => and_congr_right fun _ =>
+        and_congr Iff.rfl eq_comm
+  unfold singleSourceVonMangoldtR
+  rw [ArithmeticFunction.vonMangoldt_apply, if_congr support rfl rfl]
+
+noncomputable def jump (n : ℕ) : ℝ := singleSourceVonMangoldtR n / Real.log n
+
+theorem jump_prime_power {p k : ℕ} (hp : p.Prime) (hk : 0 < k) :
+    jump (p^k) = 1 / (k : ℝ) := by
+  rw [jump, weight_eq, ArithmeticFunction.vonMangoldt_apply_pow hk.ne',
+    ArithmeticFunction.vonMangoldt_apply_prime hp, Nat.cast_pow, Real.log_pow]
+  have hlog : Real.log (p : ℝ) ≠ 0 := (Real.log_pos (by exact_mod_cast hp.one_lt)).ne'
+  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk.ne'
+  field_simp
+
+theorem jump_zero_of_not_prime_power {n : ℕ} (hn : ¬ IsPrimePow n) : jump n = 0 := by
+  simp [jump, weight_eq, ArithmeticFunction.vonMangoldt_apply, hn]
+
+theorem jumps_recover_zeta {s : ℂ} (hs : 1 < s.re) :
+    Complex.exp (LSeries (fun n : ℕ => (jump n : ℂ)) s) = riemannZeta s := by
+  simpa only [jump, weight_eq, Complex.ofReal_div] using riemannZeta_eq_exp_LSeries hs
+
+theorem flicker_log_derivative {s : ℂ} (hs : 1 < s.re) :
+    LSeries (fun n : ℕ => (singleSourceVonMangoldtR n : ℂ)) s =
+      -deriv riemannZeta s / riemannZeta s := by
+  simpa only [weight_eq] using ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs
+
+theorem flicker_psi (x : ℝ) :
+    (∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, singleSourceVonMangoldtR n) = Chebyshev.psi x := by
+  simp only [weight_eq, Chebyshev.psi]
+
+theorem character_flicker_log_derivative {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
+    {s : ℂ} (hs : 1 < s.re) :
+    LSeries (fun n : ℕ => χ n * (singleSourceVonMangoldtR n : ℂ)) s =
+      -deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s := by
+  rw [DirichletCharacter.deriv_LFunction_eq_deriv_LSeries χ hs, DirichletCharacter.LFunction_eq_LSeries χ hs]
+  have ht := DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs
+  change LSeries (fun n : ℕ => χ n * (ArithmeticFunction.vonMangoldt n : ℂ)) s = _ at ht
+  simpa only [weight_eq] using ht
+
+#print axioms weight_eq
+#print axioms jump_prime_power
+#print axioms jump_zero_of_not_prime_power
+#print axioms jumps_recover_zeta
+#print axioms flicker_log_derivative
+#print axioms flicker_psi
+#print axioms character_flicker_log_derivative
+
+end RiemannFlicker
+```
+
+</details>

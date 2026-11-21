@@ -14,8 +14,9 @@
   "unconditional_verified_floors": {
     "goldbach_binary_canonical_max_E": 60060,
     "goldbach_binary_canonical_max_M": 30030,
-    "goldbach_binary_research_max_E": 4194304,
-    "goldbach_binary_research_max_M": 2097152,
+    "goldbach_binary_research_max_E": 11999998,
+    "goldbach_binary_research_max_M": 5999999,
+    "goldbach_binary_research_source": "Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean#L181",
     "goldbach_ternary_canonical_max_N_odd": 60063,
     "riemann_zeta_real_interval_nonzero": "unconditional on (1/2, 1) via #123 completedXiAbsorber_nonzero_on_real_critical_interval",
     "dirichlet_L_halfplane_and_strip_symmetry": "unconditional Re(s) >= 1 non-vanishing & primitive s <-> 1-s strip symmetry via #123",
@@ -155,7 +156,8 @@
       "symbol": "MidpointWaveActivationAbove",
       "consumer": "binary_goldbach_from_constructive_base_and_wave_activation / ternary_goldbach_from_constructive_base_and_wave_activation",
       "status": "OPEN_CONJECTURE",
-      "implies": ["HYP-GB-04"]
+      "implies": ["HYP-GB-04"],
+      "research_note": "GreatestFactorTransferBand.binary_goldbach_from_activation_above_6636629 reduces the hypothesis to residual M >= 6636630. In the newest contiguous band the fixed GPF above sqrt(E) wins at each target. Complete primorial returns include the exact square-onset correction. The written large-failure deduction forces a positive reciprocal mass of smaller reflected LPFs shared by many distinct GPFs. Existence at every residual target remains open."
     },
     {
       "id": "HYP-GB-06",
@@ -166,7 +168,7 @@
       "symbol": "CubicSpeciesMarginAbove",
       "consumer": "binary_goldbach_of_cubicSpecies_margin_above_30030",
       "status": "OPEN_CONJECTURE",
-      "notes": "SquareTailCoverage resolves the sieve-loss identity (square_tail_margin_eq_pairs: loss = 0 at sqrt(B)) and lifts prefix to M <= 2097152; strict positivity 0 < margin for all M > 2097152 remains equivalent to Binary Goldbach."
+      "notes": "SquareTailCoverage proves that the square-root loss is zero on its stated carrier. SegmentedRailCoverage certifies 4 <= E < 12000000. The residual activation input now starts at M = 6000000."
     },
     {
       "id": "HYP-GB-07",
@@ -192,10 +194,10 @@
       "id": "HYP-GB-09",
       "family": "Goldbach",
       "layer": "Opt-In Goldbach/Research",
-      "file": "Goldbach/Research/ForwardBitmapStepping.lean",
-      "line": 337,
-      "symbol": "shiftedOverlapHits.Nonempty (composite offsets above 4194304)",
-      "consumer": "binary_goldbach_of_composite_step_hits",
+      "file": "Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean",
+      "line": 226,
+      "symbol": "shiftedOverlapHits.Nonempty (composite offsets with target at least 12000000)",
+      "consumer": "binary_goldbach_of_remaining_composite_steps in Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean, via binary_goldbach_of_composite_step_hits",
       "status": "OPEN_CONJECTURE"
     },
     {

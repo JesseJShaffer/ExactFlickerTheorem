@@ -8,6 +8,10 @@
 
 ---
 
+## ESRH and GRH research update of 21 November 2026
+
+The new inventory audits 118 theorems from 29 files across the 857-file tree. Track A’s signed phase cancellation yields an entire periodic Dirichlet series and a worked zeta and character specialization. The current kernel reproduces the odd-modulus example from its own external-strike count. The research proof sources and axiom reports are retained in Tracking. [Inventory](FiberSpace_ESRH_Research_Inventory_2026-11-21.md) · [Declaration CSV](FiberSpace_ESRH_Declaration_Inventory_2026-11-21.csv) · [Stage 10 GRH notes](Specsheets/Stage10_RiemannHypothesis_Specsheet.md#grh-research-note-of-21-november-2026)
+
 ## 0. Comment-Masked Hygiene Census of `FiberSpace/` (`857` `.lean` Files)
 
 | Scope | Total `.lean` | `0` Forbidden Tokens (`omega=0, decide=0, sorry=0, axiom=0`) | `omega` in Code | `decide` / `native_decide` | `sorry` / `admit` / `axiom` |
