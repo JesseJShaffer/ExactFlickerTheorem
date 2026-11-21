@@ -55,7 +55,9 @@
   "errors": [
     "Unpinned root file in ExactFlickerTheorem/: CurrentInstructions-FromJesse.txt"
   ],
-  "warnings": [],
+  "warnings": [
+    "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate: file length 1167 lines exceeds target cap 900"
+  ],
   "baseline_sha256_checks": {
     "lakefile.toml": {
       "skipped_reason": "active_lean_modules_present",

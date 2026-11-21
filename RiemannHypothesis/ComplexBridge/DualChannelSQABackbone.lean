@@ -206,6 +206,34 @@ theorem phasor_sq_critical_line_even_odd_split {p : ℕ} (hp : 2 ≤ p) (t : ℝ
     simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
     ring
 
+/-- Concrete real von Mangoldt weight on `#119`'s discrete single-source flicker carrier (`n = p^k`, `Λ(n) = log p`). -/
+noncomputable def singleSourceVonMangoldtR (n : ℕ) : ℝ :=
+  if SingleSourceFlickerAndGaussBurau.isSingleSourceFlicker n then Real.log (n.minFac : ℝ) else 0
+
+/-- Concrete finite-cutoff Hermitian prime-power diagonal energy wired to `#119`'s `isSingleSourceFlicker`. -/
+noncomputable def singleSourcePrimePowerEnergy (N_cut : ℕ) (f : ℕ → ℂ) : ℝ :=
+  ∑ n ∈ Finset.Icc 2 N_cut, singleSourceVonMangoldtR n * Complex.normSq (f n)
+
+/-- **Single-Source Support Invariance & Unconditional Non-Negativity of `singleSourcePrimePowerEnergy`:** -/
+theorem singleSourcePrimePowerEnergy_support_and_nonneg (N_cut : ℕ) (f : ℕ → ℂ) :
+    singleSourcePrimePowerEnergy N_cut
+      (fun n => if SingleSourceFlickerAndGaussBurau.isSingleSourceFlicker n then f n else 0) =
+      singleSourcePrimePowerEnergy N_cut f ∧
+    0 ≤ singleSourcePrimePowerEnergy N_cut f := by
+  refine ⟨?_, ?_⟩
+  · unfold singleSourcePrimePowerEnergy singleSourceVonMangoldtR
+    refine Finset.sum_congr rfl fun n _ => ?_
+    by_cases hs : SingleSourceFlickerAndGaussBurau.isSingleSourceFlicker n = true <;> simp [hs]
+  · unfold singleSourcePrimePowerEnergy singleSourceVonMangoldtR
+    refine Finset.sum_nonneg fun n hn => ?_
+    have hn2 : 2 ≤ n := (Finset.mem_Icc.mp hn).1
+    have hmin : (1 : ℝ) ≤ (n.minFac : ℝ) := by
+      have hp : 2 ≤ n.minFac := (Nat.minFac_prime (by linarith)).two_le
+      exact_mod_cast (by linarith : 1 ≤ n.minFac)
+    by_cases hs : SingleSourceFlickerAndGaussBurau.isSingleSourceFlicker n = true
+    · simp only [hs, ↓reduceIte]; exact mul_nonneg (Real.log_nonneg hmin) (Complex.normSq_nonneg _)
+    · simp [hs]
+
 end
 
 end ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DualChannelSQABackbone

@@ -839,6 +839,48 @@ theorem prime_split_inert_ramified_partition (χ : ℕ → ℤ) (X : ℕ)
       · exact Or.inr ⟨hI, hp, h3⟩
   rw [← Finset.card_union_of_disjoint hd12, ← Finset.card_union_of_disjoint hd12_3, huni]
 
+/-- **Exact Discrete Prime Character Sum Identity `∑_{p ≤ X} χ(p) = split - inert` (`HYP-RH-04a` Algebraic Half):** -/
+theorem split_minus_inert_eq_prime_char_sum (χ : ℕ → ℤ) (X : ℕ)
+    (hχ : ∀ p : ℕ, Nat.Prime p → χ p = 1 ∨ χ p = -1 ∨ χ p = 0) :
+    (∑ p ∈ (Finset.Icc 2 X).filter Nat.Prime, χ p) =
+      (splitPrimeCountUpTo χ X : ℤ) - (inertPrimeCountUpTo χ X : ℤ) := by
+  set P := (Finset.Icc 2 X).filter Nat.Prime
+  set S1 := (Finset.Icc 2 X).filter (fun p => Nat.Prime p ∧ χ p = 1)
+  set S2 := (Finset.Icc 2 X).filter (fun p => Nat.Prime p ∧ χ p = -1)
+  set S3 := (Finset.Icc 2 X).filter (fun p => Nat.Prime p ∧ χ p = 0)
+  have hd12 : Disjoint S1 S2 := Finset.disjoint_filter.mpr fun _ _ h1 h2 => by linarith [h1.2, h2.2]
+  have hd12_3 : Disjoint (S1 ∪ S2) S3 := by
+    rw [Finset.disjoint_union_left]
+    exact ⟨Finset.disjoint_filter.mpr fun _ _ h1 h3 => by linarith [h1.2, h3.2],
+      Finset.disjoint_filter.mpr fun _ _ h2 h3 => by linarith [h2.2, h3.2]⟩
+  have huni : P = (S1 ∪ S2) ∪ S3 := by
+    ext p; simp only [P, S1, S2, S3, Finset.mem_union, Finset.mem_filter]
+    refine ⟨fun ⟨hI, hp⟩ => ?_, fun h => by rcases h with ((⟨hI, hp, _⟩ | ⟨hI, hp, _⟩) | ⟨hI, hp, _⟩) <;> exact ⟨hI, hp⟩⟩
+    rcases hχ p hp with h1 | h2 | h3
+    · exact Or.inl (Or.inl ⟨hI, hp, h1⟩)
+    · exact Or.inl (Or.inr ⟨hI, hp, h2⟩)
+    · exact Or.inr ⟨hI, hp, h3⟩
+  rw [huni, Finset.sum_union hd12_3, Finset.sum_union hd12]
+  have hs1 : (∑ p ∈ S1, χ p) = (S1.card : ℤ) := by
+    rw [Finset.sum_congr rfl (fun p hp => (Finset.mem_filter.mp hp).2.2), Finset.sum_const, nsmul_one]
+  have hs2 : (∑ p ∈ S2, χ p) = -(S2.card : ℤ) := by
+    rw [Finset.sum_congr rfl (fun p hp => (Finset.mem_filter.mp hp).2.2), Finset.sum_const, nsmul_eq_mul]; ring
+  have hs3 : (∑ p ∈ S3, χ p) = 0 := Finset.sum_eq_zero fun p hp => (Finset.mem_filter.mp hp).2.2
+  rw [hs1, hs2, hs3]; unfold splitPrimeCountUpTo inertPrimeCountUpTo; dsimp only [S1, S2]; ring
+
+/-- **Exact Algebraic Reduction of Inert-Prime Bias to Split-Prime Deficit (`2 * split = ∑ χ(p) + π(X) - ramified`):** -/
+theorem inert_prime_bias_forces_split_deficit {χ : ℕ → ℤ} {X minSplit : ℕ}
+    (hχ : ∀ p : ℕ, Nat.Prime p → χ p = 1 ∨ χ p = -1 ∨ χ p = 0)
+    (h_bias : (∑ p ∈ (Finset.Icc 2 X).filter Nat.Prime, χ p) +
+        (primeCountUpTo X : ℤ) - (ramifiedPrimeCountUpTo χ X : ℤ) < 2 * (minSplit : ℤ)) :
+    splitPrimeCountUpTo χ X < minSplit := by
+  have hpartZ : (splitPrimeCountUpTo χ X : ℤ) + (inertPrimeCountUpTo χ X : ℤ) +
+      (ramifiedPrimeCountUpTo χ X : ℤ) = (primeCountUpTo X : ℤ) :=
+    by exact_mod_cast prime_split_inert_ramified_partition χ X hχ
+  have hdiff := split_minus_inert_eq_prime_char_sum χ X hχ
+  have hltZ : (splitPrimeCountUpTo χ X : ℤ) < (minSplit : ℤ) := by linarith
+  exact_mod_cast hltZ
+
 end
 
 end ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau

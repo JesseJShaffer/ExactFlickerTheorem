@@ -218,6 +218,15 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
       (hχ : ∀ p : ℕ, Nat.Prime p → χ p = 1 ∨ χ p = -1 ∨ χ p = 0) :
       splitPrimeCountUpTo χ X + inertPrimeCountUpTo χ X + ramifiedPrimeCountUpTo χ X =
         primeCountUpTo X
+  theorem split_minus_inert_eq_prime_char_sum (χ : ℕ → ℤ) (X : ℕ)
+      (hχ : ∀ p : ℕ, Nat.Prime p → χ p = 1 ∨ χ p = -1 ∨ χ p = 0) :
+      (∑ p ∈ (Finset.Icc 2 X).filter Nat.Prime, χ p) =
+        (splitPrimeCountUpTo χ X : ℤ) - (inertPrimeCountUpTo χ X : ℤ)
+  theorem inert_prime_bias_forces_split_deficit {χ : ℕ → ℤ} {X minSplit : ℕ}
+      (hχ : ∀ p : ℕ, Nat.Prime p → χ p = 1 ∨ χ p = -1 ∨ χ p = 0)
+      (h_bias : (∑ p ∈ (Finset.Icc 2 X).filter Nat.Prime, χ p) +
+          (primeCountUpTo X : ℤ) - (ramifiedPrimeCountUpTo χ X : ℤ) < 2 * (minSplit : ℤ)) :
+      splitPrimeCountUpTo χ X < minSplit
   ```
 
 ---
@@ -280,6 +289,13 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
       ‖(p : ℂ) ^ (-(2 * s))‖ = (p : ℝ)⁻¹ ∧
       ((p : ℂ) ^ (-(2 * s))).re = (p : ℝ)⁻¹ * Real.cos (2 * t * Real.log p) ∧
       ((p : ℂ) ^ (-(2 * s))).im = -(p : ℝ)⁻¹ * Real.sin (2 * t * Real.log p)
+  noncomputable def singleSourceVonMangoldtR (n : ℕ) : ℝ
+  noncomputable def singleSourcePrimePowerEnergy (N_cut : ℕ) (f : ℕ → ℂ) : ℝ
+  theorem singleSourcePrimePowerEnergy_support_and_nonneg (N_cut : ℕ) (f : ℕ → ℂ) :
+      singleSourcePrimePowerEnergy N_cut
+        (fun n => if SingleSourceFlickerAndGaussBurau.isSingleSourceFlicker n then f n else 0) =
+        singleSourcePrimePowerEnergy N_cut f ∧
+      0 ≤ singleSourcePrimePowerEnergy N_cut f
   ```
 
 ---
@@ -445,6 +461,7 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
 - **Exported Definitions & Types:**
   ```lean
   def RiemannHypothesisTarget : Prop
+  def GeneralizedRiemannHypothesisTarget : Prop
   def NoSiegelZeroPositivityContract (F : ℂ → ℂ) : Prop
   noncomputable def jensenPoly (γ : ℕ → ℝ) (d n : ℕ) : Polynomial ℝ
   def IsHyperbolicRealPoly (P : Polynomial ℝ) : Prop
@@ -457,6 +474,20 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
     noExceptionalZero : Prop
     parityBypassWitness : Prop
     h_dichotomy : noExceptionalZero ∨ parityBypassWitness
+  def principalSiegelZeroParityInterface {β₀ : ℝ} (h_lo : 1 / 2 < β₀) (h_hi : β₀ < 1) :
+      SiegelZeroParityInterface 1 (fun _ => 1)
+  def siegelZeroParityInterface_of_parityBypass (q : ℕ) (χ : ℕ → ℤ)
+      {β₀ : ℝ} (h_lo : 1 / 2 < β₀) (h_hi : β₀ < 1)
+      (cert : Operations.OvercomingSelbergParity.ParityBypassCertificate) :
+      SiegelZeroParityInterface q χ
+  def siegelZeroParityInterface_of_charAbsorber_positivity {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
+      (χ : DirichletCharacter ℂ N) (χZ : ℤ → ℤ)
+      (h_prim : χ.IsPrimitive) (h_inv : χ⁻¹ = χ) (h_root : χ.rootNumber = 1)
+      (hχZ : ∀ n : ℤ, (χZ n : ℂ) = χ (n : ZMod N))
+      (h_pos : NoSiegelZeroPositivityContract
+        (ClockToThetaMellinAbsorber.completedCharAbsorber N χZ (if χ.Even then .even0 else .odd1)))
+      {β₀ : ℝ} (h_lo : 1 / 2 < β₀) (h_hi : β₀ < 1) :
+      SiegelZeroParityInterface N (fun n => χZ n)
   ```
 - **Exported Theorems:**
   ```lean
@@ -467,10 +498,8 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
       {F : ℂ → ℂ} (h_pos : NoSiegelZeroPositivityContract F)
       {σ : ℝ} (hσ_lo : 1 / 2 < σ) (hσ_hi : σ < 1) :
       F ((σ * (1 - σ) : ℝ) : ℂ) ≠ 0
-  /-- Truly unconditional positivity of `completedXiAbsorber` on the real Siegel window `A ∈ (0, 1/4)`. -/
   theorem completedXiAbsorber_noSiegelZero :
       NoSiegelZeroPositivityContract ClockToThetaMellinAbsorber.completedXiAbsorber
-  /-- Truly unconditional absence of real zeros of `riemannZeta` on `(1/2, 1)` (zero extra hypotheses!). -/
   theorem completedXiAbsorber_nonzero_on_real_critical_interval
       {σ : ℝ} (hσ_lo : 1 / 2 < σ) (hσ_hi : σ < 1) :
       riemannZeta (σ : ℂ) ≠ 0
@@ -488,4 +517,47 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
   theorem discrete_parity_bypass_independent_of_siegel_gate
       (cert : Operations.OvercomingSelbergParity.ParityBypassCertificate) :
       1 ≤ cert.N_winners
+  theorem grh_implies_riemannHypothesisTarget
+      (h_grh : GeneralizedRiemannHypothesisTarget) :
+      RiemannHypothesisTarget
+  theorem dirichlet_LFunction_ne_zero_of_one_le_re {N : ℕ} [NeZero N]
+      (χ : DirichletCharacter ℂ N) {s : ℂ} (hχs : χ ≠ 1 ∨ s ≠ 1) (hs : 1 ≤ s.re) :
+      DirichletCharacter.LFunction χ s ≠ 0
+  theorem primitive_dirichlet_rootNumber_ne_zero {N : ℕ} [NeZero N]
+      {χ : DirichletCharacter ℂ N} (h_prim : χ.IsPrimitive) :
+      χ.rootNumber ≠ 0
+  theorem primitive_dirichlet_LFunction_zero_symm_one_sub {N : ℕ} [NeZero N]
+      {χ : DirichletCharacter ℂ N} (h_prim : χ.IsPrimitive) {s : ℂ}
+      (h0 : 0 < s.re) (h1 : s.re < 1) :
+      DirichletCharacter.LFunction χ s = 0 ↔ DirichletCharacter.LFunction χ⁻¹ (1 - s) = 0
+  theorem completedCharAbsorber_even_eq_completedLFunction {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
+      {χ : DirichletCharacter ℂ N} {χZ : ℤ → ℤ}
+      (h_prim : χ.IsPrimitive) (h_even : χ.Even) (h_inv : χ⁻¹ = χ) (h_root : χ.rootNumber = 1)
+      (hχZ : ∀ n : ℤ, (χZ n : ℂ) = χ (n : ZMod N)) (s : ℂ) :
+      ClockToThetaMellinAbsorber.completedCharAbsorber N χZ .even0 (s * (1 - s)) =
+        (N : ℂ) ^ (s / 2) * DirichletCharacter.completedLFunction χ s
+  theorem completedCharAbsorber_odd_eq_completedLFunction {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
+      {χ : DirichletCharacter ℂ N} {χZ : ℤ → ℤ}
+      (h_prim : χ.IsPrimitive) (h_odd : χ.Odd) (h_inv : χ⁻¹ = χ) (h_root : χ.rootNumber = 1)
+      (hχZ : ∀ n : ℤ, (χZ n : ℂ) = χ (n : ZMod N)) (s : ℂ) :
+      ClockToThetaMellinAbsorber.completedCharAbsorber N χZ .odd1 (s * (1 - s)) =
+        (N : ℂ) ^ ((s + 1) / 2) * DirichletCharacter.completedLFunction χ s
+  theorem dirichlet_LFunction_nonzero_on_real_critical_interval_of_charAbsorber_positivity
+      {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
+      {χ : DirichletCharacter ℂ N} {χZ : ℤ → ℤ}
+      (h_prim : χ.IsPrimitive) (h_inv : χ⁻¹ = χ) (h_root : χ.rootNumber = 1)
+      (hχZ : ∀ n : ℤ, (χZ n : ℂ) = χ (n : ZMod N))
+      (h_pos : NoSiegelZeroPositivityContract
+        (ClockToThetaMellinAbsorber.completedCharAbsorber N χZ (if χ.Even then .even0 else .odd1)))
+      {σ : ℝ} (hσ_lo : 1 / 2 < σ) (hσ_hi : σ < 1) :
+      DirichletCharacter.LFunction χ (σ : ℂ) ≠ 0
+  theorem jensenPoly_deg1_hyperbolic {γ : ℕ → ℝ} {n : ℕ} (h_lead : γ (n + 1) ≠ 0) :
+      IsHyperbolicRealPoly (jensenPoly γ 1 n)
+  theorem jensenPoly_deg2_hyperbolic_iff_turan {γ : ℕ → ℝ} {n : ℕ} (h_lead : γ (n + 2) ≠ 0) :
+      IsHyperbolicRealPoly (jensenPoly γ 2 n) ↔ γ n * γ (n + 2) ≤ γ (n + 1) ^ 2
+  theorem allJensenHyperbolic_imp_turan_inequality {γ : ℕ → ℝ}
+      (h : AllJensenHyperbolicContract γ) (n : ℕ) (h_lead : γ (n + 2) ≠ 0) :
+      γ n * γ (n + 2) ≤ γ (n + 1) ^ 2
+  theorem singleSourcePrimePowerEnergy_satisfies_weilPositivityContract (N_cut : ℕ) :
+      WeilExplicitPositivityContract (DualChannelSQABackbone.singleSourcePrimePowerEnergy N_cut)
   ```

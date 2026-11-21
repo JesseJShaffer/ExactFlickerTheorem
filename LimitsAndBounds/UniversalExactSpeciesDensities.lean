@@ -183,7 +183,7 @@ theorem chain2_prefix_count_eq_isqrtExec_sub_one {X : ℕ} (hX : 1 ≤ X) :
     (GPFownershipRules.le_irootExec_iff (by norm_num)).mpr (by simpa using hX)
   exact Nat.sub_eq_of_eq_add (by have := Nat.sub_add_cancel hisqrt1; linarith)
 
-private theorem single_prime_power_species_iff {n : ℕ} :
+theorem single_prime_power_species_iff {n : ℕ} :
     (exactSpeciesOf n = .P_A ↔ ∃ p, Nat.Prime p ∧ n = p ^ 1) ∧
     (exactSpeciesOf n = .SQ_A ↔ ∃ p, Nat.Prime p ∧ n = p ^ 2) ∧
     (exactSpeciesOf n = .C_A ↔ ∃ p, Nat.Prime p ∧ n = p ^ 3) ∧

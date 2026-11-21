@@ -87,7 +87,7 @@ theorem stride_phase_iff {d P s j R m : ℕ} (hj : 2*(j+m*R) ≤ P) :
   rw [hleft, Nat.left_modEq_add_iff, Nat.modEq_iff_dvd' (by omega)]
   simp only [show P-2*j-(P-2*(j+m*R)) = 2*(m*R) by omega, and_self]
 
-private theorem mem_frameWinners {A E a : ℕ} (hA : 0 < A) :
+theorem mem_frameWinners {A E a : ℕ} (hA : 0 < A) :
     a ∈ frameWinners A E ↔ (2 ≤ a ∧ a ≤ E/2) ∧ a.Prime ∧ (E-a).Prime := by
   rw [frameWinners_eq_pulsePrimePairs hA]
   simp only [pulsePrimePairs, Finset.mem_filter, Finset.mem_Icc, and_congr_right_iff]

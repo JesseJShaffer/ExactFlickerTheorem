@@ -1,11 +1,11 @@
 # Stage 8 (`Goldbach/`) — Kernel `#print axioms` & Build Receipt (`v1.7.0`)
 
-- **Date:** `2026-11-19`
+- **Date:** `2026-11-21`
 - **Toolchain:** `leanprover/lean4:v4.36.0`
 - **Build Command:** `lake -d ExactFlickerTheorem build --wfail`
-- **Build Result:** `Build completed successfully (4741 jobs).` (**`0` errors, `0` warnings** across all **`114` active Main Backbone modules `#001`–`#114`**)
+- **Build Result:** `Build completed successfully (4750 jobs).` (**`0` errors, `0` warnings** across all **`114` active Main Backbone modules `#001`–`#114`**)
 - **Axiom Check Command:** `lake -d ExactFlickerTheorem env lean check_stage08_axioms.lean`
-- **Axiom Check Result:** Exit code `0` across **`67` public Stage 8 theorems + `32` audited definitions + `18` pure `rfl` checkpoints** (`622` cumulative public theorems across Stages 1–8)
+- **Axiom Check Result:** Exit code `0` across **`72` public Stage 8 theorems + `32` audited definitions + `18` pure `rfl` checkpoints** (`627` cumulative public theorems across Stages 1–8)
 - **Kernel Axiom Ceiling:** Every declaration satisfies `axioms ⊆ {propext, Classical.choice, Quot.sound}` (**`0` `sorryAx`, `0` `Lean.ofReduceBool`, `0` `Lean.trustCompiler`, `0` custom `axiom`**; `17` declarations completely `Classical.choice`-free including `11` zero-axiom `[]` definitions/theorems)
 - **Discrete Spine Quarantine:** **`17 / 17` Stage 8 modules** (including `TernaryCrossover.lean`) are on the Main Discrete Backbone (`quarantined_rc: false`, **`0` direct or transitive `ℝ`/`ℂ` imports**).
 
@@ -92,8 +92,8 @@ globs = ["Goldbach.+"]
 | `#111` | [OtherLocalLawsAndLimits.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/OtherLocalLawsAndLimits.lean) (`Goldbach.OtherLocalLawsAndLimits`) | `false` | `416` | `23,122` | `3` | `3bc4674519bdf234ee9fa19bc899fbe4c62f82c2f7fd411a456f0b200cae91b0` |
 | `#112` | [FubiniCellTranspose6dPlacement.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/FubiniCellTranspose6dPlacement.lean) (`Goldbach.FubiniCellTranspose6dPlacement`) | `false` | `355` | `19,733` | `5` | `b0dbb45ffae94f093f571f420a11be57ac926789172066fa88a0ed8be80bcced` |
 | `#113` | [ExactFlickerGeneralizedGoldbachBinary.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean) (`Goldbach.ExactFlickerGeneralizedGoldbachBinary`) | `false` | `388` | `23,307` | `8` | `e70391ba662e6450572511482f1b372ad011dcd88fefe859ed1587edbe53c24a` |
-| `#114` | [TernaryCrossover.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/TernaryCrossover.lean) (`Goldbach.TernaryCrossover`) | `false` | `62` | `3,104` | `4` | `e88c0a2dc4e4031ded862e5d4c0e1e7ee61f46564a243ca714e88e7943a5aac7` |
-| **Total** | **`17` Stage 8 `.lean` Modules (`6` `limits/` + `11` root)** | **`0` Quarantined / `17` Discrete** | **`3,984`** | **`215,012`** | **`67`** | — |
+| `#114` | [TernaryCrossover.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/TernaryCrossover.lean) (`Goldbach.TernaryCrossover`) | `false` | `137` | `7,754` | `9` | `e31233ddc1aa25e5c67f72e9c3549e65b5dd46c5e35527247373f8210992435f` |
+| **Total** | **`17` Stage 8 `.lean` Modules (`6` `limits/` + `11` root)** | **`0` Quarantined / `17` Discrete** | **`4,059`** | **`219,662`** | **`72`** | — |
 
 ---
 
@@ -120,7 +120,7 @@ globs = ["Goldbach.+"]
 
 ---
 
-## 4. Complete Kernel `#print axioms` Table (`32` Audited Definitions + `67` Public Theorems)
+## 4. Complete Kernel `#print axioms` Table (`32` Audited Definitions + `72` Public Theorems)
 
 | # | Declaration (`ExactFlickerTheorem.Goldbach.*`) | Kind | Kernel Axioms |
 |---:|:---|:---:|:---|
@@ -223,3 +223,8 @@ globs = ["Goldbach.+"]
 | `97` | `TernaryCrossover.ternary_goldbach_of_binary_goldbach` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
 | `98` | `TernaryCrossover.ternary_goldbach_from_wave_activation_and_ftdm_selector` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
 | `99` | `TernaryCrossover.ternary_goldbach_from_constructive_base_and_wave_activation` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
+| `100` | `TernaryCrossover.constructive_small_prefix_ternary_goldbach_closure` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
+| `101` | `TernaryCrossover.ternary_goldbach_from_constructive_base_and_fubini_flicker` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
+| `102` | `TernaryCrossover.ternary_goldbach_from_constructive_base_and_quotient_shear_bisection` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
+| `103` | `TernaryCrossover.ternary_goldbach_from_constructive_base_and_fiveTerm_mur_recovery` | `theorem` | `{propext, Classical.choice, Quot.sound}` |
+| `104` | `TernaryCrossover.ternary_goldbach_from_constructive_base_and_ftdm_selector` | `theorem` | `{propext, Classical.choice, Quot.sound}` |

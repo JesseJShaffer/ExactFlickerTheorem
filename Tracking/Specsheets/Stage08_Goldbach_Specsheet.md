@@ -1220,4 +1220,23 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
   theorem ternary_goldbach_from_constructive_base_and_wave_activation
       (h_act : ExactFlickerGeneralizedGoldbachBinary.MidpointWaveActivationAbove 30030) :
       ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  /-- **Unconditional Constructive Ternary Goldbach Prefix Closure (`7 ≤ N_odd ≤ 60,063`, Zero Open Hypotheses):** -/
+  theorem constructive_small_prefix_ternary_goldbach_closure {N_odd : ℕ}
+      (h7 : 7 ≤ N_odd) (h_hi : N_odd ≤ 60063) (hOdd : N_odd % 2 = 1) :
+      IsThreeUnifiedPrimeSum N_odd
+  /-- **Single-Premise Ternary Goldbach Capstones for All Remaining `#113` Gates (`HYP-GB-01`–`HYP-GB-04`):** -/
+  theorem ternary_goldbach_from_constructive_base_and_fubini_flicker
+      (h_asymp : ExactFlickerGeneralizedGoldbachBinary.FubiniFlickerMarginAbove 30030) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  theorem ternary_goldbach_from_constructive_base_and_quotient_shear_bisection
+      {s : ℕ} (hs1 : 1 ≤ s)
+      (h_qs : ExactFlickerGeneralizedGoldbachBinary.ZeroSlackQuotientShearPeanoMarginAbove 30030 s) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  theorem ternary_goldbach_from_constructive_base_and_fiveTerm_mur_recovery
+      (h_mur5 : ExactFlickerGeneralizedGoldbachBinary.FiveTermMURMarginAbove 30030) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  theorem ternary_goldbach_from_constructive_base_and_ftdm_selector
+      {A : ℕ} (hA : 1 ≤ A)
+      (h_sel : ExactFlickerGeneralizedGoldbachBinary.FTDMFlickerSelectorMarginAbove A 30030) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
   ```
