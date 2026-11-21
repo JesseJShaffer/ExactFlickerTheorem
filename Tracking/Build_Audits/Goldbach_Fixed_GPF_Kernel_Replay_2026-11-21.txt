@@ -1,0 +1,122 @@
+Goldbach fixed-GPF review verification
+21 November 2026
+
+ExactFlickerTheorem source revision dfe3366 (ClosingStep08)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision 8f0b06a5e55dda386538d4d631fca67d6a523055
+All five opt-in modules were compiled from source with -DautoImplicit=false -DwarningAsError=true.
+Project-owned import closure: 150 modules at dfe3366.
+149 were rebuilt from project source for this receipt. The source-identical pinned release
+build supplied the historical Goldbach.OtherLocalLawsAndLimits dependency.
+Historical dependency source SHA-256: 3bc4674519bdf234ee9fa19bc899fbe4c62f82c2f7fd411a456f0b200cae91b0
+Historical dependency .olean SHA-256: e02ebcdb8b6f8cf1172314b12c4fa25a0aee43e0781a419f368e74636d6fd62b
+The axiom reports, five checker outputs and native replay agreed across both verified builds.
+Each standalone leanchecker invocation below exited 0.
+
+Standalone kernel replay
+replaying Goldbach.Research.ProofPathChecks.CoherentTransferStages
+replaying Goldbach.Research.ProofPathChecks.TransferReturnCounts
+replaying Goldbach.Research.ProofPathChecks.SplitOwnerFamilies
+replaying Goldbach.Research.ProofPathChecks.GreatestFactorOwnerConcentration
+replaying Goldbach.Research.ProofPathChecks.GreatestFactorTransferBand
+
+Public theorems: 28
+Module counts: 7, 11, 2, 4, 4 (in replay order).
+Union of reported axioms: propext, Classical.choice, Quot.sound.
+
+Lean output from #print axioms
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.mem_live' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.live_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.live_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.strike_iff_received' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.incoming_strike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.absent_power_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.CoherentTransferStages.full_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.kids_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.mem_kids' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.mem_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.lift_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.sweep_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.sweep_inter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.two_branch_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.physical_sweep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.proper_return_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.restored_prime_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.TransferReturnCounts.proper_two_branch_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.SplitOwnerFamilies.split_rows_all_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.SplitOwnerFamilies.split_at_full_receiver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorOwnerConcentration.greatest_factor_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorOwnerConcentration.greatest_factor_prime_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorOwnerConcentration.source_three_pools' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorOwnerConcentration.pair_or_heavy_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorTransferBand.factorBand_bit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorTransferBand.greatest_factor_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorTransferBand.goldbach_below_13273260' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.GreatestFactorTransferBand.binary_goldbach_from_activation_above_6636629' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Native FTDM and Python output
+Prime-seed returns (E, raw, square-onset) [(38, 402, 405), (26, 352, 354), (22, 354, 356), (26, 354, 355)]
+18 exact rational cofactor-progression sieve controls
+108 native received endpoints and 558 native signed bands
+360 windows, 24 stage records and 330330 band targets
+
+Archived CSVs and SHA-256
+9af5246b09041b7cf7d85c56438a4bca40ec400e4806aaa58e790303cd621a19  Goldbach_Coherent_GPF_Windows_2026-11-21.csv
+1b869b973e3a5272f840190c7e6707574a952a14a2496e2400094a8913975676  Goldbach_Coherent_GPF_Stages_2026-11-21.csv
+81e65c12a95a85f047662311d752e99f266ae965e7a36010fe0276414e82928e  Goldbach_Coherent_GPF_Band_2026-11-21.csv

@@ -1,12 +1,10 @@
 # Twin Primes — Master Closure Plan, Research Inventory & Gap-Filling Dossier (`2026-11-21`)
 
 > [!NOTE]
-> **STATUS: PARKED / PAUSED (`2026-11-21`)**
-> - **Bookmark Note:** Twin Primes closure work is intentionally paused here pending:
->   1. A higher-priority formalization task requested first by Jesse, and
->   2. Jesse's answers / missing source drops for the `5` Open Questions in Section 7 below (`R0`–`R8` ZIPs & `C2b`/`C3b` sources, `OpenAI_Math_v1` `Jacobsthal` files, `10B` CSV `10M`–`70M` gap, any newer parity-breaking ideas, and launch order).
-> - **Zero Kernel Edits Performed:** Stage 9 (`TwinPrimes/` `#115`–`#118`) is untouched and clean.
-> - **Staged Research Script (NOT YET EXECUTED):** [probe_twin_closure_paths.py](file:///home/nothideokuze/NewMagik/Python/twin_primes_research/probe_twin_closure_paths.py) is staged and ready to run as soon as we resume Twin Primes.
+> **STATUS: ACTIVE RESEARCH (`2026-11-21`) — Stage 09 Canonical Frozen + Opt-In `TwinPrimesResearch` Live**
+> - **Canonical Stage 09 (`TwinPrimes/` `#115`–`#118`):** Frozen and clean (`defaultTargets` pinned strictly to the 4 canonical modules).
+> - **Opt-In Research Tree (`TwinPrimes/Research/`, `[[lean_lib]] TwinPrimesResearch`):** All Phase 0 bridges (`P0-1`–`P0-4`) discharged unconditionally, plus Gates 1–4 built out across `R1`–`R12` (`15` modular files, all `< 1,200` lines, `78` public `def`/structures, `102` proved public theorems, `0` `ℝ`/`ℂ`, `0` `omega`/`sorry`/`decide`, `102/102` axioms `⊆ {propext, Classical.choice, Quot.sound}`), backed by `20` Python empirical probes.
+> - **Live Master Ledger:** See [TwinPrimes_Research_Running_Log.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/Research/TwinPrimes_Research_Running_Log.md) for current module-by-module receipts, Gate 3A/3B & Gate 4 results, and open analytic walls.
 
 - **Target Stage:** `ExactFlickerTheorem/TwinPrimes/` (Stage 9, `#115`–`#118`; standalone pure discrete `ℕ / ℤ / ℚ` extension under `LAW-4` / `LAW-5`, `0` `ℝ`/`ℂ`, `0` `omega`, `0` `decide`/`native_decide`, `0` `sorry`/`admit`/custom `axiom`)
 - **Audited Sources:**

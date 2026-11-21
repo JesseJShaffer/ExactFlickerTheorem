@@ -1,7 +1,7 @@
 module
 
 public import TwinPrimes.Research.PolignacFirstOwnerAndPhaseEnergy
-public import TwinPrimes.Research.Gate3SharpCutoffFejerAndSelbergSymmetry
+public import TwinPrimes.Research.Gate3SelbergMirrorDriftAndSuperLength
 
 set_option autoImplicit false
 
@@ -14,8 +14,10 @@ open ExactFlickerTheorem.TwinPrimes.Research.HarmonicAntiSyncFourSpeciesCRT
 open ExactFlickerTheorem.TwinPrimes.Research.Korial3SemiprimeBijectionAndWindowVariance
 open ExactFlickerTheorem.TwinPrimes.Research.Gate23FubiniCancellationAndSubPoissonBounds
 open ExactFlickerTheorem.TwinPrimes.Research.HarmonicParsevalAndSubPoissonInheritance
-open ExactFlickerTheorem.TwinPrimes.Research.Gate3CrossRailCorrelationAndResonantBounds
-open ExactFlickerTheorem.TwinPrimes.Research.Gate3SharpCutoffFejerAndSelbergSymmetry
+open ExactFlickerTheorem.TwinPrimes.Research.Gate3ModeEnergyAndCRTAutocorr
+open ExactFlickerTheorem.TwinPrimes.Research.Gate3CrossRailCovAndOnePrimeStep
+open ExactFlickerTheorem.TwinPrimes.Research.Gate3HalfResonantAndFejerBounds
+open ExactFlickerTheorem.TwinPrimes.Research.Gate3SelbergMirrorDriftAndSuperLength
 
 @[expose] public section
 
