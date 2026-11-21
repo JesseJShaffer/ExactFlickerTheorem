@@ -1,11 +1,11 @@
-# ExactFlickerTheorem — Master Crosswalk Ledger (`v1.7.0`)
+# ExactFlickerTheorem — Master Crosswalk Ledger (`v1.8.0`)
 
-- **Version:** `v1.7.0` (Locked 118-Module Skeleton + Stages 1–8 Active `.lean` `#001`–`#114` — 100% of Main Backbone + Stage 9 Parked `#115`–`#118`)
-- **Date:** `2026-11-19`
+- **Version:** `v1.8.0` (Locked 118-Module Skeleton — All `118 / 118` Active `.lean` `#001`–`#118` Across Stages 1–8 Main Backbone + Stage 9 `TwinPrimes/`, `0` `.leanholder` Stubs)
+- **Date:** `2026-11-20`
 - **Kernel Root:** [ExactFlickerTheorem](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem) (`leanprover/lean4:v4.36.0`)
 - **Companion Tracker & Triage Ledgers:** [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Canonical_Namespace_Tracker.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md), [v1_5_Stage03_04_Review_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_5_Stage03_04_Review_Change_Ledger.md), [FiberSpace_Module_Triage_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/FiberSpace_Module_Triage_Ledger.md), [ES_Zeros_Allow_And_Quarantine_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/ES_Zeros_Allow_And_Quarantine_Ledger.md), [Crosswalk_Ledger_v1.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.json)
 - **Authoritative Specifications:** [InitialIntendedStructureNotes.txt](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/InitialIntendedStructureNotes.txt) (Signal-Flow Spine), [ExactSpecies_Equations.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/ExactSpecies_Equations.md) (`ExactExtract.md` Iteration 1 Species Formulas), [5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/5UP_ExactSpecies_Indexed_RSC_2026-11-05_v1.md) (`P-k / SQ-j / C-ℓ` Iteration 2 Formulas), [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) (Boundary Guards, Symmetric Gaps & $+T_{p,e}$ WaveSet Counts), [NewMagik-Initial-Discussions-AndCrosswalk.pdf](file:///home/nothideokuze/NewMagik/NewMagik-Initial-Discussions-AndCrosswalk.pdf)
-- **Module Totals:** **`118` modules** (`114` active `.lean` across Stages 1–8 `#001`–`#114` — 100% of Main Backbone + `4` parked `.leanholder` stubs in Stage 9 `TwinPrimes` `#115`–`#118`), `0` circular imports, `100%` isolation of `RealNumbers`, `ComplexExtensionTopology`, and `ComplexReciprocalRules` off the discrete $\mathbb{N}/\mathbb{Q}$ proof spine (`1,693` transitive Mathlib `.lean` files verified `ℝ`/`ℂ`-free).
+- **Module Totals:** **`118` modules** (`118 / 118` active `.lean` across Stages 1–9 `#001`–`#118` — `114` Main Backbone + `4` Stage 9 `TwinPrimes/`, `0` `.leanholder` stubs remaining), `0` circular imports, `100%` isolation of `RealNumbers`, `ComplexExtensionTopology`, and `ComplexReciprocalRules` off the discrete $\mathbb{N}/\mathbb{Q}$ proof spine (`1,693` transitive Mathlib `.lean` files verified `ℝ`/`ℂ`-free).
 
 ---
 
@@ -206,7 +206,7 @@
 
 ---
 
-## Parked Parallel Capstone: `TwinPrimes/` (4 Modules — Standalone From `Goldbach/`)
+## Stage 9 (Activated Parallel Capstone, `v1.8.0`): `TwinPrimes/` (4 Modules — Standalone From `Goldbach/`)
 
 | # | Module (`TwinPrimes.*`) | Direct `public import` Targets | Primary Source / Provenance | Proof-Specific Role on Scoped Wave Sets |
 |---:|:---|:---|:---|:---|

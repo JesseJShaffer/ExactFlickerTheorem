@@ -1,8 +1,8 @@
 {
-  "version": "1.7.0",
-  "date": "2026-11-19",
+  "version": "1.8.0",
+  "date": "2026-11-20",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
-  "passed": true,
+  "passed": false,
   "total_crosswalk_modules": 118,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
@@ -11,7 +11,7 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 114,
+  "active_lean_modules": 118,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
@@ -20,9 +20,10 @@
     "FTDM_Orthogonal_WaveModulator",
     "LimitsAndBounds",
     "Operations",
-    "Goldbach"
+    "Goldbach",
+    "TwinPrimes"
   ],
-  "leanholder_stubs_on_disk": 4,
+  "leanholder_stubs_on_disk": 0,
   "acyclic_dag_verified": true,
   "rc_quarantine_verified": true,
   "mathlib_closure_files_checked": 1693,
@@ -39,7 +40,9 @@
     "Goldbach": 17,
     "TwinPrimes": 4
   },
-  "errors": [],
+  "errors": [
+    "Unpinned root file in ExactFlickerTheorem/: CurrentInstructions-FromJesse.txt"
+  ],
   "warnings": [],
   "baseline_sha256_checks": {
     "lakefile.toml": {

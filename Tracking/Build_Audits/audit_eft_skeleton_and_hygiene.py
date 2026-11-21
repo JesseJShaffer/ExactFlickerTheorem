@@ -2,7 +2,7 @@
 """
 audit_eft_skeleton_and_hygiene.py
 Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline &
-Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.7.0).
+Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.8.0).
 """
 from __future__ import annotations
 
@@ -278,7 +278,7 @@ MODULES_118: List[Tuple[int, str, str, List[str], bool]] = [
 ]
 
 PINNED_BASELINE_SHA256: Dict[str, str] = {
-    "lakefile.toml": "2191cc974395d9eeb38c43fb67064bcfb760416d1b120ea823375272f5835e77",
+    "lakefile.toml": "ea62f797623f66905abe51df560d7424d53afb82d9b9c887397a37feb04eea1e",
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
@@ -788,8 +788,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
     report: Dict[str, object] = {
-        "version": "1.7.0",
-        "date": "2026-11-19",
+        "version": "1.8.0",
+        "date": "2026-11-20",
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
         "total_crosswalk_modules": len(MODULES_118),
@@ -812,8 +812,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.7.0",
-            "date": "2026-11-19",
+            "version": "1.8.0",
+            "date": "2026-11-20",
             "total_modules": len(MODULES_118),
             "main_backbone_modules": 114,
             "parked_twin_primes_modules": 4,
@@ -837,8 +837,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.7.0",
-            "date": "2026-11-19",
+            "version": "1.8.0",
+            "date": "2026-11-20",
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
             "total_modules": len(namespace_entries),
@@ -856,8 +856,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.7.0",
-            "date": "2026-11-19",
+            "version": "1.8.0",
+            "date": "2026-11-20",
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
             "total_modules": 118,
@@ -883,7 +883,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 118-module DAG & hygiene (v1.7.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 118-module DAG & hygiene (v1.8.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -900,7 +900,7 @@ def main() -> None:
         rep["errors"].append("Strict Mathlib mode: mathlib_closure_files_checked == 0")
         rep["passed"] = False
     print(
-        f"ExactFlickerTheorem Audit v1.7.0: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.8.0: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "

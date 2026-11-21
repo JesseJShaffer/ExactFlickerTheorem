@@ -1,9 +1,9 @@
 name = "ExactFlickerTheorem"
-version = "0.8.0"
+version = "0.9.0"
 buildDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/build"
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
-# Stage 1–8 activated: Topologies, PrimePulseGenerator, ExactSpecies, FlickerWaveform, FTDM_Orthogonal_WaveModulator, LimitsAndBounds, Operations & Goldbach library targets live.
-defaultTargets = ["Topologies", "PrimePulseGenerator", "ExactSpecies", "FlickerWaveform", "FTDM_Orthogonal_WaveModulator", "LimitsAndBounds", "Operations", "Goldbach"]
+# Stage 1–9 activated: Topologies through Goldbach + TwinPrimes (118/118 MODULES_118 live; GoldbachResearch opt-in).
+defaultTargets = ["Topologies", "PrimePulseGenerator", "ExactSpecies", "FlickerWaveform", "FTDM_Orthogonal_WaveModulator", "LimitsAndBounds", "Operations", "Goldbach", "TwinPrimes"]
 
 [leanOptions]
 autoImplicit = false
@@ -59,12 +59,13 @@ globs = [
 ]
 
 [[lean_lib]]
+name = "TwinPrimes"
+globs = ["TwinPrimes.+"]
+
+[[lean_lib]]
 name = "GoldbachResearch"
 roots = ["Goldbach.Research"]
 globs = ["Goldbach.Research.+"]
-#
-# [[lean_lib]]
-# name = "TwinPrimes"
 #
 # [[lean_lib]]
 # name = "ExactFlickerTheorem"

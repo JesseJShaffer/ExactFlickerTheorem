@@ -1,6 +1,6 @@
-# Stage 9 (Parked) Specsheet — `TwinPrimes/` (`4` Modules: `#115`–`#118`)
+# Stage 9 Specsheet — `TwinPrimes/` (`4` Modules: `#115`–`#118`, Activated `v1.8.0`)
 
-- **Folder:** [TwinPrimes/](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes) (`4` parked extension modules; **`0` Main Backbone modules in Stages 1–8 depend on `TwinPrimes/`**)
+- **Folder:** [TwinPrimes/](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes) (`4` activated standalone extension modules (`v1.8.0`); **`0` Main Backbone modules in Stages 1–8 depend on `TwinPrimes/`**)
 - **Stage Role:** Clean-room synthesis of [TP-CC.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TP-CC.pdf) (`TwinPrimeFlickerCounterCase_v2.lean`), the **Twin-Flicker `T1`–`T5` / Cofactor-Space Checkpoint (`2026-10-13`)**, **Track C Exponent vs. Twin CRT Note**, **`K09-008` `TwinPrime.lean`**, **Twin Prime Proof Strategy v2 (`U1`–`U12`, `R0`–`R8_FormalBridge.lean` Fix2)**, and **Path B Lean Roadmap (`L0`–`L10`)** into four modular, `0`-`omega`, `0`-`decide`, `0`-`sorry`, `0`-`axiom` files wired directly into the `ExactFlickerTheorem` backbone.
 - **Quarantine Summary:** `4 / 4` Discrete `ℕ / ℤ / ℚ` (`quarantined_rc: false`; **`0` `ℝ`/`ℂ` imports**).
 
@@ -20,7 +20,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
 ---
 
 ## `#115` — `TwinPrimes.TwinWaveFunctions`
-- **Stub:** [TwinWaveFunctions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinWaveFunctions.leanholder)
+- **Live Module:** [TwinWaveFunctions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinWaveFunctions.lean)
 - **Quarantine Status:** `Parked Discrete Extension (quarantined_rc: false)`
 - **Allowed Source Provenance:** [TP-CC.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TP-CC.pdf) §§1–2 + **Twin-Flicker Checkpoint §§1–3, 5, 7 (`T2` Signed Phase-Capacity Recurrence & Canonical `q`-Rough Window)** + **Proof Strategy `U1`–`U4` (`STRUCT-∞` & `(119, 121)` CRT Separation)** + **`K09-008` `TwinPrime.lean` (Pure-`ℚ` Conditional Finite Model)**.
 - **Exact Module Header:**
@@ -61,7 +61,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
   def pairedPrefixAdmissibleSlots (W : ℕ) : Finset ℕ :=
     (Finset.range W).filter (StructuralAt W)
 
-  def canonicalQRoughPairWindow (B_lo X_hi q : ℕ) : Finset ℕ :=
+  noncomputable def canonicalQRoughPairWindow (B_lo X_hi q : ℕ) : Finset ℕ :=
     (Finset.Icc B_lo (X_hi - 2)).filter (fun x =>
       ∀ ℓ ∈ (Finset.Ico 2 q).filter Nat.Prime, ¬ (ℓ ∣ x * (x + 2)))
 
@@ -70,7 +70,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
   def t2DiscrepancyInt (Q S L A_q : ℕ) : ℤ := (Q : ℤ) * (S : ℤ) - (L : ℤ) * (A_q : ℤ)
 
   /-- Pure-`ℚ` finite twin-density lower model `L_twin(N) = N * (∏_{p ∈ P_N} (1 - 1/p))^2` (`P_N = {2 ≤ p ≤ ⌊√(2N)⌋ prime}`, `K09-008` `TwinPrime.lean` / `CS8.1`, `0` `ℝ`!). -/
-  def twinFiniteDensityModelQ (N_max : ℕ) : ℚ :=
+  noncomputable def twinFiniteDensityModelQ (N_max : ℕ) : ℚ :=
     let P_N := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec (2 * N_max))).filter Nat.Prime
     (N_max : ℚ) * (∏ p ∈ P_N, (1 - (1 : ℚ) / (p : ℚ))) ^ 2
 
@@ -151,7 +151,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
 ---
 
 ## `#116` — `TwinPrimes.TwinReciprocalSegmentReduction`
-- **Stub:** [TwinReciprocalSegmentReduction.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinReciprocalSegmentReduction.leanholder)
+- **Live Module:** [TwinReciprocalSegmentReduction.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinReciprocalSegmentReduction.lean)
 - **Quarantine Status:** `Parked Discrete Extension (quarantined_rc: false)`
 - **Allowed Source Provenance:** [TP-CC.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TP-CC.pdf) §§3, 5 + **Twin-Flicker Checkpoint §§8–19, 22 (`T4` Cube-Root Semiprime Rail `y = q * p`, Unique Mod-3 Orientation, Single Forbidden Nonzero Cofactor Residue `±2q⁻¹ mod ℓ`, `T5` `J_ℓ` / `E_k` Recurrence & `ℚ` Flicker Split; `R8 Fix2` `t5_signed_local` / `t5_cumulative_stage`)** + **Proof Strategy `U5`, `U8`–`U10` (`L5`–`L7`)**.
 - **Exact Module Header:**
@@ -198,7 +198,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
   def t5CumulativeDiscrepancyInt (B_k C_k A_k C_0 : ℕ) : ℤ :=
     (B_k : ℤ) * (C_k : ℤ) - (A_k : ℤ) * (C_0 : ℤ)
 
-  def completeCofactorCapacityQ (q : ℕ) : ℚ :=
+  noncomputable def completeCofactorCapacityQ (q : ℕ) : ℚ :=
     ∏ ℓ ∈ (Finset.Ico 5 q).filter Nat.Prime, (((ℓ - 2 : ℕ) : ℚ) / ((ℓ - 1 : ℕ) : ℚ))
 
   /-- **`TwinFlickerCofactorMask` (`L6` / `C2b`–`C3b` Concrete `Finset ℕ` Cofactor Occupancy `M_ℓ`):**
@@ -282,7 +282,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
 ---
 
 ## `#117` — `TwinPrimes.TwinMod24ParityExclusion`
-- **Stub:** [TwinMod24ParityExclusion.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinMod24ParityExclusion.leanholder)
+- **Live Module:** [TwinMod24ParityExclusion.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinMod24ParityExclusion.lean)
 - **Quarantine Status:** `Parked Discrete Extension (quarantined_rc: false)`
 - **Allowed Source Provenance:** [TP-CC.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TP-CC.pdf) §4 + **Proof Strategy `U6` (Mod-3, Mod-4 & Mod-12 Twin-Center Laws, `W ≡ 2 mod 4` Odd-`Γ` Swap vs. Even-`Γ` Block Balance)**.
 - **Exact Module Header:**
@@ -343,7 +343,7 @@ Stage 9 enforces strict quantifier and certainty separation (`STRUCT-∞ ≠ TP-
 ---
 
 ## `#118` — `TwinPrimes.TwinSegmentRelayAndBisection`
-- **Stub:** [TwinSegmentRelayAndBisection.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinSegmentRelayAndBisection.leanholder)
+- **Live Module:** [TwinSegmentRelayAndBisection.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinSegmentRelayAndBisection.lean)
 - **Quarantine Status:** `Parked Discrete Extension (quarantined_rc: false)`
 - **Allowed Source Provenance:** [TP-CC.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TP-CC.pdf) §§6–7 + **Proof Strategy `U7`, `U11` (`RETURN-TRANSFER`), & `U12` (`R8_FormalBridge.lean` Fix2 Host-Validated Candidate Partition & Conditional All-`H` Twin Bridge; `Path B` `L4`, `L8`–`L10`)**.
 - **Exact Module Header:**

@@ -1,10 +1,10 @@
 {
-  "version": "1.7.0",
-  "date": "2026-11-19",
+  "version": "1.8.0",
+  "date": "2026-11-20",
   "toolchain": "leanprover/lean4:v4.36.0",
   "default_targets_staged_empty": false,
   "total_modules": 118,
-  "active_lean_modules": 114,
+  "active_lean_modules": 118,
   "stage_counts": {
     "Topologies": 15,
     "PrimePulseGenerator": 5,
@@ -24,7 +24,7 @@
     "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module"
   ],
   "pinned_baseline_sha256": {
-    "lakefile.toml": "2191cc974395d9eeb38c43fb67064bcfb760416d1b120ea823375272f5835e77",
+    "lakefile.toml": "ea62f797623f66905abe51df560d7424d53afb82d9b9c887397a37feb04eea1e",
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",

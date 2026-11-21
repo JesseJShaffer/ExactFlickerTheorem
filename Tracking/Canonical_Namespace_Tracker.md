@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.7.0`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.8.0`)
 
-- **Version:** `v1.7.0`
-- **Date:** `2026-11-19`
+- **Version:** `v1.8.0`
+- **Date:** `2026-11-20`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -70,7 +70,7 @@ structure CanonicalNamespaceStructure where
 | **6** | `LimitsAndBounds` | `10` | `Shield_AntiShield` (`3`), `PrimeGaps` (`4`) | `17` | *(none)* |
 | **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`6`), `MUR` (`5`) | `16` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
-| **9** | `TwinPrimes` *(Parked)* | `4` | *(none)* | `4` | *(none)* |
+| **9** | `TwinPrimes` *(Activated)* | `4` | *(none)* | `4` | *(none)* |
 | **Total** | **`9` Libraries** | **`71`** | **`11` Subpackages (`47` modules)** | **`118`** | **`3` Quarantined / `115` Discrete** |
 
 ---

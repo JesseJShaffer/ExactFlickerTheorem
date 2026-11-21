@@ -1,8 +1,8 @@
-# ExactFlickerTheorem — Master Declaration-Level Specsheet Index (`v1.7.0`)
+# ExactFlickerTheorem — Master Declaration-Level Specsheet Index (`v1.8.0`)
 
-- **Date:** `2026-11-19`
+- **Date:** `2026-11-20`
 - **Toolchain Contract:** `leanprover/lean4:v4.36.0` + pinned Mathlib (`v4.36.0`)
-- **Total Specified Modules:** **`118`** (`114` active `.lean` Stages 1–8 `#001`–`#114` — 100% of Main Backbone + `4` parked `.leanholder` Stage 9 `TwinPrimes` `#115`–`#118`)
+- **Total Specified Modules:** **`118`** (`118 / 118` active `.lean` across Stages 1–8 Main Backbone `#001`–`#114` + Stage 9 `TwinPrimes/` `#115`–`#118`; `0` `.leanholder` stubs remaining)
 - **Authoritative Architecture & Crosswalk:**
   - [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md)
   - [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md) / [Crosswalk_Ledger_v1.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.json)
@@ -97,7 +97,7 @@ To prevent duplicate structures or type-coercion friction across folders, the fo
 | **Stage 6** | `LimitsAndBounds/` (Root, `Shield_AntiShield/`, `PrimeGaps/`) | `17` | `#065` – `#081` | [Stage06_LimitsAndBounds_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage06_LimitsAndBounds_Specsheet.md) |
 | **Stage 7** | `Operations/` (`ReciprocityRules/`, `OMC/`, `MUR/`, `OvercomingSelbergParity`) | `16` (`15` discrete + `1` quarantined `ℂ` leaf) | `#082` – `#097` | [Stage07_Operations_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage07_Operations_Specsheet.md) |
 | **Stage 8** | `Goldbach/` (`limits/` + Root) | `17` | `#098` – `#114` | [Stage08_Goldbach_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage08_Goldbach_Specsheet.md) |
-| **Stage 9 (Parked)** | `TwinPrimes/` | `4` | `#115` – `#118` | [Stage09_TwinPrimes_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage09_TwinPrimes_Specsheet.md) |
+| **Stage 9 (Activated)** | `TwinPrimes/` | `4` | `#115` – `#118` | [Stage09_TwinPrimes_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage09_TwinPrimes_Specsheet.md) |
 
 ---
 
