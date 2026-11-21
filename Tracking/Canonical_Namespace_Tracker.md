@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.8.0`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.9.0`)
 
-- **Version:** `v1.8.0`
-- **Date:** `2026-11-20`
+- **Version:** `v1.9.0`
+- **Date:** `2026-11-21`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -10,21 +10,21 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#118`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#123`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..118
-  stageNumber        : Nat           -- 1..8 (Main Backbone) or 9 (Parked TwinPrimes)
+  moduleIndex        : Nat           -- 1..123
+  stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), or 10 (Opt-In RiemannHypothesis)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
-  domainLib          : String        -- One of the 9 [[lean_lib]] top-level folders
-  subpackage         : Option String -- Optional 2nd-level subtree (11 canonical subtrees)
-  moduleStem         : String        -- Exact .lean / .leanholder filename stem
+  domainLib          : String        -- One of the 10 domain folders (9 defaultTargets + opt-in RiemannHypothesis)
+  subpackage         : Option String -- Optional 2nd-level subtree (12 canonical subtrees, incl. ComplexBridge)
+  moduleStem         : String        -- Exact .lean filename stem
   importPath         : String        -- <domainLib>[.<subpackage>].<moduleStem>
   canonicalNamespace : String        -- ExactFlickerTheorem.<importPath>
   relDiskPath        : String        -- <domainLib>[/<subpackage>]/<moduleStem>.lean
-  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085
+  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085 and opt-in #120..#123
 ```
 
 ### Structural Invariants (`NS-1` – `NS-6`)
@@ -58,7 +58,7 @@ structure CanonicalNamespaceStructure where
 
 ---
 
-## 2. Domain Library & Subpackage Summary (`9` Libraries, `11` Subpackages)
+## 2. Domain Library & Subpackage Summary (`10` Domain Folders, `12` Subpackages)
 
 | Stage | `domainLib` (`[[lean_lib]]`) | Root Modules | Canonical `subpackage`s (Count) | Total | Quarantined `ℝ`/`ℂ` |
 | :---: | :--- | :---: | :--- | :---: | :--- |
@@ -71,11 +71,12 @@ structure CanonicalNamespaceStructure where
 | **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`6`), `MUR` (`5`) | `16` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
 | **9** | `TwinPrimes` *(Activated)* | `4` | *(none)* | `4` | *(none)* |
-| **Total** | **`9` Libraries** | **`71`** | **`11` Subpackages (`47` modules)** | **`118`** | **`3` Quarantined / `115` Discrete** |
+| **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`4`) | `5` | `#120`–`#123` `ComplexBridge.*` *(Strictly Quarantined)* |
+| **Total** | **`10` Domain Folders** | **`72`** | **`12` Subpackages (`51` modules)** | **`123`** | **`7` Quarantined (`3` legacy + `4` opt-in) / `116` Discrete** |
 
 ---
 
-## 3. Complete `118`-Module Canonical Namespace Registry (`#001` – `#118`)
+## 3. Complete `123`-Module Canonical Namespace Registry (`#001` – `#123`)
 
 | `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
 | ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -197,3 +198,8 @@ structure CanonicalNamespaceStructure where
 | `#116` | 9 | `TwinPrimes` | `—` | `TwinReciprocalSegmentReduction` | `TwinPrimes.TwinReciprocalSegmentReduction` | `ExactFlickerTheorem.TwinPrimes.TwinReciprocalSegmentReduction` | `false` |
 | `#117` | 9 | `TwinPrimes` | `—` | `TwinMod24ParityExclusion` | `TwinPrimes.TwinMod24ParityExclusion` | `ExactFlickerTheorem.TwinPrimes.TwinMod24ParityExclusion` | `false` |
 | `#118` | 9 | `TwinPrimes` | `—` | `TwinSegmentRelayAndBisection` | `TwinPrimes.TwinSegmentRelayAndBisection` | `ExactFlickerTheorem.TwinPrimes.TwinSegmentRelayAndBisection` | `false` |
+| `#119` | 10 | `RiemannHypothesis` | `—` | `SingleSourceFlickerAndGaussBurau` | `RiemannHypothesis.SingleSourceFlickerAndGaussBurau` | `ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau` | `false` |
+| `#120` | 10 | `RiemannHypothesis` | `ComplexBridge` | `DualChannelSQABackbone` | `RiemannHypothesis.ComplexBridge.DualChannelSQABackbone` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DualChannelSQABackbone` | **QUAR** |
+| `#121` | 10 | `RiemannHypothesis` | `ComplexBridge` | `LighthouseQuadrupoleContinuation` | `RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation` | **QUAR** |
+| `#122` | 10 | `RiemannHypothesis` | `ComplexBridge` | `ClockToThetaMellinAbsorber` | `RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber` | **QUAR** |
+| `#123` | 10 | `RiemannHypothesis` | `ComplexBridge` | `SpectralPositivityAndSiegelGate` | `RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate` | **QUAR** |

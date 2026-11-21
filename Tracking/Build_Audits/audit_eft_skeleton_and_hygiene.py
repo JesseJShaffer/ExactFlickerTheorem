@@ -2,7 +2,7 @@
 """
 audit_eft_skeleton_and_hygiene.py
 Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline &
-Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.8.0).
+Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.9.0).
 """
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ TRACKING_DIR = EFT_ROOT / "Tracking"
 BUILD_AUDITS_DIR = TRACKING_DIR / "Build_Audits"
 SPECSHEETS_DIR = TRACKING_DIR / "Specsheets"
 
-# Complete 118-module DAG (v1.5): (stage_num, stage_name, module_name, direct_imports, quarantined)
-MODULES_118: List[Tuple[int, str, str, List[str], bool]] = [
+# Complete 123-module DAG (v1.9.0): (stage_num, stage_name, module_name, direct_imports, quarantined)
+MODULES_123: List[Tuple[int, str, str, List[str], bool]] = [
     # Stage 1: Topologies (15)
     (1, "Topologies", "Topologies.Domains.NaturalNumbers", [
         "Mathlib.Topology.Order",
@@ -275,10 +275,54 @@ MODULES_118: List[Tuple[int, str, str, List[str], bool]] = [
         "Operations.OvercomingSelbergParity",
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
     ], False),
+
+    # Stage 10: RiemannHypothesis (1 discrete core + 4 strictly quarantined ComplexBridge modules)
+    (10, "RiemannHypothesis", "RiemannHypothesis.SingleSourceFlickerAndGaussBurau", [
+        "Topologies.ModularSignatures",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+    ], False),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone", [
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "Topologies.ComplexExtensionTopology",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
+    ], True),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation", [
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.Calculus.MeanValue",
+    ], True),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber", [
+        "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+        "Mathlib.NumberTheory.LSeries.HardyZ",
+    ], True),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate", [
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "Operations.OvercomingSelbergParity",
+        "Mathlib.NumberTheory.LSeries.ZetaZeros",
+    ], True),
 ]
 
 PINNED_BASELINE_SHA256: Dict[str, str] = {
-    "lakefile.toml": "ea62f797623f66905abe51df560d7424d53afb82d9b9c887397a37feb04eea1e",
+    "lakefile.toml": "4e38c00ba52c37d57d392ee483d7a5802de25026fdd1efac314a00533bfac9db",
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
@@ -292,7 +336,7 @@ PINNED_BASELINE_SHA256: Dict[str, str] = {
     "FlickerWaveform/ExactFlicker.leanholder": "c96f4097429556abf4d65480aab994825e57caea5c415aed9a44bf58d1a6e76e",
 }
 
-CANONICAL_DOMAIN_LIBS: List[str] = [
+CANONICAL_DEFAULT_DOMAIN_LIBS: List[str] = [
     "Topologies",
     "PrimePulseGenerator",
     "ExactSpecies",
@@ -302,6 +346,10 @@ CANONICAL_DOMAIN_LIBS: List[str] = [
     "Operations",
     "Goldbach",
     "TwinPrimes",
+]
+
+CANONICAL_DOMAIN_LIBS: List[str] = CANONICAL_DEFAULT_DOMAIN_LIBS + [
+    "RiemannHypothesis",
 ]
 
 FORBIDDEN_TOKENS: Tuple[str, ...] = (
@@ -317,7 +365,9 @@ FORBIDDEN_TOKENS: Tuple[str, ...] = (
 )
 
 LEGACY_NS_RE = re.compile(r"(?m)^\s*namespace\s+(?:ESZeros|ES_Zeros|FiveUP|FiberSpace)\b")
-MATHLIB_RC_RE = re.compile(r"(?:^Mathlib\.Analysis\.|\.(?:Real|Complex)(?:\.|$))")
+MATHLIB_RC_RE = re.compile(
+    r"(?:^Mathlib\.(?:Analysis|MeasureTheory)\.|^Mathlib\.NumberTheory\.(?:LSeries|EulerProduct|ModularForms\.JacobiTheta)\b|\.(?:Real|Complex)(?:\.|$))"
+)
 
 
 def build_canonical_namespace_entry(
@@ -415,12 +465,12 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_118) != 118:
-        errors.append(f"Expected 118 modules in crosswalk, got {len(MODULES_118)}")
+    if len(MODULES_123) != 123:
+        errors.append(f"Expected 123 modules in crosswalk, got {len(MODULES_123)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_118, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_123, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -498,8 +548,13 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         cyclic = sorted(set(mod_map) - set(topo_order))
         errors.append(f"Import cycle detected among: {cyclic}")
 
-    # 3. Verify R/C quarantine isolation (internal DAG + direct & transitive Mathlib imports)
+    # 3. Verify 4-Wall R/C & ComplexBridge quarantine isolation (internal DAG + direct & transitive Mathlib imports)
     quarantined_mods = {m for m, info in mod_map.items() if info[3]}
+    for m, (stg_num, _, _, is_q) in mod_map.items():
+        if stg_num == 10 and is_q and not m.startswith("RiemannHypothesis.ComplexBridge."):
+            errors.append(f"Quarantine leak (Wall 2): Stage 10 quarantined module {m} must live under RiemannHypothesis.ComplexBridge.*")
+        if stg_num == 10 and not is_q and m.startswith("RiemannHypothesis.ComplexBridge."):
+            errors.append(f"Quarantine leak (Wall 2): discrete module {m} cannot live under RiemannHypothesis.ComplexBridge.*")
     discrete_mathlib_roots: Set[str] = set()
     for m, (_, _, imps, is_q) in mod_map.items():
         if is_q:
@@ -524,35 +579,67 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             elif u in mod_map:
                 stack.extend(mod_map[u][2])
 
-    # 4. Check lakefile.toml configuration & Mathlib transitive import closure (when accessible)
+    # 4. Check lakefile.toml configuration (Wall 1 opt-in isolation) & Mathlib transitive closure
     lakefile_txt = (EFT_ROOT / "lakefile.toml").read_text(encoding="utf-8")
     lake_cfg = tomllib.loads(lakefile_txt)
+    active_default_libs = [
+        lib for lib in CANONICAL_DEFAULT_DOMAIN_LIBS if any(m.startswith(f"{lib}.") for m in disk_leans)
+    ]
     active_domain_libs = [
         lib for lib in CANONICAL_DOMAIN_LIBS if any(m.startswith(f"{lib}.") for m in disk_leans)
     ]
+    opt_in_stage10_libs: List[str] = []
     if len(disk_leans) == 0:
         if lake_cfg.get("defaultTargets") != []:
             errors.append("lakefile.toml must keep defaultTargets = [] while 0 .lean files are active")
     else:
         if lake_cfg.get("leanOptions", {}).get("autoImplicit") is not False:
             errors.append("lakefile.toml must set `[leanOptions] autoImplicit = false`")
-        if lake_cfg.get("defaultTargets") != active_domain_libs:
+        default_targets = lake_cfg.get("defaultTargets", [])
+        if default_targets != active_default_libs:
             errors.append(
-                f"lakefile.toml defaultTargets {lake_cfg.get('defaultTargets')} != active domain folders {active_domain_libs}"
+                f"lakefile.toml defaultTargets {default_targets} != active Stages 1-9 default libs {active_default_libs}"
             )
-        declared_libs: List[str] = []
+        for forbidden_def in ("RiemannHypothesis", "RiemannHypothesisDiscrete", "RiemannHypothesisComplexBridge"):
+            if forbidden_def in default_targets:
+                errors.append(
+                    f"Quarantine leak (Wall 1): `{forbidden_def}` MUST NEVER appear in lakefile.toml defaultTargets"
+                )
+        declared_default_libs: List[str] = []
         for lib_entry in lake_cfg.get("lean_lib", []):
             lname = lib_entry.get("name", "")
             if lname == "GoldbachResearch":
                 if lib_entry.get("roots") != ["Goldbach.Research"] or lib_entry.get("globs") != ["Goldbach.Research.+"]:
                     errors.append("GoldbachResearch must be scoped to Goldbach.Research")
                 continue
-            if lname not in CANONICAL_DOMAIN_LIBS:
+            if lname == "RiemannHypothesisDiscrete":
+                if (
+                    lib_entry.get("roots") != ["RiemannHypothesis.SingleSourceFlickerAndGaussBurau"]
+                    or lib_entry.get("globs") != ["RiemannHypothesis.SingleSourceFlickerAndGaussBurau"]
+                ):
+                    errors.append("RiemannHypothesisDiscrete must be scoped strictly to #119 SingleSourceFlickerAndGaussBurau")
+                opt_in_stage10_libs.append(lname)
+                continue
+            if lname == "RiemannHypothesisComplexBridge":
+                if (
+                    lib_entry.get("roots") != ["RiemannHypothesis.ComplexBridge"]
+                    or lib_entry.get("globs") != ["RiemannHypothesis.ComplexBridge.+"]
+                ):
+                    errors.append("RiemannHypothesisComplexBridge must be scoped strictly to RiemannHypothesis.ComplexBridge.+")
+                opt_in_stage10_libs.append(lname)
+                continue
+            if lname not in CANONICAL_DEFAULT_DOMAIN_LIBS:
                 errors.append(f"lakefile.toml declares non-canonical [[lean_lib]] `{lname}`")
-            declared_libs.append(lname)
-        if declared_libs != active_domain_libs:
+            declared_default_libs.append(lname)
+        if declared_default_libs != active_default_libs:
             errors.append(
-                f"lakefile.toml [[lean_lib]] list {declared_libs} != active domain folders {active_domain_libs}"
+                f"lakefile.toml default [[lean_lib]] list {declared_default_libs} != active Stages 1-9 libs {active_default_libs}"
+            )
+        if "RiemannHypothesis" in active_domain_libs and opt_in_stage10_libs != [
+            "RiemannHypothesisDiscrete", "RiemannHypothesisComplexBridge"
+        ]:
+            errors.append(
+                f"lakefile.toml Stage 10 opt-in libs {opt_in_stage10_libs} != ['RiemannHypothesisDiscrete', 'RiemannHypothesisComplexBridge']"
             )
 
     # Check transitive Mathlib .lean import closure against .lake/packages/mathlib, packagesDir/mathlib, or sibling kernels
@@ -633,7 +720,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         if priv_imps:
             errors.append(
                 f"{mod}: undeclared private `import` lines forbidden: {priv_imps} "
-                f"(all imports must be declared `public import`s in MODULES_118)"
+                f"(all imports must be declared `public import`s in MODULES_123)"
             )
         if re.search(r"(?m)^\s*(?:public\s+)?import\s+ExactFlickerTheorem\.", masked):
             errors.append(f"{mod}: NS-1 violation (`import ExactFlickerTheorem.*` forbidden)")
@@ -649,7 +736,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", masked):
             errors.append(f"{mod}: forbidden custom `axiom` declaration found")
 
-    # 6. Audit Declaration-Level Specsheets (118 modules across Stage01..Stage09)
+    # 6. Audit Declaration-Level Specsheets (123 modules across Stage01..Stage10)
     spec_mods_seen: Dict[str, int] = {}
     master_index = SPECSHEETS_DIR / "00_Master_Specsheet_Index.md"
     if not master_index.exists():
@@ -661,13 +748,13 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             errors.append(f"{master_index.name}: ephemeral `.gemini/` path found")
 
     stage_spec_files = sorted(SPECSHEETS_DIR.glob("Stage*_Specsheet.md"))
-    if len(stage_spec_files) != 9:
-        errors.append(f"Expected 9 Stage*_Specsheet.md files, found {len(stage_spec_files)}")
+    if len(stage_spec_files) != 10:
+        errors.append(f"Expected 10 Stage*_Specsheet.md files, found {len(stage_spec_files)}")
     sec_re = re.compile(r"(?m)^## `#(\d{3})` — `([^`]+)`(.*)$")
     lean_block_re = re.compile(r"```lean\n(.*?)```", re.DOTALL)
     expected_by_idx = {
         idx: (mod, imps, quar)
-        for idx, (_, _, mod, imps, quar) in enumerate(MODULES_118, start=1)
+        for idx, (_, _, mod, imps, quar) in enumerate(MODULES_123, start=1)
     }
     for sp_path in stage_spec_files:
         sp_txt = sp_path.read_text(encoding="utf-8")
@@ -759,7 +846,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             if root_child.name not in PINNED_BASELINE_SHA256:
                 errors.append(f"Unpinned root file in ExactFlickerTheorem/: {root_child.name}")
 
-    # 8. Verify Canonical_Namespace_Tracker.md parity across all 118 modules
+    # 8. Verify Canonical_Namespace_Tracker.md parity across all 123 modules
     ns_tracker_md = TRACKING_DIR / "Canonical_Namespace_Tracker.md"
     ns_tracker_verified = False
     if not ns_tracker_md.exists():
@@ -784,22 +871,28 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             ns_tracker_verified = True
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_118:
+    for _, stg_name, _, _, _ in MODULES_123:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_123 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_123 if s == 10 and q)
+
     report: Dict[str, object] = {
-        "version": "1.8.0",
-        "date": "2026-11-20",
+        "version": "1.9.0",
+        "date": "2026-11-21",
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
-        "total_crosswalk_modules": len(MODULES_118),
-        "main_backbone_modules": sum(1 for s, *_ in MODULES_118 if s <= 8),
-        "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_118 if s == 9),
+        "total_crosswalk_modules": len(MODULES_123),
+        "main_backbone_modules": sum(1 for s, *_ in MODULES_123 if s <= 8),
+        "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_123 if s == 9),
+        "rh_discrete_modules": rh_discrete_count,
+        "rh_complex_quarantined_modules": rh_complex_count,
         "quarantined_rc_modules": sorted(quarantined_mods),
         "active_lean_modules": len(disk_leans),
         "active_domain_libs": active_domain_libs,
+        "opt_in_stage10_libs": opt_in_stage10_libs,
         "leanholder_stubs_on_disk": len(disk_stubs),
-        "acyclic_dag_verified": len(topo_order) == len(MODULES_118),
+        "acyclic_dag_verified": len(topo_order) == len(MODULES_123),
         "rc_quarantine_verified": not any("Quarantine leak" in e for e in errors),
         "mathlib_closure_files_checked": mathlib_closure_checked,
         "canonical_namespace_tracker_verified": ns_tracker_verified,
@@ -812,11 +905,13 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.8.0",
-            "date": "2026-11-20",
-            "total_modules": len(MODULES_118),
+            "version": "1.9.0",
+            "date": "2026-11-21",
+            "total_modules": len(MODULES_123),
             "main_backbone_modules": 114,
             "parked_twin_primes_modules": 4,
+            "rh_discrete_modules": rh_discrete_count,
+            "rh_complex_quarantined_modules": rh_complex_count,
             "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
             "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
             "modules": [
@@ -830,15 +925,15 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                     "direct_public_imports": imps,
                     "quarantined_rc": quar,
                 }
-                for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_118, start=1)
+                for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_123, start=1)
             ],
         }
         (TRACKING_DIR / "Crosswalk_Ledger_v1.json").write_text(
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.8.0",
-            "date": "2026-11-20",
+            "version": "1.9.0",
+            "date": "2026-11-21",
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
             "total_modules": len(namespace_entries),
@@ -848,7 +943,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                 "NS-3: Legacy root namespaces (`ESZeros`, `ES_Zeros`, `FiveUP`, `FiberSpace`) are hard-blocked",
                 "NS-4: UpperCamelCase types; lowerCamelCase defs (`Exec`/`Q`/`Int`/`Z` suffixes); lower_snake_case theorems",
                 "NS-5: GUARD-24 reserves `p_1, p_2` exclusively for prime target pairs (`d, u` for composite divisors)",
-                "NS-6: Exact character-for-character directory/stem preservation across all 9 libs and 11 subpackages",
+                "NS-6: Exact character-for-character directory/stem preservation across all 10 domain folders and 12 subpackages",
             ],
             "modules": namespace_entries,
         }
@@ -856,18 +951,19 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.8.0",
-            "date": "2026-11-20",
+            "version": "1.9.0",
+            "date": "2026-11-21",
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
-            "total_modules": 118,
+            "total_modules": 123,
             "active_lean_modules": len(disk_leans),
+            "opt_in_stage10_libs": opt_in_stage10_libs,
             "stage_counts": stage_counts,
             "enforced_laws": [
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
                 "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
                 "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-                "LAW-4: Strict Pure-N/Z/Q Spine with RealNumbers, ComplexExtensionTopology & ComplexReciprocalRules Quarantined",
+                "LAW-4: Strict 4-Wall Pure-N/Z/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -883,7 +979,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 118-module DAG & hygiene (v1.8.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 123-module DAG & 4-wall quarantine hygiene (v1.9.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -900,11 +996,12 @@ def main() -> None:
         rep["errors"].append("Strict Mathlib mode: mathlib_closure_files_checked == 0")
         rep["passed"] = False
     print(
-        f"ExactFlickerTheorem Audit v1.8.0: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.9.0: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
-        f"twin={rep['parked_twin_primes_modules']}) | "
+        f"twin={rep['parked_twin_primes_modules']}, rh_discrete={rep['rh_discrete_modules']}, "
+        f"rh_complex_quarantined={rep['rh_complex_quarantined_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "
-        f"specsheets={rep['specsheets_verified_modules']}/118 | "
+        f"specsheets={rep['specsheets_verified_modules']}/123 | "
         f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | "
         f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']})"

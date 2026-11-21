@@ -1,9 +1,11 @@
 {
-  "version": "1.8.0",
-  "date": "2026-11-20",
-  "total_modules": 118,
+  "version": "1.9.0",
+  "date": "2026-11-21",
+  "total_modules": 123,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
+  "rh_discrete_modules": 1,
+  "rh_complex_quarantined_modules": 4,
   "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
   "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
   "modules": [
@@ -1574,6 +1576,93 @@
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection"
       ],
       "quarantined_rc": false
+    },
+    {
+      "index": 119,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+      "stub_path": "RiemannHypothesis/SingleSourceFlickerAndGaussBurau.leanholder",
+      "direct_public_imports": [
+        "Topologies.ModularSignatures",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 120,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+      "stub_path": "RiemannHypothesis/ComplexBridge/DualChannelSQABackbone.leanholder",
+      "direct_public_imports": [
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "Topologies.ComplexExtensionTopology",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.NumberTheory.EulerProduct.DirichletLSeries"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 121,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+      "stub_path": "RiemannHypothesis/ComplexBridge/LighthouseQuadrupoleContinuation.leanholder",
+      "direct_public_imports": [
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 122,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+      "stub_path": "RiemannHypothesis/ComplexBridge/ClockToThetaMellinAbsorber.leanholder",
+      "direct_public_imports": [
+        "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+        "Mathlib.NumberTheory.LSeries.HardyZ"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 123,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
+      "stub_path": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.leanholder",
+      "direct_public_imports": [
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "Operations.OvercomingSelbergParity",
+        "Mathlib.NumberTheory.LSeries.ZetaZeros"
+      ],
+      "quarantined_rc": true
     }
   ]
 }

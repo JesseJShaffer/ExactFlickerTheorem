@@ -1,16 +1,16 @@
 {
-  "version": "1.8.0",
-  "date": "2026-11-20",
+  "version": "1.9.0",
+  "date": "2026-11-21",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 118,
+  "total_modules": 123,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
     "NS-3: Legacy root namespaces (`ESZeros`, `ES_Zeros`, `FiveUP`, `FiberSpace`) are hard-blocked",
     "NS-4: UpperCamelCase types; lowerCamelCase defs (`Exec`/`Q`/`Int`/`Z` suffixes); lower_snake_case theorems",
     "NS-5: GUARD-24 reserves `p_1, p_2` exclusively for prime target pairs (`d, u` for composite divisors)",
-    "NS-6: Exact character-for-character directory/stem preservation across all 9 libs and 11 subpackages"
+    "NS-6: Exact character-for-character directory/stem preservation across all 10 domain folders and 12 subpackages"
   ],
   "modules": [
     {
@@ -1428,6 +1428,66 @@
       "canonicalNamespace": "ExactFlickerTheorem.TwinPrimes.TwinSegmentRelayAndBisection",
       "relDiskPath": "TwinPrimes/TwinSegmentRelayAndBisection.lean",
       "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 119,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": null,
+      "moduleStem": "SingleSourceFlickerAndGaussBurau",
+      "importPath": "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+      "relDiskPath": "RiemannHypothesis/SingleSourceFlickerAndGaussBurau.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 120,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "DualChannelSQABackbone",
+      "importPath": "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/DualChannelSQABackbone.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 121,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "LighthouseQuadrupoleContinuation",
+      "importPath": "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/LighthouseQuadrupoleContinuation.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 122,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "ClockToThetaMellinAbsorber",
+      "importPath": "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/ClockToThetaMellinAbsorber.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 123,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "SpectralPositivityAndSiegelGate",
+      "importPath": "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "quarantinedRC": true
     }
   ]
 }

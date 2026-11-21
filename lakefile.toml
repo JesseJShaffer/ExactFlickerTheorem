@@ -1,8 +1,9 @@
 name = "ExactFlickerTheorem"
-version = "0.9.0"
+version = "0.10.0"
 buildDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/build"
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
-# Stage 1–9 activated: Topologies through Goldbach + TwinPrimes (118/118 MODULES_118 live; GoldbachResearch opt-in).
+# Stage 1–9 defaultTargets (118/118 discrete spine + 3 legacy quarantined leaves).
+# Stage 10 RiemannHypothesisDiscrete (#119) & QUARANTINED RiemannHypothesisComplexBridge (#120-#123) remain strictly opt-in!
 defaultTargets = ["Topologies", "PrimePulseGenerator", "ExactSpecies", "FlickerWaveform", "FTDM_Orthogonal_WaveModulator", "LimitsAndBounds", "Operations", "Goldbach", "TwinPrimes"]
 
 [leanOptions]
@@ -66,8 +67,18 @@ globs = ["TwinPrimes.+"]
 name = "GoldbachResearch"
 roots = ["Goldbach.Research"]
 globs = ["Goldbach.Research.+"]
+
+# Opt-in Stage 10 Discrete Core (#119 — pure ℕ/ℤ, 0 ℝ/ℂ imports; never in defaultTargets):
+[[lean_lib]]
+name = "RiemannHypothesisDiscrete"
+roots = ["RiemannHypothesis.SingleSourceFlickerAndGaussBurau"]
+globs = ["RiemannHypothesis.SingleSourceFlickerAndGaussBurau"]
+
+# Opt-in Stage 10 QUARANTINED Complex Analytic Bridge (#120-#123 — NEVER in defaultTargets):
+[[lean_lib]]
+name = "RiemannHypothesisComplexBridge"
+roots = ["RiemannHypothesis.ComplexBridge"]
+globs = ["RiemannHypothesis.ComplexBridge.+"]
 #
 # [[lean_lib]]
 # name = "ExactFlickerTheorem"
-
-

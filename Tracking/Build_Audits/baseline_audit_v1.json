@@ -1,17 +1,23 @@
 {
-  "version": "1.8.0",
-  "date": "2026-11-20",
+  "version": "1.9.0",
+  "date": "2026-11-21",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": false,
-  "total_crosswalk_modules": 118,
+  "total_crosswalk_modules": 123,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
+  "rh_discrete_modules": 1,
+  "rh_complex_quarantined_modules": 4,
   "quarantined_rc_modules": [
     "Operations.ReciprocityRules.ComplexReciprocalRules",
+    "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+    "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
+    "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+    "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 118,
+  "active_lean_modules": 123,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
@@ -21,14 +27,19 @@
     "LimitsAndBounds",
     "Operations",
     "Goldbach",
-    "TwinPrimes"
+    "TwinPrimes",
+    "RiemannHypothesis"
+  ],
+  "opt_in_stage10_libs": [
+    "RiemannHypothesisDiscrete",
+    "RiemannHypothesisComplexBridge"
   ],
   "leanholder_stubs_on_disk": 0,
   "acyclic_dag_verified": true,
   "rc_quarantine_verified": true,
   "mathlib_closure_files_checked": 1693,
   "canonical_namespace_tracker_verified": true,
-  "specsheets_verified_modules": 118,
+  "specsheets_verified_modules": 123,
   "stage_counts": {
     "Topologies": 15,
     "PrimePulseGenerator": 5,
@@ -38,7 +49,8 @@
     "LimitsAndBounds": 17,
     "Operations": 16,
     "Goldbach": 17,
-    "TwinPrimes": 4
+    "TwinPrimes": 4,
+    "RiemannHypothesis": 5
   },
   "errors": [
     "Unpinned root file in ExactFlickerTheorem/: CurrentInstructions-FromJesse.txt"

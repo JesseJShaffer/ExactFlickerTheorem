@@ -1,9 +1,9 @@
 # `ExactFlickerTheorem` — Kernel & Research Status Update (`2026-11-20`)
 
-- **Date:** `2026-11-20` (`23:44 MST`)
-- **Git Branch / Base:** `ClosingStep08` (`HEAD = bfc024c` above `main = f1a4cc7`, with Stage 09 `TwinPrimes/` activated to `v1.8.0` alongside Codex's `Goldbach_Spec_sheet_v01.md` handoff and `17`-module `GoldbachResearch` suite)
+- **Date:** `2026-11-21` (`01:20 MST`, updated from `2026-11-20` baseline)
+- **Git Branch / Base:** `ClosingStep08` (`HEAD = bfc024c` above `main = f1a4cc7`, with Stage 09 `TwinPrimes/` at `v1.8.0` + Stage 10 `RiemannHypothesis/` opt-in 4-wall quarantined build at **`v1.9.0`** alongside Codex's `Goldbach_Spec_sheet_v01.md` handoff and `17`-module `GoldbachResearch` suite)
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`autoImplicit = false` enforced in [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml))
-- **Purpose:** Independent audit snapshot of the **`v1.8.0` Complete `118 / 118` `MODULES_118` Kernel** (Stages 1–8 Main Backbone + newly activated Stage 09 `TwinPrimes/`), the opt-in `GoldbachResearch` library (`17` modules), Codex's [Goldbach_Spec_sheet_v01.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Goldbach_Spec_sheet_v01.md) cross-check, and Stage 10 (GRH / ESRH Bridge) readiness. *(Written as a standalone file so active Codex tracking logs are not disturbed.)*
+- **Purpose:** Independent audit snapshot of the **`v1.9.0` Complete `123 / 123` `MODULES_123` Kernel** (Stages 1–8 Main Backbone + Stage 09 `TwinPrimes/` + Opt-In Stage 10 `RiemannHypothesis/` with 4-wall complex-bridge quarantine), the opt-in `GoldbachResearch` library (`17` modules), Codex's [Goldbach_Spec_sheet_v01.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Goldbach_Spec_sheet_v01.md) cross-check, and Stage 11 (`FirstIncidenceGaps/`) readiness. *(Written as a standalone file so active Codex tracking logs are not disturbed.)*
 
 ---
 
@@ -14,7 +14,9 @@
 | **Main Backbone (`#001`–`#114`, Stages 1–8)** | `114` live `.lean` | `40,164` | `622` | **PASS** (`4,750` jobs w/ Stage 09, `0` err / `0` warn) | **PASS** (`0` forbidden axioms) | **100% CLEAN** (`0` `omega`, `0` `decide`, `1,693` discrete Mathlib files `ℝ/ℂ`-free; `#004/#015/#085` quarantined) |
 | **Stage 09 (`TwinPrimes/`, `#115`–`#118`, `v1.8.0`)** | **`4` live `.lean`** (`0` stubs) | **`1,902`** | **`33`** | **PASS** (`4,750` jobs, `0` err / `0` warn) | **PASS** (`33/33` thms + `31` defs + `13` `rfl`; `21` choice-free, `14` zero-axiom) | **100% CLEAN** (`4/4` discrete `ℕ/ℤ/ℚ`, `0` `ℝ/ℂ`, `0` `omega`, `0` `decide`) |
 | **Opt-In `GoldbachResearch` (`Goldbach/Research/`)** | `17` live `.lean` | `5,308` | `224` | **PASS** (`7,920` jobs, `0` err / `0` warn) | **PASS** (`224/224` ⊆ `{propext, Classical.choice, Quot.sound}`; `9` choice-free) | `8/17` modules 100% backbone-clean; `9/17` use `omega`/`decide`; `1/17` (`CosetContinuation`) imports `ℝ/ℂ` Mathlib (`73` hits) |
-| **Combined Verified Kernel Total** | **`135` active `.lean` (`0` stubs)** | **`47,374`** | **`879`** | **PASS (`0` errors, `0` warnings)** | **PASS (`879/879` clean; `0` `sorryAx`/`ofReduceBool`/`trustCompiler`)** | **`118/118` `MODULES_118` 100% live & clean**; research deltas tracked in §3–§4 |
+| **Stage 10 Discrete (`RiemannHypothesis/`, `#119`, `v1.9.0`)** | **`1` live `.lean`** *(opt-in)* | **`844`** | **`14`** | **PASS** (`4,180` jobs, `0` err / `0` warn) | **PASS** (`14/14` clean; `4` choice-free) | **100% CLEAN** (`0` `ℝ/ℂ`, `0` `omega`, `0` `decide`; `RiemannHypothesisDiscrete`) |
+| **Stage 10 Complex Bridge (`ComplexBridge/`, `#120`–`#123`, `v1.9.0`)** | **`4` live `.lean`** *(opt-in QUAR)* | **`1,967`** | **`24`** | **PASS** (`7,630` jobs, `0` err / `0` warn) | **PASS** (`24/24` ⊆ `{propext, Classical.choice, Quot.sound}`) | **4-WALL QUARANTINED** (never in `defaultTargets`, `0` `omega`/`decide`/`sorry`/`axiom`) |
+| **Combined Verified Kernel Total** | **`140` active `.lean` (`0` stubs)** | **`50,185`** | **`917`** | **PASS (`0` errors, `0` warnings)** | **PASS (`917/917` clean; `0` `sorryAx`/`ofReduceBool`/`trustCompiler`)** | **`123/123` `MODULES_123` 100% live & 4-wall clean**; research deltas tracked in §3–§4 |
 
 ---
 
@@ -22,12 +24,12 @@
 
 - **Zero Drift on Core Spine (`#001`–`#114`):** `git diff f1a4cc7..HEAD` across all `114` active Stages 1–8 `.lean` modules (`Topologies/` through `Goldbach/`, excluding `Goldbach/Research/`) is **empty**. Every `v1.7.0` SHA-256 digest in [Stage01_02_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage01_02_Build_And_Axioms.md) through [Stage08_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage08_Build_And_Axioms.md) remains valid.
 - **Stage 09 Activated (`#115`–`#118`, `v1.8.0`):** All `4` `TwinPrimes/` `.leanholder` stubs promoted to live `.lean` modules (`1,902` lines, max `540` lines `< 900`, `33` public theorems, `13` pure `rfl` checkpoints), verified in [Stage09_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage09_Build_And_Axioms.md).
-- **Clean Isolation in [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml) (`version = "0.9.0"`):**
-  - `defaultTargets` covers all `9` canonical `MODULES_118` libraries (`Topologies` through `TwinPrimes`), with `Goldbach` explicitly enumerating the `17` canonical Stage 08 modules (`Goldbach.limits.+` + `11` root modules) and `TwinPrimes` covering `TwinPrimes.+`.
-  - `GoldbachResearch` remains registered as an opt-in `[[lean_lib]]` scoped strictly to `roots = ["Goldbach.Research"]`, `globs = ["Goldbach.Research.+"]`, so `lake build --wfail` never pulls analytic Mathlib dependencies onto the discrete spine.
-  - Current `lakefile.toml` SHA-256: `ea62f797623f66905abe51df560d7424d53afb82d9b9c887397a37feb04eea1e`.
-- **Skeleton & Hygiene Audit ([audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) `v1.8.0` `--strict-mathlib`):**
-  - **Current Status:** `passed=False` with **exactly `1` error** (all other gates green: `modules=118 (backbone=114, twin=4)`, `stubs=0`, `active_lean=118`, `specsheets=118/118`, `namespaces=True`, `DAG_acyclic=True`, `RC_quarantine=True`, `mathlib_files=1693`):
+- **Clean Isolation in [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml) (`version = "0.10.0"`):**
+  - `defaultTargets` stays strictly locked to the `9` Stage 1–9 libraries (`Topologies` through `TwinPrimes`, `4,750` Lake jobs untouched), with `Goldbach` enumerating the `17` canonical Stage 08 modules and `TwinPrimes` covering `TwinPrimes.+`.
+  - `GoldbachResearch`, `RiemannHypothesisDiscrete` (`#119`), and strictly quarantined `RiemannHypothesisComplexBridge` (`#120`–`#123`) are all opt-in `[[lean_lib]]` targets — **never** in `defaultTargets`, so `lake build --wfail` never pulls complex analytic Mathlib dependencies onto the discrete spine.
+  - Current `lakefile.toml` SHA-256: `4e38c00ba52c37d57d392ee483d7a5802de25026fdd1efac314a00533bfac9db`.
+- **Skeleton & Hygiene Audit ([audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) `v1.9.0` `--strict-mathlib`):**
+  - **Current Status:** `passed=False` with **exactly `1` pre-existing root-file error** (all `MODULES_123` + 4-wall quarantine gates green: `modules=123 (backbone=114, twin=4, rh_discrete=1, rh_complex_quarantined=4)`, `stubs=0`, `active_lean=123`, `specsheets=123/123`, `namespaces=True`, `DAG_acyclic=True`, `RC_quarantine=True`, `mathlib_files=1693`):
     ```text
     ERROR: Unpinned root file in ExactFlickerTheorem/: CurrentInstructions-FromJesse.txt
     ```
@@ -98,11 +100,17 @@ Codex's `Goldbach_Spec_sheet_v01.md` accurately captures the verified $4 \le E \
   - `#118` [TwinSegmentRelayAndBisection.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinSegmentRelayAndBisection.lean) (`402` lines, `10` public theorems)
 - **Verified Receipts:** `lake build --wfail` passed (`4,750` jobs, `0` errors / `0` warnings); all `33` theorems + `31` defs + `13` pure `rfl` checkpoints logged in [Stage09_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage09_Build_And_Axioms.md); `0` `ℝ`/`ℂ` imports (`4/4` `quarantined_rc: false`), `0` `omega`/`decide`/`sorry`/`axiom`, `0` `MODULES_118` DAG edits.
 
-### Stage 10 (GRH / ESRH Bridge) — **READY FOR DESIGN REVIEW**
-Three primary Stage 10 conversation PDFs are already present under [_a_NOTES/Conversations/](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations):
-- [Understanding Riemann-Bench.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/Understanding%20Riemann-Bench.pdf) (`23` pages — Stage 10 architecture linking discrete `#119`+ $\mathbb{Z}[i]$ Burau 4-cycle & single-source Flicker to analytic $\Lambda(s,\chi)$ / effective split-prime density)
-- [ESRH.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ESRH.pdf) (`14` pages — `ESRH_Step01`–`ESRH_Step05` completed $\xi/\beta$ quadrupole weld, $\mathbb{Z}[i]$ `(1 - t)(1 + t^2) = 0` Burau 4-cycle)
-- [Prime Gaps and Fibonacci Gears-endESRHpart.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/Prime%20Gaps%20and%20Fibonacci%20Gears-endESRHpart.pdf) (`33` pages — v3 ESRH architecture distinguishing pure `SQ_A` prime squares from composite squares and preserving `q1_sign`/`q2_sign` into the $\theta$-bridge)
+### Stage 10 (`RiemannHypothesis/`, `#119`–`#123`) — **DEPLOYED & VERIFIED WITH 4-WALL QUARANTINE (`v1.9.0`)**
+- **All `5` Modules Live (`2,811` lines, `38` public theorems, max `844` lines `< 900`):**
+  - `#119` [SingleSourceFlickerAndGaussBurau.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/SingleSourceFlickerAndGaussBurau.lean) (`844` lines, `14` thms, **100% pure discrete `ℕ/ℤ`**, `0` `ℝ/ℂ`; opt-in `RiemannHypothesisDiscrete`, `4,180` jobs)
+  - `#120` [DualChannelSQABackbone.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/DualChannelSQABackbone.lean) (`211` lines, `4` thms, **QUARANTINED `ℂ`**)
+  - `#121` [LighthouseQuadrupoleContinuation.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/LighthouseQuadrupoleContinuation.lean) (`607` lines, `5` thms, **QUARANTINED `ℂ`**)
+  - `#122` [ClockToThetaMellinAbsorber.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/ClockToThetaMellinAbsorber.lean) (`831` lines, `8` thms, **QUARANTINED `ℂ`**; exact global `completedXiAbsorber = (1/2)s(s-1) completedRiemannZeta₀ s + 1/2`)
+  - `#123` [SpectralPositivityAndSiegelGate.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean) (`318` lines, `7` thms, **QUARANTINED `ℂ`**; truly unconditional `completedXiAbsorber_noSiegelZero` & `riemannZeta (σ : ℂ) ≠ 0` on `(1/2, 1)` + honest open RH/Siegel/parity gates)
+- **Verified Receipts:** [Stage10_RiemannHypothesis_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage10_RiemannHypothesis_Specsheet.md) & [Stage10_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage10_Build_And_Axioms.md) (`38/38` axioms clean, `0` `omega`/`decide`/`sorry`/`axiom`, `defaultTargets` untouched at `4,750` jobs).
+
+### Stage 11 (`FirstIncidenceGaps/`, `#124`–`#127`) — **QUEUED CLEAN DISCRETE EXTENSION SLOT**
+- The remaining purely discrete first-incidence / $k$-root / `korial` prime-gap formalizations from `Branch • PrimeGapStudyPortion.pdf` are staged for a clean standalone Stage 11 discrete library (building directly on `#119`'s already-verified `kRoot_reciprocal_liouville_flip`, `kLike_dual_reciprocal_prod`, and `korial` foundations).
 
 ---
 

@@ -221,3 +221,27 @@ Recorded the verified prefix, the residual wave-activation obligation, the clipp
 ## FiberSpace source review · 21 November 2026
 
 Traced the reconciled owner catalog, fixed-target coefficient, paired factor-depth projector, square bands and exponent-pattern caps to their FiberSpace proofs. Checked an identity for directed pseudoprime events in a scratch Lean session and replayed both FTDM directions at 82 and 98. Six integer checks above the verified prefix gave pair floors from 15 to 39 on square-root windows, one per even rail. A scratch Lean proof checked the high-chord square exclusion on rails 4 and 10. Two additional integer checks placed the same prime square on opposite sides of that rail restriction. The remaining requirement is a strict inequality on a specified clip for every residual target. This entry records research only. [Identities, hypotheses and reproducible counting rule](Goldbach_FiberSpace_Identity_Review_2026-11-21.md)
+
+## K-orial conversation review · 21 November 2026
+
+Reviewed the 48-page first-incidence and K-orial conversation. Verified the rising-factorial interface and the full-period reflected FTDM correlation in scratch Lean. Recorded the prime-power period, a smaller anchored corridor modulus, an equal-energy counterexample, and a clipped 11/13 overlap at target 4,194,316. The proposed module numbers overlap the existing Stage 10 draft. [Review and source crosswalk](Goldbach_Korial_PDF_Review_2026-11-21.md)
+
+## Higher-order reciprocal placement on the paired FTDM · 21 November 2026
+
+Corrected the scope of the one-sided capacity condition in the K-orial review and the Goldbach specification. The new standalone Goldbach research module proves the root bounds on both received endpoints, the one-prime drop in order, reciprocal product conservation and short-shell placement results. For an odd endpoint in the top allowed order layer with order at least five, a fixed prefix of length two less than the order gives at most one physical mirror in the shell. Replayed the 24 Step 4B midpoint rows and both sets of PDF shell tables. At target 4,194,316 the exact counts are 22 on the specified 117-row clip and 16,617 on the complete unordered carrier. The review records the separate Stage 10 draft build result and the scope of the all-target capstone. [Research module](../Goldbach/Research/KRootReciprocalPlacement.lean) · [Derivations, counts and sources](Goldbach_KRoot_FTDM_Review_2026-11-21.md)
+
+## Forward MUR stepping and first incidence · 21 November 2026
+
+Added `Goldbach/Research/ForwardBitmapStepping.lean`. The square-root prefix gives the native unordered FTDM winner set on every assigned prime step. The full coded records satisfy explicit slide and reset equations. The module proves the exact threshold for a shift to occur and bounds the middle lost in a reset from that threshold. Both the native strike budget and the Exact Species surplus supply local horizon certificates. Lean verifies the first gap reaching width ten at 113 and all 141 even targets from 436,273,012 through 436,273,292 using seven upper prime positions. [Lean module](../Goldbach/Research/ForwardBitmapStepping.lean) · [Proof specification](Goldbach_Spec_sheet_v01.md)
+
+Reviewed the extended 274-page conversation and reconciled its core-index convention with the Python coordinates. Replayed 193 composite-offset targets and the 24 full and seven primorial-anchor Step 4B rows. An independent sieve matched all 94 first-incidence records through \(10^8\). The review also records a complete-wave energy discrepancy in the v05 script. [Counts, sources and scope](Goldbach_MUR_Forward_Frame_Review_2026-11-21.md)
+
+All 19 Goldbach research sources matched the isolated validation tree byte for byte. The opt-in `GoldbachResearch` target built on Lean 4.36.0. The new source elaborated with warnings treated as errors. All 25 public theorems reported dependencies contained in `propext`, `Classical.choice` and `Quot.sound`.
+
+## Pven seed and owner counts on the forward frame · 21 November 2026
+
+Matched the supplied Pven spec with pp. 91–95 of the extended conversation and checked all seven 7-channel examples with the FTDM receiver. Page 95 adds the condition excluding a prime's own seed from the upper overlap formula. The full forward frame retains those seeds. At 30,038 they account for the pairs with lower primes 79 and 157. All 193 archived Step 6 counts agree with independent enumeration. [Source comparison and replay](Goldbach_MUR_Forward_Frame_Review_2026-11-21.md#pven-ownership-on-the-replayed-prime-positions)
+
+Extended the opt-in forward-frame module. On any selected set of reversed prime positions, the shifted hit count plus the distinct proper lower Pven losses equals the number of selected positions. The new result removes a divisor of the target from the source alphabet whenever its own prime is absent from those upper positions. The 282-gap lower certificate now uses one square-onset mask through 561 with sources through 23. Independent cofactor and divisibility replays counted 869 raw strikes, 649 owned composite positions and 338 winners on the 987 tested rows. [Pven count](../Goldbach/Research/ForwardBitmapStepping.lean#L436) · [Updated specification](Goldbach_Spec_sheet_v01.md)
+
+The `GoldbachResearch` build and strict elaboration passed on Lean 4.36.0. All 19 research sources matched the validation copy. The axiom audit of the 27 public forward-frame theorems reported only `propext`, `Classical.choice` and `Quot.sound`.

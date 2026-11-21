@@ -1,0 +1,325 @@
+{
+  "version": "1.9.0",
+  "date": "2026-11-21",
+  "scanned_lean_files": 142,
+  "canonical_modules": 123,
+  "research_modules": 19,
+  "sorry_count": 0,
+  "admit_count": 0,
+  "custom_axiom_count": 0,
+  "unconditional_verified_floors": {
+    "goldbach_binary_canonical_max_E": 60060,
+    "goldbach_binary_canonical_max_M": 30030,
+    "goldbach_binary_research_max_E": 4194304,
+    "goldbach_binary_research_max_M": 2097152,
+    "goldbach_ternary_canonical_max_N_odd": 60063,
+    "riemann_zeta_real_interval_nonzero": "unconditional on (1/2, 1) via #123 completedXiAbsorber_nonzero_on_real_critical_interval",
+    "bertrand_kummer_pure_nat": "unconditional via #073 kummer_centralBinomial_bertrand_witness"
+  },
+  "hypotheses": [
+    {
+      "id": "HYP-GB-01",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 40,
+      "symbol": "FubiniFlickerMarginAbove",
+      "consumer": "binary_goldbach_from_prefix_and_fubini_flicker",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_binary_and_ternary_goldbach"
+    },
+    {
+      "id": "HYP-GB-02",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 52,
+      "symbol": "ZeroSlackQuotientShearPeanoMarginAbove",
+      "consumer": "binary_goldbach_from_prefix_and_quotient_shear_bisection",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_binary_and_ternary_goldbach"
+    },
+    {
+      "id": "HYP-GB-03",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 63,
+      "symbol": "FiveTermMURMarginAbove",
+      "consumer": "binary_goldbach_from_lowerPrefix_and_fiveTerm_mur_recovery",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_binary_and_ternary_goldbach"
+    },
+    {
+      "id": "HYP-GB-04",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 75,
+      "symbol": "FTDMFlickerSelectorMarginAbove",
+      "consumer": "binary_goldbach_from_ftdm_flicker_selector_deconstruction",
+      "status": "OPEN_CONJECTURE",
+      "strength": "equivalent_to_binary_goldbach_above_prefix",
+      "implied_by": ["HYP-GB-05"]
+    },
+    {
+      "id": "HYP-GB-05",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113/#114)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 83,
+      "symbol": "MidpointWaveActivationAbove",
+      "consumer": "binary_goldbach_from_constructive_base_and_wave_activation",
+      "status": "OPEN_CONJECTURE",
+      "strength": "iff_binary_goldbach_proved_in_WaveActivation_L80",
+      "implies": ["HYP-GB-04"]
+    },
+    {
+      "id": "HYP-GB-06",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/CubicSpecies.lean",
+      "line": 158,
+      "symbol": "CubicSpeciesMarginAbove",
+      "consumer": "binary_goldbach_of_cubicSpecies_margin_above_30030",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_binary_goldbach"
+    },
+    {
+      "id": "HYP-GB-07",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/OffsetTimingReciprocalWave.lean",
+      "line": 410,
+      "symbol": "OffsetTimingMarginAbove",
+      "consumer": "binary_goldbach_of_offsetTiming_margin_above_30030",
+      "status": "OPEN_CONJECTURE",
+      "strength": "iff_binary_goldbach_proved_at_L430"
+    },
+    {
+      "id": "HYP-GB-08",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/MURTargetSums.lean",
+      "line": 282,
+      "symbol": "PositiveTrackFloor (residual family)",
+      "consumer": "binary_goldbach_of_residual_track_floors",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_binary_goldbach"
+    },
+    {
+      "id": "HYP-GB-09",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/ForwardBitmapStepping.lean",
+      "line": 337,
+      "symbol": "shiftedOverlapHits.Nonempty (composite offsets above 4194304)",
+      "consumer": "binary_goldbach_of_composite_step_hits",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_binary_goldbach"
+    },
+    {
+      "id": "HYP-GB-10",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#114)",
+      "file": "Goldbach/TernaryCrossover.lean",
+      "line": 22,
+      "symbol": "hBinary (for IsThreeUnifiedPrimeSum)",
+      "consumer": "ternary_goldbach_of_binary_goldbach",
+      "status": "OPEN_FORMALIZATION_GAP",
+      "strength": "classically_proved_Helfgott_2013_unformalized_directly"
+    },
+    {
+      "id": "HYP-TP-01",
+      "family": "TwinPrimes",
+      "layer": "Stage 09 Canonical (#118)",
+      "file": "TwinPrimes/TwinSegmentRelayAndBisection.lean",
+      "line": 361,
+      "symbol": "allH_twin_of_independent_unique_loss_bound (hBeyond, hUpper, hStrict)",
+      "consumer": "allH_twin_of_independent_unique_loss_bound",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_infinitely_many_twin_primes"
+    },
+    {
+      "id": "HYP-TP-02",
+      "family": "TwinPrimes",
+      "layer": "Stage 09 Canonical (#118)",
+      "file": "TwinPrimes/TwinSegmentRelayAndBisection.lean",
+      "line": 387,
+      "symbol": "BilateralTwinBisectionLedger collimation family",
+      "consumer": "unbounded_twin_primes_from_bisected_collimation",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_infinitely_many_twin_primes"
+    },
+    {
+      "id": "HYP-TP-03",
+      "family": "TwinPrimes",
+      "layer": "Stage 09 Canonical (#115)",
+      "file": "TwinPrimes/TwinWaveFunctions.lean",
+      "line": 464,
+      "symbol": "h_bridge (twinFiniteDensityModelQ <= physical twin count)",
+      "consumer": "k09_008_finite_twin_positivity_bridge_rat",
+      "status": "OPEN_BRIDGE",
+      "strength": "per_scale_density_to_existence_transfer"
+    },
+    {
+      "id": "HYP-TP-04",
+      "family": "TwinPrimes",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/MURPlacements.lean",
+      "line": 168,
+      "symbol": "hbridge (eventual mod-12 twin-prime Goldbach representation)",
+      "consumer": "unbounded_twins_of_eventual_twin_bridge",
+      "status": "OPEN_CONJECTURE",
+      "strength": "sufficient_for_infinitely_many_twin_primes"
+    },
+    {
+      "id": "HYP-RH-01a",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 291,
+      "symbol": "h_polya_jensen : AllJensenHyperbolicContract -> RiemannHypothesisTarget",
+      "consumer": "conditional_rh_of_jensen_hyperbolicity_bridge",
+      "status": "OPEN_FORMALIZATION_GAP",
+      "strength": "classically_proved_Polya_1927_Jensen_1913"
+    },
+    {
+      "id": "HYP-RH-01b",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 39,
+      "symbol": "AllJensenHyperbolicContract",
+      "consumer": "conditional_rh_of_jensen_hyperbolicity_bridge",
+      "status": "OPEN_CONJECTURE",
+      "strength": "equivalent_to_RH"
+    },
+    {
+      "id": "HYP-RH-02",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 43,
+      "symbol": "WeilExplicitPositivityContract",
+      "consumer": "standalone_contract_awaiting_Weil_equivalence_bridge",
+      "status": "OPEN_CONJECTURE",
+      "strength": "equivalent_to_RH_plus_formalization_gap_for_Q_weil"
+    },
+    {
+      "id": "HYP-RH-03a",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#122)",
+      "file": "RiemannHypothesis/ComplexBridge/ClockToThetaMellinAbsorber.lean",
+      "line": 62,
+      "symbol": "completedCharAbsorber <-> DirichletCharacter.completedLFunction bridge",
+      "consumer": "completedCharAbsorber",
+      "status": "OPEN_FORMALIZATION_GAP",
+      "strength": "classically_proved_Mellin_FE_for_real_primitive_chi"
+    },
+    {
+      "id": "HYP-RH-03b",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 26,
+      "symbol": "NoSiegelZeroPositivityContract (completedCharAbsorber q chi eps)",
+      "consumer": "conditional_no_siegel_zero_of_absorber_positivity",
+      "status": "OPEN_CONJECTURE",
+      "strength": "excludes_real_Siegel_zeros_discharged_for_principal_xi"
+    },
+    {
+      "id": "HYP-RH-04a",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 299,
+      "symbol": "h_inert_pileup : L_at_beta = 0 -> splitPrimeCountUpTo chi X < minSplit",
+      "consumer": "conditional_no_siegel_zero_of_split_prime_supply",
+      "status": "OPEN_FORMALIZATION_GAP",
+      "strength": "classically_known_Deuring_Heilbronn_pileup"
+    },
+    {
+      "id": "HYP-RH-04b",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 47,
+      "symbol": "EffectiveSplitPrimeDensityContract",
+      "consumer": "conditional_no_siegel_zero_of_split_prime_supply",
+      "status": "OPEN_CONJECTURE",
+      "strength": "effective_split_prime_supply_excludes_Siegel_zero"
+    },
+    {
+      "id": "HYP-RH-05",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 51,
+      "symbol": "SiegelZeroParityInterface",
+      "consumer": "Heath_Brown_dichotomy_interface",
+      "status": "OPEN_FORMALIZATION_GAP",
+      "strength": "uninstantiated_Heath_Brown_1983_dichotomy_record"
+    },
+    {
+      "id": "HYP-RH-06",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 22,
+      "symbol": "GRH multi-character target & conditional GRH->Goldbach/Twin consumers",
+      "consumer": "future_ComplexBridge_extension",
+      "status": "OPEN_FORMALIZATION_GAP",
+      "strength": "not_yet_declared_beyond_RiemannHypothesisTarget"
+    }
+  ],
+  "local_per_target_gate_families": [
+    "HYP-LOC-01: AntiShieldRefutationCertificate M (#076, 6 routes)",
+    "HYP-LOC-02: TenRouteShieldCertificate M (#077, 11 routes)",
+    "HYP-LOC-03: WindowSelectionCertificate M & certificate-sum (#096)",
+    "HYP-LOC-04: OMCPairwiseLedger / MURSummationLedger strict margin (#090/#096)",
+    "HYP-LOC-05: ParityBypassCertificate & bilateral FTDM margin (#097/#108)",
+    "HYP-LOC-06: PreClippedFubiniMargin & Semiprime+HigherOmega threshold (#112/#107)",
+    "HYP-LOC-07: Local Prime-Gap surplus gates T_Q < |R_Q| & .SQ_A + .P_B < |S| (#080 + Research)",
+    "HYP-LOC-08: Research cofactor-budget, FTDM channel energy, and track-moment gates",
+    "HYP-LOC-09: PrefixWaveHorizonSpec extension above M_max = 30030 (#111)"
+  ],
+  "proven_nogo_obstructions": [
+    {
+      "id": "NOGO-01",
+      "file": "Operations/OvercomingSelbergParity.lean",
+      "line": 20,
+      "summary": "Symmetric 1D parity-blind sieves collapse identically to 0 (CANDIDATE-GUARD-43 / OSP-01)"
+    },
+    {
+      "id": "NOGO-02",
+      "file": "Goldbach/Research/WaveActivation.lean",
+      "line": 93,
+      "summary": "No fixed additive lag q_next <= M + L discharges MidpointWaveActivationAbove"
+    },
+    {
+      "id": "NOGO-03",
+      "file": "Goldbach/Research/SquareTailCoverage.lean",
+      "line": 225,
+      "summary": "No fixed prime summand cap covers all even targets (p >= 751 already forced at E = 3,807,404)"
+    },
+    {
+      "id": "NOGO-04",
+      "file": "Goldbach/Research/CosetContinuation.lean",
+      "line": 107,
+      "summary": "No uniform fixed-radius midpoint or upper-window prime guarantee holds on any coset"
+    },
+    {
+      "id": "NOGO-05",
+      "file": "Goldbach/OtherLocalLawsAndLimits.lean",
+      "line": 351,
+      "summary": "M = 30,026 requires generating prime q >= 30,293 > 30,030 (Q_max != M_max)"
+    },
+    {
+      "id": "NOGO-06",
+      "file": "Tracking/Goldbach_Korial_PDF_Review_2026-11-21.md",
+      "line": 41,
+      "summary": "Independent channel energy sum (h_q - |J|/q)^2 without multi-owner overlap credit cannot separate {42,43} from {32,33}"
+    }
+  ]
+}
