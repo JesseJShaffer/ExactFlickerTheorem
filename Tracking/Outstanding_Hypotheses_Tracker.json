@@ -14,10 +14,13 @@
   "unconditional_verified_floors": {
     "goldbach_binary_canonical_max_E": 60060,
     "goldbach_binary_canonical_max_M": 30030,
-    "goldbach_binary_research_max_E": 13273258,
-    "goldbach_binary_research_max_M": 6636629,
-    "goldbach_binary_research_source": "Goldbach/Research/ProofPathChecks/GreatestFactorTransferBand.lean#L88",
+    "goldbach_binary_research_max_E": 223092868,
+    "goldbach_binary_research_max_M": 111546434,
+    "goldbach_binary_research_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
     "goldbach_ternary_canonical_max_N_odd": 60063,
+    "goldbach_ternary_research_max_N_odd": 319092879,
+    "goldbach_ternary_research_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
+    "goldbach_ternary_research_third_primes_3_5_7_max_N_odd": 223092875,
     "riemann_zeta_real_interval_nonzero": "unconditional on (1/2, 1) via #123 completedXiAbsorber_nonzero_on_real_critical_interval",
     "dirichlet_L_halfplane_and_strip_symmetry": "unconditional Re(s) >= 1 non-vanishing & primitive s <-> 1-s strip symmetry via #123",
     "bertrand_kummer_pure_nat": "unconditional via #073 kummer_centralBinomial_bertrand_witness"
@@ -134,7 +137,9 @@
       "line": 63,
       "symbol": "FiveTermMURMarginAbove",
       "consumer": "binary_goldbach_from_lowerPrefix_and_fiveTerm_mur_recovery / ternary_goldbach_from_constructive_base_and_fiveTerm_mur_recovery",
-      "status": "OPEN_CONJECTURE"
+      "status": "OPEN_CONJECTURE",
+      "research_note": "HistoricalPlacementWeights.goldbach_of_folded_credit feeds the deduplicated B116 overlap into the paired FTDM tile identity. At E=56000002 the three weights 93, 43, 14 occupy 135 physical pairs. The historical external margin is +379 with exact q credits. A strict floor on every residual target is still open.",
+      "research_source": "Tracking/Goldbach_Historical_FTDM_Cardinality_2026-11-21.md"
     },
     {
       "id": "HYP-GB-04",
@@ -157,7 +162,7 @@
       "consumer": "binary_goldbach_from_constructive_base_and_wave_activation / ternary_goldbach_from_constructive_base_and_wave_activation",
       "status": "OPEN_CONJECTURE",
       "implies": ["HYP-GB-04"],
-      "research_note": "GreatestFactorTransferBand.binary_goldbach_from_activation_above_6636629 reduces the remaining premise to residual M >= 6636630. On genuine a+qr rows with a,q > 3 and q < r, source_three_pools classifies both reflected source-3 pools on each rail. The square-root screen still has to furnish a winner at each residual target. The large-failure concentration argument is a written deduction."
+      "research_note": "PrimorialWaveStage19.binary_from_activation_above_111546434 reduces the remaining premise to residual M >= 111546435. On genuine a+qr rows with a,q > 3 and q < r, source_three_pools classifies both reflected source-3 pools on each rail. The square-root screen still has to furnish a winner at each residual target. The large-failure concentration argument is a written deduction."
     },
     {
       "id": "HYP-GB-06",
@@ -168,7 +173,7 @@
       "symbol": "CubicSpeciesMarginAbove",
       "consumer": "binary_goldbach_of_cubicSpecies_margin_above_30030",
       "status": "OPEN_CONJECTURE",
-      "notes": "SquareTailCoverage proves zero square-root loss on its stated carrier. The separate research activation theorem uses the verified prefix 4 <= E < 13273260 and takes residual M >= 6636630. CubicSpeciesMarginAbove retains the parameter of its own capstone."
+      "notes": "SquareTailCoverage proves zero square-root loss on its stated carrier. The separate research activation theorem uses the verified prefix 4 <= E < 223092870 and takes residual M >= 111546435. CubicSpeciesMarginAbove retains the parameter of its own capstone."
     },
     {
       "id": "HYP-GB-07",
@@ -208,6 +213,7 @@
       "line": 22,
       "symbol": "Direct odd-only Ternary Goldbach above N_odd > 60063 (Helfgott 2013)",
       "consumer": "ternary_goldbach_of_binary_goldbach",
+      "research_note": "PrimorialWaveStage19.ternary_through_319092879 is unconditional. Its native all-odd route requires ThreevenMURCoverageFrom 319092876. CircleCertificate.ternary_from_received_tail has its own pointwise arc-margin hypothesis.",
       "status": "EXTERNAL_LITERATURE_THEOREM"
     },
     {

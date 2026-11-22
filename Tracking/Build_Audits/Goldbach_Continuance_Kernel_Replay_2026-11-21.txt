@@ -1,0 +1,148 @@
+Goldbach research kernel replay
+2026-11-21 22:50 UTC
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision 8f0b06a5e55dda386538d4d631fca67d6a523055
+ExactFlickerTheorem working tree based on 78e087fa4d67f8b20ba383d9d48191c76b3460ad
+
+Project-source import closure: 165 modules. 18 recompiled from current source.
+147 remaining project dependencies byte-matched revision dfe3366 used in the previous dependency build.
+The source-validated dependency build is described in Goldbach_Fixed_GPF_Kernel_Replay_2026-11-21.txt.
+The two additional rebuilds were Goldbach.TernaryCrossover and Goldbach.Research.SemiprimeDifference.
+The scoped sources below each compiled with -DwarningAsError=true and passed standalone leanchecker -v.
+No native_decide or new axiom declarations occur in the scoped sources.
+114 public theorem declarations inspected via #print axioms. Standard foundations only.
+
+Module | public theorems | source SHA-256
+Goldbach.Research.PairedContinuation.SignedWaveSum | 11 | 3eb786bd0e4d93fb25191626044f0a3c4b907dadd024d9360c7995e287880870
+Goldbach.Research.PairedContinuation.FirstIncidence | 10 | 2370532205bf9b03fe2d6ac6e2841b6abe9c9dd3b04c292945eb88330bf4e97e
+Goldbach.Research.PairedContinuation.OverlapCredit | 5 | 5c6f1e98723e5f7215f00ca27dc2ca0731d2a3cb4df4b49619201df88b100ff5
+Goldbach.Research.PairedContinuation.TwoRowBudget | 1 | 93fc5189fab5ae61063168451f9a6c1c7200e05c230529232503dadb910e1fbb
+Goldbach.Research.PairedContinuation.WorkedTile | 4 | cd72f7f207f8bb086f052bfcd424b597f82a9639ba99d88f6cadd8ece2b27a55
+Goldbach.Research.TernaryContinuance.PeanoOffset | 12 | 3600d99c7b010acc718c31c263e767b17e6a74f1d47b383fab39ff73fcd8979c
+Goldbach.Research.TernaryContinuance.PrimeTranslate | 2 | 5f92619fd9f260bf4820477974f3a8917fbe06be44cf73cdebde3808b6e95e81
+Goldbach.Research.TernaryContinuance.EulerCarrier | 2 | e075a05589c985bf76d54b812481aadfba88ab5fa90e9c1e50b6d9c395dd77c7
+Goldbach.Research.TernaryContinuance.FactorialShell | 8 | a34f0eeb4d8f4805f9195fa3ccc508492cfde7972e47a9603266e38f6187eb73
+Goldbach.Research.TernaryContinuance.FactorialDigits | 15 | 9e698862aeb52340ab511b626f363d1260f7e2893cbe9f80e2315a374dff29bf
+Goldbach.Research.TernaryContinuance.FactorialPlacement | 6 | c62700946fb007aca85665a63d3912f5eee53cb06bd9e19695c96454e7c11f71
+Goldbach.Research.TernaryContinuance.PrimePowerDigit | 1 | 815b18733e09109883df16867eb7b3bb978fdce4401ad6059d1af3d267517ed6
+Goldbach.Research.TernaryContinuance.FactorialDecimalSignature | 8 | ac1a9bd466ba1b5948405e3269cc4bdffdf62c374fafe9eb82428cc2eb088a34
+Goldbach.Research.TernaryContinuance.ThirdPrimeRails | 11 | e813526a22e9ee6d381952250122942ccfba2a2a19b0dd89b89d3dbfdcf88bfe
+Goldbach.Research.TernaryContinuance.ThreevenMURBand | 11 | 973d4885d7d3644a70fd2b8007672d02d3a3a4725504ccc57ba846598bcf1114
+Goldbach.Research.TernaryContinuance.CircleCertificate | 7 | b99b56b28b2b985ac8c37dbfa70a2f87d228f12a1ba581e9e21c68fdfea2b359
+
+Foundation dependencies for each public theorem
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_eq | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_join | propext
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_nat | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_eq_gap_mul_sum | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_unit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_eq_pulse_sum | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signedWave_recover | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.reflected_factor_wave | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.sum_from_inclusive_pulses | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.endpoint_sum_from_interior | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.reflected_gap_from_inclusive | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.properOwner_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.two_owners_iff_smaller_pair | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.same_row_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.distinct_row_witness | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.signed_cofactor_return | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.first_divisible_copy | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.clipped_joint_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.next_prime_wave | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.distinct_row_onsets | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.two_row_receiver | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.liftedRow_owners | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.liftedRows_eq_same_owner | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.tile_balance | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.lifted_credit_bound | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.goldbach_of_lifted_credit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.frame_bound_of_matching | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.tile2869_addresses | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.tile2869_charges | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.tile2869_lift | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.tile2869_goldbach | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.offset_iff_pair | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.offset_zero_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.starting_offset | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.bounded_offset_of_rail | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.zero_offset_of_strict_descent | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.first_miss_least_offset | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.pulse_rows_eq_peano_rows | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.peano_successor_FTDM | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.cayley_peano_translation | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.cayley_bitmap_slide | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.bitmap_eq_peano_populations | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.no_shared_prime_on_208 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_on_prime_translate | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_through_109273269 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.eulerCarrier_sum | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.euler_strict_bracket | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.factRem_eq | propext
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.digit_and_remainder | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.cube_shell_factorial | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.shell_receiver | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.reciprocal_remainder | propext
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.reciprocal_digit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.witness_wilson_lock | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.factorial_checkpoints | (none)
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.rem_lt | propext
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.digit_lt | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.partialNum_reconstruct | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.partialNum_eq | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.zero_tail | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.remainder_zero_iff | propext, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.depth_spec | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.depth_prime | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.depth_coprime_mul | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.prime_iff_terminal_digit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.prime_iff_depth_digit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.rem_add | propext
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.partial_add | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.digit_carry_le_one | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.complement | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.peel_eq | propext, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.gpf_final_phase | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.rough_composite_depth | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.k_band_prime_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.k_band_receiver | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.full_witness | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.prime_power_depth_digit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.state_signature | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.kempnerDepthExec_eq_depth | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.addDigitsRev_correct | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.final_digit_eq_clock | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.radius_witness | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.pair_iff_factorial_readings | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.composite_lower_check | (none)
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.terminal_checkpoints | (none)
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_of_third | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.factorial_row_to_third | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.three_choices_iff_short_offset | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.threeven_selector | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.threeven_router_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_from_threeven_tail | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.prime_mod_twelve_ne_nine | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_from_two_rail_tails | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.small_binary_screen_misses | propext, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.fixed_binary_prefix_gap | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.sample_215985 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.threeven_band_retained | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.six_rail_band_retained | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.goldbach_through_13783768 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.binary_from_activation_above_6891884 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.threeven_through_13783764 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.three_small_primes_through_13783771 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.even_offset_through_13783768 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_through_109783779 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.threeven_pair_of_MUR_shifts | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.three_small_primes_of_MUR_shifts | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_of_threeven_MUR_shifts | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.mem_receivedPrimes | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.cubic_coefficient | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.cubic_minor_bound | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_of_arc_margin | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_after_nonprime_weight | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_of_factorial_arc_margin | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.TernaryContinuance.ternary_from_received_tail | propext, Classical.choice, Quot.sound

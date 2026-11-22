@@ -1,0 +1,40 @@
+{
+  "scan_limit": 2000000,
+  "primes_generated": 148933,
+  "same_width_matched_rows": 124,
+  "per_stage": {
+    "30": {
+      "matched_widths": 38,
+      "mean_first_minus_later_unsigned_favorability": 0.049551,
+      "mean_first_minus_later_signed_favorability": 0.08978,
+      "mean_first_minus_later_signed_abs_deviation": 0.115809,
+      "first_chi4_positive_fraction": 0.552632,
+      "mean_later_chi4_positive_fraction": 0.512597
+    },
+    "210": {
+      "matched_widths": 36,
+      "mean_first_minus_later_unsigned_favorability": 0.03765,
+      "mean_first_minus_later_signed_favorability": 0.066187,
+      "mean_first_minus_later_signed_abs_deviation": 0.118184,
+      "first_chi4_positive_fraction": 0.583333,
+      "mean_later_chi4_positive_fraction": 0.513297
+    },
+    "2310": {
+      "matched_widths": 30,
+      "mean_first_minus_later_unsigned_favorability": 0.009164,
+      "mean_first_minus_later_signed_favorability": -0.028495,
+      "mean_first_minus_later_signed_abs_deviation": -0.01126,
+      "first_chi4_positive_fraction": 0.633333,
+      "mean_later_chi4_positive_fraction": 0.518623
+    },
+    "30030": {
+      "matched_widths": 20,
+      "mean_first_minus_later_unsigned_favorability": 0.009731,
+      "mean_first_minus_later_signed_favorability": -0.04352,
+      "mean_first_minus_later_signed_abs_deviation": 0.009416,
+      "first_chi4_positive_fraction": 0.65,
+      "mean_later_chi4_positive_fraction": 0.499934
+    }
+  },
+  "limitation": "First-versus-later matched by exact gap width, but not numeric scale. No controlled causal inference or universal first-incidence bound."
+}

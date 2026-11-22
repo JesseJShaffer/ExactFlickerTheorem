@@ -1,0 +1,107 @@
+Goldbach primorial stepping, prime subspecies and twin roles | 21 November 2026 (Phoenix)
+Lean 4.36.0 | six opt-in Goldbach research modules | warnings treated as errors
+All six finished independent leanchecker replay on the corresponding compiled object.
+All 44 public theorem declarations were inspected with #print axioms.
+174 project source files in the direct/transitive import closure, 153 matching checkout 78e087f.
+15 earlier research sources outside that revision, 15 matching the two earlier replay receipts by SHA-256.
+All six new source files are in Goldbach/Research/PairedContinuation.
+The 19# stage build took 276.51 seconds, maximum RSS 6184448 KiB. Standalone replay took 272.62 seconds, maximum RSS 5822216 KiB.
+The stage checks 22 donor tables, 19 lower signals, and 418 copy/child masks. The active-family supplement independently checks 66 small-phase witnesses.
+The table-generating eval% expressions only propose data. Equality or the complete witness predicate at every index is proved by decide +kernel.
+
+Module | public theorems | source SHA-256
+Goldbach.Research.PairedContinuation.PrimorialWaveSteps | 12 | cf94af1b866352b58b49019799546357415a819a2f7b28d4586fcfc86fe1f9bf
+Goldbach.Research.PairedContinuation.PrimorialWaveBank | 3 | 65efc7e7628c5ec5525932d78abeeb2897231fe5a038c995cbddedd6b1b7f6ed
+Goldbach.Research.PairedContinuation.PrimorialWaveStage19 | 6 | 380f836e105b5d6586be3394b5f2677c152577e47186cb84407ac1283645e495
+Goldbach.Research.PairedContinuation.WaveOwnerCount | 5 | 4d59202f43178842c131318c95900e1a7facb23ef784060e9db4ba3914f17b33
+Goldbach.Research.PairedContinuation.PrimorialWaveSubspecies | 11 | 938fd8b80139b9e5312c6155f98efc231508ddd24a1fbee8c90cdf8b98799ce6
+Goldbach.Research.PairedContinuation.TwinRoleWaveTransfer | 7 | 3897c8767749a4908571a9cd5b4be602e5861cf000ff31595743ab6777e9a311
+
+Kernel foundations by declaration
+PrimorialWaveSteps.anchor_step | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.stage_copy_step | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.direct_fiber | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.direct_count | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.direct_winner | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.reset_count | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.reset_avoids_threeven | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.positive_boundary_shift | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.missing_phase_gap | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.threeven_five | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.boundary_winner | propext, Classical.choice, Quot.sound
+PrimorialWaveSteps.wave_coverage_iff | propext, Classical.choice, Quot.sound
+PrimorialWaveBank.evenBits_iff | propext, Classical.choice, Quot.sound
+PrimorialWaveBank.covered_iff | propext, Classical.choice, Quot.sound
+PrimorialWaveBank.checkCopies_sound | propext, Classical.choice, Quot.sound
+PrimorialWaveStage19.stage_boundary_winner | propext, Classical.choice, Quot.sound
+PrimorialWaveStage19.goldbach_through_223092868 | propext, Classical.choice, Quot.sound
+PrimorialWaveStage19.binary_from_activation_above_111546434 | propext, Classical.choice, Quot.sound
+PrimorialWaveStage19.three_small_primes_through_223092875 | propext, Classical.choice, Quot.sound
+PrimorialWaveStage19.ternary_through_319092879 | propext, Classical.choice, Quot.sound
+PrimorialWaveStage19.ternary_from_remaining_threeven | propext, Classical.choice, Quot.sound
+WaveOwnerCount.mem_head | propext, Classical.choice, Quot.sound
+WaveOwnerCount.future_union | propext, Classical.choice, Quot.sound
+WaveOwnerCount.subcubic_mass | propext, Classical.choice, Quot.sound
+WaveOwnerCount.native_rq_tq_exact | propext, Classical.choice, Quot.sound
+WaveOwnerCount.boundary_bank_balance | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.active_family | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.lower_iff | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.winner_partition | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.read_family_winner | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.gap_sheet | propext, Quot.sound
+PrimorialWaveSubspecies.gap_head_reflection | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.family_bank_balance | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.held_out_bank_misses | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.held_out_family_winners | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.stage_active_winner | propext, Classical.choice, Quot.sound
+PrimorialWaveSubspecies.stage_active_families | propext, Classical.choice, Quot.sound
+TwinRoleWaveTransfer.gap_outward_twins | propext, Quot.sound
+TwinRoleWaveTransfer.twin_seeds | propext, Classical.choice, Quot.sound
+TwinRoleWaveTransfer.twin_slot_families | propext, Classical.choice, Quot.sound
+TwinRoleWaveTransfer.twin_role_sum_rails | propext, Classical.choice, Quot.sound
+TwinRoleWaveTransfer.square_immune_pair | propext, Classical.choice, Quot.sound
+TwinRoleWaveTransfer.twin_rectangle | propext, Classical.choice, Quot.sound
+TwinRoleWaveTransfer.held_out_twin_starts | propext, Classical.choice, Quot.sound
+
+Numerical evidence
+All 20 incoming test families passed (7 exact-owner, 7 primorial-wave, 6 squarorial locator).
+The seven received primorial-phase CSV files and summary JSON reproduced byte for byte on the original scan through two million.
+All eight new audit CSV files reproduced byte for byte in an independent run directory.
+The three programs below require the project Python environment (NumPy and SymPy).
+The receipt records local Python results separately from the Lean kernels. In particular 23# first-copy complete coverage is numerical.
+
+Numerical input / program / output | SHA-256
+research/5UP_Primorial_Wave_FirstIncidence_Research_v1_Package/5UP_Primorial_Wave_Gap_Phase_Research_v1.py | 9815877f83db74792730f404e3c2ce2bce238e8254444a22b3d099f3f962d746
+research/5UP_FirstIncidence_Research_v1_Package/5UP_FirstIncidence_ExactOwner_Research_v1.py | ac0bfbc95d274d7c2fcd7c72b93fb52acb3ad91ae8216f88b9c86916162ec127
+research/5UP_OMC_Squarorial_RecordGap_Locator_v2_Package (1)/5UP_OMC_Squarorial_RecordGap_Locator_v2.py | c0a90eaa937cb356c65613af5c6f47c5b7c3c20efe99d8b9b4d7c49985cfb088
+research/5UP_Primorial_Wave_FirstIncidence_Research_v1_Package/v08_gate1_w210_all_gaps.csv | 3c7c1aee15d0e5b38e9202eb657bd51b05ca6e8c2db9ba99903e9efd7ce71709
+research/5UP_Primorial_Wave_FirstIncidence_Research_v1_Package/v08_gate1_w210_high_scale.csv | fb60c2fb326d3825867107449677f70eed74b1e1cc8a0412987a2c75327c0ab5
+research/5UP_OMC_Squarorial_RecordGap_Locator_v2_Package (1)/5up_locator_v2_exact_2m/exact_first_occurrences_by_width.csv | 2362870dc6887cba05ca617b4ccbad55cc8082a1e721b9cdf96a175ead499bcc
+research/5UP_OMC_Squarorial_RecordGap_Locator_v2_Package (1)/5up_locator_v2_exact_2m/exact_local_first_occurrence_records.csv | ad8039515c4fd1a5aa4f7fd1ebae20bdc51948ad079ba4543996920f0909f282
+research/5UP_OMC_Squarorial_RecordGap_Locator_v2_Package (1)/5up_locator_v2_100k/phase_ranked_candidates.csv | 6d1203cd04f94d86322204097d9d0f2ab77aa6caab1a44db5ad8b060d1f5532a
+research/5UP_OMC_Squarorial_RecordGap_Locator_v2_Package (1)/5up_locator_v2_audit/lpf_gpf_bounded_ledger.csv | e279a0c09e123ed30cab871c0cd642f64f66b096b0ce6e798aceb06a4b278b4d
+Tracking/Build_Audits/audit_goldbach_primorial_wave_steps.py | c0bc2dfef2698ff601eefeae26bd76c7a246d77ce3c0914daf9099f1b3842b10
+Tracking/Build_Audits/audit_goldbach_gap_subspecies.py | e2b41d55f210850a2d80b8f78111c68408069ba03720de332292dac0f1f74a24
+Tracking/Build_Audits/audit_goldbach_wave_subspecies.py | 3086eba87af8c9a444c066927d509cd3680483f9fe97f0e67e9c8d8e897b16a3
+Tracking/Build_Audits/Goldbach_Primorial_Wave_Steps_2026-11-21.csv | 700a1f8f716abddd13902539e76a76629cb0aa7f879a2afde0be9a3675e3cd7e
+Tracking/Build_Audits/Goldbach_Gap_Subspecies_2026-11-21.csv | 6263fe73dcddb6a5cf0a1834cd719b014b574c61a3683f107cc474d5fb377816
+Tracking/Build_Audits/Goldbach_Gap_Subspecies_Controls_2026-11-21.csv | b301f0e75dfe65e2a04749188265880555f055c85d2e7512e537896dea0b46d2
+Tracking/Build_Audits/Goldbach_Owner_Window_Subspecies_2026-11-21.csv | a00a2fc5338c199dfbb2fa1307eb01305036644fb886649f1e7ce963328e6958
+Tracking/Build_Audits/Goldbach_Locator_Subspecies_2026-11-21.csv | 1b2a0a4096dcf8a8f3d2444185414285f1c989429a0f7de876928891c545a62b
+Tracking/Build_Audits/Goldbach_Boundary_Subspecies_2026-11-21.csv | 0f1f1ad15b93408e59b4f381edf43a742d4fc983d0b762cbdb77874909fd0f58
+Tracking/Build_Audits/Goldbach_Boundary_Twin_Roles_2026-11-21.csv | 98d54e9d2378fb7c01a7c19ecc846b7b52bc14e8747dc8acd4ef1b72ba85e119
+Tracking/Build_Audits/Goldbach_Held_Out_Subspecies_2026-11-21.csv | 38e3f52460a8ace76ead3eccdb05e3e1e563a5be8fc881b89fca3443d9cc76e9
+
+Reproduction from the ExactFlickerTheorem checkout with the pinned toolchain and its Mathlib dependencies
+lake build +Goldbach.Research.PairedContinuation.PrimorialWaveSubspecies +Goldbach.Research.PairedContinuation.TwinRoleWaveTransfer
+lake env leanchecker -v Goldbach.Research.PairedContinuation.PrimorialWaveSteps
+lake env leanchecker -v Goldbach.Research.PairedContinuation.PrimorialWaveBank
+lake env leanchecker -v Goldbach.Research.PairedContinuation.PrimorialWaveStage19
+lake env leanchecker -v Goldbach.Research.PairedContinuation.WaveOwnerCount
+lake env leanchecker -v Goldbach.Research.PairedContinuation.PrimorialWaveSubspecies
+lake env leanchecker -v Goldbach.Research.PairedContinuation.TwinRoleWaveTransfer
+
+Research replay to an existing output directory
+~/VirtualFiles/venv/bin/python -B Tracking/Build_Audits/audit_goldbach_primorial_wave_steps.py --next-copy --csv "$out/Goldbach_Primorial_Wave_Steps_2026-11-21.csv"
+~/VirtualFiles/venv/bin/python -B Tracking/Build_Audits/audit_goldbach_gap_subspecies.py --out "$out"
+~/VirtualFiles/venv/bin/python -B Tracking/Build_Audits/audit_goldbach_wave_subspecies.py --out "$out"

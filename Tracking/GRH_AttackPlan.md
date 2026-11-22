@@ -1,13 +1,25 @@
 # GRH & Stage 10 (`RiemannHypothesis/`) — Master Closure Spec Sheet & Attack Plan (`2026-11-21`)
 
 > [!NOTE]
-> **STATUS: IMMEDIATE HARDENING COMPLETE & VERIFIED (`2026-11-21`) — Opt-In `RiemannHypothesisResearch` Live (`GRH1` Built Clean)**
-> - **Canonical Stage 10 (`RiemannHypothesis/`, `#119`–`#123`):** Frozen and clean (`5` modules, `3,730` lines, `52` public theorems, `58/58` clean axioms, `4`-wall `LAW-4` quarantine verified: `RC_quarantine=True`, `1,693` transitive Mathlib files checked, `0` `ℝ`/`ℂ` in `#001`–`#119`, `defaultTargets` untouched).
-> - **Immediate Hardening Landed (`#085` + `GRH1`):**
->   - Upgraded quarantined leaf `#085` [ComplexReciprocalRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ComplexReciprocalRules.lean) (`271` lines, `0` new imports, `+5` public defs, `+8` theorems; `lake build Operations --wfail` → **PASS, `4,692` jobs, `9/9` clean axioms**).
->   - Added opt-in `[[lean_lib]] RiemannHypothesisResearch` in [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml) (strictly outside `defaultTargets`).
->   - Proved and built **`GRH1`** [UnitCircleLiLaguerreAndFlickerBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/UnitCircleLiLaguerreAndFlickerBridge.lean) (`655` lines `< 900` soft cap, `6` public defs, `7` public theorems `GRH1.1`–`GRH1.7`, `0` forbidden tokens; `lake build RiemannHypothesisResearch --wfail` → **PASS, `7,656` jobs, `0` errors, `0` warnings, `7/7` clean axioms `[propext, Classical.choice, Quot.sound]`**).
-> - **Empirical Falsification Probes Completed:** [probe_grh1_li_laguerre_dual_side.py](file:///home/nothideokuze/NewMagik/Python/grh_stage10_research/probe_grh1_li_laguerre_dual_side.py) and [probe_grh2_siegel_absorber_and_turan.py](file:///home/nothideokuze/NewMagik/Python/grh_stage10_research/probe_grh2_siegel_absorber_and_turan.py) established `3` new `LAW-5` anti-mirage guardrails (`RH-GUARD-08`–`RH-GUARD-10`) before writing a single speculative Lean proof.
+> **STATUS (`2026-11-21`, GIT CHECKPOINT): PRIORITY B (`GRH4` — Csordas–Norfolk–Varga 1986) & PRIORITY C (`GRH3` — General Complex Absorber + Universal Crossover Engine + 10 Certified Discriminants + Gate 4 Weld) 100% COMPLETE & VERIFIED! PAUSED FOR JESSE'S `.git` UPDATE & NEXT STAGE; PRIORITY A (`GRH2`) QUEUED FOR RESUME.**
+> - **Detailed Resume & Error Log:** [GRH_Stage10_Research_Running_Log.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/GRH_Stage10_Research_Running_Log.md) (complete module census, every Lean `v4.36.0` error & fix, `Probe GRH-1..4` receipts, and exact `GRH2` + `6! = 720` bisection resume instructions).
+> - **Canonical Stage 10 (`RiemannHypothesis/`, `#119`–`#123`):** Frozen and clean (`5` modules, `3,730` lines, `52` public theorems, `58/58` clean axioms, `4`-wall `LAW-4` quarantine verified: `RC_quarantine=True`, `1,704` transitive Mathlib files checked, `0` `ℝ`/`ℂ` in `#001`–`#119`, `defaultTargets` untouched).
+> - **Completed & Verified (`#085` + `10` `RiemannHypothesis/Research/` Modules = `6,945` lines, ALL `< 900` lines, `0` forbidden tokens, `48/48` `#print axioms` clean):**
+>   - `#085` [ComplexReciprocalRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/ReciprocityRules/ComplexReciprocalRules.lean) (`271` lines, `9/9` clean axioms, `lake build Operations --wfail` → **PASS**).
+>   - **`GRH1`** [UnitCircleLiLaguerreAndFlickerBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/UnitCircleLiLaguerreAndFlickerBridge.lean) (`655` lines, `7/7` clean axioms).
+>   - **`GRH4` (Priority B / Track 3 — 4-Module Unconditional Closure, ALL `< 900` lines, `10/10` clean axioms):**
+>     - [PolyaKernelAndXiMomentsBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/PolyaKernelAndXiMomentsBridge.lean) (`887` lines, `3/3` clean axioms).
+>     - [PolyaChebyshevMomentEngine.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/PolyaChebyshevMomentEngine.lean) (`312` lines, `2/2` clean axioms).
+>     - [PolyaLogDeriv4Decomposition.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/PolyaLogDeriv4Decomposition.lean) (`605` lines, `3/3` clean axioms).
+>     - [CsordasNorfolkVargaTuranTheorem.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/CsordasNorfolkVargaTuranTheorem.lean) (`896` lines, `2/2` clean axioms → **`csordas_norfolk_varga_xi_turan_and_deg2_jensen_hyperbolic (n : ℕ)`**!).
+>   - **`GRH3` (Priority C / Track 2 — 5-Module Unconditional Closure, ALL `< 900` lines, `31/31` clean axioms):**
+>     - [GeneralComplexCharAbsorber.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/GeneralComplexCharAbsorber.lean) (`888` lines, `4/4` clean axioms: general complex primitive theta FE, $\|\varepsilon_\chi\|=1$, Mellin bridge, unit-disk analyticity, **full multi-character GRH $\iff$ all-primitive unit-disk non-vanishing**).
+>     - [RealThetaKernelAndAntiderivFTC.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/RealThetaKernelAndAntiderivFTC.lean) (`694` lines, `8/8` clean axioms: `IsRealCharLift`, `realParityTheta`, `oddThetaAntideriv` termwise FTC, primitive real lifts, `#123` discharge wrapper).
+>     - [SiegelCrossoverPositivityEngine.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/SiegelCrossoverPositivityEngine.lean) (`694` lines, `6/6` clean axioms: Tier-A dominance, $m=2$ negative-box & gap certifiers, **universal $A$-elimination crossover box positivity engine**, **one-way Gate 4 Korial-3 weld** to `#119` & `#123`).
+>     - [CertifiedSiegelFixedPointEngine.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/CertifiedSiegelFixedPointEngine.lean) (`729` lines, `11/11` clean axioms: `10^5` fixed-point binary-squaring engine, Taylor `exp` bracket, list certifiers, pure-algebraic Legendre evaluators, `CertifiedNoSiegelZero`).
+>     - [CertifiedNoSiegelZeroDiscriminants.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/CertifiedNoSiegelZeroDiscriminants.lean) (`585` lines, `2/2` master theorems clean: **10 fundamental discriminants unconditionally certified Siegel-zero-free** — 7 Tier-A `d = -3, -4, -7, -8, -11, +5, +8` + 3 Tier-B Heegner inert champions `d = -19, -43, -67` with formal `RH-GUARD-10` witnesses $\Theta_\chi(1) < 0$!).
+>   - `lake build RiemannHypothesisResearch --wfail` → **PASS (`7,724` jobs, `0` errors, `0` warnings, `0` forbidden tokens, `48/48` clean axioms)**.
+> - **All 4 Pre-Flight Python Probes Complete:** `probe_grh1`–`probe_grh4` (`RH-GUARD-08`–`RH-GUARD-10` + `Probe GRH-3` regulator-zero falsification on `resonantPhase` + `Probe GRH-4` Siegel crossover landscape). On resume for `GRH2`, add `Probe GRH-3b` testing Jesse's `6! = 720` bisection (~66% noise cancellation) on regulated Laguerre channels!
 
 ---
 
@@ -173,41 +185,36 @@ flowchart LR
 
 All four tracks live strictly inside opt-in `RiemannHypothesis/Research/` (`[[lean_lib]] RiemannHypothesisResearch`), obey `< 900` lines soft / `< 1,200` hard cap per module, and pair every Lean milestone with a pre-flight Python falsification probe.
 
-### Track 1 (`GRH2`) — Astra Unit-Circle Li–Laguerre Growth Route
+### Track 1 (`GRH2`) — Astra Unit-Circle Li–Laguerre Growth Route *(QUEUED FOR RESUME — PRIORITY A)*
 - **Target Module:** `RiemannHypothesis/Research/UnitCircleLiGrowthCriterion.lean` (`< 900` lines)
-- **Pre-Flight Probe (`Probe GRH-3`):** `Python/grh_stage10_research/probe_grh3_resonant_li_and_burau_grouping.py`
-  - Verify `resonantPhase` ($p = 2, 3$) regulated Li–Laguerre coefficients match `#122` absorber for `n = 1..16` with ZERO `(-3)^n` regulator blow-up (`RH-GUARD-08`).
-  - Test whether `#121` Lighthouse quadrupole block grouping or `#119` 4-beat `GaussInt` Burau supercycle grouping cancels the signed Laguerre sum variance beyond naive prime-power truncation.
+- **Pre-Flight Probes (`Probe GRH-3` DONE; `Probe GRH-3b` QUEUED ON RESUME):**
+  - `Probe GRH-3` ([probe_grh3_resonant_li_and_burau_grouping.py](file:///home/nothideokuze/NewMagik/Python/grh_stage10_research/probe_grh3_resonant_li_and_burau_grouping.py) → [JSON](file:///home/nothideokuze/NewMagik/Python/grh_stage10_research/probe_grh3_resonant_li_and_burau_grouping.json)): **Falsification receipt:** `resonantPhase` $(p^{1-s}-1)\zeta(s)$ eliminates the real-axis $u = -\delta/(1-\delta)$ zero, **but** creates vertical complex regulator zeros at $s = 1 + 2\pi i k/\log p$ (`|u_1| = 0.996974` at `p = 2, δ = 0.25`, `0.99397` at `δ = 0`), while naive 4-prime blocks only reduce $L^1$ norm to `0.857–0.999`.
+  - **`Probe GRH-3b` (Queued on Resume — Jesse's `6! = 720` Bisection Tip):** Test a simple bisection at `6! = 720` (~66% noise cancellation) on the regulated FTDM prime-power Laguerre channels (`L_{n-1}^{(1)}(k\log p)`) for $\zeta$ and primitive $\chi_{-4}, \chi_{-7}$ before formalizing `GRH2.4`.
 - **Unconditional Lean Deliverables (`GRH2.1`–`GRH2.4`):**
-  1. **`GRH2.1` (`xiUnitDiskH_and_charUnitDiskH_analyticOn_unitDisk`):** Lift `#122`'s `completedAbsorbers_entire` through $u \mapsto -u/(1-u)^2$ to prove analyticity of `xiUnitDiskH` and `charUnitDiskH` on the open unit disk `Metric.ball 0 1`, plus non-vanishing at $u = 0$.
-  2. **`GRH2.2` (`unitDisk_nonzero_iff_li_limsup_le_one` — Astra Step 2):** For any analytic $H$ on `Metric.ball 0 1` with $H(0) \neq 0$ and logarithmic derivative $H'(u)/H(u) = \sum_{n\ge 1} \lambda_n u^{n-1}$:
+  1. **`GRH2.1` (`xiUnitDiskH_analyticOn_unitDisk`):** Lift `#122`'s `completedAbsorbers_entire` through $u \mapsto -u/(1-u)^2$ to prove analyticity of `xiUnitDiskH` on `Metric.ball 0 1` + $H(0) = 1/2 \neq 0$ (general complex `generalCharUnitDiskH` analyticity is ALREADY proved in `GRH3a.3`!).
+  2. **`GRH2.2` (`unitDisk_nonzero_iff_li_limsup_le_one` — Astra Step 2):** Using Mathlib's `FormalMultilinearSeries.radius_inv_eq_limsup` (`RadiusLiminf.lean`) + `Complex.hasSum_taylorSeries_on_ball`, prove for any analytic $H$ on `Metric.ball 0 1` with $H(0) \neq 0$ and $H'(u)/H(u) = \sum_{n\ge 1} \lambda_n u^{n-1}$:
      $$(\forall u,\ \|u\| < 1 \implies H(u) \neq 0) \iff \limsup_{n\to\infty} \|\lambda_n\|^{1/n} \le 1,$$
-     instantiated directly to `RiemannHypothesisTarget` (via `GRH1.2`) and primitive real `GRH(χ)` (via `GRH1.3`).
-  3. **`GRH2.3` (`resonantPhase_regulated_zeta_zero_free_disk`):** Prove that for prime $p \ge 2$ and $\delta > 0$, $(p^{1 - (\delta + 1/(1-u))} - 1)\zeta(\delta + 1/(1-u))$ removes the $s = 1$ pole cleanly without creating any interior-disk zero (`RH-GUARD-08` cure).
-  4. **`GRH2.4` (`regulated_ftdm_laguerre_channel_aggregation`):** Sum `GRH1.6` over all prime powers $p^k$ via Fubini / absolute summability on $\operatorname{Re}(s) > 1$ (fixed $\delta > 0$, small disk $\|u\| < \frac{\delta}{1+\delta}$), isolating the exact finite FTDM channel sum + explicit tail remainder.
+     instantiated directly to `RiemannHypothesisTarget` (`GRH1.2`) and **full multi-character `GeneralizedRiemannHypothesisTarget`** (`GRH3a.4`!).
+  3. **`GRH2.3` (`resonantPhase_zero_locus_and_primitive_zeroFree_disk`):** Formalize the exact `RH-GUARD-08` + `Probe GRH-3` zero-locus theorem for $(p^{1-s} - 1)\zeta(s)$ vs. pole-free primitive characters $\chi \neq \chi_0$.
+  4. **`GRH2.4` (`regulated_ftdm_laguerre_channel_aggregation`):** Sum `GRH1.6` over all prime powers $p^k$ via Fubini / absolute summability on $\|u\| < \frac{\delta}{1+\delta}$, isolating the finite FTDM channel sum, explicit tail remainder, and any `6! = 720` bisection identity confirmed by `Probe GRH-3b`.
 - **Irreducible Open Wall:** Controlling $\limsup_{n\to\infty} |\lambda_n|^{1/n} \le 1$ as $\delta \downarrow 0$ requires proving genuine cancellation across the signed Laguerre sum $\sum_{p^k} \chi(p^k) \frac{\log p}{p^{k(1+\delta)}} L_{n-1}^{(1)}(k\log p)$ below Fejér's $O(n^{1/2})$ amplitude envelope — equivalent to RH/GRH.
 
-### Track 2 (`GRH3`) — Real-Line Siegel-Zero Crossover Attack & General Complex Character Absorber *(Highest Cross-Conjecture Leverage)*
-- **Target Module:** `RiemannHypothesis/Research/SiegelCrossoverAndComplexCharAbsorber.lean` (`< 900` lines)
-- **Pre-Flight Probe (`Probe GRH-4`):** `Python/grh_stage10_research/probe_grh4_siegel_crossover_landscape.py`
-  - Map optimal split point $t_0(D)$, inert-valley negative mass $I_-(D)$, and $n=1$ positive tail surplus $I_+(D)$ across all fundamental discriminants $D \le 50,000$ (including extreme inert champions `D = 163, 419, 10343, ...`), measuring the exact margin $I_+(D) / |I_-(D)|$ and identifying where classical Siegel–Tatuzawa barriers emerge.
-- **Unconditional Lean Deliverables (`GRH3.1`–`GRH3.4`):**
-  1. **`GRH3.1` (`general_primitive_completedCharAbsorber_bridge` — HideoKuze Step 4):** Generalize `#123`'s even/odd `completedCharAbsorber` bridge from self-inverse real characters (`χ⁻¹ = χ`, `χ.rootNumber = 1`) to **arbitrary primitive Dirichlet characters** $\chi \pmod N$ (`‖χ.rootNumber‖ = 1`, $\chi^{-1} = \bar\chi$), extending `GRH1.3` to the full `GeneralizedRiemannHypothesisTarget`!
-  2. **`GRH3.2` (`completedCharAbsorber_crossover_split_sufficiency` — `RH-GUARD-10` Compliant):** Split $\int_1^\infty = \int_1^{t_0} + \int_{t_0}^\infty$ and prove an unconditional lower bound on the tail integral from the $n = 1$ leading term $+2 e^{-\pi t/D}$ minus the geometric tail $\sum_{n\ge 2}$, reducing `NoSiegelZeroPositivityContract` on any explicit $D$ to a finite-window inequality on $[1, t_0]$.
-  3. **`GRH3.3` (`certified_unconditional_noSiegelZero_fundamental_discriminants`):** Certify `NoSiegelZeroPositivityContract` (hence $L(\sigma, \chi_{-D}) \neq 0$ for ALL $\sigma \in (1/2, 1)$ unconditionally in Lean!) for:
-     - **Tier A (Direct Pointwise Positive):** $D \in \{4, 7, 11\}$ where $\Theta_{\chi_{-D}}(t) > 0$ for all $t \ge 1$;
-     - **Tier B (Crossover-Split Inert Champions):** $D \in \{19, 43, 67, 163\}$ where $\Theta_{\chi_{-D}}(1) < 0$ yet `GRH3.2` certifies global positivity on $A \in (0, 1/4)$!
-  4. **`GRH3.4` (`gate4_inert_champion_to_siegelZeroParityInterface_weld`):** One-way formal weld in `RiemannHypothesisResearch` coupling Twin Primes Gate 4 (`R10`/`R11b`/`R13b`) inert-champion conservation to `#119`'s `splitPrimeCountUpTo` and `#123`'s `SiegelZeroParityInterface`.
-- **Irreducible Open Wall:** Eliminating Landau–Siegel zeros *uniformly* across all fundamental discriminants $D \to \infty$ (effective Siegel bound) is a famous open problem; however, certifying infinite structured subfamilies (e.g., bounded small-prime inert runs) and explicit inert-champion certificates delivers immediately usable unconditional theorems.
+### Track 2 (`GRH3`) — Real-Line Siegel-Zero Crossover Attack & General Complex Character Absorber *(100% COMPLETE & VERIFIED — 5 Modules, ALL `< 900` Lines)*
+- **Verified Modules (`3,590` lines total, `31/31` clean axioms):**
+  1. **`GRH3a`** [GeneralComplexCharAbsorber.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/GeneralComplexCharAbsorber.lean) (`888` lines, `4/4` clean axioms): General complex primitive theta FE, $\|\varepsilon_\chi\| = 1$, real Gauss-sum sign criterion, exact Mellin bridge for ALL primitive complex $\chi$, entireness & unit-disk analyticity, and **full multi-character `generalizedRiemannHypothesisTarget_iff_all_primitive_unitDisk_nonzero`**.
+  2. **`GRH3b1`** [RealThetaKernelAndAntiderivFTC.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/RealThetaKernelAndAntiderivFTC.lean) (`694` lines, `8/8` clean axioms): `IsRealCharLift`, `realParityTheta`, `oddThetaAntideriv` exact termwise FTC, geometric tail bounds, primitive real lifts (`oddPrimeQuadCharC`, `char4C`, `char8EvenC`, `char8OddC`), `#123` discharge wrapper.
+  3. **`GRH3b2`** [SiegelCrossoverPositivityEngine.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/SiegelCrossoverPositivityEngine.lean) (`694` lines, `6/6` clean axioms): Tier-A monotone dominance, $m=2$ scaled negative-box sign engine, gap lower bound, **universal $A$-elimination crossover box engine** (`RH-GUARD-10` compliant), and **one-way Gate 4 Korial-3 / inert-champion weld** (`gate4_korial3_inert_champion_to_siegelZeroParityInterface_weld`).
+  4. **`GRH3c1`** [CertifiedSiegelFixedPointEngine.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/CertifiedSiegelFixedPointEngine.lean) (`729` lines, `11/11` clean axioms): `10^5` fixed-point binary-squaring arithmetic, degree-5 Taylor `exp` bracket, list certifiers, pure-algebraic Legendre evaluators, `CertifiedNoSiegelZero`.
+  5. **`GRH3c2`** [CertifiedNoSiegelZeroDiscriminants.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/CertifiedNoSiegelZeroDiscriminants.lean) (`585` lines, `2/2` master theorems clean): **10 fundamental discriminants unconditionally certified Siegel-zero-free** — **7 Tier-A** (`d = -3, -4, -7, -8, -11, +5, +8`) + **3 Tier-B Heegner inert champions** (`d = -19, -43, -67`) with formal `RH-GUARD-10` witnesses $\Theta_\chi(1) < 0$! *(Note: `d = -163` has only `8.4%` tail/valley margin and failed `P = 10^5` certification; deferred cleanly to optional `GRH3d` with `P = 10^6` / `m = 3` scaling.)*
+- **Pre-Flight Probe (`Probe GRH-4` DONE):** [probe_grh4_siegel_crossover_landscape.py](file:///home/nothideokuze/NewMagik/Python/grh_stage10_research/probe_grh4_siegel_crossover_landscape.py) → [JSON](file:///home/nothideokuze/NewMagik/Python/grh_stage10_research/probe_grh4_siegel_crossover_landscape.json).
+- **Irreducible Open Wall:** Eliminating Landau–Siegel zeros *uniformly* across all fundamental discriminants $D \to \infty$ (effective Siegel bound) remains open; the engine is ready to certify additional explicit discriminants cleanly on demand.
 
-### Track 3 (`GRH4`) — Pólya–Jensen Moments & Unconditional All-$n$ Degree-2 Turán Hyperbolicity *(Guaranteed Unconditional Win)*
-- **Target Module:** `RiemannHypothesis/Research/PolyaJensenMomentsAndTuranBridge.lean` (`< 900` lines)
-- **Why Prioritize Track 3 Early:** Unlike open RH/Siegel walls, **Csordas–Norfolk–Varga (1986)** proved unconditionally that $\gamma_n(\xi)\,\gamma_{n+2}(\xi) \le \gamma_{n+1}(\xi)^2$ for **ALL $n \ge 0$** (every degree-2 Jensen polynomial of Riemann $\xi$ is hyperbolic!). Formalizing this directly on `#122`'s `completedXiAbsorber` and wiring it into `#123`'s `jensenPoly_deg2_hyperbolic_iff_turan` is a **100% achievable unconditional milestone** with zero conjectures.
-- **Unconditional Lean Deliverables (`GRH4.1`–`GRH4.4`):**
-  1. **`GRH4.1` (`xiPolyaJensenGamma_def_and_strict_pos`):** Define the exact Taylor / Pólya–Jensen sequence `xiPolyaJensenGamma (n : ℕ) : ℝ` directly from `#122`'s `completedXiAbsorber (1/4 - z^2)` via the even moments of Pólya's kernel $\Phi(u) = \sum_{m=1}^\infty (2\pi^2 m^4 e^{9u} - 3\pi m^2 e^{5u}) e^{-\pi m^2 e^{4u}}$, proving $0 < \gamma_n(\xi)$ for all $n$.
-  2. **`GRH4.2` (`xiRawMoments_logConvex` — `RH-GUARD-09` Receipt):** Prove unconditional log-convexity $M_{n+1}^2 \le M_n M_{n+2}$ via Cauchy–Schwarz on `MeasureTheory.integral`, cleanly recording why Turán requires the upper ratio bound $M_n M_{n+2}/M_{n+1}^2 \le (2n+3)/(2n+1)$.
-  3. **`GRH4.3` (`logConcave_kernel_implies_jensen_deg2_hyperbolic`):** Prove the general real-analysis theorem that any smooth positive log-concave even kernel $\Phi$ ($\Phi''\Phi \le (\Phi')^2$) produces moments satisfying $\gamma_n \gamma_{n+2} \le \gamma_{n+1}^2$ for all $n$, discharging `#123`'s `jensenPoly_deg2_hyperbolic_iff_turan`.
-  4. **`GRH4.4` (`polyaKernel_logConcave_and_xi_all_n_deg2_hyperbolic`):** Prove $\Phi$ is strictly log-concave on $(0, \infty)$ (Csordas–Norfolk–Varga 1986) → **unconditional Lean theorem: `∀ n : ℕ, IsHyperbolicRealPoly (jensenPoly xiPolyaJensenGamma 2 n)`**!
+### Track 3 (`GRH4`) — Pólya–Jensen Moments & Unconditional All-$n$ Degree-2 Turán Hyperbolicity *(100% COMPLETE & VERIFIED — 4 Modules, ALL `< 900` Lines)*
+- **Verified Modules (`2,700` lines total, `10/10` clean axioms):**
+  1. [PolyaKernelAndXiMomentsBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/PolyaKernelAndXiMomentsBridge.lean) (`887` lines, `3/3` clean axioms): `xiPolyaJensenGamma`, Pólya kernel $\Phi_*$, evenness, positivity, exact `#122` moment bridge.
+  2. [PolyaChebyshevMomentEngine.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/PolyaChebyshevMomentEngine.lean) (`312` lines, `2/2` clean axioms): `RH-GUARD-09` raw-moment log-convexity + radial log-slope monotonicity $\implies$ all-$n$ degree-2 Turán & `#123` hyperbolicity.
+  3. [PolyaLogDeriv4Decomposition.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/PolyaLogDeriv4Decomposition.lean) (`605` lines, `3/3` clean axioms): Exact $C^4$ decomposition $L'''' = L_1'''' + (\log(1+R))''''$ on $u > -1/10$.
+  4. [CsordasNorfolkVargaTuranTheorem.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/CsordasNorfolkVargaTuranTheorem.lean) (`896` lines, `2/2` clean axioms): Unconditional $L''''(u) \le 0$ for all $u \ge 0$ $\implies$ **`∀ n : ℕ, IsHyperbolicRealPoly (jensenPoly xiPolyaJensenGamma 2 n)`**!
 - **Irreducible Open Wall:** Higher degrees $d \ge 3$ for small shifts $n$ (Griffin–Ono–Rolen–Zagier 2019 holds asymptotically for $n \ge N(d)$ per fixed $d$, leaving all-$(d, n)$ hyperbolicity equivalent to RH).
 
 ### Track 4 (`GRH5`) — Long-Horizon Guinand–Weil Explicit Formula & Burau/FTDM Spectral Operators
@@ -225,37 +232,37 @@ All four tracks live strictly inside opt-in `RiemannHypothesis/Research/` (`[[le
 
 ```mermaid
 flowchart TD
-    S085["#085 ComplexReciprocalRules.lean (Quarantined Leaf, 271 lines, PASS)"]
+    S085["#085 ComplexReciprocalRules.lean (271 lines, PASS)"]
     S119["#119 SingleSourceFlickerAndGaussBurau.lean (Discrete N/Z, 886 lines, PASS)"]
     S120_123["#120-#123 ComplexBridge (Quarantined Opt-In, 2,844 lines, PASS)"]
+    TP_G4["TwinPrimes Gate 4 (R13b Gate4CharacterFTDMOriginWeld, PASS)"]
 
-    GRH1["GRH1 UnitCircleLiLaguerreAndFlickerBridge.lean (655 lines, 7 thms, PASS)"]
-    GRH2["GRH2 UnitCircleLiGrowthCriterion.lean (Track 1: Astra Step 2 + Resonant Laguerre)"]
-    GRH3["GRH3 SiegelCrossoverAndComplexCharAbsorber.lean (Track 2: Complex chi + Crossover D=4..163)"]
-    GRH4["GRH4 PolyaJensenMomentsAndTuranBridge.lean (Track 3: Unconditional All-n Deg-2 Turan)"]
-    GRH5["GRH5 GuinandWeilExplicitFormulaBridge.lean (Track 4: Smoothed Explicit Formula -> TrueWeil)"]
+    GRH1["GRH1 UnitCircleLiLaguerreAndFlickerBridge (655 lines, PASS)"]
+    GRH4["GRH4 Polya-Jensen & Csordas-Norfolk-Varga (4 modules, 2,700 lines, PASS)"]
+    GRH3["GRH3 Complex Absorber + Crossover + 10 Certs + Gate 4 Weld (5 modules, 3,590 lines, PASS)"]
+    GRH2["GRH2 UnitCircleLiGrowthCriterion (QUEUED ON RESUME: Astra Step 2 + 6! Bisection)"]
+    GRH5["GRH5 GuinandWeilExplicitFormulaBridge (Long Horizon)"]
 
     S085 --> GRH1
     S119 --> S120_123
     S120_123 --> GRH1
-    GRH1 --> GRH2
-    GRH1 --> GRH3
     S120_123 --> GRH4
-    GRH1 --> GRH5
+    GRH1 --> GRH3
+    TP_G4 --> GRH3
+    GRH1 --> GRH2
+    GRH3 --> GRH2
     GRH2 --> GRH5
 ```
 
-### 5.2 Recommended Execution Order ("Slow Is Smooth, Smooth Is Fast")
+### 5.2 Execution Status & Resume Order (Jesse's Priority: B → C → A)
 
-1. **Sprint 1 — Pre-Flight Probes (`Probe GRH-3` & `Probe GRH-4`) + `GRH2` (`Track 1`):**
-   - Run `Probe GRH-3` (`resonantPhase` Li–Laguerre + Lighthouse/Burau grouping check) and `Probe GRH-4` (Siegel crossover $t_0(D)$ landscape across $D \le 50,000$).
-   - Formalize & verify **`GRH2`** (`UnitCircleLiGrowthCriterion.lean`) under `lake build RiemannHypothesisResearch --wfail` (closing Astra Steps 1–4 completely in Lean).
-2. **Sprint 2 — `GRH4` (`Track 3`: Unconditional Csordas–Norfolk–Varga Degree-2 Turán):**
-   - Formalize `xiPolyaJensenGamma`, raw-moment log-convexity (`RH-GUARD-09`), and unconditional all-$n$ degree-2 Jensen hyperbolicity wired straight into `#123`. Highest ratio of genuine unconditional theorem value per line of Lean!
-3. **Sprint 3 — `GRH3` (`Track 2`: Complex Primitive Absorber + Certified No-Siegel-Zero Family + Gate 4 Weld):**
-   - Generalize `#123`'s absorber to arbitrary complex primitive $\chi$, certify $L(\sigma, \chi_{-D}) \neq 0$ on $(1/2, 1)$ for `D = 4, 7, 11, 19, 43, 67, 163`, and weld one-way to Twin Primes Gate 4 (`R13b`).
-4. **Sprint 4 (Long Horizon) — `GRH5` (`Track 4`: Guinand–Weil Explicit Formula):**
-   - Wire smoothed prime-power explicit formula into `TrueWeilExplicitFormulaContract`.
+1. **COMPLETED — Immediate Hardening (`#085` + `GRH1`):** `PASS` (`--wfail`, clean axioms).
+2. **COMPLETED — Priority B (`GRH4`, Track 3: Unconditional Csordas–Norfolk–Varga Degree-2 Turán):** `4` modules (`2,700` lines, all `< 900` lines, `10/10` clean axioms) → `PASS`!
+3. **COMPLETED — Priority C (`GRH3`, Track 2: Complex Primitive Absorber + Universal Crossover Engine + 10 Certified Discriminants + Gate 4 Weld):** `5` modules (`3,590` lines, all `< 900` lines, `31/31` clean axioms) → `PASS`!
+4. **QUEUED ON RESUME — Priority A (`GRH2`, Track 1: Unit-Circle Li Growth Criterion + `6! = 720` Bisection Probe):**
+   - Run `Probe GRH-3b` testing Jesse's `6! = 720` bisection (~66% noise cancellation) on regulated Laguerre FTDM channels.
+   - Formalize & verify **`GRH2`** (`UnitCircleLiGrowthCriterion.lean`) under `lake build RiemannHypothesisResearch --wfail`.
+5. **Long Horizon — `GRH5` (Track 4: Guinand–Weil Explicit Formula) & Optional `GRH3d` (`d = -163` / even discriminants).**
 
 ### 5.3 Mandatory Per-Module Verification Gate & Multi-Agent Scope Boundaries
 
