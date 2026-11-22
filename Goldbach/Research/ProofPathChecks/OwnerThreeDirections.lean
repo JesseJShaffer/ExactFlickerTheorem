@@ -24,19 +24,26 @@ private theorem ownerAt {A F a : ℕ} (hA : 0 < A) (ha : 2 ≤ F - a) :
     (oldUpper A F a).lpfDivisor = (F - a).minFac ∧
     (oldUpper A F a).lpfCofactor = (F - a) / (F - a).minFac := by
   obtain ⟨h, k, _⟩ := Topologies.Domains.PvenDomains.c03_unitYV4_eq_minFac_and_unitZV4_eq_div ha
-  simp only [oldUpper, readPair, pairedRead_at hA (by omega : a ≤ F)]
+  have haF : a ≤ F := Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.zero_lt_two ha))
+  simp only [oldUpper, readPair, pairedRead_at hA haF]
   exact ⟨h, k⟩
 
 private theorem centerOwner (t : ℕ) : (6 * t + 3).minFac = 3 := by
-  have hd : 3 ∣ 6 * t + 3 := ⟨2 * t + 1, by omega⟩
-  have hUpper := Nat.minFac_le_of_dvd (by decide : 2 ≤ 3) hd
-  have hLower := (Nat.minFac_prime (by omega : 6 * t + 3 ≠ 1)).two_le
+  have hd : 3 ∣ 6 * t + 3 := ⟨2 * t + 1, by ring⟩
+  have hUpper := Nat.minFac_le_of_dvd (Nat.le_succ 2) hd
+  have hLower := (Nat.minFac_prime (show 6 * t + 3 ≠ 1 by linarith)).two_le
   have hne : (6 * t + 3).minFac ≠ 2 := by
     intro he
     have hh := Nat.minFac_dvd (6 * t + 3)
     rw [he] at hh
-    omega
-  omega
+    obtain ⟨k, hk⟩ := hh
+    have hmod := congrArg (· % 2) hk
+    simp only [Nat.mul_mod_right] at hmod
+    have hodd : (6 * t + 3) % 2 = 1 := by
+      rw [show 6 * t + 3 = 2 * (3 * t + 1) + 1 by ring, Nat.mul_add_mod]
+    rw [hodd] at hmod
+    exact Nat.one_ne_zero hmod
+  exact le_antisymm hUpper (Nat.lt_of_le_of_ne hLower hne.symm)
 
 private theorem prime_mod_three_ne_zero {n : ℕ} (hp : n.Prime) (hn : n ≠ 3) : n % 3 ≠ 0 := by
   intro h
@@ -57,39 +64,81 @@ theorem signed_owner3_rows {A M a : ℕ} (hA : 0 < A) (hM : 6 ≤ M)
   dsimp only
   obtain ⟨_, hdiag, hthree⟩ := hres
   obtain ⟨⟨hlo, hhi⟩, hp, hq⟩ := (mem_frameWinners hA).mp ha
+  have hhiM : a ≤ M := by
+    have : (2 * M) / 2 = M := Nat.mul_div_right M Nat.zero_lt_two
+    rwa [this] at hhi
   have haM : a ≠ M := fun h => hdiag (h ▸ hp)
+  have ha_lt_M : a < M := Nat.lt_of_le_of_ne hhiM haM
   have ha3 : a ≠ 3 := fun h => hthree (h ▸ hq)
-  have hu := prime_mod_three_ne_zero hq (by omega)
+  have hu_ge : 7 ≤ 2 * M - a := by lia
+  have hu_ne3 : 2 * M - a ≠ 3 := by lia
+  have hu_ne2 : 2 * M - a ≠ 2 := by lia
+  have hu := prime_mod_three_ne_zero hq hu_ne3
   have hl := prime_mod_three_ne_zero hp ha3
-  have hodd := hq.eq_two_or_odd.resolve_left (by omega : 2 * M - a ≠ 2)
+  have hodd := hq.eq_two_or_odd.resolve_left hu_ne2
   let t := (2 * M - a) / 6
-  have hcase : 2 * M - a = 6 * t + 5 ∨ 2 * M - a = 6 * t + 1 := by dsimp [t]; omega
+  have hdiv6 : 6 * t + (2 * M - a) % 6 = 2 * M - a := Nat.div_add_mod (2 * M - a) 6
+  have hlt6 : (2 * M - a) % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  have hu_mod2 : (2 * M - a) % 2 = 1 := hodd
+  have hu_m6_m2 : ((2 * M - a) % 6) % 2 = 1 := by
+    rw [← Nat.mod_mod_of_dvd (2 * M - a) (⟨3, rfl⟩ : 2 ∣ 6)] at hu_mod2
+    exact hu_mod2
+  have hu_m6_m3 : ((2 * M - a) % 6) % 3 ≠ 0 := by
+    rw [← Nat.mod_mod_of_dvd (2 * M - a) (⟨2, rfl⟩ : 3 ∣ 6)] at hu
+    exact hu
+  have hm6_15 : (2 * M - a) % 6 = 5 ∨ (2 * M - a) % 6 = 1 := by
+    generalize hr : (2 * M - a) % 6 = r at hlt6 hu_m6_m2 hu_m6_m3
+    interval_cases r <;> simp_all
+  have hcase : 2 * M - a = 6 * t + 5 ∨ 2 * M - a = 6 * t + 1 := by
+    rcases hm6_15 with h5 | h1
+    · exact Or.inl (by linarith)
+    · exact Or.inr (by linarith)
+  have ht_pos : 1 ≤ t := by
+    rcases hcase with h5 | h1 <;> linarith
   have hc : ¬ (6 * t + 3).Prime := by
     intro hh
-    have hd : 3 ∣ 6 * t + 3 := ⟨2 * t + 1, by omega⟩
+    have hd : 3 ∣ 6 * t + 3 := ⟨2 * t + 1, by ring⟩
     have he := (Nat.prime_dvd_prime_iff_eq Nat.prime_three hh).mp hd
-    omega
+    linarith
   have hsum : (a % 3 + (2 * M - a) % 3) % 3 = (2 * M) % 3 := by
-    rw [← Nat.add_mod, show a + (2 * M - a) = 2 * M by omega]
+    rw [← Nat.add_mod, show a + (2 * M - a) = 2 * M by lia]
+  have ha_mod3 : a % 3 = 1 ∨ a % 3 = 2 := by
+    have hlt3 : a % 3 < 3 := Nat.mod_lt a (by norm_num)
+    generalize hr : a % 3 = r at hlt3 hl
+    interval_cases r <;> simp_all
+  have hu_mod3_of_5 : 2 * M - a = 6 * t + 5 → (2 * M - a) % 3 = 2 := fun h => by
+    rw [h, show 6 * t + 5 = 3 * (2 * t + 1) + 2 by ring, Nat.mul_add_mod]
+  have hu_mod3_of_1 : 2 * M - a = 6 * t + 1 → (2 * M - a) % 3 = 1 := fun h => by
+    rw [h, show 6 * t + 1 = 3 * (2 * t) + 1 by ring, Nat.mul_add_mod]
   refine ⟨?_, ?_, ?_⟩
   · rcases hcase with h | h
-    · have hs : 2 * M - 2 - a = 6 * t + 3 := by omega
+    · have hs : 2 * M - 2 - a = 6 * t + 3 := by lia
       have hr := (mem_released (E := 2 * M - 2) hA).mpr
-        ⟨⟨hlo, by omega⟩, hp, hs ▸ hc, (show 2 * M - 2 - a + 2 = 2 * M - a by omega).symm ▸ hq⟩
-      obtain ⟨hd, hk⟩ := ownerAt (A := A) (F := 2 * M - 2) (a := a) hA (by omega)
+        ⟨⟨hlo, by lia⟩, hp, hs ▸ hc, (show 2 * M - 2 - a + 2 = 2 * M - a by lia).symm ▸ hq⟩
+      obtain ⟨hd, hk⟩ := ownerAt (A := A) (F := 2 * M - 2) (a := a) hA (by lia)
       rw [hs, centerOwner] at hd hk
-      exact Or.inl ⟨h, hr, hd, by simpa only [show (6 * t + 3) / 3 = 2 * t + 1 by omega] using hk⟩
-    · have hs : 2 * M + 2 - a = 6 * t + 3 := by omega
+      have hdiv3 : (6 * t + 3) / 3 = 2 * t + 1 := by
+        rw [show 6 * t + 3 = 3 * (2 * t + 1) by ring, Nat.mul_div_right _ (by norm_num)]
+      exact Or.inl ⟨h, hr, hd, by simpa only [hdiv3] using hk⟩
+    · have hs : 2 * M + 2 - a = 6 * t + 3 := by lia
       have hn : a ∉ frameWinners A (2 * M + 2) := fun hx => hc (hs ▸ ((mem_frameWinners hA).mp hx).2.2)
-      obtain ⟨hd, hk⟩ := ownerAt (A := A) (F := 2 * M + 2) (a := a) hA (by omega)
+      obtain ⟨hd, hk⟩ := ownerAt (A := A) (F := 2 * M + 2) (a := a) hA (by lia)
       rw [hs, centerOwner] at hd hk
-      exact Or.inr ⟨h, hn, hd, by simpa only [show (6 * t + 3) / 3 = 2 * t + 1 by omega] using hk⟩
+      have hdiv3 : (6 * t + 3) / 3 = 2 * t + 1 := by
+        rw [show 6 * t + 3 = 3 * (2 * t + 1) by ring, Nat.mul_div_right _ (by norm_num)]
+      exact Or.inr ⟨h, hn, hd, by simpa only [hdiv3] using hk⟩
   · intro he
-    change 2 * M - a = 6 * t + 5
-    omega
+    rcases hcase with h5 | h1
+    · exact h5
+    · have hu1 := hu_mod3_of_1 h1
+      rw [hu1, he] at hsum
+      rcases ha_mod3 with ha | ha <;> rw [ha] at hsum <;> norm_num at hsum
   · intro he
-    change 2 * M - a = 6 * t + 1
-    omega
+    rcases hcase with h5 | h1
+    · have hu2 := hu_mod3_of_5 h5
+      rw [hu2, he] at hsum
+      rcases ha_mod3 with ha | ha <;> rw [ha] at hsum <;> norm_num at hsum
+    · exact h1
 
 /-- Lower addresses released into the target by the preceding owner-3 upper. -/
 def fromBelow (A M : ℕ) : Finset ℕ :=
@@ -112,7 +161,7 @@ theorem residual_signed_owner3_partition {A M : ℕ} (hA : 0 < A) (hM : 6 ≤ M)
     have hr := (Finset.mem_filter.mp ha).1
     have hw : a ∈ frameWinners A (2 * M - 2 + 2) :=
       (Finset.mem_filter.mp (Finset.mem_filter.mp hr).1).1
-    simpa only [show 2 * M - 2 + 2 = 2 * M by omega] using hw
+    simpa only [show 2 * M - 2 + 2 = 2 * M by lia] using hw
   have hnext : fromAbove A M ⊆ frameWinners A (2 * M) := by
     intro a ha
     exact (Finset.mem_sdiff.mp (Finset.mem_filter.mp ha).1).1
@@ -120,21 +169,25 @@ theorem residual_signed_owner3_partition {A M : ℕ} (hA : 0 < A) (hM : 6 ≤ M)
       (a ∈ fromBelow A M ∧ (2 * M) % 3 ≠ 2) ∨ (a ∈ fromAbove A M ∧ (2 * M) % 3 ≠ 1) := by
     obtain ⟨hcases, h1, h2⟩ := signed_owner3_rows hA hM hres ha
     rcases hcases with ⟨hu, hr, ho, _⟩ | ⟨hu, hn, ho, _⟩
-    · exact Or.inl ⟨Finset.mem_filter.mpr ⟨hr, ho⟩, fun he => by have := h2 he; omega⟩
+    · exact Or.inl ⟨Finset.mem_filter.mpr ⟨hr, ho⟩, fun he => by have := h2 he; lia⟩
     · exact Or.inr ⟨Finset.mem_filter.mpr ⟨Finset.mem_sdiff.mpr ⟨ha, hn⟩, ho⟩,
-        fun he => by have := h1 he; omega⟩
+        fun he => by have := h1 he; lia⟩
   refine ⟨Finset.Subset.antisymm (fun a ha => ?_) (Finset.union_subset hprev hnext), ?_, ?_, ?_⟩
   · exact Finset.mem_union.mpr ((route ha).imp And.left And.left)
   · apply Finset.disjoint_left.mpr
     intro a hb hf
     have ha := ((mem_frameWinners hA).mp (hprev hb)).1.2
-    have hbo := (ownerAt (A := A) (F := 2 * M - 2) (a := a) hA (by omega)).1
-    have hfo := (ownerAt (A := A) (F := 2 * M + 2) (a := a) hA (by omega)).1
+    have hbo := (ownerAt (A := A) (F := 2 * M - 2) (a := a) hA (by lia)).1
+    have hfo := (ownerAt (A := A) (F := 2 * M + 2) (a := a) hA (by lia)).1
     have hb3 := Nat.minFac_dvd (2 * M - 2 - a)
     have hf3 := Nat.minFac_dvd (2 * M + 2 - a)
     rw [← hbo, (Finset.mem_filter.mp hb).2] at hb3
     rw [← hfo, (Finset.mem_filter.mp hf).2] at hf3
-    omega
+    have h4 : 3 ∣ 4 := by
+      have hdiff : (2 * M + 2 - a) - (2 * M - 2 - a) = 4 := by lia
+      rw [← hdiff]
+      exact Nat.dvd_sub hf3 hb3
+    norm_num at h4
   · intro h1
     exact Finset.Subset.antisymm (fun _ ha => ((route ha).resolve_right (fun h => h.2 h1)).1) hprev
   · intro h2
@@ -162,9 +215,9 @@ private theorem signed_prime_rows_le {A M : ℕ} (hA : 0 < A) (hM : 6 ≤ M)
   · intro k hk
     obtain ⟨hmem, hp, hq⟩ := Finset.mem_filter.mp hk
     obtain ⟨h3, hmid, hlo⟩ := hK k hmem
-    have hu : 2 * M - lower k = side.upper k := by dsimp [lower]; omega
+    have hu : 2 * M - lower k = side.upper k := by dsimp [lower]; lia
     have hw : lower k ∈ frameWinners A (2 * M) := (mem_frameWinners hA).mpr
-      ⟨by dsimp [lower]; omega, hp, hu.symm ▸ hq⟩
+      ⟨by dsimp [lower]; lia, hp, hu.symm ▸ hq⟩
     obtain ⟨hr, _, _⟩ := signed_owner3_rows hA hM hres hw
     rw [hu] at hr
     cases side with
@@ -172,16 +225,23 @@ private theorem signed_prime_rows_le {A M : ℕ} (hA : 0 < A) (hM : 6 ≤ M)
       rcases hr with ⟨_, hrel, ho, _⟩ | ⟨he, _, _, _⟩
       · exact Finset.mem_filter.mpr ⟨hrel, ho⟩
       · simp only [Neighbor.upper] at he
-        omega
+        have hmod := congrArg (· % 3) he
+        rw [Nat.mul_add_mod, show 6 * ((3 * k + 2) / 6) + 1 = 3 * (2 * ((3 * k + 2) / 6)) + 1 by ring,
+          Nat.mul_add_mod] at hmod
+        norm_num at hmod
     | above =>
       rcases hr with ⟨he, _, _, _⟩ | ⟨_, hn, ho, _⟩
       · simp only [Neighbor.upper] at he
-        omega
+        have he' : 3 * k = 6 * ((3 * k - 2) / 6) + 7 := by lia
+        have hmod := congrArg (· % 3) he'
+        rw [Nat.mul_mod_right, show 6 * ((3 * k - 2) / 6) + 7 = 3 * (2 * ((3 * k - 2) / 6) + 2) + 1 by ring,
+          Nat.mul_add_mod] at hmod
+        norm_num at hmod
       · exact Finset.mem_filter.mpr ⟨Finset.mem_sdiff.mpr ⟨hw, hn⟩, ho⟩
   · intro k hk l hl heq
     have h₁ := hK k (Finset.mem_filter.mp hk).1
     have h₂ := hK l (Finset.mem_filter.mp hl).1
-    cases side <;> simp only [lower, Neighbor.upper] at h₁ h₂ heq <;> omega
+    cases side <;> simp only [lower, Neighbor.upper] at h₁ h₂ heq <;> lia
 
 private theorem addresses_in_horizon {M H : ℕ} {side : Neighbor} {K : Finset ℕ}
     (hK : ∀ k ∈ K, 3 ≤ k ∧ M < side.upper k ∧ side.upper k + 5 ≤ 2 * M ∧ side.upper k ≤ H) :
@@ -189,7 +249,7 @@ private theorem addresses_in_horizon {M H : ℕ} {side : Neighbor} {K : Finset �
       (2 ≤ side.upper k ∧ side.upper k ≤ H) := by
   intro k hk
   obtain ⟨_, hmid, hlo, hi⟩ := hK k hk
-  omega
+  lia
 
 /-- A square-onset pulse budget for either direction on a selection made before reading the prime flags. -/
 theorem signed_cofactor_floor_le_owner_rows {A M H z : ℕ} (hA : 0 < A) (hM : 6 ≤ M)
@@ -228,9 +288,9 @@ theorem signed_cofactor_weighted_credit {A M H z : ℕ} (hA : 0 < A) (hM : 6 ≤
     have h := hWeight k hk
     by_cases hz : mult k = 0
     · simp only [hz, ite_true, add_zero] at h ⊢
-      omega
+      lia
     · rw [ite_eq_right hz, zero_add]
-      omega
+      lia
   have total := Finset.sum_le_sum site
   simp only [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_one, Finset.sum_boole,
     Nat.cast_id, zero, physical] at total
@@ -254,7 +314,7 @@ theorem signed_cofactor_overlap_credit {A M H z : ℕ} (hA : 0 < A) (hM : 6 ≤ 
     by_cases hc : k ∈ C
     · have := hTwo k hc
       simp only [weight, ite_eq_left hc]
-      omega
+      lia
     · simp [weight, hc]
   have total := signed_cofactor_weighted_credit (z := z) hA hM hres side K weight hK bound
   change V.card + ∑ k ∈ V, weight k ≤ (side.rows A M).card + ∑ k ∈ V, mult k at total

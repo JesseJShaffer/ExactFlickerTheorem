@@ -56,12 +56,38 @@ def threevenTernaryPrime (N : ℕ) : ℕ :=
 theorem threeven_selector {N : ℕ} (hN : 9 ≤ N) (ho : N % 2 = 1) :
     let c := threevenTernaryPrime N
     c ∈ ({3,5,7} : Finset ℕ) ∧ c.Prime ∧ c + 6 ≤ N ∧ (N-c) % 6 = 0 := by
+  have hlt6 := Nat.mod_lt N (by norm_num : 0 < 6)
+  have hm2 : (N % 6) % 2 = 1 := by
+    rw [Nat.mod_mod_of_dvd N (⟨3, rfl⟩ : 2 ∣ 6)]
+    exact ho
+  have h135 : N % 6 = 1 ∨ N % 6 = 3 ∨ N % 6 = 5 := by
+    generalize hr : N % 6 = r at hlt6 hm2
+    interval_cases r <;> simp_all
+  have hdiv := Nat.div_add_mod N 6
   dsimp only [threevenTernaryPrime]
-  split
-  · exact ⟨by simp, Nat.prime_three, by lia, by omega⟩
-  · split
-    · exact ⟨by simp, by norm_num, by omega, by omega⟩
-    · exact ⟨by simp, by norm_num, by omega, by omega⟩
+  rcases h135 with h1 | h3 | h5
+  · have hge13 : 13 ≤ N := by
+      have hq : 2 ≤ N / 6 := by
+        by_contra hlt
+        have : N / 6 ≤ 1 := by lia
+        lia
+      lia
+    simp only [h1, show ¬ (1 = 3) by norm_num, show ¬ (1 = 5) by norm_num, ↓reduceIte]
+    refine ⟨by simp, by norm_num, by lia, ?_⟩
+    have hq : 2 ≤ N / 6 := by lia
+    have heq : N - 7 = 6 * (N / 6 - 1) := by lia
+    rw [heq, Nat.mul_mod_right]
+  · simp only [h3, ↓reduceIte]
+    refine ⟨by simp, Nat.prime_three, by lia, ?_⟩
+    have heq : N - 3 = 6 * (N / 6) := by lia
+    rw [heq, Nat.mul_mod_right]
+  · have hge11 : 11 ≤ N := by
+      have hq : 1 ≤ N / 6 := by lia
+      lia
+    simp only [h5, show ¬ (5 = 3) by norm_num, ↓reduceIte]
+    refine ⟨by simp, by norm_num, by lia, ?_⟩
+    have heq : N - 5 = 6 * (N / 6) := by lia
+    rw [heq, Nat.mul_mod_right]
 
 /-- Prescribing this deterministic router on all N ≥ 9 is equivalent to
 binary coverage on the Threevens. For the converse choose N = E+3. -/
@@ -73,8 +99,11 @@ theorem threeven_router_iff (A B : ℕ) :
     obtain ⟨_, hp, hlo, hm⟩ := threeven_selector hN ho
     exact ⟨hp, by lia, h _ (by lia) hm⟩
   · intro h E hE he
-    have hit := (h (E+3) (by lia) (by omega)).2.2
-    have hs : threevenTernaryPrime (E+3) = 3 := ite_eq_left (by omega)
+    have hEmod6 : (E + 3) % 6 = 3 := by rw [Nat.add_mod, he]; norm_num
+    have hEodd : (E + 3) % 2 = 1 := by
+      rw [← Nat.mod_mod_of_dvd (E + 3) (⟨3, rfl⟩ : 2 ∣ 6), hEmod6]
+    have hit := (h (E+3) (by lia) hEodd).2.2
+    have hs : threevenTernaryPrime (E+3) = 3 := ite_eq_left hEmod6
     simpa only [hs, Nat.add_sub_cancel] using hit
 
 /-- Only the Threevens beyond the checked binary prefix are required. -/
@@ -86,26 +115,101 @@ theorem ternary_from_threeven_tail {A B : ℕ}
   · subst N
     exact ⟨3, by simp, Nat.prime_three, le_rfl,
       (pulsePrimePairs_iff_goldbach ..).mpr ValidGoldbachEvenRules.goldbach_four⟩
-  have nine : 9 ≤ N := by omega
+  have hne8 : N ≠ 8 := by intro h8; rw [h8] at ho; norm_num at ho
+  have nine : 9 ≤ N := by lia
   refine ⟨_, (threeven_selector nine ho).1, (threeven_router_iff A B).mp ?_ N nine ho⟩
   intro E hlo hm
   by_cases high : 13273258 < E
   · exact tail E high hm
-  · exact (pulsePrimePairs_iff_goldbach ..).mpr (goldbach_below_13273260 (by lia) (by lia) (by omega))
+  · have hE2 : E % 2 = 0 := by rw [← Nat.mod_mod_of_dvd E (⟨3, rfl⟩ : 2 ∣ 6), hm]
+    exact (pulsePrimePairs_iff_goldbach ..).mpr (goldbach_below_13273260 (by lia) (by lia) hE2)
 
 /-- A single even mod-12 rail cannot receive the odd residue nine above it
 by subtraction of any prime. -/
 theorem prime_mod_twelve_ne_nine {c : ℕ} (hc : c.Prime) : c % 12 ≠ 9 := by
   intro h
+  have hc3 : c % 3 = 0 := by
+    rw [← Nat.mod_mod_of_dvd c (⟨4, rfl⟩ : 3 ∣ 12), h]
   have he := (Nat.prime_dvd_prime_iff_eq Nat.prime_three hc).mp
-    (Nat.dvd_of_mod_eq_zero (by omega : c % 3 = 0))
-  omega
+    (Nat.dvd_of_mod_eq_zero hc3)
+  rw [← he] at h
+  norm_num at h
+
+private theorem sub_mod12_eq {N c r : ℕ} (hcN : c ≤ N)
+    (hmod : (N % 12 + 12 - c % 12) % 12 = r) : (N - c) % 12 = r := by
+  have hsub := Nat.sub_add_cancel hcN
+  have hsum : ((N - c) % 12 + c % 12) % 12 = N % 12 := by rw [← Nat.add_mod, hsub]
+  have hlt1 := Nat.mod_lt (N - c) (by norm_num : 0 < 12)
+  have hlt2 := Nat.mod_lt N (by norm_num : 0 < 12)
+  have hlt3 := Nat.mod_lt c (by norm_num : 0 < 12)
+  have hr : r < 12 := by rw [← hmod]; exact Nat.mod_lt _ (by norm_num)
+  generalize ha : (N - c) % 12 = a at hlt1 hsum
+  generalize hb : N % 12 = b at hlt2 hsum hmod
+  generalize hd : c % 12 = d at hlt3 hsum hmod
+  have h1 : (a + d) % 12 = b := hsum
+  have h2 : (b + 12 - d) % 12 = r := hmod
+  have hbd : (a + d) % 12 = (r + d) % 12 := by
+    rw [h1, ← h2]
+    have : (b + 12 - d) % 12 + d ≡ b + 12 [MOD 12] := by
+      have hdm := Nat.div_add_mod (b + 12 - d) 12
+      change ((b + 12 - d) % 12 + d) % 12 = (b + 12) % 12
+      rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, Nat.sub_add_cancel (by lia)]
+    simpa [Nat.ModEq, Nat.add_mod_right] using this.symm
+  have hae : a = r := by
+    by_cases had : a + d < 12
+    · by_cases hrd : r + d < 12
+      · rw [Nat.mod_eq_of_lt had, Nat.mod_eq_of_lt hrd] at hbd; lia
+      · rw [Nat.mod_eq_of_lt had, show r + d = 12 + (r + d - 12) by lia,
+          Nat.add_mod_left, Nat.mod_eq_of_lt (by lia)] at hbd; lia
+    · by_cases hrd : r + d < 12
+      · rw [show a + d = 12 + (a + d - 12) by lia, Nat.add_mod_left,
+          Nat.mod_eq_of_lt (by lia), Nat.mod_eq_of_lt hrd] at hbd; lia
+      · rw [show a + d = 12 + (a + d - 12) by lia, Nat.add_mod_left,
+          Nat.mod_eq_of_lt (by lia), show r + d = 12 + (r + d - 12) by lia,
+          Nat.add_mod_left, Nat.mod_eq_of_lt (by lia)] at hbd; lia
+  exact hae
 
 private theorem choose_on_rail {N r : ℕ} (hn : 17 ≤ N) (ho : N%2 = 1)
     (hr : r < 12) (he : r%2 = 0) (good : (N+12-r)%12 ≠ 9) :
     ∃ c ∈ ({3,5,7,11,13} : Finset ℕ), c+4 ≤ N ∧ (N-c)%12 = r := by
-  simp only [Finset.exists_mem_insert, Finset.mem_singleton, exists_eq_left]
-  omega
+  have hltN := Nat.mod_lt N (by norm_num : 0 < 12)
+  have hN2 : (N % 12) % 2 = 1 := by rw [Nat.mod_mod_of_dvd N (⟨6, rfl⟩ : 2 ∣ 12)]; exact ho
+  have hgood' : (N % 12 + 12 - r) % 12 ≠ 9 := by
+    have heq : (N + 12 - r) % 12 = (N % 12 + 12 - r) % 12 := by
+      have hdiv := Nat.div_add_mod N 12
+      rw [show N + 12 - r = 12 * (N / 12) + (N % 12 + 12 - r) by lia, Nat.mul_add_mod]
+    rwa [← heq]
+  set d := (N % 12 + 12 - r) % 12
+  have hd_lt : d < 12 := Nat.mod_lt _ (by norm_num)
+  have hd_odd : d % 2 = 1 := by
+    have : d % 2 = (N % 12 + 12 - r) % 2 := Nat.mod_mod_of_dvd _ (⟨6, rfl⟩ : 2 ∣ 12)
+    rw [this]
+    have h1 : (N % 12 + 12 - r) + r = N % 12 + 12 := Nat.sub_add_cancel (by lia)
+    have h2 : ((N % 12 + 12 - r) % 2 + r % 2) % 2 = (N % 12 + 12) % 2 := by rw [← Nat.add_mod, h1]
+    rw [he, Nat.add_zero, Nat.mod_mod, show (N % 12 + 12) % 2 = (N % 12) % 2 by
+      rw [Nat.add_mod]; norm_num, hN2] at h2
+    exact h2
+  have hd_cases : d = 1 ∨ d = 3 ∨ d = 5 ∨ d = 7 ∨ d = 11 := by
+    have hd9 : d ≠ 9 := hgood'
+    generalize hx : d = x at hd_lt hd_odd hd9
+    interval_cases x <;> simp_all
+  have htarget (c : ℕ) (hc12 : c % 12 = d) : (N % 12 + 12 - c % 12) % 12 = r := by
+    rw [hc12]
+    dsimp only [d]
+    have h1 : (N % 12 + 12 - r) % 12 + r ≡ N % 12 + 12 [MOD 12] := by
+      change ((N % 12 + 12 - r) % 12 + r) % 12 = (N % 12 + 12) % 12
+      rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, Nat.sub_add_cancel (by lia)]
+    have hd_sub : N % 12 + 12 - (N % 12 + 12 - r) % 12 ≡ r [MOD 12] := by
+      apply Nat.ModEq.add_right_cancel' ((N % 12 + 12 - r) % 12)
+      rw [Nat.sub_add_cancel (by lia)]
+      simpa [Nat.ModEq, Nat.add_comm] using h1.symm
+    exact hd_sub.trans (Nat.mod_eq_of_lt hr)
+  rcases hd_cases with h1 | h3 | h5 | h7 | h11
+  · exact ⟨13, by simp, by lia, sub_mod12_eq (by lia) (htarget 13 (by rw [h1]))⟩
+  · exact ⟨3, by simp, by lia, sub_mod12_eq (by lia) (htarget 3 (by rw [h3]))⟩
+  · exact ⟨5, by simp, by lia, sub_mod12_eq (by lia) (htarget 5 (by rw [h5]))⟩
+  · exact ⟨7, by simp, by lia, sub_mod12_eq (by lia) (htarget 7 (by rw [h7]))⟩
+  · exact ⟨11, by simp, by lia, sub_mod12_eq (by lia) (htarget 11 (by rw [h11]))⟩
 
 /-- In fact any two distinct globally covered even rails suffice using
 five fixed primes. The already certified prefix supplies their small inputs. -/
@@ -115,12 +219,32 @@ theorem ternary_from_two_rail_tails {A B r s : ℕ} (hr : r < 12) (hs : s < 12)
     {N : ℕ} (hn : 7 ≤ N) (ho : N%2 = 1) :
     ∃ c ∈ ({3,5,7,11,13} : Finset ℕ), ThirdAt A B N c := by
   by_cases low : N < 17
-  · exact ⟨3, by simp, Nat.prime_three, by lia, (pulsePrimePairs_iff_goldbach ..).mpr
-      (goldbach_below_13273260 (by lia) (by lia) (by omega))⟩
+  · have hN3_even : (N - 3) % 2 = 0 := by
+      have hsub := Nat.sub_add_cancel (by lia : 3 ≤ N)
+      have hm : ((N - 3) % 2 + 3 % 2) % 2 = N % 2 := by rw [← Nat.add_mod, hsub]
+      rw [ho] at hm
+      have hlt := Nat.mod_lt (N - 3) Nat.zero_lt_two
+      generalize hx : (N - 3) % 2 = x at hlt hm
+      interval_cases x <;> simp_all
+    exact ⟨3, by simp, Nat.prime_three, by lia, (pulsePrimePairs_iff_goldbach ..).mpr
+      (goldbach_below_13273260 (by lia) (by lia) hN3_even)⟩
   have choose : ∃ c ∈ ({3,5,7,11,13} : Finset ℕ),
       c+4 ≤ N ∧ ((N-c)%12 = r ∨ (N-c)%12 = s) := by
     by_cases g : (N+12-r)%12 = 9
-    · obtain ⟨c, hc, hlo, h⟩ := choose_on_rail (by lia) ho hs hse (by omega)
+    · have g2 : (N + 12 - s) % 12 ≠ 9 := by
+        intro hs9
+        have hEq : (N + 12 - r) % 12 = (N + 12 - s) % 12 := g.trans hs9.symm
+        have hr_le : r ≤ N + 12 := by lia
+        have hs_le : s ≤ N + 12 := by lia
+        have hm1 : ((N + 12 - r) + r) % 12 = (N + 12) % 12 := by rw [Nat.sub_add_cancel hr_le]
+        have hm2 : ((N + 12 - s) + s) % 12 = (N + 12) % 12 := by rw [Nat.sub_add_cancel hs_le]
+        rw [Nat.add_mod, hEq] at hm1
+        rw [Nat.add_mod] at hm2
+        have hmod_rs : (9 + r % 12) % 12 = (9 + s % 12) % 12 := by
+          rw [← hs9]; exact hm1.trans hm2.symm
+        rw [Nat.mod_eq_of_lt hr, Nat.mod_eq_of_lt hs] at hmod_rs
+        interval_cases r <;> interval_cases s <;> simp_all
+      obtain ⟨c, hc, hlo, h⟩ := choose_on_rail (by lia) ho hs hse g2
       exact ⟨c, hc, hlo, Or.inr h⟩
     · obtain ⟨c, hc, hlo, h⟩ := choose_on_rail (by lia) ho hr hre g
       exact ⟨c, hc, hlo, Or.inl h⟩
@@ -131,8 +255,14 @@ theorem ternary_from_two_rail_tails {A B r s : ℕ} (hr : r < 12) (hs : s < 12)
   refine ⟨c, hc, cp.1, hlo, ?_⟩
   by_cases high : 13273258 < N-c
   · exact tails _ high hm
-  · exact (pulsePrimePairs_iff_goldbach ..).mpr (goldbach_below_13273260 (by lia) (by lia)
-      (by have h := cp.2; omega))
+  · have hNc_even : (N - c) % 2 = 0 := by
+      have hsub := Nat.sub_add_cancel (by lia : c ≤ N)
+      have hsum : ((N - c) % 2 + c % 2) % 2 = N % 2 := by rw [← Nat.add_mod, hsub]
+      rw [cp.2, ho] at hsum
+      have hlt := Nat.mod_lt (N - c) Nat.zero_lt_two
+      generalize hx : (N - c) % 2 = x at hlt hsum
+      interval_cases x <;> simp_all
+    exact (pulsePrimePairs_iff_goldbach ..).mpr (goldbach_below_13273260 (by lia) (by lia) hNc_even)
 
 /-- At these Threevens the midpoint and all three small binary partners
 are composite. Membership in the Threeven rail still allows other winners. -/
@@ -140,10 +270,15 @@ theorem small_binary_screen_misses (k : ℕ) :
     let E := 462*k+126
     E%6 = 0 ∧ ¬(E/2).Prime ∧ ¬(E-3).Prime ∧ ¬(E-5).Prime ∧ ¬(E-7).Prime := by
   dsimp only
-  exact ⟨by omega, Nat.not_prime_of_dvd_of_lt ⟨77*k+21, by omega⟩ (by decide : 2 ≤ 3) (by omega),
-    Nat.not_prime_of_dvd_of_lt ⟨154*k+41, by omega⟩ (by decide : 2 ≤ 3) (by omega),
-    Nat.not_prime_of_dvd_of_lt ⟨42*k+11, by omega⟩ (by decide : 2 ≤ 11) (by omega),
-    Nat.not_prime_of_dvd_of_lt ⟨66*k+17, by omega⟩ (by decide : 2 ≤ 7) (by omega)⟩
+  have hmod6 : (462 * k + 126) % 6 = 0 := by
+    rw [show 462 * k + 126 = 6 * (77 * k + 21) by ring, Nat.mul_mod_right]
+  have hhalf : (462 * k + 126) / 2 = 231 * k + 63 := by
+    rw [show 462 * k + 126 = 2 * (231 * k + 63) by ring, Nat.mul_div_right _ Nat.zero_lt_two]
+  exact ⟨hmod6,
+    by rw [hhalf]; exact Nat.not_prime_of_dvd_of_lt ⟨77*k+21, by ring⟩ (by norm_num : 2 ≤ 3) (by lia),
+    Nat.not_prime_of_dvd_of_lt ⟨154*k+41, by lia⟩ (by norm_num : 2 ≤ 3) (by lia),
+    Nat.not_prime_of_dvd_of_lt ⟨42*k+11, by lia⟩ (by norm_num : 2 ≤ 11) (by lia),
+    Nat.not_prime_of_dvd_of_lt ⟨66*k+17, by lia⟩ (by norm_num : 2 ≤ 7) (by lia)⟩
 
 /-- An arbitrarily large third-prime search cannot translate a fixed
 finite binary prefix to every odd target. Every proposed complement here
@@ -152,8 +287,10 @@ theorem fixed_binary_prefix_gap {C : ℕ} (hC : 4 ≤ C) (he : C%2 = 0) :
     let N := C.factorial + C + 3
     N%2 = 1 ∧ ∀ E, 4 ≤ E → E ≤ C → ¬ (N-E).Prime := by
   dsimp only
-  have even := Nat.mod_eq_zero_of_dvd (Nat.dvd_factorial (by decide : 0 < 2) (by lia : 2 ≤ C))
-  refine ⟨by omega, ?_⟩
+  have even := Nat.mod_eq_zero_of_dvd (Nat.dvd_factorial Nat.zero_lt_two (by lia : 2 ≤ C))
+  have hNodd : (C.factorial + C + 3) % 2 = 1 := by
+    rw [Nat.add_mod, Nat.add_mod, even, he]
+  refine ⟨hNodd, ?_⟩
   intro E hlo hhi
   let d := C + 3 - E
   have h₃ : 3 ≤ d := by dsimp [d]; lia

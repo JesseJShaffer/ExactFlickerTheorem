@@ -158,18 +158,28 @@ theorem no_shared_prime_on_208 (k : ℕ) {a b c : ℕ}
   have h203 : ¬ (210 * k + 203).Prime := by
     intro h
     have hd : 7 ∣ 210 * k + 203 := ⟨30 * k + 29, by lia⟩
-    have he := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 7) h).mp hd
+    have he := (Nat.prime_dvd_prime_iff_eq (by norm_num : Nat.Prime 7) h).mp hd
     lia
   have h205 : ¬ (210 * k + 205).Prime := by
     intro h
     have hd : 5 ∣ 210 * k + 205 := ⟨42 * k + 41, by lia⟩
-    have he := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 5) h).mp hd
+    have he := (Nat.prime_dvd_prime_iff_eq (by norm_num : Nat.Prime 5) h).mp hd
     lia
   have nonzero {p : ℕ} (hp : p.Prime) (hne : p ≠ 3) : p % 3 ≠ 0 := fun hz =>
     hne ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp (Nat.dvd_of_mod_eq_zero hz)).symm
   have ha3 := nonzero ha (fun h => h203 ((show b = 210 * k + 203 by lia) ▸ hb))
   have hb3 := nonzero hb (fun h => h203 ((show a = 210 * k + 203 by lia) ▸ ha))
   have hc3 := nonzero hc (fun h => h205 ((show a = 210 * k + 205 by lia) ▸ ha))
-  omega
+  have hmod1 : (a % 3 + b % 3) % 3 = 2 := by
+    rw [← Nat.add_mod, old, show 210 * k + 206 = 3 * (70 * k + 68) + 2 by ring, Nat.mul_add_mod]
+  have hmod2 : (a % 3 + c % 3) % 3 = 1 := by
+    rw [← Nat.add_mod, next, show 210 * k + 208 = 3 * (70 * k + 69) + 1 by ring, Nat.mul_add_mod]
+  have ha_lt := Nat.mod_lt a (by norm_num : 0 < 3)
+  have hb_lt := Nat.mod_lt b (by norm_num : 0 < 3)
+  have hc_lt := Nat.mod_lt c (by norm_num : 0 < 3)
+  generalize hra : a % 3 = ra at ha3 ha_lt hmod1 hmod2
+  generalize hrb : b % 3 = rb at hb3 hb_lt hmod1
+  generalize hrc : c % 3 = rc at hc3 hc_lt hmod2
+  interval_cases ra <;> interval_cases rb <;> interval_cases rc <;> simp_all
 
 end ExactFlickerTheorem.Goldbach.Research.TernaryContinuance

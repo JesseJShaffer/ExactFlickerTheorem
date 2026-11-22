@@ -30,7 +30,7 @@ theorem firstPrimeCeiling_spec (X : ℕ) : CoversReduced X (firstPrimeCeiling X)
   refine ⟨firstInClass m r,?_,?_⟩
   · exact Finset.le_sup (s := (Finset.range (X+1)) ×ˢ (Finset.range (X+1)))
       (f := fun v => firstInClass v.1 v.2) (b := (m,r))
-      (Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),Finset.mem_range.mpr (by omega)⟩)
+      (Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by lia),Finset.mem_range.mpr (by lia)⟩)
   · rw [firstInClass,dite_eq_left ⟨hm,hunit⟩]
     exact (Nat.find_spec (Nat.forall_exists_prime_gt_and_modEq 0 hm.ne' hunit)).2
 
@@ -49,7 +49,7 @@ theorem bounded_return {g Q X B : ℕ} (hg : g≤X) (hQ : 0<Q) (hle : Q≤X)
   have hhigh : N≤2*X := by
     dsimp only [N]
     rw [pow_succ,←Nat.mul_assoc]
-    omega
+    lia
   have hdiv : Q∣N := dvd_mul_right Q _
   have htwo := hu.coprime_dvd_right heven
   have huN : g.Coprime N := Nat.coprime_mul_iff_right.mpr ⟨hu,htwo.pow_right _⟩
@@ -57,22 +57,22 @@ theorem bounded_return {g Q X B : ℕ} (hg : g≤X) (hQ : 0<Q) (hle : Q≤X)
     apply Nat.coprime_mul_iff_right.mpr
     exact ⟨(Nat.add_coprime_iff_left (heven.trans hdiv)).mpr htwo,
       (Nat.add_coprime_iff_left (dvd_refl N)).mpr huN⟩
-  have hr : g+N<2*N := by omega
-  obtain ⟨q,hceil,hpr,hmod⟩ := hB (2*N) (by omega) (by omega) (g+N) hr hclass
+  have hr : g+N<2*N := by lia
+  obtain ⟨q,hceil,hpr,hmod⟩ := hB (2*N) (by lia) (by lia) (g+N) hr hclass
   have hrepr : q%(2*N)=g+N := Eq.trans hmod (Nat.mod_eq_of_lt hr)
   have hq := Nat.mod_le q (2*N)
   have hback := (hmod.of_dvd (hdiv.trans (dvd_mul_left N 2))).trans
     (Nat.add_modEq_left_iff.mpr hdiv)
-  obtain ⟨j,hj⟩ := (Nat.modEq_iff_dvd' (show g≤q by omega)).mp hback.symm
-  have heq : g+Q*j=q := by omega
-  exact ⟨j,by by_contra! hz; simp [show j=0 by omega] at heq; omega,
-    by omega,by rwa [heq],by rwa [heq]⟩
+  obtain ⟨j,hj⟩ := (Nat.modEq_iff_dvd' (show g≤q by lia)).mp hback.symm
+  have heq : g+Q*j=q := by lia
+  exact ⟨j,by by_contra! hz; simp [show j=0 by lia] at heq; lia,
+    by lia,by rwa [heq],by rwa [heq]⟩
 
 private theorem received_upper {Y k a : ℕ} (hk : Y≤k) (ha : a<10*Y) (c D p j : ℕ) :
     60*(k+D*p*j)+c-a = (60*k+c-a)+(60*D*p)*j := by
   rw [Nat.mul_add]
   simp only [Nat.mul_assoc]
-  omega
+  lia
 
 /-- A prime source has a finite translated receipt on this row exactly when it does
 not divide the original upper address. All requested rows may use the same X and B. -/
@@ -91,12 +91,12 @@ theorem source_return_iff {A Y k c a D p X B : ℕ} (hA : 0<A) (hk : Y≤k) (hD 
     exact hp.coprime_iff_not_dvd.mp hc.2.symm
   · intro hclear
     have hunit := Nat.coprime_mul_iff_right.mpr ⟨hu,(hp.coprime_iff_not_dvd.mpr hclear).symm⟩
-    have he : 2∣60*D*p := (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (by decide : 2∣60) D) p)
-    obtain ⟨j,hj,hlo,hhi,hprime⟩ := bounded_return hg (Nat.mul_pos (by omega : 0<60*D) hp.pos)
+    have he : 2∣60*D*p := (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (⟨30, rfl⟩ : 2∣60) D) p)
+    obtain ⟨j,hj,hlo,hhi,hprime⟩ := bounded_return hg (Nat.mul_pos (by lia : 0<60*D) hp.pos)
       hQ he hunit hB
     have hr := received_upper hk hah c D p j
     rw [←hr] at hlo hhi hprime
-    exact ⟨j,hj,hlo,hhi,(mem_placed hA (by omega : Y≤k+D*p*j)).mpr
+    exact ⟨j,hj,hlo,hhi,(mem_placed hA (by lia : Y≤k+D*p*j)).mpr
       ⟨Finset.mem_Ico.mpr ⟨hal,hah⟩,hpr,hprime⟩⟩
 
 /-- For all active square sources the same ceiling suffices. A prime seed omits
@@ -109,7 +109,7 @@ theorem placed_iff_bounded_square_returns {A Y k c a D X B : ℕ} (hA : 0<A) (hk
         a ∈ placedRows A Y (k+D*p*j) c := by
   obtain ⟨hal,hah,hpr⟩ := mem_primeWindow.mp (Finset.mem_filter.mp ha).1
   let g := 60*k+c-a
-  have h2 : 2≤g := by dsimp [g]; omega
+  have h2 : 2≤g := by dsimp [g]; lia
   have ret (p : ℕ) (hp : p.Prime) (hp2 : p^2≤g) :=
     source_return_iff hA hk hD ha hp ((Nat.sub_le _ _).trans hE)
       ((Nat.mul_le_mul_left (60*D) (Nat.le_sqrt.mpr
@@ -125,8 +125,8 @@ theorem placed_iff_bounded_square_returns {A Y k c a D X B : ℕ} (hA : 0<A) (hk
     refine (mem_placed hA hk).mpr ⟨Finset.mem_Ico.mpr ⟨hal,hah⟩,hpr,?_⟩
     change g.Prime
     by_contra hc
-    have hp := Nat.minFac_prime (show g≠1 by omega)
-    have hsq := Nat.minFac_sq_le_self (show 0<g by omega) hc
+    have hp := Nat.minFac_prime (show g≠1 by lia)
+    have hsq := Nat.minFac_sq_le_self (show 0<g by lia) hc
     exact (ret g.minFac hp hsq).mp (h g.minFac hp hsq) (Nat.minFac_dvd g)
 
 open LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover (ResidualMidpoint)
@@ -146,11 +146,11 @@ theorem binary_goldbach_of_residual_square_returns (A : ℕ) (hA : 0<A)
     ∀ E : ℕ, 4≤E → E%2=0 → Nonempty (GoldbachPrimePair E) := by
   apply binary_goldbach_from_activation_above_5999999
   intro M hM hr
-  obtain ⟨Y,k,c,a,D,X,B,he,hk,hD,ha,hE,hs,hB,hw⟩ := h M (by omega) hr
+  obtain ⟨Y,k,c,a,D,X,B,he,hk,hD,ha,hE,hs,hB,hw⟩ := h M (by lia) hr
   have hp := (placed_iff_bounded_square_returns hA hk hD ha hE hs hB).mpr hw
   have hf := (Finset.mem_inter.mp hp).1
   rw [he] at hf
-  apply (Goldbach.Research.WaveActivation.midpointWaveActivation_iff_goldbachPrimePair (by omega)).mpr
+  apply (Goldbach.Research.WaveActivation.midpointWaveActivation_iff_goldbachPrimePair (by lia)).mpr
   exact (Goldbach.Research.FlickerFTDMTransmission.frameWinners_nonempty_iff_goldbach hA (2*M)).mp ⟨a,hf⟩
 
 end ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.SquareSourceReturns

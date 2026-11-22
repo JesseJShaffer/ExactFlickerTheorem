@@ -255,7 +255,7 @@ theorem prime_iff_notMem_cubeProducts {n N b H : ℕ} (hb : IsNextPrimeAboveCuto
     have hr2 := (mem_derivedGeneratorFinset_iff_prime.mp hr).2.two_le
     change d*r = n at he
     rw [← he, Nat.prime_mul_iff] at hp
-    rcases hp with h | h <;> omega
+    rcases hp with h | h <;> lia
   · intro hmiss
     by_contra hcomp
     obtain ⟨d,r,hd,hr,hbd,hdr,hprod⟩ := rough_composite_factors hn
@@ -318,7 +318,6 @@ theorem goldbachPrimePair_of_clippedCofactor_budget {N b E H : ℕ}
   have hord := (hT p hpT).2.1
   exact ⟨⟨p, E - p, hprime, hmirror, hord, Nat.add_sub_of_le (hord.trans (Nat.sub_le _ _))⟩⟩
 
-set_option maxRecDepth 10000 in
 /-- Two surviving slots on the same mod-30 track suffice at 60068.
     The second has upper endpoint 241², the only remaining product strike. -/
 theorem goldbach_60068_by_last_square : Nonempty (GoldbachPrimePair 60068) := by
@@ -331,17 +330,29 @@ theorem goldbach_60068_by_last_square : Nonempty (GoldbachPrimePair 60068) := by
     refine ⟨by norm_num, by norm_num, ?_⟩
     intro p hlo hhi
     interval_cases p <;> norm_num
-  have clearsPrefix (n : ℕ) (h : Nat.Coprime n (Nat.factorial 239)) : Nat.Coprime n (primorialUpTo 239) := by
+  have clearsOfPrime {n : ℕ} (hn : Nat.Prime n) (hgt : 239 < n) :
+      Nat.Coprime n (primorialUpTo 239) := by
     by_contra hbad
     obtain ⟨r, hr, hd, hW⟩ := Nat.Prime.not_coprime_iff_dvd.mp hbad
-    exact (Nat.Prime.not_coprime_iff_dvd.mpr
-      ⟨r, hr, hd, Nat.dvd_factorial hr.pos ((prime_dvd_primorialUpTo_iff hr).mp hW)⟩) h
+    have hrn := (Nat.prime_dvd_prime_iff_eq hr hn).mp hd
+    have hle := (prime_dvd_primorialUpTo_iff hr).mp hW
+    lia
+  have clears241sq : Nat.Coprime (60068 - 1987) (primorialUpTo 239) := by
+    have hsq : 60068 - 1987 = 241 * 241 := rfl
+    rw [hsq]
+    have h241 := clearsOfPrime hq.1 (by norm_num)
+    exact h241.mul_left h241
   apply goldbachPrimePair_of_finalOwner_budget ({277, 1987} : Finset ℕ) hq hs
     (H := 60068) (by norm_num) (by norm_num)
   · intro p hp
     simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-    rcases hp with rfl | rfl <;>
-      exact ⟨by norm_num, by norm_num, by norm_num, clearsPrefix _ rfl, clearsPrefix _ rfl⟩
+    rcases hp with rfl | rfl
+    · exact ⟨by norm_num, by norm_num, by norm_num,
+        clearsOfPrime (by norm_num) (by norm_num),
+        clearsOfPrime (by norm_num) (by norm_num)⟩
+    · exact ⟨by norm_num, by norm_num, by norm_num,
+        clearsOfPrime (by norm_num) (by norm_num),
+        clears241sq⟩
   · rw [finalPrimeCofactors_eq_singleton hq.1 hs (by norm_num) (by norm_num)]
     norm_num
 

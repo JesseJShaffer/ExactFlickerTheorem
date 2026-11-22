@@ -23,10 +23,71 @@ theorem tile2869_addresses :
   rcases ha with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h <;>
     subst a <;> norm_num
 
-set_option maxRecDepth 65536 in
+private def tile2869LowerComp : Finset ℕ :=
+  {6627571, 6627781, 6627871, 6628381, 6628441, 6628681, 6629431, 6629671}
+
+private def tile2869UpperComp : Finset ℕ :=
+  {6627391, 6627781, 6627991, 6628441, 6628651, 6629431, 6629671}
+
+private theorem lowerCharges_tile2869_eq : lowerCharges tile2869 = tile2869LowerComp := by
+  ext a
+  simp only [lowerCharges, tile2869, tile2869LowerComp, Finset.mem_filter,
+    Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro ⟨hmem, hnp⟩
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact absurd (by norm_num) hnp
+    · exact Or.inl rfl
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr (Or.inl rfl))
+    · exact absurd (by norm_num) hnp
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))))
+  · intro hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨by simp, by norm_num⟩
+
+private theorem upperCharges_tile2869_eq : upperCharges 13286660 tile2869 = tile2869UpperComp := by
+  ext a
+  simp only [upperCharges, tile2869, tile2869UpperComp, Finset.mem_filter,
+    Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro ⟨hmem, hnp⟩
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact absurd (by norm_num) hnp
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inl rfl)
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inl rfl))
+    · exact absurd (by norm_num) hnp
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+    · exact absurd (by norm_num) hnp
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+    · exact absurd (by norm_num) hnp
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl)))))
+  · intro hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨by simp, by norm_num⟩
+
 theorem tile2869_charges : tile2869.card = 15 ∧ (lowerCharges tile2869).card = 8 ∧
     (upperCharges 13286660 tile2869).card = 7 := by
-  norm_num [tile2869, lowerCharges, upperCharges, Finset.filter_insert, Finset.filter_singleton]
+  rw [lowerCharges_tile2869_eq, upperCharges_tile2869_eq]
+  refine ⟨?_, ?_, ?_⟩
+  · simp [tile2869]
+  · simp [tile2869LowerComp]
+  · simp [tile2869UpperComp]
 
 /-- The smaller frame reads 9349 + 9391 at 18740. Its lower factor places
 the overlap at 6628441, inside the prescribed physical carrier. -/

@@ -105,11 +105,10 @@ theorem witness_wilson_lock {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hlt : p <
   · rw [reciprocal_remainder (Nat.dvd_factorial hp.pos hlt.le), factRem_eq, Nat.mul_one,
       Nat.mod_eq_zero_of_dvd (Nat.dvd_factorial hq.pos le_rfl), Nat.mul_zero]
 
-set_option maxRecDepth 4096 in
 /-- The smaller candidate cutoff p=3 leaves the composite 25 alive at depth 8.
 At p=5 its square dies, and the placed witness 100=11+89 has final digit 88. -/
 theorem factorial_checkpoints :
     factRem 1 25 8 = 20 ∧ factRem 1 25 24 = 0 ∧ factDigit 100 (11 * 89) 89 = 88 :=
-  ⟨rfl, rfl, rfl⟩
+  ⟨rfl, rfl, (witness_wilson_lock (by norm_num : Nat.Prime 11) (by norm_num : Nat.Prime 89) (by norm_num)).1⟩
 
 end ExactFlickerTheorem.Goldbach.Research.TernaryContinuance

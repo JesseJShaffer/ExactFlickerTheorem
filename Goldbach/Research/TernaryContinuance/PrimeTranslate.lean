@@ -22,10 +22,10 @@ theorem ternary_on_prime_translate {N p : ℕ} (hp : p.Prime) (hpo : p % 2 = 1)
 private def anchors : Finset ℕ :=
   {3, 12000017, 24000001, 36000007, 48000013, 60000011, 72000007, 84000013, 96000011}
 
-set_option maxRecDepth 65536 in
 private theorem anchors_prime {p : ℕ} (hp : p ∈ anchors) : p.Prime ∧ p % 2 = 1 := by
   simp only [anchors, Finset.mem_insert, Finset.mem_singleton] at hp
-  rcases hp with h | h | h | h | h | h | h | h | h <;> subst p <;> norm_num
+  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    exact ⟨by norm_num, rfl⟩
 
 /-- The nine certified third-prime intervals overlap. Every odd target
 from 7 through the last interval endpoint has a native three-prime witness. -/

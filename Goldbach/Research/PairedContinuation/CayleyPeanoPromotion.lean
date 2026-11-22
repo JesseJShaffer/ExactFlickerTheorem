@@ -101,12 +101,12 @@ theorem source_escape_of_occupancy {d : ℕ} (T : Finset ℕ) (E z : ZMod d)
   have hc := Finset.card_le_card sub
   by_cases he : E = 0
   · simp [he, strikePhases] at hc hs
-    omega
+    exact (Nat.not_lt.mpr hc) hs
   · have hne : -z ≠ E-z := by
       intro h
       exact he (by linear_combination -h)
     simp [strikePhases, hne, he] at hc hs
-    omega
+    exact (Nat.not_lt.mpr hc) hs
 
 /-- Two disjoint bins when E is nonzero. Equal residues at E=0 count once. -/
 theorem source_loss_count {d : ℕ} (T : Finset ℕ) (E z : ZMod d) :
@@ -138,7 +138,7 @@ theorem earlierOwnersClear_iff {A q n : ℕ} (hn : 2 ≤ n) :
     · exact False.elim (hlt.not_ge (hq.trans (Nat.minFac_le_of_dvd hp.two_le hd)))
   · intro h
     by_cases hlo : n.minFac < q
-    · exact Or.inl (h _ hlo (Nat.minFac_prime (by omega)) (Nat.minFac_dvd n))
+    · exact Or.inl (h _ hlo (Nat.minFac_prime (by linarith)) (Nat.minFac_dvd n))
     · exact Or.inr (le_of_not_gt hlo)
 
 theorem prime_at_square_stop (s : PnPlusOneEvolutionStep) {A n : ℕ}
@@ -154,11 +154,11 @@ theorem prime_at_square_stop (s : PnPlusOneEvolutionStep) {A n : ℕ}
       rw [earlierOwnersClear, firstPulseOwner_eq hn] at hr
       rcases hr with he | hq
       · exact hc ((Nat.prime_def_minFac.mpr ⟨hn, he⟩))
-      · have hmf := Nat.minFac_prime (show n ≠ 1 by omega)
+      · have hmf := Nat.minFac_prime (show n ≠ 1 by linarith)
         have hbelow : n.minFac < s.p_after := by
           by_contra! h
           exact (not_le.mpr hsq) ((Nat.pow_le_pow_left h 2).trans
-            (Nat.minFac_sq_le_self (by omega) hc))
+            (Nat.minFac_sq_le_self (by linarith) hc))
         have he := hq.eq_or_lt.resolve_right fun h => s.h_adj _ h hbelow hmf
         exact hclear (he.symm ▸ Nat.minFac_dvd n)
 
@@ -177,9 +177,15 @@ theorem final_copy_row (s : PnPlusOneEvolutionStep) {A t i E : ℕ} (hA : 0 < A)
     A*t+i ∈ frameWinners A E ↔
       (A*t+i = s.p_next ∨ (A : ZMod s.p_next)*t+i ≠ 0) ∧
       (E-(A*t+i) = s.p_next ∨ (E : ZMod s.p_next)-((A : ZMod s.p_next)*t+i) ≠ 0) := by
-  obtain ⟨h₁,h₂⟩ := physical_bins (d := s.p_next) (by omega : A*t+i ≤ E)
-  rw [mem_frameWinners hA, prime_at_square_stop s hx (by omega) hl,
-    prime_at_square_stop s (by omega) hstop hu, ← ZMod.natCast_eq_zero_iff,
+  have h2le : 2 * (A * t + i) ≤ E :=
+    (Nat.mul_le_mul_left 2 hm).trans (Nat.mul_div_le E 2)
+  have hleE : A * t + i ≤ E := by linarith
+  have hlo_lt_hi : A * t + i ≤ E - (A * t + i) := Nat.le_sub_of_add_le (by linarith)
+  have hu2 : 2 ≤ E - (A * t + i) := hx.trans hlo_lt_hi
+  have hlstop : A * t + i < s.p_after ^ 2 := lt_of_le_of_lt hlo_lt_hi hstop
+  obtain ⟨h₁,h₂⟩ := physical_bins (d := s.p_next) hleE
+  rw [mem_frameWinners hA, prime_at_square_stop s hx hlstop hl,
+    prime_at_square_stop s hu2 hstop hu, ← ZMod.natCast_eq_zero_iff,
     ← ZMod.natCast_eq_zero_iff, h₁, h₂]
   simp [hx, hm]
 
@@ -195,7 +201,7 @@ theorem final_copy_of_occupancy (s : PnPlusOneEvolutionStep) (T : Finset ℕ) (t
     ((s.W_n : ZMod s.p_next)*t) occ
   rw [mem_strikePhases, not_or] at hesc
   obtain ⟨hx, hm, hstop, hl, hu⟩ := bank i hi
-  exact ⟨i, hi, (final_copy_row s ((by decide : 0 < 2).trans_le s.hW_pos) hx hm hstop hl hu).mpr
+  exact ⟨i, hi, (final_copy_row s ((Nat.zero_lt_two).trans_le s.hW_pos) hx hm hstop hl hu).mpr
     ⟨Or.inr hesc.1, Or.inr hesc.2⟩⟩
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation

@@ -28,7 +28,7 @@ private theorem bounds {E Z a q r x : ℕ} (h : Row E Z a q r) (hx : x=q ∨ x=r
       exact Nat.mul_le_mul_left q hr
     · rw [heq]
       exact Nat.mul_le_mul_right r hq
-  refine ⟨hp,by omega,by omega,?_⟩
+  refine ⟨hp,by lia,by lia,?_⟩
   intro hd
   rw [← he,Nat.dvd_add_left div] at hd
   have hxa := (Nat.prime_dvd_prime_iff_eq hp h.input).mp hd
@@ -48,7 +48,7 @@ theorem transfer_iff {A E Z a q r x : ℕ} (hA : 0<A) (h : Row E Z a q r) (hx : 
     by_contra hc
     let g := E-x
     have hh : g.minFac ∈ squareStrikes g := mem_squareStrikes.mpr
-      ⟨Nat.minFac_prime (by dsimp [g]; omega),Nat.minFac_sq_le_self (by dsimp [g]; omega) hc,
+      ⟨Nat.minFac_prime (by dsimp [g]; lia),Nat.minFac_sq_le_self (by dsimp [g]; lia) hc,
         Nat.minFac_dvd g⟩
     rw [show squareStrikes g=∅ from hs] at hh
     exact Finset.notMem_empty _ hh
@@ -62,18 +62,18 @@ theorem failed_transfer_owner {A E Z a q r x : ℕ} (hA : 0<A) (h : Row E Z a q 
   obtain ⟨hp,hle,h2,hxE⟩ := bounds h hx
   have hc : ¬(E-x).Prime := fun hg => miss ((mem_frameWinners hA).mpr ⟨⟨hp.two_le,hle⟩,hp,hg⟩)
   let p := (E-x).minFac
-  have pp : p.Prime := Nat.minFac_prime (by omega)
+  have pp : p.Prime := Nat.minFac_prime (by lia)
   have pd : p∣E-x := Nat.minFac_dvd _
   have hh : p∈squareStrikes (E-x) := mem_squareStrikes.mpr
-    ⟨pp,Nat.minFac_sq_le_self (by omega) hc,pd⟩
+    ⟨pp,Nat.minFac_sq_le_self (by lia) hc,pd⟩
   have hne : p≠x := by
     intro he
     apply hxE
     rw [he] at pd
-    simpa [Nat.sub_add_cancel (show x≤E by omega)] using dvd_add pd (dvd_refl x)
+    simpa [Nat.sub_add_cancel (show x≤E by lia)] using dvd_add pd (dvd_refl x)
   refine ⟨hh,?_,hne⟩
   intro hE
-  have hd : p∣x := by simpa [show E-(E-x)=x by omega] using Nat.dvd_sub hE pd
+  have hd : p∣x := by simpa [show E-(E-x)=x by lia] using Nat.dvd_sub hE pd
   exact hne ((Nat.prime_dvd_prime_iff_eq pp hp).mp hd)
 
 /-- A source shared by two failed transfers is restricted to one physical
@@ -82,13 +82,15 @@ theorem shared_source_spacing {E p x y : ℕ} (hle : x≤y) (hE : y≤E)
     (hx : p∈squareStrikes (E-x)) (hy : p∈squareStrikes (E-y)) :
     p∣y-x := by
   have hd := Nat.dvd_sub (mem_squareStrikes.mp hx).2.2 (mem_squareStrikes.mp hy).2.2
-  rwa [show E-x-(E-y)=y-x by omega] at hd
+  rwa [show E-x-(E-y)=y-x by lia] at hd
 
 private theorem nonzero_mod_three {p : ℕ} (hp : p.Prime) (h : 3<p) :
     p%3=1 ∨ p%3=2 := by
-  have h0 : ¬3∣p := fun hd => (show 3≠p by omega) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp hd)
+  have h0 : ¬3∣p := fun hd => (show 3≠p by lia) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp hd)
   rw [Nat.dvd_iff_mod_eq_zero] at h0
-  omega
+  have hlt := Nat.mod_lt p (by norm_num : 0 < 3)
+  generalize hr : p % 3 = r at h0 hlt
+  interval_cases r <;> simp_all
 
 def clearsThree (E x : ℕ) : ℕ := if 3∣E-x then 0 else 1
 
@@ -103,19 +105,48 @@ theorem six_rail_transfers {E Z a q r : ℕ} (h : Row E Z a q r) (ha : 3<a) (hq 
   obtain ⟨_,hlq,_,_⟩ := bounds h (Or.inl rfl)
   obtain ⟨_,hlr,_,_⟩ := bounds h (Or.inr rfl)
   have eq3 : E%3=(a%3+(q%3*(r%3))%3)%3 := by rw [← h.target,Nat.add_mod,Nat.mul_mod]
+  have mod3_of_mod12 : E % 3 = (E % 12) % 3 := (Nat.mod_mod_of_dvd E (⟨4, rfl⟩ : 3 ∣ 12)).symm
   have clear (x : ℕ) (hx : x≤E) : clearsThree E x = if E%3=x%3 then 0 else 1 := by
-    have equiv : 3∣E-x ↔ E%3=x%3 := by rw [Nat.dvd_iff_mod_eq_zero]; omega
+    have equiv : 3∣E-x ↔ E%3=x%3 := by
+      have hsub := Nat.sub_add_cancel hx
+      rw [Nat.dvd_iff_mod_eq_zero]
+      constructor
+      · intro h0
+        have hm : ((E - x) % 3 + x % 3) % 3 = E % 3 := by rw [← Nat.add_mod, hsub]
+        rw [h0, Nat.zero_add, Nat.mod_mod] at hm
+        rw [Nat.mod_eq_of_lt (Nat.mod_lt x (by norm_num))] at hm
+        exact hm.symm
+      · intro he
+        have hm : ((E - x) % 3 + x % 3) % 3 = x % 3 := by rw [← Nat.add_mod, hsub, he]
+        have hlt1 := Nat.mod_lt (E - x) (by norm_num : 0 < 3)
+        have hlt2 := Nat.mod_lt x (by norm_num : 0 < 3)
+        generalize hu : (E - x) % 3 = u at hlt1 hm
+        generalize hv : x % 3 = v at hlt2 hm
+        interval_cases u <;> interval_cases v <;> simp_all
     simp only [clearsThree,equiv]
-  rw [clear q (by omega),clear r (by omega)]
+  dsimp only
+  rw [clear q (by lia),clear r (by lia)]
   rcases nonzero_mod_three h.input ha with hac|hac <;>
     rcases nonzero_mod_three h.least hq with hqc|hqc <;>
-    rcases nonzero_mod_three h.greatest (by omega) with hrc|hrc <;>
-    simp_all (config := { decide := true }) <;> omega
+    rcases nonzero_mod_three h.greatest (by lia) with hrc|hrc
+  all_goals
+    rw [hac, hqc, hrc] at eq3 ⊢
+    norm_num at eq3
+    rw [eq3] at mod3_of_mod12 ⊢
+    refine ⟨?_, ?_, ?_⟩ <;> intro h12 <;> rcases h12 with h12 | h12 <;> rw [h12] at mod3_of_mod12 <;> norm_num at mod3_of_mod12 ⊢
 
 /-- Modulo four the two even midpoint classes preserve the input sign under
 reflection at E=2 mod 4 and reverse it at E=0 mod 4. -/
 theorem reflection_mod_four {E x : ℕ} (hx : x≤E) (odd : x%2=1) :
-    (E%4=2 → (E-x)%4=x%4) ∧ (E%4=0 → (E-x)%4=4-x%4) := by omega
+    (E%4=2 → (E-x)%4=x%4) ∧ (E%4=0 → (E-x)%4=4-x%4) := by
+  have hsub := Nat.sub_add_cancel hx
+  have hm : ((E - x) % 4 + x % 4) % 4 = E % 4 := by rw [← Nat.add_mod, hsub]
+  have hx2 : (x % 4) % 2 = 1 := by rw [Nat.mod_mod_of_dvd x (⟨2, rfl⟩ : 2 ∣ 4)]; exact odd
+  have hlt1 := Nat.mod_lt (E - x) (by norm_num : 0 < 4)
+  have hlt2 := Nat.mod_lt x (by norm_num : 0 < 4)
+  generalize hu : (E - x) % 4 = u at hlt1 hm
+  generalize hv : x % 4 = v at hlt2 hx2 hm
+  constructor <;> intro hE <;> rw [hE] at hm <;> interval_cases u <;> interval_cases v <;> simp_all
 
 /-- A capacity test on distinct transferred prime inputs in one target.
 Each proposed source budget can use its exact phase-restricted subset. -/
@@ -161,7 +192,7 @@ theorem received_cube_square_count {A E z : ℕ} (hA : 0<A) (X : Finset ℕ)
       obtain ⟨hpr,hle,_⟩ := valid x hx
       exact ⟨hx,⟨hpr.two_le,hle⟩,hpr,hp⟩
     · rintro ⟨hx,⟨_,hle⟩,_,hp⟩
-      exact ⟨⟨hx,by rw [hp.minFac_eq]; omega⟩,hp⟩
+      exact ⟨⟨hx,by rw [hp.minFac_eq]; lia⟩,hp⟩
   rw [←hg]
   apply offset_timing_lower_zero_slack_identity R hcube
   intro x hx

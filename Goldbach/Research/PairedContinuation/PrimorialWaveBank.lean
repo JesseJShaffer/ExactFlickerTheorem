@@ -26,9 +26,14 @@ def evenBits (w : ℕ) := (2^w-1) &&& pulseTrain 2 (w.log2+1)
 
 theorem evenBits_iff (w i : ℕ) : (evenBits w).testBit i = true ↔ i < w ∧ 2 ∣ i := by
   rw [evenBits, Nat.testBit_and, Bool.and_eq_true, Nat.testBit_two_pow_sub_one,
-    decide_eq_true_eq, pulseTrain_bit (by decide : 0 < 2)]
-  have := Nat.lt_log2_self (n := w)
-  omega
+    pulseTrain_bit Nat.zero_lt_two]
+  have hlog : w < 2 ^ (w.log2 + 1) := Nat.lt_log2_self
+  constructor
+  · rintro ⟨hlt, _, hdvd⟩
+    exact ⟨by simpa using hlt, hdvd⟩
+  · rintro ⟨hlt, hdvd⟩
+    have h2pow : i < 2 * 2 ^ (w.log2 + 1) := by linarith
+    refine ⟨by simpa using hlt, h2pow, hdvd⟩
 
 theorem covered_iff {B D t w i : ℕ} (hD : D ≤ B) (hi : i < w) :
     (covered (segmentPrime t (w+D)) B D).testBit i = true ↔
@@ -38,15 +43,15 @@ theorem covered_iff {B D t w i : ℕ} (hD : D ≤ B) (hi : i < w) :
     Nat.testBit_shiftRight]
   constructor
   · rintro ⟨k, ⟨hk,_,hg⟩,_,hp⟩
-    refine ⟨D-k,by omega,by omega,?_,?_⟩
-    · rwa [show B-(D-k) = B-D+k by omega]
+    refine ⟨D-k, by lia, by lia, ?_, ?_⟩
+    · rwa [show B-(D-k) = B-D+k by lia]
     · convert hp using 1
-      omega
+      lia
   · rintro ⟨d,hd,hmax,hg,hp⟩
-    refine ⟨D-d,⟨by omega,by omega,?_⟩,by omega,?_⟩
-    · rwa [show B-D+(D-d) = B-d by omega]
+    refine ⟨D-d,⟨by lia,by lia,?_⟩,by lia,?_⟩
+    · rwa [show B-D+(D-d) = B-d by lia]
     · convert hp using 1
-      omega
+      lia
 
 /-- Test the same child of width w in each of copies 1 through count. -/
 def checkCopies (W D t w count : ℕ) :=

@@ -1,4 +1,4 @@
-import Goldbach.Research.PairedContinuation.PrimorialBisection
+import Goldbach.Research.PairedContinuation.TargetEnvelopeBisection
 import Goldbach.Research.PairedContinuation.PeanoOwnerBand
 
 /-! The prime cofactor and primorial bisection sharpen the ten-owner

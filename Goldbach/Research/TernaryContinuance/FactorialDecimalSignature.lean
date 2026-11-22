@@ -142,7 +142,12 @@ theorem pair_iff_factorial_readings {a b : ℕ} (ha : 2 ≤ a) (hlt : a < b) :
 endpoint 9 is caught by the earlier peel. -/
 theorem composite_lower_check : factDigit 20 99 11 = 10 ∧ peel 99 8 = 9 := ⟨rfl, rfl⟩
 
-set_option maxRecDepth 4096 in
+private theorem terminal_cp_4 : (kempnerDepthExec 4, factDigit 1 4 4) = (4, 2) := rfl
+private theorem terminal_cp_7 : (kempnerDepthExec 7, factDigit 1 7 7) = (7, 6) := rfl
+private theorem terminal_cp_49 : (kempnerDepthExec 49, factDigit 1 49 14) = (14, 2) := rfl
+private theorem terminal_cp_343 : (kempnerDepthExec 343, factDigit 1 343 21) = (21, 15) := rfl
+private theorem terminal_cp_1001 : (kempnerDepthExec 1001, factDigit 1 1001 13) = (13, 1) := rfl
+
 /-- All terminal-depth and digit examples in the closing specification.
 The shell boundary and the E=100 witness are in factorial_checkpoints. -/
 theorem terminal_checkpoints :
@@ -151,6 +156,6 @@ theorem terminal_checkpoints :
     (kempnerDepthExec 49, factDigit 1 49 14) = (14, 2) ∧
     (kempnerDepthExec 343, factDigit 1 343 21) = (21, 15) ∧
     (kempnerDepthExec 1001, factDigit 1 1001 13) = (13, 1) :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+  ⟨terminal_cp_4, terminal_cp_7, terminal_cp_49, terminal_cp_343, terminal_cp_1001⟩
 
 end ExactFlickerTheorem.Goldbach.Research.TernaryContinuance

@@ -29,7 +29,7 @@ theorem upperSlot_at_paired_read {D E a g : ℕ} (hD : 0<D) (ha : a≤E) (U : Fi
   rw [Finset.mem_filter, Nat.mod_add_mod]
   refine and_congr_right fun _ => ?_
   change a+g ≡ E [MOD D] ↔ g ≡ E-a [MOD D]
-  have hsum : a+(E-a)=E := by omega
+  have hsum : a+(E-a)=E := Nat.add_sub_of_le ha
   constructor
   · intro h
     apply Nat.ModEq.add_left_cancel' a
@@ -109,7 +109,7 @@ theorem target_above_block_average {D c K : ℕ} (hD : 0<D) (L U S : Finset ℕ)
   by_contra! h
   have hh := Finset.sum_le_sum h
   rw [sum_target_rows_eq_mass hD L U S hclass hcover, Finset.sum_const, smul_eq_mul] at hh
-  omega
+  lia
 
 /-- With two possible sums, the two one-sided moments determine each physical coefficient. -/
 theorem two_target_moments {D c e : ℕ} (hD : 0 < D) (he : e%D = c%D)
@@ -127,7 +127,7 @@ theorem two_target_moments {D c e : ℕ} (hD : 0 < D) (he : e%D = c%D)
   have h1 : P.filter (fun v => ¬s v=e) = sumRows L U (e+D) := by
     rw [← fiber_at_sum (D := D) (c := c) (by simpa using he : (e+D)%D = c%D)]
     exact Finset.filter_congr fun v hv => by
-      rcases hspan v hv with h|h <;> dsimp [s] <;> omega
+      rcases hspan v hv with h|h <;> dsimp [s] <;> lia
   have ⟨hm, ht⟩ := endpoint_moments hD c L U
   have hcard := Finset.card_filter_add_card_filter_not (s := P) (fun v => s v=e)
   rw [h0,h1] at hcard
@@ -152,12 +152,12 @@ private theorem window_sums {X c : ℕ} (hX : 0 < X) (hc : c<X)
   obtain ⟨_,_⟩ := Finset.mem_Ico.mp (hl ha)
   obtain ⟨_,_⟩ := Finset.mem_Ico.mp (hu hg)
   let n := v.1+v.2
-  have hlo : 9 ≤ n/X := (Nat.le_div_iff_mul_le hX).mpr (by dsimp [n]; omega)
-  have hhi : n/X < 11 := (Nat.div_lt_iff_lt_mul hX).mpr (by dsimp [n]; omega)
+  have hlo : 9 ≤ n/X := (Nat.le_div_iff_mul_le hX).mpr (by dsimp [n]; lia)
+  have hhi : n/X < 11 := (Nat.div_lt_iff_lt_mul hX).mpr (by dsimp [n]; lia)
   have hr : n%X = c := hm.trans (Nat.mod_eq_of_lt hc)
   have h := Nat.mod_add_div n X
   rw [hr] at h
-  rcases (show n/X=9 ∨ n/X=10 by omega) with hh|hh <;> rw [hh] at h <;> change n=_ ∨ n=_ <;> omega
+  rcases (show n/X=9 ∨ n/X=10 by lia) with hh|hh <;> rw [hh] at h <;> change n=_ ∨ n=_ <;> lia
 
 theorem window_moments {X c : ℕ} (hX : 0<X) (hc : c<X) (L U : Finset ℕ)
     (hl : L ⊆ Finset.Ico X (2*X)) (hu : U ⊆ Finset.Ico (8*X) (9*X)) :
@@ -167,7 +167,7 @@ theorem window_moments {X c : ℕ} (hX : 0<X) (hc : c<X) (L U : Finset ℕ)
     T = e*M + X*(sumRows L U (10*X+c)).card ∧
       T + X*(sumRows L U e).card = (10*X+c)*M := by
   have h := two_target_moments (e := 9*X+c) hX (by simp) L U (window_sums hX hc hl hu)
-  simpa only [show 9*X+c+X = 10*X+c by omega] using h.2
+  simpa only [show 9*X+c+X = 10*X+c by lia] using h.2
 
 open FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet (FTDMCodedSample)
 open Goldbach.Research.FlickerFTDMTransmission (receive transmit timingTracks timingTracks_eq)
@@ -198,14 +198,14 @@ theorem sum_rows_le_frame {A E : ℕ} (hA : 0<A) (L U R : Finset ℕ)
     obtain ⟨hle,hR⟩ := hpos _ ha _ hg hs
     have hp := hl _ ha
     exact Finset.mem_inter.mpr ⟨(mem_frameWinners hA).mpr
-      ⟨⟨hp.two_le, by omega⟩,hp,(by simpa only [show E-v.1=v.2 by omega] using hu _ hg)⟩,hR⟩
+      ⟨⟨hp.two_le, by lia⟩,hp,(by simpa only [show E-v.1=v.2 by lia] using hu _ hg)⟩,hR⟩
   · rintro ⟨a,g⟩ h ⟨b,j⟩ h' hab
     have hs := (Finset.mem_filter.mp h).2
     have ht := (Finset.mem_filter.mp h').2
     change a+g=E at hs
     change b+j=E at ht
     change a=b at hab
-    exact Prod.ext hab (by omega)
+    exact Prod.ext hab (by lia)
 
 /-- For every member of the selected progression, these pairs live inside the primorial child. -/
 theorem window_rows_le_family_child {A X t : ℕ} (hA : 0<A) (hx : 4*510510 < X)
@@ -217,15 +217,25 @@ theorem window_rows_le_family_child {A X t : ℕ} (hA : 0<A) (hx : 4*510510 < X)
   obtain ⟨_,_,hp⟩ := hl _ ha
   obtain ⟨_,_,hq⟩ := hu _ hg
   have hcut := (aligned_cut_bounds t).1
-  have hca : a < childEnd t := by omega
+  have hca : a < childEnd t := by lia
   have pmod {p : ℕ} (h : p.Prime) (hh : 3<p) : p%6=1 ∨ p%6=5 := by
-    have ho := h.eq_two_or_odd.resolve_left (by omega : p≠2)
-    have h3 : ¬3 ∣ p := fun h3 => (by omega : p≠3) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three h).mp h3).symm
-    omega
-  have hrail : familyTarget t % 6 = 2 := by unfold familyTarget; omega
-  have ha6 := pmod hp (by omega)
-  have hg6 := pmod hq (by omega)
-  exact ⟨by omega, Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨by omega,hca⟩,by omega⟩⟩
+    have ho := h.eq_two_or_odd.resolve_left (by lia : p≠2)
+    have h3 : ¬3 ∣ p := fun h3 => (by lia : p≠3) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three h).mp h3).symm
+    have hm2 : (p % 6) % 2 = 1 := (Nat.mod_mod_of_dvd p ⟨3, rfl⟩).trans ho
+    have hm3 : (p % 6) % 3 ≠ 0 := fun hz => h3 (Nat.dvd_of_mod_eq_zero ((Nat.mod_mod_of_dvd p ⟨2, rfl⟩).symm.trans hz))
+    have hlt6 := Nat.mod_lt p (by norm_num : 0 < 6)
+    generalize hr : p % 6 = r at hlt6 hm2 hm3
+    interval_cases r <;> simp_all
+  have hrail : familyTarget t % 6 = 2 := by
+    unfold familyTarget
+    rw [show 7292 + 37777740 * t = 6 * (1215 + 6296290 * t) + 2 by ring, Nat.mul_add_mod]
+  have ha6 := pmod hp (by lia)
+  have hg6 := pmod hq (by lia)
+  have hsum6 : (a % 6 + g % 6) % 6 = 2 := by rw [← Nat.add_mod, hs, hrail]
+  have ha1 : a % 6 = 1 := by
+    rcases ha6 with h | h <;> rcases hg6 with hg | hg <;> rw [h, hg] at hsum6 <;>
+      first | exact h | norm_num at hsum6
+  exact ⟨by lia, Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨by lia,hca⟩,ha1⟩⟩
 
 open SquareTailCoverage (primeMask primeMask_bit)
 open limits.PrimeToPrimeComplementRelationships (GoldbachPrimePair)
@@ -240,7 +250,7 @@ theorem mem_primeWindow {lo hi n : ℕ} :
   simp only [primeWindow, Finset.mem_filter, Finset.mem_Ico, primeMask_bit]
   constructor
   · exact fun ⟨⟨hl,hh⟩,_,hp⟩ => ⟨hl,hh,hp⟩
-  · exact fun ⟨hl,hh,hp⟩ => ⟨⟨hl,hh⟩,by omega,hp⟩
+  · exact fun ⟨hl,hh,hp⟩ => ⟨⟨hl,hh⟩,by lia,hp⟩
 
 theorem primeWindow_eq_received_track (A lo hi : ℕ) (hl : 1≤lo)
     (ps : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9) :
@@ -251,7 +261,7 @@ theorem primeWindow_eq_received_track (A lo hi : ℕ) (hl : 1≤lo)
 
 private theorem factor_blocks_translate {d n : ℕ} (hd : 2≤d) (hn : d<n) (h : d∣n) :
     ¬n.Prime := fun hp => by
-  rcases hp.eq_one_or_self_of_dvd d h with he|he <;> omega
+  rcases hp.eq_one_or_self_of_dvd d h with he|he <;> lia
 
 /-- A fixed low-sum width c can be completely covered by inherited sources at unbounded X. -/
 theorem empty_edge_coefficient {X c : ℕ} (hc : 3≤c) (hx : c<X)
@@ -265,26 +275,26 @@ theorem empty_edge_coefficient {X c : ℕ} (hc : 3≤c) (hx : c<X)
   obtain ⟨hgl,_,hq⟩ := mem_primeWindow.mp hg
   let i := v.1-X
   let j := v.2-8*X
-  have ha' : v.1=X+i := by dsimp [i]; omega
-  have hg' : v.2=8*X+j := by dsimp [j]; omega
-  have hij : i+j=c := by omega
+  have ha' : v.1=X+i := by dsimp [i]; lia
+  have hg' : v.2=8*X+j := by dsimp [j]; lia
+  have hij : i+j=c := by lia
   by_cases hi : (2 ≤ i)
-  · have hdiv : i ∣ v.1 := by rw [ha']; exact dvd_add (hd i hi (by omega)) (dvd_refl i)
-    exact factor_blocks_translate hi (by omega : i<v.1) hdiv hp
-  · have hj : 2 ≤ j := by omega
-    have hdiv : j ∣ v.2 := by rw [hg']; exact dvd_add (dvd_mul_of_dvd_right (hd j hj (by omega)) 8) (dvd_refl j)
-    exact factor_blocks_translate hj (by omega : j<v.2)
+  · have hdiv : i ∣ v.1 := by rw [ha']; exact dvd_add (hd i hi (by lia)) (dvd_refl i)
+    exact factor_blocks_translate hi (by lia : i<v.1) hdiv hp
+  · have hj : 2 ≤ j := by lia
+    have hdiv : j ∣ v.2 := by rw [hg']; exact dvd_add (dvd_mul_of_dvd_right (hd j hj (by lia)) 8) (dvd_refl j)
+    exact factor_blocks_translate hj (by lia : j<v.2)
       hdiv hq
 
 theorem empty_edge_on_family {k : ℕ} (hk : 0<k) (hd : Nat.factorial 7292 ∣ k) :
     let X := 37777740*k
     sumRows (primeWindow X (2*X)) (primeWindow (8*X) (9*X)) (familyTarget (9*k)) = ∅ := by
   intro X
-  have he : familyTarget (9*k)=9*X+7292 := by unfold familyTarget X; omega
+  have he : familyTarget (9*k)=9*X+7292 := by unfold familyTarget X; ring
   rw [he]
-  apply empty_edge_coefficient (by decide) (by dsimp [X]; omega)
+  apply empty_edge_coefficient (by norm_num) (by dsimp [X]; lia)
   intro d h2 hle
-  exact (Nat.dvd_factorial (by omega) hle).trans (hd.trans (dvd_mul_left k 37777740))
+  exact (Nat.dvd_factorial (by lia) hle).trans (hd.trans (dvd_mul_left k 37777740))
 
 def centeredWidth (W E : ℕ) := W*(E/(10*W))
 
@@ -296,18 +306,18 @@ theorem centered_window_geometry {W E : ℕ} (hW : 0<W) (hE : 200*W≤E) :
     0<X ∧ 2*c<X ∧ E=10*X+c ∧
       ∀ s<X, (E-(X+s) ∈ Finset.Ico (8*X) (9*X) ↔ c<s) := by
   intro X c
-  have hd : 0<10*W := by omega
+  have hd : 0<10*W := by lia
   have hx : 10*X=10*W*(E/(10*W)) := by dsimp [X,centeredWidth]; ring
   have hr := Nat.mod_lt E hd
   have htotal := Nat.mod_add_div E (10*W)
-  have hq : 20 ≤ E/(10*W) := (Nat.le_div_iff_mul_le hd).mpr (by omega)
+  have hq : 20 ≤ E/(10*W) := (Nat.le_div_iff_mul_le hd).mpr (by lia)
   have hl := Nat.mul_le_mul_left W hq
   change W*20 ≤ X at hl
   dsimp only [c]
-  refine ⟨by omega, by omega, by omega, ?_⟩
+  refine ⟨by lia, by lia, by lia, ?_⟩
   intro s hs
   rw [Finset.mem_Ico]
-  omega
+  lia
 
 /-- Interior endpoint windows for a block lie in the recentered windows at their own sum. -/
 theorem interior_pair_in_centered_windows {W X a g : ℕ} (hW : 0<W)
@@ -316,10 +326,10 @@ theorem interior_pair_in_centered_windows {W X a g : ℕ} (hW : 0<W)
     a ∈ Finset.Ico Y (2*Y) ∧ g ∈ Finset.Ico (8*Y) (9*Y) := by
   intro Y
   have hy : 10*Y=10*W*((a+g)/(10*W)) := by dsimp [Y,centeredWidth]; ring
-  have hr := Nat.mod_lt (a+g) (show 0<10*W by omega)
+  have hr := Nat.mod_lt (a+g) (show 0<10*W by lia)
   have htot := Nat.mod_add_div (a+g) (10*W)
   simp only [Finset.mem_Ico]
-  omega
+  lia
 
 /-- A strict first-moment excess certifies the supplied target from its two independent windows. -/
 def centeredMargin (W E : ℕ) : Prop :=
@@ -338,7 +348,7 @@ theorem centered_margin_iff_window_pair {W E : ℕ} (hW : 0<W) (hE : 200*W≤E) 
   let U := primeWindow (8*X) (9*X)
   obtain ⟨hx,hc,he,_⟩ := centered_window_geometry hW hE
   change E=10*X+c at he
-  have h := (window_moments (X := X) (c := c) hx (by dsimp only [c,X]; omega) L U
+  have h := (window_moments (X := X) (c := c) hx (by dsimp only [c,X]; lia) L U
     (Finset.filter_subset _ _) (Finset.filter_subset _ _)).1
   rw [← he] at h
   change (9*X+c)*phaseMass X c L U < firstMoment X c L U ↔ _
@@ -347,7 +357,7 @@ theorem centered_margin_iff_window_pair {W E : ℕ} (hW : 0<W) (hE : 200*W≤E) 
   constructor
   · intro hpos
     by_contra! hz
-    have hzero : (sumRows L U E).card=0 := by omega
+    have hzero : (sumRows L U E).card=0 := by lia
     simp [hzero] at hpos
   · intro hpos
     exact Nat.lt_add_of_pos_right (Nat.mul_pos (show 0<X from hx) hpos)
@@ -358,7 +368,7 @@ theorem goldbach_of_centered_margin {W E : ℕ} (hW : 0<W) (hE : 200*W≤E)
   obtain ⟨hab,hs⟩ := Finset.mem_filter.mp hh
   obtain ⟨hal,hah,hp⟩ := mem_primeWindow.mp (Finset.mem_product.mp hab).1
   obtain ⟨hgl,hgh,hq⟩ := mem_primeWindow.mp (Finset.mem_product.mp hab).2
-  exact ⟨⟨a,g,hp,hq,by omega,hs⟩⟩
+  exact ⟨⟨a,g,hp,hq,by lia,hs⟩⟩
 
 /-- Target-specific MUR input to the verified prefix and the original all-even capstone. -/
 theorem binary_goldbach_of_centered_margins
@@ -368,7 +378,7 @@ theorem binary_goldbach_of_centered_margins
   apply SquareTailCoverage.binary_goldbach_from_activation_above_2097152
   intro M hM hres
   obtain ⟨W,hW,hsize,hm⟩ := h M hM hres
-  exact (WaveActivation.midpointWaveActivation_iff_goldbachPrimePair (by omega)).mpr
+  exact (WaveActivation.midpointWaveActivation_iff_goldbachPrimePair (by lia)).mpr
     (goldbach_of_centered_margin hW hsize hm)
 
 end ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.ProgressionTargetMoments

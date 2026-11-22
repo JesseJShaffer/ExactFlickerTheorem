@@ -328,38 +328,34 @@ private theorem tangentPow36_sound {pwr lamLo36 : ℕ} {lam : ℝ}
       exact h1.trans (h2.trans_le (div_le_div_of_nonneg_right hc P36_posR.le))
     exact hiPow36_ge 8 _ _ ((show (2 : ℕ) ^ 8 = 256 from rfl) ▸ hpwr) (by positivity) hbase
 
-def chi4M4Check36 (k cNum cDen u0N utN : ℕ) : Bool :=
-  let e2 := expPos36_any (2 * u0N) (2 * u0N)
-  let twoA := 2 * loMul36 PI4_LO36 e2.1
-  let expoHi := hiMul36 PI4_HI36 (hiMul36 (2 * u0N - P36) e2.2)
-  let e2t := expPos36_any (2 * utN) (2 * utN)
-  let lamT := 10 * loMul36 PI4_LO36 e2t.1
+def chi4M4Check36 (k cNum cDen u0N utN e2Lo e2Hi e2tLo e2tHi : ℕ) : Bool :=
+  let twoA := 2 * loMul36 PI4_LO36 e2Lo
+  let expoHi := hiMul36 PI4_HI36 (hiMul36 (2 * u0N - P36) e2Hi)
+  let lamT := 10 * loMul36 PI4_LO36 e2tLo
   let tailExpoOk :=
     if Nat.ble (2 * utN) P36 then true
-    else Nat.ble (5 * hiMul36 PI4_HI36 (hiMul36 (2 * utN - P36) e2t.2)) (128 * P36)
+    else Nat.ble (5 * hiMul36 PI4_HI36 (hiMul36 (2 * utN - P36) e2tHi)) (128 * P36)
   Nat.blt 0 k && Nat.blt 0 cNum && Nat.blt 0 cDen && Nat.blt (2 * k) 256 &&
     Nat.ble (P36 / 2) u0N && Nat.ble u0N (3 * P36) && Nat.ble utN (3 * P36) &&
     Nat.blt ((19 * P36) / 2) twoA && Nat.ble expoHi (128 * P36) &&
     Nat.blt 0 lamT && tailExpoOk
 
-def chi4M4Hi36 (k cNum cDen u0N utN : ℕ) : ℕ :=
-  let e2 := expPos36_any (2 * u0N) (2 * u0N)
-  let twoA := 2 * loMul36 PI4_LO36 e2.1
+def chi4M4Hi36 (k cNum cDen u0N utN e2Lo e2Hi e2tLo e2tHi : ℕ) : ℕ :=
+  let twoA := 2 * loMul36 PI4_LO36 e2Lo
   let lam0 := twoA - (3 * P36) / 2
   let lam1 := twoA - (7 * P36) / 2
   let lam2 := twoA - (11 * P36) / 2
   let lam3 := twoA - (15 * P36) / 2
   let lam4 := twoA - (19 * P36) / 2
-  let expoHi := hiMul36 PI4_HI36 (hiMul36 (2 * u0N - P36) e2.2)
+  let expoHi := hiMul36 PI4_HI36 (hiMul36 (2 * u0N - P36) e2Hi)
   let prefMain := (expPos36_any 0 expoHi).2
-  let e2t := expPos36_any (2 * utN) (2 * utN)
-  let lamT := 10 * loMul36 PI4_LO36 e2t.1
+  let lamT := 10 * loMul36 PI4_LO36 e2tLo
   let prefTail :=
     if Nat.ble (2 * utN) P36 then
-      let negExpoLo := 5 * loMul36 PI4_LO36 (loMul36 (P36 - 2 * utN) e2t.1)
+      let negExpoLo := 5 * loMul36 PI4_LO36 (loMul36 (P36 - 2 * utN) e2tLo)
       (expNeg36_bracket negExpoLo (negExpoLo + 1)).2
     else
-      let posExpoHi := 5 * hiMul36 PI4_HI36 (hiMul36 (2 * utN - P36) e2t.2)
+      let posExpoHi := 5 * hiMul36 PI4_HI36 (hiMul36 (2 * utN - P36) e2tHi)
       (expPos36_any 0 posExpoHi).2
   let pi1 := PI4_HI36
   let pi2 := hiSq36 pi1
@@ -404,14 +400,16 @@ theorem bool_and_split {a b : Bool} (h : (a && b) = true) : a = true ∧ b = tru
   Bool.and_eq_true_iff.mp h
 
 /-- Soundness of pure-`ℕ` `chi4ErrSimpHi36 (chi4M4Hi36 ...)`: proves the full Simpson `C^4` error bound! -/
-theorem chi4_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN : ℕ} {A B : ℝ}
-    (hN1 : 1 ≤ N) (hchk : chi4M4Check36 k cNum cDen u0N utN = true)
+theorem chi4_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN e2Lo e2Hi e2tLo e2tHi : ℕ} {A B : ℝ}
+    (hN1 : 1 ≤ N) (hchk : chi4M4Check36 k cNum cDen u0N utN e2Lo e2Hi e2tLo e2tHi = true)
+    (he2_eq : expPos36_any (2 * u0N) (2 * u0N) = (e2Lo, e2Hi))
+    (he2t_eq : expPos36_any (2 * utN) (2 * utN) = (e2tLo, e2tHi))
     (hA : A = (aN : ℝ) / (P36 : ℝ)) (hB : B = (bN : ℝ) / (P36 : ℝ)) (hABn : aN ≤ bN)
     (hh : (B - A) / (2 * (N : ℝ)) = (hN : ℝ) / (P36 : ℝ)) :
     let c : ℝ := (cNum : ℝ) / (cDen : ℝ)
     |(∫ u in A..B, (u / c) ^ (2 * k) * chi4Phi u) -
       compositeSimpsonAB (fun u => (u / c) ^ (2 * k) * chi4Phi u) A B N| ≤
-      (chi4ErrSimpHi36 (chi4M4Hi36 k cNum cDen u0N utN) (bN - aN) hN : ℝ) / (P36 : ℝ) := by
+      (chi4ErrSimpHi36 (chi4M4Hi36 k cNum cDen u0N utN e2Lo e2Hi e2tLo e2tHi) (bN - aN) hN : ℝ) / (P36 : ℝ) := by
   dsimp only
   unfold chi4M4Check36 at hchk; dsimp only at hchk
   obtain ⟨hchk, htailExpoOk⟩ := bool_and_split hchk
@@ -431,11 +429,11 @@ theorem chi4_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN : ℕ} 
   have hu0_half : P36 / 2 ≤ u0N := Nat.le_of_ble_eq_true hu0_lo_b
   have hu0_le3 : u0N ≤ 3 * P36 := Nat.le_of_ble_eq_true hu0N_b
   have hut_le3 : utN ≤ 3 * P36 := Nat.le_of_ble_eq_true hutN_b
-  have htwoA_gt : (19 * P36) / 2 < 2 * loMul36 PI4_LO36 (expPos36_any (2 * u0N) (2 * u0N)).1 :=
+  have htwoA_gt : (19 * P36) / 2 < 2 * loMul36 PI4_LO36 e2Lo :=
     Nat.le_of_ble_eq_true htwoA_b
-  have hexpoHi_le : hiMul36 PI4_HI36 (hiMul36 (2 * u0N - P36) (expPos36_any (2 * u0N) (2 * u0N)).2) ≤ 128 * P36 :=
+  have hexpoHi_le : hiMul36 PI4_HI36 (hiMul36 (2 * u0N - P36) e2Hi) ≤ 128 * P36 :=
     Nat.le_of_ble_eq_true hexpoHi_b
-  have hlamT_pos : 0 < 10 * loMul36 PI4_LO36 (expPos36_any (2 * utN) (2 * utN)).1 :=
+  have hlamT_pos : 0 < 10 * loMul36 PI4_LO36 e2tLo :=
     Nat.le_of_ble_eq_true hlamT_b
   set c : ℝ := (cNum : ℝ) / (cDen : ℝ)
   have hc_pos : 0 < c := div_pos (Nat.cast_pos.mpr hcNum) (Nat.cast_pos.mpr hcDen)
@@ -446,15 +444,15 @@ theorem chi4_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN : ℕ} 
   set ut : ℝ := (utN : ℝ) / (P36 : ℝ)
   have h2u0_eq : ((2 * u0N : ℕ) : ℝ) / (P36 : ℝ) = 2 * u0 := by dsimp only [u0]; push_cast; ring
   have he2 := expPos36_any_sound (by linarith : 2 * u0N ≤ 128 * P36) h2u0_eq.le h2u0_eq.ge
+  rw [he2_eq] at he2
   have h2ut_eq : ((2 * utN : ℕ) : ℝ) / (P36 : ℝ) = 2 * ut := by dsimp only [ut]; push_cast; ring
   have he2t := expPos36_any_sound (by linarith : 2 * utN ≤ 128 * P36) h2ut_eq.le h2ut_eq.ge
+  rw [he2t_eq] at he2t
   have hpi := pi_div_four_bracket36
   have hP36_2 : 2 * (P36 / 2) = P36 := by unfold P36; norm_num
   have hu0_ge_half : (1 / 2 : ℝ) ≤ u0 := by
     have : (P36 : ℝ) ≤ 2 * (u0N : ℝ) := by exact_mod_cast (show P36 ≤ 2 * u0N by linarith)
     dsimp only [u0]; rw [le_div_iff₀ P36_posR]; linarith
-  set e2Lo := (expPos36_any (2 * u0N) (2 * u0N)).1
-  set e2Hi := (expPos36_any (2 * u0N) (2 * u0N)).2
   set twoA := 2 * loMul36 PI4_LO36 e2Lo
   have htwoA_le : (twoA : ℝ) / (P36 : ℝ) ≤ 2 * (Real.pi / 4) * ((e2Lo : ℝ) / (P36 : ℝ)) := by
     dsimp only [twoA]; push_cast; rw [mul_div_assoc, mul_assoc]
@@ -477,8 +475,6 @@ theorem chi4_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN : ℕ} 
     have hep := expPos36_any_sound (x := (Real.pi / 4) * Real.exp (2 * u0) * (2 * u0 - 1)) hexpoHi_le h0le hexpo_le
     refine (Real.exp_le_exp.mpr (by ring_nf; linarith)).trans hep.2.2
   -- Tail tangent bound:
-  set e2tLo := (expPos36_any (2 * utN) (2 * utN)).1
-  set e2tHi := (expPos36_any (2 * utN) (2 * utN)).2
   set lamT := 10 * loMul36 PI4_LO36 e2tLo
   have hlamT_le : (lamT : ℝ) / (P36 : ℝ) ≤ 2 * (5 * (Real.pi / 4)) * ((e2tLo : ℝ) / (P36 : ℝ)) - 0 := by
     dsimp only [lamT]; push_cast; rw [mul_div_assoc, sub_zero]
@@ -717,7 +713,7 @@ theorem chi4_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN : ℕ} 
       exact add_le_add (add_le_add (add_le_add (add_le_add ht0' (hscale 580 (by norm_num) ht1)) (hscale 1240 (by norm_num) ht2)) (hscale 576 (by norm_num) ht3)) (hscale 64 (by norm_num) ht4)
     · rw [Nat.cast_mul, Nat.cast_ofNat, mul_div_assoc]; exact hscale 260000 (by norm_num) htt
   -- Connect to `scaled_uPow_simpsonAB_error_k1` / `_ge2` and `chi4ErrSimpHi36`:
-  set M4N := chi4M4Hi36 k cNum cDen u0N utN
+  set M4N := chi4M4Hi36 k cNum cDen u0N utN e2Lo e2Hi e2tLo e2tHi
   have hM4_div : ∀ (num : ℕ), (num : ℝ) / (P36 : ℝ) ≤ c ^ (2 * k) * ((ceilDiv (num * cDen ^ (2 * k)) (cNum ^ (2 * k)) : ℕ) : ℝ) / (P36 : ℝ) := fun num => by
     have hcd := le_ceilDiv_real (a := num * cDen ^ (2 * k)) (b := cNum ^ (2 * k)) (pow_pos hcNum _)
     have h1 : (num : ℝ) ≤ c ^ (2 * k) * ((ceilDiv (num * cDen ^ (2 * k)) (cNum ^ (2 * k)) : ℕ) : ℝ) := by

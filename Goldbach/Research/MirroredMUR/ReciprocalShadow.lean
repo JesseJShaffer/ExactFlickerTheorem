@@ -21,7 +21,7 @@ theorem reciprocal_sqrt_le_head {B z q : ℕ} (cube : B < (z+1)^3) (late : z < q
   exact (not_le_of_gt cube) contradiction
 
 /-- The incoming candidate already fixes the FTDM product and quotient.
-Use the smaller square root of the owner's quotient interval to decide
+Use the smaller square root of the owner's quotient interval to determine
 whether its physical address clears the complete shell head. -/
 theorem cofactor_head_iff_reciprocal_clear {ws z S A B q w r : ℕ} {D : Finset ℕ}
     (cube : B < (z+1)^3) (source : q ∈ bp2Primes z S)
@@ -39,17 +39,17 @@ theorem cofactor_head_iff_reciprocal_clear {ws z S A B q w r : ℕ} {D : Finset 
     exact (Finset.mem_filter.mp live).2.2.2 p prime
       (small.trans (reciprocal_sqrt_le_head cube late)) (dvd_mul_of_dvd_right divides q)
   · intro clear
-    have two : 2 ≤ r := by have := primeQ.two_le; omega
+    have two : 2 ≤ r := by have := primeQ.two_le; lia
     have primeR := gate1_inactive_above_sqrt two top clear
     have free (p : ℕ) (prime : p.Prime) (small : p ≤ z) : ¬p ∣ q*r := by
       intro hit
       rcases prime.dvd_mul.mp hit with h | h
       · have := (Nat.prime_dvd_prime_iff_eq prime primeQ).mp h
-        omega
+        lia
       · have := (Nat.prime_dvd_prime_iff_eq prime primeR).mp h
-        omega
+        lia
     refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨lo, hi⟩, ?_, ?_, free⟩
-    · exact primeQ.two_le.trans (Nat.le_mul_of_pos_right q (by omega))
+    · exact primeQ.two_le.trans (Nat.le_mul_of_pos_right q (by lia))
     · exact Nat.coprime_of_dvd (fun p prime hit divides =>
         free p prime (headFits p prime divides) hit)
 
@@ -96,7 +96,7 @@ theorem physical_late_source_cap {z S B n : ℕ} (pos : 0 < n) (top : n ≤ B)
   have prod := Nat.le_of_dvd pos (cop.mul_dvd_of_dvd_of_dvd dpq dr)
   have lower := Nat.mul_le_mul (Nat.mul_le_mul fp fq) fr
   rw [show (z+1)^3 = (z+1)*(z+1)*(z+1) by ring] at cube
-  omega
+  lia
 
 /-- A two-source hit in the open shell has a third, earlier multiplier in
 [2,z]. Its quotient and physical location are the same on both owner rows. -/
@@ -112,11 +112,11 @@ theorem double_late_divisor_has_head_multiplier {z S B n p q : ℕ}
   obtain ⟨m, eq⟩ := ((Nat.coprime_primes primeP primeQ).mpr distinct).mul_dvd_of_dvd_of_dvd hitP hitQ
   refine ⟨m, eq, ?_, ?_⟩
   · by_contra! small
-    have bound := Nat.mul_le_mul_left (p*q) (show m ≤ 1 by omega)
+    have bound := Nat.mul_le_mul_left (p*q) (show m ≤ 1 by lia)
     have cap := Nat.mul_le_mul highP highQ
     rw [sq] at above
     simp only [mul_one] at bound
-    omega
+    lia
   · by_contra! big
     have bound := Nat.mul_le_mul (Nat.mul_le_mul (Nat.succ_le_of_lt lateP) (Nat.succ_le_of_lt lateQ))
       (Nat.succ_le_of_lt big)
@@ -141,9 +141,9 @@ theorem primorial_half_wave_exact {ws z S A B k : ℕ} {T D : Finset ℕ}
   rcases T.eq_empty_or_nonempty with empty | ⟨n, hn⟩
   · subst T
     simp only [primesOnSubset, Finset.filter_empty, Finset.card_empty, Nat.cast_zero] at balance ⊢
-    omega
+    lia
   · have free := (Finset.mem_filter.mp (rough hn)).2.2.2
-    have n2 := free 2 Nat.prime_two (by omega)
+    have n2 := free 2 Nat.prime_two (by lia)
     have n3 := free 3 Nat.prime_three head
     have nf := frame n (clip hn)
     have noShadow (q : ℕ) (pending : q ∈ bp2Primes z S \ resolved) :
@@ -159,13 +159,42 @@ theorem primorial_half_wave_exact {ws z S A B k : ℕ} {T D : Finset ℕ}
         intro divides
         rcases pp.dvd_mul.mp divides with dq | dr
         · have same := (Nat.prime_dvd_prime_iff_eq pp primeQ).mp dq
-          omega
+          lia
         · have hw := factor.trans (six q pending)
           exact pp.ne_one (Nat.dvd_one.mp (cop.gcd_eq_one ▸ Nat.dvd_gcd dr hw))
       have a2 := avoid 2 Nat.prime_two (by norm_num) (by norm_num)
       have a3 := avoid 3 Nat.prime_three le_rfl (by norm_num)
       have sameFrame := frame (q*r) member
-      have same : q*r = n := by omega
+      have hdiv_n := Nat.div_add_mod n 3
+      have hdiv_qr := Nat.div_add_mod (q*r) 3
+      have hn_m3 : n % 3 ≠ 0 := fun h => n3 (Nat.dvd_of_mod_eq_zero h)
+      have hqr_m3 : (q*r) % 3 ≠ 0 := fun h => a3 (Nat.dvd_of_mod_eq_zero h)
+      have hn_m2 : n % 2 = 1 := by
+        have hlt := Nat.mod_lt n Nat.zero_lt_two
+        have hne : n % 2 ≠ 0 := fun h => n2 (Nat.dvd_of_mod_eq_zero h)
+        lia
+      have hqr_m2 : (q*r) % 2 = 1 := by
+        have hlt := Nat.mod_lt (q*r) Nat.zero_lt_two
+        have hne : (q*r) % 2 ≠ 0 := fun h => a2 (Nat.dvd_of_mod_eq_zero h)
+        lia
+      have hpar_eq : (n % 3) % 2 = ((q * r) % 3) % 2 := by
+        have h1 : (3 * k + n % 3) % 2 = 1 := by rwa [← nf, hdiv_n]
+        have h2 : (3 * k + (q * r) % 3) % 2 = 1 := by rwa [← sameFrame, hdiv_qr]
+        have hlt1 := Nat.mod_lt (3 * k) Nat.zero_lt_two
+        have hlt2 := Nat.mod_lt (n % 3) (by norm_num : 0 < 3)
+        have hlt3 := Nat.mod_lt ((q * r) % 3) (by norm_num : 0 < 3)
+        rw [Nat.add_mod] at h1 h2
+        generalize ha : (3 * k) % 2 = a at hlt1 h1 h2
+        generalize hb : n % 3 = b at hlt2 hn_m3 h1
+        generalize hc : (q * r) % 3 = c at hlt3 hqr_m3 h2
+        interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all
+      have hm3_eq : n % 3 = (q * r) % 3 := by
+        have hlt1 := Nat.mod_lt n (by norm_num : 0 < 3)
+        have hlt2 := Nat.mod_lt (q * r) (by norm_num : 0 < 3)
+        generalize hb : n % 3 = b at hlt1 hn_m3 hpar_eq
+        generalize hc : (q * r) % 3 = c at hlt2 hqr_m3 hpar_eq
+        interval_cases b <;> interval_cases c <;> simp_all
+      have same : q*r = n := by rw [← hdiv_qr, ← hdiv_n, sameFrame, nf, hm3_eq]
       exact excluded (same ▸ hn)
     rw [Finset.sum_eq_zero noShadow, Nat.cast_zero, add_zero] at balance
     rw [balance, max_eq_right (by positivity)]
