@@ -1,16 +1,16 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "date": "2026-11-21",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 123,
+  "total_modules": 128,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
     "NS-3: Legacy root namespaces (`ESZeros`, `ES_Zeros`, `FiveUP`, `FiberSpace`) are hard-blocked",
     "NS-4: UpperCamelCase types; lowerCamelCase defs (`Exec`/`Q`/`Int`/`Z` suffixes); lower_snake_case theorems",
     "NS-5: GUARD-24 reserves `p_1, p_2` exclusively for prime target pairs (`d, u` for composite divisors)",
-    "NS-6: Exact character-for-character directory/stem preservation across all 10 domain folders and 12 subpackages"
+    "NS-6: Exact character-for-character directory/stem preservation across all 11 domain folders and 12 subpackages"
   ],
   "modules": [
     {
@@ -1488,6 +1488,66 @@
       "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
       "relDiskPath": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
       "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 124,
+      "stageNumber": 11,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LegendreClosure",
+      "subpackage": null,
+      "moduleStem": "Gate1WPhaseTemplates",
+      "importPath": "LegendreClosure.Gate1WPhaseTemplates",
+      "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.Gate1WPhaseTemplates",
+      "relDiskPath": "LegendreClosure/Gate1WPhaseTemplates.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 125,
+      "stageNumber": 11,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LegendreClosure",
+      "subpackage": null,
+      "moduleStem": "KorialFTDMFilterBank",
+      "importPath": "LegendreClosure.KorialFTDMFilterBank",
+      "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.KorialFTDMFilterBank",
+      "relDiskPath": "LegendreClosure/KorialFTDMFilterBank.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 126,
+      "stageNumber": 11,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LegendreClosure",
+      "subpackage": null,
+      "moduleStem": "KRootReciprocalTower",
+      "importPath": "LegendreClosure.KRootReciprocalTower",
+      "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.KRootReciprocalTower",
+      "relDiskPath": "LegendreClosure/KRootReciprocalTower.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 127,
+      "stageNumber": 11,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LegendreClosure",
+      "subpackage": null,
+      "moduleStem": "TwinLaneBlockageAndDualGears",
+      "importPath": "LegendreClosure.TwinLaneBlockageAndDualGears",
+      "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears",
+      "relDiskPath": "LegendreClosure/TwinLaneBlockageAndDualGears.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 128,
+      "stageNumber": 11,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LegendreClosure",
+      "subpackage": null,
+      "moduleStem": "LegendreSingleSquareShellCapstone",
+      "importPath": "LegendreClosure.LegendreSingleSquareShellCapstone",
+      "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone",
+      "relDiskPath": "LegendreClosure/LegendreSingleSquareShellCapstone.lean",
+      "quarantinedRC": false
     }
   ]
 }

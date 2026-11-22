@@ -95,6 +95,12 @@ globs = ["RiemannHypothesis.ComplexBridge.+"]
 name = "RiemannHypothesisResearch"
 roots = ["RiemannHypothesis.Research"]
 globs = ["RiemannHypothesis.Research.+"]
+
+# Opt-in Stage 11 Discrete Legendre Closure (5/5 pure ℕ/ℤ/ℚ; builds via `lake build LegendreClosure`):
+[[lean_lib]]
+name = "LegendreClosure"
+roots = ["LegendreClosure"]
+globs = ["LegendreClosure.+"]
 #
 # [[lean_lib]]
 # name = "ExactFlickerTheorem"

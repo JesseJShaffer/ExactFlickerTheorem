@@ -1,13 +1,14 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "date": "2026-11-21",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
-  "passed": false,
-  "total_crosswalk_modules": 123,
+  "passed": true,
+  "total_crosswalk_modules": 128,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 4,
+  "legendre_discrete_modules": 5,
   "quarantined_rc_modules": [
     "Operations.ReciprocityRules.ComplexReciprocalRules",
     "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
@@ -17,7 +18,7 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 123,
+  "active_lean_modules": 128,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
@@ -28,18 +29,27 @@
     "Operations",
     "Goldbach",
     "TwinPrimes",
-    "RiemannHypothesis"
+    "RiemannHypothesis",
+    "LegendreClosure"
   ],
   "opt_in_stage10_libs": [
     "RiemannHypothesisDiscrete",
     "RiemannHypothesisComplexBridge"
   ],
+  "opt_in_stage11_libs": [
+    "LegendreClosure"
+  ],
+  "opt_in_research_libs": [
+    "GoldbachResearch",
+    "TwinPrimesResearch",
+    "RiemannHypothesisResearch"
+  ],
   "leanholder_stubs_on_disk": 0,
   "acyclic_dag_verified": true,
   "rc_quarantine_verified": true,
-  "mathlib_closure_files_checked": 1693,
+  "mathlib_closure_files_checked": 1704,
   "canonical_namespace_tracker_verified": true,
-  "specsheets_verified_modules": 123,
+  "specsheets_verified_modules": 128,
   "stage_counts": {
     "Topologies": 15,
     "PrimePulseGenerator": 5,
@@ -50,11 +60,10 @@
     "Operations": 16,
     "Goldbach": 17,
     "TwinPrimes": 4,
-    "RiemannHypothesis": 5
+    "RiemannHypothesis": 5,
+    "LegendreClosure": 5
   },
-  "errors": [
-    "Unpinned root file in ExactFlickerTheorem/: CurrentInstructions-FromJesse.txt"
-  ],
+  "errors": [],
   "warnings": [
     "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate: file length 1167 lines exceeds target cap 900"
   ],

@@ -1,11 +1,12 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "date": "2026-11-21",
-  "total_modules": 123,
+  "total_modules": 128,
   "main_backbone_modules": 114,
   "parked_twin_primes_modules": 4,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 4,
+  "legendre_discrete_modules": 5,
   "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
   "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
   "modules": [
@@ -1663,6 +1664,103 @@
         "Mathlib.NumberTheory.LSeries.ZetaZeros"
       ],
       "quarantined_rc": true
+    },
+    {
+      "index": 124,
+      "stage": 11,
+      "folder": "LegendreClosure",
+      "module": "LegendreClosure.Gate1WPhaseTemplates",
+      "canonical_namespace": "ExactFlickerTheorem.LegendreClosure.Gate1WPhaseTemplates",
+      "stub_path": "LegendreClosure/Gate1WPhaseTemplates.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers",
+        "Topologies.ModularTopologies",
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+        "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
+        "Operations.OMC.QuotientWaveShearCRT",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 125,
+      "stage": 11,
+      "folder": "LegendreClosure",
+      "module": "LegendreClosure.KorialFTDMFilterBank",
+      "canonical_namespace": "ExactFlickerTheorem.LegendreClosure.KorialFTDMFilterBank",
+      "stub_path": "LegendreClosure/KorialFTDMFilterBank.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
+        "LegendreClosure.Gate1WPhaseTemplates"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 126,
+      "stage": 11,
+      "folder": "LegendreClosure",
+      "module": "LegendreClosure.KRootReciprocalTower",
+      "canonical_namespace": "ExactFlickerTheorem.LegendreClosure.KRootReciprocalTower",
+      "stub_path": "LegendreClosure/KRootReciprocalTower.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers",
+        "Topologies.Domains.PvenDomains",
+        "Topologies.Domains.ExactExponentDomains_PrimeEx",
+        "Topologies.GeometricTopologies",
+        "ExactSpecies.RSC_canonicalDefinitions",
+        "LimitsAndBounds.CompositeKnowledgeRules",
+        "LimitsAndBounds.LPFownershipRules",
+        "LimitsAndBounds.GPFownershipRules",
+        "Operations.ReciprocityRules.ReciprocityRules",
+        "Operations.ReciprocityRules.ReciprocalRules",
+        "RiemannHypothesis.SingleSourceFlickerAndGaussBurau"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 127,
+      "stage": 11,
+      "folder": "LegendreClosure",
+      "module": "LegendreClosure.TwinLaneBlockageAndDualGears",
+      "canonical_namespace": "ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears",
+      "stub_path": "LegendreClosure/TwinLaneBlockageAndDualGears.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.FourRailPrimeSpecies",
+        "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
+        "FlickerWaveform.Evolution.LucasLimiters",
+        "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+        "TwinPrimes.TwinWaveFunctions",
+        "TwinPrimes.TwinMod24ParityExclusion",
+        "LegendreClosure.Gate1WPhaseTemplates"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 128,
+      "stage": 11,
+      "folder": "LegendreClosure",
+      "module": "LegendreClosure.LegendreSingleSquareShellCapstone",
+      "canonical_namespace": "ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone",
+      "stub_path": "LegendreClosure/LegendreSingleSquareShellCapstone.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.PrimePulseGeneratorSource",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+        "LimitsAndBounds.LocalModularRestrictions",
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity",
+        "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
+        "LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate",
+        "Operations.OvercomingSelbergParity",
+        "TwinPrimes.TwinSegmentRelayAndBisection",
+        "LegendreClosure.Gate1WPhaseTemplates",
+        "LegendreClosure.KorialFTDMFilterBank",
+        "LegendreClosure.KRootReciprocalTower",
+        "LegendreClosure.TwinLaneBlockageAndDualGears"
+      ],
+      "quarantined_rc": false
     }
   ]
 }
