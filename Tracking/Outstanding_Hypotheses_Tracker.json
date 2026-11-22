@@ -14,9 +14,10 @@
   "unconditional_verified_floors": {
     "goldbach_binary_canonical_max_E": 60060,
     "goldbach_binary_canonical_max_M": 30030,
-    "goldbach_binary_research_max_E": 223092868,
-    "goldbach_binary_research_max_M": 111546434,
-    "goldbach_binary_research_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
+    "goldbach_binary_research_max_E": 223092870,
+    "goldbach_binary_research_max_M": 111546435,
+    "goldbach_binary_research_source": "Tracking/Goldbach_Legendre_Regression_2026-11-21.md",
+    "goldbach_binary_research_stage19_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
     "goldbach_ternary_canonical_max_N_odd": 60063,
     "goldbach_ternary_research_max_N_odd": 319092879,
     "goldbach_ternary_research_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
@@ -150,7 +151,9 @@
       "symbol": "FTDMFlickerSelectorMarginAbove",
       "consumer": "binary_goldbach_from_ftdm_flicker_selector_deconstruction / ternary_goldbach_from_constructive_base_and_ftdm_selector",
       "status": "OPEN_CONJECTURE",
-      "implied_by": ["HYP-GB-05"]
+      "implied_by": ["HYP-GB-05"],
+      "implies": ["HYP-GB-05"],
+      "research_note": "The two residual families are equivalent at every prefix. The selector proposition is independent of its parameter A."
     },
     {
       "id": "HYP-GB-05",
@@ -162,6 +165,7 @@
       "consumer": "binary_goldbach_from_constructive_base_and_wave_activation / ternary_goldbach_from_constructive_base_and_wave_activation",
       "status": "OPEN_CONJECTURE",
       "implies": ["HYP-GB-04"],
+      "implied_by": ["HYP-GB-04"],
       "research_note": "PrimorialWaveStage19.binary_from_activation_above_111546434 reduces the remaining premise to residual M >= 111546435. On genuine a+qr rows with a,q > 3 and q < r, source_three_pools classifies both reflected source-3 pools on each rail. The square-root screen still has to furnish a winner at each residual target. The large-failure concentration argument is a written deduction."
     },
     {
@@ -173,6 +177,8 @@
       "symbol": "CubicSpeciesMarginAbove",
       "consumer": "binary_goldbach_of_cubicSpecies_margin_above_30030",
       "status": "OPEN_CONJECTURE",
+      "implies": ["HYP-GB-08"],
+      "audit_equivalence": "At a given M the gate is equivalent to an ordered prime pair p+q=2M with 3 <= p and 2M < p^3.",
       "notes": "SquareTailCoverage proves zero square-root loss on its stated carrier. The separate research activation theorem uses the verified prefix 4 <= E < 223092870 and takes residual M >= 111546435. CubicSpeciesMarginAbove retains the parameter of its own capstone."
     },
     {
@@ -193,6 +199,8 @@
       "line": 282,
       "symbol": "PositiveTrackFloor (residual family)",
       "consumer": "binary_goldbach_of_residual_track_floors",
+      "implied_by": ["HYP-GB-06"],
+      "audit_equivalence": "At E some PositiveTrackFloor exists exactly when an ordered prime pair p+q=E has q < p^3.",
       "status": "OPEN_CONJECTURE"
     },
     {
@@ -201,8 +209,10 @@
       "layer": "Opt-In Goldbach/Research",
       "file": "Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean",
       "line": 226,
-      "symbol": "shiftedOverlapHits.Nonempty (composite offsets with target at least 12000000)",
+      "symbol": "shiftedOverlapHits.Nonempty (remaining composite offsets with target above 223092870)",
       "consumer": "binary_goldbach_of_remaining_composite_steps in Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean, via binary_goldbach_of_composite_step_hits",
+      "research_source": "Tracking/Goldbach_Legendre_Regression_2026-11-21.md",
+      "notes": "The mirrored prime coefficient equals the oriented previous-prime bitmap bit at every physical degree for every legal shift. A hit at each residual composite offset remains to be proved.",
       "status": "OPEN_CONJECTURE"
     },
     {
