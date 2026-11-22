@@ -1,0 +1,177 @@
+22 November 2026 · G2.24–G2.26 · baseline b6fca0a on ClosingStep08
+Lean 4.36.0. Compiled all three opt-in modules with -DwarningAsError=true. Each module passed independent leanchecker replay. All 27 public theorems were queried with #print axioms. The union was propext, Classical.choice and Quot.sound. The published one-prime theorems appear as proposition parameters.
+
+Commands used with the pinned, isolated dependency build
+python3 /tmp/eft-mirrored-continuance-WpegZLcy/build-ledger.py ShellHeadMatching ExplicitIntervalSlack PrimorialTailDensity
+python3 /tmp/eft-mirrored-continuance-WpegZLcy/build-ledger.py --check=Goldbach.Research.MirroredMUR.ExplicitIntervalSlack
+python3 /tmp/eft-mirrored-continuance-WpegZLcy/build-ledger.py --check=Goldbach.Research.MirroredMUR.ShellHeadMatching
+python3 /tmp/eft-mirrored-continuance-WpegZLcy/build-ledger.py --check=Goldbach.Research.MirroredMUR.PrimorialTailDensity
+
+Kernel replay output
+replaying Goldbach.Research.MirroredMUR.ShellHeadMatching
+replaying Goldbach.Research.MirroredMUR.ExplicitIntervalSlack
+replaying Goldbach.Research.MirroredMUR.PrimorialTailDensity
+
+Source SHA-256
+6c07c13448728f5ebd9786bd3df3fbff44d013967f5998113928ad8d17240d1b  Goldbach/Research/MirroredMUR/ExplicitIntervalSlack.lean
+660e0d4ac1b079b37f628e2695df089f3eb220813a5b3218ef91cbfefa35eb03  Goldbach/Research/MirroredMUR/ShellHeadMatching.lean
+5c23b10e9c6f71bba41cc783248be938a427a50b424a0ed5f95cecbda7b233d4  Goldbach/Research/MirroredMUR/PrimorialTailDensity.lean
+201cbef1c379d784ac2f08a49b1165de14f5fd8fa6d13a152b0b759c6e65aae4  Tracking/Build_Audits/audit_goldbach_shell_matching.py
+c67004e2f080110b14197c65ae96c480fbf3b217b20f36832306762e0dcf220d  research/5UP_Stage11_DualClock_FTDM_G6_v0_4_Package/5UP_Stage11_DualClock_FTDM_Capacity_v0_4.py
+1d60fca40310e76ae46d9f75ad144c61e22ef8349a3e0153e4c7c5d501812aaa  research/5UP_Stage11_DualClock_FTDM_G6_v0_4_Package/LegendreFTDMDualClockRailBridge_v0_4_UNCOMPILED.lean
+
+New regression driver, identical output on two runs
+python3 -B Tracking/Build_Audits/audit_goldbach_shell_matching.py
+
+Matching vs independent augmenting paths: 15360 cases
+Earlier two-clock tests: 502 shells, 608 tail products; S=1000000, q cutoff=998587, earlier square-root cutoff=1000, distinct products=10
+First sufficient stage k=1: z=3, S threshold=49
+First sufficient stage k=2: z=7, S threshold=44521
+First sufficient stage k=3: z=23, S threshold=49770429091022641
+First sufficient stage k=4: z=79, S threshold=62 decimal digits
+First sufficient stage k=5: z=257, S threshold=207 decimal digits
+S=1000000, W=210, physical bilateral prefix=101, tail=10, source-band width=1413, totient cap=336
+S=1000000, W=223092870, physical bilateral prefix=49, tail=10, source-band width=1413, totient cap=36495360
+First 128 shells at the k=2 primorial threshold; smallest (2*head-band,S,head,band) (7857, 44552, 4077, 297)
+Advance exact-target test on 3000 evens 3964595060..3964601058, physical clip rounded inward to whole 210-waves
+fraction certificates by rail [500, 133, 151, 500, 123, 150]
+totient certificates by rail [500, 500, 500, 500, 500, 500]
+Smallest (2*joint_head-bands,E,L,U,clip_lo,clip_exclusive_hi,head,totient_cap,verified_winners) (-186, 3964598342, 44522, 44523, 1982211840, 1982297520, 204, 192, 204)
+Frozen four-wave clips: 6000 consecutive evens beginning 223093292
+slack | certified targets | rail counts for E mod 12 = 0,2,4,6,8,10
+0 1374 [466, 147, 96, 450, 130, 85]
+2 4006 [774, 770, 472, 756, 771, 463]
+4 5597 [937, 938, 926, 928, 944, 924]
+6 5923 [997, 985, 979, 997, 988, 977]
+12 6000 [1000, 1000, 1000, 1000, 1000, 1000]
+24 6000 [1000, 1000, 1000, 1000, 1000, 1000]
+First positive matched margin [(0, 1374), (2, 2632), (4, 1591), (6, 326), (12, 77), (24, 0), (None, 0)]
+Examples (E,L,U,clip_lo,clip_hi,budget,edges_at_0,edges_at_X,p,q,E-p-q)
+2 (223093292, 10561, 10561, 111537510, 111538349, 4, 4, 16, 111537529, 111555761, 2)
+4 (223093578, 10561, 10561, 111537930, 111538769, 4, 4, 8, 111537931, 111555643, 4)
+6 (223096040, 10561, 10561, 111540240, 111541079, 4, 1, 5, 111540727, 111555307, 6)
+12 (223096448, 10561, 10561, 111540660, 111541499, 4, 1, 12, 111540677, 111555761, 10)
+Checked small odd offset cutoff 535, first miss 537, the 382-gap at the published seam, 190 initial square shells, and all interval constants.
+
+Incoming v0.4 suite
+python3 -B test_5UP_Stage11_DualClock_FTDM_Capacity_v0_4.py
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 6.789s
+
+OK
+PASS fixed eight-carrier W210 positivity is FALSE at S=10561
+PASS quarter-shell P_R7 +5 recovers first eight-carrier blockage
+PASS W210 -> W2310 lifts global margin -84 -> +91
+PASS S15000 eight-carrier obstruction with spatial and wheel recovery
+PASS exact prospective = owner-hit + early-shadow ghost partition S15000
+PASS ghost partition reconciles FTDM prime cardinality S50000
+PASS three source-specific wheel credits exactly equal cofactor ghost LPFs 11,13,17
+PASS wheel refinement nonnegative and rail additivity
+PASS depth-limited W210 returns INCONCLUSIVE rather than a fabricated certificate
+PASS cofactor cube horizon + independent trial-factor spot checks
+PASS initial margin and selection use no candidate prime-label oracle
+PASS S50000 W30030 positive global while W210 needs four levels
+PASS first eight-carrier failure after S=10000 is exactly S=10561
+PASS independent completed FTDM agrees with 1585 dual-shadow prime cardinal
+
+Rebuild parameters for the incoming main script, with separate temporary output directories. The four wheels in each case were 210, 2310, 30030 and 510510.
+--shells 9489 15000 50000 100000 --max-depth 10 --ghost-audit 15000 50000
+--shells 10561 15000 50000 100000 --max-depth 10 --ghost-audit 15000 50000
+--shells 1000000 --max-depth 12 --ghost-audit
+
+Byte-identical archived outputs and SHA-256
+ee31b81e2f6638912e32ee789adc4e1985a1ef91626374179c15f6f427eeb1f8  5UP_Stage11_DualClock_v0_4_results/adaptive_margin_summary.csv
+9a630df0f3f981207fe86ba1ef8db5cc12f049a249710ff0d6f424d2903de794  5UP_Stage11_DualClock_v0_4_results/cofactor_ghost_summary.csv
+b26f3382d97c1bc46325bd55ae0c803dd28bdec3be2d43badc3e305cc9231918  5UP_Stage11_DualClock_v0_4_results/stage11_ftdm_dual_clock_summary.json
+1561b19e3139d7fdb5dd497be00e5a5e9872365e6292acdeee08b7dd7acc8047  stage11_dual_clock/adaptive_margin_summary.csv
+9a630df0f3f981207fe86ba1ef8db5cc12f049a249710ff0d6f424d2903de794  stage11_dual_clock/cofactor_ghost_summary.csv
+f7126ba247ed80b55a6691472ed849da1e861e9e7fe2c8c417e2ce9a845057df  stage11_dual_clock/stage11_ftdm_dual_clock_summary.json
+fc987ad9b5fa207b33e5fa945c3c79c7f5806597264be6170e424832d7519112  5UP_Stage11_DualClock_v0_4_million/adaptive_margin_summary.csv
+09df3bb592b0bd6a38fdc5784572beab9a00e71d8a03a40d54d28698716e2a35  5UP_Stage11_DualClock_v0_4_million/stage11_ftdm_dual_clock_summary.json
+
+Incoming Lean candidate
+As submitted, line 91 failed because the exposed public section was unnamed and still open. The same file with a single additional end before the final named namespace terminator compiled through --stdin with warnings as errors. The donor file was kept intact.
+
+Axiom reports
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.PredecessorWindows.small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.PredecessorWindows.large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.step_anchor_predecessor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.two_predecessor_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.odd_predecessor_through_535' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.bitmap_slack_on_short_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.explicit_bitmap_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.even_pair_with_explicit_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.square_shell_from_explicit_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.initial_square_shells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.explicit_backward_shell_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.scheduled_sqrt_clear_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.earlier_tail_from_two_clocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.clipped_cofactor_promotion_lpf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.cofactor_lpf_deletion_on_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.matched_shell_head_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.bitmap_slack_of_shell_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.earlier_tail_bilateral_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.clipped_tail_totient_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.exact_fold_prefix_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.arbitrarily_sparse_primorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.earlier_tail_sparse_at_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.earlier_tail_uniformly_sparse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_prime_of_head_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.matched_pair_of_head_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.half_band_after_44521' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.exact_fold_210_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

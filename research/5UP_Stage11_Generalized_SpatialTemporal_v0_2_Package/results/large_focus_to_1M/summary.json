@@ -1,0 +1,71 @@
+{
+  "version": "0.2",
+  "method": "generalized deterministic local cofactor upper bounds + additivity + owner releases",
+  "range": [
+    1000000,
+    1000000
+  ],
+  "focus_shells": [
+    20000,
+    30000,
+    50000,
+    100000,
+    250000,
+    1000000
+  ],
+  "max_dyadic_depth": 14,
+  "min_initial_cell_width": 64,
+  "owner_stage_limit": 0,
+  "wheel_statistics": [
+    {
+      "W": 210,
+      "tested": 1,
+      "global_positive": 0,
+      "spatial_positive": 1,
+      "temporal_positive": null,
+      "min_global_margin": -62203,
+      "depth_histogram": {
+        "11": 1
+      }
+    },
+    {
+      "W": 2310,
+      "tested": 1,
+      "global_positive": 0,
+      "spatial_positive": 1,
+      "temporal_positive": null,
+      "min_global_margin": -45627,
+      "depth_histogram": {
+        "11": 1
+      }
+    },
+    {
+      "W": 30030,
+      "tested": 1,
+      "global_positive": 0,
+      "spatial_positive": 1,
+      "temporal_positive": null,
+      "min_global_margin": -32601,
+      "depth_histogram": {
+        "10": 1
+      }
+    },
+    {
+      "W": 510510,
+      "tested": 1,
+      "global_positive": 0,
+      "spatial_positive": 1,
+      "temporal_positive": null,
+      "min_global_margin": -23499,
+      "depth_histogram": {
+        "9": 1
+      }
+    }
+  ],
+  "proof_status": {
+    "all_S_local_capacity_inequality": "mathematical implication from Stage11 exact partition",
+    "additive_bisection": "exact integer identity",
+    "universal_positive_cell_existence": "not established"
+  },
+  "oracle_policy": "optional audit only; no primality checks in margin or witness selection"
+}

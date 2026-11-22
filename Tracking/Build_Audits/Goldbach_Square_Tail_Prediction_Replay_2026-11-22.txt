@@ -1,0 +1,139 @@
+Goldbach G2.22–G2.23, square-shell predictions and twin boundary
+22 November 2026 · ClosingStep08 · b6fca0a · Lean v4.36.0
+
+25 new public theorems and two previously private lemmas were queried. All queries returned only the standard Lean foundations propext, Classical.choice and Quot.sound across their dependency sets. The four Goldbach modules passed -DwarningAsError=true. The three opt-in Twin Research dependencies below were rebuilt from their owning sources in a temporary library. Four Goldbach objects were then independently replayed by leanchecker.
+
+replaying Goldbach.Research.MirroredMUR.ShellClockPrediction
+replaying Goldbach.Research.MirroredMUR.QuadraticFoldPhases
+replaying Goldbach.Research.MirroredMUR.SquareTailPairBudget
+replaying Goldbach.Research.MirroredMUR.TwinShellBoundary
+
+Source SHA-256
+1d1867e2108bd81d9f979b1b891f8b1915db720e99160d8974842f58dcbc66e5  Goldbach/Research/MirroredMUR/ShellClockPrediction.lean
+5b7bf77cbe0e17a805c50f35c7652b034c51ed0a1c729c4178f0fc8e1ad0b974  Goldbach/Research/MirroredMUR/QuadraticFoldPhases.lean
+ffd99b227c02c6bd2b0cbafec861a796d6f7c7c2c899f71e8c522312ec8380d7  Goldbach/Research/MirroredMUR/SquareTailPairBudget.lean
+e9bf0f89ddf7db19c9dace03b502c294d2b989dffac3bd7ef4fd5cc2e7f358cf  Goldbach/Research/MirroredMUR/TwinShellBoundary.lean
+6b8f47ce9c376c98ef4a05abeaef52757553c0de99154fa56e79c79cd2a339c1  TwinPrimes/Research/PolignacCubeFloorAndQuadraticCovariance.lean
+70b75189cfe169849598f52367cc35df81dbff44b8b8107eea0e6660d2b75842  TwinPrimes/Research/PolignacFirstOwnerAndPhaseEnergy.lean
+ef1fae0958a94927a1233853a9aa33b4af440dbc14ea54569b68ca091d5f490a  TwinPrimes/Research/TwinSquareHorizonAndSingleHitBridge.lean
+6e9eec589d206274040bd7d3fa5ed25823b6d3ac99615d8675b56c4023c3fa5e  Tracking/Build_Audits/audit_goldbach_square_tail_budget.py
+
+Reproduce from an initialized checkout with the pinned dependencies
+lake build +Goldbach.Research.MirroredMUR.QuadraticFoldPhases +Goldbach.Research.MirroredMUR.TwinShellBoundary
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ShellClockPrediction
+lake env leanchecker -v Goldbach.Research.MirroredMUR.QuadraticFoldPhases
+lake env leanchecker -v Goldbach.Research.MirroredMUR.SquareTailPairBudget
+lake env leanchecker -v Goldbach.Research.MirroredMUR.TwinShellBoundary
+python3 -B Tracking/Build_Audits/audit_goldbach_square_tail_budget.py
+
+Python output, identical in two independent invocations
+Output SHA-256 ddc9364edeedd9d259c4ad77f6d5178e7e6243f842d1b42685f01117f104ed33
+Jacobi counts: all 4225 target phases on odd primes through 199
+clipped phase checks=217696; frozen and fresh sources checked on four waves
+twin decoder forecasts=5000 twin slots=466; full shortened-head equality checked at every shell top S=4..400
+S=41 open=[1682,1763] raw_strikes=130 distinct_strikes=71 shell_primes=11 earlier_tail=[(1739, (37, 47)), (1763, (41, 43))] first_prime=1693
+S=43 open=[1850,1935] raw_strikes=141 distinct_strikes=74 shell_primes=12 earlier_tail=[(1927, (41, 47))] first_prime=1861
+reciprocal sum over primes from five first exceeds one at p=109
+S=10561 cap=10417 head=1103 tail_sources=15 earlier_pairs=2 primes=1101
+ exact tail products (n, factors)=[(111539203, (10433, 10691)), (111544819, (10457, 10667))]
+S=10562 cap=10418 head=1124 tail_sources=15 earlier_pairs=7 primes=1117
+S=10563 cap=10419 head=1133 tail_sources=15 earlier_pairs=3 primes=1130
+targets=30000 band=[223093292,223153290] double_loss_rows=21 nonpositive_raw=2534 nonpositive_earlier=0
+tightest earlier bound (margin,E,L,U,head,debit,winners)=(1, 223127228, 10562, 10562, 15, 14, 15)
+empty at 13 (E,winners shielded by 17,total winners)=[(223097068, 12, 23), (223097602, 6, 26), (223098088, 3, 21), (223100084, 6, 32), (223124816, 8, 21), (223125674, 6, 17), (223127774, 6, 23), (223128452, 6, 28), (223130416, 3, 27), (223136776, 8, 26), (223140074, 2, 16), (223143232, 8, 39)]
+empty on combined shields=[]
+ E%12=0 count=5000 minima(raw_margin,earlier_margin,winners,mod13,union)=(9, 27, 39, 2, 9)
+ E%12=2 count=5000 minima(raw_margin,earlier_margin,winners,mod13,union)=(-16, 2, 14, 0, 2)
+ E%12=4 count=5000 minima(raw_margin,earlier_margin,winners,mod13,union)=(-14, 5, 16, 0, 2)
+ E%12=6 count=5000 minima(raw_margin,earlier_margin,winners,mod13,union)=(6, 26, 35, 3, 11)
+ E%12=8 count=5000 minima(raw_margin,earlier_margin,winners,mod13,union)=(-18, 1, 12, 0, 3)
+ E%12=10 count=5000 minima(raw_margin,earlier_margin,winners,mod13,union)=(-14, 4, 16, 0, 3)
+ E=223093292 L=10561 U=10561 clip=[111537449,111546646] head=38 earlier_budget=4 winners=38 shielded=9 witness=111538249+111555043
+ E=223093294 L=10561 U=10561 clip=[111537451,111546647] head=34 earlier_budget=4 winners=34 shielded=12 witness=111537677+111555617
+ E=223093296 L=10561 U=10561 clip=[111537453,111546648] head=72 earlier_budget=4 winners=71 shielded=17 witness=111538253+111555043
+ E=223093298 L=10561 U=10561 clip=[111537455,111546649] head=29 earlier_budget=4 winners=29 shielded=4 witness=111538249+111555049
+ E=223093300 L=10561 U=10561 clip=[111537457,111546650] head=48 earlier_budget=4 winners=48 shielded=8 witness=111538169+111555131
+ E=223093302 L=10561 U=10561 clip=[111537459,111546651] head=70 earlier_budget=4 winners=69 shielded=17 witness=111537859+111555443
+
+Lean axiom reports
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.missed_shell_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.canonical_shell_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.nonsquare_pairs_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.nonsquare_pairs_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.nonsquare_pairs_zero_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.nonsquare_pair_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.mem_protectedCopyPhases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.protected_copy_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.protected_copy_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.protected_copy_frozen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.clipped_phase_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.multi_center_copy_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.union_of_copy_shields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.winner_of_protected_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.canonical_cutoff_subcubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.earlier_tail_addresses_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.tail_product_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.earlier_tail_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_head_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.legendre_iff_earlier_head_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.folded_tail_forecast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.folded_tail_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.paired_earlier_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.product_head_iff_shift_decoders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_top_head_iff_twins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.twin_slot_iff_boundary_forecasts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.unbounded_twins_iff_boundary_occurrences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

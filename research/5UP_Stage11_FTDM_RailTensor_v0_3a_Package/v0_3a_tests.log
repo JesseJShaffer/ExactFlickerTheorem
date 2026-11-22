@@ -1,0 +1,36 @@
+................
+----------------------------------------------------------------------
+Ran 16 tests in 1.845s
+
+OK
+S=     36 W=210    full_margin=      9 rail_margins={P_R1:2, P_R5:2, P_R7:2, P_R11:3} early_positive_rails=4
+S=     36 W=30030  full_margin=      9 rail_margins={P_R1:2, P_R5:2, P_R7:2, P_R11:3} early_positive_rails=4
+S=     36 W=510510 full_margin=      9 rail_margins={P_R1:2, P_R5:2, P_R7:2, P_R11:3} early_positive_rails=4
+S=   6715 W=210    full_margin=     -1 rail_margins={P_R1:14, P_R5:-9, P_R7:-25, P_R11:19} early_positive_rails=2
+S=   6715 W=30030  full_margin=    216 rail_margins={P_R1:58, P_R5:56, P_R7:35, P_R11:67} early_positive_rails=4
+S=   6715 W=510510 full_margin=    288 rail_margins={P_R1:72, P_R5:80, P_R7:47, P_R11:89} early_positive_rails=4
+S=   9489 W=210    full_margin=    -70 rail_margins={P_R1:-29, P_R5:8, P_R7:-19, P_R11:-30} early_positive_rails=1
+S=   9489 W=30030  full_margin=    218 rail_margins={P_R1:53, P_R5:69, P_R7:46, P_R11:50} early_positive_rails=4
+S=   9489 W=510510 full_margin=    300 rail_margins={P_R1:72, P_R5:95, P_R7:70, P_R11:63} early_positive_rails=4
+S=  10000 W=210    full_margin=     -1 rail_margins={P_R1:29, P_R5:3, P_R7:-4, P_R11:-29} early_positive_rails=2
+S=  10000 W=30030  full_margin=    296 rail_margins={P_R1:117, P_R5:61, P_R7:84, P_R11:34} early_positive_rails=4
+S=  10000 W=510510 full_margin=    374 rail_margins={P_R1:138, P_R5:82, P_R7:99, P_R11:55} early_positive_rails=4
+S=  50000 W=210    full_margin=  -1482 rail_margins={P_R1:-335, P_R5:-413, P_R7:-347, P_R11:-387} early_positive_rails=0
+S=  50000 W=30030  full_margin=     84 rail_margins={P_R1:57, P_R5:-23, P_R7:49, P_R11:1} early_positive_rails=3
+S=  50000 W=510510 full_margin=    491 rail_margins={P_R1:140, P_R5:85, P_R7:155, P_R11:111} early_positive_rails=4
+PASS four-rail source × cofactor phase multiplication
+PASS S=9489 W210 whole negative but P_R5 +8
+PASS S=6715 W210 P_R1 +14 and P_R11 +19
+PASS S=10000 W210 P_R1 +29 and P_R5 +3
+PASS S=50000 W30030 certifies 3 rails
+PASS S=50000 W510510 certifies 4 rails
+PASS every cell/rail capacity dominates FTDM owner closures
+PASS stagewise margins monotone, ending at exact cardinality
+PASS 4x4 FTDM tensor pushforward reproduces each rail
+PASS simultaneous spatial and rail additivity
+PASS wheels lacking modulo-12 unit domain rejected
+PASS stable output ledgers, JSON summary and 4x4 cardinal tensor
+PASS analytic 2W CRT phase-prefix cap equals explicit r enumeration
+PASS exact cofactor period 2W and four orthogonal residue masses
+PASS S=8529 rail-half positive after one bisection, no owner release
+PASS rail-rescue sweep agrees with original W210 full-margin ledger
