@@ -1,0 +1,40 @@
+{
+  "addendum_version": "v1.3",
+  "depends_on": "v1.2",
+  "overall_status": "PASS",
+  "workers_used": 6,
+  "total_elapsed_ms": 252.72,
+  "suites": [
+    {
+      "suite": "Suite 7: GaussCanonicalRSC Forced Imaginary S = +-i*T & Irreducibility",
+      "status": "PASS",
+      "neg_pseudoprimes_verified": 2500,
+      "elapsed_ms": 236.14
+    },
+    {
+      "suite": "Suite 8: Dirichlet chi_4 Dipole Restoration (R1/+1 vs R11/-1)",
+      "status": "PASS",
+      "odd_squares_verified": 5000,
+      "pos_rough_mod12_rails": [
+        1
+      ],
+      "neg_rough_mod12_rails": [
+        11
+      ],
+      "elapsed_ms": 2.39
+    },
+    {
+      "suite": "Suite 9: Twin-Prime 6k+5 Immunity & Goldbach 6-of-8 Wheel Guard",
+      "status": "PASS",
+      "pos_square_hits_on_6k_plus_5_up_to_1_2M": 0,
+      "min_sqa_immune_wheel_lanes_out_of_8": 6,
+      "elapsed_ms": 14.09
+    },
+    {
+      "suite": "Suite 10: Arithmetic (-T^2) <-> Spectral (A = -t^2) Isomorphism",
+      "status": "PASS",
+      "modes_verified": 6,
+      "elapsed_ms": 0.01
+    }
+  ]
+}

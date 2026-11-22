@@ -1,0 +1,102 @@
+{
+  "cutoffs": [
+    {
+      "fifth_power": 16807,
+      "five_distinct": 323323,
+      "head": 5,
+      "rough_rows_inclusive": 86219,
+      "squarefree_rows_inclusive": 81902
+    },
+    {
+      "fifth_power": 1419857,
+      "five_distinct": 6678671,
+      "head": 13,
+      "rough_rows_inclusive": 1281023,
+      "squarefree_rows_inclusive": 1259986
+    }
+  ],
+  "even_rails": {
+    "0": {
+      "midpoint": 0,
+      "pairs": 43551,
+      "rows": 751000,
+      "targets": 500
+    },
+    "2": {
+      "midpoint": 207,
+      "pairs": 21353,
+      "rows": 748500,
+      "targets": 499
+    },
+    "4": {
+      "midpoint": 1,
+      "pairs": 22653,
+      "rows": 749000,
+      "targets": 500
+    },
+    "6": {
+      "midpoint": 1,
+      "pairs": 43415,
+      "rows": 749500,
+      "targets": 500
+    },
+    "8": {
+      "midpoint": 0,
+      "pairs": 21183,
+      "rows": 750000,
+      "targets": 500
+    },
+    "10": {
+      "midpoint": 221,
+      "pairs": 22786,
+      "rows": 750500,
+      "targets": 500
+    }
+  },
+  "mixed_frames": [
+    {
+      "distinct_owner_frames": 0,
+      "double_hits": 1,
+      "first": null,
+      "same_owner": 1,
+      "shell": 33,
+      "width": 30
+    },
+    {
+      "distinct_owner_frames": 47,
+      "double_hits": 47,
+      "first": [
+        [
+          33558,
+          309429
+        ],
+        [
+          6451,
+          59482
+        ]
+      ],
+      "same_owner": 0,
+      "shell": 100000,
+      "width": 30030
+    }
+  ],
+  "signed_carrier_6000": {
+    "BP1": 9686,
+    "BP2": 746,
+    "origin": 1,
+    "prime": 1566,
+    "unit": 2
+  },
+  "square_tiers": {
+    "physical_root_hits": {
+      "6": 4702,
+      "7": 1583,
+      "8": 0
+    },
+    "targets": {
+      "6": 1199,
+      "7": 800,
+      "8": 1000
+    }
+  }
+}

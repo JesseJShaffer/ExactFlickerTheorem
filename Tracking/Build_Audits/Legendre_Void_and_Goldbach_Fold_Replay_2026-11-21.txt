@@ -1,0 +1,45 @@
+Legendre VOID and earlier Goldbach frames
+21 November 2026, Phoenix. ExactFlickerTheorem repository reference 51dd2de.
+
+Lean 4.36.0. All five opt-in modules compiled with warnings as errors, using the previously
+validated dependency search path and a temporary object directory. Standalone leanchecker
+accepted all five final objects. All 35 public theorems passed #print axioms with aggregate
+dependencies propext, Classical.choice and Quot.sound. No new axioms or proof placeholders.
+The inspected five source files contain no explicit decide or native_decide calls.
+
+Public theorems, SHA-256 and source under Goldbach/Research/PairedContinuation
+ 8  783ba7ebe253baf21521755e063ae2dc3010b140cd6ab2f3e00e45a3aa703b48  EarlierFrameCrossings.lean
+ 6  15e5994124e879c5eecb3a0c8cf9273101fb9e01cf47361d8ddc97b31bdaf3b0  DonorStridePacking.lean
+ 8  97a1d97f96c74b82f5589ee75597097451db6895847b5428f081c2f223998f5d  PredecessorGapBoundary.lean
+ 4  58857647986ea4a6a6799bdd3fbe501b48739491beb5955e4422560453331325  LegendreGapPhase.lean
+ 9  ded68f78e720c9e9e73a55453d182c69a3f94710db4e2da7ca97c67602de4447  LegendreVoidRails.lean
+
+Python entry points and deposited CSVs, SHA-256
+a6e3079553a2175dc27c0561a3261dd5cbce4216ebea82b730dd82b5bfbfe100  audit_goldbach_earlier_frame_fold.py
+cc392be6411a33cfb32faeb2a3c4570b33e48c3bfa72f3f1ba901105bfe5463a  audit_legendre_void_rails.py
+2692df4bdd44ae2d7e5e3b3b5a4075b0c35ae339ff46ffdd853c855cf2f14d41  Goldbach_Earlier_Frame_Fold_Rails_2026-11-21.csv
+13ec36fb5134b2f469d8feb355f6cea72f3ed1d07d1703f7cf849b01cdf28bad  Goldbach_Earlier_Frame_Fold_Examples_2026-11-21.csv
+e8512cd47a406edaf891183d0e78ae54bb6a2a66a016c23686a768cad244cb09  Legendre_Void_Rails_2026-11-21.csv
+00a7b8dcefb994559aef1b6cb9835dbc949d57509056e67ca2495b7fc3ad879f  Legendre_Void_Distant_Shells_2026-11-21.csv
+
+The two earlier-frame and two square-shell CSVs reproduced byte for byte in scratch.
+The full independent least-factor sweep covered indices 1 through 4096 (including prime 2).
+The distant rail sieve checked 4096, 10000, 50000, 100000, 500000 and 1000000.
+Both algorithms agree at 4096. Each distant first surviving prime passed trial division.
+All eight v2.3 package test families passed. The three outputs for the 16 gap/wheel
+fixtures matched both distributed copies byte for byte at owner cap 1000 and shallow depth 2.
+The square-phase archive check used 80 historical v07 rows, eight high-scale rows, and
+94 v08 rows. These are overlapping data sets.
+
+Reproduce the Python runs from the ExactFlickerTheorem folder
+python3 -B Tracking/Build_Audits/audit_legendre_void_rails.py --max-shell 4096 --out Tracking/Build_Audits/Legendre_Void_Rails_2026-11-21.csv --probe-out Tracking/Build_Audits/Legendre_Void_Distant_Shells_2026-11-21.csv
+python3 -B Tracking/Build_Audits/audit_goldbach_earlier_frame_fold.py --limit 6000 --out Tracking/Build_Audits
+python3 -B research/5UP_ShallowVoid_Sequence_v2_3_Package/test_5UP_ShallowVoid_ClosureSequence_v2_3.py
+python3 -B research/5UP_ShallowVoid_Sequence_v2_3_Package/5UP_ShallowVoid_ClosureSequence_v2_3.py --owner-cap 1000 --shallow-stages 2 --out-dir /tmp/eft-shallow-void-replay
+
+With the pinned project dependencies in LEAN_PATH, compile the five modules in the order
+above with lean -DwarningAsError=true -o <object> <source>. For each module invoke
+leanchecker -v Goldbach.Research.PairedContinuation.<module>. Import the resulting objects
+and run #print axioms on the theorem declarations in namespace
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WitnessReturn. The published
+analytic estimates and all population counts reported from Python are outside this Lean replay.

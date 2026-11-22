@@ -1,6 +1,6 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.11.0`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.14.0`)
 
-- **Version:** `v1.11.0`
+- **Version:** `v1.14.0`
 - **Date:** `2026-11-21`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#136`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#138`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..136
+  moduleIndex        : Nat           -- 1..138
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -64,20 +64,20 @@ structure CanonicalNamespaceStructure where
 | :---: | :--- | :---: | :--- | :---: | :--- |
 | **1** | `Topologies` | `13` | `Domains` (`5`) | `18` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
 | **2** | `PrimePulseGenerator` | `6` | *(none)* | `6` | *(none)* |
-| **3** | `ExactSpecies` | `8` | `PrimeEX` (`4`), `Catalan` (`2`) | `14` | *(none)* |
+| **3** | `ExactSpecies` | `9` | `PrimeEX` (`4`), `Catalan` (`2`) | `15` | *(none)* |
 | **4** | `FlickerWaveform` | `10` | `Evolution` (`5`) | `15` | *(none)* |
 | **5** | `FTDM_Orthogonal_WaveModulator` | `13` | `Experimental` (`4`) | `17` | *(none)* |
 | **6** | `LimitsAndBounds` | `10` | `Shield_AntiShield` (`3`), `PrimeGaps` (`4`) | `17` | *(none)* |
-| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`7`), `MUR` (`6`) | `18` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
+| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`8`), `MUR` (`6`) | `19` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
 | **9** | `TwinPrimes` *(Activated)* | `4` | *(none)* | `4` | *(none)* |
 | **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`4`) | `5` | `#120`–`#123` `ComplexBridge.*` *(Strictly Quarantined)* |
 | **11** | `LegendreClosure` *(Opt-In Pure Discrete: `LegendreClosure`)* | `5` | *(none)* | `5` | *(none — `5/5` pure discrete `ℕ`/`ℤ`/`ℚ`)* |
-| **Total** | **`11` Domain Folders** | **`82`** | **`12` Subpackages (`54` modules)** | **`136`** | **`7` Quarantined (`3` legacy + `4` opt-in) / `129` Discrete** |
+| **Total** | **`11` Domain Folders** | **`83`** | **`12` Subpackages (`55` modules)** | **`138`** | **`7` Quarantined (`3` legacy + `4` opt-in) / `131` Discrete** |
 
 ---
 
-## 3. Complete `136`-Module Canonical Namespace Registry (`#001` – `#136`)
+## 3. Complete `138`-Module Canonical Namespace Registry (`#001` – `#138`)
 
 | `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
 | ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -217,3 +217,15 @@ structure CanonicalNamespaceStructure where
 | `#134` | 7 | `Operations` | `MUR` | `SignedMURReflection` | `Operations.MUR.SignedMURReflection` | `ExactFlickerTheorem.Operations.MUR.SignedMURReflection` | `false` |
 | `#135` | 1 | `Topologies` | `—` | `SignedCoordinateGridTopology` | `Topologies.SignedCoordinateGridTopology` | `ExactFlickerTheorem.Topologies.SignedCoordinateGridTopology` | `false` |
 | `#136` | 7 | `Operations` | `OMC` | `SignedOMC5iBER_Arithmetic` | `Operations.OMC.SignedOMC5iBER_Arithmetic` | `ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic` | `false` |
+| `#137` | 3 | `ExactSpecies` | `—` | `SignedPvenDefinitions` | `ExactSpecies.SignedPvenDefinitions` | `ExactFlickerTheorem.ExactSpecies.SignedPvenDefinitions` | `false` |
+| `#138` | 7 | `Operations` | `OMC` | `SignedPvenFTDMBridge` | `Operations.OMC.SignedPvenFTDMBridge` | `ExactFlickerTheorem.Operations.OMC.SignedPvenFTDMBridge` | `false` |
+| `#139` | 3 | `ExactSpecies` | `—` | `SignedPseudoRSC_AbsorberBridge` | `ExactSpecies.SignedPseudoRSC_AbsorberBridge` | `ExactFlickerTheorem.ExactSpecies.SignedPseudoRSC_AbsorberBridge` | `false` |
+| `#140` | 7 | `Operations` | `OMC` | `NegativePseudoPrimeParityBridge` | `Operations.OMC.NegativePseudoPrimeParityBridge` | `ExactFlickerTheorem.Operations.OMC.NegativePseudoPrimeParityBridge` | `false` |
+| `#141` | 10 | `RiemannHypothesis` | `ComplexBridge` | `NegativePseudoPrimeSpectralBridge` | `RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge` | **QUAR** |
+| `#142` | 9 | `TwinPrimes` | `—` | `TwinLowerRailSquareImmunityWeld` | `TwinPrimes.TwinLowerRailSquareImmunityWeld` | `ExactFlickerTheorem.TwinPrimes.TwinLowerRailSquareImmunityWeld` | `false` |
+| `#143` | 11 | `LegendreClosure` | `—` | `LegendreWaveSumAndPvenFreeWindow` | `LegendreClosure.LegendreWaveSumAndPvenFreeWindow` | `ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow` | `false` |
+| `#144` | 10 | `RiemannHypothesis` | `ComplexBridge` | `GeneralizedDirichletThetaAbsorber` | `RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber` | **QUAR** |
+| `#145` | 10 | `RiemannHypothesis` | `ComplexBridge` | `GRHSiegelZeroAndQuadrupoleBridge` | `RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge` | **QUAR** |
+| `#146` | 3 | `ExactSpecies` | `—` | `NativeOmegaV4_QuarterTurnRotor` | `ExactSpecies.NativeOmegaV4_QuarterTurnRotor` | `ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor` | `false` |
+| `#147` | 7 | `Operations` | `OMC` | `NativeOmegaV4_OSPBridge` | `Operations.OMC.NativeOmegaV4_OSPBridge` | `ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge` | `false` |
+| `#148` | 10 | `RiemannHypothesis` | `ComplexBridge` | `NativeOmegaV4_QuarterTurnEulerBridge` | `RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` | **QUAR** |

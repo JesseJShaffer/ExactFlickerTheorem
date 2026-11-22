@@ -1,0 +1,57 @@
+{
+  "spec_version": "v1.13.1",
+  "goldbach_files_touched": 0,
+  "overall_status": "PASS",
+  "workers_used": 6,
+  "total_elapsed_ms": 411.23,
+  "suites": [
+    {
+      "suite": "Suite 11: !0 Negative-Input Regression & 7-Way Exact P-ven Soundness",
+      "status": "PASS",
+      "pairs_verified": 440011,
+      "elapsed_ms": 48.08
+    },
+    {
+      "suite": "Suite 12: 3-Tier (8/8, 7/8, 6/8) Wheel Extinction & Stage 9/11 Welds",
+      "status": "PASS",
+      "mod30_even_residues_by_immune_wheel_lanes": {
+        "8": [
+          4,
+          10,
+          16,
+          22,
+          28
+        ],
+        "7": [
+          6,
+          14,
+          24,
+          26
+        ],
+        "6": [
+          0,
+          2,
+          8,
+          12,
+          18,
+          20
+        ]
+      },
+      "legendre_interior_composites_verified": 111272,
+      "elapsed_ms": 360.55
+    },
+    {
+      "suite": "Suite 13: GRH Primitive Characters, W*W_bar=1 & Siegel Ray Bounds",
+      "status": "PASS",
+      "primitive_characters_verified": [
+        "chi_3 (real odd)",
+        "chi_4 (real odd)",
+        "chi_5_even (real even)",
+        "chi_5_complex (order-4 odd)",
+        "chi_8_even (real even)"
+      ],
+      "max_theta_functional_eq_rel_error": 4.880437915542889e-16,
+      "elapsed_ms": 2.49
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 {
   "gate": "G0",
+  "spec_version": "v1.2",
   "passed": true,
   "workers_used": 6,
-  "elapsed_sec": 0.675,
+  "elapsed_sec": 0.763,
   "suites": [
     {
       "suite": "signed_qr_and_dual_clocks",
@@ -34,6 +35,26 @@
       "omc_defect_checks": 1200000,
       "polarization_m_max": 10000,
       "factor_pairs_verified": 2500
+    },
+    {
+      "suite": "signed_pven_crosswalk",
+      "passed": true,
+      "signed_pven_pairs_verified": 400008,
+      "mod30_base_pven_slots": {
+        "twoVenSlot": 15,
+        "threeVenSlot": 5,
+        "fiveVenSlot": 2,
+        "openWheelSlot": 8
+      },
+      "seven_ven_owned_per_30": 8,
+      "bp_conservation_X10000": {
+        "carrier_card": 20001,
+        "bang0": 1,
+        "units": 2,
+        "signed_primes": 2458,
+        "bp1_owned": 16562,
+        "bp2_true_tail": 978
+      }
     }
   ]
 }

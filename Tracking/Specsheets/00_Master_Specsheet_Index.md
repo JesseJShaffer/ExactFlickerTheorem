@@ -1,8 +1,8 @@
-# ExactFlickerTheorem — Master Declaration-Level Specsheet Index (`v1.11.0`)
+# ExactFlickerTheorem — Master Declaration-Level Specsheet Index (`v1.14.0`)
 
 - **Date:** `2026-11-21`
 - **Toolchain Contract:** `leanprover/lean4:v4.36.0` + pinned Mathlib (`v4.36.0`)
-- **Total Specified Modules:** **`136`** (`136 / 136` active `.lean` across Stages 1–8 Main Backbone `#001`–`#114` + Stage 9 `TwinPrimes/` `#115`–`#118` + Stage 10 `RiemannHypothesis/` opt-in `#119` discrete core & `#120`–`#123` strictly quarantined `ComplexBridge` + Stage 11 `LegendreClosure/` opt-in `#124`–`#128` `5/5` pure discrete $\mathbb{N}/\mathbb{Z}/\mathbb{Q}$ + Stage 12 Carrier-Preserving Signed Integer & Gaussian-Integer Extension `#129`–`#136` `8/8` pure discrete $\mathbb{N}/\mathbb{Z}/\mathbb{Z}[i]$; `0` `.leanholder` stubs remaining)
+- **Total Specified Modules:** **`148`** (`148 / 148` active `.lean` across Stages 1–8 Main Backbone `#001`–`#114`, `#129`–`#140`, `#146`–`#147` (`128` modules) + Stage 9 `TwinPrimes/` `#115`–`#118`, `#142` (`5` modules) + Stage 10 `RiemannHypothesis/` opt-in `#119` discrete core & `#120`–`#123`, `#141`, `#144`–`#145`, `#148` strictly quarantined `ComplexBridge` (`8` modules) + Stage 11 `LegendreClosure/` opt-in `#124`–`#128`, `#143` (`6/6` pure discrete $\mathbb{N}/\mathbb{Z}/\mathbb{Q}$); `0` `.leanholder` stubs remaining)
 - **Authoritative Architecture & Crosswalk:**
   - [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md)
   - [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md) / [Crosswalk_Ledger_v1.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.json)
@@ -42,7 +42,7 @@ end ExactFlickerTheorem.<DomainLib>[.<Subpackage>].<ModuleStem>
 ### Mandatory Proof-Engine Rules (`GUARD-01`–`GUARD-44`)
 1. **Zero Forbidden Tactics (`GUARD-01`, `GUARD-39`, `GUARD-42`):** `0` executable occurrences of `omega`, `decide`, `native_decide`, `sorry`, `admit`, or custom `axiom`. Every declaration satisfies `#print axioms decl ⊆ {propext, Classical.choice, Quot.sound}`.
 2. **Branch-Free `ℕ` Minimum & Sums (`GUARD-31`, `GUARD-33`):** Use `natMin a b := a - (a - b)` instead of `min`/`ite` inside arithmetic formulas, and linear structural recursion (`sumFromTo` / `trapezoidWaveSum`) instead of polynomial `^ 2` expansion where linear bounds suffice.
-3. **`ℝ` / `ℂ` Analytic Quarantine (`GUARD-06`, `GUARD-30`, 4-Wall Stage 10 Isolation):** Only the three legacy Stage 1/7 quarantined leaves (`Topologies.Domains.RealNumbers`, `Topologies.ComplexExtensionTopology`, `Operations.ReciprocityRules.ComplexReciprocalRules`) plus the opt-in Stage 10 quarantined subtree `RiemannHypothesis.ComplexBridge.*` (`#120`–`#123`, **never** in `lakefile.toml` `defaultTargets`) may import `ℝ` or `ℂ`. All `119` discrete Main Backbone modules (including `#129`–`#136`), all `4` `TwinPrimes` modules, Stage 10 `#119` (`RiemannHypothesis.SingleSourceFlickerAndGaussBurau`), and all `5` Stage 11 `LegendreClosure` modules (`#124`–`#128`) live strictly in `ℕ` / `ℤ` / `ℤ[i]` / `ℚ` (`129` pure discrete / `7` quarantined).
+3. **`ℝ` / `ℂ` Analytic Quarantine (`GUARD-06`, `GUARD-30`, 4-Wall Stage 10 Isolation):** Only the three legacy Stage 1/7 quarantined leaves (`Topologies.Domains.RealNumbers`, `Topologies.ComplexExtensionTopology`, `Operations.ReciprocityRules.ComplexReciprocalRules`) plus the opt-in Stage 10 quarantined subtree `RiemannHypothesis.ComplexBridge.*` (`#120`–`#123`, `#141`, **never** in `lakefile.toml` `defaultTargets`) may import `ℝ` or `ℂ`. All `123` discrete Main Backbone modules (including `#129`–`#140`), all `4` `TwinPrimes` modules, Stage 10 `#119` (`RiemannHypothesis.SingleSourceFlickerAndGaussBurau`), and all `5` Stage 11 `LegendreClosure` modules (`#124`–`#128`) live strictly in `ℕ` / `ℤ` / `ℤ[i]` / `ℚ` (`133` pure discrete / `8` quarantined).
 4. **No CRT-Alone / No 1D Sieves (`GUARD-44`):** Every congruence predicate carries its wave quotient $k$ (or $t$), zero-fiber phase $t_{\mathrm{zero}}$, and physical cardinal coordinate $n = A t + r$ via `Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard` and `Operations.OMC.QuotientWaveShearCRT`.
 5. **Prime-Pair vs. Divisor Identifier Discipline (`GUARD-24`):** Identifiers `p₁, p₂` (`p_1, p_2`) are reserved strictly for prime–prime targets; composite P-ven divisors use `d` or `q` with cofactor `u` (`n = d * u`).
 
@@ -88,22 +88,22 @@ To prevent duplicate structures or type-coercion friction across folders, the fo
 
 ---
 
-## 3. Per-Folder Declaration-Level Specsheets (`136` Modules)
+## 3. Per-Folder Declaration-Level Specsheets (`141` Modules)
 
 | Stage | Folder | Modules | Module Index Range | Specsheet File |
 |---:|---|---:|---|---|
 | **Stage 1** | `Topologies/` (`Domains/` + Root) | `18` (`16` discrete + `2` quarantined `ℝ`/`ℂ`) | `#001` – `#015`, `#129` – `#130`, `#135` | [Stage01_Topologies_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage01_Topologies_Specsheet.md) |
 | **Stage 2** | `PrimePulseGenerator/` | `6` | `#016` – `#020`, `#131` | [Stage02_PrimePulseGenerator_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage02_PrimePulseGenerator_Specsheet.md) |
-| **Stage 3** | `ExactSpecies/` (`PrimeEX/`, Root, `Catalan/`) | `14` | `#021` – `#033`, `#132` | [Stage03_ExactSpecies_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage03_ExactSpecies_Specsheet.md) |
+| **Stage 3** | `ExactSpecies/` (`PrimeEX/`, Root, `Catalan/`) | `16` | `#021` – `#033`, `#132`, `#137`, `#139` | [Stage03_ExactSpecies_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage03_ExactSpecies_Specsheet.md) |
 | **Stage 4** | `FlickerWaveform/` (Root + `Evolution/`) | `15` | `#034` – `#048` | [Stage04_FlickerWaveform_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage04_FlickerWaveform_Specsheet.md) |
 | **Stage 5** | `FTDM_Orthogonal_WaveModulator/` (Root + `Experimental/`) | `17` | `#049` – `#064`, `#133` | [Stage05_FTDM_Orthogonal_WaveModulator_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage05_FTDM_Orthogonal_WaveModulator_Specsheet.md) |
 | **Stage 6** | `LimitsAndBounds/` (Root, `Shield_AntiShield/`, `PrimeGaps/`) | `17` | `#065` – `#081` | [Stage06_LimitsAndBounds_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage06_LimitsAndBounds_Specsheet.md) |
-| **Stage 7** | `Operations/` (`ReciprocityRules/`, `OMC/`, `MUR/`, `OvercomingSelbergParity`) | `18` (`17` discrete + `1` quarantined `ℂ` leaf) | `#082` – `#097`, `#134`, `#136` | [Stage07_Operations_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage07_Operations_Specsheet.md) |
+| **Stage 7** | `Operations/` (`ReciprocityRules/`, `OMC/`, `MUR/`, `OvercomingSelbergParity`) | `20` (`19` discrete + `1` quarantined `ℂ` leaf) | `#082` – `#097`, `#134`, `#136`, `#138`, `#140` | [Stage07_Operations_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage07_Operations_Specsheet.md) |
 | **Stage 8** | `Goldbach/` (`limits/` + Root) | `17` | `#098` – `#114` | [Stage08_Goldbach_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage08_Goldbach_Specsheet.md) |
 | **Stage 9 (Activated)** | `TwinPrimes/` | `4` | `#115` – `#118` | [Stage09_TwinPrimes_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage09_TwinPrimes_Specsheet.md) |
-| **Stage 10 (Opt-In + Quarantined)** | `RiemannHypothesis/` (`#119` discrete + `ComplexBridge/` `#120`–`#123`) | `5` (`1` discrete + `4` quarantined `ℂ`) | `#119` – `#123` | [Stage10_RiemannHypothesis_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage10_RiemannHypothesis_Specsheet.md) |
+| **Stage 10 (Opt-In + Quarantined)** | `RiemannHypothesis/` (`#119` discrete + `ComplexBridge/` `#120`–`#123`, `#141`) | `6` (`1` discrete + `5` quarantined `ℂ`) | `#119` – `#123`, `#141` | [Stage10_RiemannHypothesis_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage10_RiemannHypothesis_Specsheet.md) |
 | **Stage 11 (Opt-In Pure Discrete)** | `LegendreClosure/` (`#124`–`#128`) | `5` (`5/5` pure discrete `ℕ`/`ℤ`/`ℚ`) | `#124` – `#128` | [Stage11_LegendreClosure_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage11_LegendreClosure_Specsheet.md) |
-| **Stage 12 (Signed Integer, `ℤ[i]` & `!0` Extension)** | Cross-Stage Discrete Extension (`Topologies/`, `PrimePulseGenerator/`, `ExactSpecies/`, `FTDM/`, `Operations/{MUR,OMC}/`) | `8` (`8/8` pure discrete `ℕ`/`ℤ`/`ℤ[i]`) | `#129` – `#136` | [Stage12_SignedIntegerExtension_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage12_SignedIntegerExtension_Specsheet.md) |
+| **Stage 12 (Signed Integer, `ℤ[i]`, `!0`, P-ven & Negative PseudoPrime Extension)** | Cross-Stage Extension (`#129`–`#140` discrete + `#141` quarantined `ComplexBridge`) | `13` (`12` pure discrete + `1` quarantined `ℂ`) | `#129` – `#141` | [Stage12_SignedIntegerExtension_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage12_SignedIntegerExtension_Specsheet.md) |
 
 ---
 

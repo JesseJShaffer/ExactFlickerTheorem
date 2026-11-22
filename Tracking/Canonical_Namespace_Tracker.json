@@ -1,9 +1,9 @@
 {
-  "version": "1.11.0",
+  "version": "1.14.0",
   "date": "2026-11-21",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 136,
+  "total_modules": 148,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1644,6 +1644,150 @@
       "canonicalNamespace": "ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic",
       "relDiskPath": "Operations/OMC/SignedOMC5iBER_Arithmetic.lean",
       "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 137,
+      "stageNumber": 3,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "ExactSpecies",
+      "subpackage": null,
+      "moduleStem": "SignedPvenDefinitions",
+      "importPath": "ExactSpecies.SignedPvenDefinitions",
+      "canonicalNamespace": "ExactFlickerTheorem.ExactSpecies.SignedPvenDefinitions",
+      "relDiskPath": "ExactSpecies/SignedPvenDefinitions.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 138,
+      "stageNumber": 7,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Operations",
+      "subpackage": "OMC",
+      "moduleStem": "SignedPvenFTDMBridge",
+      "importPath": "Operations.OMC.SignedPvenFTDMBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.Operations.OMC.SignedPvenFTDMBridge",
+      "relDiskPath": "Operations/OMC/SignedPvenFTDMBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 139,
+      "stageNumber": 3,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "ExactSpecies",
+      "subpackage": null,
+      "moduleStem": "SignedPseudoRSC_AbsorberBridge",
+      "importPath": "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+      "relDiskPath": "ExactSpecies/SignedPseudoRSC_AbsorberBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 140,
+      "stageNumber": 7,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Operations",
+      "subpackage": "OMC",
+      "moduleStem": "NegativePseudoPrimeParityBridge",
+      "importPath": "Operations.OMC.NegativePseudoPrimeParityBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.Operations.OMC.NegativePseudoPrimeParityBridge",
+      "relDiskPath": "Operations/OMC/NegativePseudoPrimeParityBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 141,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "NegativePseudoPrimeSpectralBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/NegativePseudoPrimeSpectralBridge.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 142,
+      "stageNumber": 9,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "TwinPrimes",
+      "subpackage": null,
+      "moduleStem": "TwinLowerRailSquareImmunityWeld",
+      "importPath": "TwinPrimes.TwinLowerRailSquareImmunityWeld",
+      "canonicalNamespace": "ExactFlickerTheorem.TwinPrimes.TwinLowerRailSquareImmunityWeld",
+      "relDiskPath": "TwinPrimes/TwinLowerRailSquareImmunityWeld.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 143,
+      "stageNumber": 11,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LegendreClosure",
+      "subpackage": null,
+      "moduleStem": "LegendreWaveSumAndPvenFreeWindow",
+      "importPath": "LegendreClosure.LegendreWaveSumAndPvenFreeWindow",
+      "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow",
+      "relDiskPath": "LegendreClosure/LegendreWaveSumAndPvenFreeWindow.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 144,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "GeneralizedDirichletThetaAbsorber",
+      "importPath": "RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/GeneralizedDirichletThetaAbsorber.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 145,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "GRHSiegelZeroAndQuadrupoleBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/GRHSiegelZeroAndQuadrupoleBridge.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 146,
+      "stageNumber": 3,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "ExactSpecies",
+      "subpackage": null,
+      "moduleStem": "NativeOmegaV4_QuarterTurnRotor",
+      "importPath": "ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
+      "canonicalNamespace": "ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
+      "relDiskPath": "ExactSpecies/NativeOmegaV4_QuarterTurnRotor.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 147,
+      "stageNumber": 7,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Operations",
+      "subpackage": "OMC",
+      "moduleStem": "NativeOmegaV4_OSPBridge",
+      "importPath": "Operations.OMC.NativeOmegaV4_OSPBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge",
+      "relDiskPath": "Operations/OMC/NativeOmegaV4_OSPBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 148,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "NativeOmegaV4_QuarterTurnEulerBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/NativeOmegaV4_QuarterTurnEulerBridge.lean",
+      "quarantinedRC": true
     }
   ]
 }

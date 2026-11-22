@@ -1,6 +1,7 @@
 module
 
 public import PrimePulseGenerator.PrimePulseGeneratorSource
+public import PrimePulseGenerator.PrimeKnowledgeRules
 public import Topologies.PureBaseN
 
 set_option autoImplicit false
@@ -79,6 +80,29 @@ theorem nextPrime_sq_onset_eq_endpoints_add_interiorGapZeros (primes : List ℕ)
   obtain ⟨h1, h3⟩ := diff_sq_eq_endpoints_add_two_mul_interiorGapSum hlt
   exact ⟨h1, diff_sq_eq_two_mul_endpointSumFromTo_sub p (nextPrimeNat primes p) hlt.le, h3⟩
 
+/-- **Gate R3 (`v1.13.1`) Certified Gap Zeros Bridge (`#016` + `#018` + `#131`):**
+    Whenever `primes` is an anchor-complete prime list through `p >= 3` and `p_next` is the
+    immediate Bertrand-bounded successor prime (`p < p_next < 2p`), `nextPrimeNat primes p`
+    is certified prime, every interior term `m` summed inside `interiorGapSum` is certified
+    composite (`Not (Nat.Prime m)`), and the square-onset wave-sum identity holds identically. -/
+theorem nextPrime_sq_onset_certified_gap_zeros
+    {primes : List Nat} {p p_next : Nat}
+    (hp : Nat.Prime p) (hp3 : 3 <= p) (hp_next : Nat.Prime p_next)
+    (h_lt : p < p_next) (h_bertrand : p_next < 2 * p)
+    (h_adj : forall m : Nat, p < m -> m < p_next -> Not (Nat.Prime m))
+    (h_comp : PrimeKnowledgeRules.IsAnchorCompletePrimeList primes p) :
+    Nat.Prime (nextPrimeNat primes p) /\
+    (forall m : Nat, p < m -> m < nextPrimeNat primes p -> Not (Nat.Prime m)) /\
+    nextPrimeNat primes p * nextPrimeNat primes p - p * p =
+      (p + nextPrimeNat primes p) + 2 * interiorGapSum p (nextPrimeNat primes p) := by
+  have heq : nextPrimeNat primes p = p_next :=
+    PrimeKnowledgeRules.nextPrimeNat_eq_next_prime hp hp3 hp_next h_lt h_bertrand h_adj h_comp
+  have hwave := (nextPrime_sq_onset_eq_endpoints_add_interiorGapZeros primes p).1
+  refine And.intro (heq.symm ▸ hp_next) (And.intro ?_ hwave)
+  intro m h1 h2
+  rw [heq] at h2
+  exact h_adj m h1 h2
+
 end
 
 #print axioms intervalSum_eq_sumFromTo
@@ -87,5 +111,6 @@ end
 #print axioms nextPrimeGapNat_pos
 #print axioms lt_nextPrimeNat
 #print axioms nextPrime_sq_onset_eq_endpoints_add_interiorGapZeros
+#print axioms nextPrime_sq_onset_certified_gap_zeros
 
 end ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge

@@ -78,6 +78,7 @@ theorem ofSignedGridCoord_toSignedGridCoord {A : ℕ} (hA : 1 ≤ A) (x : ℤ) :
   simp only [hA_ne, ↓reduceDIte]
   have hrec := reconstruct_signedQRSignatureOf x A hA_pos
   unfold reconstructSignedCoord signedQRSignatureOf at hrec
+  rw [ite_eq_right hA_ne] at hrec
   dsimp only at hrec
   linarith
 
@@ -116,7 +117,7 @@ theorem bangZero_grid_reflection_split {A : ℕ} (hA : 1 ≤ A) (x : ℤ) :
       (toSignedGridCoord A y).t_wave = (signedQRSignatureOf y A).quotient ∧
       (toSignedGridCoord A y).r_slot = (signedQRSignatureOf y A).remainder := fun y => by
     unfold toSignedGridCoord signedQRSignatureOf
-    simp only [hA_ne, ↓reduceDIte, and_self]
+    simp only [hA_ne, ↓reduceDIte, ↓reduceIte, and_self]
   constructor
   · intro hr0
     have hx : -x = -(c.t_wave * (A : ℤ)) := by

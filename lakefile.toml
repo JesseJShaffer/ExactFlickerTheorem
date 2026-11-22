@@ -66,6 +66,7 @@ globs = [
   "TwinPrimes.TwinReciprocalSegmentReduction",
   "TwinPrimes.TwinMod24ParityExclusion",
   "TwinPrimes.TwinSegmentRelayAndBisection",
+  "TwinPrimes.TwinLowerRailSquareImmunityWeld",
 ]
 
 [[lean_lib]]

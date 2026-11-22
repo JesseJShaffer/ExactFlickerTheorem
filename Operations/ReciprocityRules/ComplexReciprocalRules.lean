@@ -304,6 +304,17 @@ theorem bangZeroCircleSwitch_swaps_lpf_and_neg_gpf {d q : ℕ} (hd : 0 < d) (hq 
   · field_simp [hd_c]
   · field_simp [hq_c]
 
+/-- **P-ven Owner ↔ Negated-Cofactor Switch under `!0` Complex Circle Inversion (`G7b`):**
+    For any composite `n ∈ V_d^{comp, +}` with first-owner `d = n.minFac` and cofactor `u = n / d`
+    (`d * u = n`, `0 < d ≤ √n ≤ u`), `bangZeroCircleSwitch (√n)` maps `+d ↦ -u` and `-u ↦ +d`. -/
+theorem bangZeroCircleSwitch_pven_owner_to_neg_cofactor {n d u : ℕ}
+    (hd : 0 < d) (hu : 0 < u) (h_fac : d * u = n) :
+    let R := Real.sqrt (n : ℝ)
+    bangZeroCircleSwitch R (d : ℂ) = -((u : ℕ) : ℂ) ∧
+    bangZeroCircleSwitch R (-((u : ℕ) : ℂ)) = (d : ℂ) := by
+  rw [← h_fac]
+  exact bangZeroCircleSwitch_swaps_lpf_and_neg_gpf hd hu
+
 /-- **Fixed-Point Theorem:** Non-zero fixed points of `bangZeroCircleSwitch R` are exclusively
     the Negative-Square Absorber poles `z^2 = -R^2` (`z = ± i * R` on the circle `|z| = |R|`). -/
 theorem bangZeroCircleSwitch_fixed_iff_neg_sq_absorber {R : ℝ} {z : ℂ} (hz : z ≠ 0) :
@@ -397,6 +408,7 @@ end
 #print axioms bangZeroCircleSwitch_zero
 #print axioms bangZeroCircleSwitch_involutive
 #print axioms bangZeroCircleSwitch_swaps_lpf_and_neg_gpf
+#print axioms bangZeroCircleSwitch_pven_owner_to_neg_cofactor
 #print axioms bangZeroCircleSwitch_fixed_iff_neg_sq_absorber
 #print axioms bangZeroCircleSwitch_unit_poles
 #print axioms signedHilbert90GridSwitch_compat_nat

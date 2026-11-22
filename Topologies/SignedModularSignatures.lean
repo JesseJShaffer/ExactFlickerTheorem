@@ -21,10 +21,18 @@ structure SignedQRSignature (F : ℕ) where
   remainder : ℕ
   deriving DecidableEq, Repr
 
-/-- Canonical Euclidean decomposition `x = quotient * F + remainder` with `0 ≤ remainder < F`. -/
+/-- Canonical Euclidean decomposition `x = quotient * F + remainder` with `0 ≤ remainder < F`,
+    totalized with symmetric `!0` lock `(0, 0)` at `F = 0`. -/
 def signedQRSignatureOf (x : ℤ) (F : ℕ) : SignedQRSignature F :=
-  { quotient := x / (F : ℤ)
-    remainder := (x % (F : ℤ)).toNat }
+  if F = 0 then
+    { quotient := 0, remainder := 0 }
+  else
+    { quotient := x / (F : ℤ)
+      remainder := (x % (F : ℤ)).toNat }
+
+/-- Symmetric `!0` modulus totalization (`F = 0` maps every `x : ℤ` to `{0, 0}`). -/
+theorem signedQRSignatureOf_bangZero_modulus (x : ℤ) :
+    signedQRSignatureOf x 0 = { quotient := 0, remainder := 0 } := rfl
 
 /-- Lossless reconstruction of `x : ℤ` from its `{Q_ℤ, r_ℕ}` carrier. -/
 def reconstructSignedCoord {F : ℕ} (sig : SignedQRSignature F) : ℤ :=
@@ -35,11 +43,12 @@ def reconstructSignedCoord {F : ℕ} (sig : SignedQRSignature F) : ℤ :=
 -- ============================================================================
 
 /-- Exact agreement with Stage-1 `ModularSignatures` / `qrEncode` on non-negative coordinates `(n : ℤ)`. -/
-theorem signedQRSignatureOf_nonneg_compat (n F : ℕ) (_hF : 0 < F) :
+theorem signedQRSignatureOf_nonneg_compat (n F : ℕ) (hF : 0 < F) :
     (signedQRSignatureOf (n : ℤ) F).quotient = ((n / F : ℕ) : ℤ) ∧
     (signedQRSignatureOf (n : ℤ) F).remainder = n % F ∧
     (signedQRSignatureOf (n : ℤ) F).remainder = (ModularSignatures.FullModularSignature n F).2 := by
   unfold signedQRSignatureOf ModularSignatures.FullModularSignature ModularTopologies.qrEncode
+  rw [ite_eq_right (Nat.ne_of_gt hF)]
   dsimp only
   have hdiv : (n : ℤ) / (F : ℤ) = ((n / F : ℕ) : ℤ) := by exact_mod_cast rfl
   have hmod : (n : ℤ) % (F : ℤ) = ((n % F : ℕ) : ℤ) := by exact_mod_cast rfl
@@ -49,6 +58,7 @@ theorem signedQRSignatureOf_nonneg_compat (n F : ℕ) (_hF : 0 < F) :
 theorem signedQRSignatureOf_rem_lt (x : ℤ) (F : ℕ) (hF : 0 < F) :
     (signedQRSignatureOf x F).remainder < F := by
   unfold signedQRSignatureOf
+  rw [ite_eq_right (Nat.ne_of_gt hF)]
   dsimp only
   have hF_int : (0 : ℤ) < (F : ℤ) := Int.natCast_pos.mpr hF
   have h_nn : 0 ≤ x % (F : ℤ) := Int.emod_nonneg x (ne_of_gt hF_int)
@@ -60,6 +70,7 @@ theorem signedQRSignatureOf_rem_lt (x : ℤ) (F : ℕ) (hF : 0 < F) :
 theorem reconstruct_signedQRSignatureOf (x : ℤ) (F : ℕ) (hF : 0 < F) :
     reconstructSignedCoord (signedQRSignatureOf x F) = x := by
   unfold reconstructSignedCoord signedQRSignatureOf
+  rw [ite_eq_right (Nat.ne_of_gt hF)]
   dsimp only
   have hF_int : (0 : ℤ) < (F : ℤ) := Int.natCast_pos.mpr hF
   have h_nonneg : 0 ≤ x % (F : ℤ) := Int.emod_nonneg x (ne_of_gt hF_int)
@@ -73,6 +84,7 @@ theorem signed_neg_zero_phase_carry (Q : ℤ) (F : ℕ) (hF : 0 < F) :
     signedQRSignatureOf (-(Q * (F : ℤ))) F =
       { quotient := -Q, remainder := 0 } := by
   unfold signedQRSignatureOf
+  rw [ite_eq_right (Nat.ne_of_gt hF)]
   have hF_ne : (F : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr (Nat.ne_of_gt hF)
   have h_rw : -(Q * (F : ℤ)) = (-Q) * (F : ℤ) := by ring
   rw [h_rw, Int.mul_ediv_cancel _ hF_ne, Int.mul_emod_left]
@@ -84,6 +96,7 @@ theorem signed_neg_nonzero_phase_carry (Q : ℤ) (F r : ℕ) (h_pos : 0 < r) (h_
     signedQRSignatureOf (-(Q * (F : ℤ) + (r : ℤ))) F =
       { quotient := -Q - 1, remainder := F - r } := by
   unfold signedQRSignatureOf
+  rw [ite_eq_right (Nat.ne_of_gt (lt_trans h_pos h_lt))]
   have hF_pos : (0 : ℤ) < (F : ℤ) := Int.natCast_pos.mpr (lt_trans h_pos h_lt)
   have hF_ne : (F : ℤ) ≠ 0 := ne_of_gt hF_pos
   have hr_le : r ≤ F := h_lt.le
@@ -159,6 +172,7 @@ theorem pure_sqa_iff_r2_zero_and_natAbs_q2_eq_one (x : ℤ) (p : ℕ) (hp : 1 < 
       have h1 : signedQRSignatureOf x (p * p) = { quotient := 1, remainder := 0 } := by
         rw [hx]
         unfold signedQRSignatureOf
+        rw [ite_eq_right (Nat.ne_of_gt hp2)]
         have hne : ((p * p : ℕ) : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr (Nat.ne_of_gt hp2)
         rw [Int.ediv_self hne, Int.emod_self]; rfl
       rw [h1]; exact ⟨rfl, rfl⟩
@@ -171,6 +185,7 @@ theorem pure_sqa_iff_r2_zero_and_natAbs_q2_eq_one (x : ℤ) (p : ℕ) (hp : 1 < 
 
 end
 
+#print axioms signedQRSignatureOf_bangZero_modulus
 #print axioms signedQRSignatureOf_nonneg_compat
 #print axioms signedQRSignatureOf_rem_lt
 #print axioms reconstruct_signedQRSignatureOf

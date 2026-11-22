@@ -489,3 +489,129 @@ python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --track-
 python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --owner-limit 509 --cofactor-limit 0 3933720
 python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --owner-limit 521 --cofactor-limit 0 3933720
 ```
+
+## Returning pairs from a semiprime witness
+
+**21 November 2026.** Tested every even \(4\le E\le20{,}000\), then the saved one-wave misses, 420-track examples and eight targets at or beyond the current binary prefix. Choose the largest fitting primorial \(W\) at \(M=E/2\). Search both orientations at each radius \(0\le r\le\min(128,W-1,M-3)\) for \(E=p+uv\) with all three primes odd and \(u\le v\). Use increasing radius and try the lower outer prime first. At \(F=u+v=2c\) retain the direct factors, then all old unordered pairs \(a+b=F\) with \(0\le c-a\le128\). These selection rules use only the earlier pairs and the witness. [Script with parameters and independent catalogs](Build_Audits/audit_goldbach_witness_return.py)
+
+Across 9,999 small targets there were **119,903** outer witness rows, including **1,402** prime squares. At a witness take its symmetric upper product interval around \(E-c\) using the actual smaller-pair clip. Use the least integer \(z\) with \(z^3>H\). Generate products by prime owner and prime quotient, including equal factors. Compute both the single-arm floor using distinct head-clear donors and the paired floor using compatible products summing to \(2E-F\). Check both floors, the exact placed double losses and the quotient/slot with its borrow against the actual endpoint. At four gap cutoffs on every nonempty outer bank, compare both packing terms and the greatest-factor cap against the observed coordinates. [Six-rail counts](Build_Audits/Goldbach_Witness_Return_Rails_2026-11-21.csv)
+
+| Even rail | Seeded targets | First seed recovers via other summands after both factors miss | Any seed returns | Any seed gives positive paired floor | Centered fallbacks |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1,664 | 658 | 1,663 | 1,662 | 3 |
+| 2 | 1,666 | 466 | 1,662 | 1,522 | 4 |
+| 4 | 1,666 | 842 | 1,666 | 1,075 | 1 |
+| 6 | 1,663 | 680 | 1,663 | 1,660 | 4 |
+| 8 | 1,666 | 463 | 1,665 | 1,538 | 2 |
+| 10 | 1,663 | 817 | 1,663 | 1,061 | 3 |
+
+For the first witness, the two factors returned a pair on 4,327 targets. Other decompositions of the same \(F\) recovered **3,926** additional targets. The paired floor was positive on 3,574 targets, including 2,683 where the single-arm floor was nonpositive. Testing every witness brought the direct-factor coverage to 9,576 and the expanded return coverage to **9,982**. Some positive returns needed the exact placements. The conservative paired floor was positive somewhere on 8,518 targets, and restricting the double-products to old screened pair addresses gave a positive count on 9,185. The smallest successful alternative summand for the first witness is classified as lower prime or one of the four active prime families in the CSV. [All columns by rail](Build_Audits/Goldbach_Witness_Return_Rails_2026-11-21.csv)
+
+The six seeded targets with no return from this window were \(12,8204,12158,12998,18482,19598\). Their first centered prime-pair radii were \(1,9,0,30,0,12\) respectively. Eleven other small targets had no outer witness in the selected window. All seventeen had a centered winner within two fitting waves. At \(56=31+5^2\), the factor 5 returns 51. The other old pair on \(10\) supplies \(3+53=56\). At \(3{,}933{,}720\), the first witness has factors 11 and 178,807. Both direct returns miss. Its smaller even 178,818 has the pair \(89{,}387+89{,}431\), yielding \(89{,}387+3{,}844{,}333=3{,}933{,}720\). [Fallback radii and individual witnesses](Build_Audits/Goldbach_Witness_Return_Examples_2026-11-21.csv)
+
+At \(E=223{,}092{,}870\) the first witness is \(111{,}546{,}433+9{,}221\cdot12{,}097\), with \(F=21{,}318\). Five older pairs lie in the smaller clip. Three clear both heads at \(z=607\). The interval \([223{,}082{,}083,223{,}082{,}339]\) contains ten eligible products, and no two sum to \(2E-F=446{,}164{,}422\). The paired certificate guarantees three distinct target pairs. Direct primality finds five winning alternatives, including \(10{,}607+223{,}082{,}263\). The single-arm catalog floor here is \(-2\). On the same six-target boundary sample, two targets have no return from any selected witness. The centered wave reaches them at radii 123 and 78. [Boundary examples](Build_Audits/Goldbach_Witness_Return_Examples_2026-11-21.csv) · [Lean multiplicity bound](../Goldbach/Research/PairedContinuation/SemiprimeWitnessReturn.lean)
+
+Every sampled outer witness also received a full incoming-source cycle. For \(E+2kW\), compare the two actual upper divisibilities on all \(q\) children with the two predicted native roots at phase \(2k\bmod q\). At \(420\) and \(q=11\), the first witness \(211+11\cdot19\) has nine clear children. Across all ten witnesses at that target, two have coincident roots. [Copy counts and widths](Build_Audits/Goldbach_Witness_Return_Examples_2026-11-21.csv)
+
+From the ExactFlickerTheorem directory run the command below with an existing output directory. A second run reproduced both saved CSVs byte for byte. A separate SymPy pass in the project virtual environment checked the first witness, its alternative returns and product catalog on every seeded saved example, and the minimal centered radius on every saved fallback. The examples file contains 35 targets in total. [Reproduction script](Build_Audits/audit_goldbach_witness_return.py)
+
+```bash
+python3 -B Tracking/Build_Audits/audit_goldbach_witness_return.py --limit 20000 --out Tracking/Build_Audits
+```
+
+## Shared pivots and signed square obstructions
+
+On 21 November 2026 the audit visited every even from 4 through 6,000 and the separately listed boundary fixtures. For each target it kept the first 16 distinct smaller evens from the existing centered witness search of radius at most 128. It paired centers at most one square root of the target apart. The pivot tiles use the largest primorial at most `min(210,isqrt(E))`. The chosen tiles are the first three and the last tile meeting the lower half of the smaller old frame. The exhaustive scope concerns target selection. The search of witnesses and tiles is bounded. [Source and complete selection rule](Build_Audits/audit_goldbach_common_pivots.py)
+
+Each bank consists of lower primes common to both old bitmaps. On every bank the observed losing set, found by independent primality reads at all three translated partners, equaled the pullback of the joint catalog. Every square and every close-factor placement was also checked by a separate factor or root test. Overlapping banks can represent the same target or prime. A joint-only certificate in the table means that both one-center comparisons failed on that same bank and the intersection comparison succeeded.
+
+| Catalog on the same physical addresses | Nonempty banks | Strict certificates | Joint-only banks | Targets with a certificate | Targets with a joint-only bank |
+|---|---:|---:|---:|---:|---:|
+| All proper obstructions, including early P-ven rows | 135,437 | 7,138 | 1,949 | 1,180 | 730 |
+| After all three translated arms clear the earlier head | 27,395 | 25,726 | 1,036 | 2,262 | 542 |
+| After also removing every prime-square hit | 26,373 | 24,897 | 883 | 2,241 | 489 |
+| After removing all products with half-gap below the test cutoff | 24,513 | 23,348 | 680 | 2,206 | 396 |
+
+The 2,999 evens supplied 219,681 shared addresses counted with bank multiplicity. There were 3,665 pivot memberships meeting a square and 11,507 meeting the wider close-factor catalog. The experimental half-gap cutoff was half the integer cube root of the target upper bound, rounded down and at least one. The near-factor filter can remove an otherwise successful bank. The paper's asymptotic construction first removes individual incidences and then chooses common centers. [Six-rail totals](Build_Audits/Goldbach_Common_Pivot_Rails_2026-11-21.csv) · [36 example records](Build_Audits/Goldbach_Common_Pivot_Examples_2026-11-21.csv)
+
+At 223,092,870 the recorded source is 607 and the pivot tile is 3 through 210. Two actual outer rows gave the old evens 23,166 and 32,382. Their common screened bank had one pivot, 79. The physical pivot catalog contained 12 late products. Two were compatible with the first earlier even and one with the second. The intersection was empty. Independent trial division found all three returns, with lower addresses 79, 23,087 and 32,303. The larger fixtures are recorded separately from the 2,999-target totals.
+
+The Gaussian check visited all 14,196 unordered prime-root pairs through 997, including 2. In all 87 occurrences of a prime divisor congruent to 3 modulo 4 in the sum of the two squares, both roots equaled that divisor. The modular test retained the distinct exceptions at 3 and 5. [Gaussian and translated-square theorems](../Goldbach/Research/PairedContinuation/WitnessSquareCatalog.lean)
+
+The Stage 11 test replayed every open shell from index 1 through 2,048. A separate smallest-prime-factor sieve through 4,198,400 checked the whole rough product set. All 195,216 odd composite positions agreed with the first/last cofactor offsets from earlier prime pairs. The near-owner range contributed 3,322 positions in 1,723 shells and the farther owners contributed 191,894. Generating the early proper head and subtracting the earlier-frame products left 296,211 primes from 491,427 rough positions. Every tested shell had positive margin. Beyond the native prefix at index 32, the smallest computed margin was 9, first attained at index 34. The audit also checked the first mixed cubic threshold for 24 successive prime pairs beginning at 3 and ending with 97 as the least eligible source. In their extra bands there were 16,518 rough composites, including exactly 24 single-source cubes. The shell at index 7 confirmed two reflected pairs at 84 and an empty reflected prime set at 86. The extended catalog in the shell at index 11 recovered the cube 125 and both other obstructions 133 and 143, leaving two pairs on that shell at target 160. [Stage 11 bridge](../Goldbach/Research/PairedContinuation/LegendreShellReturns.lean)
+
+At shell-index steps 6, 30, 210 and 2,310 the two endpoint carries reproduced all 104 old-source and 72 incoming-source cases. The test used every offset \(j\bmod 2q\) for each old odd prime and the first incoming prime. For primes \(2\le p\le31\) and depths \(1\le k\le5\), the three integer-root brackets ending at \(p^k-1,p^k,p^k+1\) gave 165 threshold checks. On primorials 30 and 210 the reduced phase clock and direct divisibility agreed on 1,320 physical addresses around \(u p^k\) for \(u=1,3,5,7\). Of the 440 hits, 110 were pure powers and 330 had an extra factor. Each met the predicted first-mixed threshold. [Cofactor carries](../Goldbach/Research/PairedContinuation/LegendreShellReturns.lean#L301) · [Reciprocal FTDM bounds](../Goldbach/Research/PairedContinuation/LegendreFirstMixedBand.lean#L14)
+
+Run from the ExactFlickerTheorem folder. A second run reproduced both saved CSVs byte for byte.
+
+```bash
+python3 -B Tracking/Build_Audits/audit_goldbach_common_pivots.py --limit 6000 --out Tracking/Build_Audits
+```
+
+## 21 November 2026 · Earlier frames, proper VOIDs and Legendre
+
+The earlier-frame test used every even from 4 through 6,000. Folding the single previous 420 frame recovers 85,103 ordered summands at 2,565 of 2,999 targets. The previous four 420 frames give 206,003 ordered summands at the same 2,565 targets. There were 349,452 ordered summands altogether. Checking 20,993 boundary counts and 1,667 symmetric advances found no mismatch. The square-tail count certified 5,389 of 8,919 tested clips. On the first residual even \(223{,}092{,}870\), the tile through 2,310 has 92 lower summands. The single previous 420 frame recovers eight and the four previous frames recover 43. [Per-rail totals](Build_Audits/Goldbach_Earlier_Frame_Fold_Rails_2026-11-21.csv) · [Boundary fixtures](Build_Audits/Goldbach_Earlier_Frame_Fold_Examples_2026-11-21.csv)
+
+The gap study replayed the unchanged v2.3 proper-owner sequence on its 16 gap/wheel cases, then changed the carrier to **every full open square shell** through index 4,096. For each shell it compared all odd first deposits to a full independent least-factor sieve and the selected-rail deposits to products generated from the native earlier prime frames. The 448,331 selected rough addresses split exactly into 178,131 composites and 270,200 primes. The per-shell structural exclusion removed 61,939 shell/owner incidences before testing their cofactors. At \(s=1\), 2 is counted separately from the odd-address path. [Audit and results](Legendre_Shallow_Void_Review_2026-11-21.md#tests-of-the-cofactor-cutoff)
+
+The first sweep used \(s\le2048\). Extending to 4096 tested the cofactor screens through \(7,11,13,17,31,47\). With cutoff 13, every selected rail at \(15\le s\le4096\) had strictly positive certified surplus. Only \(s=1,2,3,14\) had no prime on that rail. A separate segmented replay then tested \(4096,10000,50000,100000,500000,1000000\). At 100,000 the 13-screen fails and the 17-screen passes. At one million the 31-screen fails and the 47-screen certifies at least 2,610 primes. The full sieve finds 18,150. The segmented and full sieves agree at their common index 4,096. A separate 270-block check swept six index residues, three owner primes, three starts and five cofactor cutoffs. The surviving block sizes were 1, 4, 24, 240 and 2,880, as used in the fixed-cutoff argument. [Contiguous table](Build_Audits/Legendre_Void_Rails_2026-11-21.csv) · [Distant probes](Build_Audits/Legendre_Void_Distant_Shells_2026-11-21.csv)
+
+The index steps \(W=6,30,210,2310\) were replayed at every \(4\le s\le512\). The per-rail prefix gains are \(1,4,24,240\). At step 210 there are 688 decreases in the final prime population across the longer contiguous data. The first is \(211\to421\). The 94 v08 first-width rows give 84 gaps with both endpoints in the same square shell and 10 crossing one boundary. [Phase and continuation derivation](Legendre_Shallow_Void_Review_2026-11-21.md#what-continues-on-a-primorial-shell-index-step)
+
+Run from ExactFlickerTheorem. The CSV comparisons use byte-for-byte equality.
+
+```bash
+python3 -B Tracking/Build_Audits/audit_goldbach_earlier_frame_fold.py --limit 6000 --out Tracking/Build_Audits
+python3 -B Tracking/Build_Audits/audit_legendre_void_rails.py --max-shell 4096 --out Tracking/Build_Audits/Legendre_Void_Rails_2026-11-21.csv --probe-out Tracking/Build_Audits/Legendre_Void_Distant_Shells_2026-11-21.csv
+```
+
+## 21 November 2026 · Primorial bisection on the four square-shell rails
+
+The audit checks every shell-index phase modulo 420 against all four active rails for the prefix through 7. For each odd prefix prime, the translated square test passes exactly half the nonzero phases. The four-rail lower bound passes at all 1,680 rail and phase combinations. Complete-wave counts and phase advances were also checked for period 30, 210, 420, 2,310, \(6!\) and \(8!\), including the incoming 11 channel, modulus 12 and prime-square depth 49. [Audit](Build_Audits/audit_legendre_primorial_frame_shield.py)
+
+The physical replay uses 18 shell indices from 14 to 1,000,000. A direct enumeration of \((s+m)^2-u^2\) checks the absence of earlier products on each protected address. A separate least-prime-factor sieve through the shell square root recovers the primes and all later cube-rough semiprimes there. The sweep includes the indices immediately below and at 210, 2,310, 30,030 and 510,510, where a larger complete wave first fits. At \(s=210\) the protected cube-rough population is \(35=14+21\) later composites plus primes. At one million the same split is \(82{,}933=33{,}752+49{,}181\) across four rails. The 72 result rows reproduced byte for byte from the replayer. [Physical CSV](Build_Audits/Legendre_Primorial_Frame_Shield_2026-11-21.csv) · [Theory and limits](Legendre_Shallow_Void_Review_2026-11-21.md#a-lower-bound-for-four-rails-on-the-same-physical-wave)
+
+```bash
+python3 -B Tracking/Build_Audits/audit_legendre_primorial_frame_shield.py --out /tmp/Legendre_Primorial_Frame_Shield.csv
+cmp /tmp/Legendre_Primorial_Frame_Shield.csv Tracking/Build_Audits/Legendre_Primorial_Frame_Shield_2026-11-21.csv
+```
+
+## Square-shell factor frames and folded owner counts
+
+21 November 2026. The replay covers all shell indices 1 through 256 and the twelve specified larger indices 419, 420, 999, 1000, 1001, 2309, 2310, 4096, 10000, 30029, 30030 and 100000. At every physical address an independent segmented factorization records both extremal factors, factor multiplicity and the maximal divisor base for exponents 2 through 5. The project P(n+1) generator supplies the separate primality list used to produce the GPF column catalog. The two parity columns are kept even at indices 1, 2 and 3. Initial rectangles are independently constructed by iterating both possible center and possible half-gap. The adaptive phase bound is checked at each fitting period among 12, 60, 420, 720, 4620, 5040 and 60060. [Replayer](Build_Audits/audit_legendre_factor_geometry.py) · [Full 268-row CSV](Build_Audits/Legendre_Shell_Factor_Geometry_2026-11-21.csv)
+
+Each primorial fold uses the largest listed primorial width strictly below the shell index, with a one-slot width or the midpoint for the smallest shells. An unrestricted fold checks both midpoint cases. On the bilateral cube-rough bank, the lower and upper placements agree with the rectangle and GPF partition. Separately enumerating prime pairs at \(E/q\) recovers exactly the double strikes having the same least factor. In 20 folds with a pair, the count of physical composite endpoints reached or exceeded the number of rows. On \(s=33\) the lifted same-owner credit by itself turned that comparison into a strict certificate. At \(s=100{,}000\) the two 30,030-slot wings give \(321+47-236=132\) pairs. The wider reflected donor test gives 414 across its 650 rows. These are counts on two different banks at the same target. [Worked fold and physical sets](Legendre_Shell_Factor_Geometry_2026-11-21.md#a-30-slot-fold-that-gains-a-pair)
+
+The early product and later GPF address sets were also projected directly onto both wings. All 268 folds recovered the same winner set and double-strike set as independent square-root primality reads. At shell 100,000 all 47 doubly struck radii on the 30,030-slot wings have different least owners on their two arms. [Formal reconstruction of both sets](../Goldbach/Research/PairedContinuation/LegendreBisectionOverlap.lean#L147)
+
+Run from ExactFlickerTheorem. The independent rerun reproduced the CSV byte for byte.
+
+```bash
+python3 -B Tracking/Build_Audits/audit_legendre_factor_geometry.py --out /tmp/Legendre_Shell_Factor_Geometry.csv
+cmp /tmp/Legendre_Shell_Factor_Geometry.csv Tracking/Build_Audits/Legendre_Shell_Factor_Geometry_2026-11-21.csv
+```
+
+## Signed P-ven bands and Native Ω v4 on the physical fold
+
+21 November 2026. The independent sieve reads the least factor and the quotient recurrence for multiplicity and repeated squares. The comparison uses the project's 210-wave prime generator, its V4 Gaussian-integer rotor and its signed seven-way first-owner classifier. Every prime seed and prime midpoint is included. [Replay code](Build_Audits/audit_goldbach_signed_rotor_fold.py) · [Full result](Build_Audits/Goldbach_Signed_Rotor_Fold_2026-11-21.json)
+
+| Even rail mod 12 | Targets from 4 to 6,000 | Folded rows | Unordered prime pairs | Prime midpoints |
+|---|---:|---:|---:|---:|
+| 0 | 500 | 751,000 | 43,551 | 0 |
+| 2 | 499 | 748,500 | 21,353 | 207 |
+| 4 | 500 | 749,000 | 22,653 | 1 |
+| 6 | 500 | 749,500 | 43,415 | 1 |
+| 8 | 500 | 750,000 | 21,183 | 0 |
+| 10 | 500 | 750,500 | 22,786 | 221 |
+| Total | 2,999 | 4,498,500 | 174,941 | 430 |
+
+On the signed carrier from −6,000 through 6,000 the measured partition was 1 origin, 2 units, 1,566 signed primes, 9,686 composites first owned through 13 and 746 later composites. All three paired reads agreed row for row. The complete physical square-root lists on the upper wings gave 0, 1,583 and 4,702 allowed root placements for the 8-, 7- and 6-immune tiers respectively, aggregated over 1,000, 800 and 1,199 even targets.
+
+The interval sieve tested all magnitudes from 2 through 6,678,671. The rough carriers through the two inclusive boundaries had 86,219 addresses after the head through 5 and 1,281,023 after the head through 13. The first raw composite with prime rotor phase was respectively 16,807 and 1,419,857. The square absorber advanced the first such composite to 323,323 and 6,678,671. For the 30,030-slot wings at shell 100,000 the independent column construction and segmented sieve agreed on 47 different-owner double strikes, each with its own earlier pair of frame centers. [Theorems, endpoints and remaining comparison](Goldbach_Signed_Fold_Native_Omega_2026-11-21.md)
+
+Run from ExactFlickerTheorem. The two replays produced identical JSON.
+
+```bash
+python3 -B Tracking/Build_Audits/audit_goldbach_signed_rotor_fold.py > /tmp/goldbach_signed_rotor_fold.json
+cmp /tmp/goldbach_signed_rotor_fold.json Tracking/Build_Audits/Goldbach_Signed_Rotor_Fold_2026-11-21.json
+```

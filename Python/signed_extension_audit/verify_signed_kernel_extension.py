@@ -368,6 +368,158 @@ def run_suite5() -> dict:
     }
 
 
+# ============================================================================
+# Suite 6: Signed P-ven Crosswalk, !0 Base-Slot Invariance, Sync/Desync & RSC i-Cofactor
+# ============================================================================
+
+def min_fac_nat(n: int) -> int:
+    if n == 0:
+        return 2
+    if n == 1:
+        return 1
+    if n % 2 == 0:
+        return 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0:
+            return d
+        d += 2
+    return n
+
+
+def classify_signed_pven_strike(d: int, x: int) -> str:
+    if x == 0:
+        return "bangZeroAbsorber"
+    if abs(x) == 1:
+        return "unitHyperplane"
+    qz, rem = bang0_signed_divmod(x, d)
+    if rem != 0:
+        return "offRayNonMultiple"
+    if abs(qz) == 1:
+        return "signedPrimeSeed"
+    if abs(qz) < d:
+        return "preOnsetRedundant"
+    return "candidateTailHit"
+
+
+def classify_mod30_slot(r: int) -> str:
+    if r % 2 == 0:
+        return "twoVenSlot"
+    if r % 3 == 0:
+        return "threeVenSlot"
+    if r % 5 == 0:
+        return "fiveVenSlot"
+    return "openWheelSlot"
+
+
+def _check_suite6_chunk(args: tuple[int, int, tuple[int, ...]]) -> int:
+    from fractions import Fraction
+    x_lo, x_hi, pven_primes = args
+    checks = 0
+    for x in range(x_lo, x_hi):
+        mag = abs(x)
+        true_owner = min_fac_nat(mag) if mag >= 2 else 0
+        owners = 0
+        for d in pven_primes:
+            cls = classify_signed_pven_strike(d, x)
+            in_comp = (mag > d) and (true_owner == d)
+            if x == 0:
+                assert cls == "bangZeroAbsorber" and not in_comp
+            elif mag == 1:
+                assert cls == "unitHyperplane" and not in_comp
+            elif cls == "signedPrimeSeed":
+                assert mag == d and not in_comp
+            elif cls == "preOnsetRedundant":
+                assert 1 < true_owner < d and not in_comp
+            elif cls == "candidateTailHit":
+                assert mag >= d * d
+                if in_comp:
+                    owners += 1
+                    assert g_mul((-1, 0), (x, 0))[0] == -x
+                    u = mag // d
+                    assert -Fraction(mag, 1) / Fraction(d, 1) == Fraction(-u, 1)
+                    assert -Fraction(mag, 1) / Fraction(-u, 1) == Fraction(d, 1)
+            else:
+                assert cls == "offRayNonMultiple" and not in_comp
+            checks += 1
+        assert owners <= 1
+    return checks
+
+
+def run_suite6(workers: int) -> dict:
+    pven_primes = (2, 3, 5, 7, 11, 13, 17, 19)
+    x_min, x_max = -25_000, 25_001
+    step = (x_max - x_min + workers - 1) // workers
+    tasks = [(lo, min(lo + step, x_max), pven_primes) for lo in range(x_min, x_max, step)]
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        pven_checks = sum(ex.map(_check_suite6_chunk, tasks))
+
+    # Mod-30 base P-ven slot partition (15 + 5 + 2 + 8 = 30) & !0 invariance
+    slot_counts = {"twoVenSlot": 0, "threeVenSlot": 0, "fiveVenSlot": 0, "openWheelSlot": 0}
+    for r in range(30):
+        cat = classify_mod30_slot(r)
+        slot_counts[cat] += 1
+        assert classify_mod30_slot((30 - r) % 30) == cat
+    assert slot_counts == {"twoVenSlot": 15, "threeVenSlot": 5, "fiveVenSlot": 2, "openWheelSlot": 8}
+
+    # 7-ven period-30 multiplier conservation: phi(30) = 8 per 30 steps on both rays
+    assert sum(1 for k in range(7, 37) if min_fac_nat(7 * k) == 7) == 8
+    assert sum(1 for k in range(-36, -6) if min_fac_nat(abs(7 * k)) == 7) == 8
+
+    # Synchronized (d | E, incl. E = 0) vs. Desynchronized (d not | E) OMC fold law
+    for E in (0, 30, 210, 30_030, 32, 128, 214, 60_064):
+        for d in (2, 3, 5, 7, 11, 13):
+            for k in range(-40, 41):
+                assert ((E - d * k) % d == 0) == (E % d == 0)
+
+    # Negative RSC square-contributor i-cofactor identity: R * (i * S)^2 * C^3 == -(R * S^2 * C^3)
+    for R in (1, 2, 3, 5, 7):
+        for S in (1, 2, 3, 5, 7, 11):
+            for C in (1, 2, 3, 5):
+                s_imag = g_mul((0, 1), (S, 0))
+                s_sq = g_mul(s_imag, s_imag)
+                prod = g_mul(g_mul((R, 0), s_sq), (C ** 3, 0))
+                assert prod == (-(R * S * S * C ** 3), 0)
+
+    # Dual-Bandpass BP1/BP2 sign-free conservation on [-10,000, 10,000]
+    horizon = 10_000
+    cube_cut = 21
+    sqrt_cut = math.isqrt(horizon)
+    b0 = u_cnt = pr_cnt = bp1_cnt = bp2_cnt = 0
+    for x in range(-horizon, horizon + 1):
+        mag = abs(x)
+        if mag == 0:
+            b0 += 1
+        elif mag == 1:
+            u_cnt += 1
+        else:
+            ow = min_fac_nat(mag)
+            if ow == mag:
+                pr_cnt += 1
+            elif ow <= cube_cut:
+                bp1_cnt += 1
+            else:
+                assert cube_cut < ow <= sqrt_cut
+                bp2_cnt += 1
+    assert b0 + u_cnt + pr_cnt + bp1_cnt + bp2_cnt == 2 * horizon + 1
+
+    return {
+        "suite": "signed_pven_crosswalk",
+        "passed": True,
+        "signed_pven_pairs_verified": pven_checks,
+        "mod30_base_pven_slots": slot_counts,
+        "seven_ven_owned_per_30": 8,
+        "bp_conservation_X10000": {
+            "carrier_card": 2 * horizon + 1,
+            "bang0": b0,
+            "units": u_cnt,
+            "signed_primes": pr_cnt,
+            "bp1_owned": bp1_cnt,
+            "bp2_true_tail": bp2_cnt,
+        },
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Gate G0 Signed Integer & Gaussian-Integer Extension Audit")
     parser.add_argument("--workers", type=int, default=6)
@@ -380,14 +532,16 @@ def main() -> None:
     s3 = run_suite3()
     s4 = run_suite4()
     s5 = run_suite5()
+    s6 = run_suite6(workers)
     elapsed = round(time.perf_counter() - t0, 3)
 
     receipt = {
         "gate": "G0",
-        "passed": all(s["passed"] for s in (s1, s2, s3, s4, s5)),
+        "spec_version": "v1.2",
+        "passed": all(s["passed"] for s in (s1, s2, s3, s4, s5, s6)),
         "workers_used": workers,
         "elapsed_sec": elapsed,
-        "suites": [s1, s2, s3, s4, s5],
+        "suites": [s1, s2, s3, s4, s5, s6],
     }
     out_path = Path(__file__).resolve().parent / "audit_receipt.json"
     out_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

@@ -1,13 +1,13 @@
-# Stage 12 Specsheet — Carrier-Preserving Signed Integer & Gaussian-Integer Extension (`8` Pure-Discrete Modules: `#129`–`#136`, `v1.11.0`)
+# Stage 12 Specsheet — Carrier-Preserving Signed Integer, `!0` OMC, P-ven, Gaussian-Integer, Negative PseudoPrime & `v1.13.1` Spine/GRH Extension (`17` Modules: `#129`–`#145`, `v1.13.1`)
 
-- **Status:** **VERIFIED GREEN (`v1.11.0` + `!0` Addendum `v1.1`)** — all `8` pure-discrete signed-integer & Gaussian-integer modules (`#129`–`#136`, `100%` $\mathbb{N}/\mathbb{Z}/\mathbb{Z}[i]$, `0` $\mathbb{R}/\mathbb{C}$ imports), plus backward-compatible upgrades to `#015` (`Topologies.ComplexExtensionTopology`, quarantined), `#085` (`Operations.ReciprocityRules.ComplexReciprocalRules`, quarantined `!0` Circle Switch & Signed Hilbert-90 Grid Switch), `#119` (`RiemannHypothesis.SingleSourceFlickerAndGaussBurau`, discrete deduplication), and the opt-in complex research weld [SignedClockToThetaAbsorberBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/Research/SignedClockToThetaAbsorberBridge.lean) (`RiemannHypothesisResearch`, never in `defaultTargets`).
-- **Extension Role:** Connects the pure-$\mathbb{N}$ Exact Flicker backbone seamlessly across the **4-Tier Ring Tower** $\mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathrm{GaussInt}\,(\mathbb{Z}[i]) \hookrightarrow \mathbb{C}$ without breaking the singular Stage-2 prime carrier (`Rule 1`), quotient-preserving `(Q, r)` signatures (`Rule 2` / `GUARD-44`), Primary + PseudoPrime RSC rehydration (`Rule 3`), finite valuation stratum telescopes (`Rule 4`), 4-tier 5iBER square separation (`Rule 5`), or 4-Wall $\mathbb{R}/\mathbb{C}$ Quarantine (`LAW-4`). Includes dedicated **`i`-complexity-aware Gaussian FTDM and Burau negative-square energy operators** (`#133`), **`!0`-anchored coordinate grid reflection & polarized negative-square modulo confinement** (`#135`), and **signed OMC `defect = (-c) mod q` + discrete 4-beat `GaussInt` unit-circle rotor** (`#136`).
-- **Quarantine Summary:** `8 / 8` Pure Discrete $\mathbb{N}/\mathbb{Z}/\mathbb{Z}[i]$ (`quarantined_rc: false`). Zero existing indices (`#001`–`#128`) are renumbered; `#129`–`#136` sit in their native Stage 1/2/3/5/7 domain folders and compile inside `defaultTargets` with `0` $\mathbb{R}/\mathbb{C}$ leaks.
-- **Python Gate `G0` Pre-Audit:** [verify_signed_kernel_extension.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Python/signed_extension_audit/verify_signed_kernel_extension.py) & [audit_receipt.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Python/signed_extension_audit/audit_receipt.json) (`passed: true` across all 5 suites).
+- **Status:** **VERIFIED GREEN (`v1.13.0` — `G0`–`G7b` + Addendum `v1.3` `G0b`, `G8`–`G10`)** — `12` pure-discrete signed-integer, P-ven, Gaussian-integer & Negative PseudoPrime modules (`#129`–`#140`, `100%` $\mathbb{N}/\mathbb{Z}/\mathbb{Z}[i]$, `0` $\mathbb{R}/\mathbb{C}$ imports), `1` strictly quarantined Stage 10 spectral-isomorphism leaf (`#141` `RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge`, opt-in `RiemannHypothesisComplexBridge`, never in `defaultTargets`), plus backward-compatible upgrades to `#015`, `#085`, `#119`, and opt-in `RiemannHypothesisResearch` (`SignedClockToThetaAbsorberBridge.lean`).
+- **Extension Role:** Connects the pure-$\mathbb{N}$ Exact Flicker backbone across the **4-Tier Ring Tower** $\mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathrm{GaussInt}\,(\mathbb{Z}[i]) \hookrightarrow \mathbb{C}$, adding **`i`-complexity-aware Gaussian FTDM & Burau negative-square energy** (`#133`), **`!0`-anchored coordinate grid reflection & polarized negative-square modulo confinement** (`#135`), **signed OMC `defect = (-c) mod q` & 4-beat `GaussInt` unit-circle rotor** (`#136`), **signed P-ven ($d$-ven) crosswalks + mandatory `i`-cofactor in `S`** (`#137`–`#138`), and **Addendum `v1.3` Negative PseudoPrimes, Forced `GaussCanonicalRSC` Imaginary Square-Roots (`S = ±iT`), Twin-Prime `6k + 5` / Goldbach 6-of-8 Wheel Immunity, & Spectral Critical-Line Isomorphism** (`#139`–`#141`).
+- **Quarantine Summary:** `12 / 12` Main-Backbone Extension Modules Pure Discrete $\mathbb{N}/\mathbb{Z}/\mathbb{Z}[i]$ (`#129`–`#140`, `quarantined_rc: false`) + `1` Strictly Quarantined Stage 10 `ComplexBridge` Leaf (`#141`, `quarantined_rc: true`, never in `defaultTargets`). Zero existing indices (`#001`–`#128`) are renumbered.
+- **Python Gates `G0` (`v1.2`) & `G0b` (`v1.3`) Pre-Audits:** [verify_signed_kernel_extension.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Python/signed_extension_audit/verify_signed_kernel_extension.py) → [audit_receipt.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Python/signed_extension_audit/audit_receipt.json) (`6 / 6` PASS) & [verify_negative_pseudoprime_rsc_v1_3.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Python/signed_extension_audit/verify_negative_pseudoprime_rsc_v1_3.py) → [audit_receipt_v1_3.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Python/signed_extension_audit/audit_receipt_v1_3.json) (`4 / 4` PASS).
 
 ---
 
-## 1. Declaration-Level Module Specifications (`#129`–`#136`)
+## 1. Declaration-Level Module Specifications (`#129`–`#138`)
 
 ---
 
@@ -149,6 +149,7 @@
   module
 
   public import PrimePulseGenerator.PrimePulseGeneratorSource
+  public import PrimePulseGenerator.PrimeKnowledgeRules
   public import Topologies.PureBaseN
 
   set_option autoImplicit false
@@ -507,4 +508,470 @@
   theorem unitCircleRotor_halfTurn_switches_bangZero_omc (x : ℤ) :
       unitCircleRotor 2 * ⟨x, 0⟩ = ⟨bangZeroOMCComplement x, 0⟩ ∧
       unitCircleRotor 2 * ⟨bangZeroOMCComplement x, 0⟩ = ⟨x, 0⟩
+  ```
+
+---
+
+## `#137` — `ExactSpecies.SignedPvenDefinitions`
+- **Live Module:** [SignedPvenDefinitions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/SignedPvenDefinitions.lean)
+- **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false; 0 ℝ/ℂ imports; Signed P-vens & Mandatory i-Cofactor in S)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.Domains.SignedIntegerDomains
+  public import Topologies.SignedModularSignatures
+  public import ExactSpecies.PvenDefinitions
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.ExactSpecies.SignedPvenDefinitions
+
+  @[expose] public section
+  ```
+- **Exported Definitions & Theorems:**
+  ```lean
+  inductive SignedPvenStrikeClass : Type
+    | bangZeroAbsorber | unitHyperplane | offRayNonMultiple
+    | signedPrimeSeed | preOnsetRedundant | candidateTailHit
+    deriving DecidableEq, Repr
+
+  def classifySignedPvenStrikeExec (d : ℕ) (x : ℤ) : SignedPvenStrikeClass
+  def inSignedPvenComp (d : ℕ) (x : ℤ) : Prop
+  def inPosPvenComp (d : ℕ) (x : ℤ) : Prop
+  def inNegPvenComp (d : ℕ) (x : ℤ) : Prop
+
+  theorem inSignedPvenComp_neg_iff (d : ℕ) (x : ℤ) :
+      inSignedPvenComp d (-x) ↔ inSignedPvenComp d x
+  theorem inPosPvenComp_iff_neg_inNegPvenComp (d : ℕ) (x : ℤ) :
+      inPosPvenComp d x ↔ inNegPvenComp d (-x)
+  theorem signedPvenComp_disjoint {d1 d2 : ℕ} (hne : d1 ≠ d2) (x : ℤ) :
+      inSignedPvenComp d1 x → inSignedPvenComp d2 x → False
+  theorem zero_not_inSignedPvenComp (d : ℕ) : ¬ inSignedPvenComp d 0
+  theorem sq_le_natAbs_of_inSignedPvenComp {d : ℕ} {x : ℤ} (hx : inSignedPvenComp d x) :
+      d * d ≤ x.natAbs
+  theorem preOnset_owned_by_smaller_pven {d : ℕ} (hd : Nat.Prime d) (Z : ℤ)
+      (hZ_ge : 2 ≤ Z.natAbs) (hZ_lt : Z.natAbs < d) :
+      let x : ℤ := (d : ℤ) * Z
+      let r : ℕ := Z.natAbs.minFac
+      Nat.Prime r ∧ r < d ∧ inSignedPvenComp r x
+  theorem neg_rsc_square_contributor_forces_imag_S_cofactor {R S C : ℕ}
+      (hR : 1 ≤ R) (hS : 1 ≤ S) (hC : 1 ≤ C) :
+      (∀ S_Z : ℤ, (R : ℤ) * S_Z ^ 2 * (C : ℤ) ^ 3 ≠ -((R * S ^ 2 * C ^ 3 : ℕ) : ℤ)) ∧
+      (∀ S_G : Topologies.Domains.SignedIntegerDomains.GaussInt,
+        (⟨(R : ℤ), 0⟩ : Topologies.Domains.SignedIntegerDomains.GaussInt) * S_G ^ 2 *
+          (⟨(C : ℤ), 0⟩ : Topologies.Domains.SignedIntegerDomains.GaussInt) ^ 3 =
+          ⟨-((R * S ^ 2 * C ^ 3 : ℕ) : ℤ), 0⟩ →
+        S_G.re = 0 ∧ S_G.im.natAbs = S) ∧
+      ((⟨(R : ℤ), 0⟩ : Topologies.Domains.SignedIntegerDomains.GaussInt) *
+        (Topologies.Domains.SignedIntegerDomains.gaussI * ⟨(S : ℤ), 0⟩) ^ 2 *
+        (⟨(C : ℤ), 0⟩ : Topologies.Domains.SignedIntegerDomains.GaussInt) ^ 3 =
+        ⟨-((R * S ^ 2 * C ^ 3 : ℕ) : ℤ), 0⟩) ∧
+      ((-(C : ℤ)) ^ 3 = -((C ^ 3 : ℕ) : ℤ))
+  ```
+
+---
+
+## `#138` — `Operations.OMC.SignedPvenFTDMBridge`
+- **Live Module:** [SignedPvenFTDMBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/SignedPvenFTDMBridge.lean)
+- **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false; 0 ℝ/ℂ imports; Mod-30 Base P-vens, Sync/Desync Fold, BP1/BP2 Ledger & Rotor)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import ExactSpecies.SignedPvenDefinitions
+  public import Operations.OMC.SignedOMC5iBER_Arithmetic
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.Operations.OMC.SignedPvenFTDMBridge
+
+  @[expose] public section
+  ```
+- **Exported Definitions & Theorems:**
+  ```lean
+  inductive Mod30BasePvenSlot : Type
+    | twoVenSlot | threeVenSlot | fiveVenSlot | openWheelSlot
+    deriving DecidableEq, Repr
+
+  def classifyMod30SlotExec (r : ℕ) : Mod30BasePvenSlot
+
+  structure DualBandpassPvenLedger where
+    carrierCard       : ℕ
+    bangZeroCount     : ℕ
+    unitCount         : ℕ
+    survivorPrimeCard : ℕ
+    bp1OwnedCard      : ℕ
+    bp2TrueTailCard   : ℕ
+    h_conservation    :
+      bangZeroCount + unitCount + survivorPrimeCard + bp1OwnedCard + bp2TrueTailCard = carrierCard
+
+  theorem base_pven_div_iff_omc_defect_div {A d r : ℕ} (hdA : d ∣ A) (hr_le : r ≤ A) :
+      d ∣ r ↔ d ∣ (A - r)
+  theorem mod30_slot_bangZero_defect_invariant {r : ℕ} (hr : r < 30) :
+      classifyMod30SlotExec ((30 - r) % 30) = classifyMod30SlotExec r
+  theorem signed_omc_sync_iff_dvd_target (E x : ℤ) (d : ℕ) (hdx : (d : ℤ) ∣ x) :
+      (d : ℤ) ∣ Operations.OMC.SignedOMC5iBER_Arithmetic.signedOMCComplement E x ↔ (d : ℤ) ∣ E
+  theorem unitCircleRotor_halfTurn_switches_pven_rays (d : ℕ) (x : ℤ) :
+      (ExactSpecies.SignedPvenDefinitions.inPosPvenComp d x ↔
+        ExactSpecies.SignedPvenDefinitions.inNegPvenComp d
+          (Operations.OMC.SignedOMC5iBER_Arithmetic.unitCircleRotor 2 * ⟨x, 0⟩).re) ∧
+      (ExactSpecies.SignedPvenDefinitions.inNegPvenComp d (-x) ↔
+        ExactSpecies.SignedPvenDefinitions.inPosPvenComp d
+          (Operations.OMC.SignedOMC5iBER_Arithmetic.unitCircleRotor 2 * ⟨-x, 0⟩).re)
+  theorem unitCircleRotor_quarterTurn_supplies_neg_rsc_S_cofactor {R S C : ℕ}
+      (hR : 1 ≤ R) (hS : 1 ≤ S) (hC : 1 ≤ C) :
+      let S_G := Operations.OMC.SignedOMC5iBER_Arithmetic.unitCircleRotor 1 * ⟨(S : ℤ), 0⟩
+      S_G.re = 0 ∧ S_G.im = (S : ℤ) ∧
+      (⟨(R : ℤ), 0⟩ : Topologies.Domains.SignedIntegerDomains.GaussInt) * S_G ^ 2 *
+        (⟨(C : ℤ), 0⟩ : Topologies.Domains.SignedIntegerDomains.GaussInt) ^ 3 =
+        ⟨-((R * S ^ 2 * C ^ 3 : ℕ) : ℤ), 0⟩
+  ```
+
+---
+
+## `#139` — `ExactSpecies.SignedPseudoRSC_AbsorberBridge`
+- **Live Module:** [SignedPseudoRSC_AbsorberBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/SignedPseudoRSC_AbsorberBridge.lean)
+- **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false; 0 ℝ/ℂ imports; GaussCanonicalRSC Forced Imaginary S = ±iT & χ_4 Dipole Restoration)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.Domains.SignedIntegerDomains
+  public import Topologies.SignedCoordinateGridTopology
+  public import ExactSpecies.PseudoRSC_canonicalDefinitions
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.ExactSpecies.SignedPseudoRSC_AbsorberBridge
+
+  @[expose] public section
+  ```
+- **Exported Definitions & Theorems:**
+  ```lean
+  inductive SignedPseudoSquarePolarity : Type
+    | realPosPS_SQ | imagNegPS_SQ
+    deriving DecidableEq, Repr
+
+  structure GaussCanonicalRSC where
+    rSpine : Int
+    sAmp   : Topologies.Domains.SignedIntegerDomains.GaussInt
+    cPhase : Int
+    deriving DecidableEq, Repr
+
+  def evalGaussRSC (g : GaussCanonicalRSC) : Topologies.Domains.SignedIntegerDomains.GaussInt
+  def mkNegPseudoPrimeRSC (T : Nat) (orientPos : Bool) : GaussCanonicalRSC
+
+  theorem no_real_int_pure_square_for_neg_pseudoprime (T : Nat) (hT : 1 <= T) (S : Int) :
+      Ne ((1 : Int) * (S * S) * 1) (-((T * T : Nat) : Int))
+  theorem neg_pseudosquare_forces_pure_imag_sAmp (g : GaussCanonicalRSC) (T : Nat)
+      (hT : 1 <= T) (hR : g.rSpine = 1) (hC : g.cPhase = 1) :
+      evalGaussRSC g = Topologies.Domains.SignedIntegerDomains.GaussInt.mk (-((T * T : Nat) : Int)) 0 <->
+        (g.sAmp.re = 0 /\ g.sAmp.im * g.sAmp.im = ((T * T : Nat) : Int))
+  theorem mkNegPseudoPrimeRSC_eval (T : Nat) (orientPos : Bool) :
+      evalGaussRSC (mkNegPseudoPrimeRSC T orientPos) =
+        Topologies.Domains.SignedIntegerDomains.GaussInt.mk (-((T * T : Nat) : Int)) 0
+  theorem neg_pseudosquare_poly_no_int_root (T : Nat) (hT : 1 <= T) (X : Int) :
+      Ne (X * X - (-((T * T : Nat) : Int))) 0
+  theorem neg_int_not_same_sign_product {x u v : Int} (hx : x < 0) (h_fac : u * v = x) :
+      Not ((0 < u /\ 0 < v) \/ (u < 0 /\ v < 0))
+  theorem neg_pseudosquare_restores_chi4_minus_one (k : Nat) :
+      Topologies.Domains.SignedIntegerDomains.chi4Int (-(((2 * k + 1) * (2 * k + 1) : Nat) : Int)) = -1 /\
+      Topologies.Domains.SignedIntegerDomains.chi4Int (((2 * k + 1) * (2 * k + 1) : Nat) : Int) = 1 /\
+      Topologies.Domains.SignedIntegerDomains.chi4Int (((2 * k + 1) * (2 * k + 1) : Nat) : Int) +
+        Topologies.Domains.SignedIntegerDomains.chi4Int (-(((2 * k + 1) * (2 * k + 1) : Nat) : Int)) = 0
+  theorem rough_pseudosquare_mod12_rail_split (T : Nat)
+      (h2 : Ne (T % 2) 0) (h3 : Ne (T % 3) 0) :
+      (((T * T : Nat) : Int)) % 12 = 1 /\ (-((T * T : Nat) : Int)) % 12 = 11
+  ```
+
+---
+
+## `#140` — `Operations.OMC.NegativePseudoPrimeParityBridge`
+- **Live Module:** [NegativePseudoPrimeParityBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/NegativePseudoPrimeParityBridge.lean)
+- **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false; 0 ℝ/ℂ imports; Twin-Prime 6k+5 Immunity & Goldbach OMC 6-of-8 Wheel Guard)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import ExactSpecies.SignedPseudoRSC_AbsorberBridge
+  public import Operations.OMC.SignedPvenFTDMBridge
+  public import Operations.OvercomingSelbergParity
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.Operations.OMC.NegativePseudoPrimeParityBridge
+
+  @[expose] public section
+  ```
+- **Exported Definitions & Theorems:**
+  ```lean
+  def mod30WheelLanes : Finset Int
+  def omcUpperSqStruckLanes (E : Int) : Finset Int
+
+  theorem pos_six_k_add_five_not_sq (k T : Nat) : Ne (6 * k + 5) (T * T)
+  theorem neg_rough_pseudosquare_mod_six_eq_five (T : Nat)
+      (h2 : Ne (T % 2) 0) (h3 : Ne (T % 3) 0) : (-((T * T : Nat) : Int)) % 6 = 5
+  theorem omc_upper_pseudosquare_confined_to_two_mod30_lanes (E : Int) (T : Nat)
+      (h2 : Ne (T % 2) 0) (h3 : Ne (T % 3) 0) (h5 : Ne (T % 5) 0) :
+      Operations.OMC.SignedOMC5iBER_Arithmetic.signedOMCComplement E ((T * T : Nat) : Int) % 30 = (E + 11) % 30 \/
+      Operations.OMC.SignedOMC5iBER_Arithmetic.signedOMCComplement E ((T * T : Nat) : Int) % 30 = (E + 29) % 30
+  theorem mod30_wheel_at_least_six_sqa_immune_lanes (E : Int) :
+      mod30WheelLanes.card = 8 /\
+      (omcUpperSqStruckLanes E).card <= 2 /\
+      6 <= (sdiff mod30WheelLanes (omcUpperSqStruckLanes E)).card /\
+      (forall r : Int, Membership.mem (sdiff mod30WheelLanes (omcUpperSqStruckLanes E)) r ->
+        forall T : Nat, Ne (T % 2) 0 -> Ne (T % 3) 0 -> Ne (T % 5) 0 ->
+          Ne (Operations.OMC.SignedOMC5iBER_Arithmetic.signedOMCComplement E ((T * T : Nat) : Int) % 30) r)
+  ```
+
+---
+
+## `#141` — `RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge` (QUARANTINED)
+- **Live Module:** [NegativePseudoPrimeSpectralBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/NegativePseudoPrimeSpectralBridge.lean)
+- **Quarantine Status:** `Opt-In Stage 10 ComplexBridge QUARANTINED (quarantined_rc: true; NEVER in defaultTargets)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import ExactSpecies.SignedPseudoRSC_AbsorberBridge
+  public import Topologies.ComplexExtensionTopology
+  public import RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge
+
+  @[expose] public section
+  ```
+- **Exported Theorems:**
+  ```lean
+  theorem gaussIntToComplex_mkNegPseudoPrimeRSC (T : Nat) (orientPos : Bool) :
+      Topologies.ComplexExtensionTopology.gaussIntToComplex
+        (ExactSpecies.SignedPseudoRSC_AbsorberBridge.evalGaussRSC
+          (ExactSpecies.SignedPseudoRSC_AbsorberBridge.mkNegPseudoPrimeRSC T orientPos)) =
+        -((T * T : Nat) : Complex)
+  theorem spectral_absorber_neg_real_iff_pure_imag_root (z : Complex) :
+      ((z * z).im = 0 /\ (z * z).re < 0) <-> (z.re = 0 /\ Ne z.im 0)
+  theorem spectralAbsorberA_critical_line_isomorphism (z : Complex) :
+      ((RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber.spectralAbsorberA z).im = 0 /\
+        (1 / 4 : Real) < (RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber.spectralAbsorberA z).re) <->
+        (z.re = 0 /\ Ne z.im 0)
+  ```
+
+---
+
+## `#142` — `TwinPrimes.TwinLowerRailSquareImmunityWeld` (`v1.13.1`, Gate `S9`)
+- **Live Module:** [TwinLowerRailSquareImmunityWeld.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/TwinLowerRailSquareImmunityWeld.lean)
+- **Quarantine Status:** `Stage 9 TwinPrimes Pure Discrete (quarantined_rc: false; 0 ℝ/ℂ imports; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Operations.OMC.NegativePseudoPrimeParityBridge
+  public import Operations.OMC.SignedPvenFTDMBridge
+  public import TwinPrimes.TwinMod24ParityExclusion
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.TwinPrimes.TwinLowerRailSquareImmunityWeld
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  structure TwinLowerRailAsymmetricLedger
+  theorem lower_twin_rail_composite_strictly_distinct_factor_pven (k : Nat) (h_comp : Not (Nat.Prime (6 * k + 5)))
+  theorem twin_bracket_asymmetric_sqa_ledger (L : Operations.OMC.SignedPvenFTDMBridge.DualBandpassPvenLedger)
+  ```
+
+---
+
+## `#143` — `LegendreClosure.LegendreWaveSumAndPvenFreeWindow` (`v1.13.1`, Gate `S11`)
+- **Live Module:** [LegendreWaveSumAndPvenFreeWindow.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LegendreClosure/LegendreWaveSumAndPvenFreeWindow.lean)
+- **Quarantine Status:** `Opt-In Stage 11 LegendreClosure Pure Discrete (quarantined_rc: false; 0 ℝ/ℂ imports; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import PrimePulseGenerator.SquareOnsetWaveSumBridge
+  public import ExactSpecies.SignedPvenDefinitions
+  public import Operations.OMC.SignedPvenFTDMBridge
+  public import LegendreClosure.LegendreSingleSquareShellCapstone
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  theorem legendre_bracket_sq_step_eq_two_n_add_one (n : Nat) : (n + 1) * (n + 1) = n * n + (2 * n + 1)
+  theorem legendre_open_window_zero_squares (n T : Nat) : Not (n * n < T * T /\ T * T < (n + 1) * (n + 1))
+  theorem legendre_composite_owned_by_pven_le_n {n m : Nat}
+  theorem legendre_shell_bp1_survivor_prime_or_bp2_distinct_pven
+  ```
+
+---
+
+## `#144` — `RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber` (`v1.13.1`, Gate `GRH-1`, QUARANTINED)
+- **Live Module:** [GeneralizedDirichletThetaAbsorber.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/GeneralizedDirichletThetaAbsorber.lean)
+- **Quarantine Status:** `Opt-In Stage 10 ComplexBridge QUARANTINED (quarantined_rc: true; NEVER in defaultTargets; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.Domains.SignedIntegerDomains
+  public import Topologies.ComplexExtensionTopology
+  public import RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber
+  public import RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  structure PrimitiveDirichletCarrier
+  theorem odd_dirichlet_naive_pair_eq_zero
+  theorem odd_dirichlet_signed_root_pair_reinforces
+  theorem bilateral_completed_pair_even_of_unit_root_number
+  theorem bilateral_completed_pair_zero_iff
+  ```
+
+---
+
+## `#145` — `RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge` (`v1.13.1`, Gate `GRH-2`, QUARANTINED)
+- **Live Module:** [GRHSiegelZeroAndQuadrupoleBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/GRHSiegelZeroAndQuadrupoleBridge.lean)
+- **Quarantine Status:** `Opt-In Stage 10 ComplexBridge QUARANTINED (quarantined_rc: true; NEVER in defaultTargets; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  theorem grh_absorber_three_regime_classification (z : Complex)
+  theorem siegel_candidate_maps_to_open_quarter_interval (u : Real)
+  theorem siegel_positive_absorber_mellin_term_pos (A_re halfLogT : Real)
+  theorem grh_bilateral_zero_excluded_of_strict_spine_margin
+  ```
+
+---
+
+## `#146` — `ExactSpecies.NativeOmegaV4_QuarterTurnRotor` (`v1.14.0`, Native Omega SpecSheet 4.0 P2/P3)
+- **Live Module:** [NativeOmegaV4_QuarterTurnRotor.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/ExactSpecies/NativeOmegaV4_QuarterTurnRotor.lean)
+- **Quarantine Status:** `Pure Discrete Nat/Int/GaussInt (quarantined_rc: false; 0 Real/Complex imports; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.Domains.SignedIntegerDomains
+  public import Topologies.SignedModularSignatures
+  public import ExactSpecies.RSC_canonicalDefinitions
+  public import ExactSpecies.PseudoExactSpeciesDefinitions
+  public import ExactSpecies.SixRail_EvenSpecies
+  public import ExactSpecies.SignedPseudoRSC_AbsorberBridge
+  public import ExactSpecies.SignedPvenDefinitions
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  def omega5UP (n : Nat) : Nat
+  def bigOmega5UP (n : Nat) : Nat
+  def signedOmega5UP (x : Int) : Nat
+  def signedBigOmega5UP (x : Int) : Nat
+  inductive OmegaQuarterPhase : Type
+  inductive NegGridRealizability : Type
+  def omegaQuarterTurnRotor (bigOmegaVal : Nat) : GaussInt
+  def triadicIndexedRotor (k squareBlockDepth l : Nat) : GaussInt
+  structure IndexedRSCV4
+  structure SignedNativeOmegaV4View
+  inductive SignedDecomposerResult : Type
+  structure CrosswalkAdaptersV4
+  theorem bigOmega5UP_mul
+  theorem omegaQuarterTurnRotor_add
+  theorem omegaQuarterTurnRotor_mul_mag
+  theorem omegaQuarterTurnRotor_eq_triadicIndexedRotor
+  theorem omegaQuarterTurnRotor_normSq_eq_one
+  theorem omegaQuarterTurnRotor_period_four
+  theorem omegaQuarterTurnRotor_sq_eq_liouville_and_mod4
+  theorem neg_grid_homogeneous_iff_odd_bigOmega
+  theorem neg_semiprime_quotient_exits_neg_grid
+  theorem pos_p_sq_against_neg_prime_forces_imag_S
+  theorem ownerCofactor_rotor_inverse_turn
+  theorem gaussCanonicalRSC_neg_ps_sq_and_v4_fixtures
+  ```
+
+---
+
+## `#147` — `Operations.OMC.NativeOmegaV4_OSPBridge` (`v1.14.0`, Native Omega SpecSheet 4.0 P4)
+- **Live Module:** [NativeOmegaV4_OSPBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Operations/OMC/NativeOmegaV4_OSPBridge.lean)
+- **Quarantine Status:** `Pure Discrete Nat/Int/GaussInt (quarantined_rc: false; 0 Real/Complex imports; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import ExactSpecies.NativeOmegaV4_QuarterTurnRotor
+  public import Operations.OMC.NegativePseudoPrimeParityBridge
+  public import Operations.OvercomingSelbergParity
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  theorem rotor_im_eq_zero_of_even_bigOmega_and_re_zero_of_odd
+  theorem rotor_p2_and_sqa_eq_neg_one_real_vs_depth4
+  theorem screened_cube_frontier_prime_iff_rotor_im_one
+  theorem rough_lower_bound_pow_bigOmega
+  theorem signedPvenExactExec_owned_iff_inSignedPvenComp_v4
+  theorem omc_wheel_three_tier_sq_immunity_and_e66_note
+  theorem localAnchorFreqExact_primorial_factorial_squarorial
+  ```
+
+---
+
+## `#148` — `RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` (`v1.14.0`, Native Omega SpecSheet 4.0 P5, QUARANTINED)
+- **Live Module:** [NativeOmegaV4_QuarterTurnEulerBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/NativeOmegaV4_QuarterTurnEulerBridge.lean)
+- **Quarantine Status:** `Opt-In Stage 10 ComplexBridge QUARANTINED (quarantined_rc: true; NEVER in defaultTargets; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import ExactSpecies.NativeOmegaV4_QuarterTurnRotor
+  public import Topologies.ComplexExtensionTopology
+  public import RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  theorem gaussIntToComplex_omegaQuarterTurnRotor
+  theorem complex_quarter_turn_completely_multiplicative
+  theorem quarter_turn_euler_factor_identity
+  theorem bisected_anchor_dft_orthogonality
+  theorem native_omega_v4_grh_bilateral_bridge
   ```

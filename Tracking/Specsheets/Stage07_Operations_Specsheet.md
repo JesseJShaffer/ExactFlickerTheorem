@@ -304,6 +304,11 @@
       let R := Real.sqrt ((d * q : ℕ) : ℝ)
       bangZeroCircleSwitch R (d : ℂ) = -((q : ℕ) : ℂ) ∧
       bangZeroCircleSwitch R (-((q : ℕ) : ℂ)) = (d : ℂ)
+  theorem bangZeroCircleSwitch_pven_owner_to_neg_cofactor {n d u : ℕ}
+      (hd : 0 < d) (hu : 0 < u) (h_fac : d * u = n) :
+      let R := Real.sqrt (n : ℝ)
+      bangZeroCircleSwitch R (d : ℂ) = -((u : ℕ) : ℂ) ∧
+      bangZeroCircleSwitch R (-((u : ℕ) : ℂ)) = (d : ℂ)
   theorem bangZeroCircleSwitch_fixed_iff_neg_sq_absorber {R : ℝ} {z : ℂ} (hz : z ≠ 0) :
       bangZeroCircleSwitch R z = z ↔ z ^ 2 = -((R : ℂ) ^ 2)
   theorem bangZeroCircleSwitch_unit_poles :

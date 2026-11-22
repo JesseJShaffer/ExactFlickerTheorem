@@ -1,0 +1,40 @@
+Primorial bisection and the four-rail square-shell shield
+21 November 2026, Phoenix. ExactFlickerTheorem reference 51dd2de.
+
+Lean verification
+
+Goldbach.Research.PairedContinuation.LegendrePrimorialFrameShield compiled with
+Lean 4.36.0, -DwarningAsError=true, against the validated local dependency path.
+The standalone leanchecker replayed the final object. All 18 public theorems
+were inspected with #print axioms. Their only reported dependencies were
+propext, Classical.choice and Quot.sound. The module also has one private CRT
+counting theorem. The source contains no explicit sorry, admit, axiom, decide
+or native_decide. This was an isolated module build.
+
+SHA-256 under the ExactFlickerTheorem root
+b8edbb9252b13c337203f3a7739331227d8e2fddad403d4965437c44e59706ab  Goldbach/Research/PairedContinuation/LegendrePrimorialFrameShield.lean
+236f2bc1be28803b98f1628fddd5f1f2b559500b0c12acc74b407266faf99187  Tracking/Build_Audits/audit_legendre_primorial_frame_shield.py
+cbd71ab21ea5bea61a7ed540212374e28c4efb4e5989f5169e60afae6b5eec6d  Tracking/Build_Audits/Legendre_Primorial_Frame_Shield_2026-11-21.csv
+
+Python replay from the ExactFlickerTheorem root
+python3 -B Tracking/Build_Audits/audit_legendre_primorial_frame_shield.py --out /tmp/Legendre_Primorial_Frame_Shield.csv
+cmp /tmp/Legendre_Primorial_Frame_Shield.csv Tracking/Build_Audits/Legendre_Primorial_Frame_Shield_2026-11-21.csv
+
+The fresh replay passed. The 18 shell indices give 72 physical rail records.
+Each of the 420 index phases was also checked on all four rails at period 420.
+One more test checked 14 moduli at each of six primorial, doubled-primorial
+and factorial step sizes, including the two mod-12 rail permutations.
+
+Selected outputs summed across all four rails
+s        period   frames   head    protected   cube-rough   semiprimes   primes
+14       420      6        6       3           3            0            3
+210      420      6        96      61          35           14           21
+2310     4620     12       960     624         318          115          203
+30030    60060    24       11520   7574        3232         1276         1956
+510510   1021020  48       184320  123231      43901        17963        25938
+1000000  1021020  48       361050  244454      82933        33752        49181
+
+The four-rail lower bound counts head addresses that exclude early factor
+frames. The finite prime and semiprime columns include the square-root owner
+screen. The universal prime and reflected-pair receivers take a strict deficit
+on their protected cube-rough input.

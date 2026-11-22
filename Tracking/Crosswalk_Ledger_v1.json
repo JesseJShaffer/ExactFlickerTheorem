@@ -1,12 +1,12 @@
 {
-  "version": "1.11.0",
+  "version": "1.14.0",
   "date": "2026-11-21",
-  "total_modules": 136,
-  "main_backbone_modules": 122,
-  "parked_twin_primes_modules": 4,
+  "total_modules": 148,
+  "main_backbone_modules": 128,
+  "parked_twin_primes_modules": 5,
   "rh_discrete_modules": 1,
-  "rh_complex_quarantined_modules": 4,
-  "legendre_discrete_modules": 5,
+  "rh_complex_quarantined_modules": 8,
+  "legendre_discrete_modules": 6,
   "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
   "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
   "modules": [
@@ -1798,6 +1798,7 @@
       "stub_path": "PrimePulseGenerator/SquareOnsetWaveSumBridge.leanholder",
       "direct_public_imports": [
         "PrimePulseGenerator.PrimePulseGeneratorSource",
+        "PrimePulseGenerator.PrimeKnowledgeRules",
         "Topologies.PureBaseN"
       ],
       "quarantined_rc": false
@@ -1872,6 +1873,177 @@
         "Topologies.Domains.SignedIntegerDomains"
       ],
       "quarantined_rc": false
+    },
+    {
+      "index": 137,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.SignedPvenDefinitions",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.SignedPvenDefinitions",
+      "stub_path": "ExactSpecies/SignedPvenDefinitions.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "ExactSpecies.PvenDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 138,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.SignedPvenFTDMBridge",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.SignedPvenFTDMBridge",
+      "stub_path": "Operations/OMC/SignedPvenFTDMBridge.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.SignedPvenDefinitions",
+        "Operations.OMC.SignedOMC5iBER_Arithmetic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 139,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+      "stub_path": "ExactSpecies/SignedPseudoRSC_AbsorberBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedCoordinateGridTopology",
+        "ExactSpecies.PseudoRSC_canonicalDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 140,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.NegativePseudoPrimeParityBridge",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.NegativePseudoPrimeParityBridge",
+      "stub_path": "Operations/OMC/NegativePseudoPrimeParityBridge.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+        "Operations.OMC.SignedPvenFTDMBridge",
+        "Operations.OvercomingSelbergParity"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 141,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/NegativePseudoPrimeSpectralBridge.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+        "Topologies.ComplexExtensionTopology",
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 142,
+      "stage": 9,
+      "folder": "TwinPrimes",
+      "module": "TwinPrimes.TwinLowerRailSquareImmunityWeld",
+      "canonical_namespace": "ExactFlickerTheorem.TwinPrimes.TwinLowerRailSquareImmunityWeld",
+      "stub_path": "TwinPrimes/TwinLowerRailSquareImmunityWeld.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.NegativePseudoPrimeParityBridge",
+        "Operations.OMC.SignedPvenFTDMBridge",
+        "TwinPrimes.TwinMod24ParityExclusion"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 143,
+      "stage": 11,
+      "folder": "LegendreClosure",
+      "module": "LegendreClosure.LegendreWaveSumAndPvenFreeWindow",
+      "canonical_namespace": "ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow",
+      "stub_path": "LegendreClosure/LegendreWaveSumAndPvenFreeWindow.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.SquareOnsetWaveSumBridge",
+        "ExactSpecies.SignedPvenDefinitions",
+        "Operations.OMC.SignedPvenFTDMBridge",
+        "LegendreClosure.LegendreSingleSquareShellCapstone"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 144,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber",
+      "stub_path": "RiemannHypothesis/ComplexBridge/GeneralizedDirichletThetaAbsorber.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.ComplexExtensionTopology",
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 145,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/GRHSiegelZeroAndQuadrupoleBridge.leanholder",
+      "direct_public_imports": [
+        "RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 146,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
+      "stub_path": "ExactSpecies/NativeOmegaV4_QuarterTurnRotor.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "ExactSpecies.RSC_canonicalDefinitions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions",
+        "ExactSpecies.SixRail_EvenSpecies",
+        "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+        "ExactSpecies.SignedPvenDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 147,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.NativeOmegaV4_OSPBridge",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge",
+      "stub_path": "Operations/OMC/NativeOmegaV4_OSPBridge.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
+        "Operations.OMC.NegativePseudoPrimeParityBridge",
+        "Operations.OvercomingSelbergParity"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 148,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/NativeOmegaV4_QuarterTurnEulerBridge.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
+        "Topologies.ComplexExtensionTopology",
+        "RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge"
+      ],
+      "quarantined_rc": true
     }
   ]
 }
