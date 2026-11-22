@@ -1,9 +1,9 @@
 {
-  "version": "1.14.0",
-  "date": "2026-11-21",
+  "version": "1.14.1",
+  "date": "2026-11-22",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 148,
+  "total_modules": 149,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1788,6 +1788,18 @@
       "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
       "relDiskPath": "RiemannHypothesis/ComplexBridge/NativeOmegaV4_QuarterTurnEulerBridge.lean",
       "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 149,
+      "stageNumber": 9,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "TwinPrimes",
+      "subpackage": null,
+      "moduleStem": "SignedPolignacTwinBridge",
+      "importPath": "TwinPrimes.SignedPolignacTwinBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge",
+      "relDiskPath": "TwinPrimes/SignedPolignacTwinBridge.lean",
+      "quarantinedRC": false
     }
   ]
 }

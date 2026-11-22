@@ -3,7 +3,6 @@ module
 public import RiemannHypothesis.Research.CertifiedNoSiegelZeroDiscriminants
 
 set_option autoImplicit false
-set_option maxRecDepth 8192
 
 namespace ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedExtraNoSiegelZeroDiscriminants
 
@@ -56,83 +55,6 @@ private theorem checkPartialList_spec (f : ℕ → ℤ) (bound lastSum : ℤ) :
     | succ k' =>
       have hk' : k' < rest.length := Nat.lt_of_succ_lt_succ hk
       simpa [add_assoc, add_comm, add_left_comm] using hmin k' hk'
-
-private theorem sumIntLoop_eq_real (f : ℕ → ℤ) (M : ℕ) :
-    (sumIntLoop f M : ℝ) = ∑ k ∈ Finset.range M, (f k : ℝ) := by
-  induction M with
-  | zero => simp [sumIntLoop]
-  | succ k ih => simp [sumIntLoop, Finset.sum_range_succ, ih]
-
-private theorem loMul_le_real (a b : ℕ) :
-    (loMul a b : ℝ) / 100000 ≤ ((a : ℝ) / 100000) * ((b : ℝ) / 100000) := by
-  have hR : (loMul a b : ℝ) * 100000 ≤ (a : ℝ) * (b : ℝ) := by exact_mod_cast Nat.div_mul_le_self (a * b) 100000
-  linarith
-
-private theorem le_hiMul_real (a b : ℕ) :
-    ((a : ℝ) / 100000) * ((b : ℝ) / 100000) ≤ (hiMul a b : ℝ) / 100000 := by
-  have hmod := Nat.div_add_mod (a * b + 99999) 100000
-  have hlt : (a * b + 99999) % 100000 ≤ 99999 := Nat.lt_succ_iff.mp (Nat.mod_lt _ (by norm_num))
-  have hR : (a : ℝ) * (b : ℝ) ≤ (hiMul a b : ℝ) * 100000 := by exact_mod_cast (by unfold hiMul; linarith : a * b ≤ hiMul a b * 100000)
-  linarith
-
-private theorem nat_mod_two_eq_zero_of_ne_one {n : ℕ} (h : n % 2 ≠ 1) : n % 2 = 0 := by
-  rcases Nat.le_iff_lt_or_eq.mp (Nat.lt_succ_iff.mp (Nat.mod_lt n (by norm_num : 0 < 2))) with hlt | heq
-  · exact Nat.lt_one_iff.mp hlt
-  · exact False.elim (h heq)
-
-private theorem loPowAux_le_real (fuel a k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
-    (hle : (a : ℝ) / 100000 ≤ e) : (loPowAux fuel a k : ℝ) / 100000 ≤ e ^ k := by
-  induction fuel generalizing k with
-  | zero =>
-    have hk0 : k = 0 := by simpa using hk
-    subst hk0; norm_num [loPowAux]
-  | succ fuel ih =>
-    cases k with
-    | zero => norm_num [loPowAux]
-    | succ m =>
-      have hk_half : (m + 1) / 2 < 2 ^ fuel := by
-        rw [pow_succ] at hk; exact Nat.div_lt_of_lt_mul (by linarith)
-      have hih := ih ((m + 1) / 2) hk_half
-      have he0 : 0 ≤ e := le_trans (by positivity) hle
-      have hsq : (loMul (loPowAux fuel a ((m + 1) / 2)) (loPowAux fuel a ((m + 1) / 2)) : ℝ) / 100000 ≤ e ^ (2 * ((m + 1) / 2)) :=
-        (loMul_le_real _ _).trans ((mul_le_mul hih hih (by positivity) (pow_nonneg he0 _)).trans (by rw [← pow_add, two_mul]))
-      have hdm := Nat.div_add_mod (m + 1) 2
-      unfold loPowAux; dsimp only
-      by_cases hodd : (m + 1) % 2 = 1
-      · simp only [hodd, ↓reduceIte]
-        have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) * e := by rw [← pow_succ, show 2 * ((m + 1) / 2) + 1 = m + 1 by linarith]
-        rw [hpow_eq]; exact (loMul_le_real _ _).trans (mul_le_mul hsq hle (by positivity) (pow_nonneg he0 _))
-      · simp only [hodd, ↓reduceIte]
-        have h0 := nat_mod_two_eq_zero_of_ne_one hodd
-        have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) := by rw [show 2 * ((m + 1) / 2) = m + 1 by linarith]
-        rw [hpow_eq]; exact hsq
-
-private theorem hiPowAux_ge_real (fuel b k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
-    (he0 : 0 ≤ e) (hle : e ≤ (b : ℝ) / 100000) : e ^ k ≤ (hiPowAux fuel b k : ℝ) / 100000 := by
-  induction fuel generalizing k with
-  | zero =>
-    have hk0 : k = 0 := by simpa using hk
-    subst hk0; norm_num [hiPowAux]
-  | succ fuel ih =>
-    cases k with
-    | zero => norm_num [hiPowAux]
-    | succ m =>
-      have hk_half : (m + 1) / 2 < 2 ^ fuel := by
-        rw [pow_succ] at hk; exact Nat.div_lt_of_lt_mul (by linarith)
-      have hih := ih ((m + 1) / 2) hk_half
-      have hsq : e ^ (2 * ((m + 1) / 2)) ≤ (hiMul (hiPowAux fuel b ((m + 1) / 2)) (hiPowAux fuel b ((m + 1) / 2)) : ℝ) / 100000 :=
-        ((show e ^ (2 * ((m + 1) / 2)) = e ^ ((m + 1) / 2) * e ^ ((m + 1) / 2) by rw [two_mul, pow_add]).le.trans
-          (mul_le_mul hih hih (pow_nonneg he0 _) (by positivity))).trans (le_hiMul_real _ _)
-      have hdm := Nat.div_add_mod (m + 1) 2
-      unfold hiPowAux; dsimp only
-      by_cases hodd : (m + 1) % 2 = 1
-      · simp only [hodd, ↓reduceIte]
-        have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) * e := by rw [← pow_succ, show 2 * ((m + 1) / 2) + 1 = m + 1 by linarith]
-        rw [hpow_eq]; exact (mul_le_mul hsq hle he0 (by positivity)).trans (le_hiMul_real _ _)
-      · simp only [hodd, ↓reduceIte]
-        have h0 := nat_mod_two_eq_zero_of_ne_one hodd
-        have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) := by rw [show 2 * ((m + 1) / 2) = m + 1 by linarith]
-        rw [hpow_eq]; exact hsq
 
 private theorem abel_summation_by_parts (b x : ℕ → ℝ) (K : ℕ) :
     let B : ℕ → ℝ := fun k => ∑ i ∈ Finset.range (k + 1), b i
@@ -293,11 +215,10 @@ theorem cert_of_tierA_abel {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
     (h_lo_inv : lo * eh_sq ≤ 10000000000) (h_hi_inv : 10000000000 ≤ hi * el_sq)
     (vals bLos : List ℤ) (hblen : bLos.length = M) (hvals : ∀ i : ℕ, i < M → χZ (i + 1 : ℕ) = vals.getD i 0)
     (habel : checkPartialList (fun i =>
-      let v := vals.getD i 0
-      let wN := if isEven then 1 else i + 1
-      if v = 1 then ((wN * loPowAux 10 lo ((i + 1) ^ 2) : ℕ) : ℤ)
-      else if v = -1 then -((wN * hiPowAux 10 hi ((i + 1) ^ 2) : ℕ) : ℤ)
-      else 0) minBLo bLoLast 0 0 bLos = true)
+      let wN := parityWeight5 isEven (i + 1)
+      intSignSelect5 (vals.getD i 0)
+        ((wN * loPowAux 10 lo ((i + 1) ^ 2) : ℕ) : ℤ)
+        (-((wN * hiPowAux 10 hi ((i + 1) ^ 2) : ℕ) : ℤ))) minBLo bLoLast 0 0 bLos = true)
     (he0 : hiPowAux 10 hi ((M + 1) ^ 2) = e0N)
     (hq : hiPowAux 10 hi (2 * (M + 1) + 1) = qN)
     (hq_lt : (qN : ℝ) < 100000)
@@ -319,11 +240,10 @@ theorem cert_of_tierA_abel {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
   set b : ℕ → ℝ := fun i => (χZ (i + 1 : ℕ) : ℝ) * w (i + 1) *
     Real.exp (-Real.pi * ((i + 1 : ℕ) : ℝ) ^ 2 * 1 / (D : ℝ))
   let fInt : ℕ → ℤ := fun i =>
-    let v := vals.getD i 0
-    let wN := if isEven then 1 else i + 1
-    if v = 1 then ((wN * loPowAux 10 lo ((i + 1) ^ 2) : ℕ) : ℤ)
-    else if v = -1 then -((wN * hiPowAux 10 hi ((i + 1) ^ 2) : ℕ) : ℤ)
-    else 0
+    let wN := parityWeight5 isEven (i + 1)
+    intSignSelect5 (vals.getD i 0)
+      ((wN * loPowAux 10 lo ((i + 1) ^ 2) : ℕ) : ℤ)
+      (-((wN * hiPowAux 10 hi ((i + 1) ^ 2) : ℕ) : ℤ))
   have hw_nn : ∀ n : ℕ, 0 ≤ w n := fun n => by
     by_cases he : χ.Even <;> simp only [w, ε, he, ↓reduceIte]
     · norm_num
@@ -336,6 +256,7 @@ theorem cert_of_tierA_abel {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
       simp [w, ε, he]
   have hf_le_b : ∀ i : ℕ, i < M → (fInt i : ℝ) / 100000 ≤ b i := fun i hiM => by
     dsimp only [fInt, b]
+    rw [intSignSelect5_eq_ite, parityWeight5_eq_ite]
     have hlt10 : (i + 1) ^ 2 < 2 ^ 10 := by
       rw [h1024]; exact lt_of_le_of_lt (Nat.pow_le_pow_left (by linarith) 2) hM_lt
     have hexp : Real.exp (-Real.pi * ((i + 1 : ℕ) : ℝ) ^ 2 * 1 / (D : ℝ)) =
@@ -346,14 +267,14 @@ theorem cert_of_tierA_abel {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
     · rw [hv1]; simp only [↓reduceIte, Int.cast_one, one_mul, Nat.cast_mul, Int.cast_mul, Int.cast_natCast]
       rw [show (((if isEven = true then 1 else i + 1 : ℕ) : ℝ) * (loPowAux 10 lo ((i + 1) ^ 2) : ℝ)) / 100000 =
           ((if isEven = true then 1 else i + 1 : ℕ) : ℝ) * ((loPowAux 10 lo ((i + 1) ^ 2) : ℝ) / 100000) by ring]
-      exact mul_le_mul_of_nonneg_left (loPowAux_le_real 10 lo _ hlt10 hlo1) (Nat.cast_nonneg _)
+      exact mul_le_mul_of_nonneg_left (loPowAux_le 10 lo _ hlt10 hlo1) (Nat.cast_nonneg _)
     · by_cases hvm1 : vals.getD i 0 = -1
       · rw [hvm1]; simp only [show (-1 : ℤ) ≠ 1 by norm_num, ↓reduceIte, Int.cast_neg, Int.cast_one,
           Nat.cast_mul, Int.cast_mul, Int.cast_natCast]
         rw [show -(((if isEven = true then 1 else i + 1 : ℕ) : ℝ) * (hiPowAux 10 hi ((i + 1) ^ 2) : ℝ)) / 100000 =
             -(((if isEven = true then 1 else i + 1 : ℕ) : ℝ) * ((hiPowAux 10 hi ((i + 1) ^ 2) : ℝ) / 100000)) by ring,
           neg_one_mul, neg_mul]
-        exact neg_le_neg (mul_le_mul_of_nonneg_left (hiPowAux_ge_real 10 hi _ hlt10 he0_nn hhi1) (Nat.cast_nonneg _))
+        exact neg_le_neg (mul_le_mul_of_nonneg_left (hiPowAux_ge 10 hi _ hlt10 he0_nn hhi1) (Nat.cast_nonneg _))
       · have hv0 : vals.getD i 0 = 0 := by
           rcases hlift.2 ((i + 1 : ℕ) : ℤ) with h | h | h
           · rw [hvals i hiM] at h; exact h
@@ -370,10 +291,10 @@ theorem cert_of_tierA_abel {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
   have hwt := weighted_gaussian_tail_bound hD1 (M + 1) 0 1 (by linarith) zero_lt_one
   have he0_le : Real.exp (-Real.pi * (((M + 1 : ℕ) : ℝ) ^ 2 - 0) * 1 / (D : ℝ)) ≤ (e0N : ℝ) / 100000 := by
     rw [sub_zero, show ((M + 1 : ℕ) : ℝ) ^ 2 = (((M + 1) ^ 2 : ℕ) : ℝ) by push_cast; rfl, exp_neg_mul_one_eq_pow, ← he0]
-    exact hiPowAux_ge_real 10 hi _ (by rw [h1024]; exact hM_lt) he0_nn hhi1
+    exact hiPowAux_ge 10 hi _ (by rw [h1024]; exact hM_lt) he0_nn hhi1
   have hq_le : Real.exp (-Real.pi * ((2 * (M + 1) + 1 : ℕ) : ℝ) * 1 / (D : ℝ)) ≤ (qN : ℝ) / 100000 := by
     rw [exp_neg_mul_one_eq_pow, ← hq]
-    exact hiPowAux_ge_real 10 hi _ (by rw [h1024]; exact lt_of_le_of_lt (two_mul_add_one_le_sq_of_ge3 (by linarith)) hM_lt) he0_nn hhi1
+    exact hiPowAux_ge 10 hi _ (by rw [h1024]; exact lt_of_le_of_lt (two_mul_add_one_le_sq_of_ge3 (by linarith)) hM_lt) he0_nn hhi1
   set qR : ℝ := Real.exp (-Real.pi * ((2 * (M + 1) + 1 : ℕ) : ℝ) * 1 / (D : ℝ))
   have hqR_pos : 0 < qR := Real.exp_pos _
   have hden_pos : 0 < 1 - (qN : ℝ) / 100000 := by linarith
@@ -476,10 +397,9 @@ theorem even_theta_neg_at_one_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     (h_lo_inv : lo * eh_sq ≤ 10000000000) (h_hi_inv : 10000000000 ≤ hi * el_sq)
     (vals : List ℤ) (hvals : ∀ i : ℕ, i < M → χZ (i + 1 : ℕ) = vals.getD i 0)
     (hsum_eq : sumIntLoop (fun i =>
-      let v := vals.getD i 0
-      if v = 1 then ((hiPowAux 10 hi ((i + 1) ^ 2) : ℕ) : ℤ)
-      else if v = -1 then -((loPowAux 10 lo ((i + 1) ^ 2) : ℕ) : ℤ)
-      else 0) M = hiSum)
+      intSignSelect5 (vals.getD i 0)
+        ((hiPowAux 10 hi ((i + 1) ^ 2) : ℕ) : ℤ)
+        (-((loPowAux 10 lo ((i + 1) ^ 2) : ℕ) : ℤ))) M = hiSum)
     (he0 : hiPowAux 10 hi ((M + 1) ^ 2) = e0N)
     (hq : hiPowAux 10 hi (2 * (M + 1) + 1) = qN)
     (hq_lt : (qN : ℝ) < 100000)
@@ -505,7 +425,7 @@ theorem even_theta_neg_at_one_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
   change 2 * ∑' i : ℕ, b i < 0
   rw [← hsum_b.sum_add_tsum_nat_add M]
   have hhead_le : (∑ i ∈ Finset.range M, b i) ≤ (hiSum : ℝ) / 100000 := by
-    rw [← hsum_eq, sumIntLoop_eq_real, Finset.sum_div]
+    rw [← hsum_eq, sumIntLoop_eq, Finset.sum_div]
     refine Finset.sum_le_sum fun i hiM => ?_
     have hiM' := Finset.mem_range.mp hiM
     have hlt10 : (i + 1) ^ 2 < 2 ^ 10 := by
@@ -513,15 +433,15 @@ theorem even_theta_neg_at_one_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     have hexp : Real.exp (-Real.pi * ((i + 1 : ℕ) : ℝ) ^ 2 * 1 / (D : ℝ)) =
         (Real.exp (-Real.pi * 1 / (D : ℝ))) ^ ((i + 1) ^ 2) := by
       rw [show ((i + 1 : ℕ) : ℝ) ^ 2 = (((i + 1) ^ 2 : ℕ) : ℝ) by push_cast; rfl, exp_neg_mul_one_eq_pow]
-    dsimp only [b]; rw [hvals i hiM', hexp]
+    dsimp only [b]; rw [hvals i hiM', hexp, intSignSelect5_eq_ite]
     by_cases hv1 : vals.getD i 0 = 1
     · rw [hv1]; simp only [↓reduceIte, Int.cast_one, one_mul, Int.cast_natCast]
-      exact hiPowAux_ge_real 10 hi _ hlt10 he0_nn hhi1
+      exact hiPowAux_ge 10 hi _ hlt10 he0_nn hhi1
     · by_cases hvm1 : vals.getD i 0 = -1
       · rw [hvm1]; simp only [show (-1 : ℤ) ≠ 1 by norm_num, ↓reduceIte, Int.cast_neg, Int.cast_one,
           Int.cast_natCast, neg_div]
         rw [neg_one_mul]
-        exact neg_le_neg (loPowAux_le_real 10 lo _ hlt10 hlo1)
+        exact neg_le_neg (loPowAux_le 10 lo _ hlt10 hlo1)
       · have hv0 : vals.getD i 0 = 0 := by
           rcases hlift.2 ((i + 1 : ℕ) : ℤ) with h | h | h
           · rw [hvals i hiM'] at h; exact h
@@ -531,10 +451,10 @@ theorem even_theta_neg_at_one_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
   have hwt := (weighted_gaussian_tail_bound hD1 (M + 1) 0 1 (by linarith) zero_lt_one).1
   have he0_le : Real.exp (-Real.pi * (((M + 1 : ℕ) : ℝ) ^ 2 - 0) * 1 / (D : ℝ)) ≤ (e0N : ℝ) / 100000 := by
     rw [sub_zero, show ((M + 1 : ℕ) : ℝ) ^ 2 = (((M + 1) ^ 2 : ℕ) : ℝ) by push_cast; rfl, exp_neg_mul_one_eq_pow, ← he0]
-    exact hiPowAux_ge_real 10 hi _ (by rw [h1024]; exact hM_lt) he0_nn hhi1
+    exact hiPowAux_ge 10 hi _ (by rw [h1024]; exact hM_lt) he0_nn hhi1
   have hq_le : Real.exp (-Real.pi * ((2 * (M + 1) + 1 : ℕ) : ℝ) * 1 / (D : ℝ)) ≤ (qN : ℝ) / 100000 := by
     rw [exp_neg_mul_one_eq_pow, ← hq]
-    exact hiPowAux_ge_real 10 hi _ (by rw [h1024]; exact lt_of_le_of_lt (two_mul_add_one_le_sq_of_ge3 (by linarith)) hM_lt) he0_nn hhi1
+    exact hiPowAux_ge 10 hi _ (by rw [h1024]; exact lt_of_le_of_lt (two_mul_add_one_le_sq_of_ge3 (by linarith)) hM_lt) he0_nn hhi1
   have hsum_maj : Summable (fun j : ℕ => Real.exp (-Real.pi * (((M + 1 + j : ℕ) : ℝ) ^ 2 - 0) * 1 / (D : ℝ))) := by
     refine Summable.of_nonneg_of_le (fun _ => (Real.exp_pos _).le) (fun j => ?_)
       ((summable_nat_pow_exp_neg_sq (div_pos Real.pi_pos hD_pos) 0).comp_injective (add_left_injective M))

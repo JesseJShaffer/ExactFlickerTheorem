@@ -1,9 +1,9 @@
 {
-  "version": "1.14.0",
-  "date": "2026-11-21",
-  "total_modules": 148,
+  "version": "1.14.1",
+  "date": "2026-11-22",
+  "total_modules": 149,
   "main_backbone_modules": 128,
-  "parked_twin_primes_modules": 5,
+  "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 8,
   "legendre_discrete_modules": 6,
@@ -2044,6 +2044,22 @@
         "RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge"
       ],
       "quarantined_rc": true
+    },
+    {
+      "index": 149,
+      "stage": 9,
+      "folder": "TwinPrimes",
+      "module": "TwinPrimes.SignedPolignacTwinBridge",
+      "canonical_namespace": "ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge",
+      "stub_path": "TwinPrimes/SignedPolignacTwinBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.SignedModularSignatures",
+        "ExactSpecies.SignedPvenDefinitions",
+        "Operations.OMC.SignedPvenFTDMBridge",
+        "Operations.OMC.NegativePseudoPrimeParityBridge",
+        "TwinPrimes.TwinLowerRailSquareImmunityWeld"
+      ],
+      "quarantined_rc": false
     }
   ]
 }

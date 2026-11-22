@@ -26,23 +26,25 @@ def loMul (a b : ℕ) : ℕ := (a * b) / 100000
 /-- Fixed-point `10^5` ceiling product. -/
 def hiMul (a b : ℕ) : ℕ := (a * b + 99999) / 100000
 
-/-- Binary-squaring fixed-point `10^5` lower power (`k < 2 ^ fuel`). -/
+/-- Binary-squaring fixed-point `10^5` lower power (`k < 2 ^ fuel`, single-occurrence `^ 2` + constructor `match`). -/
 def loPowAux : ℕ → ℕ → ℕ → ℕ
   | 0, _, _ => 100000
   | _ + 1, _, 0 => 100000
   | fuel + 1, a, k =>
-    let h := loPowAux fuel a (k / 2)
-    let sq := loMul h h
-    if k % 2 = 1 then loMul sq a else sq
+    let sq := (loPowAux fuel a (k / 2) ^ 2) / 100000
+    match k % 2 with
+    | 1 => loMul sq a
+    | _ => sq
 
-/-- Binary-squaring fixed-point `10^5` upper power (`k < 2 ^ fuel`). -/
+/-- Binary-squaring fixed-point `10^5` upper power (`k < 2 ^ fuel`, single-occurrence `^ 2` + constructor `match`). -/
 def hiPowAux : ℕ → ℕ → ℕ → ℕ
   | 0, _, _ => 100000
   | _ + 1, _, 0 => 100000
   | fuel + 1, b, k =>
-    let h := hiPowAux fuel b (k / 2)
-    let sq := hiMul h h
-    if k % 2 = 1 then hiMul sq b else sq
+    let sq := (hiPowAux fuel b (k / 2) ^ 2 + 99999) / 100000
+    match k % 2 with
+    | 1 => hiMul sq b
+    | _ => sq
 
 /-- Structural-recursion `ℕ` prefix sum for kernel `rfl` evaluation. -/
 def sumNatLoop (f : ℕ → ℕ) : ℕ → ℕ
@@ -54,13 +56,96 @@ def sumIntLoop (f : ℕ → ℤ) : ℕ → ℤ
   | 0 => 0
   | k + 1 => sumIntLoop f k + f k
 
+/-- Pure-constructor `Bool` parity weight (avoids `Classical.propDecidable` in kernel `rfl`). -/
+def parityWeight5 : Bool → ℕ → ℕ
+  | true, _ => 1
+  | false, n => n
+
+/-- Pure-constructor `ℤ` sign selector (`+1 ↦ pos`, `-1 ↦ neg`, else `0`). -/
+def intSignSelect5 : ℤ → ℤ → ℤ → ℤ
+  | Int.ofNat 1, pos, _ => pos
+  | Int.negSucc 0, _, neg => neg
+  | _, _, _ => 0
+
+/-- Pure-constructor `ℤ` negative-entry selector (`-1 ↦ val`, else `0`). -/
+def intNegSelectNat5 : ℤ → ℕ → ℕ
+  | Int.negSucc 0, val => val
+  | _, _ => 0
+
+/-- Pure-constructor `ℤ` positive-entry selector (`+1 ↦ val`, else `0`). -/
+def intPosSelectNat5 : ℤ → ℕ → ℕ
+  | Int.ofNat 1, val => val
+  | _, _ => 0
+
+/-- Equivalence between pure-constructor `parityWeight5` and classical `if`. -/
+theorem parityWeight5_eq_ite (isEven : Bool) (n : ℕ) :
+    parityWeight5 isEven n = if isEven then 1 else n := by
+  cases isEven <;> rfl
+
+/-- Equivalence between pure-constructor `intSignSelect5` and classical `if`. -/
+theorem intSignSelect5_eq_ite (v pos neg : ℤ) :
+    intSignSelect5 v pos neg = if v = 1 then pos else if v = -1 then neg else 0 := by
+  rcases v with n | n
+  · rcases n with _ | _ | n
+    · change 0 = _; simp
+    · change pos = _; simp
+    · change 0 = if ((n + 2 : ℕ) : ℤ) = 1 then pos else if ((n + 2 : ℕ) : ℤ) = -1 then neg else 0
+      have hge : (2 : ℤ) ≤ ((n + 2 : ℕ) : ℤ) := by exact_mod_cast Nat.le_add_left 2 n
+      have h1 : ((n + 2 : ℕ) : ℤ) ≠ 1 := by linarith
+      have h2 : ((n + 2 : ℕ) : ℤ) ≠ -1 := by linarith
+      simp only [h1, h2, ↓reduceIte]
+  · rcases n with _ | n
+    · change neg = _; simp
+    · change 0 = if (-((n + 2 : ℕ) : ℤ)) = 1 then pos else if (-((n + 2 : ℕ) : ℤ)) = -1 then neg else 0
+      have hge : (2 : ℤ) ≤ ((n + 2 : ℕ) : ℤ) := by exact_mod_cast Nat.le_add_left 2 n
+      have h1 : -((n + 2 : ℕ) : ℤ) ≠ 1 := by linarith
+      have h2 : -((n + 2 : ℕ) : ℤ) ≠ -1 := by linarith
+      simp only [h1, h2, ↓reduceIte]
+
+/-- Equivalence between pure-constructor `intNegSelectNat5` and classical `if`. -/
+theorem intNegSelectNat5_eq_ite (v : ℤ) (val : ℕ) :
+    intNegSelectNat5 v val = if v = -1 then val else 0 := by
+  rcases v with n | n
+  · rcases n with _ | _ | n
+    · change 0 = _; simp
+    · change 0 = _; simp
+    · change 0 = if ((n + 2 : ℕ) : ℤ) = -1 then val else 0
+      have hge : (2 : ℤ) ≤ ((n + 2 : ℕ) : ℤ) := by exact_mod_cast Nat.le_add_left 2 n
+      have h2 : ((n + 2 : ℕ) : ℤ) ≠ -1 := by linarith
+      simp only [h2, ↓reduceIte]
+  · rcases n with _ | n
+    · change val = _; simp
+    · change 0 = if (-((n + 2 : ℕ) : ℤ)) = -1 then val else 0
+      have hge : (2 : ℤ) ≤ ((n + 2 : ℕ) : ℤ) := by exact_mod_cast Nat.le_add_left 2 n
+      have h2 : -((n + 2 : ℕ) : ℤ) ≠ -1 := by linarith
+      simp only [h2, ↓reduceIte]
+
+/-- Equivalence between pure-constructor `intPosSelectNat5` and classical `if`. -/
+theorem intPosSelectNat5_eq_ite (v : ℤ) (val : ℕ) :
+    intPosSelectNat5 v val = if v = 1 then val else 0 := by
+  rcases v with n | n
+  · rcases n with _ | _ | n
+    · change 0 = _; simp
+    · change val = _; simp
+    · change 0 = if ((n + 2 : ℕ) : ℤ) = 1 then val else 0
+      have hge : (2 : ℤ) ≤ ((n + 2 : ℕ) : ℤ) := by exact_mod_cast Nat.le_add_left 2 n
+      have h1 : ((n + 2 : ℕ) : ℤ) ≠ 1 := by linarith
+      simp only [h1, ↓reduceIte]
+  · rcases n with _ | n
+    · change 0 = _; simp
+    · change 0 = if (-((n + 2 : ℕ) : ℤ)) = 1 then val else 0
+      have hge : (2 : ℤ) ≤ ((n + 2 : ℕ) : ℤ) := by exact_mod_cast Nat.le_add_left 2 n
+      have h1 : -((n + 2 : ℕ) : ℤ) ≠ 1 := by linarith
+      simp only [h1, ↓reduceIte]
+
 private theorem sumNatLoop_eq (f : ℕ → ℕ) (M : ℕ) :
     (sumNatLoop f M : ℝ) = ∑ k ∈ Finset.range M, (f k : ℝ) := by
   induction M with
   | zero => simp [sumNatLoop]
   | succ k ih => simp [sumNatLoop, Finset.sum_range_succ, ih]
 
-private theorem sumIntLoop_eq (f : ℕ → ℤ) (M : ℕ) :
+/-- Real cast equality for `sumIntLoop`. -/
+theorem sumIntLoop_eq (f : ℕ → ℤ) (M : ℕ) :
     (sumIntLoop f M : ℝ) = ∑ k ∈ Finset.range M, (f k : ℝ) := by
   induction M with
   | zero => simp [sumIntLoop]
@@ -81,7 +166,8 @@ private theorem le_hiMul (a b : ℕ) :
   have hR : (a : ℝ) * (b : ℝ) ≤ (hiMul a b : ℝ) * 100000 := by exact_mod_cast hnat
   linarith
 
-private theorem loPowAux_le (fuel a k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
+/-- Soundness of binary-squaring fixed-point `10^5` lower power. -/
+theorem loPowAux_le (fuel a k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
     (hle : (a : ℝ) / 100000 ≤ e) :
     (loPowAux fuel a k : ℝ) / 100000 ≤ e ^ k := by
   induction fuel generalizing k with
@@ -97,34 +183,31 @@ private theorem loPowAux_le (fuel a k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
         rw [h2] at hk; exact Nat.div_lt_of_lt_mul (by linarith)
       have hih := ih ((m + 1) / 2) hk_half
       have he0 : 0 ≤ e := le_trans (by positivity) hle
-      have hsq : (loMul (loPowAux fuel a ((m + 1) / 2)) (loPowAux fuel a ((m + 1) / 2)) : ℝ) / 100000 ≤
+      have hsq : ((loPowAux fuel a ((m + 1) / 2) ^ 2) / 100000 : ℕ) / (100000 : ℝ) ≤
           e ^ (2 * ((m + 1) / 2)) := by
-        calc (loMul _ _ : ℝ) / 100000
-            ≤ ((loPowAux fuel a ((m + 1) / 2) : ℝ) / 100000) * ((loPowAux fuel a ((m + 1) / 2) : ℝ) / 100000) := loMul_le _ _
-          _ ≤ e ^ ((m + 1) / 2) * e ^ ((m + 1) / 2) :=
-              mul_le_mul hih hih (by positivity) (pow_nonneg he0 _)
-          _ = e ^ (2 * ((m + 1) / 2)) := by rw [← pow_add, two_mul]
+        rw [show (loPowAux fuel a ((m + 1) / 2) ^ 2) / 100000 =
+            loMul (loPowAux fuel a ((m + 1) / 2)) (loPowAux fuel a ((m + 1) / 2)) by unfold loMul; rw [sq]]
+        exact (loMul_le _ _).trans ((mul_le_mul hih hih (by positivity) (pow_nonneg he0 _)).trans (by rw [← pow_add, two_mul]))
       have hdm := Nat.div_add_mod (m + 1) 2
-      unfold loPowAux; dsimp only
+      simp only [loPowAux]
       by_cases hodd : (m + 1) % 2 = 1
-      · simp only [hodd, ↓reduceIte]
+      · simp only [hodd]
         have heq : 2 * ((m + 1) / 2) + 1 = m + 1 := by linarith
         have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) * e := by rw [← pow_succ, heq]
         rw [hpow_eq]
-        calc (loMul _ a : ℝ) / 100000
-            ≤ ((loMul _ _ : ℝ) / 100000) * ((a : ℝ) / 100000) := loMul_le _ _
-          _ ≤ e ^ (2 * ((m + 1) / 2)) * e := mul_le_mul hsq hle (by positivity) (pow_nonneg he0 _)
-      · simp only [hodd, ↓reduceIte]
-        have h0 : (m + 1) % 2 = 0 := by
+        exact (loMul_le _ _).trans (mul_le_mul hsq hle (by positivity) (pow_nonneg he0 _))
+      · have h0 : (m + 1) % 2 = 0 := by
           have hlt := Nat.mod_lt (m + 1) (by norm_num : 0 < 2)
           rcases Nat.le_iff_lt_or_eq.mp (Nat.lt_succ_iff.mp hlt) with hlt1 | heq1
           · exact Nat.lt_one_iff.mp hlt1
           · exact False.elim (hodd heq1)
+        simp only [h0]
         have heq : 2 * ((m + 1) / 2) = m + 1 := by linarith
         have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) := by rw [heq]
         rw [hpow_eq]; exact hsq
 
-private theorem hiPowAux_ge (fuel b k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
+/-- Soundness of binary-squaring fixed-point `10^5` upper power. -/
+theorem hiPowAux_ge (fuel b k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
     (he0 : 0 ≤ e) (hle : e ≤ (b : ℝ) / 100000) :
     e ^ k ≤ (hiPowAux fuel b k : ℝ) / 100000 := by
   induction fuel generalizing k with
@@ -140,28 +223,25 @@ private theorem hiPowAux_ge (fuel b k : ℕ) {e : ℝ} (hk : k < 2 ^ fuel)
         rw [h2] at hk; exact Nat.div_lt_of_lt_mul (by linarith)
       have hih := ih ((m + 1) / 2) hk_half
       have hsq : e ^ (2 * ((m + 1) / 2)) ≤
-          (hiMul (hiPowAux fuel b ((m + 1) / 2)) (hiPowAux fuel b ((m + 1) / 2)) : ℝ) / 100000 := by
-        calc e ^ (2 * ((m + 1) / 2))
-            = e ^ ((m + 1) / 2) * e ^ ((m + 1) / 2) := by rw [two_mul, pow_add]
-          _ ≤ ((hiPowAux fuel b ((m + 1) / 2) : ℝ) / 100000) * ((hiPowAux fuel b ((m + 1) / 2) : ℝ) / 100000) :=
-              mul_le_mul hih hih (pow_nonneg he0 _) (by positivity)
-          _ ≤ (hiMul _ _ : ℝ) / 100000 := le_hiMul _ _
+          (((hiPowAux fuel b ((m + 1) / 2) ^ 2 + 99999) / 100000 : ℕ) : ℝ) / 100000 := by
+        rw [show (hiPowAux fuel b ((m + 1) / 2) ^ 2 + 99999) / 100000 =
+            hiMul (hiPowAux fuel b ((m + 1) / 2)) (hiPowAux fuel b ((m + 1) / 2)) by unfold hiMul; rw [sq]]
+        exact ((show e ^ (2 * ((m + 1) / 2)) = e ^ ((m + 1) / 2) * e ^ ((m + 1) / 2) by rw [two_mul, pow_add]).le.trans
+          (mul_le_mul hih hih (pow_nonneg he0 _) (by positivity))).trans (le_hiMul _ _)
       have hdm := Nat.div_add_mod (m + 1) 2
-      unfold hiPowAux; dsimp only
+      simp only [hiPowAux]
       by_cases hodd : (m + 1) % 2 = 1
-      · simp only [hodd, ↓reduceIte]
+      · simp only [hodd]
         have heq : 2 * ((m + 1) / 2) + 1 = m + 1 := by linarith
         have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) * e := by rw [← pow_succ, heq]
         rw [hpow_eq]
-        calc e ^ (2 * ((m + 1) / 2)) * e
-            ≤ ((hiMul _ _ : ℝ) / 100000) * ((b : ℝ) / 100000) := mul_le_mul hsq hle he0 (by positivity)
-          _ ≤ (hiMul _ b : ℝ) / 100000 := le_hiMul _ _
-      · simp only [hodd, ↓reduceIte]
-        have h0 : (m + 1) % 2 = 0 := by
+        exact (mul_le_mul hsq hle he0 (by positivity)).trans (le_hiMul _ _)
+      · have h0 : (m + 1) % 2 = 0 := by
           have hlt := Nat.mod_lt (m + 1) (by norm_num : 0 < 2)
           rcases Nat.le_iff_lt_or_eq.mp (Nat.lt_succ_iff.mp hlt) with hlt1 | heq1
           · exact Nat.lt_one_iff.mp hlt1
           · exact False.elim (hodd heq1)
+        simp only [h0]
         have heq : 2 * ((m + 1) / 2) = m + 1 := by linarith
         have hpow_eq : e ^ (m + 1) = e ^ (2 * ((m + 1) / 2)) := by rw [heq]
         rw [hpow_eq]; exact hsq
@@ -253,8 +333,8 @@ theorem tierA_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     (hM1 : 1 ≤ M) (hM_lt : (M + 2) ^ 2 < 1024)
     (hhi : Real.exp (-Real.pi * t₀ / (D : ℝ)) ≤ (hi : ℝ) / 100000)
     (vals : List ℤ) (hvals : ∀ k : ℕ, k < M → χZ (k + 2 : ℕ) = vals.getD k 0)
-    (hfin : sumNatLoop (fun k => if vals.getD k 0 = -1 then (if isEven then 1 else k + 2) *
-      hiPowAux 10 hi ((k + 2) ^ 2 - 1) else 0) M = finN)
+    (hfin : sumNatLoop (fun k => intNegSelectNat5 (vals.getD k 0)
+      (parityWeight5 isEven (k + 2) * hiPowAux 10 hi ((k + 2) ^ 2 - 1))) M = finN)
     (he0 : hiPowAux 10 hi ((M + 2) ^ 2 - 1) = e0N)
     (hq : hiPowAux 10 hi (2 * (M + 2) + 1) = qN)
     (hq_lt : (qN : ℝ) < 100000)
@@ -275,7 +355,7 @@ theorem tierA_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     rw [← hfin, sumNatLoop_eq, Finset.sum_div]
     refine Finset.sum_le_sum fun k hk => ?_
     have hkM : k < M := Finset.mem_range.mp hk
-    rw [hvals k hkM]
+    rw [hvals k hkM, intNegSelectNat5_eq_ite, parityWeight5_eq_ite]
     by_cases hv : vals.getD k 0 = -1
     · simp only [hv, ↓reduceIte]
       have h1 : 1 ≤ (k + 2) ^ 2 := Nat.one_le_pow 2 (k + 2) (Nat.succ_pos _)
@@ -343,10 +423,9 @@ theorem m2_box_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     (vals : List ℤ) (hvals : ∀ n : ℕ, 1 ≤ n → n ≤ M → χZ (n : ℤ) = vals.getD (n - 1) 0)
     (hm2 : sumIntLoop (fun i =>
       let n := i + 3
-      let v := vals.getD (n - 1) 0
-      if v = 1 then ((n * hiPowAux 10 hia (n ^ 2 - 4) : ℕ) : ℤ)
-      else if v = -1 then -((n * loPowAux 10 lob (n ^ 2 - 4) : ℕ) : ℤ)
-      else 0) (M - 2) = m2Z)
+      intSignSelect5 (vals.getD (n - 1) 0)
+        ((n * hiPowAux 10 hia (n ^ 2 - 4) : ℕ) : ℤ)
+        (-((n * loPowAux 10 lob (n ^ 2 - 4) : ℕ) : ℤ))) (M - 2) = m2Z)
     (he0 : hiPowAux 10 hia ((M + 1) ^ 2 - 4) = e0m)
     (hq : hiPowAux 10 hia (2 * (M + 1) + 1) = qm)
     (hq_lt : (qm : ℝ) < 100000)
@@ -384,7 +463,7 @@ theorem m2_box_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     refine Finset.sum_le_sum fun i hi => ?_
     dsimp only
     have hiM : i + 3 ≤ M := by have := Finset.mem_range.mp hi; have := Nat.sub_add_cancel hM2; linarith
-    rw [hvals (i + 3) (by linarith) hiM]
+    rw [hvals (i + 3) (by linarith) hiM, intSignSelect5_eq_ite]
     set n := i + 3
     have h4n : 4 ≤ n ^ 2 := le_trans (by norm_num : 4 ≤ 3 ^ 2) (Nat.pow_le_pow_left (by dsimp only [n]; linarith) 2)
     have hlt10 : n ^ 2 - 4 < 2 ^ 10 := by
@@ -433,8 +512,8 @@ theorem gap_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     (hhi1 : Real.exp (-Real.pi * a / (D : ℝ)) ≤ (hi1 : ℝ) / 100000)
     (hlo0 : (lo0 : ℝ) / 100000 ≤ Real.exp (-Real.pi * b / (D : ℝ)))
     (vals : List ℤ) (hvals : ∀ n : ℕ, 1 ≤ n → n ≤ M → χZ (n : ℤ) = vals.getD (n - 1) 0)
-    (hneg : sumNatLoop (fun i => if vals.getD i 0 = -1 then (i + 1) * hiPowAux 10 hi1 ((i + 1) ^ 2) else 0) M = gapNeg)
-    (hpos : sumNatLoop (fun i => if vals.getD i 0 = 1 then (i + 1) * loPowAux 10 lo0 ((i + 1) ^ 2) else 0) M = gapPos)
+    (hneg : sumNatLoop (fun i => intNegSelectNat5 (vals.getD i 0) ((i + 1) * hiPowAux 10 hi1 ((i + 1) ^ 2))) M = gapNeg)
+    (hpos : sumNatLoop (fun i => intPosSelectNat5 (vals.getD i 0) ((i + 1) * loPowAux 10 lo0 ((i + 1) ^ 2))) M = gapPos)
     (he0 : hiPowAux 10 hi1 ((M + 1) ^ 2) = e0g)
     (hq : hiPowAux 10 hi1 (2 * (M + 1) + 1) = qg) (hq_lt : (qg : ℝ) < 100000)
     (M_gap : ℝ)
@@ -458,7 +537,7 @@ theorem gap_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
           Nat.sub_add_cancel (Finset.mem_Icc.mp hn).1⟩) (fun _ _ => rfl)).symm]
     refine Finset.sum_le_sum fun i hi => ?_
     have hiM := Finset.mem_range.mp hi
-    rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel]
+    rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel, intNegSelectNat5_eq_ite]
     by_cases hv : vals.getD i 0 = -1
     · rw [hv]; simp only [↓reduceIte, Nat.cast_mul]
       rw [show ((i + 1 : ℕ) : ℝ) ^ 2 = (((i + 1) ^ 2 : ℕ) : ℝ) by push_cast; rfl, exp_neg_mul_eq_pow,
@@ -479,7 +558,7 @@ theorem gap_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
           Nat.sub_add_cancel (Finset.mem_Icc.mp hn).1⟩) (fun _ _ => rfl)).symm]
     refine Finset.sum_le_sum fun i hi => ?_
     have hiM := Finset.mem_range.mp hi
-    rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel]
+    rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel, intPosSelectNat5_eq_ite]
     by_cases hv : vals.getD i 0 = 1
     · rw [hv]; simp only [↓reduceIte, Nat.cast_mul]
       rw [show ((i + 1 : ℕ) : ℝ) ^ 2 = (((i + 1) ^ 2 : ℕ) : ℝ) by push_cast; rfl, exp_neg_mul_eq_pow,
@@ -519,15 +598,13 @@ theorem antideriv_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     (hhie : Real.exp (-Real.pi * t / (D : ℝ)) ≤ (hie : ℝ) / 100000)
     (vals : List ℤ) (hvals : ∀ n : ℕ, 1 ≤ n → n ≤ M → χZ (n : ℤ) = vals.getD (n - 1) 0)
     (hflo : sumIntLoop (fun i =>
-      let v := vals.getD i 0
-      if v = 1 then (((L / (i + 1)) * loPowAux 10 loe ((i + 1) ^ 2) : ℕ) : ℤ)
-      else if v = -1 then -(((L / (i + 1)) * hiPowAux 10 hie ((i + 1) ^ 2) : ℕ) : ℤ)
-      else 0) M = fLoZ)
+      intSignSelect5 (vals.getD i 0)
+        (((L / (i + 1)) * loPowAux 10 loe ((i + 1) ^ 2) : ℕ) : ℤ)
+        (-(((L / (i + 1)) * hiPowAux 10 hie ((i + 1) ^ 2) : ℕ) : ℤ))) M = fLoZ)
     (hfhi : sumIntLoop (fun i =>
-      let v := vals.getD i 0
-      if v = 1 then (((L / (i + 1)) * hiPowAux 10 hie ((i + 1) ^ 2) : ℕ) : ℤ)
-      else if v = -1 then -(((L / (i + 1)) * loPowAux 10 loe ((i + 1) ^ 2) : ℕ) : ℤ)
-      else 0) M = fHiZ)
+      intSignSelect5 (vals.getD i 0)
+        (((L / (i + 1)) * hiPowAux 10 hie ((i + 1) ^ 2) : ℕ) : ℤ)
+        (-(((L / (i + 1)) * loPowAux 10 loe ((i + 1) ^ 2) : ℕ) : ℤ))) M = fHiZ)
     (he0 : hiPowAux 10 hie ((M + 1) ^ 2) = e0F)
     (hq : hiPowAux 10 hie (2 * M + 3) = qF) (hq_lt : (qF : ℝ) < 100000) :
     let err : ℝ := (1 / ((M + 1 : ℕ) : ℝ)) * ((e0F : ℝ) / 100000) / (1 - (qF : ℝ) / 100000)
@@ -551,7 +628,7 @@ theorem antideriv_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     · rw [← hflo, sumIntLoop_eq, Finset.sum_div]
       refine Finset.sum_le_sum fun i hi => ?_
       have hiM := Finset.mem_range.mp hi
-      rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel]
+      rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel, intSignSelect5_eq_ite]
       have hlt10 : (i + 1) ^ 2 < 2 ^ 10 := by
         rw [h1024]; exact lt_of_le_of_lt (Nat.pow_le_pow_left (by linarith) 2) hM_lt
       by_cases hv1 : vals.getD i 0 = 1
@@ -576,7 +653,7 @@ theorem antideriv_of_fp_cert {D : ℕ} (hD2 : 2 ≤ D)
     · rw [← hfhi, sumIntLoop_eq, Finset.sum_div]
       refine Finset.sum_le_sum fun i hi => ?_
       have hiM := Finset.mem_range.mp hi
-      rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel]
+      rw [hvals (i + 1) (by linarith) (by linarith), Nat.add_sub_cancel, intSignSelect5_eq_ite]
       have hlt10 : (i + 1) ^ 2 < 2 ^ 10 := by
         rw [h1024]; exact lt_of_le_of_lt (Nat.pow_le_pow_left (by linarith) 2) hM_lt
       by_cases hv1 : vals.getD i 0 = 1
@@ -698,8 +775,8 @@ theorem cert_of_tierA {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
       1 + w + w ^ 2 / 2 + w ^ 3 / 6 + w ^ 4 / 24 + w ^ 5 / 120 + w ^ 6 * (7 / 4320) ≤ (e0h : ℝ) / 100000)
     (h_lo_inv : lo * eh_sq ≤ 10000000000) (h_hi_inv : 10000000000 ≤ hi * el_sq)
     (vals : List ℤ) (hvals : ∀ j : ℕ, j < M → χZ (j + 2 : ℕ) = vals.getD j 0)
-    (hfin : sumNatLoop (fun j => if vals.getD j 0 = -1 then (if isEven then 1 else j + 2) *
-      hiPowAux 10 hi ((j + 2) ^ 2 - 1) else 0) M = finN)
+    (hfin : sumNatLoop (fun j => intNegSelectNat5 (vals.getD j 0)
+      (parityWeight5 isEven (j + 2) * hiPowAux 10 hi ((j + 2) ^ 2 - 1))) M = finN)
     (he0 : hiPowAux 10 hi ((M + 2) ^ 2 - 1) = e0N) (hq : hiPowAux 10 hi (2 * (M + 2) + 1) = qN)
     (hq_lt : (qN : ℝ) < 100000)
     (hcheck : (finN : ℝ) / 100000 + ((e0N : ℝ) / 100000) * (if isEven then 1 / (1 - (qN : ℝ) / 100000)
@@ -714,6 +791,13 @@ theorem cert_of_tierA {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
 
 end
 
+#print axioms sumIntLoop_eq
+#print axioms parityWeight5_eq_ite
+#print axioms intSignSelect5_eq_ite
+#print axioms intNegSelectNat5_eq_ite
+#print axioms intPosSelectNat5_eq_ite
+#print axioms loPowAux_le
+#print axioms hiPowAux_ge
 #print axioms exp_neg_bracket_of_taylor
 #print axioms tierA_of_fp_cert
 #print axioms m2_box_of_fp_cert

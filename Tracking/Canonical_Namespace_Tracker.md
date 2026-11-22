@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.14.0`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.14.1`)
 
-- **Version:** `v1.14.0`
-- **Date:** `2026-11-21`
+- **Version:** `v1.14.1`
+- **Date:** `2026-11-22`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#138`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#149`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..138
+  moduleIndex        : Nat           -- 1..149
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -24,7 +24,7 @@ structure CanonicalNamespaceStructure where
   importPath         : String        -- <domainLib>[.<subpackage>].<moduleStem>
   canonicalNamespace : String        -- ExactFlickerTheorem.<importPath>
   relDiskPath        : String        -- <domainLib>[/<subpackage>]/<moduleStem>.lean
-  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085 and opt-in #120..#123
+  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085 and opt-in #120..#123, #141, #144, #145, #148
 ```
 
 ### Structural Invariants (`NS-1` – `NS-6`)
@@ -64,20 +64,20 @@ structure CanonicalNamespaceStructure where
 | :---: | :--- | :---: | :--- | :---: | :--- |
 | **1** | `Topologies` | `13` | `Domains` (`5`) | `18` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
 | **2** | `PrimePulseGenerator` | `6` | *(none)* | `6` | *(none)* |
-| **3** | `ExactSpecies` | `9` | `PrimeEX` (`4`), `Catalan` (`2`) | `15` | *(none)* |
+| **3** | `ExactSpecies` | `11` | `PrimeEX` (`4`), `Catalan` (`2`) | `17` | *(none)* |
 | **4** | `FlickerWaveform` | `10` | `Evolution` (`5`) | `15` | *(none)* |
 | **5** | `FTDM_Orthogonal_WaveModulator` | `13` | `Experimental` (`4`) | `17` | *(none)* |
 | **6** | `LimitsAndBounds` | `10` | `Shield_AntiShield` (`3`), `PrimeGaps` (`4`) | `17` | *(none)* |
-| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`8`), `MUR` (`6`) | `19` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
+| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`10`), `MUR` (`6`) | `21` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
-| **9** | `TwinPrimes` *(Activated)* | `4` | *(none)* | `4` | *(none)* |
-| **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`4`) | `5` | `#120`–`#123` `ComplexBridge.*` *(Strictly Quarantined)* |
-| **11** | `LegendreClosure` *(Opt-In Pure Discrete: `LegendreClosure`)* | `5` | *(none)* | `5` | *(none — `5/5` pure discrete `ℕ`/`ℤ`/`ℚ`)* |
-| **Total** | **`11` Domain Folders** | **`83`** | **`12` Subpackages (`55` modules)** | **`138`** | **`7` Quarantined (`3` legacy + `4` opt-in) / `131` Discrete** |
+| **9** | `TwinPrimes` *(Activated)* | `6` | *(none)* | `6` | *(none)* |
+| **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`8`) | `9` | `#120`–`#123`, `#141`, `#144`–`#145`, `#148` `ComplexBridge.*` *(Strictly Quarantined)* |
+| **11** | `LegendreClosure` *(Opt-In Pure Discrete: `LegendreClosure`)* | `6` | *(none)* | `6` | *(none — `6/6` pure discrete `ℕ`/`ℤ`/`ℚ`)* |
+| **Total** | **`11` Domain Folders** | **`88`** | **`12` Subpackages (`61` modules)** | **`149`** | **`11` Quarantined (`3` legacy + `8` opt-in) / `138` Discrete** |
 
 ---
 
-## 3. Complete `138`-Module Canonical Namespace Registry (`#001` – `#138`)
+## 3. Complete `149`-Module Canonical Namespace Registry (`#001` – `#149`)
 
 | `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
 | ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -229,3 +229,4 @@ structure CanonicalNamespaceStructure where
 | `#146` | 3 | `ExactSpecies` | `—` | `NativeOmegaV4_QuarterTurnRotor` | `ExactSpecies.NativeOmegaV4_QuarterTurnRotor` | `ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor` | `false` |
 | `#147` | 7 | `Operations` | `OMC` | `NativeOmegaV4_OSPBridge` | `Operations.OMC.NativeOmegaV4_OSPBridge` | `ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge` | `false` |
 | `#148` | 10 | `RiemannHypothesis` | `ComplexBridge` | `NativeOmegaV4_QuarterTurnEulerBridge` | `RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` | **QUAR** |
+| `#149` | 9 | `TwinPrimes` | `—` | `SignedPolignacTwinBridge` | `TwinPrimes.SignedPolignacTwinBridge` | `ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge` | `false` |

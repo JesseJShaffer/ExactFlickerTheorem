@@ -1,11 +1,11 @@
 {
-  "version": "1.14.0",
-  "date": "2026-11-21",
+  "version": "1.14.1",
+  "date": "2026-11-22",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": true,
-  "total_crosswalk_modules": 148,
+  "total_crosswalk_modules": 149,
   "main_backbone_modules": 128,
-  "parked_twin_primes_modules": 5,
+  "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 8,
   "legendre_discrete_modules": 6,
@@ -22,7 +22,7 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 148,
+  "active_lean_modules": 149,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
@@ -53,7 +53,7 @@
   "rc_quarantine_verified": true,
   "mathlib_closure_files_checked": 1704,
   "canonical_namespace_tracker_verified": true,
-  "specsheets_verified_modules": 148,
+  "specsheets_verified_modules": 149,
   "stage_counts": {
     "Topologies": 18,
     "PrimePulseGenerator": 6,
@@ -63,7 +63,7 @@
     "LimitsAndBounds": 17,
     "Operations": 21,
     "Goldbach": 17,
-    "TwinPrimes": 5,
+    "TwinPrimes": 6,
     "RiemannHypothesis": 9,
     "LegendreClosure": 6
   },

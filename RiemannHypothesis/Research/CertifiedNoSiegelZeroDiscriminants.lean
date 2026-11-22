@@ -3,7 +3,6 @@ module
 public import RiemannHypothesis.Research.CertifiedSiegelFixedPointEngine
 
 set_option autoImplicit false
-set_option maxRecDepth 8192
 
 namespace ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedNoSiegelZeroDiscriminants
 
@@ -129,6 +128,10 @@ theorem certified_tierA_seven_fundamental_discriminants :
 -- SECTION 2: TIER-B HEEGNER INERT CHAMPIONS (`d = -19, -43, -67`, `Θ_χ(1) < 0`)
 -- ============================================================================
 
+private def vals19 : List ℤ := [1, -1, -1, 1, 1, 1, 1, -1]
+private def vals43 : List ℤ := [1, -1, -1, 1, -1, 1, -1, -1, 1, 1, 1, -1]
+private def vals67 : List ℤ := [1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, -1, 1, 1]
+
 private theorem cert_heegner19 :
     letI := fact_prime19
     let χZ : ℤ → ℤ := fun n => quadraticChar (ZMod 19) (n : ZMod 19)
@@ -150,8 +153,7 @@ private theorem cert_heegner19 :
   have h8 : χZ 8 = -1 := by
     change quadraticChar (ZMod 19) ((2 * 4 : ℕ) : ZMod 19) = -1; rw [qchar_mul]; simp only [Nat.cast_ofNat]; change χZ 2 * χZ 4 = -1; rw [h2, h4]; norm_num
   have h9 : χZ 9 = 1 := qchar_sq (p := 19) (a := 9) (x := 3) (by norm_num) (by norm_num)
-  set vals : List ℤ := [1, -1, -1, 1, 1, 1, 1, -1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 8 → χZ (n : ℤ) = vals.getD (n - 1) 0 := fun n h1n h8n => by
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 8 → χZ (n : ℤ) = vals19.getD (n - 1) 0 := fun n h1n h8n => by
     rcases n with _ | _ | _ | _ | _ | _ | _ | _ | _ | n
     · linarith
     · exact h1
@@ -180,26 +182,26 @@ private theorem cert_heegner19 :
   have hb3 := exp_neg_bracket_of_taylor 19 0 6 5 140895 140898 70973 70975 140895 140898 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb4 := exp_neg_bracket_of_taylor 19 1 29 20 144115 144118 48146 48149 207691 207700 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb5 := exp_neg_bracket_of_taylor 19 2 37 20 162283 162288 14416 14419 693569 693659 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hneg0 := m2_box_of_fp_cert (by norm_num) hlift h2 8 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 84761 78498 (by norm_num) (-15415) 1 4324 hb0.2 hb1.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
-  have hneg1 := m2_box_of_fp_cert (by norm_num) hlift h2 8 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) (by norm_num) 78500 74886 (by norm_num) (-45352) 1 1007 hb1.2 hb2.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg0 := m2_box_of_fp_cert (by norm_num) hlift h2 8 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 84761 78498 (by norm_num) (-15415) 1 4324 hb0.2 hb1.1 vals19 hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg1 := m2_box_of_fp_cert (by norm_num) hlift h2 8 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) (by norm_num) 78500 74886 (by norm_num) (-45352) 1 1007 hb1.2 hb2.1 vals19 hvals rfl rfl rfl (by norm_num) (by norm_num)
   have hth1_neg : realParityTheta 19 χZ .odd1 1 < 0 := hneg0 1 ⟨by norm_num, by norm_num⟩
   have hneg_all : ∀ t ∈ Set.Icc (1 : ℝ) ((23 / 20 : ℝ) ^ 4), realParityTheta 19 χZ .odd1 t ≤ 0 := fun t ht => by
     rcases le_total t ((11 / 10 : ℝ) ^ 4) with hle | hge
     · exact (hneg0 t ⟨by norm_num; exact ht.1, by simpa only [Nat.cast_ofNat] using hle⟩).le
     · exact (hneg1 t ⟨by simpa only [Nat.cast_ofNat] using hge, by simpa only [Nat.cast_ofNat] using ht.2⟩).le
-  have hgap := gap_of_fp_cert (by norm_num) hlift 8 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((23 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) (by norm_num) 74888 70973 85146 72719 1 412 hb2.2 hb3.1 vals hvals rfl rfl rfl rfl (by norm_num) (25 / 100 : ℝ) (by norm_num)
+  have hgap := gap_of_fp_cert (by norm_num) hlift 8 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((23 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) (by norm_num) 74888 70973 85146 72719 1 412 hb2.2 hb3.1 vals19 hvals rfl rfl rfl rfl (by norm_num) (25 / 100 : ℝ) (by norm_num)
   have hpos_all : ∀ t : ℝ, ((6 / 5 : ℝ) ^ 4) ≤ t → 0 < realParityTheta 19 χZ .odd1 t := by
     have h := (tierA_of_fp_cert (by norm_num) hlift false ⟨fun he => False.elim (χ.not_even_and_odd ⟨he, hodd⟩), by simp⟩
       8 70975 90836 1 76 (by norm_num : (0 : ℝ) < (((6 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) (by norm_num) (by norm_num) hb3.2 _ hvals_dom rfl rfl rfl (by norm_num) (by norm_num)).1
     intro t ht; simpa [hodd.not_even] using h t (by simpa only [Nat.cast_ofNat] using ht)
   have hdvd8 : ∀ i : ℕ, i < 8 → (i + 1) ∣ 840 := fun i hi => by
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i <;> first | (norm_num; done) | linarith
-  have hf0 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 84759 84761 44992123 45003262 1 4324 hb0.1 hb0.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf1 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 78498 78500 47297187 47303488 1 1007 hb1.1 hb1.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf2 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((23 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 74886 74888 47836173 47842894 1 412 hb2.1 hb2.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf3 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((6 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 70973 70975 47768959 47774490 1 149 hb3.1 hb3.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf4 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 48146 48149 38145835 38150498 1 1 hb4.1 hb4.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf5 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((37 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 14416 14419 12090575 12094538 1 1 hb5.1 hb5.2 vals hvals rfl rfl rfl rfl (by norm_num)
+  have hf0 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 84759 84761 44992123 45003262 1 4324 hb0.1 hb0.2 vals19 hvals rfl rfl rfl rfl (by norm_num)
+  have hf1 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 78498 78500 47297187 47303488 1 1007 hb1.1 hb1.2 vals19 hvals rfl rfl rfl rfl (by norm_num)
+  have hf2 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((23 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 74886 74888 47836173 47842894 1 412 hb2.1 hb2.2 vals19 hvals rfl rfl rfl rfl (by norm_num)
+  have hf3 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((6 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 70973 70975 47768959 47774490 1 149 hb3.1 hb3.2 vals19 hvals rfl rfl rfl rfl (by norm_num)
+  have hf4 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 48146 48149 38145835 38150498 1 1 hb4.1 hb4.2 vals19 hvals rfl rfl rfl rfl (by norm_num)
+  have hf5 := antideriv_of_fp_cert (by norm_num) hlift 8 840 (by norm_num) (by norm_num) (by norm_num) hdvd8 (by norm_num : (0 : ℝ) < (((37 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 14416 14419 12090575 12094538 1 1 hb5.1 hb5.2 vals19 hvals rfl rfl rfl rfl (by norm_num)
   have heng := tierB_odd_crossover_box_positivity_engine (by norm_num) hlift hodd
   have hsp := oddTheta_weight_integral_split_and_tail_drop (by norm_num) hlift
   have hLn : (1 / (1 : ℝ)) * (oddThetaAntideriv 19 χZ ((1 : ℝ) ^ 4) - oddThetaAntideriv 19 χZ ((11 / 10 : ℝ) ^ 4)) +
@@ -269,8 +271,7 @@ private theorem cert_heegner43 :
   have h11 : χZ 11 = 1 := qchar_sq (p := 43) (a := 11) (x := 21) (by norm_num) (by norm_num)
   have h12 : χZ 12 = -1 := by change quadraticChar (ZMod 43) ((3 * 4 : ℕ) : ZMod 43) = -1; rw [qchar_mul]; simp only [Nat.cast_ofNat]; change χZ 3 * χZ 4 = -1; rw [h3, h4]; norm_num
   have h13 : χZ 13 = 1 := qchar_sq (p := 43) (a := 13) (x := 20) (by norm_num) (by norm_num)
-  set vals : List ℤ := [1, -1, -1, 1, -1, 1, -1, -1, 1, 1, 1, -1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 12 → χZ (n : ℤ) = vals.getD (n - 1) 0 := fun n h1n h12n => by
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 12 → χZ (n : ℤ) = vals43.getD (n - 1) 0 := fun n h1n h12n => by
     rcases n with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n
     · linarith
     · exact h1
@@ -308,9 +309,9 @@ private theorem cert_heegner43 :
   have hb4 := exp_neg_bracket_of_taylor 43 0 29 20 138120 138122 72399 72401 138120 138122 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb5 := exp_neg_bracket_of_taylor 43 1 7 4 140860 140863 50397 50400 198415 198424 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb6 := exp_neg_bracket_of_taylor 43 2 11 5 153395 153399 18059 18062 553660 553723 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hneg0 := m2_box_of_fp_cert (by norm_num) hlift h2 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 92955 87608 (by norm_num) 40841 1 13915 hb0.2 hb1.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
-  have hneg1 := m2_box_of_fp_cert (by norm_num) hlift h2 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 87610 80106 (by norm_num) (-13137) 1 2814 hb1.2 hb2.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
-  have hneg2 := m2_box_of_fp_cert (by norm_num) hlift h2 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((33 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 80108 75527 (by norm_num) (-46627) 1 252 hb2.2 hb3.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg0 := m2_box_of_fp_cert (by norm_num) hlift h2 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 92955 87608 (by norm_num) 40841 1 13915 hb0.2 hb1.1 vals43 hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg1 := m2_box_of_fp_cert (by norm_num) hlift h2 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 87610 80106 (by norm_num) (-13137) 1 2814 hb1.2 hb2.1 vals43 hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg2 := m2_box_of_fp_cert (by norm_num) hlift h2 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((33 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 80108 75527 (by norm_num) (-46627) 1 252 hb2.2 hb3.1 vals43 hvals rfl rfl rfl (by norm_num) (by norm_num)
   have hth1_neg : realParityTheta 43 χZ .odd1 1 < 0 := hneg0 1 ⟨by norm_num, by norm_num⟩
   have hneg_all : ∀ t ∈ Set.Icc (1 : ℝ) ((7 / 5 : ℝ) ^ 4), realParityTheta 43 χZ .odd1 t ≤ 0 := fun t ht => by
     rcases le_total t ((29 / 25 : ℝ) ^ 4) with h1t | h1t
@@ -318,20 +319,20 @@ private theorem cert_heegner43 :
     · rcases le_total t ((33 / 25 : ℝ) ^ 4) with h2t | h2t
       · exact (hneg1 t ⟨by simpa only [Nat.cast_ofNat] using h1t, by simpa only [Nat.cast_ofNat] using h2t⟩).le
       · exact (hneg2 t ⟨by simpa only [Nat.cast_ofNat] using h2t, by simpa only [Nat.cast_ofNat] using ht.2⟩).le
-  have hgap := gap_of_fp_cert (by norm_num) hlift 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((7 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) (by norm_num) 75529 72399 89568 74675 1 52 hb3.2 hb4.1 vals hvals rfl rfl rfl rfl (by norm_num) (30 / 100 : ℝ) (by norm_num)
+  have hgap := gap_of_fp_cert (by norm_num) hlift 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((7 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) (by norm_num) 75529 72399 89568 74675 1 52 hb3.2 hb4.1 vals43 hvals rfl rfl rfl rfl (by norm_num) (30 / 100 : ℝ) (by norm_num)
   have hpos_all : ∀ t : ℝ, ((29 / 20 : ℝ) ^ 4) ≤ t → 0 < realParityTheta 43 χZ .odd1 t := by
     have h := (tierA_of_fp_cert (by norm_num) hlift false ⟨fun he => False.elim (χ.not_even_and_odd ⟨he, hodd⟩), by simp⟩
       12 72401 98806 1 9 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) (by norm_num) (by norm_num) hb4.2 _ hvals_dom rfl rfl rfl (by norm_num) (by norm_num)).1
     intro t ht; simpa [hodd.not_even] using h t (by simpa only [Nat.cast_ofNat] using ht)
   have hdvd12 : ∀ i : ℕ, i < 12 → (i + 1) ∣ 27720 := fun i hi => by
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | i <;> first | (norm_num; done) | linarith
-  have hf0 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 92954 92955 1209086903 1209549477 1 13915 hb0.1 hb0.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf1 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 87608 87610 1397317460 1397711052 1 2814 hb1.1 hb1.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf2 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((33 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 80106 80108 1542100461 1542347522 1 252 hb2.1 hb2.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf3 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((7 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 75527 75529 1575890745 1576103816 1 52 hb3.1 hb3.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf4 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 72399 72401 1579282287 1579482422 1 17 hb4.1 hb4.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf5 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((7 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) ^ 4) 50397 50400 1305608271 1305786692 1 1 hb5.1 hb5.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf6 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 18059 18062 499087941 499229402 1 1 hb6.1 hb6.2 vals hvals rfl rfl rfl rfl (by norm_num)
+  have hf0 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 92954 92955 1209086903 1209549477 1 13915 hb0.1 hb0.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
+  have hf1 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 87608 87610 1397317460 1397711052 1 2814 hb1.1 hb1.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
+  have hf2 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((33 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 80106 80108 1542100461 1542347522 1 252 hb2.1 hb2.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
+  have hf3 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((7 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 75527 75529 1575890745 1576103816 1 52 hb3.1 hb3.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
+  have hf4 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 72399 72401 1579282287 1579482422 1 17 hb4.1 hb4.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
+  have hf5 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((7 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) ^ 4) 50397 50400 1305608271 1305786692 1 1 hb5.1 hb5.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
+  have hf6 := antideriv_of_fp_cert (by norm_num) hlift 12 27720 (by norm_num) (by norm_num) (by norm_num) hdvd12 (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 18059 18062 499087941 499229402 1 1 hb6.1 hb6.2 vals43 hvals rfl rfl rfl rfl (by norm_num)
   have heng := tierB_odd_crossover_box_positivity_engine (by norm_num) hlift hodd
   have hsp := oddTheta_weight_integral_split_and_tail_drop (by norm_num) hlift
   have hLn : (1 / (1 : ℝ)) * (oddThetaAntideriv 43 χZ ((1 : ℝ) ^ 4) - oddThetaAntideriv 43 χZ ((29 / 25 : ℝ) ^ 4)) +
@@ -410,8 +411,7 @@ private theorem cert_heegner67 :
   have h14 : χZ 14 = 1 := by change quadraticChar (ZMod 67) ((2 * 7 : ℕ) : ZMod 67) = 1; rw [qchar_mul]; simp only [Nat.cast_ofNat]; change χZ 2 * χZ 7 = 1; rw [h2, h7]; norm_num
   have h15 : χZ 15 = 1 := by change quadraticChar (ZMod 67) ((3 * 5 : ℕ) : ZMod 67) = 1; rw [qchar_mul]; simp only [Nat.cast_ofNat]; change χZ 3 * χZ 5 = 1; rw [h3, h5]; norm_num
   have h16 : χZ 16 = 1 := qchar_sq (p := 67) (a := 16) (x := 4) (by norm_num) (by norm_num)
-  set vals : List ℤ := [1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, -1, 1, 1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 15 → χZ (n : ℤ) = vals.getD (n - 1) 0 := fun n h1n h15n => by
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 15 → χZ (n : ℤ) = vals67.getD (n - 1) 0 := fun n h1n h15n => by
     rcases n with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n
     · linarith
     · exact h1
@@ -457,10 +457,10 @@ private theorem cert_heegner67 :
   have hb6 := exp_neg_bracket_of_taylor 67 1 19 10 135733 135736 54276 54279 184234 184243 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb7 := exp_neg_bracket_of_taylor 67 2 23 10 138822 138825 26923 26926 371390 371426 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb8 := exp_neg_bracket_of_taylor 67 3 14 5 143368 143371 5601 5603 1784885 1785240 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hneg0 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 95420 92886 (by norm_num) 48903 1 21292 hb0.2 hb1.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
-  have hneg1 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((28 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 92889 87465 (by norm_num) 40145 1 8769 hb1.2 hb2.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
-  have hneg2 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((13 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) (by norm_num) 87467 79853 (by norm_num) (-13306) 1 1206 hb2.2 hb3.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
-  have hneg3 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((37 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 79855 75209 (by norm_num) (-46040) 1 60 hb3.2 hb4.1 vals hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg0 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 95420 92886 (by norm_num) 48903 1 21292 hb0.2 hb1.1 vals67 hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg1 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((28 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 92889 87465 (by norm_num) 40145 1 8769 hb1.2 hb2.1 vals67 hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg2 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((13 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) (by norm_num) 87467 79853 (by norm_num) (-13306) 1 1206 hb2.2 hb3.1 vals67 hvals rfl rfl rfl (by norm_num) (by norm_num)
+  have hneg3 := m2_box_of_fp_cert (by norm_num) hlift h2 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((37 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 79855 75209 (by norm_num) (-46040) 1 60 hb3.2 hb4.1 vals67 hvals rfl rfl rfl (by norm_num) (by norm_num)
   have hth1_neg : realParityTheta 67 χZ .odd1 1 < 0 := hneg0 1 ⟨by norm_num, by norm_num⟩
   have hneg_all : ∀ t ∈ Set.Icc (1 : ℝ) ((157 / 100 : ℝ) ^ 4), realParityTheta 67 χZ .odd1 t ≤ 0 := fun t ht => by
     rcases le_total t ((28 / 25 : ℝ) ^ 4) with h1t | h1t
@@ -470,22 +470,22 @@ private theorem cert_heegner67 :
       · rcases le_total t ((37 / 25 : ℝ) ^ 4) with h3t | h3t
         · exact (hneg2 t ⟨by simpa only [Nat.cast_ofNat] using h2t, by simpa only [Nat.cast_ofNat] using h3t⟩).le
         · exact (hneg3 t ⟨by simpa only [Nat.cast_ofNat] using h3t, by simpa only [Nat.cast_ofNat] using ht.2⟩).le
-  have hgap := gap_of_fp_cert (by norm_num) hlift 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((157 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) (by norm_num) 75211 72400 87565 74676 1 10 hb4.2 hb5.1 vals hvals rfl rfl rfl rfl (by norm_num) (26 / 100 : ℝ) (by norm_num)
+  have hgap := gap_of_fp_cert (by norm_num) hlift 15 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((157 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) (by norm_num) 75211 72400 87565 74676 1 10 hb4.2 hb5.1 vals67 hvals rfl rfl rfl rfl (by norm_num) (26 / 100 : ℝ) (by norm_num)
   have hpos_all : ∀ t : ℝ, ((81 / 50 : ℝ) ^ 4) ≤ t → 0 < realParityTheta 67 χZ .odd1 t := by
     have h := (tierA_of_fp_cert (by norm_num) hlift false ⟨fun he => False.elim (χ.not_even_and_odd ⟨he, hodd⟩), by simp⟩
       15 72402 98835 1 2 (by norm_num : (0 : ℝ) < (((81 : ℕ) : ℝ) / ((50 : ℕ) : ℝ)) ^ 4) (by norm_num) (by norm_num) hb5.2 _ hvals_dom rfl rfl rfl (by norm_num) (by norm_num)).1
     intro t ht; simpa [hodd.not_even] using h t (by simpa only [Nat.cast_ofNat] using ht)
   have hdvd15 : ∀ i : ℕ, i < 15 → (i + 1) ∣ 360360 := fun i hi => by
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | i <;> first | (norm_num; done) | linarith
-  have hf0 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 95418 95420 14064874607 14078239646 1 21292 hb0.1 hb0.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf1 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((28 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 92886 92889 15753305694 15763776288 1 8769 hb1.1 hb1.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf2 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((13 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 87465 87467 18216594119 18221292804 1 1206 hb2.1 hb2.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf3 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((37 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 79853 79855 20084050281 20087411630 1 60 hb3.1 hb3.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf4 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((157 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) 75209 75211 20499978651 20503078310 1 10 hb4.1 hb4.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf5 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((81 : ℕ) : ℝ) / ((50 : ℕ) : ℝ)) ^ 4) 72400 72402 20530669311 20533468670 1 3 hb5.1 hb5.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf6 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((19 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 54276 54279 17945698923 17948276060 1 1 hb6.1 hb6.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf7 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((23 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 26923 26926 9606818373 9608734850 1 1 hb7.1 hb7.2 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf8 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((14 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 5601 5603 2017816953 2019373070 1 1 hb8.1 hb8.2 vals hvals rfl rfl rfl rfl (by norm_num)
+  have hf0 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 95418 95420 14064874607 14078239646 1 21292 hb0.1 hb0.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf1 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((28 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 92886 92889 15753305694 15763776288 1 8769 hb1.1 hb1.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf2 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((13 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 87465 87467 18216594119 18221292804 1 1206 hb2.1 hb2.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf3 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((37 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) 79853 79855 20084050281 20087411630 1 60 hb3.1 hb3.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf4 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((157 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) 75209 75211 20499978651 20503078310 1 10 hb4.1 hb4.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf5 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((81 : ℕ) : ℝ) / ((50 : ℕ) : ℝ)) ^ 4) 72400 72402 20530669311 20533468670 1 3 hb5.1 hb5.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf6 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((19 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 54276 54279 17945698923 17948276060 1 1 hb6.1 hb6.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf7 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((23 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 26923 26926 9606818373 9608734850 1 1 hb7.1 hb7.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
+  have hf8 := antideriv_of_fp_cert (by norm_num) hlift 15 360360 (by norm_num) (by norm_num) (by norm_num) hdvd15 (by norm_num : (0 : ℝ) < (((14 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 5601 5603 2017816953 2019373070 1 1 hb8.1 hb8.2 vals67 hvals rfl rfl rfl rfl (by norm_num)
   have heng := tierB_odd_crossover_box_positivity_engine (by norm_num) hlift hodd
   have hsp := oddTheta_weight_integral_split_and_tail_drop (by norm_num) hlift
   have hLn : (1 / (1 : ℝ)) * (oddThetaAntideriv 67 χZ ((1 : ℝ) ^ 4) - oddThetaAntideriv 67 χZ ((28 / 25 : ℝ) ^ 4)) +

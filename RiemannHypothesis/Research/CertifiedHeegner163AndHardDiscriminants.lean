@@ -3,7 +3,6 @@ module
 public import RiemannHypothesis.Research.CertifiedSiegelAntiderivEngineP8
 
 set_option autoImplicit false
-set_option maxRecDepth 16384
 
 namespace ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedHeegner163AndHardDiscriminants
 
@@ -37,6 +36,12 @@ theorem fact_prime83 : Fact (Nat.Prime 83) := ⟨by norm_num⟩
 /-- Primality witness `Fact (Nat.Prime 163)`. -/
 theorem fact_prime163 : Fact (Nat.Prime 163) := ⟨by norm_num⟩
 
+private def vals79 : List ℤ := [1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1]
+private def vals29 : List ℤ := [1, -1, -1, 1, 1, 1, 1, -1, 1, -1, -1, -1]
+private def vals59 : List ℤ := [1, -1, 1, 1, 1, -1, 1, -1, 1, -1, -1, 1, -1, -1, 1, 1, 1, -1]
+private def vals83 : List ℤ := [1, -1, 1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, -1, -1]
+private def vals53 : List ℤ := [1, -1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, -1]
+
 private theorem cert_prime_neg79 :
     letI := fact_prime79
     CertifiedNoSiegelZero 79 (oddPrimeQuadCharC 79) (fun n => quadraticChar (ZMod 79) (n : ZMod 79)) := by
@@ -46,13 +51,12 @@ private theorem cert_prime_neg79 :
   have hpar : (oddPrimeQuadCharC 79).Even ↔ false = true :=
     ⟨fun he => False.elim ((oddPrimeQuadCharC 79).not_even_and_odd ⟨he, hodd⟩), by simp⟩
   set χZ : ℤ → ℤ := fun n => quadraticChar (ZMod 79) (n : ZMod 79)
-  set vals : List ℤ := [1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 18 → χZ (n : ℤ) = vals.getD (n - 1) 0 :=
-    quadChar_eq_of_checkQuadList (p := 79) (by norm_num) (by norm_num) vals [78, 70, 0, 77, 59, 0, 0, 61, 76, 57, 66, 0, 48, 0, 0, 75, 0, 52] rfl
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 18 → χZ (n : ℤ) = vals79.getD (n - 1) 0 :=
+    quadChar_eq_of_checkQuadList (p := 79) (by norm_num) (by norm_num) vals79 [78, 70, 0, 77, 59, 0, 0, 61, 76, 57, 66, 0, 48, 0, 0, 75, 0, 52] rfl
   have hb0 := exp_neg_bracket_p8 79 0 1 1 104056828 104056830 96101332 96101335 104056828 104056830 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num)
     (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 96101332 96101335 61 21205451 59256919 347442478
-    hb0.1 hb0.2.1 vals hvals [100000000, 277508116, 59256919, 279550107, 472070057, 322900199, 219120992, 284440432, 321816613, 341324533, 350633921, 346564901, 348196011, 347595705, 347392710, 347455798, 347437744, 347442478] rfl rfl rfl rfl (by norm_num) (by norm_num)
+    hb0.1 hb0.2.1 vals79 hvals [100000000, 277508116, 59256919, 279550107, 472070057, 322900199, 219120992, 284440432, 321816613, 341324533, 350633921, 346564901, 348196011, 347595705, 347392710, 347455798, 347437744, 347442478] rfl rfl rfl rfl (by norm_num) (by norm_num)
   have hpos : ∀ t : ℝ, 1 ≤ t → 0 < realParityTheta 79 χZ (if (oddPrimeQuadCharC 79).Even then .even0 else .odd1) t :=
     fun t ht => hab t (by norm_num; exact ht)
   have hd := unconditional_noSiegelZero_of_realTheta_cert (by norm_num) hp.1 hp.2.1 hp.2.2.2.2
@@ -66,15 +70,14 @@ private theorem cert_prime_pos29 :
   have hp := oddPrimeQuadCharC_primitive_and_lift 29 (by norm_num)
   have hpar : (oddPrimeQuadCharC 29).Even ↔ true = true := ⟨fun _ => rfl, fun _ => hp.2.2.1 (by norm_num)⟩
   set χZ : ℤ → ℤ := fun n => quadraticChar (ZMod 29) (n : ZMod 29)
-  set vals : List ℤ := [1, -1, -1, 1, 1, 1, 1, -1, 1, -1, -1, -1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 12 → χZ (n : ℤ) = vals.getD (n - 1) 0 :=
-    quadChar_eq_of_checkQuadList (p := 29) (by norm_num) (by norm_num) vals [28, 0, 0, 27, 18, 21, 23, 0, 26, 0, 0, 0] rfl
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 12 → χZ (n : ℤ) = vals29.getD (n - 1) 0 :=
+    quadChar_eq_of_checkQuadList (p := 29) (by norm_num) (by norm_num) vals29 [28, 0, 0, 27, 18, 21, 23, 0, 26, 0, 0, 0] rfl
   have hb0 := exp_neg_bracket_p8 29 0 1 1 111441628 111441633 89733071 89733076 111441628 111441633 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb1 := exp_neg_bracket_p8 29 0 21 20 114073947 114073953 87662430 87662436 114073947 114073953 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb2 := exp_neg_bracket_p8 29 0 11 10 117187738 117187745 85333154 85333161 117187738 117187745 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hbx0 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 true hpar 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 89733076 87662430 (1921656) 2 5366847 hb0.2.1 hb1.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx1 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 true hpar 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((21 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) (by norm_num) 87662436 85333154 (5859426) 1 2857365 hb1.2.1 hb2.1 vals hvals rfl rfl rfl (by norm_num)
-  have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 true hpar 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 85333154 85333161 1 1380962 9747241 21666353 hb2.1 hb2.2.1 vals hvals [100000000, 37862539, 9747241, 19010565, 21232989, 21621248, 21670639, 21666063, 21666371, 21666355, 21666354, 21666353] rfl rfl rfl rfl (by norm_num) (by norm_num)
+  have hbx0 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 true hpar 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 89733076 87662430 (1921656) 2 5366847 hb0.2.1 hb1.1 vals29 hvals rfl rfl rfl (by norm_num)
+  have hbx1 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 true hpar 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((21 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) (by norm_num) 87662436 85333154 (5859426) 1 2857365 hb1.2.1 hb2.1 vals29 hvals rfl rfl rfl (by norm_num)
+  have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 true hpar 12 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((11 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) ^ 4) 85333154 85333161 1 1380962 9747241 21666353 hb2.1 hb2.2.1 vals29 hvals [100000000, 37862539, 9747241, 19010565, 21232989, 21621248, 21670639, 21666063, 21666371, 21666355, 21666354, 21666353] rfl rfl rfl rfl (by norm_num) (by norm_num)
   have hpos : ∀ t : ℝ, 1 ≤ t → 0 < realParityTheta 29 χZ (if (oddPrimeQuadCharC 29).Even then .even0 else .odd1) t := fun t ht => by
     by_cases hc0 : t ≤ (((21 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4
     · have hlb := hbx0 t ⟨by norm_num; exact ht, hc0⟩; norm_num at hlb; linarith
@@ -93,19 +96,18 @@ private theorem cert_prime_neg59 :
   have hodd : (oddPrimeQuadCharC 59).Odd := hp.2.2.2.1 (by norm_num)
   have hpar : (oddPrimeQuadCharC 59).Even ↔ false = true := ⟨fun he => False.elim ((oddPrimeQuadCharC 59).not_even_and_odd ⟨he, hodd⟩), by simp⟩
   set χZ : ℤ → ℤ := fun n => quadraticChar (ZMod 59) (n : ZMod 59)
-  set vals : List ℤ := [1, -1, 1, 1, 1, -1, 1, -1, 1, -1, -1, 1, -1, -1, 1, 1, 1, -1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 18 → χZ (n : ℤ) = vals.getD (n - 1) 0 :=
-    quadChar_eq_of_checkQuadList (p := 59) (by norm_num) (by norm_num) vals [58, 0, 48, 57, 51, 0, 40, 0, 56, 0, 0, 37, 0, 0, 30, 55, 31, 0] rfl
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 18 → χZ (n : ℤ) = vals59.getD (n - 1) 0 :=
+    quadChar_eq_of_checkQuadList (p := 59) (by norm_num) (by norm_num) vals59 [58, 0, 48, 57, 51, 0, 40, 0, 56, 0, 0, 37, 0, 0, 30, 55, 31, 0] rfl
   have hb0 := exp_neg_bracket_p8 59 0 1 1 105469046 105469048 94814546 94814549 105469046 105469048 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb1 := exp_neg_bracket_p8 59 0 89 80 108498251 108498255 92167380 92167385 108498251 108498255 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb2 := exp_neg_bracket_p8 59 0 49 40 112739124 112739130 88700347 88700353 112739124 112739130 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb3 := exp_neg_bracket_p8 59 0 107 80 118578062 118578069 84332626 84332632 118578062 118578069 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb4 := exp_neg_bracket_p8 59 0 29 20 126538967 126538978 79027033 79027040 126538967 126538978 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hbx0 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 94814549 92167380 (140598715) 1 12535005 hb0.2.1 hb1.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx1 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((89 : ℕ) : ℝ) / ((80 : ℕ) : ℝ)) ^ 4) (by norm_num) 92167385 88700347 (95535150) 1 4154451 hb1.2.1 hb2.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx2 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((49 : ℕ) : ℝ) / ((40 : ℕ) : ℝ)) ^ 4) (by norm_num) 88700353 84332626 (50279058) 1 931299 hb2.2.1 hb3.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx3 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((107 : ℕ) : ℝ) / ((80 : ℕ) : ℝ)) ^ 4) (by norm_num) 84332632 79027033 (23272529) 1 129967 hb3.2.1 hb4.1 vals hvals rfl rfl rfl (by norm_num)
-  have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 79027033 79027040 1 10311 1290910 60252640 hb4.1 hb4.2.1 vals hvals [100000000, 1290910, 46928914, 58642638, 60402933, 60244329, 60253002, 60252706, 60252706, 60252696, 60252685, 60252685, 60252672, 60252658, 60252658, 60252658, 60252658, 60252640] rfl rfl rfl rfl (by norm_num) (by norm_num)
+  have hbx0 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 94814549 92167380 (140598715) 1 12535005 hb0.2.1 hb1.1 vals59 hvals rfl rfl rfl (by norm_num)
+  have hbx1 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((89 : ℕ) : ℝ) / ((80 : ℕ) : ℝ)) ^ 4) (by norm_num) 92167385 88700347 (95535150) 1 4154451 hb1.2.1 hb2.1 vals59 hvals rfl rfl rfl (by norm_num)
+  have hbx2 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((49 : ℕ) : ℝ) / ((40 : ℕ) : ℝ)) ^ 4) (by norm_num) 88700353 84332626 (50279058) 1 931299 hb2.2.1 hb3.1 vals59 hvals rfl rfl rfl (by norm_num)
+  have hbx3 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((107 : ℕ) : ℝ) / ((80 : ℕ) : ℝ)) ^ 4) (by norm_num) 84332632 79027033 (23272529) 1 129967 hb3.2.1 hb4.1 vals59 hvals rfl rfl rfl (by norm_num)
+  have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 false hpar 18 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((29 : ℕ) : ℝ) / ((20 : ℕ) : ℝ)) ^ 4) 79027033 79027040 1 10311 1290910 60252640 hb4.1 hb4.2.1 vals59 hvals [100000000, 1290910, 46928914, 58642638, 60402933, 60244329, 60253002, 60252706, 60252706, 60252696, 60252685, 60252685, 60252672, 60252658, 60252658, 60252658, 60252658, 60252640] rfl rfl rfl rfl (by norm_num) (by norm_num)
   have hpos : ∀ t : ℝ, 1 ≤ t → 0 < realParityTheta 59 χZ (if (oddPrimeQuadCharC 59).Even then .even0 else .odd1) t := fun t ht => by
     by_cases hc0 : t ≤ (((89 : ℕ) : ℝ) / ((80 : ℕ) : ℝ)) ^ 4
     · have hlb := hbx0 t ⟨by norm_num; exact ht, hc0⟩; norm_num at hlb; linarith
@@ -128,9 +130,8 @@ private theorem cert_prime_neg83 :
   have hodd : (oddPrimeQuadCharC 83).Odd := hp.2.2.2.1 (by norm_num)
   have hpar : (oddPrimeQuadCharC 83).Even ↔ false = true := ⟨fun he => False.elim ((oddPrimeQuadCharC 83).not_even_and_odd ⟨he, hodd⟩), by simp⟩
   set χZ : ℤ → ℤ := fun n => quadraticChar (ZMod 83) (n : ZMod 83)
-  set vals : List ℤ := [1, -1, 1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, -1, -1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 20 → χZ (n : ℤ) = vals.getD (n - 1) 0 :=
-    quadChar_eq_of_checkQuadList (p := 83) (by norm_num) (by norm_num) vals [82, 0, 70, 81, 0, 0, 67, 0, 80, 50, 54, 57, 0, 0, 0, 79, 73, 0, 0, 0] rfl
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 20 → χZ (n : ℤ) = vals83.getD (n - 1) 0 :=
+    quadChar_eq_of_checkQuadList (p := 83) (by norm_num) (by norm_num) vals83 [82, 0, 70, 81, 0, 0, 67, 0, 80, 50, 54, 57, 0, 0, 0, 79, 73, 0, 0, 0] rfl
   have hb0 := exp_neg_bracket_p8 83 0 1 1 103857596 103857598 96285685 96285688 103857596 103857598 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb1 := exp_neg_bracket_p8 83 0 26 25 104527471 104527474 95668627 95668631 104527471 104527474 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb2 := exp_neg_bracket_p8 83 0 27 25 105284412 105284415 94980819 94980823 105284412 105284415 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -140,15 +141,15 @@ private theorem cert_prime_neg83 :
   have hb6 := exp_neg_bracket_p8 83 0 69 50 114714233 114714239 87173136 87173141 114714233 114714239 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb7 := exp_neg_bracket_p8 83 0 149 100 120509600 120509609 82980934 82980941 120509600 120509609 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb8 := exp_neg_bracket_p8 83 0 8 5 128153307 128153318 78031534 78031541 128153307 128153318 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hbx0 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 96285688 95668627 (24203663) 6 19640606 hb0.2.1 hb1.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx1 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((26 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 95668631 94980819 (35179225) 1 14896737 hb1.2.1 hb2.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx2 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((27 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 94980823 94015147 (33484423) 1 10923079 hb2.2.1 hb3.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx3 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((113 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) (by norm_num) 94015150 92451422 (27780146) 1 7038943 hb3.2.1 hb4.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx4 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((6 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) (by norm_num) 92451427 90338703 (37151720) 1 3422047 hb4.2.1 hb5.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx5 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((32 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 90338707 87173136 (30408795) 1 1266417 hb5.2.1 hb6.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx6 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((69 : ℕ) : ℝ) / ((50 : ℕ) : ℝ)) ^ 4) (by norm_num) 87173141 82980934 (23174041) 1 273185 hb6.2.1 hb7.1 vals hvals rfl rfl rfl (by norm_num)
-  have hbx7 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((149 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) (by norm_num) 82980941 78031534 (17494314) 1 32815 hb7.2.1 hb8.1 vals hvals rfl rfl rfl (by norm_num)
-  have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((8 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 78031534 78031541 1 2332 4974416 54500413 hb8.1 hb8.2.1 vals hvals [100000000, 4974416, 46210970, 55896242, 54597702, 54495930, 54500648, 54500512, 54500512, 54500512, 54500512, 54500512, 54500499, 54500485, 54500470, 54500470, 54500470, 54500452, 54500433, 54500413] rfl rfl rfl rfl (by norm_num) (by norm_num)
+  have hbx0 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num) 96285688 95668627 (24203663) 6 19640606 hb0.2.1 hb1.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx1 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((26 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 95668631 94980819 (35179225) 1 14896737 hb1.2.1 hb2.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx2 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((27 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 94980823 94015147 (33484423) 1 10923079 hb2.2.1 hb3.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx3 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((113 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) (by norm_num) 94015150 92451422 (27780146) 1 7038943 hb3.2.1 hb4.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx4 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((6 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) (by norm_num) 92451427 90338703 (37151720) 1 3422047 hb4.2.1 hb5.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx5 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((32 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4) (by norm_num) 90338707 87173136 (30408795) 1 1266417 hb5.2.1 hb6.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx6 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((69 : ℕ) : ℝ) / ((50 : ℕ) : ℝ)) ^ 4) (by norm_num) 87173141 82980934 (23174041) 1 273185 hb6.2.1 hb7.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hbx7 := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((149 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ^ 4) (by norm_num) 82980941 78031534 (17494314) 1 32815 hb7.2.1 hb8.1 vals83 hvals rfl rfl rfl (by norm_num)
+  have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 false hpar 20 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < (((8 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) ^ 4) 78031534 78031541 1 2332 4974416 54500413 hb8.1 hb8.2.1 vals83 hvals [100000000, 4974416, 46210970, 55896242, 54597702, 54495930, 54500648, 54500512, 54500512, 54500512, 54500512, 54500512, 54500499, 54500485, 54500470, 54500470, 54500470, 54500452, 54500433, 54500413] rfl rfl rfl rfl (by norm_num) (by norm_num)
   have hpos : ∀ t : ℝ, 1 ≤ t → 0 < realParityTheta 83 χZ (if (oddPrimeQuadCharC 83).Even then .even0 else .odd1) t := fun t ht => by
     by_cases hc0 : t ≤ (((26 : ℕ) : ℝ) / ((25 : ℕ) : ℝ)) ^ 4
     · have hlb := hbx0 t ⟨by norm_num; exact ht, hc0⟩; norm_num at hlb; linarith
@@ -183,9 +184,8 @@ private theorem cert_prime_pos53 :
   have hev : (oddPrimeQuadCharC 53).Even := hp.2.2.1 (by norm_num)
   have hpar : (oddPrimeQuadCharC 53).Even ↔ true = true := ⟨fun _ => rfl, fun _ => hev⟩
   set χZ : ℤ → ℤ := fun n => quadraticChar (ZMod 53) (n : ZMod 53)
-  set vals : List ℤ := [1, -1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, -1]
-  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 14 → χZ (n : ℤ) = vals.getD (n - 1) 0 :=
-    quadChar_eq_of_checkQuadList (p := 53) (by norm_num) (by norm_num) vals [52, 0, 0, 51, 0, 35, 31, 0, 50, 40, 45, 0, 38, 0] rfl
+  have hvals : ∀ n : ℕ, 1 ≤ n → n ≤ 14 → χZ (n : ℤ) = vals53.getD (n - 1) 0 :=
+    quadChar_eq_of_checkQuadList (p := 53) (by norm_num) (by norm_num) vals53 [52, 0, 0, 51, 0, 35, 31, 0, 50, 40, 45, 0, 38, 0] rfl
 
   have hb0 := exp_neg_bracket_p8 53 0 1 1 106106733 106106736 94244723 94244727 106106733 106106736 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hb1 := exp_neg_bracket_p8 53 0 5 4 115571030 115571036 86526869 86526875 115571030 115571036 (by norm_num) (by norm_num) (by norm_num) rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -195,22 +195,22 @@ private theorem cert_prime_pos53 :
   have hgap_raw := direct_box_lower_p8 (by norm_num) hp.2.2.2.2 true hpar 14 (by norm_num) (by norm_num)
     (by norm_num : (0 : ℝ) < (((1 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) (by norm_num)
     94244727 86526869 (-65510657) 163 15920951
-    hb0.2.1 hb1.1 vals hvals rfl rfl rfl (by norm_num)
+    hb0.2.1 hb1.1 vals53 hvals rfl rfl rfl (by norm_num)
   have hgap : ∀ t ∈ Set.Icc (1 : ℝ) ((5 / 4 : ℝ) ^ 4), -(132 / 100 : ℝ) ≤ realParityTheta 53 χZ .even0 t := fun t ht => by
     have hlb := hgap_raw t ⟨by norm_num; exact ht.1, by simpa only [Nat.cast_ofNat] using ht.2⟩
     simp only [hev, ↓reduceIte] at hlb; norm_num at hlb; linarith
   have hab := tierA_abel_p8 (by norm_num) hp.2.2.2.2 true hpar 14 (by norm_num) (by norm_num)
     (by norm_num : (0 : ℝ) < (((5 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) ^ 4) 86526869 86526875 1 1126373 3798049 12823225
-    hb1.1 hb1.2.1 vals hvals [100000000, 35218193, 3798049, 15207500, 12105623, 12736993, 12833208, 12822229, 12823166, 12823225, 12823227, 12823226, 12823226, 12823225] rfl rfl rfl rfl (by norm_num) (by norm_num)
+    hb1.1 hb1.2.1 vals53 hvals [100000000, 35218193, 3798049, 15207500, 12105623, 12736993, 12833208, 12822229, 12823166, 12823225, 12823227, 12823226, 12823226, 12823225] rfl rfl rfl rfl (by norm_num) (by norm_num)
   have hpos_all : ∀ t : ℝ, (5 / 4 : ℝ) ^ 4 ≤ t → 0 ≤ realParityTheta 53 χZ .even0 t := fun t ht => by
     have h := hab t (by simpa only [Nat.cast_ofNat] using ht); simp only [hev, ↓reduceIte] at h; exact h.le
   have hdvd53 : ∀ i : ℕ, i < 14 → (i + 1) ^ 2 ∣ 129859329600 := fun i hi => by
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | i <;> first | (norm_num; done) | linarith
 
-  have hf0 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((5 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) ^ 4) 86526869 86526875 (9092630819630767149) (9092632671126141842) 1 1126373 hb1.1 hb1.2.1 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf1 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((3 : ℕ) : ℝ) / ((2 : ℕ) : ℝ)) ^ 4) 74075790 74075800 (8551421092847088027) (8551423241515947016) 1 9120 hb2.1 hb2.2.1 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf2 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((2 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 38735818 38735833 (4956833079993099591) (4956835232540806696) 1 1 hb3.1 hb3.2.1 vals hvals rfl rfl rfl rfl (by norm_num)
-  have hf3 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((5 : ℕ) : ℝ) / ((2 : ℕ) : ℝ)) ^ 4) 9872244 9872254 (1281694580828066691) (1281695954219796196) 1 1 hb4.1 hb4.2.1 vals hvals rfl rfl rfl rfl (by norm_num)
+  have hf0 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((5 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) ^ 4) 86526869 86526875 (9092630819630767149) (9092632671126141842) 1 1126373 hb1.1 hb1.2.1 vals53 hvals rfl rfl rfl rfl (by norm_num)
+  have hf1 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((3 : ℕ) : ℝ) / ((2 : ℕ) : ℝ)) ^ 4) 74075790 74075800 (8551421092847088027) (8551423241515947016) 1 9120 hb2.1 hb2.2.1 vals53 hvals rfl rfl rfl rfl (by norm_num)
+  have hf2 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((2 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) ^ 4) 38735818 38735833 (4956833079993099591) (4956835232540806696) 1 1 hb3.1 hb3.2.1 vals53 hvals rfl rfl rfl rfl (by norm_num)
+  have hf3 := even_antideriv_p8 (by norm_num) hp.2.2.2.2 hev 14 129859329600 (by norm_num) (by norm_num) (by norm_num) hdvd53 (by norm_num : (0 : ℝ) < (((5 : ℕ) : ℝ) / ((2 : ℕ) : ℝ)) ^ 4) 9872244 9872254 (1281694580828066691) (1281695954219796196) 1 1 hb4.1 hb4.2.1 vals53 hvals rfl rfl rfl rfl (by norm_num)
   have heng := even_gap_tail_crossover_engine (by norm_num) hp.2.2.2.2 hev
   have hLp : (1 / (3 / 2 : ℝ) ^ 3) * (evenThetaAntideriv 53 χZ ((5 / 4 : ℝ) ^ 4) - evenThetaAntideriv 53 χZ ((3 / 2 : ℝ) ^ 4)) +
       (1 / (2 : ℝ) ^ 3) * (evenThetaAntideriv 53 χZ ((3 / 2 : ℝ) ^ 4) - evenThetaAntideriv 53 χZ ((2 : ℝ) ^ 4)) +

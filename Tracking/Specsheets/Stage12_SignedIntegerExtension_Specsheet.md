@@ -975,3 +975,35 @@
   theorem bisected_anchor_dft_orthogonality
   theorem native_omega_v4_grh_bilateral_bridge
   ```
+
+---
+
+## `#149` — `TwinPrimes.SignedPolignacTwinBridge` (`v1.14.1`, Stage 9 Post-`!0` Signed Polignac & Twin-Prime Bridge)
+- **Live Module:** [SignedPolignacTwinBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/TwinPrimes/SignedPolignacTwinBridge.lean)
+- **Quarantine Status:** `Pure Discrete Nat/Int (quarantined_rc: false; 0 Real/Complex imports; Pure ASCII)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.SignedModularSignatures
+  public import ExactSpecies.SignedPvenDefinitions
+  public import Operations.OMC.SignedPvenFTDMBridge
+  public import Operations.OMC.NegativePseudoPrimeParityBridge
+  public import TwinPrimes.TwinLowerRailSquareImmunityWeld
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  def IsSignedOMCTargetPair (E : Int) (p_1 : Nat) : Prop
+  def postBangZeroNegSqStruckLanes (E : Int) : Finset Int
+  theorem signedOMCTargetPair_trichotomy_across_bangZero
+  theorem signedOMCTargetPair_two_postBangZero_eq_twinPrime
+  theorem postBangZero_neg_pseudoprime_mod30_struck_lanes
+  theorem postBangZero_eight_of_eight_wheel_sqa_immune_of_mod_six_eq_two
+  theorem twin_prime_eight_of_eight_neg_sq_immune_and_omc_sync
+  ```

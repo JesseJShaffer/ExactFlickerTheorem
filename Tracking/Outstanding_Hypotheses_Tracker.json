@@ -14,14 +14,14 @@
   "unconditional_verified_floors": {
     "goldbach_binary_canonical_max_E": 60060,
     "goldbach_binary_canonical_max_M": 30030,
-    "goldbach_binary_research_max_E": 223092870,
-    "goldbach_binary_research_max_M": 111546435,
-    "goldbach_binary_research_source": "Tracking/Goldbach_Legendre_Regression_2026-11-21.md",
+    "goldbach_binary_research_max_E": 223093290,
+    "goldbach_binary_research_max_M": 111546645,
+    "goldbach_binary_research_source": "Goldbach/Research/MirroredMUR/Stage23DonorWindow.lean",
     "goldbach_binary_research_stage19_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
     "goldbach_ternary_canonical_max_N_odd": 60063,
-    "goldbach_ternary_research_max_N_odd": 319092879,
-    "goldbach_ternary_research_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
-    "goldbach_ternary_research_third_primes_3_5_7_max_N_odd": 223092875,
+    "goldbach_ternary_research_max_N_odd": 319093301,
+    "goldbach_ternary_research_source": "Goldbach/Research/MirroredMUR/Stage23DonorWindow.lean",
+    "goldbach_ternary_research_third_primes_3_5_7_max_N_odd": 223093297,
     "riemann_zeta_real_interval_nonzero": "unconditional on (1/2, 1) via #123 completedXiAbsorber_nonzero_on_real_critical_interval",
     "dirichlet_L_halfplane_and_strip_symmetry": "unconditional Re(s) >= 1 non-vanishing & primitive s <-> 1-s strip symmetry via #123",
     "bertrand_kummer_pure_nat": "unconditional via #073 kummer_centralBinomial_bertrand_witness"
@@ -166,7 +166,7 @@
       "status": "OPEN_CONJECTURE",
       "implies": ["HYP-GB-04"],
       "implied_by": ["HYP-GB-04"],
-      "research_note": "PrimorialWaveStage19.binary_from_activation_above_111546434 reduces the remaining premise to residual M >= 111546435. On genuine a+qr rows with a,q > 3 and q < r, source_three_pools classifies both reflected source-3 pools on each rail. The square-root screen still has to furnish a winner at each residual target. The large-failure concentration argument is a written deduction."
+      "research_note": "MirroredMUR.binary_from_activation_above_111546645 reduces the remaining premise to residual M >= 111546646. On genuine a+qr rows with a,q > 3 and q < r, source_three_pools classifies both reflected source-3 pools on each rail. The square-root screen still has to furnish a winner at each residual target. The large-failure concentration argument is a written deduction."
     },
     {
       "id": "HYP-GB-06",
@@ -179,7 +179,7 @@
       "status": "OPEN_CONJECTURE",
       "implies": ["HYP-GB-08"],
       "audit_equivalence": "At a given M the gate is equivalent to an ordered prime pair p+q=2M with 3 <= p and 2M < p^3.",
-      "notes": "SquareTailCoverage proves zero square-root loss on its stated carrier. The separate research activation theorem uses the verified prefix 4 <= E < 223092870 and takes residual M >= 111546435. CubicSpeciesMarginAbove retains the parameter of its own capstone."
+      "notes": "SquareTailCoverage proves zero square-root loss on its stated carrier. The separate research activation theorem uses the verified prefix 4 <= E <= 223093290 and takes residual M >= 111546646. CubicSpeciesMarginAbove retains the parameter of its own capstone."
     },
     {
       "id": "HYP-GB-07",
@@ -209,10 +209,10 @@
       "layer": "Opt-In Goldbach/Research",
       "file": "Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean",
       "line": 226,
-      "symbol": "shiftedOverlapHits.Nonempty (remaining composite offsets with target above 223092870)",
+      "symbol": "shiftedOverlapHits.Nonempty (remaining composite offsets with target above 223093290)",
       "consumer": "binary_goldbach_of_remaining_composite_steps in Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean, via binary_goldbach_of_composite_step_hits",
-      "research_source": "Tracking/Goldbach_Legendre_Regression_2026-11-21.md",
-      "notes": "The mirrored prime coefficient equals the oriented previous-prime bitmap bit at every physical degree for every legal shift. A hit at each residual composite offset remains to be proved.",
+      "research_source": "Tracking/Goldbach_MUR_Moving_Donor_Window_v01.md",
+      "notes": "The residual integer condition is bitmapRemainder < 2. Every fixed positive fraction of E bounds it eventually. The received radius ledger identifies composite losses with disjoint upper owner fibers on the same lower-prime bank. A two-residue square promotion closes a prescribed shift when its bank supplies both residues. Independent primes in two mirrored wave tiles give signed slack under one wavelength in magnitude. A common occupied radius phase on the same tile gives zero. G2.18 also supplies a proved batch lower bound from marked cofactors on a donor clip. Pointwise supply for all residual targets remains open.",
       "status": "OPEN_CONJECTURE"
     },
     {
@@ -223,7 +223,7 @@
       "line": 22,
       "symbol": "Direct odd-only Ternary Goldbach above N_odd > 60063 (Helfgott 2013)",
       "consumer": "ternary_goldbach_of_binary_goldbach",
-      "research_note": "PrimorialWaveStage19.ternary_through_319092879 is unconditional. Its native all-odd route requires ThreevenMURCoverageFrom 319092876. CircleCertificate.ternary_from_received_tail has its own pointwise arc-margin hypothesis.",
+      "research_note": "MirroredMUR.ternary_through_319093301 extends the native finite prefix. The historical PrimorialWaveStage19 all-odd route requires ThreevenMURCoverageFrom 319092876. CircleCertificate.ternary_from_received_tail has its own pointwise arc-margin hypothesis.",
       "status": "EXTERNAL_LITERATURE_THEOREM"
     },
     {

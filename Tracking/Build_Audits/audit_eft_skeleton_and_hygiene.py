@@ -481,9 +481,18 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Topologies.ComplexExtensionTopology",
         "RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge",
     ], True),
+    # v1.14.1: Stage 9 Post-`!0` Signed Polignac & Twin-Prime Bridge (#149)
+    (9, "TwinPrimes", "TwinPrimes.SignedPolignacTwinBridge", [
+        "Topologies.SignedModularSignatures",
+        "ExactSpecies.SignedPvenDefinitions",
+        "Operations.OMC.SignedPvenFTDMBridge",
+        "Operations.OMC.NegativePseudoPrimeParityBridge",
+        "TwinPrimes.TwinLowerRailSquareImmunityWeld",
+    ], False),
 ]
 
 # Backward-compatibility aliases
+MODULES_149 = MODULES_145
 MODULES_148 = MODULES_145
 MODULES_141 = MODULES_145
 MODULES_138 = MODULES_145
@@ -493,7 +502,7 @@ MODULES_128 = MODULES_145
 MODULES_123 = MODULES_145
 
 PINNED_BASELINE_SHA256: Dict[str, str] = {
-    "lakefile.toml": "6ef513ed1a2ffa7a79cd76f6cfaade2af5bffee29be707f784b097dce04af519",
+    "lakefile.toml": "8fdac33e2f7ba14742ecf533df301d083d25705485ad7717b48abb04b0340672",
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
     "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
@@ -649,8 +658,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 148:
-        errors.append(f"Expected 148 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 149:
+        errors.append(f"Expected 149 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
@@ -677,7 +686,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     disk_stubs: Set[str] = set()
     disk_leans: Set[str] = set()
     for p in EFT_ROOT.rglob("*"):
-        if ".lake" in p.parts or "_a_NOTES" in p.parts or "Tracking" in p.parts or not p.is_file():
+        if ".lake" in p.parts or "_a_NOTES" in p.parts or "Tracking" in p.parts or "research" in p.parts or not p.is_file():
             continue
         rel = p.relative_to(EFT_ROOT)
         # The published 128-module manifest excludes opt-in side Research workspaces.
@@ -1085,8 +1094,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     main_backbone_count = sum(1 for s, *_ in MODULES_141 if s <= 8)
 
     report: Dict[str, object] = {
-        "version": "1.14.0",
-        "date": "2026-11-21",
+        "version": "1.14.1",
+        "date": "2026-11-22",
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
         "total_crosswalk_modules": len(MODULES_145),
@@ -1115,8 +1124,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.14.0",
-            "date": "2026-11-21",
+            "version": "1.14.1",
+            "date": "2026-11-22",
             "total_modules": len(MODULES_145),
             "main_backbone_modules": main_backbone_count,
             "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_145 if s == 9),
@@ -1143,8 +1152,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.14.0",
-            "date": "2026-11-21",
+            "version": "1.14.1",
+            "date": "2026-11-22",
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
             "total_modules": len(namespace_entries),
@@ -1162,8 +1171,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.14.0",
-            "date": "2026-11-21",
+            "version": "1.14.1",
+            "date": "2026-11-22",
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
             "total_modules": len(MODULES_145),
@@ -1176,7 +1185,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
                 "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
                 "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (137 discrete / 11 quarantined)",
+                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (138 discrete / 11 quarantined)",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -1192,7 +1201,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 148-module DAG & 4-wall quarantine hygiene (v1.14.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 149-module DAG & 4-wall quarantine hygiene (v1.14.1)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -1209,13 +1218,13 @@ def main() -> None:
         rep["errors"].append("Strict Mathlib mode: mathlib_closure_files_checked == 0")
         rep["passed"] = False
     print(
-        f"ExactFlickerTheorem Audit v1.14.0: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.14.1: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}, rh_discrete={rep['rh_discrete_modules']}, "
         f"rh_complex_quarantined={rep['rh_complex_quarantined_modules']}, "
         f"legendre_discrete={rep['legendre_discrete_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "
-        f"specsheets={rep['specsheets_verified_modules']}/148 | "
+        f"specsheets={rep['specsheets_verified_modules']}/149 | "
         f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | "
         f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']})"
