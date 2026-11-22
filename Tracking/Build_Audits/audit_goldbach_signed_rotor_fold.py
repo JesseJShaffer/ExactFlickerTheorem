@@ -72,6 +72,7 @@ def fold_census(limit, least, depth, repeats, phases, signed):
     primes = set(wave_primes(limit))
     assert primes == {n for n in range(2, limit + 1) if not least[n]}
     head = wave_primes(13)
+    earlier = {q: [p for p in primes if p < q] for q in wave_primes(isqrt(limit))}
     flag = {n for n in range(2, limit + 1)
             if all(classify_signed_pven_exact(p, n) != "ownedPvenTailHit" for p in head)
             and not repeats[n] and phases[depth[n]] == 1}
@@ -82,8 +83,16 @@ def fold_census(limit, least, depth, repeats, phases, signed):
         direct = {a for a in rows if a in primes and E - a in primes}
         assert direct == {a for a in rows if a in flag and E - a in flag}
         assert direct == {a for a in rows if -a not in signed and E - a not in signed}
+        same_owner = 0
+        for a in rows:
+            q, other = least[a], E - a
+            if q:
+                predicted = E % q == 0 and q < other and all(other % p for p in earlier[q])
+                assert predicted == (least[other] == q)
+                same_owner += predicted and a != other
         counts = rails.setdefault(E % 12, Counter())
-        counts.update(targets=1, rows=len(rows), pairs=len(direct), midpoint=int(E // 2 in direct))
+        counts.update(targets=1, rows=len(rows), pairs=len(direct), midpoint=int(E // 2 in direct),
+                      same_owner_off_diagonal=same_owner)
     return rails
 
 

@@ -605,7 +605,7 @@ cmp /tmp/Legendre_Shell_Factor_Geometry.csv Tracking/Build_Audits/Legendre_Shell
 | 10 | 500 | 750,500 | 22,786 | 221 |
 | Total | 2,999 | 4,498,500 | 174,941 | 430 |
 
-On the signed carrier from −6,000 through 6,000 the measured partition was 1 origin, 2 units, 1,566 signed primes, 9,686 composites first owned through 13 and 746 later composites. All three paired reads agreed row for row. The complete physical square-root lists on the upper wings gave 0, 1,583 and 4,702 allowed root placements for the 8-, 7- and 6-immune tiers respectively, aggregated over 1,000, 800 and 1,199 even targets.
+On the signed carrier from −6,000 through 6,000 the measured partition was 1 origin, 2 units, 1,566 signed primes, 9,686 composites first owned through 13 and 746 later composites. All three paired reads agreed row for row. The signed target phase plus smaller-source test predicted 2,555,912 off-diagonal common-owner strikes. Of these, 2,245,502 occur on even endpoints with owner 2 and 310,410 on odd endpoints. The complete physical square-root lists on the upper wings gave 0, 1,583 and 4,702 allowed root placements for the 8-, 7- and 6-immune tiers respectively, aggregated over 1,000, 800 and 1,199 even targets.
 
 The interval sieve tested all magnitudes from 2 through 6,678,671. The rough carriers through the two inclusive boundaries had 86,219 addresses after the head through 5 and 1,281,023 after the head through 13. The first raw composite with prime rotor phase was respectively 16,807 and 1,419,857. The square absorber advanced the first such composite to 323,323 and 6,678,671. For the 30,030-slot wings at shell 100,000 the independent column construction and segmented sieve agreed on 47 different-owner double strikes, each with its own earlier pair of frame centers. [Theorems, endpoints and remaining comparison](Goldbach_Signed_Fold_Native_Omega_2026-11-21.md)
 
@@ -615,3 +615,28 @@ Run from ExactFlickerTheorem. The two replays produced identical JSON.
 python3 -B Tracking/Build_Audits/audit_goldbach_signed_rotor_fold.py > /tmp/goldbach_signed_rotor_fold.json
 cmp /tmp/goldbach_signed_rotor_fold.json Tracking/Build_Audits/Goldbach_Signed_Rotor_Fold_2026-11-21.json
 ```
+
+## Two incoming clocks and clipped first incidences
+
+21 November 2026. The standard-library replay enumerates both strike roots of $x+Wj$ modulo each incoming prime. For every prime it credits intersections with zero, one or two earlier sources. A second calculation uses all earlier incidences for $p<N$ and at most two selected sources for each $p\ge N$. A separate primality test divides each physical endpoint by primes through its own square root. The experiments choose their target, window and residues before testing for primes. [Script](Build_Audits/audit_goldbach_two_source_replay.py) · [Result](Build_Audits/Goldbach_Two_Source_Replay_2026-11-21.json)
+
+- Across the six consecutive-prime profiles from $W=2$ through $W=30{,}030$, the closed double-owner formula matched 180,998 rows over 814 target phases. At $E=842$ the first four copies of the tested phase are struck. The fifth has upper complement $23^2$.
+- The explicit midpoint radius was tested on every $M$ from 2,322 through 4,631 with $W=30$. All 177,870 placed rows agreed with first-factor checks. The count on the constructed strand took exactly the four values 2, 7, 11 and 17. The first shell satisfying $s>Wqh$ was checked for each of the six prefix profiles, including $s=2311$ for $W=30$.
+- For every even from 4,200 through 12,000, take the smallest jointly admissible mod-30 residue on the 16-copy window ending at the midpoint. Of 3,901 strands, 3,851 have a pair. The raw, one-predecessor and two-predecessor bounds certify 109, 3,396 and 3,851 respectively. The other 50 strands are empty.
+- At shell index $s=1{,}000{,}000$ test $E=2s(s+1)+d$ for $d=0,2,4,6,8,10$. Each target uses all admissible residues in the same 1,920-address lower window ending at $E/2$, with 64 copies per residue. The full square-root charge uses sources through 1,000,000. The table gives pair counts per target. The last two columns agree independently.
+
+| $d$ | $E\bmod12$ | Admissible phases | Two earlier sources per prime, lower bound | Exact first-incidence count | Direct pair count |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 4 | 4 | 0 | 4 | 4 |
+| 2 | 6 | 6 | 12 | 19 | 19 |
+| 4 | 8 | 3 | 0 | 2 | 2 |
+| 6 | 10 | 3 | 1 | 3 | 3 |
+| 8 | 0 | 6 | 2 | 6 | 6 |
+| 10 | 2 | 4 | 1 | 6 | 6 |
+
+For $d=4,8$, the first admissible strand has zero pairs. The other admissible phases contain the pairs shown in the table. For $d=2$, five of the 19 pairs lie in the first strand. Lean independently checks their ten endpoints by Lucas certificates. The two-source bound and the sparse first-incidence theorem are valid for arbitrary finite clips under their stated hypotheses. [Lean theorems](../Goldbach/Research/PairedContinuation/TwoSourceReplay.lean) · [Witnesses](../Goldbach/Research/PairedContinuation/TwoSourceReplayWitness.lean) · [Verification receipt](Build_Audits/Goldbach_Two_Source_Replay_2026-11-21.txt)
+
+~~~bash
+python3 -B Tracking/Build_Audits/audit_goldbach_two_source_replay.py > /tmp/goldbach_two_source_replay.json
+cmp /tmp/goldbach_two_source_replay.json Tracking/Build_Audits/Goldbach_Two_Source_Replay_2026-11-21.json
+~~~

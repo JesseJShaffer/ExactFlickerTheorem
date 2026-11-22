@@ -1,0 +1,310 @@
+{
+  "two_clock_periods": {
+    "target_phases": 814,
+    "compared_rows": 180998,
+    "rails": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "four_blocked_copies": {
+      "E": 842,
+      "W": 6,
+      "q": 5,
+      "h": 7,
+      "start": 289,
+      "first_clear_copy": 4
+    }
+  },
+  "centered_replay": {
+    "first_midpoint": 2322,
+    "last_midpoint": 4631,
+    "midpoints": 2310,
+    "compared_midpoint_rows": 177870,
+    "counts": [
+      2,
+      7,
+      11,
+      17
+    ],
+    "first_shells": [
+      {
+        "W": 2,
+        "q": 3,
+        "h": 5,
+        "first_shell": 31,
+        "double_hits": 2
+      },
+      {
+        "W": 6,
+        "q": 5,
+        "h": 7,
+        "first_shell": 211,
+        "double_hits": 2
+      },
+      {
+        "W": 30,
+        "q": 7,
+        "h": 11,
+        "first_shell": 2311,
+        "double_hits": 2
+      },
+      {
+        "W": 210,
+        "q": 11,
+        "h": 13,
+        "first_shell": 30031,
+        "double_hits": 2
+      },
+      {
+        "W": 2310,
+        "q": 13,
+        "h": 17,
+        "first_shell": 510511,
+        "double_hits": 2
+      },
+      {
+        "W": 30030,
+        "q": 17,
+        "h": 19,
+        "first_shell": 9699691,
+        "double_hits": 2
+      }
+    ]
+  },
+  "small_strips": {
+    "raw_cost": 109,
+    "one_prior_cost": 3396,
+    "two_prior_cost": 3851,
+    "adaptive_cost": 3851,
+    "tested_targets": 3901,
+    "with_prime_pair": 3851,
+    "first_two_prior_miss_with_pair": null
+  },
+  "open_square_shell": 1000000,
+  "large_strips": [
+    {
+      "E": 2000002000000,
+      "rail": 4,
+      "W": 30,
+      "residue": 11,
+      "copies": 64,
+      "start": 1000000998101,
+      "sqrt_tail": 1000000,
+      "raw_cost": 239,
+      "one_prior_cost": 80,
+      "two_prior_cost": 64,
+      "adaptive_cost": 63,
+      "actual_pairs": 1,
+      "first_pair": [
+        1000000998761,
+        1000001001239
+      ]
+    },
+    {
+      "E": 2000002000002,
+      "rail": 6,
+      "W": 30,
+      "residue": 1,
+      "copies": 64,
+      "start": 1000000998091,
+      "sqrt_tail": 1000000,
+      "raw_cost": 220,
+      "one_prior_cost": 75,
+      "two_prior_cost": 59,
+      "adaptive_cost": 59,
+      "actual_pairs": 5,
+      "first_pair": [
+        1000000998571,
+        1000001001431
+      ]
+    },
+    {
+      "E": 2000002000004,
+      "rail": 8,
+      "W": 30,
+      "residue": 1,
+      "copies": 64,
+      "start": 1000000998091,
+      "sqrt_tail": 1000000,
+      "raw_cost": 229,
+      "one_prior_cost": 80,
+      "two_prior_cost": 68,
+      "adaptive_cost": 64,
+      "actual_pairs": 0,
+      "first_pair": null
+    },
+    {
+      "E": 2000002000006,
+      "rail": 10,
+      "W": 30,
+      "residue": 17,
+      "copies": 64,
+      "start": 1000000998107,
+      "sqrt_tail": 1000000,
+      "raw_cost": 232,
+      "one_prior_cost": 80,
+      "two_prior_cost": 66,
+      "adaptive_cost": 63,
+      "actual_pairs": 1,
+      "first_pair": [
+        1000000998527,
+        1000001001479
+      ]
+    },
+    {
+      "E": 2000002000008,
+      "rail": 0,
+      "W": 30,
+      "residue": 1,
+      "copies": 64,
+      "start": 1000000998091,
+      "sqrt_tail": 1000000,
+      "raw_cost": 221,
+      "one_prior_cost": 80,
+      "two_prior_cost": 66,
+      "adaptive_cost": 64,
+      "actual_pairs": 0,
+      "first_pair": null
+    },
+    {
+      "E": 2000002000010,
+      "rail": 2,
+      "W": 30,
+      "residue": 1,
+      "copies": 64,
+      "start": 1000000998091,
+      "sqrt_tail": 1000000,
+      "raw_cost": 226,
+      "one_prior_cost": 77,
+      "two_prior_cost": 64,
+      "adaptive_cost": 62,
+      "actual_pairs": 2,
+      "first_pair": [
+        1000000999441,
+        1000001000569
+      ]
+    }
+  ],
+  "large_all_phases": [
+    {
+      "E": 2000002000000,
+      "starting_address": 1000000998081,
+      "last_address": 1000001000000,
+      "base_residues": [
+        11,
+        17,
+        23,
+        29
+      ],
+      "floors": {
+        "raw_cost": 0,
+        "one_prior_cost": 0,
+        "two_prior_cost": 0,
+        "adaptive_cost": 4
+      },
+      "actual_pairs": 4,
+      "best_two_prior_residue": 11
+    },
+    {
+      "E": 2000002000002,
+      "starting_address": 1000000998082,
+      "last_address": 1000001000001,
+      "base_residues": [
+        1,
+        11,
+        13,
+        19,
+        23,
+        29
+      ],
+      "floors": {
+        "raw_cost": 0,
+        "one_prior_cost": 0,
+        "two_prior_cost": 12,
+        "adaptive_cost": 19
+      },
+      "actual_pairs": 19,
+      "best_two_prior_residue": 1
+    },
+    {
+      "E": 2000002000004,
+      "starting_address": 1000000998083,
+      "last_address": 1000001000002,
+      "base_residues": [
+        1,
+        7,
+        13
+      ],
+      "floors": {
+        "raw_cost": 0,
+        "one_prior_cost": 0,
+        "two_prior_cost": 0,
+        "adaptive_cost": 2
+      },
+      "actual_pairs": 2,
+      "best_two_prior_residue": 13
+    },
+    {
+      "E": 2000002000006,
+      "starting_address": 1000000998084,
+      "last_address": 1000001000003,
+      "base_residues": [
+        17,
+        23,
+        29
+      ],
+      "floors": {
+        "raw_cost": 0,
+        "one_prior_cost": 0,
+        "two_prior_cost": 1,
+        "adaptive_cost": 3
+      },
+      "actual_pairs": 3,
+      "best_two_prior_residue": 23
+    },
+    {
+      "E": 2000002000008,
+      "starting_address": 1000000998085,
+      "last_address": 1000001000004,
+      "base_residues": [
+        1,
+        7,
+        11,
+        17,
+        19,
+        29
+      ],
+      "floors": {
+        "raw_cost": 0,
+        "one_prior_cost": 0,
+        "two_prior_cost": 2,
+        "adaptive_cost": 6
+      },
+      "actual_pairs": 6,
+      "best_two_prior_residue": 19
+    },
+    {
+      "E": 2000002000010,
+      "starting_address": 1000000998086,
+      "last_address": 1000001000005,
+      "base_residues": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "floors": {
+        "raw_cost": 0,
+        "one_prior_cost": 0,
+        "two_prior_cost": 1,
+        "adaptive_cost": 6
+      },
+      "actual_pairs": 6,
+      "best_two_prior_residue": 13
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import Goldbach.Research.PairedContinuation.LegendreBisectionOverlap
+import Goldbach.Research.ForwardBitmapStepping
 
 /-! Mixed first owners on a physical fold, using two smaller prime-pair frames. -/
 
@@ -75,7 +75,7 @@ theorem mixed_credit_from_frames {A m n u v M : Nat} (hA : 0 < A)
     let x := (m-u)*(n+v)
     let y := (m+u)*(n-v)
     x+y = 2*M /\ x.minFac = m-u /\ y.minFac = m+u /\
-      Membership.mem (ShellFactorGeometry.pairedLoss M C) (min x y) := by
+      Membership.mem (C.filter (fun a => Ne a M /\ Not a.Prime /\ Not (2*M-a).Prime)) (min x y) := by
   have subM := Nat.sub_add_cancel hu
   have subN := Nat.sub_add_cancel hv
   have f := (mem_frameWinners hA).mp first
@@ -94,11 +94,10 @@ theorem mixed_credit_from_frames {A m n u v M : Nat} (hA : 0 < A)
   have npX : Not (Nat.Prime x) := Nat.not_prime_mul f.2.1.ne_one g.2.2.ne_one
   have npY : Not (Nat.Prime y) := Nat.not_prime_mul f.2.2.ne_one g.2.1.ne_one
   refine And.intro sum (And.intro lowX (And.intro lowY ?_))
-  change Membership.mem (ShellFactorGeometry.pairedLoss M C) (min x y)
+  change Membership.mem (C.filter (fun a => Ne a M /\ Not a.Prime /\ Not (2*M-a).Prime)) (min x y)
   change Ne x y at off
   change Membership.mem C (min x y) at row
-  simp only [ShellFactorGeometry.pairedLoss, lowerCharges, upperCharges, Finset.mem_erase,
-    Finset.mem_inter, Finset.mem_filter, row, true_and]
+  simp only [Finset.mem_filter, row, true_and]
   rcases le_total x y with lo | hi
   . rw [min_eq_left lo, Nat.sub_eq_of_eq_add (show 2*M = y+x by linarith)]
     exact And.intro (by intro h; exact off (by linarith)) (And.intro npX npY)

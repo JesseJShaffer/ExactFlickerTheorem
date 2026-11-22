@@ -20,36 +20,42 @@
       "midpoint": 0,
       "pairs": 43551,
       "rows": 751000,
+      "same_owner_off_diagonal": 515039,
       "targets": 500
     },
     "2": {
       "midpoint": 207,
       "pairs": 21353,
       "rows": 748500,
+      "same_owner_off_diagonal": 381417,
       "targets": 499
     },
     "4": {
       "midpoint": 1,
       "pairs": 22653,
       "rows": 749000,
+      "same_owner_off_diagonal": 381420,
       "targets": 500
     },
     "6": {
       "midpoint": 1,
       "pairs": 43415,
       "rows": 749500,
+      "same_owner_off_diagonal": 513813,
       "targets": 500
     },
     "8": {
       "midpoint": 0,
       "pairs": 21183,
       "rows": 750000,
+      "same_owner_off_diagonal": 381980,
       "targets": 500
     },
     "10": {
       "midpoint": 221,
       "pairs": 22786,
       "rows": 750500,
+      "same_owner_off_diagonal": 382243,
       "targets": 500
     }
   },

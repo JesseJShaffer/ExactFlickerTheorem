@@ -231,4 +231,36 @@ theorem reflected_prime_square_gap {primes : List Nat} {p q E : Nat}
     . by_contra! h
       exact (not_le_of_gt left) (Nat.sub_le_sub_left (Nat.mul_le_mul h h) E)
 
+/-- Once d owns the lower arm, only the target phase, the seed exception and
+    strictly earlier sources are needed to place the same owner on the other arm. -/
+theorem reflected_same_owner_iff {E x : Int} {d : Nat} (hd : Nat.Prime d)
+    (first : classifySignedPvenExactExec d x = .ownedPvenTailHit) :
+    let y := signedOMCComplement E x
+    classifySignedPvenExactExec d y = .ownedPvenTailHit <->
+      Dvd.dvd (d : Int) E /\ d < y.natAbs /\
+        (forall p, Nat.Prime p -> p < d -> Not (Dvd.dvd p y.natAbs)) := by
+  let y := signedOMCComplement E x
+  have lower := (classifySignedPvenExactExec_eq_owned_iff hd x).mp first
+  have divides : Dvd.dvd (d : Int) x := Int.ofNat_dvd_left.mpr
+    (by rw [<- lower.2]; exact Nat.minFac_dvd _)
+  have sync := signed_omc_sync_iff_dvd_target E x d divides
+  change classifySignedPvenExactExec d y = .ownedPvenTailHit <-> _
+  rw [classifySignedPvenExactExec_eq_owned_iff hd y]
+  constructor
+  . intro upper
+    have strike : Dvd.dvd d y.natAbs := by rw [<- upper.2]; exact Nat.minFac_dvd _
+    refine And.intro (sync.mp (Int.ofNat_dvd_left.mpr strike)) (And.intro upper.1 ?_)
+    intro p hp early hit
+    have firstAt := Nat.minFac_le_of_dvd hp.two_le hit
+    change y.natAbs.minFac <= p at firstAt
+    rw [upper.2] at firstAt
+    exact early.not_ge firstAt
+  . intro h
+    have proper : d < y.natAbs := h.2.1
+    have strike : Dvd.dvd d y.natAbs := Int.ofNat_dvd_left.mp (sync.mpr h.1)
+    refine And.intro proper (le_antisymm (Nat.minFac_le_of_dvd hd.two_le strike) ?_)
+    by_contra! earlier
+    have prime := Nat.minFac_prime (show Ne y.natAbs 1 by linarith [hd.two_le])
+    exact h.2.2 _ prime earlier (Nat.minFac_dvd _)
+
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold

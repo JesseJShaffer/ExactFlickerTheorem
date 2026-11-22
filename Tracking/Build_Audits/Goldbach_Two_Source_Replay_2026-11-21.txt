@@ -1,0 +1,119 @@
+Goldbach two-source replay verification
+21 November 2026, Phoenix. Native Omega v4 worktree checkpoint fad19a9.
+
+Lean 4.36.0 compiled three opt-in modules from the working sources with warnings
+as errors. The build used the isolated project object tree and pinned Mathlib
+packages. leanchecker replayed all three final modules. All 23 public theorems
+use only the standard axioms listed below. All three new Lean files are pure ASCII.
+The source scan found zero sorry, admit, axiom, decide, native_decide or omega
+tactic tokens in the new files.
+
+The separate Python audit produced byte-identical JSON in two runs. It checked
+180,998 paired rows across 814 full target phases, 3,901 small strips and all
+admissible phases of six 1,920-address windows in square shell 1,000,000.
+It also checked the explicit shield on 2,310 consecutive midpoints (177,870
+rows) and the first fitting square shell at each of the six prefix profiles.
+The large-strip comparisons and their costs are finite computations. The five
+displayed pairs at 2,000,002,000,002 have independent Lean Lucas proofs.
+
+Reproduction from ExactFlickerTheorem with the pinned Lake environment
+  lake build +Goldbach.Research.PairedContinuation.TwoSourceReplayWitness +Goldbach.Research.PairedContinuation.PrimorialShieldReplay
+  lake env leanchecker -v Goldbach.Research.PairedContinuation.TwoSourceReplay
+  lake env leanchecker -v Goldbach.Research.PairedContinuation.TwoSourceReplayWitness
+  lake env leanchecker -v Goldbach.Research.PairedContinuation.PrimorialShieldReplay
+  python3 -B Tracking/Build_Audits/audit_goldbach_two_source_replay.py > /tmp/goldbach_two_source_replay.json
+  cmp /tmp/goldbach_two_source_replay.json Tracking/Build_Audits/Goldbach_Two_Source_Replay_2026-11-21.json
+
+Final targeted build and kernel replay
+build Goldbach.Research.PairedContinuation.TwoSourceReplay
+build Goldbach.Research.PairedContinuation.TwoSourceReplayWitness
+build Goldbach.Research.PairedContinuation.PrimorialShieldReplay
+kernel Goldbach.Research.PairedContinuation.TwoSourceReplay
+replaying Goldbach.Research.PairedContinuation.TwoSourceReplay
+kernel Goldbach.Research.PairedContinuation.TwoSourceReplayWitness
+replaying Goldbach.Research.PairedContinuation.TwoSourceReplayWitness
+kernel Goldbach.Research.PairedContinuation.PrimorialShieldReplay
+replaying Goldbach.Research.PairedContinuation.PrimorialShieldReplay
+
+Read-only canonical audit
+ExactFlickerTheorem Audit v1.14.0: passed=True | modules=148 (backbone=128, twin=5, rh_discrete=1, rh_complex_quarantined=8, legendre_discrete=6) | stubs=0 | active_lean=148 | specsheets=148/148 | namespaces=True | DAG_acyclic=True | RC_quarantine=True (mathlib_files=1704)
+The canonical audit reported its existing 1,167-line Stage 10 source warning.
+
+SHA-256
+6d12cd5c52c7b1d9132f5af1dc3be7c6f6c9e7e74d5e3f41918353596ce9fa0e  Goldbach/Research/PairedContinuation/TwoSourceReplay.lean
+a01626b98eb6544297a87aa3f8d6c5a1a9e59d5c1dbf12fb948a4b4304e314d3  Goldbach/Research/PairedContinuation/TwoSourceReplayWitness.lean
+001e139f072403c156fc5126893c6dc81c013a285307dfe30d7e13e17e6a1193  Goldbach/Research/PairedContinuation/PrimorialShieldReplay.lean
+09d06469563f16bdc9ac7f181254b49f47ecb0446ab239fb385d75619ee0e875  Tracking/Build_Audits/audit_goldbach_two_source_replay.py
+91f7ca0ac7ba847a66e9bd1ad5a9fcd83d3de5a89c3764043a4af709d96543f8  Tracking/Build_Audits/Goldbach_Two_Source_Replay_2026-11-21.json
+
+Final Lean axiom output
+
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.phase_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.mem_phases_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.earlier_credit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.first_incidence_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.short_strikes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.exact_short_prior_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.short_replay_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.five_replays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.frame_winner_of_clear_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.frame_winner_of_earlier_credit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.all_phase_pair_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.full_double_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.double_count_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.placed_double_credit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.signed_owner_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.full_owned_double_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.successive_primorial_owners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.four_copy_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.five_pairs_in_million_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.shield_radius_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.every_midpoint_shield_replay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.every_fitting_square_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoSourceReplay.shell_after_2310_double_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
