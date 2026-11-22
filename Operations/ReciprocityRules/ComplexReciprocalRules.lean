@@ -256,6 +256,133 @@ theorem kRootTowerGridLift_maps_to_evenRoot_line {k t_wave r_slot : ℕ}
     rw [hz_def]
     field_simp [hk_ne, ht_ne]
 
+-- ============================================================================
+-- `!0`-ANCHORED COMPLEX CIRCLE SWITCH & SIGNED HILBERT-90 GRID SWITCH (G7c)
+-- ============================================================================
+
+/-- `!0`-Totalized Negative-Square Circle Inversion `J_R(z) = -R^2 / z`:
+    - At `z = 0` (`!0` origin), evaluates cleanly to `0` (`div_zero`), acting as a global involution.
+    - Switches positive interior LPF factors `+d` (`0 < d ≤ R`) ↔ negative exterior GPF cofactors `-R^2 / d`.
+    - Fixes the imaginary Negative-Square Absorber poles `z = ± i * R` (`z^2 = -R^2`). -/
+noncomputable def bangZeroCircleSwitch (R : ℝ) (z : ℂ) : ℂ :=
+  -((R : ℂ) ^ 2) / z
+
+/-- Exact `!0` origin lock `J_R(0) = 0`. -/
+theorem bangZeroCircleSwitch_zero (R : ℝ) :
+    bangZeroCircleSwitch R 0 = 0 := by
+  unfold bangZeroCircleSwitch
+  exact div_zero _
+
+/-- **Exact Global Involution Theorem (valid everywhere on `ℂ`, including `z = 0` at `!0`!):** -/
+theorem bangZeroCircleSwitch_involutive {R : ℝ} (hR : R ≠ 0) (z : ℂ) :
+    bangZeroCircleSwitch R (bangZeroCircleSwitch R z) = z := by
+  unfold bangZeroCircleSwitch
+  by_cases hz : z = 0
+  · subst hz
+    simp
+  · have hR1 : (R : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hR
+    field_simp [hz, hR1]
+
+/-- **Factor-Pair Positive ↔ Negative Ray Switch across Circle `|z| = √N`:**
+    For `N = d * q` (`d, q > 0`), `bangZeroCircleSwitch (√N)` maps `+d ↦ -q` and `-q ↦ +d`. -/
+theorem bangZeroCircleSwitch_swaps_lpf_and_neg_gpf {d q : ℕ} (hd : 0 < d) (hq : 0 < q) :
+    let R := Real.sqrt ((d * q : ℕ) : ℝ)
+    bangZeroCircleSwitch R (d : ℂ) = -((q : ℕ) : ℂ) ∧
+    bangZeroCircleSwitch R (-((q : ℕ) : ℂ)) = (d : ℂ) := by
+  dsimp only
+  set R := Real.sqrt ((d * q : ℕ) : ℝ)
+  unfold bangZeroCircleSwitch
+  have hd_c : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hd)
+  have hq_c : ((q : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hq)
+  have hR_sq : ((R : ℂ) ^ 2) = (d : ℂ) * (q : ℂ) := by
+    have h_nn : (0 : ℝ) ≤ ((d * q : ℕ) : ℝ) := Nat.cast_nonneg _
+    have h_re : R ^ 2 = ((d * q : ℕ) : ℝ) := Real.sq_sqrt h_nn
+    have h_c : ((R ^ 2 : ℝ) : ℂ) = (((d * q : ℕ) : ℝ) : ℂ) := congrArg Complex.ofReal h_re
+    simpa [Complex.ofReal_pow, Nat.cast_mul] using h_c
+  rw [hR_sq]
+  constructor
+  · field_simp [hd_c]
+  · field_simp [hq_c]
+
+/-- **Fixed-Point Theorem:** Non-zero fixed points of `bangZeroCircleSwitch R` are exclusively
+    the Negative-Square Absorber poles `z^2 = -R^2` (`z = ± i * R` on the circle `|z| = |R|`). -/
+theorem bangZeroCircleSwitch_fixed_iff_neg_sq_absorber {R : ℝ} {z : ℂ} (hz : z ≠ 0) :
+    bangZeroCircleSwitch R z = z ↔ z ^ 2 = -((R : ℂ) ^ 2) := by
+  unfold bangZeroCircleSwitch
+  constructor
+  · intro h
+    have hmul := congrArg (fun w => w * z) h
+    rw [div_mul_cancel₀ _ hz] at hmul
+    linear_combination -hmul
+  · intro h
+    rw [div_eq_iff hz]
+    linear_combination -h
+
+/-- **Unit-Circle Action (`R = 1`):** `J_1` swaps `+1 ↔ -1` and fixes the imaginary absorber poles `±i`. -/
+theorem bangZeroCircleSwitch_unit_poles :
+    bangZeroCircleSwitch 1 1 = -1 ∧
+    bangZeroCircleSwitch 1 (-1) = 1 ∧
+    bangZeroCircleSwitch 1 Complex.I = Complex.I ∧
+    bangZeroCircleSwitch 1 (-Complex.I) = -Complex.I := by
+  unfold bangZeroCircleSwitch
+  refine ⟨by norm_num, by norm_num, ?_, ?_⟩
+  · rw [div_eq_iff Complex.I_ne_zero, Complex.I_mul_I]; norm_num
+  · rw [div_eq_iff (neg_ne_zero.mpr Complex.I_ne_zero)]; simp [Complex.I_mul_I]
+
+/-- **Signed 4-Quadrant Hilbert-90 Grid Circle Switch (`(t, r) ∈ ℤ × ℤ`):**
+    Extends `#085`'s `hilbert90GridUnit` across all 4 quadrants using `#015`'s `signedComplexGridEmbed`:
+    - Maps `!0` origin `(0, 0) ↦ 0` (`!0` absorber).
+    - Maps real wave axis `(t, 0)` (`t ≠ 0`) to `+1` and `!0` slot axis `(0, r)` (`r ≠ 0`) to `-1`.
+    - Flips `(t, -r)` via unit-circle reciprocal inversion `h₉₀(t, -r) = (h₉₀(t, r))⁻¹`. -/
+noncomputable def signedHilbert90GridSwitch (t r : ℤ) : ℂ :=
+  starRingEnd ℂ (signedComplexGridEmbed t r) / signedComplexGridEmbed t r
+
+theorem signedHilbert90GridSwitch_compat_nat (t r : ℕ) :
+    signedHilbert90GridSwitch (t : ℤ) (r : ℤ) = hilbert90GridUnit t r := by
+  unfold signedHilbert90GridSwitch hilbert90GridUnit
+  rw [signedComplexGridEmbed_coe_nat]
+
+theorem signedHilbert90GridSwitch_bangZero_axes_and_inv (t r : ℤ) :
+    signedHilbert90GridSwitch 0 0 = 0 ∧
+    (t ≠ 0 → signedHilbert90GridSwitch t 0 = 1) ∧
+    (r ≠ 0 → signedHilbert90GridSwitch 0 r = -1) ∧
+    ((t ≠ 0 ∨ r ≠ 0) → Complex.normSq (signedHilbert90GridSwitch t r) = 1) ∧
+    signedHilbert90GridSwitch t (-r) = starRingEnd ℂ (signedHilbert90GridSwitch t r) ∧
+    signedHilbert90GridSwitch t (-r) = (signedHilbert90GridSwitch t r)⁻¹ := by
+  have hconj_neg : signedComplexGridEmbed t (-r) = starRingEnd ℂ (signedComplexGridEmbed t r) := by
+    unfold signedComplexGridEmbed
+    simp [Complex.conj_I]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold signedHilbert90GridSwitch signedComplexGridEmbed; simp
+  · intro ht
+    unfold signedHilbert90GridSwitch signedComplexGridEmbed
+    have htC : (t : ℂ) ≠ 0 := Int.cast_ne_zero.mpr ht
+    simp [htC]
+  · intro hr
+    unfold signedHilbert90GridSwitch signedComplexGridEmbed
+    have hrC : (r : ℂ) ≠ 0 := Int.cast_ne_zero.mpr hr
+    have hIr : Complex.I * (r : ℂ) ≠ 0 := mul_ne_zero Complex.I_ne_zero hrC
+    simp only [Int.cast_zero, zero_add, map_mul, Complex.conj_I, map_intCast]
+    rw [div_eq_iff hIr]; ring
+  · intro hne
+    have hns : Complex.normSq (signedComplexGridEmbed t r) = (t : ℝ) ^ 2 + (r : ℝ) ^ 2 := by
+      have h := signedComplexGridEmbed_re_im t r
+      rw [Complex.normSq_apply, h.1, h.2]; ring
+    have hns_pos : 0 < Complex.normSq (signedComplexGridEmbed t r) := by
+      rw [hns]
+      rcases hne with ht | hr
+      · have htR : (t : ℝ) ≠ 0 := Int.cast_ne_zero.mpr ht
+        nlinarith [sq_pos_of_ne_zero htR, sq_nonneg (r : ℝ)]
+      · have hrR : (r : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hr
+        nlinarith [sq_pos_of_ne_zero hrR, sq_nonneg (t : ℝ)]
+    unfold signedHilbert90GridSwitch
+    rw [map_div₀, Complex.normSq_conj, div_self hns_pos.ne']
+  · unfold signedHilbert90GridSwitch
+    rw [hconj_neg, map_div₀, RingHomCompTriple.comp_apply]
+  · unfold signedHilbert90GridSwitch
+    rw [hconj_neg, inv_div]
+    simp
+
 end
 
 #print axioms conj_complexGridEmbed_normSq
@@ -267,5 +394,12 @@ end
 #print axioms mobiusUnitInversion_criticalStrip_crescent
 #print axioms hilbert90GridUnit_normSq_and_secant_re_im
 #print axioms kRootTowerGridLift_maps_to_evenRoot_line
+#print axioms bangZeroCircleSwitch_zero
+#print axioms bangZeroCircleSwitch_involutive
+#print axioms bangZeroCircleSwitch_swaps_lpf_and_neg_gpf
+#print axioms bangZeroCircleSwitch_fixed_iff_neg_sq_absorber
+#print axioms bangZeroCircleSwitch_unit_poles
+#print axioms signedHilbert90GridSwitch_compat_nat
+#print axioms signedHilbert90GridSwitch_bangZero_axes_and_inv
 
 end ExactFlickerTheorem.Operations.ReciprocityRules.ComplexReciprocalRules

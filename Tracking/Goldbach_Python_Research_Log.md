@@ -456,3 +456,36 @@ To reproduce the B116 ledgers from the ExactFlickerTheorem root, pass an existin
 ```bash
 ~/VirtualFiles/venv/bin/python -B Tracking/Build_Audits/audit_goldbach_historical_placements.py ../PartialResearchData/MathReview/MR-PR-91_B116_Independent_Replay_2026-10-24_v1.zip /tmp
 ```
+
+## Cayley census and adaptive primorial windows
+
+**21 November 2026.** Enumerated all 2,735,097 unordered physical pairs at 605 distinct targets. The sample combines every even from 4 through 840, the six tracks \(E=420k+d\) for \(1\le k\le32\), \(d\in\{0,66,148,214,296,362\}\), and the historical \(E=3{,}933{,}720\). The folded count used 766,014 primitive off-diagonal rows. At each target the sum of prime endpoint counts and distinct double-composite credits reproduced the direct prime-pair count. The 209-row export for 420 includes the even, imprimitive and diagonal rows. At both endpoints the native FTDM receiver reproduced the ten exported address, divisor, cofactor, exact species, pseudospecies and prime-subfamily fields, totalling 4,180 field comparisons. [Target census](Build_Audits/Goldbach_Cayley_Shield_Summary_2026-11-21.csv) · [All rows at 420](Build_Audits/Goldbach_Cayley_Shield_420_Pairs_2026-11-21.csv)
+
+For a partial lower bound, placed each different proper prime-owner pair through 19 on the actual clipped CRT rows. The mixed run added products \(tq\) on either arm, with \(q=\operatorname{GPF}(tq)\) prime, \(2\le t\le121\), and a proper owner through 19 on the opposite arm. The set of physical addresses removes duplicate witnesses. Independent least/greatest factor tables checked the placed union row by row. These cutoffs were chosen for testing. Across the 192 six-track targets the smaller prefix certified 62, and the mixed bank certified all 192. [Placement implementation](Build_Audits/audit_goldbach_cayley_shield_census.py)
+
+| Target rail modulo 12 | 0 | 2 | 4 | 6 | 8 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Targets on the sampled track | 32 | 32 | 32 | 32 | 32 | 32 |
+| Two proper owners through 19 suffice | 32 | 3 | 5 | 14 | 4 | 4 |
+| With the GPF/cofactor placements | 32 | 32 | 32 | 32 | 32 | 32 |
+| Largest least sufficient LPF prefix in that sample | 0 | 67 | 61 | 41 | 61 | 67 |
+
+At 420 the 47 primitive rows split into 30 double-prime, 12 prime/composite, four composite/prime and one double-composite. The last is \(121+299=11^2+13\cdot23\) at \(r=89\) in Cayley sector two. On \(E=3{,}933{,}720\) the full count is 41,855 pairs from 447,551 primitive rows, 278,827 prime endpoints and 210,579 doubly composite rows. At the low fixed cutoffs the mixed bank placed 63,395 such rows, too few for this certificate. Two independent CRT runs with the cofactor bank disabled gave 168,576 credits at prime 509 and 169,129 at the next prime 521. The 553 new addresses change the signed lower bound from \(-148\) to \(405\). The independent LPF buckets confirm 521 is the first sufficient prefix for this particular rule. [All-pairs identity](../Goldbach/Research/PairedContinuation/CayleyShieldCensus.lean#L191) · [Exact promotion law](../Goldbach/Research/PairedContinuation/CayleyShieldPromotion.lean#L92)
+
+**One and two physical wavelengths.** At each target chose the largest primorial \(W\le M=E/2\). A window of \(c\) waves includes \(0\le r<cW\). Clip the lower endpoint at 1 for the raw count and at 2 for a prime pair. The complete-wave calculation includes every prefix phase, adds the actual partial edge, restores prime seeds, and charges the next prime and the later owners separately. In 613 target comparisons per width, every raw count matched the Gate 1 product on its complete waves and direct primality matched the final count. At 420 one wave gives 48 raw phase rows, 47 legal proper-head rows and 30 pairs. At 840 each full wave still gives 48 raw rows. The centered wave has 23 pairs and the two waves together have 51. At 3,933,720 the centered 510,510-wide wave has 71,280 raw rows and 10,335 pairs. The two-wave window has 20,788 pairs. [Detailed window ledger](Build_Audits/Goldbach_Cayley_Shield_Wave_Windows_2026-11-21.csv)
+
+The separate nearest-radius sweep tested **every one of the 510,510 evens from 4 through 1,021,022**. One wave missed exactly 44, 50, 56 and 292. Their first winning radii were 9, 6, 9 and 33, respectively. Two waves reached a pair on every tested target, including the 477,908 for which at least one legal lower endpoint was outside that window. The largest first winning radius across the sweep was 1,281 at \(E=742{,}856\). An independent Eratosthenes sieve searched descending lower primes at each midpoint and reproduced the two miss lists and all stage maxima with their target addresses. This run measures localization inside the established binary prefix. [Results by primorial stage](Build_Audits/Goldbach_Cayley_Shield_Adaptive_Range_2026-11-21.csv) · [Pointwise two-wave criterion](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L179)
+
+On the historical range \(1\le k\le31{,}602\), a fixed 210-radius window missed 315 targets and a fixed 420-radius window missed three. The first misses were \(E=506{,}100\) and \(E=9{,}353{,}820\), with first winning radii 223 and 449. Independent integer trial division checked all smaller radii in both cases. At the second target the closest pair is 4,676,461 + 4,677,359. Both adaptive choices reached a pair at every tested multiplier. [Fixed versus fitting widths](Build_Audits/Goldbach_Cayley_Shield_420_Widths_2026-11-21.csv) · [Unbounded fixed-width obstruction](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L198)
+
+Run from the ExactFlickerTheorem directory. Each command writes its CSV to standard output.
+
+```bash
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --rows 420
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --wave-windows
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --window-range 1021022
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --track-420 31602
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --owner-limit 509 --cofactor-limit 0 3933720
+python3 -B Tracking/Build_Audits/audit_goldbach_cayley_shield_census.py --owner-limit 521 --cofactor-limit 0 3933720
+```

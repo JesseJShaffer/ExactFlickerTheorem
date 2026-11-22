@@ -1,5 +1,6 @@
 module
 
+public import Topologies.Domains.SignedIntegerDomains
 public import Topologies.ModularSignatures
 public import ExactSpecies.ExactSpecies_canonicalDefinitions
 public import FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse
@@ -12,6 +13,7 @@ namespace ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau
 @[expose] public section
 
 open Topologies.Domains.NaturalNumbers
+open Topologies.Domains.SignedIntegerDomains
 open Topologies.Domains.ExactExponentDomains_PrimeEx
 open ExactSpecies.PrimeEX.PrimeExDefinitions
 open ExactSpecies.PrimeEX.DehydratingPrimeEx
@@ -55,76 +57,20 @@ def classifySquareTier (n : ℕ) : Option FiveiBERSquareTiers :=
   | .SQ_SQ => some .Tier4_SQ_MixedEvenCore
   | _ => none
 
-/-! ## 2. Pillar D & E — `SignedRootSquareFiber` & Native Gaussian Integers `GaussInt` (`0` `ℝ`/`ℂ`) -/
+/-! ## 2. Pillar D & E — Re-Exported `SignedRootSquareFiber` & `GaussInt` (`Topologies.Domains.SignedIntegerDomains`, `0` `ℝ`/`ℂ`) -/
 
-/-- **Pillar D (`SignedRootSquareFiber`):** 4-state signed square-root lifting `{±q} × {±q}` of `q^2`. -/
-structure SignedRootSquareFiber where
-  rootMag : ℕ
-  q1Sign : ℤ
-  q2Sign : ℤ
-  hq1 : q1Sign = 1 ∨ q1Sign = -1
-  hq2 : q2Sign = 1 ∨ q2Sign = -1
-  deriving DecidableEq, Repr
+/-- Re-exported from `Topologies.Domains.SignedIntegerDomains` (zero signature breakage). -/
+abbrev SignedRootSquareFiber := Topologies.Domains.SignedIntegerDomains.SignedRootSquareFiber
+abbrev signedFiberProduct := Topologies.Domains.SignedIntegerDomains.signedFiberProduct
+abbrev canonicalFourStateRootFibers := Topologies.Domains.SignedIntegerDomains.canonicalFourStateRootFibers
 
-def signedFiberProduct (f : SignedRootSquareFiber) : ℤ :=
-  (f.q1Sign * (f.rootMag : ℤ)) * (f.q2Sign * (f.rootMag : ℤ))
-
-def canonicalFourStateRootFibers (q : ℕ) : List SignedRootSquareFiber :=
-  [ { rootMag := q, q1Sign :=  1, q2Sign :=  1, hq1 := Or.inl rfl, hq2 := Or.inl rfl },
-    { rootMag := q, q1Sign :=  1, q2Sign := -1, hq1 := Or.inl rfl, hq2 := Or.inr rfl },
-    { rootMag := q, q1Sign := -1, q2Sign :=  1, hq1 := Or.inr rfl, hq2 := Or.inl rfl },
-    { rootMag := q, q1Sign := -1, q2Sign := -1, hq1 := Or.inr rfl, hq2 := Or.inr rfl } ]
-
-/-- **Pillar E (Native Gaussian Integers `ℤ[i]` — Strictly Discrete, `0` `ℝ`/`ℂ` Imports):** -/
-@[ext]
-structure GaussInt where
-  re : ℤ
-  im : ℤ
-  deriving DecidableEq, Repr
-
-def gaussZero : GaussInt := ⟨0, 0⟩
-def gaussOne  : GaussInt := ⟨1, 0⟩
-def gaussI    : GaussInt := ⟨0, 1⟩
-def gaussConj (z : GaussInt) : GaussInt := ⟨z.re, -z.im⟩
-def gaussNormSq (z : GaussInt) : ℤ := z.re * z.re + z.im * z.im
-
-instance : Zero GaussInt := ⟨gaussZero⟩
-instance : One GaussInt := ⟨gaussOne⟩
-instance : Add GaussInt := ⟨fun a b => ⟨a.re + b.re, a.im + b.im⟩⟩
-instance : Neg GaussInt := ⟨fun a => ⟨-a.re, -a.im⟩⟩
-instance : Sub GaussInt := ⟨fun a b => ⟨a.re - b.re, a.im - b.im⟩⟩
-instance : Mul GaussInt := ⟨fun a b => ⟨a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩⟩
-
-@[simp] theorem gauss_zero_re : (0 : GaussInt).re = 0 := rfl
-@[simp] theorem gauss_zero_im : (0 : GaussInt).im = 0 := rfl
-@[simp] theorem gauss_one_re : (1 : GaussInt).re = 1 := rfl
-@[simp] theorem gauss_one_im : (1 : GaussInt).im = 0 := rfl
-@[simp] theorem gauss_add_re (a b : GaussInt) : (a + b).re = a.re + b.re := rfl
-@[simp] theorem gauss_add_im (a b : GaussInt) : (a + b).im = a.im + b.im := rfl
-@[simp] theorem gauss_neg_re (a : GaussInt) : (-a).re = -a.re := rfl
-@[simp] theorem gauss_neg_im (a : GaussInt) : (-a).im = -a.im := rfl
-@[simp] theorem gauss_sub_re (a b : GaussInt) : (a - b).re = a.re - b.re := rfl
-@[simp] theorem gauss_sub_im (a b : GaussInt) : (a - b).im = a.im - b.im := rfl
-@[simp] theorem gauss_mul_re (a b : GaussInt) : (a * b).re = a.re * b.re - a.im * b.im := rfl
-@[simp] theorem gauss_mul_im (a b : GaussInt) : (a * b).im = a.re * b.im + a.im * b.re := rfl
-
-instance : CommRing GaussInt where
-  nsmul := nsmulRec
-  zsmul := zsmulRec
-  add_assoc a b c := by ext <;> simp <;> ring
-  zero_add a := by ext <;> simp
-  add_zero a := by ext <;> simp
-  add_comm a b := by ext <;> simp <;> ring
-  neg_add_cancel a := by ext <;> simp
-  sub_eq_add_neg a b := by ext <;> simp <;> ring
-  mul_assoc a b c := by ext <;> simp <;> ring
-  one_mul a := by ext <;> simp
-  mul_one a := by ext <;> simp
-  left_distrib a b c := by ext <;> simp <;> ring
-  right_distrib a b c := by ext <;> simp <;> ring
-  zero_mul a := by ext <;> simp
-  mul_zero a := by ext <;> simp
-  mul_comm a b := by ext <;> simp <;> ring
+/-- Re-exported native Gaussian Integers `ℤ[i]` (`0` `ℝ`/`ℂ` imports; `CommRing` inherited cleanly). -/
+abbrev GaussInt := Topologies.Domains.SignedIntegerDomains.GaussInt
+abbrev gaussZero := Topologies.Domains.SignedIntegerDomains.gaussZero
+abbrev gaussOne := Topologies.Domains.SignedIntegerDomains.gaussOne
+abbrev gaussI := Topologies.Domains.SignedIntegerDomains.gaussI
+abbrev gaussConj := Topologies.Domains.SignedIntegerDomains.gaussConj
+abbrev gaussNormSq := Topologies.Domains.SignedIntegerDomains.gaussNormSq
 
 /-- Character-to-Burau quarter-turn parameter (`+1 ↦ 1`, `-1 ↦ i`, `0 ↦ 0`). -/
 def chiBurauParam (chiVal : ℤ) : GaussInt :=
@@ -537,8 +483,9 @@ theorem canonicalFourStateRootFibers_signed_sum_zero (q : ℕ) :
     ((canonicalFourStateRootFibers q).map signedFiberProduct).sum = 0 ∧
     ((canonicalFourStateRootFibers q).map (fun f => (signedFiberProduct f) ^ 2)).sum =
       4 * ((q : ℤ) ^ 4) := by
-  unfold canonicalFourStateRootFibers signedFiberProduct
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [Topologies.Domains.SignedIntegerDomains.canonicalFourStateRootFibers,
+    Topologies.Domains.SignedIntegerDomains.signedFiberProduct,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
   constructor <;> ring
 
 /-- **Pillar E Universal 4-Beat Gaussian Burau Supercycle, Step-2 Inversion & Conjugate Reversal:** -/
@@ -554,21 +501,59 @@ theorem burau3Gauss_universal_supercycle_and_conjugate_sheet (t : GaussInt)
      c (burau3Gauss t d) = burau3Gauss (gaussConj t) (c d)) := by
   rcases d with ⟨d₁, d₂, d₃⟩
   refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
-  · ext <;> simp [burau3Gauss]
-  · refine Prod.ext (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussOne])
-      (Prod.ext (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussOne])
-        (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussOne]))
-  · refine Prod.ext (by ext <;> (simp [burau3GaussPow, burau3Gauss, gaussI]; ring))
-      (Prod.ext (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussI])
-        (by ext <;> (simp [burau3GaussPow, burau3Gauss, gaussI]; ring)))
-  · ext <;> simp [burau3GaussPow, burau3Gauss, gaussI]
-  · refine Prod.ext (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussZero])
-      (Prod.ext (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussZero])
-        (by ext <;> simp [burau3GaussPow, burau3Gauss, gaussZero]))
+  · ext <;> (simp only [burau3Gauss, gauss_add_re, gauss_add_im,
+      gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im]; ring)
+  · refine Prod.ext
+      (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+        Topologies.Domains.SignedIntegerDomains.gaussOne,
+        gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im,
+        gauss_neg_re, gauss_neg_im]; ring))
+      (Prod.ext
+        (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussOne,
+          gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im]; ring))
+        (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussOne,
+          gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im,
+          gauss_neg_re, gauss_neg_im]; ring)))
+  · refine Prod.ext
+      (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+        Topologies.Domains.SignedIntegerDomains.gaussI,
+        gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im,
+        gauss_neg_re, gauss_neg_im]; ring))
+      (Prod.ext
+        (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussI,
+          gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im]; ring))
+        (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussI,
+          gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im,
+          gauss_neg_re, gauss_neg_im]; ring)))
+  · ext <;> (simp only [burau3GaussPow, burau3Gauss,
+      Topologies.Domains.SignedIntegerDomains.gaussI,
+      gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im]; ring)
+  · refine Prod.ext
+      (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+        Topologies.Domains.SignedIntegerDomains.gaussZero,
+        gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im,
+        gauss_neg_re, gauss_neg_im]; ring))
+      (Prod.ext
+        (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussZero,
+          gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im]; ring))
+        (by ext <;> (simp only [burau3GaussPow, burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussZero,
+          gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im,
+          gauss_neg_re, gauss_neg_im]; ring)))
   · dsimp only
-    refine Prod.ext (by ext; simp [burau3Gauss, gaussConj]; simp [burau3Gauss, gaussConj]; ring)
-      (Prod.ext (by ext; simp [burau3Gauss, gaussConj]; simp [burau3Gauss, gaussConj]; ring)
-        (by ext; simp [burau3Gauss, gaussConj]; simp [burau3Gauss, gaussConj]; ring))
+    refine Prod.ext (gaussConj_add d₁ d₂)
+      (Prod.ext
+        (by ext <;> (simp only [burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussConj,
+          gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im]; ring))
+        (by ext <;> (simp only [burau3Gauss,
+          Topologies.Domains.SignedIntegerDomains.gaussConj,
+          gauss_add_re, gauss_add_im, gauss_mul_re, gauss_mul_im]; ring)))
 
 /-- Link between `#119`'s `burau3Gauss` and Stage 5 `#049`'s ring-generic `burauHead3`. -/
 theorem burau3Gauss_eq_burauHead3 (t : GaussInt) (d₁ d₂ d₃ : GaussInt) :

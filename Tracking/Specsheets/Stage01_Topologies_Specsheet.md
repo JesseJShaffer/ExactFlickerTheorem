@@ -1280,12 +1280,13 @@
 
 ## `#015` — `Topologies.ComplexExtensionTopology` `[QUARANTINED ℝ/ℂ]`
 - **Live Module:** [ComplexExtensionTopology.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/ComplexExtensionTopology.lean)
-- **Quarantine Status:** **`[QUARANTINED ℝ/ℂ]` (`quarantined_rc: true`)** — Consumed **only** by `#085` `Operations.ReciprocityRules.ComplexReciprocalRules` (`0` downstream consumers on the discrete backbone).
+- **Quarantine Status:** **`[QUARANTINED ℝ/ℂ]` (`quarantined_rc: true`)** — Consumed **only** by `#085` `Operations.ReciprocityRules.ComplexReciprocalRules`, `#120` `RiemannHypothesis.ComplexBridge.DualChannelSQABackbone`, and opt-in `RiemannHypothesis.Research.*` (`0` downstream consumers on the discrete backbone).
 - **Exact Module Header:**
   ```lean
   module
 
   public import Topologies.Domains.RealNumbers
+  public import Topologies.Domains.SignedIntegerDomains
   public import Topologies.ModularTopologies
   public import Mathlib.Basic.Complex.Basic
 
@@ -1299,9 +1300,23 @@
   ```lean
   noncomputable def complexGridEmbed (t_wave r_slot : ℕ) : ℂ :=
     (t_wave : ℂ) + Complex.I * (r_slot : ℂ)
+  noncomputable def signedComplexGridEmbed (t_wave r_slot : ℤ) : ℂ :=
+    (t_wave : ℂ) + Complex.I * (r_slot : ℂ)
+  noncomputable def gaussIntToComplex :
+      Topologies.Domains.SignedIntegerDomains.GaussInt →+* ℂ
 
   theorem complexGridEmbed_re_im (t_wave r_slot : ℕ) :
       (complexGridEmbed t_wave r_slot).re = (t_wave : ℝ) ∧
       (complexGridEmbed t_wave r_slot).im = (r_slot : ℝ)
   theorem complexGridEmbed_injective : Function.Injective2 complexGridEmbed
+  theorem signedComplexGridEmbed_coe_nat (t r : ℕ) :
+      signedComplexGridEmbed (t : ℤ) (r : ℤ) = complexGridEmbed t r
+  theorem signedComplexGridEmbed_re_im (t_wave r_slot : ℤ) :
+      (signedComplexGridEmbed t_wave r_slot).re = (t_wave : ℝ) ∧
+      (signedComplexGridEmbed t_wave r_slot).im = (r_slot : ℝ)
+  theorem signedComplexGridEmbed_injective : Function.Injective2 signedComplexGridEmbed
+  theorem gaussIntToComplex_injective : Function.Injective gaussIntToComplex
+  theorem gaussIntToComplex_conj (z : Topologies.Domains.SignedIntegerDomains.GaussInt) :
+      gaussIntToComplex (Topologies.Domains.SignedIntegerDomains.gaussConj z) =
+        starRingEnd ℂ (gaussIntToComplex z)
   ```

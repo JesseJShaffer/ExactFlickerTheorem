@@ -1,0 +1,39 @@
+{
+  "gate": "G0",
+  "passed": true,
+  "workers_used": 6,
+  "elapsed_sec": 0.675,
+  "suites": [
+    {
+      "suite": "signed_qr_and_dual_clocks",
+      "passed": true,
+      "primes_checked": 11,
+      "total_checks": 1100011
+    },
+    {
+      "suite": "wave_sum_sq_onset",
+      "passed": true,
+      "prime_pairs_verified": 10000,
+      "max_prime": 104743
+    },
+    {
+      "suite": "gauss_burau_four_cycle",
+      "passed": true,
+      "odd_primes_verified": 1228,
+      "max_odd_prime": 9973
+    },
+    {
+      "suite": "clock_to_theta_absorber",
+      "passed": true,
+      "max_reciprocal_rel_err": 1.9975574933147612e-16,
+      "max_even_series_err": 6.106226635438361e-16
+    },
+    {
+      "suite": "omc_bang0_and_circle_switch",
+      "passed": true,
+      "omc_defect_checks": 1200000,
+      "polarization_m_max": 10000,
+      "factor_pairs_verified": 2500
+    }
+  ]
+}

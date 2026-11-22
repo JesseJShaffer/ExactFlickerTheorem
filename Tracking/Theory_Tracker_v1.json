@@ -1,10 +1,10 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "date": "2026-11-21",
   "toolchain": "leanprover/lean4:v4.36.0",
   "default_targets_staged_empty": false,
-  "total_modules": 128,
-  "active_lean_modules": 128,
+  "total_modules": 136,
+  "active_lean_modules": 136,
   "opt_in_stage10_libs": [
     "RiemannHypothesisDiscrete",
     "RiemannHypothesisComplexBridge"
@@ -18,13 +18,13 @@
     "RiemannHypothesisResearch"
   ],
   "stage_counts": {
-    "Topologies": 15,
-    "PrimePulseGenerator": 5,
-    "ExactSpecies": 13,
+    "Topologies": 18,
+    "PrimePulseGenerator": 6,
+    "ExactSpecies": 14,
     "FlickerWaveform": 15,
-    "FTDM_Orthogonal_WaveModulator": 16,
+    "FTDM_Orthogonal_WaveModulator": 17,
     "LimitsAndBounds": 17,
-    "Operations": 16,
+    "Operations": 18,
     "Goldbach": 17,
     "TwinPrimes": 4,
     "RiemannHypothesis": 5,
@@ -34,7 +34,7 @@
     "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
     "LAW-2: GUARD-44 / PREF-1 No CRT-Alone \u2014 Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
     "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-    "LAW-4: Strict 4-Wall Pure-N/Z/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (121 discrete / 7 quarantined)",
+    "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (129 discrete / 7 quarantined)",
     "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module"
   ],
   "pinned_baseline_sha256": {

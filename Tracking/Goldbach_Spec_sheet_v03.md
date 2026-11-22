@@ -417,6 +417,39 @@ For the next scale, choose the donor extent and earliest unresolved owner as fun
 
 Use both the prime-to-prime step and the physical primorial copy containing the target. Preserve the wave quotient parity and the ordered donor and complement on every row. The five prime subfamilies separate 2, 3 and 5 from the four active residues. The twin role requires a separate adjacent prime, checked at distance two. In the frozen-bank test at 23#, two residual targets lie on rail 4. Each has both an ordinary prime pair and a pair of genuine lower twin members that also covers the next two evens. For a larger unverified copy, a sufficient pointwise certificate is a matching donor and partner on any admitted ordered branch after the exact future-owner union. A twin rectangle may discharge three consecutive targets together. [Ordered results and next test](Goldbach_Prime_Subspecies_Wave_Review_2026-11-21.md) · [Exact owner balance](../Goldbach/Research/PairedContinuation/WaveOwnerCount.lean#L168)
 
+## One endpoint wavelength and the 420 target stride
+
+For \(E=2M\ge4\), choose the largest prime \(z\) whose primorial \(W=z\#\) fits in \([1,M]\). One centered wavelength uses integer radii \(0\le r<W\), with lower endpoint \(a=M-r\). Two use \(0\le r<2W\). Clip at \(a=2\) for a Goldbach pair. Both choices include the diagonal. The width counts physical integers, including both parities. Any translated tile of \(W\) consecutive lower addresses has the same raw prefix count when its reflected addresses are physical. [Largest fitting cutoff and full-wave theorem](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L26)
+
+At fixed radius the target translation \(E\mapsto E+2kW\) takes \(M\mapsto M+kW\) and translates **both endpoints** by \(kW\). At \(W=7\#=210\) the target stride is 420. The six prescribed even target residues modulo 420 keep their own midpoint phases modulo 210. Along \(E=420k\) the midpoint is \(210k\). At the next prime 11, since \(210\equiv1\bmod 11\), a fixed radius \(r\) gets a raw strike exactly at \(k\equiv r\) or \(k\equiv-r\bmod11\). These two multiplier classes coincide when \(11\mid r\). Within a *fixed target*, varying the radius instead gives classes \(r\equiv\pm M\bmod11\), which coincide when \(11\mid M\). Retain the physical quotient on each arm. A shift of 210 advances an endpoint by 6 modulo 12, so its active prime subfamily must be read on the new copy. [Centered transport and incoming source](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L124) · [All-copy replay including prime seeds](../Goldbach/Research/PairedContinuation/CayleyShieldPromotion.lean#L171)
+
+For a full wave the number of rows whose two endpoints are coprime to \(W\) is
+
+\[
+A_W(E)=\prod_{p\le z,\ p\ \mathrm{prime}}
+  \begin{cases}p-1 & p\mid E,\\ p-2 & p\nmid E.\end{cases}
+\]
+
+It is positive for every even \(E\). The product counts one copy of every prefix phase. One blocked phase occurs when the two raw strikes coincide. Two distinct blocked phases occur otherwise. The Goldbach theorem transfers the existing Gate 1 phase product to the reflected physical endpoints \(a,E-a\). On \(k\) complete waves the count is \(kA_W(E)\). At a clipped edge only the actual remaining addresses contribute. [Reflected Gate 1 proof](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L53) · [Gate 1 product](../LegendreClosure/Gate1WPhaseTemplates.lean#L512)
+
+To count actual pairs on a chosen tile let \(L=\max(2,M+1-kW)\), let \(V\) be the lower addresses in \([L,M]\) that clear all **proper** head strikes on both arms, and set \(H=E-L\). Prime seeds remain eligible even on their own raw strike. Let \(D\) be the union on \(V\) of the two-arm FTDM strike sets for generated primes \(z<q\le\lfloor\sqrt H\rfloor\). The winning rows are exactly \(V\setminus D\). For two waves the precise research claim is \(|D|<|V|\) at every prescribed target. One-wave localization has counterexamples. On two waves the exhaustive test passed through 1,021,022, including 477,908 targets where that window excluded a legal lower address. The test does not supply the universal inequality. [Physical square-root theorem and two-wave criterion](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L156) · [Per-stage test](Build_Audits/Goldbach_Cayley_Shield_Adaptive_Range_2026-11-21.csv)
+
+On the 420 track the **target stride** can stay 420 for every multiplier. A **fixed search width** of 420 around the midpoint already misses at \(k=22{,}271\), where the first winning radius is 449. More generally, for any fixed radius bound and any multiplier threshold, Lean exhibits a later target on the track whose every winner lies outside that bound. The adaptive rule uses the largest fitting primorial at each new midpoint. [Fixed-width obstruction](../Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean#L198) · [Comparison on 31,602 multipliers](Build_Audits/Goldbach_Cayley_Shield_420_Widths_2026-11-21.csv)
+
+## Counting all pairs by Cayley angle and placed composite overlaps
+
+Write \(\tau=r/M=2r/E\). The endpoints are \(M(1-\tau)\) and \(M(1+\tau)\). For \(\tau=i/j\) in lowest terms retain \(d=\gcd(r,M)\), which gives the actual endpoints \(d(j-i),d(j+i)\). The Cayley sector is \(s=\lfloor(E-a)/a\rfloor\), equivalently \((s+1)a\le E<(s+2)a\). The paired FTDM read gives the divisor and cofactor for both the LPF and GPF at these physical endpoints. In the project's raw Shield set at a prime \(q\nmid M\), the modular slope equals \(+1\) or \(-1\). The AntiShield set clears both rays. At \(q\mid M\), use the homogeneous residues \(r\equiv\pm M\) directly. [Sector and four factor reconstructions](../Goldbach/Research/PairedContinuation/CayleyShieldCensus.lean#L38) · [Shield and AntiShield equivalences](../Goldbach/Research/PairedContinuation/CayleyShieldPromotion.lean#L21) · [Historical Cayley sectors](../../ES_Zeros/Step189_CayleySectorIntersectionBooleanMasksAndSectorSqrtHorizon_v1.lean#L65)
+
+Let \(S=\{2\le a<M:\gcd(a,E)=1\}\) and let \(C\) count its distinct rows on which **both** \(a,E-a\) are composite. Every off-diagonal prime pair occurs on \(S\). Both \(1,E-1\) are omitted from the folded units, giving \(|S|=\varphi(E)/2-1\). The exact number \(G(E)\) of unordered pairs is
+
+\[
+G(E)={\bf1}_{M\ {\rm prime}}+\pi(E-2)-\omega(E)+C-|S|.
+\]
+
+Here \(\omega(E)\) counts distinct prime divisors. Each mixed row contributes once to the independent prime-endpoint supply and each double-prime row contributes twice. Any independently placed subset of the doubly composite rows therefore gives a lower bound on \(G\). Multiple prime divisors at one address earn one credit. The prefix count \(C_z\) credits a row when the larger of its two least prime factors is at most \(z\). Going to the next prime adds exactly those rows with that new larger LPF. At \(z\ge\lfloor\sqrt{E-2}\rfloor\) the count is exact. On the whole target class \(z\#\mid E\), the primitive rows have zero double-composite credits through \(z\), since every prefix prime divides \(E\). Later sources can earn those credits. [Exact all-pairs identity](../Goldbach/Research/PairedContinuation/CayleyShieldCensus.lean#L191) · [Prefix placement, promotion and stopping rule](../Goldbach/Research/PairedContinuation/CayleyShieldPromotion.lean#L54)
+
+The historical finite bitmap uses Lean kernel reduction for its stated range. The new census, full-wave count and copy equations hold symbolically at arbitrary targets, shifts and prime stages. Python independently tests the placements and the proposed window sizes. [Finite bitmap declarations](../Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean#L43) · [Test log](Goldbach_Python_Research_Log.md#cayley-census-and-adaptive-primorial-windows)
+
 ## Proof-path priorities and acceptance
 
 | Priority for the next argument | Input that would advance the proof |

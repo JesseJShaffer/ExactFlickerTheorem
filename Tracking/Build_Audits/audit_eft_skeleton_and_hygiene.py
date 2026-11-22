@@ -2,7 +2,7 @@
 """
 audit_eft_skeleton_and_hygiene.py
 Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline &
-Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.10.0).
+Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.11.0).
 """
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ TRACKING_DIR = EFT_ROOT / "Tracking"
 BUILD_AUDITS_DIR = TRACKING_DIR / "Build_Audits"
 SPECSHEETS_DIR = TRACKING_DIR / "Specsheets"
 
-# Complete 128-module DAG (v1.10.0): (stage_num, stage_name, module_name, direct_imports, quarantined)
-MODULES_128: List[Tuple[int, str, str, List[str], bool]] = [
+# Complete 136-module DAG (v1.11.0): (stage_num, stage_name, module_name, direct_imports, quarantined)
+MODULES_136: List[Tuple[int, str, str, List[str], bool]] = [
     # Stage 1: Topologies (15)
     (1, "Topologies", "Topologies.Domains.NaturalNumbers", [
         "Mathlib.Topology.Order",
@@ -60,6 +60,7 @@ MODULES_128: List[Tuple[int, str, str, List[str], bool]] = [
     (1, "Topologies", "Topologies.FiveUP_19UPSpace", ["Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard", "Topologies.PrimeModularSignatures"], False),
     (1, "Topologies", "Topologies.ComplexExtensionTopology", [
         "Topologies.Domains.RealNumbers",
+        "Topologies.Domains.SignedIntegerDomains",
         "Topologies.ModularTopologies",
         "Mathlib.Basic.Complex.Basic",
     ], True),
@@ -278,6 +279,7 @@ MODULES_128: List[Tuple[int, str, str, List[str], bool]] = [
 
     # Stage 10: RiemannHypothesis (1 discrete core + 4 strictly quarantined ComplexBridge modules)
     (10, "RiemannHypothesis", "RiemannHypothesis.SingleSourceFlickerAndGaussBurau", [
+        "Topologies.Domains.SignedIntegerDomains",
         "Topologies.ModularSignatures",
         "ExactSpecies.ExactSpecies_canonicalDefinitions",
         "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
@@ -373,10 +375,51 @@ MODULES_128: List[Tuple[int, str, str, List[str], bool]] = [
         "LegendreClosure.KRootReciprocalTower",
         "LegendreClosure.TwinLaneBlockageAndDualGears",
     ], False),
+
+    # Stage 12: Carrier-Preserving Signed Integer & Gaussian-Integer Extension (#129-#134, 6/6 pure discrete)
+    (1, "Topologies", "Topologies.Domains.SignedIntegerDomains", [
+        "Topologies.Domains.NaturalNumbers",
+    ], False),
+    (1, "Topologies", "Topologies.SignedModularSignatures", [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.ModularSignatures",
+    ], False),
+    (2, "PrimePulseGenerator", "PrimePulseGenerator.SquareOnsetWaveSumBridge", [
+        "PrimePulseGenerator.PrimePulseGeneratorSource",
+        "Topologies.PureBaseN",
+    ], False),
+    (3, "ExactSpecies", "ExactSpecies.SignedRSC_CarrierBridge", [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions",
+    ], False),
+    (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge", [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
+    ], False),
+    (7, "Operations", "Operations.MUR.SignedMURReflection", [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "Operations.MUR.MURWaveSymmetricSumRules",
+    ], False),
+    (1, "Topologies", "Topologies.SignedCoordinateGridTopology", [
+        "Topologies.CoordinateGridTopology",
+        "Topologies.SignedModularSignatures",
+    ], False),
+    (7, "Operations", "Operations.OMC.SignedOMC5iBER_Arithmetic", [
+        "Operations.OMC.OMC5iBER_Definition",
+        "Topologies.SignedCoordinateGridTopology",
+        "Topologies.Domains.SignedIntegerDomains",
+    ], False),
 ]
 
-# Backward-compatibility alias
-MODULES_123 = MODULES_128
+# Backward-compatibility aliases
+MODULES_134 = MODULES_136
+MODULES_128 = MODULES_136
+MODULES_123 = MODULES_136
 
 PINNED_BASELINE_SHA256: Dict[str, str] = {
     "lakefile.toml": "4e38c00ba52c37d57d392ee483d7a5802de25026fdd1efac314a00533bfac9db",
@@ -535,12 +578,12 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_128) != 128:
-        errors.append(f"Expected 128 modules in crosswalk, got {len(MODULES_128)}")
+    if len(MODULES_136) != 136:
+        errors.append(f"Expected 136 modules in crosswalk, got {len(MODULES_136)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_128, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_136, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -827,7 +870,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", masked):
             errors.append(f"{mod}: forbidden custom `axiom` declaration found")
 
-    # 6. Audit Declaration-Level Specsheets (128 modules across Stage01..Stage11)
+    # 6. Audit Declaration-Level Specsheets (136 modules across Stage01..Stage12)
     spec_mods_seen: Dict[str, int] = {}
     master_index = SPECSHEETS_DIR / "00_Master_Specsheet_Index.md"
     if not master_index.exists():
@@ -839,13 +882,13 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             errors.append(f"{master_index.name}: ephemeral `.gemini/` path found")
 
     stage_spec_files = sorted(SPECSHEETS_DIR.glob("Stage*_Specsheet.md"))
-    if len(stage_spec_files) != 11:
-        errors.append(f"Expected 11 Stage*_Specsheet.md files, found {len(stage_spec_files)}")
+    if len(stage_spec_files) != 12:
+        errors.append(f"Expected 12 Stage*_Specsheet.md files, found {len(stage_spec_files)}")
     sec_re = re.compile(r"(?m)^## `#(\d{3})` — `([^`]+)`(.*)$")
     lean_block_re = re.compile(r"```lean\n(.*?)```", re.DOTALL)
     expected_by_idx = {
         idx: (mod, imps, quar)
-        for idx, (_, _, mod, imps, quar) in enumerate(MODULES_128, start=1)
+        for idx, (_, _, mod, imps, quar) in enumerate(MODULES_136, start=1)
     }
     for sp_path in stage_spec_files:
         sp_txt = sp_path.read_text(encoding="utf-8")
@@ -937,7 +980,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             if root_child.name not in PINNED_BASELINE_SHA256:
                 errors.append(f"Unpinned root file in ExactFlickerTheorem/: {root_child.name}")
 
-    # 8. Verify Canonical_Namespace_Tracker.md parity across all 128 modules
+    # 8. Verify Canonical_Namespace_Tracker.md parity across all 136 modules
     ns_tracker_md = TRACKING_DIR / "Canonical_Namespace_Tracker.md"
     ns_tracker_verified = False
     if not ns_tracker_md.exists():
@@ -962,21 +1005,22 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             ns_tracker_verified = True
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_128:
+    for _, stg_name, _, _, _ in MODULES_136:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_128 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_128 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_128 if s == 11 and not q)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_136 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_136 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_136 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_136 if s <= 8)
 
     report: Dict[str, object] = {
-        "version": "1.10.0",
+        "version": "1.11.0",
         "date": "2026-11-21",
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
-        "total_crosswalk_modules": len(MODULES_128),
-        "main_backbone_modules": sum(1 for s, *_ in MODULES_128 if s <= 8),
-        "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_128 if s == 9),
+        "total_crosswalk_modules": len(MODULES_136),
+        "main_backbone_modules": main_backbone_count,
+        "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_136 if s == 9),
         "rh_discrete_modules": rh_discrete_count,
         "rh_complex_quarantined_modules": rh_complex_count,
         "legendre_discrete_modules": legendre_discrete_count,
@@ -987,7 +1031,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         "opt_in_stage11_libs": opt_in_stage11_libs,
         "opt_in_research_libs": opt_in_research_libs,
         "leanholder_stubs_on_disk": len(disk_stubs),
-        "acyclic_dag_verified": len(topo_order) == len(MODULES_128),
+        "acyclic_dag_verified": len(topo_order) == len(MODULES_136),
         "rc_quarantine_verified": not any("Quarantine leak" in e for e in errors),
         "mathlib_closure_files_checked": mathlib_closure_checked,
         "canonical_namespace_tracker_verified": ns_tracker_verified,
@@ -1000,10 +1044,10 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.10.0",
+            "version": "1.11.0",
             "date": "2026-11-21",
-            "total_modules": len(MODULES_128),
-            "main_backbone_modules": 114,
+            "total_modules": len(MODULES_136),
+            "main_backbone_modules": main_backbone_count,
             "parked_twin_primes_modules": 4,
             "rh_discrete_modules": rh_discrete_count,
             "rh_complex_quarantined_modules": rh_complex_count,
@@ -1021,14 +1065,14 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                     "direct_public_imports": imps,
                     "quarantined_rc": quar,
                 }
-                for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_128, start=1)
+                for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_136, start=1)
             ],
         }
         (TRACKING_DIR / "Crosswalk_Ledger_v1.json").write_text(
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.10.0",
+            "version": "1.11.0",
             "date": "2026-11-21",
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
@@ -1047,11 +1091,11 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.10.0",
+            "version": "1.11.0",
             "date": "2026-11-21",
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
-            "total_modules": 128,
+            "total_modules": len(MODULES_134),
             "active_lean_modules": len(disk_leans),
             "opt_in_stage10_libs": opt_in_stage10_libs,
             "opt_in_stage11_libs": opt_in_stage11_libs,
@@ -1061,7 +1105,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
                 "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
                 "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-                "LAW-4: Strict 4-Wall Pure-N/Z/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (121 discrete / 7 quarantined)",
+                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (129 discrete / 7 quarantined)",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -1077,7 +1121,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 128-module DAG & 4-wall quarantine hygiene (v1.10.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 136-module DAG & 4-wall quarantine hygiene (v1.11.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -1094,13 +1138,13 @@ def main() -> None:
         rep["errors"].append("Strict Mathlib mode: mathlib_closure_files_checked == 0")
         rep["passed"] = False
     print(
-        f"ExactFlickerTheorem Audit v1.10.0: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.11.0: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}, rh_discrete={rep['rh_discrete_modules']}, "
         f"rh_complex_quarantined={rep['rh_complex_quarantined_modules']}, "
         f"legendre_discrete={rep['legendre_discrete_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "
-        f"specsheets={rep['specsheets_verified_modules']}/128 | "
+        f"specsheets={rep['specsheets_verified_modules']}/136 | "
         f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | "
         f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']})"

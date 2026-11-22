@@ -1,9 +1,9 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "date": "2026-11-21",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 128,
+  "total_modules": 136,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1547,6 +1547,102 @@
       "importPath": "LegendreClosure.LegendreSingleSquareShellCapstone",
       "canonicalNamespace": "ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone",
       "relDiskPath": "LegendreClosure/LegendreSingleSquareShellCapstone.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 129,
+      "stageNumber": 1,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Topologies",
+      "subpackage": "Domains",
+      "moduleStem": "SignedIntegerDomains",
+      "importPath": "Topologies.Domains.SignedIntegerDomains",
+      "canonicalNamespace": "ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains",
+      "relDiskPath": "Topologies/Domains/SignedIntegerDomains.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 130,
+      "stageNumber": 1,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Topologies",
+      "subpackage": null,
+      "moduleStem": "SignedModularSignatures",
+      "importPath": "Topologies.SignedModularSignatures",
+      "canonicalNamespace": "ExactFlickerTheorem.Topologies.SignedModularSignatures",
+      "relDiskPath": "Topologies/SignedModularSignatures.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 131,
+      "stageNumber": 2,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "PrimePulseGenerator",
+      "subpackage": null,
+      "moduleStem": "SquareOnsetWaveSumBridge",
+      "importPath": "PrimePulseGenerator.SquareOnsetWaveSumBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge",
+      "relDiskPath": "PrimePulseGenerator/SquareOnsetWaveSumBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 132,
+      "stageNumber": 3,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "ExactSpecies",
+      "subpackage": null,
+      "moduleStem": "SignedRSC_CarrierBridge",
+      "importPath": "ExactSpecies.SignedRSC_CarrierBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.ExactSpecies.SignedRSC_CarrierBridge",
+      "relDiskPath": "ExactSpecies/SignedRSC_CarrierBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 133,
+      "stageNumber": 5,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "FTDM_Orthogonal_WaveModulator",
+      "subpackage": null,
+      "moduleStem": "SignedFTDMGaussBurauBridge",
+      "importPath": "FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge",
+      "relDiskPath": "FTDM_Orthogonal_WaveModulator/SignedFTDMGaussBurauBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 134,
+      "stageNumber": 7,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Operations",
+      "subpackage": "MUR",
+      "moduleStem": "SignedMURReflection",
+      "importPath": "Operations.MUR.SignedMURReflection",
+      "canonicalNamespace": "ExactFlickerTheorem.Operations.MUR.SignedMURReflection",
+      "relDiskPath": "Operations/MUR/SignedMURReflection.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 135,
+      "stageNumber": 1,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Topologies",
+      "subpackage": null,
+      "moduleStem": "SignedCoordinateGridTopology",
+      "importPath": "Topologies.SignedCoordinateGridTopology",
+      "canonicalNamespace": "ExactFlickerTheorem.Topologies.SignedCoordinateGridTopology",
+      "relDiskPath": "Topologies/SignedCoordinateGridTopology.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 136,
+      "stageNumber": 7,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Operations",
+      "subpackage": "OMC",
+      "moduleStem": "SignedOMC5iBER_Arithmetic",
+      "importPath": "Operations.OMC.SignedOMC5iBER_Arithmetic",
+      "canonicalNamespace": "ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic",
+      "relDiskPath": "Operations/OMC/SignedOMC5iBER_Arithmetic.lean",
       "quarantinedRC": false
     }
   ]

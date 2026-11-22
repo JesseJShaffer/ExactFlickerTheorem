@@ -1,8 +1,8 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "date": "2026-11-21",
-  "total_modules": 128,
-  "main_backbone_modules": 114,
+  "total_modules": 136,
+  "main_backbone_modules": 122,
   "parked_twin_primes_modules": 4,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 4,
@@ -209,6 +209,7 @@
       "stub_path": "Topologies/ComplexExtensionTopology.leanholder",
       "direct_public_imports": [
         "Topologies.Domains.RealNumbers",
+        "Topologies.Domains.SignedIntegerDomains",
         "Topologies.ModularTopologies",
         "Mathlib.Basic.Complex.Basic"
       ],
@@ -1586,6 +1587,7 @@
       "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
       "stub_path": "RiemannHypothesis/SingleSourceFlickerAndGaussBurau.leanholder",
       "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
         "Topologies.ModularSignatures",
         "ExactSpecies.ExactSpecies_canonicalDefinitions",
         "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
@@ -1759,6 +1761,115 @@
         "LegendreClosure.KorialFTDMFilterBank",
         "LegendreClosure.KRootReciprocalTower",
         "LegendreClosure.TwinLaneBlockageAndDualGears"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 129,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.Domains.SignedIntegerDomains",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains",
+      "stub_path": "Topologies/Domains/SignedIntegerDomains.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 130,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.SignedModularSignatures",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.SignedModularSignatures",
+      "stub_path": "Topologies/SignedModularSignatures.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.ModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 131,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.SquareOnsetWaveSumBridge",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge",
+      "stub_path": "PrimePulseGenerator/SquareOnsetWaveSumBridge.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.PrimePulseGeneratorSource",
+        "Topologies.PureBaseN"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 132,
+      "stage": 3,
+      "folder": "ExactSpecies",
+      "module": "ExactSpecies.SignedRSC_CarrierBridge",
+      "canonical_namespace": "ExactFlickerTheorem.ExactSpecies.SignedRSC_CarrierBridge",
+      "stub_path": "ExactSpecies/SignedRSC_CarrierBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "ExactSpecies.ExactSpecies_canonicalDefinitions",
+        "ExactSpecies.PseudoExactSpeciesDefinitions"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 133,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/SignedFTDMGaussBurauBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 134,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.MUR.SignedMURReflection",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.MUR.SignedMURReflection",
+      "stub_path": "Operations/MUR/SignedMURReflection.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "Topologies.SignedModularSignatures",
+        "Operations.MUR.MURWaveSymmetricSumRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 135,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.SignedCoordinateGridTopology",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.SignedCoordinateGridTopology",
+      "stub_path": "Topologies/SignedCoordinateGridTopology.leanholder",
+      "direct_public_imports": [
+        "Topologies.CoordinateGridTopology",
+        "Topologies.SignedModularSignatures"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 136,
+      "stage": 7,
+      "folder": "Operations",
+      "module": "Operations.OMC.SignedOMC5iBER_Arithmetic",
+      "canonical_namespace": "ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic",
+      "stub_path": "Operations/OMC/SignedOMC5iBER_Arithmetic.leanholder",
+      "direct_public_imports": [
+        "Operations.OMC.OMC5iBER_Definition",
+        "Topologies.SignedCoordinateGridTopology",
+        "Topologies.Domains.SignedIntegerDomains"
       ],
       "quarantined_rc": false
     }

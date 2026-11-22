@@ -290,9 +290,34 @@
   ```
 - **Exported Theorems:**
   ```lean
+  noncomputable def bangZeroCircleSwitch (R : ℝ) (z : ℂ) : ℂ
+  noncomputable def signedHilbert90GridSwitch (t r : ℤ) : ℂ
+
   theorem conj_complexGridEmbed_normSq (t_wave r_slot : ℕ) :
       Complex.normSq (Topologies.ComplexExtensionTopology.complexGridEmbed t_wave r_slot) =
         (t_wave : ℝ) ^ 2 + (r_slot : ℝ) ^ 2
+  theorem bangZeroCircleSwitch_zero (R : ℝ) :
+      bangZeroCircleSwitch R 0 = 0
+  theorem bangZeroCircleSwitch_involutive {R : ℝ} (hR : R ≠ 0) (z : ℂ) :
+      bangZeroCircleSwitch R (bangZeroCircleSwitch R z) = z
+  theorem bangZeroCircleSwitch_swaps_lpf_and_neg_gpf {d q : ℕ} (hd : 0 < d) (hq : 0 < q) :
+      let R := Real.sqrt ((d * q : ℕ) : ℝ)
+      bangZeroCircleSwitch R (d : ℂ) = -((q : ℕ) : ℂ) ∧
+      bangZeroCircleSwitch R (-((q : ℕ) : ℂ)) = (d : ℂ)
+  theorem bangZeroCircleSwitch_fixed_iff_neg_sq_absorber {R : ℝ} {z : ℂ} (hz : z ≠ 0) :
+      bangZeroCircleSwitch R z = z ↔ z ^ 2 = -((R : ℂ) ^ 2)
+  theorem bangZeroCircleSwitch_unit_poles :
+      bangZeroCircleSwitch 1 1 = -1 ∧ bangZeroCircleSwitch 1 (-1) = 1 ∧
+      bangZeroCircleSwitch 1 Complex.I = Complex.I ∧ bangZeroCircleSwitch 1 (-Complex.I) = -Complex.I
+  theorem signedHilbert90GridSwitch_compat_nat (t r : ℕ) :
+      signedHilbert90GridSwitch (t : ℤ) (r : ℤ) = hilbert90GridUnit t r
+  theorem signedHilbert90GridSwitch_bangZero_axes_and_inv (t r : ℤ) :
+      signedHilbert90GridSwitch 0 0 = 0 ∧
+      (t ≠ 0 → signedHilbert90GridSwitch t 0 = 1) ∧
+      (r ≠ 0 → signedHilbert90GridSwitch 0 r = -1) ∧
+      ((t ≠ 0 ∨ r ≠ 0) → Complex.normSq (signedHilbert90GridSwitch t r) = 1) ∧
+      signedHilbert90GridSwitch t (-r) = starRingEnd ℂ (signedHilbert90GridSwitch t r) ∧
+      signedHilbert90GridSwitch t (-r) = (signedHilbert90GridSwitch t r)⁻¹
   ```
 
 ---

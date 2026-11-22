@@ -1,6 +1,6 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.10.0`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.11.0`)
 
-- **Version:** `v1.10.0`
+- **Version:** `v1.11.0`
 - **Date:** `2026-11-21`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#128`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#136`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..128
+  moduleIndex        : Nat           -- 1..136
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -62,22 +62,22 @@ structure CanonicalNamespaceStructure where
 
 | Stage | `domainLib` (`[[lean_lib]]`) | Root Modules | Canonical `subpackage`s (Count) | Total | Quarantined `ℝ`/`ℂ` |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| **1** | `Topologies` | `11` | `Domains` (`4`) | `15` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
-| **2** | `PrimePulseGenerator` | `5` | *(none)* | `5` | *(none)* |
-| **3** | `ExactSpecies` | `7` | `PrimeEX` (`4`), `Catalan` (`2`) | `13` | *(none)* |
+| **1** | `Topologies` | `13` | `Domains` (`5`) | `18` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
+| **2** | `PrimePulseGenerator` | `6` | *(none)* | `6` | *(none)* |
+| **3** | `ExactSpecies` | `8` | `PrimeEX` (`4`), `Catalan` (`2`) | `14` | *(none)* |
 | **4** | `FlickerWaveform` | `10` | `Evolution` (`5`) | `15` | *(none)* |
-| **5** | `FTDM_Orthogonal_WaveModulator` | `12` | `Experimental` (`4`) | `16` | *(none)* |
+| **5** | `FTDM_Orthogonal_WaveModulator` | `13` | `Experimental` (`4`) | `17` | *(none)* |
 | **6** | `LimitsAndBounds` | `10` | `Shield_AntiShield` (`3`), `PrimeGaps` (`4`) | `17` | *(none)* |
-| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`6`), `MUR` (`5`) | `16` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
+| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`7`), `MUR` (`6`) | `18` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
 | **9** | `TwinPrimes` *(Activated)* | `4` | *(none)* | `4` | *(none)* |
 | **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`4`) | `5` | `#120`–`#123` `ComplexBridge.*` *(Strictly Quarantined)* |
 | **11** | `LegendreClosure` *(Opt-In Pure Discrete: `LegendreClosure`)* | `5` | *(none)* | `5` | *(none — `5/5` pure discrete `ℕ`/`ℤ`/`ℚ`)* |
-| **Total** | **`11` Domain Folders** | **`77`** | **`12` Subpackages (`51` modules)** | **`128`** | **`7` Quarantined (`3` legacy + `4` opt-in) / `121` Discrete** |
+| **Total** | **`11` Domain Folders** | **`82`** | **`12` Subpackages (`54` modules)** | **`136`** | **`7` Quarantined (`3` legacy + `4` opt-in) / `129` Discrete** |
 
 ---
 
-## 3. Complete `128`-Module Canonical Namespace Registry (`#001` – `#128`)
+## 3. Complete `136`-Module Canonical Namespace Registry (`#001` – `#136`)
 
 | `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
 | ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -209,3 +209,11 @@ structure CanonicalNamespaceStructure where
 | `#126` | 11 | `LegendreClosure` | `—` | `KRootReciprocalTower` | `LegendreClosure.KRootReciprocalTower` | `ExactFlickerTheorem.LegendreClosure.KRootReciprocalTower` | `false` |
 | `#127` | 11 | `LegendreClosure` | `—` | `TwinLaneBlockageAndDualGears` | `LegendreClosure.TwinLaneBlockageAndDualGears` | `ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears` | `false` |
 | `#128` | 11 | `LegendreClosure` | `—` | `LegendreSingleSquareShellCapstone` | `LegendreClosure.LegendreSingleSquareShellCapstone` | `ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone` | `false` |
+| `#129` | 1 | `Topologies` | `Domains` | `SignedIntegerDomains` | `Topologies.Domains.SignedIntegerDomains` | `ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains` | `false` |
+| `#130` | 1 | `Topologies` | `—` | `SignedModularSignatures` | `Topologies.SignedModularSignatures` | `ExactFlickerTheorem.Topologies.SignedModularSignatures` | `false` |
+| `#131` | 2 | `PrimePulseGenerator` | `—` | `SquareOnsetWaveSumBridge` | `PrimePulseGenerator.SquareOnsetWaveSumBridge` | `ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge` | `false` |
+| `#132` | 3 | `ExactSpecies` | `—` | `SignedRSC_CarrierBridge` | `ExactSpecies.SignedRSC_CarrierBridge` | `ExactFlickerTheorem.ExactSpecies.SignedRSC_CarrierBridge` | `false` |
+| `#133` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `SignedFTDMGaussBurauBridge` | `FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge` | `false` |
+| `#134` | 7 | `Operations` | `MUR` | `SignedMURReflection` | `Operations.MUR.SignedMURReflection` | `ExactFlickerTheorem.Operations.MUR.SignedMURReflection` | `false` |
+| `#135` | 1 | `Topologies` | `—` | `SignedCoordinateGridTopology` | `Topologies.SignedCoordinateGridTopology` | `ExactFlickerTheorem.Topologies.SignedCoordinateGridTopology` | `false` |
+| `#136` | 7 | `Operations` | `OMC` | `SignedOMC5iBER_Arithmetic` | `Operations.OMC.SignedOMC5iBER_Arithmetic` | `ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic` | `false` |

@@ -87,6 +87,7 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
   ```lean
   module
 
+  public import Topologies.Domains.SignedIntegerDomains
   public import Topologies.ModularSignatures
   public import ExactSpecies.ExactSpecies_canonicalDefinitions
   public import FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse
