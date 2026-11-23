@@ -114,7 +114,6 @@ theorem six_rail_transfers {E Z a q r : ℕ} (h : Row E Z a q r) (ha : 3<a) (hq 
       · intro h0
         have hm : ((E - x) % 3 + x % 3) % 3 = E % 3 := by rw [← Nat.add_mod, hsub]
         rw [h0, Nat.zero_add, Nat.mod_mod] at hm
-        rw [Nat.mod_eq_of_lt (Nat.mod_lt x (by norm_num))] at hm
         exact hm.symm
       · intro he
         have hm : ((E - x) % 3 + x % 3) % 3 = x % 3 := by rw [← Nat.add_mod, hsub, he]
@@ -122,7 +121,7 @@ theorem six_rail_transfers {E Z a q r : ℕ} (h : Row E Z a q r) (ha : 3<a) (hq 
         have hlt2 := Nat.mod_lt x (by norm_num : 0 < 3)
         generalize hu : (E - x) % 3 = u at hlt1 hm
         generalize hv : x % 3 = v at hlt2 hm
-        interval_cases u <;> interval_cases v <;> simp_all
+        interval_cases u <;> interval_cases v <;> (first | (norm_num at hm; done) | rfl)
     simp only [clearsThree,equiv]
   dsimp only
   rw [clear q (by lia),clear r (by lia)]
@@ -130,10 +129,11 @@ theorem six_rail_transfers {E Z a q r : ℕ} (h : Row E Z a q r) (ha : 3<a) (hq 
     rcases nonzero_mod_three h.least hq with hqc|hqc <;>
     rcases nonzero_mod_three h.greatest (by lia) with hrc|hrc
   all_goals
-    rw [hac, hqc, hrc] at eq3 ⊢
+    rw [hac] at eq3
+    rw [hqc, hrc] at eq3 ⊢
     norm_num at eq3
     rw [eq3] at mod3_of_mod12 ⊢
-    refine ⟨?_, ?_, ?_⟩ <;> intro h12 <;> rcases h12 with h12 | h12 <;> rw [h12] at mod3_of_mod12 <;> norm_num at mod3_of_mod12 ⊢
+    refine ⟨?_, ?_, ?_⟩ <;> intro h12 <;> rcases h12 with h12 | h12 <;> rw [h12] at mod3_of_mod12 <;> (first | (norm_num at mod3_of_mod12; done) | simp)
 
 /-- Modulo four the two even midpoint classes preserve the input sign under
 reflection at E=2 mod 4 and reverse it at E=0 mod 4. -/
@@ -146,7 +146,7 @@ theorem reflection_mod_four {E x : ℕ} (hx : x≤E) (odd : x%2=1) :
   have hlt2 := Nat.mod_lt x (by norm_num : 0 < 4)
   generalize hu : (E - x) % 4 = u at hlt1 hm
   generalize hv : x % 4 = v at hlt2 hx2 hm
-  constructor <;> intro hE <;> rw [hE] at hm <;> interval_cases u <;> interval_cases v <;> simp_all
+  constructor <;> intro hE <;> rw [hE] at hm <;> interval_cases u <;> interval_cases v <;> (first | (norm_num at hx2; done) | (norm_num at hm; done) | norm_num)
 
 /-- A capacity test on distinct transferred prime inputs in one target.
 Each proposed source budget can use its exact phase-restricted subset. -/

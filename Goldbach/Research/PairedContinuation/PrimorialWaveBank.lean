@@ -29,11 +29,11 @@ theorem evenBits_iff (w i : ℕ) : (evenBits w).testBit i = true ↔ i < w ∧ 2
     pulseTrain_bit Nat.zero_lt_two]
   have hlog : w < 2 ^ (w.log2 + 1) := Nat.lt_log2_self
   constructor
-  · rintro ⟨hlt, _, hdvd⟩
+  · rintro ⟨hlt, hdvd, _⟩
     exact ⟨by simpa using hlt, hdvd⟩
   · rintro ⟨hlt, hdvd⟩
     have h2pow : i < 2 * 2 ^ (w.log2 + 1) := by linarith
-    refine ⟨by simpa using hlt, h2pow, hdvd⟩
+    refine ⟨by simpa using hlt, hdvd, h2pow⟩
 
 theorem covered_iff {B D t w i : ℕ} (hD : D ≤ B) (hi : i < w) :
     (covered (segmentPrime t (w+D)) B D).testBit i = true ↔

@@ -1,5 +1,6 @@
 import Goldbach.Research.MirroredMUR.MovingDonorWindow
 import Goldbach.Research.PairedContinuation.PrimorialWaveStage19
+import Mathlib.Tactic.Primality
 
 /-! Two distinct physical donor rows for every even boundary offset through
 420 at 23#. The lower signal is tested only below 29². Distinct residues
@@ -196,7 +197,7 @@ theorem stage23_each_incoming_phase {c : ℕ} (even : c%2=0) (hi : c≤420) (j l
   obtain ⟨dl,ud⟩ := distance_limits hd
   obtain ⟨el,ue⟩ := distance_limits he
   obtain ⟨k,big,index,t,mem,phys,prime,hit⟩ := two_distance_continuance (by norm_num)
-    nextSource.1 (by norm_num) (by lia) ud ue pd pe diff j limit
+    nextSource.1 (by lia) (by lia) ud ue pd pe diff j limit
   refine ⟨k,big,index,t,?_,phys,prime,hit⟩
   simp only [Finset.mem_insert,Finset.mem_singleton] at mem
   rcases mem with rfl | rfl
@@ -214,7 +215,7 @@ private theorem countTree_eq_sum (d : ℕ) :
     ∀ dep s : ℕ, countTree d dep s =
       ∑ i ∈ Finset.Ico s (s + 2 ^ dep),
         if Nat.ble i 210 && lowerClearBool (2 * i) d then 1 else 0
-  | 0, s => by simp [countTree]
+  | 0, s => by simp only [countTree, pow_zero, Nat.Ico_succ_singleton, Finset.sum_singleton]
   | dep + 1, s => by
     simp only [countTree]
     rw [countTree_eq_sum d dep s, countTree_eq_sum d dep (s + 2 ^ dep)]
@@ -223,7 +224,7 @@ private theorem countTree_eq_sum (d : ℕ) :
       have hpow : s + 2 ^ (dep + 1) = s + 2 ^ dep + 2 ^ dep := by rw [pow_succ]; ring
       rw [hpow]
       exact (Finset.Ico_union_Ico_eq_Ico (Nat.le_add_right s (2 ^ dep))
-        (Nat.add_le_add_left (Nat.le_add_right (2 ^ dep) (2 ^ dep)) s)).symm
+        (Nat.le_add_right (s + 2 ^ dep) (2 ^ dep))).symm
     have hdisj : Disjoint (Finset.Ico s (s + 2 ^ dep))
         (Finset.Ico (s + 2 ^ dep) (s + 2 ^ dep + 2 ^ dep)) := by
       rw [Finset.disjoint_left]
@@ -254,17 +255,20 @@ private theorem supportedIndices_card_eq_countTree (d : ℕ) :
     have hgt : 210 < i := by
       have : ¬ i < 211 := fun h => hi (Finset.mem_range.mpr h)
       lia
-    have hble : Nat.ble i 210 = false := Nat.ble_eq_false.mpr hgt
+    have hble : Nat.ble i 210 = false := by
+      cases h : Nat.ble i 210
+      · rfl
+      · have := Nat.ble_eq.mp h; lia
     simp [hble]
 
-private theorem cnt43_0 : countTree 43 6 0 = 23 := rfl
-private theorem cnt43_1 : countTree 43 6 64 = 24 := rfl
-private theorem cnt43_2 : countTree 43 6 128 = 23 := rfl
-private theorem cnt43_3 : countTree 43 6 192 = 7 := rfl
+private theorem cnt43_0 : countTree 43 6 0 = 26 := rfl
+private theorem cnt43_1 : countTree 43 6 64 = 23 := rfl
+private theorem cnt43_2 : countTree 43 6 128 = 20 := rfl
+private theorem cnt43_3 : countTree 43 6 192 = 8 := rfl
 
-private theorem cnt61_0 : countTree 61 6 0 = 23 := rfl
-private theorem cnt61_1 : countTree 61 6 64 = 22 := rfl
-private theorem cnt61_2 : countTree 61 6 128 = 24 := rfl
+private theorem cnt61_0 : countTree 61 6 0 = 25 := rfl
+private theorem cnt61_1 : countTree 61 6 64 = 23 := rfl
+private theorem cnt61_2 : countTree 61 6 128 = 21 := rfl
 private theorem cnt61_3 : countTree 61 6 192 = 6 := rfl
 
 private theorem shared_counts : (supportedIndices 43).card=77 ∧ (supportedIndices 61).card=75 := by
@@ -295,7 +299,7 @@ theorem stage23_simultaneous_offsets (j limit : ℕ) :
   have bank : d∈stage23DonorDistances := by rcases options with rfl | rfl <;> simp [stage23DonorDistances]
   have size : 75≤(supportedIndices d).card := by rcases options with rfl | rfl <;> have := shared_counts <;> lia
   obtain ⟨dl,unit⟩ := distance_limits bank
-  obtain ⟨k,big,index,_,upper,hits⟩ := donor_recurrence (by norm_num) nextSource.1 (by norm_num) unit clear limit
+  obtain ⟨k,big,index,_,upper,hits⟩ := donor_recurrence (by norm_num) nextSource.1 (by lia) unit clear limit
   exact ⟨k,big,index,d,member,upper,supportedIndices d,Finset.filter_subset ..,size,
     fun i hi A pos => hits A pos (2*i) (lower_prime (Finset.mem_filter.mp hi).2)⟩
 
@@ -375,7 +379,7 @@ theorem stage23_previous_bitmap {P Q s : ℕ} (hp : P.Prime) (h3 : 3≤P)
     (ForwardBitmapStepping.shiftedOverlapHits P s).Nonempty ∧ bitmapRemainder P s=0 := by
   have odd := hp.eq_two_or_odd.resolve_left (by lia : P≠2)
   have heven : (P + 3 + 2 * s) % 2 = 0 := by
-    rw [Nat.add_mod, Nat.add_mod, odd, Nat.mul_mod_right]
+    rw [Nat.add_mod (P + 3) (2 * s), Nat.add_mod P 3, odd, Nat.mul_mod_right]
   have hit := (legal_bitmap_iff_pair hp h3 next stop).mpr (goldbach_through_223093290 (by lia) hi heven)
   exact ⟨hit,(bitmap_remainder_zero_iff hp h3 next stop).mpr hit⟩
 

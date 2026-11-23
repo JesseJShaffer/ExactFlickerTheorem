@@ -99,7 +99,7 @@ theorem threeven_router_iff (A B : ℕ) :
     obtain ⟨_, hp, hlo, hm⟩ := threeven_selector hN ho
     exact ⟨hp, by lia, h _ (by lia) hm⟩
   · intro h E hE he
-    have hEmod6 : (E + 3) % 6 = 3 := by rw [Nat.add_mod, he]; norm_num
+    have hEmod6 : (E + 3) % 6 = 3 := by rw [Nat.add_mod, he]
     have hEodd : (E + 3) % 2 = 1 := by
       rw [← Nat.mod_mod_of_dvd (E + 3) (⟨3, rfl⟩ : 2 ∣ 6), hEmod6]
     have hit := (h (E+3) (by lia) hEodd).2.2
@@ -154,7 +154,7 @@ private theorem sub_mod12_eq {N c r : ℕ} (hcN : c ≤ N)
       have hdm := Nat.div_add_mod (b + 12 - d) 12
       change ((b + 12 - d) % 12 + d) % 12 = (b + 12) % 12
       rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, Nat.sub_add_cancel (by lia)]
-    simpa [Nat.ModEq, Nat.add_mod_right] using this.symm
+    simpa [Nat.ModEq, Nat.add_mod_right, Nat.mod_eq_of_lt hlt2] using this.symm
   have hae : a = r := by
     by_cases had : a + d < 12
     · by_cases hrd : r + d < 12
@@ -203,7 +203,7 @@ private theorem choose_on_rail {N r : ℕ} (hn : 17 ≤ N) (ho : N%2 = 1)
       apply Nat.ModEq.add_right_cancel' ((N % 12 + 12 - r) % 12)
       rw [Nat.sub_add_cancel (by lia)]
       simpa [Nat.ModEq, Nat.add_comm] using h1.symm
-    exact hd_sub.trans (Nat.mod_eq_of_lt hr)
+    exact Eq.trans hd_sub (Nat.mod_eq_of_lt hr)
   rcases hd_cases with h1 | h3 | h5 | h7 | h11
   · exact ⟨13, by simp, by lia, sub_mod12_eq (by lia) (htarget 13 (by rw [h1]))⟩
   · exact ⟨3, by simp, by lia, sub_mod12_eq (by lia) (htarget 3 (by rw [h3]))⟩
@@ -240,10 +240,13 @@ theorem ternary_from_two_rail_tails {A B r s : ℕ} (hr : r < 12) (hs : s < 12)
         have hm2 : ((N + 12 - s) + s) % 12 = (N + 12) % 12 := by rw [Nat.sub_add_cancel hs_le]
         rw [Nat.add_mod, hEq] at hm1
         rw [Nat.add_mod] at hm2
-        have hmod_rs : (9 + r % 12) % 12 = (9 + s % 12) % 12 := by
-          rw [← hs9]; exact hm1.trans hm2.symm
-        rw [Nat.mod_eq_of_lt hr, Nat.mod_eq_of_lt hs] at hmod_rs
-        interval_cases r <;> interval_cases s <;> simp_all
+        have hmod_rs : 9 + r ≡ 9 + s [MOD 12] := by
+          change (9 + r) % 12 = (9 + s) % 12
+          rw [Nat.add_mod 9 r, Nat.add_mod 9 s, Nat.mod_eq_of_lt (by norm_num : 9 < 12), ← hs9]
+          exact hm1.trans hm2.symm
+        have hEq_rs : r % 12 = s % 12 := Nat.ModEq.add_left_cancel' 9 hmod_rs
+        rw [Nat.mod_eq_of_lt hr, Nat.mod_eq_of_lt hs] at hEq_rs
+        exact hne hEq_rs
       obtain ⟨c, hc, hlo, h⟩ := choose_on_rail (by lia) ho hs hse g2
       exact ⟨c, hc, hlo, Or.inr h⟩
     · obtain ⟨c, hc, hlo, h⟩ := choose_on_rail (by lia) ho hr hre g
@@ -289,7 +292,7 @@ theorem fixed_binary_prefix_gap {C : ℕ} (hC : 4 ≤ C) (he : C%2 = 0) :
   dsimp only
   have even := Nat.mod_eq_zero_of_dvd (Nat.dvd_factorial Nat.zero_lt_two (by lia : 2 ≤ C))
   have hNodd : (C.factorial + C + 3) % 2 = 1 := by
-    rw [Nat.add_mod, Nat.add_mod, even, he]
+    rw [Nat.add_mod (C.factorial + C) 3, Nat.add_mod C.factorial C, even, he]
   refine ⟨hNodd, ?_⟩
   intro E hlo hhi
   let d := C + 3 - E
