@@ -2,17 +2,117 @@ import Goldbach.Research.TernaryContinuance.EulerCarrier
 import Goldbach.Research.TernaryContinuance.FactorialPlacement
 import Goldbach.Research.TernaryContinuance.PrimePowerDigit
 import Topologies.ModularSignatures
+import Topologies.EuclideanFractionSignatures
 
-/-! Executable entry point for the factorial-decimal signature. The
-statements for FD-1 through FD-11 are in this file and its factorial imports. -/
+/-! Executable entry point for the factorial-decimal signature.
+FD-1, FD-2, FD-3, and Kempner depth are re-exported directly from canonical Stage 1
+`Topologies.EuclideanFractionSignatures` (`#150`), while `FD-4` through `FD-11`
+and all Goldbach/TernaryContinuance witnesses remain intact below. -/
 
 set_option autoImplicit false
 
 namespace ExactFlickerTheorem.Goldbach.Research.TernaryContinuance
 
 open Topologies.ModularSignatures (FullModularSignature)
+open Topologies
 open FlickerWaveform.PrimeFlicker_Definitions
   (clockPhaseNat clockPeriod wavesetDepthPulse wavesetDepthPulse_eq_dvd_indicator)
+
+-- ============================================================================
+-- Stage 1 (#150) Canonical Re-Exports: FD-1, FD-2, FD-3 & Factorial Bridge
+-- ============================================================================
+
+/-- Lifts a `ℕ` rational pair `(u, v)` (`0 < v`) into `#150`'s canonical `FractionPair`. -/
+def natFractionPair (u : ℕ) {v : ℕ} (hv : 0 < v) : EuclideanFractionSignatures.FractionPair :=
+  { u := (u : ℤ), v := v, hv := hv }
+
+/-- Re-exported `#150` factorial mixed-radix place evaluator for `(u, v)` at depth `k`. -/
+def efsFactorialPlace (u : ℕ) {v : ℕ} (hv : 0 < v) (k : ℕ) :
+    EuclideanFractionSignatures.MixedRadixPlace :=
+  EuclideanFractionSignatures.mixedRadixPlaceExec
+    EuclideanFractionSignatures.factorialAnchor (natFractionPair u hv) k
+
+/-- Exact agreement between `#150` `factorialAnchor` remainder and local `factRem`. -/
+theorem efsFactorialPlace_rem_eq_factRem (u k : ℕ) {v : ℕ} (hv : 0 < v) :
+    (efsFactorialPlace u hv k).rem = factRem u v k := by
+  have h1 := (EuclideanFractionSignatures.ef28_factorial_fd_specialization (natFractionPair u hv) k).1
+  have hMod :
+      (((k.factorial : ℤ) * (u : ℤ)) % (v : ℤ)) = (((k.factorial * u) % v : ℕ) : ℤ) := by
+    rw [← Int.natCast_mul, ← Int.natCast_emod]
+  have hZ : ((efsFactorialPlace u hv k).rem : ℤ) = (((k.factorial * u) % v : ℕ) : ℤ) :=
+    h1.trans hMod
+  rw [factRem_eq u v k]
+  exact Int.ofNat.inj hZ
+
+/-- Exact agreement between `#150` `factorialAnchor` partial numerator and local `partialNum`. -/
+theorem efsFactorialPlace_partialNum_eq_partialNum (u k : ℕ) {v : ℕ} (hv : 0 < v) :
+    (efsFactorialPlace u hv k).partialNum = (partialNum u v k : ℤ) := by
+  have h2 : (k.factorial : ℤ) * (u : ℤ) =
+      (efsFactorialPlace u hv k).partialNum * (v : ℤ) + ((efsFactorialPlace u hv k).rem : ℤ) :=
+    (EuclideanFractionSignatures.ef28_factorial_fd_specialization (natFractionPair u hv) k).2.1
+  have hRem := efsFactorialPlace_rem_eq_factRem u k hv
+  rw [hRem, factRem_eq u v k] at h2
+  have hNat : ((k.factorial * u) / v) * v + (k.factorial * u) % v = k.factorial * u := by
+    rw [Nat.mul_comm]
+    exact Nat.div_add_mod (k.factorial * u) v
+  have hZNat :
+      (((k.factorial * u) / v : ℕ) : ℤ) * (v : ℤ) + (((k.factorial * u) % v : ℕ) : ℤ) =
+        (k.factorial : ℤ) * (u : ℤ) := by
+    rw [← Int.natCast_mul, ← Int.natCast_add, hNat, Int.natCast_mul]
+  have hEqSum :
+      (efsFactorialPlace u hv k).partialNum * (v : ℤ) + (((k.factorial * u) % v : ℕ) : ℤ) =
+        (((k.factorial * u) / v : ℕ) : ℤ) * (v : ℤ) + (((k.factorial * u) % v : ℕ) : ℤ) :=
+    h2.symm.trans hZNat.symm
+  have hEqMul :
+      (efsFactorialPlace u hv k).partialNum * (v : ℤ) =
+        (((k.factorial * u) / v : ℕ) : ℤ) * (v : ℤ) :=
+    add_right_cancel hEqSum
+  have hvNe : (v : ℤ) ≠ 0 := Int.ne_of_gt (Int.natCast_pos.mpr hv)
+  have hQ : (efsFactorialPlace u hv k).partialNum = (((k.factorial * u) / v : ℕ) : ℤ) :=
+    Int.eq_of_mul_eq_mul_right hvNe hEqMul
+  rw [partialNum_eq u k hv]
+  exact hQ
+
+/-- `FD-1` re-exported directly from `#150` (`ef11` / `ef28.1`). -/
+theorem fd1_rem_from_efs (u k : ℕ) {v : ℕ} (hv : 0 < v) :
+    ((efsFactorialPlace u hv k).rem : ℤ) = (((k.factorial : ℤ) * (u : ℤ)) % (v : ℤ)) ∧
+    (efsFactorialPlace u hv k).rem = factRem u v k :=
+  ⟨(EuclideanFractionSignatures.ef28_factorial_fd_specialization (natFractionPair u hv) k).1,
+   efsFactorialPlace_rem_eq_factRem u k hv⟩
+
+/-- `FD-2` re-exported directly from `#150` (`ef12` / `ef28.2.1`) in both `ℤ` and `ℕ`. -/
+theorem fd2_identity_from_efs (u k : ℕ) {v : ℕ} (hv : 0 < v) :
+    (k.factorial : ℤ) * (u : ℤ) =
+      (efsFactorialPlace u hv k).partialNum * (v : ℤ) + ((efsFactorialPlace u hv k).rem : ℤ) ∧
+    k.factorial * u = partialNum u v k * v + factRem u v k := by
+  have h2 : (k.factorial : ℤ) * (u : ℤ) =
+      (efsFactorialPlace u hv k).partialNum * (v : ℤ) + ((efsFactorialPlace u hv k).rem : ℤ) :=
+    (EuclideanFractionSignatures.ef28_factorial_fd_specialization (natFractionPair u hv) k).2.1
+  refine ⟨h2, ?_⟩
+  have hP := efsFactorialPlace_partialNum_eq_partialNum u k hv
+  have hR := efsFactorialPlace_rem_eq_factRem u k hv
+  rw [hP, hR] at h2
+  have hZ : ((k.factorial * u : ℕ) : ℤ) = ((partialNum u v k * v + factRem u v k : ℕ) : ℤ) := by
+    rw [Int.natCast_mul, Int.natCast_add, Int.natCast_mul]
+    exact h2
+  exact Int.ofNat.inj hZ
+
+/-- `FD-3` re-exported directly from `#150` (`ef13` / `ef28.2.2`), bridged to `FullModularSignature`. -/
+theorem fd3_signedQR_from_efs (u k : ℕ) {v : ℕ} (hv : 0 < v) :
+    let P := efsFactorialPlace u hv k
+    let S := EuclideanFractionSignatures.signedQRPairExec ((k.factorial : ℤ) * (u : ℤ)) v
+    (P.partialNum = S.quot ∧ P.rem = S.rem) ∧
+    (P.partialNum.toNat, P.rem) = FullModularSignature (k.factorial * u) v := by
+  have h3 := (EuclideanFractionSignatures.ef28_factorial_fd_specialization (natFractionPair u hv) k).2.2
+  have hP := efsFactorialPlace_partialNum_eq_partialNum u k hv
+  have hR := efsFactorialPlace_rem_eq_factRem u k hv
+  refine ⟨h3, ?_⟩
+  rw [hP, Int.toNat_natCast, hR]
+  exact Prod.ext (partialNum_eq u k hv) (factRem_eq u v k)
+
+-- ============================================================================
+-- Preserved Public State Carrier & Signature Bridge
+-- ============================================================================
 
 structure FactorialDecimalState where
   num : ℕ
@@ -26,39 +126,109 @@ structure FactorialDecimalState where
 def buildFactorialDecimalState (u v k : ℕ) : FactorialDecimalState :=
   ⟨u, v, k, u / v, partialNum u v k, factRem u v k⟩
 
+/-- Exact state correspondence between `buildFactorialDecimalState` and `#150` `efsFactorialPlace`. -/
+theorem buildFactorialDecimalState_eq_efs (u k : ℕ) {v : ℕ} (hv : 0 < v) :
+    let s := buildFactorialDecimalState u v k
+    let P := efsFactorialPlace u hv k
+    s.partialNum = P.partialNum.toNat ∧ s.rem = P.rem := by
+  dsimp only [buildFactorialDecimalState]
+  rw [efsFactorialPlace_partialNum_eq_partialNum u k hv, Int.toNat_natCast,
+    efsFactorialPlace_rem_eq_factRem u k hv]
+  exact ⟨rfl, rfl⟩
+
+/-- Preserved public `FD-3` entry point, now routed directly through `#150`. -/
 theorem state_signature (u k : ℕ) {v : ℕ} (hv : 0 < v) :
     let s := buildFactorialDecimalState u v k
-    (s.partialNum, s.rem) = FullModularSignature (k.factorial * u) v :=
-  Prod.ext (partialNum_eq u k hv) (factRem_eq u v k)
+    (s.partialNum, s.rem) = FullModularSignature (k.factorial * u) v := by
+  have ⟨hP, hR⟩ := buildFactorialDecimalState_eq_efs u k hv
+  have hBridge := (fd3_signedQR_from_efs u k hv).2
+  dsimp only at hP hR ⊢
+  rw [hP, hR]
+  exact hBridge
 
-/-- Bounded running scan. At each stage only the current remainder is needed. -/
+-- ============================================================================
+-- Kempner Depth Re-Exported Directly From `#150` (`ef02`, `ef07`, `ef18`, `ef19`)
+-- ============================================================================
+
+/-- Preserved running modular scan kept for backward compatibility with downstream callers. -/
 def kempnerScan (v : ℕ) : ℕ → ℕ → ℕ → ℕ
   | 0, m, _ => m
   | fuel + 1, m, s => if m * s % v = 0 then m else kempnerScan v fuel (m + 1) (m * s % v)
 
-def kempnerDepthExec (v : ℕ) : ℕ := if v ≤ 1 then 1 else kempnerScan v v 1 (1 % v)
+/-- Kempner depth re-exported directly from `#150` (`EuclideanFractionSignatures.kempnerDepthExec`),
+    preserving the TernaryContinuance floor `v ≤ 1 ↦ 1`. -/
+def kempnerDepthExec (v : ℕ) : ℕ :=
+  if v ≤ 1 then 1 else EuclideanFractionSignatures.kempnerDepthExec v
 
+/-- Direct definitional identity with `#150` for all `2 ≤ v`. -/
+theorem kempnerDepthExec_eq_efs {v : ℕ} (hv : 2 ≤ v) :
+    kempnerDepthExec v = EuclideanFractionSignatures.kempnerDepthExec v := by
+  have hnotLe1 : ¬ (v ≤ 1) := Nat.not_le_of_gt (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hv)
+  rw [kempnerDepthExec, ite_eq_right hnotLe1]
+
+private theorem efs_unit_cDen_eq {v : ℕ} (hv : 0 < v) :
+    (EuclideanFractionSignatures.terminalConvergent
+      (EuclideanFractionSignatures.euclideanFractionSigExec (natFractionPair 1 hv))).cDen = v := by
+  have hgcd : (EuclideanFractionSignatures.euclideanFractionSigExec (natFractionPair 1 hv)).scaleGcd = 1 := by
+    rw [EuclideanFractionSignatures.ef02_euclidean_scaleGcd_eq_gcd]
+    unfold Int.gcd
+    exact Nat.gcd_one_left v
+  have hvEq := (EuclideanFractionSignatures.ef07_convergent_terminal_scale_preservation (natFractionPair 1 hv)).2
+  change (EuclideanFractionSignatures.euclideanFractionSigExec (natFractionPair 1 hv)).scaleGcd *
+    (EuclideanFractionSignatures.terminalConvergent
+      (EuclideanFractionSignatures.euclideanFractionSigExec (natFractionPair 1 hv))).cDen = v at hvEq
+  rw [hgcd, Nat.one_mul] at hvEq
+  exact hvEq
+
+/-- Preserved public Kempner theorem, now proved directly from `#150` (`ef18`, `ef19`) with zero `lia`. -/
 theorem kempnerDepthExec_eq_depth (v : ℕ) : kempnerDepthExec v = depth v := by
   by_cases hv : 2 ≤ v
-  · have spec := depth_spec hv
-    have scan (fuel m : ℕ) (hm : 1 ≤ m) (hs : m ≤ depth v) (hf : depth v < m + fuel) :
-        kempnerScan v fuel m (factRem 1 v (m - 1)) = depth v := by
-      induction fuel generalizing m with
-      | zero => lia
-      | succ f ih =>
-        have step : m * factRem 1 v (m - 1) % v = factRem 1 v m := by
-          obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by lia : m ≠ 0)
-          rfl
-        rw [kempnerScan, step]
-        by_cases he : m = depth v
-        · subst m
-          rw [ite_eq_left ((remainder_zero_iff (Nat.coprime_one_left v)).mpr spec.2.2.1)]
-        · rw [ite_eq_right (fun h => he (le_antisymm hs ((spec.2.2.2 m hm).mpr
-            ((remainder_zero_iff (Nat.coprime_one_left v)).mp h))))]
-          exact ih (m + 1) (by lia) (by lia) (by lia)
-    rw [kempnerDepthExec, ite_eq_right (by lia : ¬v ≤ 1)]
-    exact scan v 1 le_rfl (by lia [spec.1]) (by lia [spec.2.1])
-  · simp [kempnerDepthExec, depth, hv, show v ≤ 1 by lia]
+  · have hvPos : 0 < v := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hv
+    have hnotLe1 : ¬ (v ≤ 1) := Nat.not_le_of_gt (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hv)
+    have hspec := depth_spec hv
+    have hcDen := efs_unit_cDen_eq hvPos
+    have h19 := EuclideanFractionSignatures.ef19_factorial_always_terminates_at_kempner (natFractionPair 1 hvPos)
+    dsimp only at h19
+    rw [hcDen] at h19
+    rcases h19 with ⟨hremZero, hremMin, _⟩
+    have hK_dvd : v ∣ Nat.factorial (EuclideanFractionSignatures.kempnerDepthExec v) := by
+      rw [EuclideanFractionSignatures.ef18_anchor_terminates_iff_dvd, hcDen,
+        EuclideanFractionSignatures.factorialAnchor_prod] at hremZero
+      exact hremZero
+    have hK_pos : 1 ≤ EuclideanFractionSignatures.kempnerDepthExec v := by
+      rcases Nat.eq_zero_or_pos (EuclideanFractionSignatures.kempnerDepthExec v) with h0 | hpos
+      · exfalso
+        rw [h0, Nat.factorial_zero] at hK_dvd
+        exact hnotLe1 (Nat.le_of_dvd Nat.zero_lt_one hK_dvd)
+      · exact hpos
+    have hDepthLeK : depth v ≤ EuclideanFractionSignatures.kempnerDepthExec v :=
+      (hspec.2.2.2 (EuclideanFractionSignatures.kempnerDepthExec v) hK_pos).mpr hK_dvd
+    have hKLeDepth : EuclideanFractionSignatures.kempnerDepthExec v ≤ depth v := by
+      rcases le_or_gt (EuclideanFractionSignatures.kempnerDepthExec v) (depth v) with hle | hgt
+      · exact hle
+      · exfalso
+        have hDepthZero :
+            (EuclideanFractionSignatures.mixedRadixPlaceExec
+              EuclideanFractionSignatures.factorialAnchor (natFractionPair 1 hvPos) (depth v)).rem = 0 := by
+          rw [EuclideanFractionSignatures.ef18_anchor_terminates_iff_dvd, hcDen,
+            EuclideanFractionSignatures.factorialAnchor_prod]
+          exact hspec.2.2.1
+        exact hremMin (depth v) hgt hDepthZero
+    rw [kempnerDepthExec_eq_efs hv]
+    exact Nat.le_antisymm hKLeDepth hDepthLeK
+  · have hle1 : v ≤ 1 := Nat.le_of_lt_succ (Nat.lt_of_not_ge hv)
+    simp [kempnerDepthExec, depth, hv, hle1]
+
+/-- Re-exported `#150` reciprocal-pair Kempner depth ceiling for `(a + b) / (a * b) = 1/a + 1/b`. -/
+theorem reciprocal_pair_kempner_ceiling_from_efs (a b : ℕ) (ha : 0 < a) (hb : 0 < b) :
+    let x : EuclideanFractionSignatures.FractionPair :=
+      { u := ((a + b : ℕ) : ℤ), v := a * b, hv := Nat.mul_pos ha hb }
+    let cDen := (EuclideanFractionSignatures.terminalConvergent
+      (EuclideanFractionSignatures.euclideanFractionSigExec x)).cDen
+    EuclideanFractionSignatures.kempnerDepthExec cDen ≤
+      max (EuclideanFractionSignatures.kempnerDepthExec a)
+        (EuclideanFractionSignatures.kempnerDepthExec b) :=
+  EuclideanFractionSignatures.ef22_reciprocal_pair_kempner_ceiling a b ha hb
 
 /-- Least significant place first, carrying toward the integer part. -/
 def addDigitsRev (k : ℕ) (pairs : List (ℕ × ℕ)) (carry : ℕ) : List ℕ × ℕ :=

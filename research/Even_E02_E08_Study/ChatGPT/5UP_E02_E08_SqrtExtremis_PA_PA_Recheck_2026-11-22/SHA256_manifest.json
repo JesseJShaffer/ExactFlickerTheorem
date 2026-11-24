@@ -1,0 +1,46 @@
+{
+  "sqrt_extremis_all.csv": {
+    "size_bytes": 25907374,
+    "sha256": "66838e9006b4b20cea0c1885b467ef8b2e777540c9479e4fcc16b9c445f11c6b"
+  },
+  "sqrt_extremis_equal_candidates.csv": {
+    "size_bytes": 5984188,
+    "sha256": "a8494ba000667082ef62f91d11af4d58af380a0b49231368a085f83070ee53cd"
+  },
+  "sqrt_extremis_summary.csv": {
+    "size_bytes": 6834,
+    "sha256": "5521b150066abd4df0d680202cf74dd6c0e8dc8add80e3acf12e07449c970fdf"
+  },
+  "sqrt_extremis_summary.json": {
+    "size_bytes": 4186,
+    "sha256": "41f62a1c0a7a6fd99b1deb7e5c9ba394c44f53d0226641e01eeb8671901acb8a"
+  },
+  "per_target_fullfamilies.csv": {
+    "size_bytes": 71744058,
+    "sha256": "e96562025e22539cb7b215f2273cdc56f8936d329929569f54b014a139d3a1f8"
+  },
+  "sqrt_extremis_refinement.cpp": {
+    "size_bytes": 3646,
+    "sha256": "838752863f387526e66dbf87b70554b1bb39d0b9967fe9bc484180e9f014c304"
+  },
+  "sqrt_extremis_equal_candidates.cpp": {
+    "size_bytes": 1486,
+    "sha256": "3734c8accb3c0c40ab3b2168c038ae592617fab776993f066079260a83332a13"
+  },
+  "verify_sqrt_extremis.py": {
+    "size_bytes": 2427,
+    "sha256": "817a1be816f169dcdcf4b557ce195c040672b463076353cfd40b769918fe46ab"
+  },
+  "summarize_sqrt_ext.py": {
+    "size_bytes": 4126,
+    "sha256": "2724ddca6da56cacbe4800f150cab4cae9feb2be1c1b87a809f0cdd0f9f4b6e6"
+  },
+  "summary.json": {
+    "size_bytes": 3666,
+    "sha256": "7bd039d7d0f0497268ea4bdcc91804043dc7320e0fde02e024adaa9e89185f89"
+  },
+  "5UP_E02_E08_SqrtExtremis_PA_PA_Recheck_2026-11-22.md": {
+    "size_bytes": 8153,
+    "sha256": "7902515d6a6fd2d95dfcd4bebfe3d3713b481db07ab5544c74751c7f440f1bca"
+  }
+}

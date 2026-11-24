@@ -1,6 +1,5 @@
 import Operations.OMC.NegativePseudoPrimeParityBridge
 import PrimePulseGenerator.SquareOnsetWaveSumBridge
-import Goldbach.Research.ForwardBitmapStepping
 
 /-! Signed first owners, square lanes and the measured two-band Goldbach ledger. -/
 
@@ -12,7 +11,6 @@ open ExactSpecies.SignedPvenDefinitions
 open Operations.OMC.SignedPvenFTDMBridge
 open Operations.OMC.SignedOMC5iBER_Arithmetic (signedOMCComplement)
 open Operations.OMC.NegativePseudoPrimeParityBridge
-open FlickerFTDMTransmission (frameWinners)
 
 /-- The mod-30 table applies to residues of the physical lower complement. -/
 def immuneLaneCount (r : Int) : Nat :=
@@ -174,11 +172,15 @@ def measuredLedger (T : Finset Int) (z H : Nat) (bounded : forall x, Membership.
     simpa only [Finset.sum_add_distrib,Finset.sum_boole,Finset.sum_const,Nat.nsmul_eq_mul,mul_one,
       Nat.cast_id,head,tail,B,D] using sum
 
+/-- Clean-spine `PA-PA` witness carrier on `[2, E/2]` (zero quarantined imports). -/
+def signedFrameWinners (E : Nat) : Finset Nat :=
+  (Finset.Icc 2 (E / 2)).filter fun a => a.Prime /\ (E - a).Prime
+
 /-- The two-band classifier reads both arms of every row, including the prime midpoint. -/
-theorem frame_winners_from_signed_bands {A E z H : Nat} (hA : 0<A) (C : Finset Nat) (T : Finset Int)
+theorem frame_winners_from_signed_bands {E z H : Nat} (C : Finset Nat) (T : Finset Int)
     (physical : forall a, Membership.mem C a -> 2<=a /\ a<=E/2 /\ E-a<=H /\
       Membership.mem T (a:Int) /\ Membership.mem T ((E-a:Nat):Int)) :
-    C.filter (fun a => Membership.mem (frameWinners A E) a) = C.filter (fun (a : Nat) =>
+    C.filter (fun a => Membership.mem (signedFrameWinners E) a) = C.filter (fun (a : Nat) =>
       let struck (x : Int) := Membership.mem (ownerBand T 0 z) x \/ Membership.mem (ownerBand T z H.sqrt) x
       Not (struck (a:Int)) /\ Not (struck ((E-a:Nat):Int))) := by
   classical
@@ -193,7 +195,7 @@ theorem frame_winners_from_signed_bands {A E z H : Nat} (hA : 0<A) (C : Finset N
     have l := bandpass_read (z:=z) row.2.2.2.1 (by simpa using two) (by simpa using order.trans high)
     have u := bandpass_read (z:=z) row.2.2.2.2 (by simpa using two.trans order) (by simpa using high)
     simp only [Int.natAbs_natCast] at l u
-    simp only [Finset.mem_filter, ht, ForwardBitmapStepping.mem_frameWinners hA,
+    simp only [signedFrameWinners, Finset.mem_filter, Finset.mem_Icc, ht,
       two, half, true_and, <- l, <- u, not_not]
   . simp [ht]
 

@@ -1007,3 +1007,127 @@
   theorem postBangZero_eight_of_eight_wheel_sqa_immune_of_mod_six_eq_two
   theorem twin_prime_eight_of_eight_neg_sq_immune_and_omc_sync
   ```
+
+---
+
+## `#150` — `Topologies.EuclideanFractionSignatures` (`v1.15.0`, Stage 1 Scale-Preserving Euclidean & Mixed-Radix Fraction Signatures)
+- **Live Module:** [EuclideanFractionSignatures.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Topologies/EuclideanFractionSignatures.lean)
+- **Quarantine Status:** `Stage 1 Topologies Pure Discrete (quarantined_rc: false; 0 Real/Complex imports)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.Domains.NaturalNumbers
+  public import Topologies.ModularSignatures
+  public import Topologies.SignedModularSignatures
+  public import Mathlib.Data.Rat.Defs
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.Topologies.EuclideanFractionSignatures
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  structure FractionPair
+  structure EuclideanQRStep
+  structure NatQRStep
+  structure ConvergentMatrix
+  structure EuclideanFractionSignature
+  structure AnchorSeq
+  structure MixedRadixPlace
+  structure MixedRadixFractionSignature
+  structure RationalPincer
+  structure DualFractionBundle
+  inductive FractionViewMode
+  inductive FractionViewResult
+  def factorialAnchor : AnchorSeq
+  def radixAnchor (B : Nat) (hB : 1 <= B) : AnchorSeq
+  def signedQRPairExec (u : Int) (v : Nat) : EuclideanQRStep
+  def euclideanNatTailExec (a b : Nat) (hb : 0 < b) : List NatQRStep * Nat
+  def euclideanNatTailFuelExec : Nat -> Nat -> Nat -> List NatQRStep * Nat
+  def euclideanFractionSigExec (x : FractionPair) : EuclideanFractionSignature
+  def euclideanFractionSigFuelExec (x : FractionPair) : EuclideanFractionSignature
+  def mixedRadixPlaceExec (A : AnchorSeq) (x : FractionPair) : Nat -> MixedRadixPlace
+  def kempnerDepthExec (v : Nat) : Nat
+  def convergentPincerOf
+  def fractionViewExec : FractionViewMode -> FractionPair -> FractionViewResult
+  def dualFractionBundleExec (A : AnchorSeq) (depth : Nat) (x : FractionPair) : DualFractionBundle
+  theorem ef01_signedQRPair_spec
+  theorem ef02_euclidean_scaleGcd_eq_gcd
+  theorem ef03_euclidean_steps_nonempty_and_zero_tail
+  theorem ef04_euclidean_tail_quot_pos
+  theorem ef05_euclidean_unreduced_roundtrip
+  theorem ef06_convergent_unimodular_det
+  theorem ef07_convergent_terminal_scale_preservation
+  theorem ef08_convergent_terminal_coprime
+  theorem ef09_mediant_strict_between
+  theorem ef10_mixedRadix_digit_bound
+  theorem ef11_mixedRadix_fd1_rem_eq_scaled_mod
+  theorem ef12_mixedRadix_fd2_exact_identity
+  theorem ef13_mixedRadix_fd3_eq_signedQR
+  theorem ef14_mixedRadix_zero_rem_exact_rat
+  theorem ef15_bridge_scale_cleared_identity
+  theorem ef16_bridge_gcd_divides_rem
+  theorem ef17_bridge_reduced_rem_equiv
+  theorem ef18_anchor_terminates_iff_dvd
+  theorem ef19_factorial_always_terminates_at_kempner
+  theorem ef20_anchor_power_obstruction
+  theorem ef21_reciprocal_pair_readout
+  theorem ef22_reciprocal_pair_kempner_ceiling
+  theorem ef23_convergent_alternating_pincer_width
+  theorem ef24_quadratic_residual_invariance
+  theorem ef25_factorial_tail_pincer
+  theorem ef26_euclideanNatTail_fuel_eq_wf
+  theorem ef26b_euclideanFractionSig_fuel_eq_wf
+  theorem ef27_fractionView_euclidean_modes_eq
+  theorem ef28_factorial_fd_specialization
+  ```
+
+---
+
+## `#151` — `FlickerWaveform.EuclideanAnchorBridge` (`v1.15.1`, Stage 4 Euclidean Primorial / K-orial / Squareorial / Cuborial Anchor & Lighthouse Bridge)
+- **Live Module:** [EuclideanAnchorBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FlickerWaveform/EuclideanAnchorBridge.lean)
+- **Quarantine Status:** `Stage 4 FlickerWaveform Pure Discrete (quarantined_rc: false; 0 Real/Complex imports)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import Topologies.EuclideanFractionSignatures
+  public import FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse
+  public import FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse
+  public import FlickerWaveform.NumberLine_ObstructionDensity_Bisection
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  def nativePrimeAt (j : Nat) : Nat
+  def korialAnchorOf
+  def primorialAnchorOf
+  def korialAnchor (k : Nat) : Topologies.EuclideanFractionSignatures.AnchorSeq
+  def primorialAnchor : Topologies.EuclideanFractionSignatures.AnchorSeq
+  def squareorialAnchor : Topologies.EuclideanFractionSignatures.AnchorSeq
+  def cuborialAnchor : Topologies.EuclideanFractionSignatures.AnchorSeq
+  theorem nativePrimeAt_prime
+  theorem nativePrimeAt_strictMono
+  theorem fp_ef01_primorialAnchor_prod_step
+  theorem fp_ef02_korial_prod_eq_primorial_pow
+  theorem fp_ef03_korial_power_obstruction
+  theorem fp_ef04_korial_power_free_termination
+  theorem fp_ef05_nextPrime_termination_gate
+  theorem fp_ef06_primorial_dvd_factorial_and_kempner_dom
+  theorem fp_ef07_primorial_fd_specialization
+  theorem sc_ef01_squareorial_cuborial_prod_steps
+  theorem sc_ef02_squareorial_cuborial_pow_identities
+  theorem sc_ef03_squareorial_termination_laws
+  theorem sc_ef04_cuborial_termination_laws
+  theorem sc_ef05_squareorial_cuborial_nextPrime_gates
+  theorem sc_ef06_korial_monotone_termination
+  theorem sc_ef07_anchor_prod_eq_stage_and_lighthouses
+  ```

@@ -1,0 +1,15 @@
+{
+  "audit_seconds": 3.326,
+  "audited_depth_pairs": 65896,
+  "audited_gap_brackets": 53,
+  "audited_harmonic_pairs": 24051072,
+  "audited_large_pole_primes": 46731,
+  "audited_pole_events": 168818,
+  "audited_stencil_shifts": 35715,
+  "audited_tile_donors": 38248,
+  "build_seconds": 11.339,
+  "byte_identical": true,
+  "peak_rss_kib": 234200,
+  "prospective_sha256": "42150a9d1de5457da85b40c7969ab7f7f824a878b8debb40d90e597b1a670bce",
+  "soundness_violations": 0
+}

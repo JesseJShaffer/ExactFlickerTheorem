@@ -1,8 +1,8 @@
 {
-  "version": "1.14.1",
-  "date": "2026-11-22",
-  "total_modules": 149,
-  "main_backbone_modules": 128,
+  "version": "1.15.1",
+  "date": "2026-11-23",
+  "total_modules": 151,
+  "main_backbone_modules": 130,
   "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 8,
@@ -2058,6 +2058,36 @@
         "Operations.OMC.SignedPvenFTDMBridge",
         "Operations.OMC.NegativePseudoPrimeParityBridge",
         "TwinPrimes.TwinLowerRailSquareImmunityWeld"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 150,
+      "stage": 1,
+      "folder": "Topologies",
+      "module": "Topologies.EuclideanFractionSignatures",
+      "canonical_namespace": "ExactFlickerTheorem.Topologies.EuclideanFractionSignatures",
+      "stub_path": "Topologies/EuclideanFractionSignatures.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.NaturalNumbers",
+        "Topologies.ModularSignatures",
+        "Topologies.SignedModularSignatures",
+        "Mathlib.Data.Rat.Defs"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 151,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.EuclideanAnchorBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge",
+      "stub_path": "FlickerWaveform/EuclideanAnchorBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.EuclideanFractionSignatures",
+        "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+        "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
+        "FlickerWaveform.NumberLine_ObstructionDensity_Bisection"
       ],
       "quarantined_rc": false
     }

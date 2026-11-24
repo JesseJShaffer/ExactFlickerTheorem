@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-23",
+  "scope": "1,500,000 full-family targets E02 E08 1M<E<=10M",
+  "input_sources": {
+    "/mnt/data/5UP_Mod30_PA_PA_Fifths_10M.csv": {
+      "bytes": 216758569,
+      "sha256": "2071621f2a6c6aaf2ac7be4e28e094e20684fa2973291ff1b07e7fe5aad5a72b"
+    },
+    "/mnt/data/5UP_E02_E08_Mod42_Sevenths_2026-11-23/pa_pa_10M_mod42_sevenths_all_targets.csv.gz": {
+      "bytes": 113980163,
+      "sha256": "5ba96bb0ad4063578bb3f1ca8e19e499acdf2f983a982bc480ea43edca082929"
+    }
+  },
+  "created_files": {
+    "analysis_mod210_capacity_v1.cpp": {
+      "bytes": 7811,
+      "sha256": "e2b0f67ddab33ff5ac9591831b75f09507bfd22e1cdadcbfb62ebadb28ae2d35"
+    },
+    "analysis_mod210_rayphase_v2.cpp": {
+      "bytes": 8030,
+      "sha256": "a257c9af2517f1e5156b367a8c6b39e5c57dd5aaea5008ce78696e0e8d9c10ca"
+    },
+    "phase_extra_prime_11_13.cpp": {
+      "bytes": 2088,
+      "sha256": "886a7bbe3aae77a88d08a56d22a52506e3bf871bf7abb4cbcccf69245a77590f"
+    },
+    "summarize_and_verify.py": {
+      "bytes": 11844,
+      "sha256": "644fbdbfa786b3f6f6b5852b6afcf7e892a37b44821ed7e572b96682d0080416"
+    },
+    "build_report.py": {
+      "bytes": 12227,
+      "sha256": "ba3e00bbf3df425814e4e7cfa5b79cb945b58bff01a8873628c6fca705755b80"
+    },
+    "mod420_family_fraction_capacity_detail.csv": {
+      "bytes": 218405,
+      "sha256": "17583db084f198cff85e419a86a6c04497725983df0a370f99ecf72b869576d8"
+    },
+    "mod210_lifted_rayphase_capacity_detail.csv": {
+      "bytes": 1379577,
+      "sha256": "fb79ed0fb89d789a37cb28f3b5e69602e2c986cb0c542c4530c17981520ae2a0"
+    },
+    "mod210_shadow_11_13_corrected_capacity.csv": {
+      "bytes": 125579,
+      "sha256": "366584efd795ac9cbe7c37be8c326cd5f7edc5ae97db16f57fab9640ba1cfb89"
+    },
+    "global_fraction_capacity_summary.csv": {
+      "bytes": 5128,
+      "sha256": "22f398a8c0f9b656bd2361dafbbdd19c4c57b1151008914a0b05f84020ec8282"
+    },
+    "mod210_35_lane_fraction_paired.csv": {
+      "bytes": 34410,
+      "sha256": "2aa454bfef94b626f8f70ff015815ae1bef4527db951c41fb6874ccd80b6c0eb"
+    },
+    "resonance_capacity_normalization.csv": {
+      "bytes": 1316,
+      "sha256": "080e9fcf35d6491852d1abfe0bf78120d2d9647cbc45398438b9ea5f7b5393df"
+    },
+    "preferred_fractions_at_fixed_mod210.csv": {
+      "bytes": 4649,
+      "sha256": "611efd2da1cf7c601a08ec2bb8543e9f77b1a96b2dec03ecd3599803997c2a42"
+    },
+    "residual_phase_effect_summary.csv": {
+      "bytes": 811,
+      "sha256": "39882b883f5a1e32f0c60f76debb5db8ba59333b4411d19468979cfb9ec4a2fc"
+    },
+    "residual_phase_heterogeneity_diagnostics.csv": {
+      "bytes": 78064,
+      "sha256": "46181090276a2eae89cd507ae6d921c6e9e661f4a9b7daabec71068c54423531"
+    },
+    "selected_11_13_shadow_examples.csv": {
+      "bytes": 2209,
+      "sha256": "3752b117fd18fd7bc962b34bc79b386d17ced89b1b08cba47e572c34b61d9cb9"
+    },
+    "verification.json": {
+      "bytes": 522,
+      "sha256": "00d780043f1e7e66a4691bc9166fd5ea0cc198ed5f90d0b065087fcf2d670eeb"
+    },
+    "README_Mod210_Cayley_Fraction_Shadow_Test.md": {
+      "bytes": 9624,
+      "sha256": "2fcf42e53fe362070fe8a836230755ecd1220047b82440ee1ff6a8e1881b83d2"
+    },
+    "run.log": {
+      "bytes": 105,
+      "sha256": "88fa85cf7bdb8aef1bbe8816155ec0591b010d317360f96318c11771c3eb1dba"
+    },
+    "phase_run.log": {
+      "bytes": 106,
+      "sha256": "21e39dc5af2b76e1d15923e9484d4105db4c3f0239b5e70a88755157b87502a1"
+    },
+    "shadow_run.log": {
+      "bytes": 78,
+      "sha256": "d8980f83e9b91a16e16e974b71bfd8a0f510f0ae444990b9447835b060e8fa27"
+    }
+  }
+}

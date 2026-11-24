@@ -1,0 +1,57 @@
+[
+  {
+    "path": "5UP_Mod30_PA_PA_Aggregate_v1.cpp",
+    "bytes": 3320,
+    "sha256": "c04f5c8e69647ce7f987a3fb74e32198ea0b1fa9d9ccb7a1aa9e1f2a12c2fade"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Fifths_occupancy_to_1M.csv",
+    "bytes": 4188,
+    "sha256": "fd5fe309b78a2f43f4d724d455a3a133bd083e41196d3b6979b4e6b21e935368"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Fifths_search_summary.csv",
+    "bytes": 31638,
+    "sha256": "afc7b1efca355325ddd8dab077c2fd29ec25e240bc91ec7f20953e9551d1e667"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Fifths_v1.cpp",
+    "bytes": 2314,
+    "sha256": "1f1e108bec21859f863e3199cb9405550c64d13ab232301f68cc2b1a9e501e5f"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Independent_Verify_v1.py",
+    "bytes": 1737,
+    "sha256": "3f0e55764bad2714d5b767e7a9caff0ae76fba46d02fbe209214c9b356c9df47"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Occupancy_v1.py",
+    "bytes": 1695,
+    "sha256": "4bb38ede88d193da74d0bcfaf59e6657b944f5a2fd84cd9b52c79ac5ee526b65"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Validate_v1.cpp",
+    "bytes": 796,
+    "sha256": "69464a9a7d2e37dba37b6580de3b10bd67c943856a2a7f8789372c802c7f066f"
+  },
+  {
+    "path": "5UP_Mod30_PA_PA_Verification_v1.json",
+    "bytes": 187,
+    "sha256": "deae2457c2ec417ec5d1b3de4301de440133513032cdc4dbfee9c2dc5f789304"
+  },
+  {
+    "path": "README_Mod30_Fifths_Study.md",
+    "bytes": 6154,
+    "sha256": "ee2422a39b89827e95f82a61afc320f81c8ebcf0a1f498d53dd1f5c256e45584"
+  },
+  {
+    "path": "all_1666665_PA_PA_first_witnesses.csv.gz",
+    "bytes": 80780531,
+    "sha256": "7c81a962edd201a0d2610422847a3726cba0ae2a664b005460a05330c2d4665c"
+  },
+  {
+    "path": "ten_lanes_1M_to_10M_compact.csv",
+    "bytes": 1403,
+    "sha256": "6668de75857d26b74cd2171c5fc2516ae5a75ddebbec1230e13f1b5932b9217b"
+  }
+]

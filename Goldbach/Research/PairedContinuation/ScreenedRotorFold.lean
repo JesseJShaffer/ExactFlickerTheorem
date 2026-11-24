@@ -1,5 +1,6 @@
 import Operations.OMC.NativeOmegaV4_OSPBridge
 import Goldbach.Research.PairedContinuation.SignedPvenFoldLedger
+import Goldbach.Research.ForwardBitmapStepping
 import Goldbach.Research.PrimorialContinuation
 import FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet
 

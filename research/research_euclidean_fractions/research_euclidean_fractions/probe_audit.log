@@ -1,0 +1,20 @@
+=== Euclidean & Mixed-Radix Fraction Signatures Probe Audit ===
+UTC Timestamp: 2026-11-24T03:28:09.339672+00:00
+Range: v in [1..36], u in [-40..40] (2916 pairs)
+Euclidean (Q, r) + unimodular det + unreduced round-trip: 2916/2916
+Factorial FD-1..FD-3 + exact Kempner depth:              2916/2916
+Exact Euclidean <-> Mixed-Radix Bridge identity:         2916/2916
+Primorial terminates iff v_red squarefree (v_p <= 1):    2916/2916
+Squareorial terminates iff max v_p(v_red) <= 2:          2916/2916
+Reciprocal readout (a+b)/(ab) = 1/a + 1/b:               210/210
+Reciprocal depth ceiling K(sum) <= max(K(a), K(b)):      210/210
+
+--- Showcase ---
+     22/7 (gcd=1): CF=[3, 7], Fact_K=7, Prim_term=4
+  355/113 (gcd=1): CF=[3, 7, 16], Fact_K=113, Prim_term=None
+    -7/12 (gcd=1): CF=[-1, 2, 2, 2], Fact_K=4, Prim_term=None
+    10/15 (gcd=5): CF=[0, 1, 2], Fact_K=3, Prim_term=2
+     1/12 (gcd=1): CF=[0, 12], Fact_K=4, Prim_term=None
+     5/36 (gcd=1): CF=[0, 7, 5], Fact_K=6, Prim_term=None
+
+ALL INVARIANTS PASSED: True

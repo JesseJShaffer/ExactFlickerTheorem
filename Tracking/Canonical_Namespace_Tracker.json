@@ -1,9 +1,9 @@
 {
-  "version": "1.14.1",
-  "date": "2026-11-22",
+  "version": "1.15.1",
+  "date": "2026-11-23",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 149,
+  "total_modules": 151,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1799,6 +1799,30 @@
       "importPath": "TwinPrimes.SignedPolignacTwinBridge",
       "canonicalNamespace": "ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge",
       "relDiskPath": "TwinPrimes/SignedPolignacTwinBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 150,
+      "stageNumber": 1,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "Topologies",
+      "subpackage": null,
+      "moduleStem": "EuclideanFractionSignatures",
+      "importPath": "Topologies.EuclideanFractionSignatures",
+      "canonicalNamespace": "ExactFlickerTheorem.Topologies.EuclideanFractionSignatures",
+      "relDiskPath": "Topologies/EuclideanFractionSignatures.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 151,
+      "stageNumber": 4,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "FlickerWaveform",
+      "subpackage": null,
+      "moduleStem": "EuclideanAnchorBridge",
+      "importPath": "FlickerWaveform.EuclideanAnchorBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge",
+      "relDiskPath": "FlickerWaveform/EuclideanAnchorBridge.lean",
       "quarantinedRC": false
     }
   ]

@@ -1,0 +1,119 @@
+.:
+_a_NOTES
+
+./_a_NOTES -- This folder contains Research notes. Full records available on the google drive. -- Check it. There is a Conversations Directory. HEre is a lot of the current research though it is a lot of scripts. I tend to save when we find laws or have spec sheets or lean to build. Check the last page and work backward.
+
+./ExactSpecies: -- This folder should contain the set definitions for the exact species and our special combinatorial sets for Exact counts
+
+./ExactSpecies/Catalan: - This should expand on the Catalan connections 
+
+./ExactSpecies/PrimeEX: - This should expand on our PrimeEX to make this available for consumers.
+
+./FlickerWaveform: This should contain all the information about the Wave-Flicker phenomena we have proven. 
+
+./FlickerWaveform/Evolution: This should contain information about how flicker evolves over time. We may need an additional Pn+1 rule module here
+
+./FTDM_Orthogonal_WaveModulator: - This folder must contain the Timing Burau for our Tensor relations. It should contain both the Psuedo and normal timing. Then we can use the TDM to place these individualy and comparitivly. Then we use the Orthogonal RSC Frequency modulator to make it a full actual wave form.
+
+./FTDM_Orthogonal_WaveModulator/Experimental: This should contain information. In RSC Squares are amiplitude and Cubes are Phase. So this is revealed by an Oscillascope. the P-like depth (Or PsuedoPrimeDepth for second timing) is relayed as frequency bands so this creates two rasters one for prime one for Psuedoprime. This should also connect the PrimePulse function to the Frequency wave 'powering it up' for use and connecting it to our prime source.
+
+
+./Goldbach:  - This folder should contain our proofs and caclulations explictly related to goldbach pairs. that way we can isolate this portion and use the other math for other parts of the proof.
+
+./Goldbach/limits: - Goldbach specific Limits
+
+./LimitsAndBounds: This should contain all the placement limits so we can create our finite localy placed sets. This can then be used to place a frame on the FTDMwave later.
+
+./LimitsAndBounds/NOTES: - Just reference documentation
+
+./LimitsAndBounds/PrimeGaps: Limits related to max prime gap and prime gap periodicity
+
+./LimitsAndBounds/Shield_AntiShield: Limits related to the Shield and Antishield so we can use our Modular Lighthouse rule set and other modular rules and limits.
+
+./Operations: - this folder should contain the operators and functions related to how we calculate our proofs. There should be extensive information in the notes or research can be provided if necessary 
+
+
+
+./PrimePulseGenerator: - This is where we develop our prime source carrier. If this is connected to exact species and all the downstream are connected to exact species or this pulse generator then it maintains the carrier. So we have a singular carrier source, the PrimePulseGenerator. -- If there is an alternate source it can be in this folder for comparison and we can make a bridge module so it is a single carrier proof, and we dont have this weird carrier issue. 
+
+./Topologies: - Spacial Geometric and Arithmetic Topologies. Must include the Grid Coordiante system Procession of Squares and Unit Procession among others
+
+
+./Topologies/Domains: This is where we can define our domains so we are operating in the same domain for our proof.
+
+./TwinPrimes: Twin Primes Proof information.
+
+
+----
+
+Proof structure
+
+--
+Topologies set the stage and give us the domains to work in with the needed dimensions to establish the relationships later. Some Topologies do definitionaly establish relationships. 
+--
+We then Generate Primes with our Prime Generating sources giving us no-prior-knowledge primes so we dont need to use Sieves and can avoid the parity barrier
+--
+Prime Generations-
+WE then use the generate prime to assemble the Exact Species. This are the combinatorics applied to our prime densities. 
+We also generate the Psuedoprime species the same way
+From this we get the Gap information as well -- so CARDINAL LOCATIONS MUST BE RETAINED
+--
+Bisecting the Number Line
+
+This is a critical Topological Step. Bisecting the line is what gives us the Prefix and Wave Segments and allows our Pn+1 rules to goto infinity. It also gives us convergence on a number of other things. 
+
+----
+
+Flicker
+Now that the Numberline is bisected, we have a way to generate primes and have that future knowledge we can then look at the Flicker.
+
+So we then define our exact species flicker definitions so we can definitely place the exact species on the numberline. In this way we gain forward prediction and a growing coset as Pn+1 hits.
+
+--- 
+FDTM-Timing Buruau
+
+MAKING SURE TO KEEP BOTH NORMAL PRIME AND PSUEDOPRIME Timing, Then we tie this all into our Timing Burau because we now have the gap generating fucntions from the above. The timing burau can have a 'tensor like' relationship to the Coset (which can be consider like a super Tensor). The timiung burau is connected to the TDM for proper placement. The TDM is tied to the Orthogonal RSC Frequency wave to give the wave function depth (so we can see the full RSC notation on the timing chain) - So at this stage we now have our native carrier producing locally placed RSC integers that are pre-decoded using ExactFlicker.
+
+---
+
+Then we use the 'Local Laws' (our LimitsAndBounds) to create a 'Filter' for the FTDM Signal. We can either filter for a non-goldbach even, or filter for the eternally valid goldbach boolen function (which I still dont understand why we cant just deconstruct the Generalized Goldbach Flicker to give us the necessary forward proof rather then the rest of this. It should just give us the boolen 1 and we win but instead we have to reconstruct the proof because you are so inundated with everything else)
+
+--
+After the local laws and restrictions are applied. If the proof is not resolved we apply our operations such as MUR and OMC etc to the bounded groups to derive the final solutions. We modify the operations with the proof specific modifiers in the goldbach folder.
+
+
+--- 
+
+Rules
+
+1) Never use Naked CRT without the quotient. Even if you dont derive anything from the quotient, maintain the carrier.
+2) our NativeOmega OMC and MUR functions are often much faster and provide more robust (non-trimmed) information. If possible use these to maintain the carrier to the final module
+3) AutoImplicit must be OFF
+4) RSC identities must be carried through to the final carrier. All of them Primary and Psuedoprime
+3) avoid using the CubeShell cutoff as it leave coprime survivors. Instead use the Square Cutoff
+
+
+in the 5UP 5iBER SPACE 19UP OMC CONNECTED BITWISE PAIRWISE COMPUTE ENHANCED environemnt using our EXACT DOMAINS with no 'excluded odd numbers' we use Pvens> Pn=2 to truely represent odd numbers correctly. Exact Species - 
+
+We have combinatoricaly applied exact counts and limits in a local window using Exact Speices. This also required the PsuedoPrime Species that are the x^2 absorbed obstructors. This provide the specific and finite counts (see the ExactExtract.md)
+
+AFTER the LPF ownership rules eliminate all alternative history's and the GPF rules provide the EXACT placement and combinatorial caps. 
+Now when you combine the exact species placement with the GPF Rules and LPF rules and combinatorics, we can also apply the periodicity of the Modular Procession to Create the Prefix-Coset/Wave segments. The Prefix-Coset is proven and the Wave is the residual pattern generated by the Prefix coset up to Pn+1# 
+So we Measure the Obstruction. -- 
+
+Now we take all of the above from the Combinatorics to the LPF and GPF Ownership
+And we create the Squariral waveform and we offset. 
+This allows us to calculate the exact flicker and place every number exactly and predictably. -- This is all so complicated you constantly refuse to read the entire pdfs and documents and error out regularly.
+-
+So we have proven the exact period of the waveform and the future placement of the numbers, and they we even have our formalized Pn+1 continuance? Which can be used to take a Prefix-Coset/Wavesegments(up to Pn+1) and simply generate the next coset for the next wave segment pattern that repeats. (keeping in mind that each wave segment pattern gets larger because Pn+1 gets larger) -
+
+We have our ExactFlicker - See the list of combinatorical formulas in the IdeasConvoContinued.pdf (first 17 pages)
+--
+Now we have also created the FTDM wave form which contains all the R(S^2)(C^3) information necessary to decode all numbers. So we can then apply filters like applying the X^2 absorber. This makes the aplitutde goto zero and expands the channels to psuedo channels. We can use the gaps in the timing and this contrast because the Prime tail and the Psudoprime tail are offset. 
+
+We have the Timing Burau both prime and Psudoprime, with the Time Division Multiplexing interleaving placement and the Orthogonal Frequency wave.
+We did this because the FTDM can carry all the necessary data points to provide the RSC Ownership information
+then we have an entire system MUR, SemiPrime Witness, Cayley Triangles-Ptolemaic Cones, or just the generalized goldbach solution i mean . . .  to do the mass summations and prove them true in these conditions explicitly.
+We have systems of limits based on least and greatest prime factor that can be applied both to the prime and pseudoprime species to place limits on eligible obstructions. (with Primordials being markers, for example A product of 3 primes does not occure before Pn# where n =3 ) We use the Least Prime factor ownership to eliminate all possible alternative histories and provide the well ordered set.  
+
+We have a series of geometric limits and modular limitations applied by the 5UP shells and geometry as well as the Shield and Antishield. NOTE: Make sure to use the Square Rt over the CubeRt limits to get deterministic primes where the cubeRt only gives you coprimes or semiprimes. YOu can also place a SqurRT law filter on the CubeRt tail to eliminate the semiprimes.

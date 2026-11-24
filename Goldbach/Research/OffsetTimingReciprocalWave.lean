@@ -662,15 +662,139 @@ def auditOffsetTimingExec (E : ℕ) : OffsetTimingAuditRow :=
 
 /-! ### Finite fixtures -/
 
-section
-set_option maxRecDepth 20000
+private def noOddDivTree (n lo : ℕ) : ℕ → Bool
+  | 0 => n % lo != 0
+  | d + 1 => noOddDivTree n lo d && noOddDivTree n (lo + 2 ^ (d + 1)) d
+
+private theorem noOddDivTree_sound (n : ℕ) :
+    ∀ d lo : ℕ, noOddDivTree n lo d = true → ∀ j : ℕ, j < 2 ^ d → ¬ (lo + 2 * j) ∣ n := by
+  intro d
+  induction d with
+  | zero =>
+    intro lo hok j hj
+    have hj0 : j = 0 := Nat.lt_one_iff.mp hj
+    subst hj0
+    simp only [noOddDivTree, bne_iff_ne, ne_eq, Nat.mul_zero, Nat.add_zero] at hok ⊢
+    exact fun hd => hok (Nat.dvd_iff_mod_eq_zero.mp hd)
+  | succ d ih =>
+    intro lo hok j hj
+    simp only [noOddDivTree, Bool.and_eq_true] at hok
+    by_cases hlt : j < 2 ^ d
+    · exact ih lo hok.1 j hlt
+    · have hge : 2 ^ d ≤ j := le_of_not_gt hlt
+      have hsub := Nat.add_sub_of_le hge
+      have hpow : 2 ^ (d + 1) = 2 * 2 ^ d := by ring
+      have hj' : j - 2 ^ d < 2 ^ d := by linarith
+      have hstep := ih (lo + 2 ^ (d + 1)) hok.2 (j - 2 ^ d) hj'
+      have heq : lo + 2 ^ (d + 1) + 2 * (j - 2 ^ d) = lo + 2 * j := by linarith
+      rwa [heq] at hstep
+
+private theorem prime_of_noOddDivTree {n d : ℕ}
+    (hn2 : 2 < n) (hnodd : n % 2 = 1) (hcov : n < (3 + 2 * 2 ^ d) ^ 2)
+    (hok : noOddDivTree n 3 d = true) : Nat.Prime n := by
+  by_contra hcomp
+  have hp : Nat.Prime n.minFac := Nat.minFac_prime (by linarith)
+  have hsq : n.minFac ^ 2 ≤ n := Nat.minFac_sq_le_self (by linarith) hcomp
+  have hlt : n.minFac < 3 + 2 * 2 ^ d := by
+    by_contra hge
+    have h1 : (3 + 2 * 2 ^ d) ^ 2 ≤ n.minFac ^ 2 := Nat.pow_le_pow_left (le_of_not_gt hge) 2
+    linarith
+  have hne2 : n.minFac ≠ 2 := by
+    intro h2
+    have := Nat.dvd_iff_mod_eq_zero.mp (h2 ▸ Nat.minFac_dvd n)
+    linarith
+  have hodd_f : n.minFac % 2 = 1 := Nat.odd_iff.mp (hp.odd_of_ne_two hne2)
+  have hge3 : 3 ≤ n.minFac := by
+    rcases eq_or_lt_of_le hp.two_le with h2 | hgt
+    · exact False.elim (hne2 h2.symm)
+    · exact hgt
+  set j := (n.minFac - 3) / 2
+  have hj_eq : 3 + 2 * j = n.minFac := by
+    have hdm : 2 * j + (n.minFac - 3) % 2 = n.minFac - 3 := Nat.div_add_mod (n.minFac - 3) 2
+    have hsub : n.minFac - 3 + 3 = n.minFac := Nat.sub_add_cancel hge3
+    have hmod0 : (n.minFac - 3) % 2 = 0 := by
+      have hlt2 : (n.minFac - 3) % 2 < 2 := Nat.mod_lt _ (by norm_num)
+      generalize hr : (n.minFac - 3) % 2 = r at hlt2
+      interval_cases r
+      · rfl
+      · have h1 : (n.minFac - 3 + 3) % 2 = 0 := by rw [Nat.add_mod, hr]
+        rw [hsub] at h1; linarith
+    rw [hmod0, add_zero] at hdm
+    linarith
+  have hj_lt : j < 2 ^ d := by linarith
+  exact noOddDivTree_sound n d 3 hok j hj_lt (hj_eq.symm ▸ Nat.minFac_dvd n)
+
+private theorem eq_of_le_and_lt_succ_sqrt {n k : ℕ} (hlo : k * k ≤ n) (hhi : n < (k + 1) ^ 2) :
+    Topologies.Domains.NaturalNumbers.isqrtExec n = k := by
+  rw [Topologies.Domains.NaturalNumbers.isqrtExec_eq_sqrt]
+  exact le_antisymm (Nat.le_of_lt_succ (Nat.sqrt_lt'.mpr hhi)) (Nat.le_sqrt.mpr hlo)
+
+private theorem eq_ceilCbrtExec {n k : ℕ} (hlo : (k - 1) ^ 3 < n) (hhi : n ≤ k ^ 3) :
+    ceilCbrtExec n = k := by
+  apply le_antisymm
+  · exact (ceilCbrtExec_le_iff n k).mpr hhi
+  · by_contra hlt
+    have := (ceilCbrtExec_le_iff n (k - 1)).mp (Nat.le_sub_one_of_lt (lt_of_not_ge hlt))
+    linarith
+
+private theorem eq_floor38Exec {n k : ℕ} (hlo : k ^ 8 ≤ n ^ 3) (hhi : n ^ 3 < (k + 1) ^ 8) :
+    floor38Exec n = k := by
+  apply le_antisymm
+  · by_contra hgt
+    have := (le_floor38Exec_iff n (k + 1)).mp (Nat.succ_le_of_lt (lt_of_not_ge hgt))
+    linarith
+  · exact (le_floor38Exec_iff n k).mpr hlo
+
+private theorem auditScanLoop_step_le (E M z c1 c2 rootM rootE step : ℕ) (needCop3 : Bool)
+    (p : ℕ) (acc : OffsetTimingAuditRow) (a b : ℕ) (hle : p + a * step ≤ M + step) :
+    auditScanLoop E M z c1 c2 rootM rootE step needCop3 p acc (a + b) =
+      auditScanLoop E M z c1 c2 rootM rootE step needCop3 (p + a * step)
+        (auditScanLoop E M z c1 c2 rootM rootE step needCop3 p acc a) b := by
+  induction a generalizing p acc with
+  | zero => simp [auditScanLoop]
+  | succ k ih =>
+    have hnotgt : ¬ M < p := by
+      have : step ≤ (k + 1) * step := by nlinarith
+      linarith
+    have hnext_le : (p + step) + k * step ≤ M + step := by linarith
+    have hadd_eq : p + (k + 1) * step = (p + step) + k * step := by ring
+    have hstep1 : k + 1 + b = (k + b) + 1 := by ring
+    rw [hstep1, auditScanLoop]; simp only [hnotgt, ite_false]
+    conv_rhs => rw [auditScanLoop]; simp only [hnotgt, ite_false]
+    rw [hadd_eq]; exact ih (p + step) _ hnext_le
+
+private theorem auditScanLoop_chunk {E M z c1 c2 rootM rootE step : ℕ} {needCop3 : Bool}
+    {p p' a b : ℕ} {acc acc' out : OffsetTimingAuditRow}
+    (hle : p + a * step ≤ M + step) (hp : p + a * step = p')
+    (h1 : auditScanLoop E M z c1 c2 rootM rootE step needCop3 p acc a = acc')
+    (h2 : auditScanLoop E M z c1 c2 rootM rootE step needCop3 p' acc' b = out) :
+    auditScanLoop E M z c1 c2 rootM rootE step needCop3 p acc (a + b) = out := by
+  rw [auditScanLoop_step_le E M z c1 c2 rootM rootE step needCop3 p acc a b hle, hp, h1, h2]
+
+private theorem auditOffsetTimingExec_mod4 {E M z f rootM rootE c1 c2 steps : ℕ}
+    (hM : E / 2 = M) (hz : ceilCbrtExec E = z) (hf : floor38Exec E = f)
+    (hm : Topologies.Domains.NaturalNumbers.isqrtExec M = rootM)
+    (he : Topologies.Domains.NaturalNumbers.isqrtExec E = rootE)
+    (hc1 : max z (min (rootM / 2) f) = c1) (hc2 : max c1 (rootM / 2) = c2)
+    (hmod0 : (E % 6 == 0) = false) (hmod2 : (E % 6 == 2) = false) (hsteps : M / 6 + 1 = steps) :
+    auditOffsetTimingExec E =
+      auditScanLoop E M z c1 c2 rootM rootE 6 false 11
+        { E := E, z := z, c1 := c1, c2 := c2, rootM := rootM, rootE := rootE,
+          pStreamCnt := 0, uClearCnt := 0, s1Raw := 0, elimH4 := 0,
+          s1Off := 0, wCount := 0, h1 := 0, h2 := 0, h3 := 0, h4 := 0 } steps := by
+  unfold auditOffsetTimingExec; dsimp only
+  rw [hM, hz, hf, hm, he, hc1, hc2, hmod0, hmod2, hsteps]
+  simp only [Bool.false_eq_true, ite_false]
 
 /-- Root cutoffs at the largest clipped Step 4B anchor. -/
 theorem poc_cutoffs_at_high_anchor :
     ceilCbrtExec 14841476269624 = 24575 ∧ floor38Exec 14841476269624 = 86956 ∧
     Topologies.Domains.NaturalNumbers.isqrtExec 7420738134812 = 2724103 ∧
     Topologies.Domains.NaturalNumbers.isqrtExec 14841476269624 = 3852463 :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  ⟨eq_ceilCbrtExec (by norm_num) (by norm_num),
+   eq_floor38Exec (by norm_num) (by norm_num),
+   eq_of_le_and_lt_succ_sqrt (by norm_num) (by norm_num),
+   eq_of_le_and_lt_succ_sqrt (by norm_num) (by norm_num)⟩
 
 theorem poc_audit_E214 :
     auditOffsetTimingExec 214 =
@@ -682,25 +806,66 @@ theorem poc_audit_E1000 :
     auditOffsetTimingExec 1000 =
       { E := 1000, z := 10, c1 := 11, c2 := 11, rootM := 22, rootE := 31,
         pStreamCnt := 47, uClearCnt := 40, s1Raw := 15, elimH4 := 2,
-        s1Off := 13, wCount := 27, h1 := 3, h2 := 0, h3 := 7, h4 := 3 } := rfl
+        s1Off := 13, wCount := 27, h1 := 3, h2 := 0, h3 := 7, h4 := 3 } := by
+  let row (p u sr eh so w a b c d : ℕ) : OffsetTimingAuditRow :=
+    { E := 1000, z := 10, c1 := 11, c2 := 11, rootM := 22, rootE := 31,
+      pStreamCnt := p, uClearCnt := u, s1Raw := sr, elimH4 := eh,
+      s1Off := so, wCount := w, h1 := a, h2 := b, h3 := c, h4 := d }
+  rw [auditOffsetTimingExec_mod4 (M := 500) (z := 10) (f := 13) (rootM := 22) (rootE := 31)
+      (c1 := 11) (c2 := 11) (steps := 21 + (21 + (21 + 21)))
+      (by norm_num) (eq_ceilCbrtExec (by norm_num) (by norm_num))
+      (eq_floor38Exec (by norm_num) (by norm_num))
+      (eq_of_le_and_lt_succ_sqrt (by norm_num) (by norm_num))
+      (eq_of_le_and_lt_succ_sqrt (by norm_num) (by norm_num))
+      rfl rfl rfl rfl (by norm_num)]
+  refine auditScanLoop_chunk (acc' := row 15 13 5 1 4 9 1 0 1 2) (p' := 137) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 27 23 8 1 7 16 2 0 2 3) (p' := 263) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 37 32 11 1 10 22 3 0 4 3) (p' := 389) (by norm_num) (by norm_num) rfl ?_
+  rfl
 
 theorem poc_audit_E3004 :
     auditOffsetTimingExec 3004 =
       { E := 3004, z := 15, c1 := 19, c2 := 19, rootM := 38, rootE := 54,
         pStreamCnt := 121, uClearCnt := 64, s1Raw := 28, elimH4 := 3,
-        s1Off := 25, wCount := 39, h1 := 8, h2 := 0, h3 := 11, h4 := 6 } := rfl
+        s1Off := 25, wCount := 39, h1 := 8, h2 := 0, h3 := 11, h4 := 6 } := by
+  let row (p u sr eh so w a b c d : ℕ) : OffsetTimingAuditRow :=
+    { E := 3004, z := 15, c1 := 19, c2 := 19, rootM := 38, rootE := 54,
+      pStreamCnt := p, uClearCnt := u, s1Raw := sr, elimH4 := eh,
+      s1Off := so, wCount := w, h1 := a, h2 := b, h3 := c, h4 := d }
+  rw [auditOffsetTimingExec_mod4 (M := 1502) (z := 15) (f := 20) (rootM := 38) (rootE := 54)
+      (c1 := 19) (c2 := 19)
+      (steps := 25 + (25 + (25 + (25 + (25 + (25 + (25 + (25 + (25 + 26)))))))))
+      (by norm_num) (eq_ceilCbrtExec (by norm_num) (by norm_num))
+      (eq_floor38Exec (by norm_num) (by norm_num))
+      (eq_of_le_and_lt_succ_sqrt (by norm_num) (by norm_num))
+      (eq_of_le_and_lt_succ_sqrt (by norm_num) (by norm_num))
+      rfl rfl rfl rfl (by norm_num)]
+  refine auditScanLoop_chunk (acc' := row 17 8 4 0 4 4 0 0 2 2) (p' := 161) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 31 17 8 0 8 9 2 0 3 3) (p' := 311) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 43 23 10 0 10 13 3 0 4 3) (p' := 461) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 56 30 12 0 12 18 3 0 4 5) (p' := 611) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 66 33 13 0 13 20 4 0 4 5) (p' := 761) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 77 40 17 0 17 23 5 0 7 5) (p' := 911) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 89 45 20 1 19 26 6 0 7 6) (p' := 1061) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 99 53 23 1 22 31 7 0 9 6) (p' := 1211) (by norm_num) (by norm_num) rfl ?_
+  refine auditScanLoop_chunk (acc' := row 109 56 23 1 22 34 7 0 9 6) (p' := 1361) (by norm_num) (by norm_num) rfl ?_
+  rfl
 
-/-- Zero-`decide` certified Goldbach pair at the primorial anchor `E = 60,064 = 2*P_6# + 4`
+/-- Constructive certified Goldbach pair at the primorial anchor `E = 60,064 = 2*P_6# + 4`
     (`47 + 60017 = 60,064`, both `> z = 40`). -/
 theorem poc_goldbach_60064_certified : Nonempty (GoldbachPrimePair 60064) :=
-  goldbachPrimePair_of_cert (E := 60064) (p := 47) (by norm_num) rfl rfl
+  ⟨⟨47, 60017,
+    prime_of_noOddDivTree (d := 2) (by norm_num) (by norm_num) (by norm_num) rfl,
+    prime_of_noOddDivTree (d := 7) (by norm_num) (by norm_num) (by norm_num) rfl,
+    by norm_num, by norm_num⟩⟩
 
-/-- Zero-`decide` certified Goldbach pair at the sampled `2^21` octave minimum `E = 2,090,584`
+/-- Constructive certified Goldbach pair at the sampled `2^21` octave minimum `E = 2,090,584`
     (`227 + 2090357 = 2,090,584`, both `> z = 128`). -/
 theorem poc_goldbach_2090584_certified : Nonempty (GoldbachPrimePair 2090584) :=
-  goldbachPrimePair_of_cert (E := 2090584) (p := 227) (by norm_num) rfl rfl
-
-end
+  ⟨⟨227, 2090357,
+    prime_of_noOddDivTree (d := 3) (by norm_num) (by norm_num) (by norm_num) rfl,
+    prime_of_noOddDivTree (d := 10) (by norm_num) (by norm_num) (by norm_num) rfl,
+    by norm_num, by norm_num⟩⟩
 
 end
 end ExactFlickerTheorem.Goldbach.Research.OffsetTimingReciprocalWave
