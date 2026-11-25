@@ -1,0 +1,66 @@
+{
+  "module": "MURClosure.IncorporatedCreditClock",
+  "source": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/IncorporatedCreditClock.lean",
+  "source_sha256": "1facb5619ce2869849dbf65f6f8db31f05b2bd283dedb398da4d5e45970ea109",
+  "source_lines": 199,
+  "definitions": 1,
+  "public_theorem_count": 7,
+  "public_theorems": [
+    "incorporatedCreditSource_dvd_jointPeriod",
+    "incorporatedCreditPhase_lt",
+    "incorporated_reflected_strike_iff_phase",
+    "jointProperCredit_incorporated_resonance_empty",
+    "jointProperCredit_eq_incorporatedResidueWindow",
+    "jointProperCredit_incorporated_exact_periods",
+    "jointProperCredit_incorporated_floor_bounds"
+  ],
+  "private_theorem_count": 7,
+  "compiler": "Lean4.36.0",
+  "mathlib_commit": "8f0b06a5e55dda386538d4d631fca67d6a523055",
+  "warnings_as_errors": true,
+  "compile_exit_code": 0,
+  "compile_log_empty": true,
+  "axiom_audit_exit_code": 0,
+  "axiom_audited_count": 7,
+  "axiom_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "only_standard_foundations": true,
+  "independent_kernel_replay_exit_code": 0,
+  "kernel_log": "replaying MURClosure.IncorporatedCreditClock\n",
+  "forbidden_tokens": [],
+  "resource_overrides": [],
+  "autoImplicit_false": true,
+  "native_sources_modified": false,
+  "frozen_prior_modules_modified": false,
+  "frozen_hashes_match_receipts": {
+    "ProperCreditClock": "cce014729df6ee0db0c95c5d330e49f8a1fe555659e041fe021a419c2a00cc58",
+    "ProperCreditBudget": "5ccf6e3d438d4d3dd472b935cffee0e86ede96e7422d912e81163497cee4def9"
+  },
+  "transitive_hygiene_claim": false,
+  "native_sources_manifest": "Verification/IncorporatedCreditClockSources.json",
+  "verification_files": [
+    "Verification/IncorporatedCreditClockAudit.lean",
+    "Verification/IncorporatedCreditClockAxioms.log",
+    "Verification/IncorporatedCreditClockCompile.log",
+    "Verification/IncorporatedCreditClockKernel.log"
+  ],
+  "formal_results": [
+    "Every prime ell<p divides the native prior primorial and hence the current joint period D.",
+    "For distinct prime p and ell<p, the native Flicker phase exactly classifies ell-divisibility of guarded reflected addresses.",
+    "If ell divides E, the actual jointProperCredit row is empty because prior-primorial ownership excludes ell from the cofactor and the outer prime is distinct.",
+    "For 5<=ell<p and ell*ell<=E, the actual jointProperCredit set equals the residue window at the unchanged period D, with the existing joint pattern filtered by the native ell-clock phase and the exact square-onset physical clip.",
+    "The count is (n/D)*the filtered-pattern cardinality plus the exact original-phase tail at n%D. The complete-period floor and finite-tail upper envelope are proved on the actual carrier.",
+    "The existing general jointProperCredit_eq_empty_of_below_square supplies the complementary E<ell*ell case without a new duplicate theorem."
+  ],
+  "limitations": [
+    "The optional closed coefficient |R|/(ell-1) under nonresonance has not been proved. The exact filtered-pattern cardinality is used throughout.",
+    "No uniform positive MUR or Goldbach margin is concluded. The floor can be zero when n<D.",
+    "Different source rows can overlap and still require physical union or maximum accounting.",
+    "The new same-period specialization is for prime p and prime 5<=ell<p. The diagonal ell=p rule and the later-source D*ell rule are separate existing regimes.",
+    "No cofactor-primality or composite-rank restriction is imposed; the proper square onset prevents counting prime-self strikes.",
+    "No U<=E assumption is needed; proper positive square onset provides the reflection guard inside the actual credit row."
+  ]
+}

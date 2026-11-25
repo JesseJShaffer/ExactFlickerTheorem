@@ -1,0 +1,104 @@
+{
+  "scope": "Read-only source inspection; exact retrieved bytes matched their source manifests. This receipt does not claim a fresh native compilation.",
+  "sources": [
+    {
+      "module": "LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover",
+      "id": "1Md5KSkw4wtnLcJDWMociKexTpAl_-fsU",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/LimitsAndBounds/Shield_AntiShield/AntiShieldCountercaseCover.lean",
+      "url": "https://drive.google.com/file/d/1Md5KSkw4wtnLcJDWMociKexTpAl_-fsU/view",
+      "imports": [
+        "LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence",
+        "LimitsAndBounds.GPFownershipRules"
+      ],
+      "sha256": "18a30e972cd52b405bf8975c5723257e261fb03c992fb791943e14d3e0bf0022",
+      "size_bytes": 28368
+    },
+    {
+      "module": "Goldbach.Research.SquareTailCoverage",
+      "id": "1LZtf540JynH7Dc2aWGPTw7zo3LkFmD83",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/SquareTailCoverage.lean",
+      "url": "https://drive.google.com/file/d/1LZtf540JynH7Dc2aWGPTw7zo3LkFmD83/view",
+      "imports": [
+        "Goldbach.Research.FlickerFTDMTransmission"
+      ],
+      "sha256": "b478fa829b8ebb878c0143dea531b1919388a75abae8dd04b94911c499b83595",
+      "size_bytes": 11614
+    },
+    {
+      "module": "Goldbach.Research.PvenChannelPartition",
+      "id": "1It_fZNS_JZAD2cZxGZlHhW1KkYQfdKBj",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PvenChannelPartition.lean",
+      "url": "https://drive.google.com/file/d/1It_fZNS_JZAD2cZxGZlHhW1KkYQfdKBj/view",
+      "imports": [
+        "Goldbach.Research.PvenFlickerFTDMBridge"
+      ],
+      "sha256": "70afd80240b97569696276ec193d5daeb9f26716ce2bfd0c74aba4348fc0a34b",
+      "size_bytes": 22559
+    },
+    {
+      "name": "PrimorialBisection.lean",
+      "id": "156ASiUWaisrmin79jbTWtLMoXldKnkC8",
+      "url": "https://drive.google.com/file/d/156ASiUWaisrmin79jbTWtLMoXldKnkC8/view?usp=drivesdk",
+      "modified": "2026-11-21T13:49:34.062Z",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/ProofPathChecks/PrimorialBisection.lean",
+      "size_bytes": 5643,
+      "sha256": "8e3643957200eed0260e5fd9e4a91daef349a29cbbe453c252ec5668470abdd9"
+    },
+    {
+      "name": "TargetEnvelopeBisection.lean",
+      "url": "https://drive.google.com/file/d/1gzRddQ-ocYG6WDCCLaGFRRNEXneEorvW/view?usp=drivesdk",
+      "source_id": "1gzRddQ-ocYG6WDCCLaGFRRNEXneEorvW",
+      "size_bytes": 7448,
+      "sha256": "c552a92dea82324dedd323c25d6fd1d21102d530b6aaaa745bee34fa504069c4",
+      "status": "source_retrieved_not_kernel_replayed"
+    },
+    {
+      "name": "Stage23DonorWindow.lean",
+      "url": "https://drive.google.com/file/d/1Fg5O_c-ruYsz3PC4cnUGXPWv8TaVCkms/view?usp=drivesdk",
+      "size_bytes": 22066,
+      "sha256": "9d30cd7a5faa4e706f35559e330c35883b3abf44b4ecfe069c006fec77731968",
+      "status": "source_retrieved_not_kernel_replayed"
+    },
+    {
+      "name": "MovingDonorWindow.lean",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/anchor_update/MovingDonorWindow.lean",
+      "url": "https://drive.google.com/file/d/1fA3lm8iRe8gofQd8ltebiVDSPNiqrzsP/view?usp=drivesdk",
+      "sha256": "97b6203d377e8920b538652934d4cbe5762c72a81121fae3abcde53f9f2750d6",
+      "size_bytes": 12081,
+      "status": "source_retrieved_not_kernel_replayed"
+    },
+    {
+      "name": "PrimorialWaveStage19.lean",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/anchor_update/PrimorialWaveStage19.lean",
+      "url": "https://drive.google.com/file/d/126lHypd5lSyXHm0AwS7EevBgbaRPsHJu/view?usp=drivesdk",
+      "sha256": "380f836e105b5d6586be3394b5f2677c152577e47186cb84407ac1283645e495",
+      "size_bytes": 6261,
+      "status": "source_retrieved_not_kernel_replayed"
+    }
+  ],
+  "new_module_receipt": "Verification/AnchoredCosetBisectionVerification.json",
+  "source_findings": "Verification/AnchoredCosetBisectionNotes.md",
+  "residual_definition": "4 <= M and not Nat.Prime M and not Nat.Prime (2*M-3)",
+  "compiled_native_prefix": {
+    "even_target_maximum": 4194304,
+    "midpoint_maximum": 2097152,
+    "declaration": "ExactFlickerTheorem.Goldbach.Research.SquareTailCoverage.goldbach_through_4194304"
+  },
+  "latest_retrieved_prefix": {
+    "even_target_maximum": 223093290,
+    "midpoint_maximum": 111546645,
+    "declaration": "ExactFlickerTheorem.Goldbach.Research.MirroredMUR.goldbach_through_223093290",
+    "status": "actual_source_read_not_independently_replayed",
+    "retrieved_direct_provider_sources": [
+      "Goldbach.Research.MirroredMUR.MovingDonorWindow",
+      "Goldbach.Research.PairedContinuation.PrimorialWaveStage19"
+    ],
+    "missing_transitive_provider_frontier": [
+      "Goldbach.Research.MirroredMUR.BitmapRemainder",
+      "Goldbach.Research.PairedContinuation.PrimorialWaveBank",
+      "Goldbach.Research.PairedContinuation.PeanoCofactorBand"
+    ],
+    "direct_provider_status": "sources_retrieved_not_locally_replayed"
+  },
+  "fixed_bank_limit": "Stage23DonorWindow.stage23_blocked_copies proves unbounded all-sixteen-donor failures in every multiplier class; unbounded successful copies do not imply success on every copy."
+}

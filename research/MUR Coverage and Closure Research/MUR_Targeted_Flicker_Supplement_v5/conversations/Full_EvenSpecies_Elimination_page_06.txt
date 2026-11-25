@@ -1,0 +1,385 @@
+Subfamily (
+)
+Midpoint
+High-Prime Pair
+Rails (
+)
+Pure Square (
+)
+Exposure
+Natural Geometry & Best Certificate
+ (odd,
+)
+,
+Zero pure squares on
+either arm (8/8 mod-30
+wheel immunity via #140)
+Midpoint-Friendly (Cleanest): Odd coprime midpoint (
+ can
+be prime); high radii 
+; zero square strikes anywhere
+on the fold.
+ (odd,
+)
+,
+ absorbs squares (
+); 
+ square-
+immune
+Midpoint-Friendly (Asymmetric): Odd coprime midpoint; high
+radii 
+; restrict the certificate to the 
+ channel
+to drop pure squares.
+ (even, 
+)
+,
+ only (
+ active rails
+square-immune)
+Extremis-Friendly (Threeven, 
+ supply): 
+, giving a wide guarded Extremis window 
+ and both signed owner-3 directions (
+).
+ (odd, 
+)
+,
+ only (
+ active rails
+square-immune)
+Extremis-Friendly (Threeven, 
+ supply): Same 
+shield and 
+ density as 
+, with disjoint 
+ completely
+square-immune.
+ (even, 
+)
+ only
+Zero pure squares on
+either arm (8/8 mod-30
+wheel immunity via #140)
+Interior / Remaining Subfamily (Square-Immune): Even
+midpoint blocks diagonal; 
+ shrinks Extremis guard
+(proved empty on 
+). Best served by
+growing aligned child + #140 8/8 immunity.
+ (even, 
+)
+ only
+ absorbs 100% of
+squares; 
+ square-
+immune
+Interior / Remaining Subfamily (Hardest): Even midpoint,
+, single cross-rail, and 
+ takes full square load.
+Requires growing aligned child or centered phase mass (
+, or 
+–  on progressions).
+Notice how cleanly that lines up with your intuition:
+ and 
+ are genuinely Midpoint-Friendly (coprime odd midpoint, radii 
+, with 
+ completely free of pure prime squares).
+ and 
+ are genuinely Extremis-Friendly (Threeven 
+ forces 
+, doubles admissible supply 
+, and settled 2,023 /
+2,310 tested targets on the Extremis guard alone).
+ and 
+ are the remaining subfamilies — neither the midpoint diagonal nor the 
+ Extremis shield gives an easy win because 
+ is
+even and 
+.
+2. The 3-Certificate Lean Portfolio (With Adaptive Windows, Zero Fixed-Radius Traps)
+Because fixed midpoint widths miss arbitrarily far out (CayleyShieldWaveWindow.lean: width 420 misses at 
+, first winning radius
+449) and fixed Extremis cutoffs miss on large primorial multiples (SquareTailCoverage.lean) and on 
+(GuardedShield.lean), every certificate must scale its minimum window adaptively with 
+:
+Certificate 1 — Midpoint-Friendly Subfamilies (
+)
+Fast Gate (Zero-Radius): Check midpoint primality (Core_Singleton 
+).
+Adaptive Minimum Window: Two centered adaptive primorial wavelengths around 
+ using the largest primorial 
+(CayleyShieldWaveWindow.lean), or the single square-shell fold 
+ enclosing 
+(LegendreBisectionOverlap.lean).
+Why this window: 
+ grows automatically with 
+ (avoiding fixed-width misses), carries exact full-wave head count
+ with zero clipping error, and passed exhaustively through 
+ on two waves.
+Square-Elimination Upgrade: On 
+, import #140's mod30_wheel_exact_eight_sqa_immune_of_mod6_eq_four (8/8 wheel square
+extinction). On 
+, route onto the 
+ sub-carrier where pure squares cannot land.
+Certificate Inequality (Unfolding-Free): On the adaptive 2-wave carrier 
+, combine phase-inverted 
+ single counts with
+disjoint-matching C_{p,q} / MixedOwnerRootFold bilateral overlap credits 
+:
+E mod 12
+E/2 mod 6
+p
+​, p
+​ ≥
+1
+2
+7
+p2
+E
+​
+10
+5
+gcd = 1
+(R
+​, R
+​)
+5
+5
+(R
+​, R )
+11
+11
+E/2
+0 (mod 6)
+E
+​2
+1
+gcd = 1
+(R
+​, R
+​)
+1
+1
+(R
+​, R
+​)
+7
+7
+R
+​1
+E = p +
+2
+1 ≡2
+(mod 24) R
+​7
+0 (mod 6)
+(R
+​, R
+​)
+7
+7
+E
+​0
+0
+3 ∣
+E/2
+(R
+​, R
+​)
+1
+11
+(R
+​, R
+​)
+5
+7
+R
+​1
+3/4
+2×
+3 ∣E ⟹
+q
+​ ≥
+E
+5
+(E −
+q
+​, E −
+E
+2
+3]
+u ± 2
+E
+​6
+3
+3 ∣
+E/2
+(R
+​, R
+​)
+1
+5
+(R
+​, R
+​)
+7
+11
+R
+​1
+3/4
+2×
+q
+​ ≥
+E
+5
+2×
+E
+​0
+(R
+​, R
+​)
+7
+11
+E
+​4
+2
+3 ∤
+E
+(R
+​, R
+​)
+5
+11
+q
+​ =
+E
+3
+E = 60,100 + 5,700k
+E
+​8
+4
+3 ∤
+E
+(R
+​, R
+​)
+1
+7
+R
+​1
+R
+​7
+q
+​ =
+E
+3
+R
+​1
+F ≥
+10
+F ≥4 5
+E
+​
+10
+E
+​2
+0 (mod 6)
+E
+​
+10
+E
+​0
+E
+​6
+3 ∣E
+q
+​ ≥
+E
+5
+A
+​ ≈
+≥7
+2k
+E
+​4
+E
+​8
+q
+​
+E
+E/2
+3 ∤E
+k = 22,271
+E = 60,100 + 5,700k
+E
+E
+​, E
+​
+10
+2
+⟹E/2 + E/2 = E
+E/2
+W(E) = z# ≤E/2
+I
+​ =
+s
+(s , (s +
+2
+1) )
+2
+E/2
+W(E) ≫
+​
+ln E
+E
+E
+2A
+​(E) =
+W
+2
+​(p −
+∏p≤z
+ν
+​(E))
+p
+E = 1,021,022
+E
+​
+10
+E
+​2
+(R
+​, R
+​)
+7
+7
+V
+β
+​ =
+p
++
+β
+​ +
+p
+−
+Δ
+​(E)
+p
+O
+∣V ∣+ O
+​ +
+same
+O
+​ >
+diff
+∣T ∩A
+​∣+
+B
+∣K(T ∖A
+​)∣.
+B
+11/22/26, 8:37 AM
+Branch • Goldbach Closure Path
+https://gemini.google.com/app/91920e4014eae124
+29/37

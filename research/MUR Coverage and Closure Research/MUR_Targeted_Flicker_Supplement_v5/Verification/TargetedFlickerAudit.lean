@@ -1,0 +1,14 @@
+import MURClosure.TargetedFlicker
+
+set_option autoImplicit false
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.upperProperStrikeDonors_subset_seed
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_upperProperStrikeDonors_le_one
+#print axioms FiveUP.MUR.ReciprocalCofactor.upperProperStrikeDonors_eq_empty_of_seed_absent
+#print axioms FiveUP.MUR.ReciprocalCofactor.upperProperStrikeDonors_eq_empty_of_coprime
+#print axioms FiveUP.MUR.ReciprocalCofactor.alignedCofactors_eq_empty_of_coprime
+#print axioms FiveUP.MUR.ReciprocalCofactor.alignedProducts_eq_nonresonant_of_seed_absent
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_semiprimeDonorLosses_eq_nonresonant_sum_of_seed_absent
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_semiprimeDonorLosses_eq_nonresonant_sum_of_coprime
+#print axioms FiveUP.MUR.ReciprocalCofactor.gcd_dvd_target_of_mixed_divisibility
+#print axioms FiveUP.MUR.ReciprocalCofactor.mixed_divisibility_filter_eq_empty

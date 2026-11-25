@@ -1,0 +1,11 @@
+import MURClosure.ShortCreditPairClock
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_eq_empty_of_inactive
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_self_eq_empty_of_nonresonant
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditPairClipLength_eq_min
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditPairClipLength_of_le
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditPairPeriod_eq_mul
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_pair_eq_residueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_pair_card_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_pair_eq_residueWindow_of_le
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_pair_card_exact_periods_of_le

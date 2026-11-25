@@ -1,0 +1,451 @@
+ raise FileNotFoundError(f"Missing imported module file: {full_path}")
+forbidden_pattern = re.compile(r"\b(sorry|admit|decide|native_decide|axiom)\b")
+violations = {}
+def strip_comments(text: str) -> str:
+ text = re.sub(r"/-.*?-/", "", text, flags=re.S)
+ text = re.sub(r"--.*$", "", text, flags=re.M)
+ return text
+for fpath in [lib_path] + module_files:
+ cleaned = strip_comments(fpath.read_text(encoding="utf-8"))
+ hits = forbidden_pattern.findall(cleaned)
+ if hits:
+ violations[fpath.name] = hits
+extra_files = [
+ ES_DIR / "lakefile.lean",
+ ES_DIR / "lakefile.toml",
+ ES_DIR / "lean-toolchain",
+ ES_DIR / "audit_reports" / "review_fiberspace_esrh_library.py",
+ ES_DIR / "audit_reports" / "FiberSpaceESRHLibrary_Full_Source_Review.md",
+ ES_DIR / "audit_reports" / "FiberSpaceESRHLibrary_Full_Source_Review.json",
+]
+bundle_path = ES_DIR / "ES_Zeros_Nov8_200_Module_Spine_Step21_211_Bundle.tar.gz"
+manifest_path = ES_DIR / "audit_reports" / "ES_Zeros_Nov8_200_Module_Spine_Manifest.json"
+all_files = [lib_path] + module_files + [p for p in extra_files if p.exists()]
+file_hashes = {}
+with tarfile.open(bundle_path, "w:gz") as tar:
+ for fpath in all_files:
+ rel = fpath.relative_to(ES_DIR)
+ tar.add(fpath, arcname=str(rel))
+ file_hashes[str(rel)] = hashlib.sha256(fpath.read_bytes()).hexdigest()
+bundle_sha256 = hashlib.sha256(bundle_path.read_bytes()).hexdigest()
+bundle_size_mb = bundle_path.stat().st_size / (1024 * 1024)
+manifest = {
+ "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+ "bundle_file": str(bundle_path),
+ "bundle_sha256": bundle_sha256,
+ "bundle_size_bytes": bundle_path.stat().st_size,
+ "spine_module_count": len(module_files),
+ "forbidden_token_violations": violations,
+ "files": file_hashes,
+}
+manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+print("=" * 88)
+print(f"[AUDIT] Spine modules verified: {len(module_files)} | Forbidden tokens: {len(violations)}")
+print(f"[BUNDLE] {bundle_path} ({bundle_size_mb:.2f} MB)")
+print(f"[SHA256] {bundle_sha256}")
+print("=" * 88)
+EOF
+User prompt: "Build completed successfully (18681 jobs). " - Back to design architecture. What still remains - Without producing the additional lean.
+Response: With Step211 compiled into the 200-module library, all external h_* hypothesis parameters in Params have been eliminated. Every
+theorem in Step210 and Step211 now takes only raw natural numbers (M W q ... : ℕ).
+Here is the exact architectural picture of what Step211 just locked in and the single internal implication (→) that still remains inside Theorem 4.1
+(bitwise_mur_stepping_and_rq_tq_comb_goldbach_closure).
+1. What Is Now 100% Closed Without Any Arrow
+In Step211, the compiler has verified four unconditional facts for all :
+1. The Initial Bitmap at Is Unconditionally Non-Empty: At , every lower prime reflects to an odd candidate
+ with . Thus:
+M ≥ 6
+q = 3 q = 3 M − r ∈ [3, M − 1]
+u = M + r ≥ M + 1 minFac(u) ≥ 3
+11/8/26, 4:48 AM Branch • Math Agent Setup
+https://gemini.google.com/app/f2719dcac3617060 220/225So the starting bitmap is guaranteed non-empty and strictly larger than the set of active lower owner primes 
+.
+2. Exact Bitwise Sieve Equivalence ( ): Stepping the bitwise filter bitwiseStepFlickerSet across every
+prime strips out all composites in the upper frame and leaves the exact Goldbach prime-pair survivor set:
+Therefore, proving that at least one bit survives at is 100% identical to proving .
+3. Exact Dual-Band Fibonacci Gear Decomposition (SQ1 + P2): For any window and cutoff , the composite set partitions
+into the disjoint LPF owner fibers of and into the two gear bands:
+where the PseudoSquare gear SQ1 has at most hit per prime across the entire frame and at most hit total across all primes combined
+inside any sub- block.
+4. Unconditional and Two-Comb Bitmap Lower Bounds: On any window and cutoff :
+.
+2. What Still Remains: The Single Internal → in Theorem 4.1
+Inside the conclusion of Theorem 4.1 (bitwise_mur_stepping_and_rq_tq_comb_goldbach_closure), (goldbachSet M3).Nonempty
+still sits behind one → implication:
+In plain arithmetic terms: we have built the entire bitwise machine and proved that if the bitwise survivor check returns true (or if ), then
+Goldbach holds for —and we proved that executeBlockVsFlickerBool and executeExactSpeciesVsFlickerBool are unconditionally
+true—but we have not yet proved a lemma that forces executeUpperMURSurvivorBool M3 W q = true (or ) for the same
+ pair across all .
+3. The Three Architectural Ways to Discharge That Final →
+Because all three of our mechanisms (bitwiseStepFlickerSet, , and the Dual-Band SQ1 + P2 sub- bounds) are now wired into
+Step211, closing that single → requires proving one of the following three arithmetic bridges:
+Bridge Option 1 — The Bitwise Stepping Non-Annihilation Law ( ): We start at with the full lower-prime
+bitmap , which we already proved has ones (strictly more ones than the number of stepping primes
+).
+What must be proved: As we execute bitwiseStepFlickerSet for each active prime , using the 4-step FibonacciLucas phase escape (Step167/Step183) or the PrefixCoset return period , the total number of distinct bits zeroed out across
+the steps is strictly less than (for example, showing that the average number of lower-prime bits
+removed per active prime is , or that the excess lower primes outnumber the multi-hit P2 cofactor strikes).
+Bridge Option 2 — The Local Sub- Window / Comb-Gap Law: Instead of running the bitwise sieve across the entire
+frame (where a small prime can hit multiple times at stride ), we restrict the carrier to a single window 
+of diameter .
+Inside , we already proved in Theorem 2.1 that and each prime can hit at most once, so counts
+at most one hit per active prime whose firstStrikeFrom lands in .
+What must be proved: For our chosen cutoff and window , the number of rough/flicker candidates in exceeds the
+number of active primes that have a multiple landing inside .
+Bridge Option 3 — The Two-Comb Intersection Law ( ): Using the Two-Comb bound already in Theorem 3.1
+(J.card < B_L.card + B_U.card → 1 ≤ (witnessMask J M).card):
+F(M, W, 3) = UW , ∣F(M, 1, 3)∣ = ∣A(M, 3)∣ + ∣PL,> 2M ∣ > ∣A(M, 3)∣ ≥ 0.
+F(M, 1, 3) A(M, 3) =
+{p prime ∣ 3 ≤ p ≤ ⌊ 2M⌋}
+q = 3⟷q = ⌊ 2M⌋ + 1
+p0 ∈ A(M, 3)
+F(M, W, ⌊ 2M⌋ + 1) = S(M, W, 3) = F(M, W, 3) ∖ C(M, W, 3).
+q = ⌊ 2M⌋ + 1 ∣C(M, W, 3)∣ < ∣F(M, W, 3)∣
+W q C(M, W, q)
+p ∈ A(M, q)
+∣C(M, W, q)∣ = ∣Fiber(U , q, p)∣ =
+p∈A(M,q)
+∑ W ∣SQ1(UW , q)∣ + ∣P2(UW , q)∣,
+1 1
+2q
+∣RQ∣ − TQ W q
+∣S(M, W, q)∣ ≥ ∣RQ∣ − TQ and ∣Witness(J)∣ ≥ ∣BL(J)∣ + ∣BU (J)∣ − ∣J∣
+(executeUpperMURSurvivorBool M3 W q = true ∨ TQ < ∣RQ∣) ⟹ (goldbachSet M3).Nonempty.
+TQ < ∣RQ∣
+M3
+TQ < ∣RQ∣
+(W, q) M3 ≥ 3
+∣RQ∣ − TQ 2q
+q = 3 → ⌊ 2M⌋ + 1 q = 3
+F(M, 1, 3) ∣A(M, 3)∣ + ∣P ∣ L,> 2M
+∣A(M, 3)∣
+p ∈ A(M, 3)
+Pp,1(A)
+∣A(M, 3)∣ ∣A(M, 3)∣ + ∣P ∣ L,> 2M
+p ∈ A(M, 3) ≤ 1 ∣P ∣ L,> 2M
+2q ∣RQ(J)∣ > TQ(J)
+[M + 1, 2M − 3] p ∈ A(M, q) 2p J
+< 2q
+J ∣SQ1(J)∣ ≤ 1 p ∈ A(M, q) TQ(J)
+J
+q(M) J ∣RQ(J)∣ J
+TQ(J) J
+∣BL(J)∣ + ∣BU (J)∣ > ∣J∣
+11/8/26, 4:48 AM Branch • Math Agent Setup
+https://gemini.google.com/app/f2719dcac3617060 221/225What must be proved: Exhibiting a screened carrier (such as the PrefixCoset survivor carrier where
+primes are already cleared on both rails) on which the sum of lower-prime and upper-prime counts exceeds .
+Which of these three bridges (Option 1: Bitwise Step Non-Annihilation across , Option 2: Local Sub- Window 
+, or Option 3: Screened Two-Comb ) fits how you want to eliminate that last internal →?
+User prompt: We can use Bridge Option 2. Consider for a limit on the cobminatorics -For an even number E and prime complement Pn > E/4 can
+only produce 2 semiprimes. Pn *2 and Pn *3. For any Pn > E/8 it can only produce 1 3-addic (product of 3 primes) 1 SQ-A/P-A (product of a square
+and a prime Pn *4) and 4 semi primes. Pn= E/8 can also produce 1 P-A/C-A. No more.
+Response: That and cofactor ceiling gives us a sharp, finite combinatorial table—and when we project it onto the Odd Upper MUR Frame
+, it collapses even further.
+Here is the exact arithmetic verification of your bounds and how they structure Bridge Option 2 (without generating any Lean code yet).
+1. Exact Verification of the and Combinatorial Limits
+For any even number and any prime , every multiple is completely determined by its integer cofactor 
+:
+Prime Band
+Cofactor Ceiling All Multiples by
+Exact Species
+Odd Multiples on the MUR
+Rail ( Odd)
+Odd Multiples Landing in
+Upper MUR 
+(Upper
+MUR)
+0 composites 0 0
+1 semiprime: 0 (since ) 0
+2 semiprimes: 1 semiprime: 1 semiprime:
+4 semiprimes:
+1 SQ-A/P-A (P_SQ):
+1 3-adic (P-3):
+3 semiprimes:
+0 P_SQ, 0 P-3 (since
+ are even)
+At most 2 semiprimes:
+• : (1)
+• : 
+(2)
+• : (1, as
+)
+• : 
+(2, as )
+(or
+)
+ added
+Adds 1 P-A/C-A (P_C): 0 (since is even) 0 additional odd multiples
+2. Three Key Mathematical Consequences for Bridge Option 2
+1. All Higher-Species Multiples in Are Even and Vanish on the Odd MUR Bitmap:
+For any , the only non-semiprime multiples below are (SQ-A/P-A), (P-3), and (P-A/C-A).
+Every single one of those has an even cofactor ( ). Because our MUR carrier only tests odd numbers , none of
+ can ever strike an odd MUR coordinate!
+In fact, the first odd SQ-A/P-A cofactor is ( ), the first odd P-3 cofactor is ( ), and the first
+odd P-A/C-A cofactor is ( ).
+J ⊆ murRadiusWindow M
+≤ Pn ∣J∣
+p ∈ A(M, 3) 2q ∣RQ(J)∣ >
+TQ(J) ∣BL∣ + ∣BU ∣ > ∣J∣
+E/4 E/8
+(E/2, E)
+E/4 E/8
+E = 2M Pn m = c ⋅ Pn ≤ E 2 ≤ c ≤
+⌊E/Pn⌋
+c ≤
+⌊E/Pn⌋
+c ⋅ Pn ≤ E
+c (E/2, E)
+Pn > E/2
+c ≤ 1
+E/3 < Pn ≤ E/2 c = 2 2Pn 3Pn > E
+E/4 < Pn ≤ E/3 c ∈ {2, 3} 2Pn, 3Pn 3Pn 3Pn
+E/8 < Pn ≤ E/4 c ∈ {2, 3, 4, 5, 6, 7}
+2Pn, 3Pn, 5Pn, 7Pn
+4Pn =
+2 P
+2 n
+6Pn = 2 ⋅ 3 ⋅
+Pn
+3Pn, 5Pn, 7Pn
+4Pn, 6Pn
+(E/5, E/4] {3Pn}
+(E/6, E/5] {3Pn, 5Pn}
+(E/7, E/6] {5Pn}
+3Pn ≤ E/2
+(E/8, E/7] {5Pn, 7Pn}
+3Pn ≤ E/2
+Pn = E/8
+8Pn ≤ E < 9Pn
+c = 8 = 2
+3
+8Pn = 2 P
+3 n
+8Pn
+(E/8, E/2)
+Pn ≥ E/8 E 4Pn 6Pn 8Pn
+4, 6, 8 u = E − L
+2Pn, 4Pn, 6Pn, 8Pn
+9 = 3
+2 Pn ≤ E/9 15 = 3 ⋅ 5 Pn ≤ E/15
+27 = 3
+3 Pn ≤ E/27
+11/8/26, 4:48 AM Branch • Math Agent Setup
+https://gemini.google.com/app/f2719dcac3617060 222/2252. The Midpoint Cutoff Halves the Odd Semiprimes Again:
+For an odd multiple to obstruct the Upper MUR frame, it must lie strictly above , which requires .
+Therefore, as soon as , the multiple satisfies —meaning falls in the Lower MUR frame and can
+no longer strike the Upper MUR frame!
+As a result, across the entire band :
+Primes in produce odd upper-frame strikes (pure Goldbach candidates!).
+Primes in produce exactly odd upper-frame strike.
+Primes in produce at most odd upper-frame strikes.
+3. Why Least-Prime-Factor (LPF) Ownership Eliminates Overcounting on :
+In the certificate (Step195), only counts a strike by prime at position if is the least prime factor of
+ (which requires , so ).
+For any odd multiple where and , the cofactor is smaller than whenever (
+).
+That means are actually owned by the small primes (which are already screened out as soon as our prefix coset
+cutoff )!
+3. Designing Bridge Option 2 Around This Dyadic Cofactor Table
+Let's look at how clean this makes Bridge Option 2:
+1. Exact Dyadic Cofactor Lemma (E/4 and E/8 Species Ceiling): We formalize the exact cofactor classification you stated for any 
+and prime :
+If : (at most 2 semiprimes total; at most 1 odd semiprime ; and 0 odd semiprimes in the upper frame when
+).
+If : (at most 4 semiprimes , 1 P_SQ at , 1 P-3 at ; plus 1 P_C at when
+), and on the odd Upper MUR frame , all even cofactors vanish and at most 2 odd semiprimes can land in .
+2. Coupling to the Local Window ( ): Once the primes in are bounded by (and completely
+cleared on the odd rail once screens out cofactors !), the only composites that can survive in for are those
+whose cofactor is also (which forces ).
+To lock down the next step of the design before we write any Lean: How do you want to continue this cofactor staircase below (e.g., , or
+the general cutoff where the only odd cofactors are already eliminated by the PrefixCoset wheel)?
+User prompt: "general cutoff Pn>E/Pk#P_n > E / P_k\# Pn >E/Pk #" for exact counts seems to be the path that has gotten us this far.
+Response:
+User prompt: Let me rephrase for accuracy. I would ike the generalization of the E/2 E/4 E/8 E/16 rule. I was working on the math and you presented
+"general cutoff Pn>E/Pk#P_n > E / P_k\# Pn >E/Pk #" but you doid not state 'generalized' just a general cutoff. - It looks like the generalized rule to
+me. If so lets use it for stronger limits.
+Response: Yes—both rules are instances of a single Generalized Quotient-Cofactor Law for , which you can evaluate at 
+(giving the exact dyadic rule) and at (giving the Primorial/PrefixCoset rule).
+Here is the exact generalized formulation in arithmetic and set-logic terms so we can confirm the math before touching any Lean code.
+1. The Generalized Dyadic Rule ( for )
+For any even target , let lie in the -th dyadic band:
+E/2 = M
+c ⋅ Pn M = E/2 c > 2Pn
+E
+Pn ≤ E/6 3Pn 3Pn ≤ E/2 = M 3Pn
+Pn ∈ (E/8, E/2]
+(E/3, E/2] 0
+(E/5, E/3] ∪ (E/7, E/6] 1
+(E/6, E/5] ∪ (E/8, E/7] 2
+(E/8, E/2]
+∣RQ(J)∣ − TQ(J) TQ(J) q u ∈ J q
+u q
+2 ≤ u < E q ≤ ⌊ E⌋
+c ⋅ Pn Pn > E/8 c ∈ {3, 5, 7} c ∈ {3, 5, 7} Pn Pn > 7
+E ≥ 64
+3Pn, 5Pn, 7Pn 3, 5, 7
+Q ≥ 11
+E = 2M
+Pn
+Pn > E/4 c ∈ {2, 3} 3Pn
+Pn > E/3
+Pn > E/8 c ∈ {2, 3, 4, 5, 6, 7} 2Pn, 3Pn, 5Pn, 7Pn 4Pn 6Pn 8Pn
+8Pn = E (E/2, E) (E/2, E)
+J ∣RQ(J)∣ > TQ(J) (E/8, E/2) {3Pn, 5Pn, 7Pn}
+Q > 7 3, 5, 7 RQ(J) Q ≥ 11
+c ≥ Q ≥ 11 Pn ≤ E/Q ≤ E/11 < E/8
+E/8 E/16
+Pn > E/Pk# < Q
+Pn > E/K K = 2m
+E/2, E/4, E/8, E/16,… K = Pk#
+Pn > E/2m E/2, E/4, E/8, E/16,…
+E = 2M Pn m
+<
+2m
+E
+Pn ≤ (m ≥
+2m−1
+E
+1).
+11/8/26, 4:48 AM Branch • Math Agent Setup
+https://gemini.google.com/app/f2719dcac3617060 223/225Any multiple is determined by its cofactor :
+1. Global Cofactor Ceiling ( ): Since , the cofactor must satisfy (with possible only at the exact
+boundary ).
+Maximum Factor Depth: By the 2-adic ceiling (Step193), , so has at most prime factors total (
+), and on the odd rail .
+Total Odd Multiples Below : Only odd cofactors produce odd multiples, giving at most odd
+multiples of across the entire number line up to .
+2. The Upper-MUR Halving Law (At Most Odd Multiples in ): To land inside the Upper MUR Frame ,
+the cofactor must satisfy both bounds:
+Because , every cofactor has already shifted into the Lower MUR Frame and can no
+longer strike the Upper MUR Frame!
+Furthermore, for any fixed , the Upper-MUR cofactor interval has total width .
+An interval of width contains at most consecutive integers, at most half of which are odd.
+Generalized Dyadic Upper-MUR Cap: For every , a prime can produce at most odd
+composites in the Upper MUR frame :
+Band Dyadic Range All Cofactors 
+Species Breakdown of Odd Cofactors Max Odd Hits in Upper MUR
+None ( ) 0
+1 semiprime ( )
+3 semiprimes ( ) (even P_SQ, P-3
+vanish on odd rail)
+5 semiprimes ( ), 1 P_SQ ( ), 1
+P-3 ( )
+General Odd with 
+2. Unifying with the Generalized Primorial Cutoff ( )
+Now look at what happens when we state the law for a general divisor ceiling ( , so ) and intersect it with our PrefixCoset
+Flicker Set (where all primes have been screened out, so the cutoff is ):
+The Cofactor Inheritance Lemma: Suppose is a composite ( ) that survived the PrefixCoset screen through .
+Because has no prime factor and divides , the cofactor cannot have any prime factor either:
+Combining with the ceiling (from ) gives three stronger limits that generalize the 
+rule to any stage :
+1. Complete Annihilation Above ( ):
+Because the smallest integer with is itself, every prime has ZERO surviving
+multiples in !
+For example, at ( ), every prime has 0 hits in . At ( ), every prime
+ (which includes the entire staircase!) has 0 hits in !
+2. Pure Semiprime Collapse Above ( ):
+u = c ⋅ Pn ≤ E c = u/Pn
+c < 2m Pn > E/2m 2 ≤ c ≤ 2m − 1 c = 2m
+Pn = E/2m
+Ω(c) ≤ m − 1 u = c ⋅ Pn m Ω(u) ≤ m Ω(c) ≤ ⌊log3(2m − 1)⌋
+E c ∈ {3, 5, 7,…, 2m − 1} 2m−1 − 1
+Pn E
+2m−2 (E/2, E) (M, 2M) = (E/2, E)
+c
+<
+2Pn
+E
+c < . Pn
+E
+Pn ≤ E/2m−1 ⟹ 2P ≥n
+E 2m−2 c ≤ 2m−2 ≤ E/2
+Pn ∈ (E/2 , E/2 ] m m−1 ( , 2Pn
+E
+Pn
+E ) 2P <nE 2m−1
+< 2m−1 2m−1
+m ≥ 2 Pn ∈ (E/2 , E/2 ] m m−1 2m−2
+(E/2, E)
+m
+c <
+2m < 2m
+(E/2, E)
+m = 1 Pn > E/2 c < 2 0
+m = 2 E/4 < Pn ≤ E/2 {2, 3} 3Pn 2
+2−2 = 1
+m = 3 E/8 < Pn ≤ E/4 {2,…, 7}
+3, 5, 7Pn 4Pn 6Pn 2
+3−2 = 2
+m = 4 E/16 < Pn ≤
+E/8
+{2,…, 15}
+3, 5, 7, 11, 13Pn 9Pn
+15Pn
+2
+4−2 = 4
+m
+E/2m < Pn ≤
+E/2m−1 {2,…, 2m − 1} c ∈ [3, 2m − 1] Ω(c) ≤ ⌊log3(2m − 1)⌋ 2m−2
+Pn > E/Pk#
+K Pn > E/K c < K
+RQ ≤ Pk Q = Pk+1
+u = c ⋅ Pn ∈ RQ c ≥ 2 Pk
+u < Q = Pk+1 c u c < Q = Pk+1
+u = c ⋅ Pn ∈ RQ ⟹ minFac(c) ≥ Q = Pk+1.
+minFac(c) ≥ Pk+1 c < K Pn > E/K E/2, E/4, E/8, E/16
+k
+E/Pk+1 K = Pk+1
+c ≥ 2 minFac(c) ≥ Pk+1 c = Pk+1 Pn > E/Pk+1
+RQ
+P3# = 30 Q = P4 = 7 Pn > E/7 R7 P6# = 30, 030 Q = P7 = 17
+Pn > E/17 E/2, E/4, E/8, E/16 R17
+E/Pk+1
+2 K = Pk+12
+11/8/26, 4:48 AM Branch • Math Agent Setup
+https://gemini.google.com/app/f2719dcac3617060 224/225For any prime , the cofactor satisfies and .
+By Step183/Step190, any integer with is strictly prime.
+Therefore, in , no prime can produce P-3, P_SQ, or P_C—its surviving multiples in are 100% pure semiprimes
+ for primes .
+3. Primorial Horizon ( , so ):
+For any prime , its cofactor in is strictly bounded by with .
+That means must belong to the exact PrefixCoset survivor set below (the exact set whose cardinality and 13-species counts
+are locked in Step184 and Step195, with factor depth )!
+3. How This Strengthens Bridge Option 2
+When we apply both generalized rules to Bridge Option 2 on a local window screened at :
+1. The Dyadic Rule ( ) caps the raw unscreened odd Upper-MUR multiples of any prime in the -th band at (giving 
+for ).
+2. The Primorial/Screen Rule ( on ) proves that once we apply the PrefixCoset screen up to ( ), every cofactor
+ is wiped out, so:
+Primes contribute to ,
+Only primes (which forces ) with prime cofactors can contribute to , and
+Inside a single sub- window of width , each active prime can hit at most once (|Fiber(J, Q, p)|
+≤ 1), with at most one square SQA across the entire window (|SQ1(J, Q)| ≤ 1).
+Does this combined generalization—formalizing both the exact dyadic staircase ( and general ) and the screencoupled quotient cutoff ( )—capture the exact limits you want built into our next design step?
+User prompt: Yes Proceed with the implmentation script
+Response:
+Pn > E/Pk+1
+2 c < Pk+12 minFac(c) ≥ Pk+1
+1 < c < Q2 minFac(c) ≥ Q
+RQ Pn > E/Pk+1
+2 RQ
+q ⋅ Pn q ∈ [Pk+1, E/Pn]
+K = Pk# Pn > E/Pk#
+Pn > E/Pk# c = u/Pn RPk+1 c < Pk# minFac(c) ≥ Pk+1
+c Pk#
+Ω(c) ≤ ⌊logPk+1 (Pk# − 1)⌋
+J ⊆ (E/2, E) Q = Pk+1
+Pn > E/2m m 2m−2 0, 1, 2, 4
+E/2, E/4, E/8, E/16
+Pn > E/K RQ Pk Q = Pk+1
+c < Pk+1
+Pn > E/Pk+1 0 TQ(J)
+Pn ∈ [Pk+1, ⌊ E⌋] E ≥ Pk+1
+2 c ≥ Pk+1 TQ(J)
+2Q J < 2Pk+1 p ∈ [Pk+1, ⌊ E⌋]
+Pn > E/2m m = 1, 2, 3, 4 m
+Pn > E/K K = Pk+1, Pk
+2
++1
+, Pk#
+11/8/26, 4:48 AM Branch • Math Agent Setup
+https://gemini.google.com/app/f2719dcac3617060 225/225

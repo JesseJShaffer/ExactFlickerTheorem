@@ -1,0 +1,39 @@
+{
+  "principal_axioms": {
+    "exit_code": 0,
+    "theorem_count": 14,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "only_standard_foundations": true,
+    "log": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/principal_axioms.log"
+  },
+  "independent_kernel_replay": [
+    {
+      "module": "Goldbach.Research.MURTargetSums",
+      "exit_code": 0,
+      "elapsed_seconds": 6.06,
+      "log": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/Goldbach.Research.MURTargetSums.kernel.log"
+    },
+    {
+      "module": "Goldbach.Research.ProofPathChecks.PrimorialBisection",
+      "exit_code": 0,
+      "elapsed_seconds": 5.74,
+      "log": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/Goldbach.Research.ProofPathChecks.PrimorialBisection.kernel.log"
+    },
+    {
+      "module": "Goldbach.Research.ProofPathChecks.ProgressionTargetMoments",
+      "exit_code": 0,
+      "elapsed_seconds": 5.67,
+      "log": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/Goldbach.Research.ProofPathChecks.ProgressionTargetMoments.kernel.log"
+    },
+    {
+      "module": "Goldbach.Research.ProofPathChecks.CenteredCompetingCap",
+      "exit_code": 0,
+      "elapsed_seconds": 5.35,
+      "log": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/Goldbach.Research.ProofPathChecks.CenteredCompetingCap.kernel.log"
+    }
+  ]
+}

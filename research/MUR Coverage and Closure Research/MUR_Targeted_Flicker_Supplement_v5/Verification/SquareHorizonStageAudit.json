@@ -1,0 +1,79 @@
+{
+  "module": "MURClosure.SquareHorizonStage",
+  "source_sha256": "18b02c2baceac0909366e9ed6f6afe1eb9e3a60b462dc56e4074cd5b274d7c5d",
+  "public_theorem_count": 3,
+  "public_definition_count": 1,
+  "private_helper_theorem_count": 0,
+  "source_lines": 101,
+  "warningAsError_compile": {
+    "exit_code": 0,
+    "log": "square_horizon_stage_compile.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "axiom_audit": {
+    "exit_code": 0,
+    "source": "Verification/SquareHorizonStageAudit.lean",
+    "log": "square_horizon_stage_axioms.log",
+    "log_sha256": "592f9ea04348ae0059435073e63498ddd58d452fbedbabdc2cb5228ef993f1e9",
+    "audited_public_theorems": 3,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_dependencies_allowed": true
+  },
+  "independent_kernel_replay": {
+    "exit_code": 0,
+    "command": "leanchecker -v MURClosure.SquareHorizonStage",
+    "log": "square_horizon_stage_kernel.log",
+    "log_sha256": "1b1e6cce1a88f8736daead2bcc4f86f3da3c16d87911c62555af65e6ddb75613"
+  },
+  "forbidden_exactword_source_scan": {
+    "tokens": [
+      "sorry",
+      "admit",
+      "decide",
+      "native_decide",
+      "bv_decide",
+      "omega",
+      "axiom"
+    ],
+    "hits": [],
+    "scope": "Whole new source, including comments."
+  },
+  "resource_override_scan": {
+    "set_options": [
+      "autoImplicit false"
+    ],
+    "resource_overrides": []
+  },
+  "imports": [
+    "MURClosure.ProperCreditBudget"
+  ],
+  "source_constraints": {
+    "autoImplicit": false,
+    "upstream_source_rewrites": false,
+    "assumed_stage_existence": false,
+    "assumed_strict_budget": true
+  },
+  "source_provenance": "Verification/SquareHorizonStageSources.json",
+  "source_provenance_sha256": "f1329287da85481ac7b0bec10ee37f7d04acf0513815c779b59ec907c39a99f5",
+  "scope_notes": [
+    "For every M >= 26, q is selected canonically as Nat.findGreatest Nat.Prime ((M-1).sqrt).",
+    "The construction proves q is prime, q >= 5, and every prime whose square is at most M-1 is at most q.",
+    "Native next-prime existence constructs r; the complete preceding primorial W=primorialUpTo(q-1) supplies an actual PnPlusOneEvolutionStep.",
+    "The selected stage satisfies q <= sqrt(M-1) < r and q^2 <= M-1 < r^2.",
+    "The final receiver selects the stage internally and requires the strict proper-credit-floor plus guarded-final-cap margin only at the canonical q.",
+    "The source bank Q may be arbitrary because ProperCreditBudget assigns zero floor to unsupported entries.",
+    "No all-target budget positivity or new base-range certificate is asserted."
+  ],
+  "theorems": [
+    "squareHorizonLastPrime_spec",
+    "exists_square_horizon_stage",
+    "square_horizon_guarded_budget_winner"
+  ],
+  "definitions": [
+    "squareHorizonLastPrime"
+  ]
+}

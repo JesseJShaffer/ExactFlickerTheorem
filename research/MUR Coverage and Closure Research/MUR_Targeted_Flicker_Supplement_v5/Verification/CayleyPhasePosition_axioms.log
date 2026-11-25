@@ -1,0 +1,17 @@
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPhase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.card_image_nativeCayleyPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition_trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPhase_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPhase_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPhase_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition_of_phase_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,8 @@
+import MURClosure.CreditCutoffPromotion
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_creditCutoff_after_eq_insert
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_creditCutoff_novel_eq_minFac_filter
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_creditCutoff_novel_eq_owner
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_native_creditCutoff_novel_eq_owner
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_native_jointNovelCredit_eq_owner
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_native_creditCutoff_card_step

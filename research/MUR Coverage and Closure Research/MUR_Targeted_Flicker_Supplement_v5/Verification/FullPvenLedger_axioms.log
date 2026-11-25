@@ -1,0 +1,47 @@
+'FiveUP.MUR.ReciprocalCofactor.mem_fullPvenOwnerPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenDonorRows_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenLosses_card_eq_owner_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_fullPven_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenDonorRow_eq_empty_of_seed_absent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenLosses_card_eq_nonresonant_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenDonorRow_eq_ownedLosses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenLosses_card_eq_cofactor_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_fullPven_cofactor_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.sum_ownedPvenCofactors_eq_aligned_add_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_fullPven_ambient_excess_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fullPvenLosses_card_eq_nonresonant_cofactor_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeRasterPrimeBank_eq_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.mem_nativeRasterPrimeBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.card_nativeRasterPrimeBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeRasterPrimeBank_square_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeRasterPrimeBank_pairedRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeRasterPrimeBank_fullPven_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.nativeRasterPrimeBank_full_cofactor_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

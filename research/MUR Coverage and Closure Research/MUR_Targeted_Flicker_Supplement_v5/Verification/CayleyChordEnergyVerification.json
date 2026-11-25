@@ -1,0 +1,130 @@
+{
+  "module": "MURClosure.CayleyChordEnergy",
+  "source_sha256": "f85358e98bce06e000db7ef564cd67aa118c768ea2f74ae4337d63db9b7da719",
+  "public_theorem_count": 15,
+  "theorems": [
+    "nativeCayleyEuclideanPoint_dist_sq",
+    "nativeCayleyChordSq_eq",
+    "nativeCayleyChordSq_eq_rat",
+    "nativeCayleyChordSq_nonneg",
+    "cayleyChordEnergyQ_insertion_drop",
+    "cayleyChordEnergyQ_insertion_nonneg",
+    "nativeCayleyChordSq_insertion_drop",
+    "nativeCayleyChordSq_insertion_nonneg",
+    "nativeCayleyChordSq_insertion_pos",
+    "nativeCayleyEuclideanPoint_injective",
+    "card_image_nativeCayleyEuclideanPoint",
+    "nativeCayleyPathEnergy_antitone_sublist",
+    "nativeCayleyBankEnergy_antitone",
+    "nativeCayleyBankEnergy_deficit_witness",
+    "nativeCayleyBankEnergy_deficit_card"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/CayleyChordEnergy_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/CayleyChordEnergy_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/CayleyChordEnergy_kernel.log"
+    }
+  },
+  "audit_source": "Verification/CayleyChordEnergyAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyEuclideanPoint_dist_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyChordSq_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyChordSq_eq_rat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyChordSq_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.cayleyChordEnergyQ_insertion_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.cayleyChordEnergyQ_insertion_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyChordSq_insertion_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyChordSq_insertion_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyChordSq_insertion_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyEuclideanPoint_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_image_nativeCayleyEuclideanPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyPathEnergy_antitone_sublist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyBankEnergy_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyBankEnergy_deficit_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayleyBankEnergy_deficit_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "native_sources_modified": false,
+  "physical_carrier": "Original natural midpoint M and radius r; finite banks are mapped injectively at fixed positive M.",
+  "native_definition_reused": "FiveUP.MUR.ReciprocalCofactor.nativeCayleyPosition",
+  "energy_interpretation": "Squared Euclidean chords of actual native positions, exact rational insertion identity, and ordered-bank refinement with common uncounted sentinels.",
+  "positive_margin_asserted": false,
+  "scale_condition": "Position alone does not identify the midpoint across different frames. M is retained in every position/recovery theorem.",
+  "scope": "Exact Euclidean chord/rational energy equality; signed rational and natural ordered insertion laws; sorted finite-bank antitonicity; conditional uncatalogued interior address receiver preserving cardinality."
+}

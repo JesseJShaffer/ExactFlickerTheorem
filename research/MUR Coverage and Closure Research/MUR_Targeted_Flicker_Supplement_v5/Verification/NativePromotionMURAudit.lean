@@ -1,0 +1,8 @@
+import MURClosure.NativePromotionMUR
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_prime_bank_promotion_winner_iff
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_failed_donors_eq
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_failed_phase_card_le
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_failure_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_two_phases
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promoted_upper_bank_two_phase_witness

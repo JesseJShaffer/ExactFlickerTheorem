@@ -1,0 +1,296 @@
+Certificate 2 — Extremis-Friendly Subfamilies (
+)
+Fast Gate (Guarded 
+ Shield): Compute first missing odd prime 
+ (GuardedShield.lean). Any prime 
+ unconditionally certifies 
+ because 
+ has no active prime divisors.
+Adaptive Minimum Window (when 
+ shield is empty): Growing primorial-aligned lower interval 
+ with 
+ (SixRailWaveSync.lean, PrimorialBisection.lean), screened bilaterally through the half-square-root head 
+.
+Why this window: Because 
+, every lower survivor is symbolically certified prime with zero lower tail, collapsing the
+entire obstruction budget to upper products on 
+. On Threevens (
+), both signed owner-3 directions (
+and 
+) are disjoint, so their positive floors add directly.
+Certificate 3 — Remaining Interior Subfamilies (
+)
+Why they need their own certificate: 
+ is even and 
+ (so 
+ holds only 
+ and 
+).
+Split by Square Immunity:
+ (Fully Square-Immune): Wire #140's 8/8 mod-30 wheel square extinction directly into the growing aligned child 
+ and into
+CenteredCompetingCap.lean (which has the lowest competing-slot cap of all six rails: 
+ unconditionally on 
+ at 
+).
+ (Asymmetric Square Load): Use the directed owner-3 ray (
+ only), growing aligned child 
+, and centered competing
+cap (
+, dropping to 
+ and 
+ on progressions like 
+).
+Fallback Handoff (All 6 Rails): Whenever any target misses its primary certificate, route it to G6 (WitnessCommonPivots.lean — shared
+prime pivots across witnessed smaller evens 
+).
+3. Honest Check on What This Buys You Immediately vs. What Remains Open
+What splitting by Mod-12 buys you right now:
+1. Zero wasted effort on impossible routes: You stop forcing a Midpoint certificate onto even-midpoint 
+ targets or an Extremis 
+shield onto 
+ targets.
+2. Immediate tightening of the certificate margins: Separating 
+ and 
+ lets you drop 100% of pure prime-square terms via #140
+(v1.13.1), while separating 
+ and 
+ doubles the supply and lets both signed owner-3 rays add.
+3. Clean modular closure: In Lean, a top-level 6-way dispatcher (E % 12 ∈ {0, 2, 4, 6, 8, 10}) proves Binary Goldbach as soon
+as each subfamily's certificate contract is discharged — so closing one subfamily (say 
+ or 
+) immediately proves an unconditional
+theorem covering 
+ of all even integers, independent of the other five rails.
+What stays open inside each certificate: Each certificate still needs its symbolic, all-scale strict inequality (e.g., 
+ on the
+adaptive 2-wave window for 
+, or 
+ on the growing aligned child for 
+). Splitting by Mod-12
+isolates the cleanest, square-free subfamilies (
+ at Midpoint, 
+ at Extremis, 
+ in Interior) so you can attack the easiest 
+ of all
+even numbers first instead of carrying 
+'s worst-case square load across the whole proof.
+Recommended First Target
+Start with 
+ (Midpoint-Friendly, zero pure squares, 8/8 mod-30 wheel immunity) and 
+ (Extremis-Friendly, 
+, 
+ supply):
+1. Build a single clean Lean 4.36 Six-Rail Certificate Portfolio Dispatcher
+(Goldbach/Research/PairedContinuation/Mod12CertificatePortfolio.lean) that splits ∀ E ≥ E₀, 2 ∣ E →
+HasGoldbachPair E into the three typed subfamily certificates (Midpoint 
+, Extremis 
+, Interior 
+) and wires #140's 8/8
+square extinction onto 
+ and 
+.
+2. Attack 
+'s adaptive 2-wave Midpoint Certificate first — it has the fewest obstruction species (zero pure squares, odd coprime midpoint,
+high radii 
+, and exact 
+ supply).
+Would you like the declaration-level Lean 4.36 Spec Sheet for Mod12CertificatePortfolio.lean (wiring the three adaptive subfamily
+certificates + #140 8/8 square extinction), or a focused Python adaptive-window scaling audit on 
+ vs. 
+ vs. 
+ to measure the
+exact minimum window width and phase-inverted overlap margin per Mod-12 rail?
+E
+​, E
+​
+0
+6
+q
+​
+E
+2
+q
+​ =
+E
+min{q ≥5 : q ∤E}
+g ∈
+(E −q
+​, E −
+E
+2
+3]
+(E −g, g)
+E −g < q
+​
+E
+2
+q
+​
+E
+2
+a ∈[5, A(E))
+A(E) = W⌊(E −
+5)/(4W)⌋
+b =
+⌊
+​/2⌋
+E −5
+A(E) < (b + 1)2
+(E −A(E), E −5]
+E
+​, E
+​
+0
+6
+u −2
+u + 2
+E
+​, E
+​
+4
+8
+E/2
+q
+​ =
+E
+3
+(E −9, E −3]
+E −5
+E −7
+E
+​4
+[5, A(E))
+F ≥9
+[X, 2X) ×
+[8X, 9X)
+W = 6
+E
+​8
+u + 2
+[5, A(E))
+F ≥11
+F ≥5
+F ≥4
+E
+​ =
+t
+7292 + 37,777,740t
+F = u + v
+E
+​/E
+​
+4
+8
+q
+​
+E
+2
+q
+​ =
+E
+3
+E
+​4
+E
+​
+10
+E
+​0
+E
+​6
+E10
+E
+​0
+1/6
+∣V ∣+ O > ∣D∣
+E
+​/E
+​
+10
+2
+D
+​ +
+t
+U
+​ <
+t
+HeadSupply
+E
+​/E
+​/E
+​/E
+​
+0
+6
+4
+8
+E
+​
+10
+E
+​/E
+​
+0
+6
+E
+​4
+1/6
+E
+​8
+E
+​
+10
+E
+​/E
+​
+0
+6
+q
+​ ≥
+E
+5 2×
+E
+​/E
+​
+10
+2
+E
+​/E
+​
+0
+6
+E
+​/E
+​
+4
+8
+E
+​4
+E
+​
+10
+E
+​
+10
+0 (mod 6)
+2A
+​(E)
+W
+E
+​
+10
+E
+​/E
+​
+0
+6
+E
+​/E
+​
+4
+8
+11/22/26, 8:37 AM
+Branch • Goldbach Closure Path
+https://gemini.google.com/app/91920e4014eae124
+30/37

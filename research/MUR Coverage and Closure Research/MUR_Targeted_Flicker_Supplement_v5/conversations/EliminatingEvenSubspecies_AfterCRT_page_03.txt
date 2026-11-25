@@ -1,0 +1,325 @@
+:
+Pairs 
+, 
+, or self-pairs 
+? (
+).
+Actual sums 
+: 
+ (
+), 
+ (
+), and 
+ (
+).
+:
+ (
+), 
+ (
+—no!), 
+ (
+—no!).
+Wait: 
+, 
+ (uses 
+), 
+, 
+, 
+ (  is composite).
+Just like 
+, for 
+, 100% of prime pairs 
+ are forced onto a single cross-channel: 
+!
+:
+Pairs 
+ (
+), 
+ (
+), or 
+ (dead), 
+ (uses 
+).
+Here, 100% of prime pairs 
+ are forced onto same-rail self-couplings (
+ or 
+)—the exact two rails where 
+!
+3. Semiprime Wave & Coset Obstruction Mechanics
+When your generator advances and spawns semiprime composites 
+ that obstruct Goldbach slots, the Klein four-group structure locks
+which rail each semiprime lands on:
+Same-Rail Semiprimes (
+):
+Every square (
+) and every intra-rail semiprime fires exclusively onto Rail 
+ (
+). Rails 
+ and 
+ are
+completely immune to square-wave hits and intra-rail semiprimes.
+Cross-Rail Semiprimes (
+, 
+):
+ (lands on 
+)
+ (lands on 
+)
+ (lands on 
+)
+Any cross-product of two distinct non-identity rails (
+) fires onto the third non-identity rail. Only products involving 
+preserve the other factor's rail (
+).
+4. Immediate Consequences for Your Generator & Formalization
+1. Zero-Waste Lane Filtering: For 
+ and 
+, you don't even need a 4-way selector—the generator only needs
+to fire two rails (
+ for 
+, and 
+ for 
+).
+2. Asymmetric Obstruction Load: Rail 
+ absorbs all 
+ hits plus all 
+ semiprime collisions, whereas 
+ and 
+ only absorb
+cross-rail semiprimes. Tracking flicker density separately across these 4 rails isolates the 
+ square-shear into a single channel (
+).
+3. Native Lean 4 Partition: Because p % 12 is a 4-branch Nat match (1 | 5 | 7 | 11) for any prime p > 3, splitting the generator into 4
+sub-streams requires zero division or real-valued approximations—it is pure finite modular arithmetic in Nat.
+User prompt: Explain the 36 Chiral species of evens. Just give me their definitions from the lean
+Response: The 36 Chiral Species of Evens (Step165–Step176) are defined in the ES_Zeros Lean kernel as the Cartesian product of a 6-class
+Dyadic/Threeven Chiral axis (dc, DyadicChiralClass) and a 6-class Odd-Core Exact Species axis (oc, OddCoreRS2C3Class), indexed by
+decompCellIndex36 : Fin 36 (
+).
+E ≡6 (mod 12)
+R
+​ +
+1
+R
+​5 R
+​ +
+7
+R
+​
+11
+R +
+7
+R
+​7
+7 + 7 = 14 ≡2
+≡6 (mod 12) R
+​ +
+1
+R
+​5 1 + 5 = 6 R
+​ +
+7
+R
+​
+11 7 + 11 = 18 ≡6
+R
+​ +
+3
+R
+​3 3 + 3 = 6
+E ≡8 (mod 12)
+R
+​ +
+1
+R
+​7 1 + 7 = 8 R
+​ +
+5
+R
+​5 5 + 5 = 10
+R
+​ +
+11
+R
+​
+11 11 + 11 = 22 ≡10
+1 + 7 = 8 3 + 5 = 8
+p = 3 5 + 3 = 8 7 + 1 = 8 11 + 9 = 20 ≡8 9
+E ≡4 (mod 12)
+E ≡8 (mod 12)
+> 3
+R
+​ +
+1
+R
+​7
+E ≡10 (mod 12)
+R
+​ +
+5
+R
+​5 5 + 5 = 10 R
+​ +
+11
+R
+​
+11 11 + 11 = 22 ≡10
+R
+​ +
+1
+R
+​9
+R
+​ +
+3
+R
+​7
+p = 3
+> 3
+R
+​ +
+5
+R
+​5
+R
+​ +
+11
+R
+​
+11
+6 ∤
+(p −1)
+c = p
+​ ⋅
+1 p
+​2
+R
+​ ×
+k
+R
+​k
+R
+​ ⋅
+1 R
+​ ≡
+1
+1 (mod 12)
+R
+​ ⋅
+5 R
+​ ≡
+5
+25 ≡1 (mod 12)
+R
+​ ⋅
+7 R
+​ ≡
+7
+49 ≡1 (mod 12)
+R
+​ ⋅
+11 R
+​ ≡
+11
+121 ≡1 (mod 12)
+p2
+R
+​1 1 (mod 12)
+R
+​, R
+​,
+5
+7
+R
+​
+11
+R
+​ ×
+a
+R
+​b a =b
+R
+​ ⋅
+5 R
+​ =
+7
+35 ≡11 (mod 12)
+R
+​
+11
+R
+​ ⋅
+5 R
+​ =
+11
+55 ≡7 (mod 12)
+R
+​7
+R
+​ ⋅
+7 R
+​ =
+11
+77 ≡5 (mod 12)
+R
+​5
+R
+​, R
+​, R
+​
+5
+7
+11
+R
+​1
+R
+​ ⋅
+1 R
+​ =
+k
+R
+​k
+E ≡4 (mod 12)
+E ≡8 (mod 12)
+R
+​ ↔
+5
+R
+​
+11
+4 (mod 12)
+R
+​ ↔
+1
+R
+​7
+8 (mod 12)
+R
+​1
+p2
+R
+​, R
+​, R
+​
+5
+2
+7
+2
+11
+2
+R
+​, R
+​,
+5
+7
+R
+​
+11
+p2
+R
+​1
+6 × 6 = 36
+11/20/26, 10:24 PM
+Primes Minus One Modulo
+https://gemini.google.com/app/3ea8f4d5e9a6a8b5
+3/45

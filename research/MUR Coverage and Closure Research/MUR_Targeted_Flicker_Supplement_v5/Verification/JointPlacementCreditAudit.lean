@@ -1,0 +1,22 @@
+import MURClosure.JointPlacementCredit
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointOwnedCofactors_subset_owned
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointOwnedCofactors_eq_inter
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_jointOwnedCofactors_le_min
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointOwnedCofactors_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.alignedOwnedCofactors_subset_joint
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_owned_reflection_bounds
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_aligned_eq_joint_prime_filter
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_joint_row_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_subset_rejected
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_subset_rejected
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_mono
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_aligned_card_le_joint_sub_credit
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointComplementOwnerRows_disjoint
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointRejected_card_eq_owner_sum
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointComplementOwnerRow_diagonal_empty
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpper_joint_credit_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperJointCreditCap_le_previous
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperJointCreditCap_antitone_sources
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperAlignedLossSum_le_jointCreditCap
+#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperStrictWinners_ge_supply_sub_jointCreditCap

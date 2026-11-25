@@ -1,0 +1,39 @@
+{
+  "native_sources": [
+    {
+      "module": "Goldbach.Research.PairedContinuation.CayleyPeanoPromotion",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PairedContinuation/CayleyPeanoPromotion.lean",
+      "url": "https://drive.google.com/file/d/1IA1Z-wrro0M3JU0hpInNZKbveptxPpPb/view",
+      "sha256": "d36235e227c648354b137ae00a181be95c6f2a694322a84845ce04fc360a2d71",
+      "hash_matches_manifest": true
+    },
+    {
+      "module": "Goldbach.Research.ForwardBitmapStepping",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/ForwardBitmapStepping.lean",
+      "url": "https://drive.google.com/file/d/1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO/view",
+      "sha256": "2da3d65ef13a9110a4c5c4f624c180a3fc35bcc24d658323b6e64e36ef6e10c3",
+      "hash_matches_manifest": true
+    },
+    {
+      "module": "Goldbach.Research.FlickerFTDMTransmission",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/FlickerFTDMTransmission.lean",
+      "url": "https://drive.google.com/file/d/11MzlRExf1IYsVR0wfAuaTMtulbw-MhIy/view",
+      "sha256": "b19c32a7d10db3cb9378633ef8a4983fce1ca9b5cc84a1b5a93a9186806aa11e",
+      "hash_matches_manifest": true
+    },
+    {
+      "module": "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.lean",
+      "url": "https://drive.google.com/file/d/11t6UloT-M2CN6q2XIiq2-ZEVeiJ923X5/view",
+      "sha256": "bc076eb1c1918fca9d61aa44f5e90e0ec7c5d4b58d272ccae9754f991263f207",
+      "hash_matches_manifest": true
+    }
+  ],
+  "package_sources": {
+    "MURClosure/UpperRasterMUR.lean": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02"
+  },
+  "native_rule": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.prime_at_square_stop",
+  "native_rule_reimplemented": false,
+  "physical_bank": "UpperRasterMUR.murUpperPrimeBank scoped by earlierOwnersClear on actual reflected complements",
+  "unresolved_obligation": "Distinct occupied phases in that actual candidate bank, uniformly on the desired target range."
+}

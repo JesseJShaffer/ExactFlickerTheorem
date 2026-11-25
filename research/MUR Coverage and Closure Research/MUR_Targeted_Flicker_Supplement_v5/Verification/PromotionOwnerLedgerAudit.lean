@@ -1,0 +1,11 @@
+import MURClosure.PromotionOwnerLedger
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.not_earlierOwnersClear_iff_composite_minFac
+#print axioms FiveUP.MUR.ReciprocalCofactor.earlier_clear_card_add_owner_rows
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_candidates_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_earlier_loss_le_credit_cap
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_candidate_floor
+#print axioms FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_le_full
+#print axioms FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_antitone_sources
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_earlier_credit_and_last_capacity
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_guarded_credit_capacity

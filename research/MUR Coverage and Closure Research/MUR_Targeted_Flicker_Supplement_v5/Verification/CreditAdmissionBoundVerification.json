@@ -1,0 +1,151 @@
+{
+  "module": "MURClosure.CreditAdmissionBound",
+  "source": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/CreditAdmissionBound.lean",
+  "source_sha256": "b4a6c03006e571cd3b07bfaf233ecc7e32f807da78d03c2c6c6961870f19cf58",
+  "source_lines": 266,
+  "definitions": 5,
+  "public_theorem_count": 8,
+  "theorems": [
+    "native_creditAdmission_clean_eq_image",
+    "creditAdmissionVeto_card_eq_clock_filter",
+    "creditAdmissionLowerBound_le_owner",
+    "native_creditAdmissionLowerBound_le_novel",
+    "native_creditAdmissionGain_lower",
+    "murUpper_creditAdmissionLowerBound_le_novel",
+    "promotionCreditAdmissionFloor_le_gain",
+    "promotionEarlierCreditCap_native_admission_floor"
+  ],
+  "private_theorem_count": 5,
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/CreditAdmissionBound_compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+        "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/CreditAdmissionBound.lean",
+        "-o",
+        "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/CreditAdmissionBound.olean",
+        "-DwarningAsError=true"
+      ]
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/CreditAdmissionBound_axioms.log",
+      "log_sha256": "a518e0e7f908f185a257704da22095c4190ee2f392f434b09c380ca374b757e2",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+        "/workspace/scratch/f9893c601305/reciprocal_work/Verification/CreditAdmissionBoundAudit.lean",
+        "-DwarningAsError=true"
+      ]
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/CreditAdmissionBound_kernel.log",
+      "log_sha256": "ff6e9eb784ee76a820840b1824dd7aff0655e1d0b7567c83f74cbea20cd4a8a4",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+        "leanchecker",
+        "-v",
+        "MURClosure.CreditAdmissionBound"
+      ]
+    }
+  },
+  "audit_source": "Verification/CreditAdmissionBoundAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.creditAdmissionLowerBound_le_owner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.creditAdmissionVeto_card_eq_clock_filter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.murUpper_creditAdmissionLowerBound_le_novel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_creditAdmissionGain_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_creditAdmissionLowerBound_le_novel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_creditAdmission_clean_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionCreditAdmissionFloor_le_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_native_admission_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "selected_native_axiom_audit": {
+    "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.mem_cleanJoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.t11_lower_le_cleanJoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "autoImplicit_false": true,
+  "full_square_cutoff": true,
+  "cofactor_rank_restriction": false,
+  "positive_margin_asserted": false,
+  "native_sources_modified": false,
+  "frozen_prior_modules_modified": false,
+  "frozen_dependency_sha256": {
+    "MURClosure/CreditBankGrowth.lean": "be0171498277b17aac4fea4d2407998b5a51f3a7e9c44227b208774d0497c44f",
+    "MURClosure/CreditCutoffPromotion.lean": "ca9d57b4be6bb2dd6d8a3e3299ed37610d11f2f730e89d93dde5a1203201b8a9",
+    "native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean": "7a6f4a530c339716f68a8ba92f1a2c9fd6f1431704cf05effac4f19b405096a2"
+  },
+  "native_sources_manifest": "Verification/CreditAdmissionBoundSources.json",
+  "source_crosswalk": "Verification/CreditAdmissionSourceCrosswalk.md",
+  "scope": "Native T11 cleaned-cell lower estimate transported to the actual reflected-LPF row; native consecutive-prime admission, headroom-aware gain, and earlier-owner cap recurrence.",
+  "formal_results": [
+    "The native cleanJoint physical cell equals the image of the existing jointComplementOwnerRow.",
+    "Lower earlier-source vetoes are exactly empty by the established outer LPF ownership.",
+    "Remaining reflected veto counts retain the exact native clock phase and gcd compatibility guard.",
+    "Proper-credit cardinal minus the sum of earlier reflected veto counts bounds the reflected-LPF row from below.",
+    "At a consecutive prime cutoff this floor bounds genuinely novel credit and usable cap gain after headroom.",
+    "The sum of headroom-adjusted floors over promotionEarlierOwners bounds the true gain.",
+    "The new earlier-owner cap plus that summed floor is at most the old earlier-owner cap without a margin hypothesis."
+  ],
+  "limits": [
+    "This finite lower estimate may be zero because distinct earlier reflected vetoes may overlap.",
+    "Exact finite phase counts are retained; no uniform positive admission or all-target surplus is proved.",
+    "The generic physical theorem requires reflected addresses at least two; the native upper window proves this guard.",
+    "No numerical scan or fresh primality enumeration was performed.",
+    "New-source tactic hygiene is checked; imported native tactic hygiene is not reclassified."
+  ]
+}

@@ -1,0 +1,24 @@
+'FiveUP.MUR.ReciprocalCofactor.shortBlockWheel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlock_avoids_iff_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_eq_residueWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockVeto_eq_residueWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_card_exact_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockVeto_card_exact_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_eq_small_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockPairWheel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_pair_eq_residueWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_pair_card_exact_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+'FiveUP.MUR.ReciprocalCofactor.squareHorizonLastPrime_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.exists_square_horizon_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.square_horizon_guarded_budget_winner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

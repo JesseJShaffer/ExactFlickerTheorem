@@ -1,0 +1,342 @@
+{
+  "created_date": "2026-11-25",
+  "status": "frozen_read_only_source_review",
+  "scope": "Focused comparison of current quantitative producers with nativePromotionUpperCandidates; no broad rebuild or repeat native audit",
+  "source_edits": false,
+  "new_proof_modules": 0,
+  "fresh_audits": 0,
+  "sources": [
+    {
+      "name": "BitmapShearCompulsoryCrossingCredit.lean",
+      "id": "1BcNGpiKOtEuRlfWLU2yg1gwJTyFSZUUP",
+      "url": "https://drive.google.com/file/d/1BcNGpiKOtEuRlfWLU2yg1gwJTyFSZUUP/view?usp=drivesdk",
+      "modified": "2026-11-24T08:11:14.217Z",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "size_bytes": 51061,
+      "sha256": "1acbb32949da64b401dc43498dd9495564cfa5535b471206f36bbca6f74f39b9",
+      "matches_previous_retrieval": true,
+      "status": "current_source_inspected_not_locally_replayed",
+      "source_hash_matches_manifest": true
+    },
+    {
+      "name": "FactorialCosetOMCRatchet.lean",
+      "id": "1kXTporRz6CNgaf3sDJ82FWeFYE6hjtN0",
+      "url": "https://drive.google.com/file/d/1kXTporRz6CNgaf3sDJ82FWeFYE6hjtN0/view?usp=drivesdk",
+      "modified": "2026-11-23T11:49:36.457Z",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "size_bytes": 41763,
+      "sha256": "772396034202694f272c23dc6efad45442328ccde5faca92db07f9e51b790211",
+      "matches_previous_retrieval": true,
+      "status": "current_source_inspected_not_locally_replayed",
+      "source_hash_matches_manifest": true
+    },
+    {
+      "name": "Mod12SquareGroupExtremisCert.lean",
+      "id": "1zEXQOP1vVhhGv8g0psMpcbE5IuKkDB4u",
+      "url": "https://drive.google.com/file/d/1zEXQOP1vVhhGv8g0psMpcbE5IuKkDB4u/view?usp=drivesdk",
+      "modified": "2026-11-23T11:53:52.364Z",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "size_bytes": 35413,
+      "sha256": "ed303d38449032aed446523203531959f1ba02fd679e9e386dd4d5b5e24c5405",
+      "matches_previous_retrieval": true,
+      "status": "current_source_inspected_not_locally_replayed",
+      "source_hash_matches_manifest": true
+    },
+    {
+      "module": "Goldbach.Research.CatalanCorrelatedOwners",
+      "id": "1FA2fn2t3u3-qnNqhpBiiAWyx2F-Q4gi0",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean",
+      "url": "https://drive.google.com/file/d/1FA2fn2t3u3-qnNqhpBiiAWyx2F-Q4gi0/view",
+      "imports": [
+        "Goldbach.Research.ForwardBitmapStepping"
+      ],
+      "sha256": "7a6f4a530c339716f68a8ba92f1a2c9fd6f1431704cf05effac4f19b405096a2",
+      "size_bytes": 25187,
+      "status": "prepared_compiled_native_source_read_no_fresh_audit_in_this_review",
+      "compiled_object_present": true,
+      "source_hash_matches_manifest": true
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.WaveOwnerCount",
+      "id": "1SKZzoRkskx6wSL983IR5l53un6uxy3qZ",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PairedContinuation/WaveOwnerCount.lean",
+      "url": "https://drive.google.com/file/d/1SKZzoRkskx6wSL983IR5l53un6uxy3qZ/view",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.PrimorialWaveSteps"
+      ],
+      "sha256": "4d59202f43178842c131318c95900e1a7facb23ef784060e9db4ba3914f17b33",
+      "size_bytes": 10073,
+      "status": "prepared_compiled_native_source_read_no_fresh_audit_in_this_review",
+      "compiled_object_present": true,
+      "source_hash_matches_manifest": true
+    },
+    {
+      "module": "Goldbach.Research.OffsetTimingReciprocalWave",
+      "id": "1-aJnulZsii6hWHVlBo5UXudKpcRQbHaw",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/OffsetTimingReciprocalWave.lean",
+      "url": "https://drive.google.com/file/d/1-aJnulZsii6hWHVlBo5UXudKpcRQbHaw/view",
+      "imports": [
+        "Goldbach.OtherLocalLawsAndLimits",
+        "Goldbach.Research.CubicSpecies",
+        "Goldbach.Research.PrimorialContinuation"
+      ],
+      "sha256": "4c65b49a8a5b6df8689ca65cca44fb0f25b0752de452856fcbe1d6e371ffaa3a",
+      "size_bytes": 44248,
+      "status": "prepared_compiled_native_source_read_no_fresh_audit_in_this_review",
+      "compiled_object_present": true,
+      "source_hash_matches_manifest": true
+    },
+    {
+      "module": "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+      "id": "17OGJ3gVlkwAP9GeriGxt88b8sxcSNRKV",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.lean",
+      "url": "https://drive.google.com/file/d/17OGJ3gVlkwAP9GeriGxt88b8sxcSNRKV/view",
+      "imports": [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation",
+        "FlickerWaveform.PrefixCoset_Definition"
+      ],
+      "sha256": "22b3f7fbf1d18efd5b2944c4441a6a7692409fea302efb69dbe3931c452b1ae3",
+      "size_bytes": 12771,
+      "status": "prepared_compiled_native_source_read_no_fresh_audit_in_this_review",
+      "compiled_object_present": true,
+      "source_hash_matches_manifest": true
+    },
+    {
+      "name": "V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "id": "1EnhcO7NJ7X_cuznozGKGRQ_94p-6Vy8U",
+      "url": "https://drive.google.com/file/d/1EnhcO7NJ7X_cuznozGKGRQ_94p-6Vy8U/view",
+      "modified_time": "2026-11-25T05:09:29.951Z",
+      "created_time": "2026-11-25T09:14:42.650Z",
+      "local_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "size_bytes": 43465,
+      "sha256": "b58987c361a15123d87f369208ede53f7a530d07165836eb1a04f16656ae3b8b",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "status": "current_source_inspected_not_locally_replayed",
+      "source_hash_matches_manifest": true
+    },
+    {
+      "module": "MURClosure.NativePromotionMUR",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/NativePromotionMUR.lean",
+      "sha256": "9d51261e3f727f5a9e6f68aa42bda61a44b9902e0e13baecbe37624e3c4fc76b",
+      "status": "previously_compiled_audited_and_replayed_adapter_no_changes_in_this_review",
+      "receipt": "Verification/NativePromotionMURVerification.json"
+    }
+  ],
+  "exact_declarations": [
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs2_symmetric_rcap_pairwise_witness_floor",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 414,
+      "signature": "theorem bs2_symmetric_rcap_pairwise_witness_floor (F : Finset \u2115) (S : \u2115 \u2192 Finset \u2115) {m R : \u2115}\n    (hCap : \u2200 a \u2208 F, strikeMult S m a \u2264 R) :\n    let W"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs2_global_depth3_bonferroni_witness_floor",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 462,
+      "signature": "theorem bs2_global_depth3_bonferroni_witness_floor (F : Finset \u2115) (S : \u2115 \u2192 Finset \u2115) (m : \u2115) :\n    let W"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs1_k_anchor_prefilter_equivalence",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 165,
+      "signature": "theorem bs1_k_anchor_prefilter_equivalence (F : Finset \u2115) (S : \u2115 \u2192 Finset \u2115) {K m : \u2115}\n    (hKm : K \u2264 m) (hsub : \u2200 j < m, S j \u2286 F) :\n    let A_K"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs2_rcap_monotone_of_anchor_removal",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 657,
+      "signature": "theorem bs2_rcap_monotone_of_anchor_removal {F F' : Finset \u2115} {S : \u2115 \u2192 Finset \u2115} {m R R' : \u2115}\n    (hsub : F' \u2286 F) (hRle : R' \u2264 R)\n    (hCap : \u2200 a \u2208 F, strikeMult S m a \u2264 R)\n    (hRemoved : \u2200 a \u2208 F \\ F', 1 \u2264 strikeMult S m a) :\n    let numF  : \u2124"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs3_compulsory_main_and_desync_cov_floor",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 583,
+      "signature": "theorem bs3_compulsory_main_and_desync_cov_floor (F : Finset \u2115) (S : \u2115 \u2192 Finset \u2115) {m R : \u2115}\n    (hCap : \u2200 a \u2208 F, strikeMult S m a \u2264 R) :\n    let W"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs3_adversarial_erasure_requires_negative_covariance",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 605,
+      "signature": "theorem bs3_adversarial_erasure_requires_negative_covariance (F : Finset \u2115) (S : \u2115 \u2192 Finset \u2115)\n    {m R : \u2115} (hCap : \u2200 a \u2208 F, strikeMult S m a \u2264 R)\n    (hMainPos : 0 < compulsoryMainNumerator F S m R)\n    (hZero : (F.filter (fun a => strikeMult S m a = 0)).card = 0) :\n    desyncCovScaled F S m < 0"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.goldbach_of_bs2_rcap_crossing_credit_pos",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 619,
+      "signature": "theorem goldbach_of_bs2_rcap_crossing_credit_pos {E m R : \u2115} {F : Finset \u2115} {S : \u2115 \u2192 Finset \u2115}\n    (hCap : \u2200 a \u2208 F, strikeMult S m a \u2264 R)\n    (hF_prime : \u2200 a \u2208 F, a.Prime \u2227 a + 2 \u2264 E)\n    (hCover : \u2200 a \u2208 F, \u00ac (E - a).Prime \u2192 0 < strikeMult S m a)\n    (hMargin : 0 < (R : \u2124) * ((F.card : \u2124) - ((\u2211 j \u2208 Finset.range m, (F \u2229 S j).card : \u2115) : \u2124)) +\n      2 * (pairCrossingSum F S m : \u2124)) :\n    HasGoldbachPair E"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.rough_cofactor_sparse_cutoff",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 733,
+      "signature": "theorem rough_cofactor_sparse_cutoff {p_i p_j p_star b u : \u2115}\n    (hpi : p_i.Prime) (hpj : p_j.Prime) (hlt : p_i < p_j)\n    (hbi : p_i \u2223 b) (hbj : p_j \u2223 b) (hsq : p_j ^ 2 \u2264 b) (hbu : b \u2264 u)\n    (hrough : \u2200 q : \u2115, q.Prime \u2192 q < p_star \u2192 \u00ac q \u2223 b) :\n    p_i * p_j * p_star \u2264 u"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.rough_cofactor_unguarded_semiprime_cap_le_one",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 763,
+      "signature": "theorem rough_cofactor_unguarded_semiprime_cap_le_one (F : Finset \u2115) {E L u p_i p_j p_star : \u2115}\n    (hpi : p_i.Prime) (hpj : p_j.Prime) (hne : p_i \u2260 p_j)\n    (hsparse : u < p_i * p_j * p_star)\n    (hbounds : \u2200 a \u2208 F, a \u2264 E \u2227 0 < E - a \u2227 L \u2264 E - a \u2227 E - a \u2264 u)\n    (hrough : \u2200 a \u2208 F, \u2200 q : \u2115, q.Prime \u2192 q < p_star \u2192 \u00ac q \u2223 (E - a)) :\n    let H"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit.bs3_unconditional_quadratic_main_R2_R3",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean",
+      "source_line": 866,
+      "signature": "theorem bs3_unconditional_quadratic_main_R2_R3 (F U : \u2124) :\n    2 * F * (F - U) + U ^ 2 = (U - F) ^ 2 + F ^ 2 \u2227\n    4 * (3 * F * (F - U) + U ^ 2) = (2 * U - 3 * F) ^ 2 + 3 * F ^ 2"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.t11_lower_le_cleanJoint",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean",
+      "source_line": 99,
+      "signature": "theorem t11_lower_le_cleanJoint (A E : \u2115) (R : Finset \u2115) (p q : \u2115) :\n    let J"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.t11_frame_floor",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean",
+      "source_line": 298,
+      "signature": "theorem t11_frame_floor {A E H z : \u2115} (hA : 0 < A) (R S : Finset \u2115)\n    (hR : R \u2286 Finset.Icc 2 (E/2)) (hH : \u2200 a \u2208 R, a \u2264 H \u2227 E-a \u2264 H)\n    (hS : S \u2286 derivedGeneratorFinset z) :\n    let Q"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.pulseFloor_le_frameWinners",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean",
+      "source_line": 352,
+      "signature": "theorem pulseFloor_le_frameWinners {A E H z : \u2115} (hA : 0 < A) (R S : Finset \u2115)\n    (hR : R \u2286 Finset.Icc 2 (E/2)) (hH : \u2200 a \u2208 R, a \u2264 H \u2227 E-a \u2264 H)\n    (hS : S \u2286 derivedGeneratorFinset z) :\n    pulseFloor A E H z R S \u2264 (frameWinners A E).card"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WaveOwnerCount.boundary_bank_balance",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PairedContinuation/WaveOwnerCount.lean",
+      "source_line": 168,
+      "signature": "theorem boundary_bank_balance {W B i Q L H z : \u2115} (hW : 0 < W) (D : Finset \u2115)\n    (bank : \u2200 d \u2208 D, d \u2264 B \u2227 (B-d).Prime \u2227 i+d \u2208 smallRootSurvivorSetRQ Q L H)\n    (hz : IsNextPrimeAboveCutoff Q z) (hsize : H < z^3) :\n    (D.filter (fun d => min (B-d) (i+d) \u2208 FlickerFTDMTransmission.frameWinners W (B+i))).card +\n      \u2211 p \u2208 futureSources Q H, (D.filter (fun d => p*p \u2264 i+d \u2227 p \u2223 i+d)).card = D.card"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.OffsetTimingReciprocalWave.primeMirrorCount_ge_cofactor_floor",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/OffsetTimingReciprocalWave.lean",
+      "source_line": 376,
+      "signature": "theorem primeMirrorCount_ge_cofactor_floor {E z L B : \u2115} (P : Finset \u2115)\n    (T : \u2115 \u2192 Prop) [DecidablePred T] (hBE : B \u2264 E) (hcube : E < (z+1)^3)\n    (hP : \u2200 p \u2208 P, L \u2264 p \u2227 p \u2264 B \u2227 T p \u2227 2 \u2264 E-p \u2227 z < (E-p).minFac) :\n    P.card - (\u2211 d \u2208 hardMiddlePrimes E z, (candidateCofactors E L B d T).card) \u2264\n      (P.filter (fun p => Nat.Prime (E-p))).card"
+    },
+    {
+      "name": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.distinct_prime_depthBand_complete_orthogonal",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.lean",
+      "source_line": 72,
+      "signature": "theorem distinct_prime_depthBand_complete_orthogonal {p q a b : \u2115}\n    (hp : Nat.Prime p) (hq : Nat.Prime q) (hne : p \u2260 q) :\n    (\u2211 n \u2208 Finset.range (p ^ (a + 1) * q ^ (b + 1)),\n      BurauGapRepresentation.depthBand p a (n : \u2124) *\n      BurauGapRepresentation.depthBand q b (n : \u2124)) = 0"
+    },
+    {
+      "name": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.f13_distinct_prime_localized_depthBand_cross",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.lean",
+      "source_line": 137,
+      "signature": "theorem f13_distinct_prime_localized_depthBand_cross {p q : \u2115}\n    (hp : Nat.Prime p) (hq : Nat.Prime q) (hne : p \u2260 q)\n    (A t_0 J k l : \u2115) (u : \u2124) :\n    let C"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.waveSegmentPA_exact_prime_iff",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "source_line": 165,
+      "signature": "theorem waveSegmentPA_exact_prime_iff {N t x : \u2115}\n    (hN : 3 \u2264 N) (ht1 : 1 \u2264 t) (htA : t < factorialExec N)\n    (hlo : t * factorialExec N \u2264 x) (hhi : x < (t + 1) * factorialExec N) :\n    x \u2208 waveSegmentPA N t \u2194 Nat.Prime x"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.FactorialCosetSteppingSurvivalGate",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "source_line": 745,
+      "signature": "def FactorialCosetSteppingSurvivalGate (N\u2080 : \u2115) : Prop"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert.ladder_four_unconditional_invariants",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "source_line": 190,
+      "signature": "theorem ladder_four_unconditional_invariants {N : \u2115} (hN : 6 \u2264 N) :\n    Nat.sqrt (factorialExec (N + 1)) < factorialExec N \u2227\n    (72 \u2223 factorialExec N \u2227 2 * ladderPrimorial N \u2223 ladderStride N) \u2227\n    (\u2200 c : \u2115, c = 6 \u2228 c = 12 \u2192 ladderModulus N \u2223 ladderMiddleWidth N c) \u2227\n    (\u2200 c : \u2115, c \u2264 12 \u2192 2 * ladderExtremisWidth N c < (factorialExec (N - 1)) ^ 2)"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert.progressive_MN_exponential_decay_exact",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "source_line": 364,
+      "signature": "theorem progressive_MN_exponential_decay_exact {N : \u2115} (hN : 5 \u2264 N) :\n    let P5"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert.sqGroup_bitwise_carry_gain_split",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "source_line": 584,
+      "signature": "theorem sqGroup_bitwise_carry_gain_split (E : \u2115) (W : Finset \u2115) :\n    Disjoint (sqGroupCarryChannel E W) (sqGroupGainChannel E W) \u2227\n    sqGroupCarryChannel E W \u222a sqGroupGainChannel E W = omcWitnessPA (E + 6) W \u2227\n    (sqGroupCarryChannel E W).card + (sqGroupGainChannel E W).card = (omcWitnessPA (E + 6) W).card"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert.SquareGroupLadderSurvivalGate",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "source_line": 613,
+      "signature": "def SquareGroupLadderSurvivalGate (N\u2080 : \u2115) : Prop"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.factorial_sibling_same_source_disjoint_donor_debit",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "source_line": 129,
+      "signature": "theorem factorial_sibling_same_source_disjoint_donor_debit {N r a : \u2115}\n    (ha : a < N.factorial + r) (P_ext : Finset \u2115) (hP : \u2200 p \u2208 P_ext, p.Prime \u2227 N < p) :\n    let H_sib : \u2115 \u2192 Finset \u2115"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.prior_sliver_two_seam_aperture_and_burau_maxStep_hit",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "source_line": 242,
+      "signature": "theorem prior_sliver_two_seam_aperture_and_burau_maxStep_hit :\n    (\u2200 {L_hi R_hi g_L g_R G : \u2115}, g_L + g_R + G < R_hi - L_hi \u2192\n      L_hi + g_L + G < R_hi - g_R \u2227 G < (R_hi - g_R) - (L_hi + g_L)) \u2227\n    (\u2200 {L_hi R_hi g_L g_R G : \u2115}, g_L \u2264 2 * G \u2192 g_R \u2264 2 * G \u2192 5 * G < R_hi - L_hi \u2192\n      L_hi + g_L + G < R_hi - g_R \u2227 G < (R_hi - g_R) - (L_hi + g_L)) \u2227\n    (\u2200 (P : Finset \u2115) {A B G : \u2115}, G < B - A \u2192\n      maxStep (adjSteps (P.sort (\u00b7 \u2264 \u00b7))) \u2264 G \u2192\n      (\u2203 x\u2080 \u2208 P, x\u2080 \u2264 A) \u2192 (\u2203 x\u2081 \u2208 P, B \u2264 x\u2081) \u2192\n      (P.filter (fun x => A < x \u2227 x < B)).Nonempty)"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.staged_kill_count_and_uniform_per_kill_cap",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "source_line": 607,
+      "signature": "theorem staged_kill_count_and_uniform_per_kill_cap {a b : \u2115} (hab : a < b) :\n    \u2200 (sched : List \u2115) (V : Finset \u2115), (\u2200 v \u2208 V, a < v \u2227 v < b) \u2192\n      stagedKillCount V sched = (V \u2229 sched.toFinset).card \u2227\n      (\u2200 C : \u2115, AllKillsBounded a b V sched C \u2192\n        stagedCoalescenceSpend a b V sched \u2264 (V \u2229 sched.toFinset).card * C)\n  | [], V, _ => by simp [stagedKillCount, stagedCoalescenceSpend]\n  | y :: ys, V, hV => by\n    have hVe : \u2200 v \u2208 V.erase y, a < v \u2227 v < b"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.staged_coalescence_dyadic_per_kill_cap",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "source_line": 658,
+      "signature": "theorem staged_coalescence_dyadic_per_kill_cap {a b : \u2115} (hab : a < b) :\n    \u2200 (stages : List (List \u2115 \u00d7 \u2115)) (V : Finset \u2115), (\u2200 v \u2208 V, a < v \u2227 v < b) \u2192\n      AllStagesKillsBounded a b V stages \u2192\n      stagedCoalescenceSpend a b V (stages.flatMap Prod.fst) \u2264 stagedPerKillBudget V stages\n  | [], V, _, _ => by simp [stagedCoalescenceSpend, stagedPerKillBudget]\n  | (s, C) :: rest, V, hV, \u27e8hs_bd, hrest_bd\u27e9 => by\n    have hVs : \u2200 v \u2208 V \\ s.toFinset, a < v \u2227 v < b"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.staged_coalescence_per_kill_cap_survival_receivers",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "source_line": 682,
+      "signature": "theorem staged_coalescence_per_kill_cap_survival_receivers :\n    (\u2200 (m : \u2115) (stages : List (List \u2115 \u00d7 \u2115)),\n      let R\u2080"
+    },
+    {
+      "name": "FiveUP.MUR.ReciprocalCofactor.nativePromotionUpperCandidates",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/NativePromotionMUR.lean",
+      "source_line": 93,
+      "signature": "def nativePromotionUpperCandidates (s : PnPlusOneEvolutionStep)\n    (A M : \u2115) (hM : 6 \u2264 M) : Finset \u2115"
+    },
+    {
+      "name": "FiveUP.MUR.ReciprocalCofactor.native_promoted_upper_bank_two_phase_witness",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/NativePromotionMUR.lean",
+      "source_line": 100,
+      "signature": "theorem native_promoted_upper_bank_two_phase_witness (s : PnPlusOneEvolutionStep)\n    (A M : \u2115) (hA : 0 < A) (hM : 6 \u2264 M) (hstop : M - 1 < s.p_after ^ 2)\n    (hocc : 1 < ((nativePromotionUpperCandidates s A M hM).image\n      (fun g => g % s.p_next)).card) :\n    \u2203 a, a \u2208 frameWinners A (2 * M) \u2227 a < M"
+    }
+  ],
+  "native_candidate": "C(M).filter (fun g => earlierOwnersClear A q (2*M-g))",
+  "recommended_bridge": {
+    "proposed_name": "native_promotion_offphase_crossing_floor",
+    "implemented_in_this_review": false,
+    "carrier": "F_off = {g in C(M):g%q != (2*M)%q}",
+    "channels": "S_p = {g:p^2 <= 2*M-g and p divides 2*M-g}, indexed by prime p<q",
+    "required_identification": "Zero earlier proper strikes on C(M) iff earlierOwnersClear A q (2*M-g), preserving all prime-self exceptions",
+    "quantitative_conclusion": "R*card(D_q intersect F_off) >= R*(card(F_off)-U_off)+2*P2_off",
+    "new_margin_assumption": false,
+    "receiver_link": "Any certified nonempty off-target-phase candidate bank gives a native paired winner under the already-typed strict square stop; target-phase prime-self success remains an additional case"
+  },
+  "strongest_existing_compiled_computable_floor": "CatalanCorrelatedOwners.pulseFloor_le_frameWinners retains proper rays through sqrt(H), once-counted seed correction, no cubic hypothesis",
+  "uniform_margin_discharge_found": false,
+  "qualification": "No inspected available source discharges the all-residual-target margin; unavailable upstream sources are explicitly unverified, not presumed absent. This is not a non-derivability claim.",
+  "carrier_limitations": [
+    "Complete-period unweighted orthogonality does not automatically survive the PA donor mask or clipping.",
+    "H6 full main term retains negative sum of channel squares and exact covariance.",
+    "Sparse overlap upper bounds cannot be used as positive lower crossing credits.",
+    "V39 single-hit rule yields existential sibling survival under source-count bound, not the prescribed sibling.",
+    "Per-kill survival receivers retain actual per-kill caps and strict total energy budget.",
+    "A proper-credit interval shorter than its joint modulus has zero complete-period lower contribution and needs an actual partial phase count or incidence bound.",
+    "The two-phase criterion is sufficient, not necessary for a paired winner."
+  ],
+  "unavailable_upstream_sources": [
+    "Goldbach.Research.PairedContinuation.OverlapFrontiersAndForestCapsArchiveImport",
+    "Goldbach.Research.PairedContinuation.Batch10CoalescenceTelescopeAndTrimmedH1Transfers"
+  ],
+  "notes": {
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/PromotionOccupancyProducerReview.md",
+    "sha256": "4654b54943c4d876ef57c4619a7d4c751c39df77da0c5a5439882d5c67361d98",
+    "words": 1408
+  },
+  "packaging_changed": false,
+  "page_changed": false
+}

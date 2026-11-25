@@ -1,0 +1,63 @@
+{
+  "module": "MURClosure.CreditAdmissionBound",
+  "native_source_manifest": "native_kernel/source_manifest.json",
+  "sources": [
+    {
+      "module": "FlickerWaveform.PrimeFlicker_Definitions",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrimeFlicker_Definitions.lean",
+      "url": "https://drive.google.com/file/d/1V36RDWJhsvrsKb2Lid-JrwQDdub0rB8n/view",
+      "sha256": "b107feb002bd2d6e94993e70901fc182df33eb8ab02440514e3361912c4bb6b5",
+      "manifest_hash_matches": true,
+      "compiled_olean_present": true,
+      "source_modified": false,
+      "declarations": [
+        {
+          "name": "dvd_wave_iff_clock",
+          "line": 159
+        },
+        {
+          "name": "shiftedClockCountNat_eq_intFloor_and_card",
+          "line": 328
+        }
+      ]
+    },
+    {
+      "module": "Goldbach.Research.CatalanCorrelatedOwners",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean",
+      "url": "https://drive.google.com/file/d/1FA2fn2t3u3-qnNqhpBiiAWyx2F-Q4gi0/view",
+      "sha256": "7a6f4a530c339716f68a8ba92f1a2c9fd6f1431704cf05effac4f19b405096a2",
+      "manifest_hash_matches": true,
+      "compiled_olean_present": true,
+      "source_modified": false,
+      "declarations": [
+        {
+          "name": "mem_cleanJoint",
+          "line": 80
+        },
+        {
+          "name": "t11_lower_le_cleanJoint",
+          "line": 99
+        }
+      ]
+    }
+  ],
+  "frozen_local_dependency_sha256": {
+    "MURClosure/CreditBankGrowth.lean": "be0171498277b17aac4fea4d2407998b5a51f3a7e9c44227b208774d0497c44f",
+    "MURClosure/CreditCutoffPromotion.lean": "ca9d57b4be6bb2dd6d8a3e3299ed37610d11f2f730e89d93dde5a1203201b8a9",
+    "native_kernel/Goldbach/Research/CatalanCorrelatedOwners.lean": "7a6f4a530c339716f68a8ba92f1a2c9fd6f1431704cf05effac4f19b405096a2"
+  },
+  "selected_native_axiom_audit": {
+    "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.mem_cleanJoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.t11_lower_le_cleanJoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "native_leaf_replayed_this_turn": false,
+  "status": "Native files reused unchanged from the compiled baseline; selected theorem axioms checked anew."
+}

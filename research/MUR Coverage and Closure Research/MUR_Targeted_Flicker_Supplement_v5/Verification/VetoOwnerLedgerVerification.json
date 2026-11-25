@@ -1,0 +1,105 @@
+{
+  "module": "MURClosure.VetoOwnerLedger",
+  "source_sha256": "253c0a31f36cd0a37aa2df42d843fcd331384f4e6ca1b03aa069501122a9602d",
+  "public_theorem_count": 11,
+  "theorems": [
+    "firstSelectedVetoRows_disjoint",
+    "shortVetoUnion_eq_firstVetoRows",
+    "card_shortVetoUnion_eq_sum",
+    "jointProperCredit_firstVeto_balance",
+    "shortBlockRaw_eq_sdiff",
+    "jointProperCredit_subset_shortBlockRaw",
+    "jointProperCredit_eq_shortBlockRaw_sdiff",
+    "shortBlockLowerBound_le_jointProperCredit",
+    "shortCreditLowerBound_le_shortBlockLowerBound",
+    "shortBlockLowerBound_empty",
+    "shortBlockLowerBound_full"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/VetoOwnerLedger_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/VetoOwnerLedger_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/VetoOwnerLedger_kernel.log"
+    }
+  },
+  "audit_source": "Verification/VetoOwnerLedgerAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.firstSelectedVetoRows_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortVetoUnion_eq_firstVetoRows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_shortVetoUnion_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointProperCredit_firstVeto_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_eq_sdiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointProperCredit_subset_shortBlockRaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointProperCredit_eq_shortBlockRaw_sdiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_le_jointProperCredit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortCreditLowerBound_le_shortBlockLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "full_square_cutoff": true,
+  "cofactor_rank_restriction": false,
+  "positive_margin_asserted": false,
+  "native_sources_modified": false,
+  "scope": "Exact least-selected-veto partition, owned-credit conservation, joint treatment of an arbitrary selected veto block, preserved single-source floor, and empty/full block endpoint laws.",
+  "remaining_quantitative_obligation": "Grouped finite counts and residual exclusions must yield a sufficiently strong physical credit floor for the prescribed-target margin. Full-block equality is an exact finite identification, not a cheap uniform count theorem."
+}

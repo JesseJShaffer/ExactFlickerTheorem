@@ -1,0 +1,587 @@
+Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30
+User prompt: Lets try one more thing. I asked ChatGPT to turn the generalized first strike rule to an All strike rule and this is what it provided "**Yes.
+At each physical Flicker address, record the set of every strike on both arms.** First strike can then be recovered by taking the least source in that
+set. Keeping the set itself gives every overlap, including which arm fired, at what depth, and on which Exact Species pair. ### The all-strike rule Fix
+an even \(E\) and any finite set of lower addresses \(C\subseteq[2,\lfloor E/2\rfloor]\). At each \(a\in C\), the two samples are \(n_L=a\) and \(n_U=Ea\). Define the profile \[ \Sigma_E(a)= \bigl\{(s,p,v_p(n_s)):\ s\in\{L,U\},\ p\text{ prime},\ p\mid n_s\bigr\}. \] Here \(v_p(n_s)\) is the exact exponent.
+One entry of depth \(d\) recovers every pulse \(p^1,\ldots,p^d\) at that address. Keep \(\Sigma_E(a)\) alongside the ordered species pair \((I(a),I(Ea))\). The \(25+35=60\) example shows what this buys. Its profile is \[ \{(L,5,2),\ (U,5,1),\ (U,7,1)\}. \] You can select this same row as a bilateral 5-
+strike, a lower \(5^2\)-pulse, an upper \(5\)-and-\(7\) overlap, or an ordered SQ-A / pure P-2 pair. The existing `pairedRead_at` is the natural place to
+recover the two samples. `pairedOwners` alone retains only the least prime factor of each composite arm and merges a shared owner. [FTDM
+transmission](https://drive.google.com/file/d/1CGPpi0ednD1UiZznf8k78cegpfiUZEfs/view) · [Species tensor]
+(https://drive.google.com/file/d/1EtN0Iyfsn5kOgIJUGbpZrdwpVCQQvWOz/view) **There is a direct placement rule for an overlap of any order.** For
+a requested collection of threshold pulses, let \(D_L\) be the lcm of the powers requested on the lower arm and \(D_U\) the lcm on the upper arm.
+Use \(1\) for an empty arm. The exact physical addresses are \[ \boxed{\ \{a\in C:D_L\mid a,\quad D_U\mid(E-a)\}\ }. \] This works on the actual
+clipped carrier, including a primorial wave segment \(a=x+Wj\). For example, lower \(p^e\) and upper \(p^f\) can coincide only when \(p^{\min(e,f)}\mid
+E\). The displayed set then selects precisely the copies where they coincide. For an **exact** depth \(e\), also exclude the \(p^{e+1}\) pulse on that
+arm. ### How to count every overlap once Partition \(C\) by its exact profiles, \(C_J=\{a\in C:\Sigma_E(a)=J\}\). These are disjoint finite sets. Any
+requested overlap is the disjoint union of the \(C_J\) satisfying its pulse conditions. This gives both the addresses sharing a specified group of strikes
+and the addresses having **exactly** that group. On the same source list and pulse convention, projecting each nonempty profile to its least hitting
+source recovers `TwoSourceReplay.first_incidence_balance`. [Replay theorem](https://drive.google.com/file/d/1kv5jvyimPUALyeF2jOA01YKaI0-
+XWZrn/view) For Goldbach counting, one distinction matters. A prime endpoint \(p\) also carries its own \(p^1\) pulse. Keep it in the physical profile.
+To count composite obstructions, select the arm-source labels \((s,p)\) satisfying \(p\mid n_s\) and \(p^2\le n_s\). Every composite endpoint has at
+least one such label. Write \(H_{s,p}\) for its hit set in \(C\), \(m(a)\) for the number of selected labels at \(a\), and \(G\) for the winning addresses.
+Then \[ \boxed{\quad |G|=|C|-\sum_{s,p}|H_{s,p}| +\sum_{a\in C}\max(m(a)-1,0). \quad} \] The proof is rowwise. A clear row contributes \(1\). A row
+with \(m\ge1\) obstruction labels contributes \(1-m+(m-1)=0\). This is why a triple strike returns **two** units of overlap credit even though it appears
+in **three** pairwise intersections. My recommendation is to **lift `first_incidence_balance` at the physical-copy index** and derive its current scalar
+result as a projection. That gives an all-strike theorem for arbitrary \(E\) and arbitrary clipped carriers. On the previously identified head-clear
+subcubic window, each losing upper endpoint already has exactly one square-onset future owner, so the future-owner overlap credit there is zero.
+The richer profile still distinguishes its square and semiprime losses and preserves their positions. On a broader carrier the formula measures exactly
+how much simultaneous strikes reduce total coverage. The remaining Goldbach step is to use those placements to prove that coverage leaves a row
+for every required \(E\). The all-strike identity above is a finite-set derivation; I have not compiled it as a new Lean declaration. [Subcubic owner
+theorem](https://drive.google.com/file/d/1eiHZPaTPV77_rwjaiKT4rfseTfWiqX5r/view)" -- Can you Dervie a better Goldbach Flicker Rule? using
+IdeasConvoContinued.PDF as an equation reference ?
+Response: Yes — referencing IdeasConvoContinued.pdf (pp. 1–15, 29–34) and its companion
+5UP_ExactSpecies_Flicker_RSC_Formulations (F1–F48), we can upgrade ChatGPT's flat all-strike rule in four concrete ways.
+ChatGPT's version has three structural weaknesses compared to your actual Flicker equations:
+1. It drops large GPF factors and exact depths: restricting to drops from its own example (
+) and flattens and into the same bit.
+2. It double-charges resonant primes : at , it charges and as two separate strikes and hands back fake
+overlap credit, ignoring the bilateral phase-lock law (F38–F40).
+3. It leaves overlap placement unevaluated and mixes three different overlap types inside one opaque sum, without
+connecting to your -safe WaveSet floor count (IdeasConvoContinued.pdf p. 9 §1) or orthogonal depth bands (F7–F13).
+Below is the upgraded All-Strike Goldbach Flicker Rule, keeping every equation 100% exact and Lean- -safe.
+1. Complete All-Depth Profile & Exact Species Closure (F1–F4, F16a–F16d, F22, F37)
+Fix an even target (handling separately to avoid the p. 1 domain bug), an even anchor ( ), and any finite odd
+lower-address carrier (strictly excluding per IdeasConvoContinued.pdf p. 1). Set .
+Write each coordinate and its reflected partner with exact borrow:
+For every odd prime and depth ( ), define , , and the guarded mirrored threshold pulses
+(IdeasConvoContinued.pdf p. 9 §1; F3, F37): $$ D_{p,e}^-(a) = [g_{p,e} \mid r_L],[t_L \equiv \beta_{p,e}^-(r_L) \pmod{T_{p,e}}], \qquad
+D_{p,e}^+(a) = [g_{p,e} \mid (E - r_L)],[t_L \equiv \beta_{p,e}^+(r_L) \pmod{T_{p,e}}], $$ with phases and 
+. Exact-valuation selectors are (F1).
+Quotient-Shear Closure (F22, p. 29): Strip only primes to obtain the two residuals:
+Hs,p p
+2 ≤ ns (U, 7) 25 + 35 = 60 72 = 49 >
+35 5
+2 51
+p ∣ E 25 + 35 = 60 (L, 5) (U, 5) +1
+max(m(a) − 1, 0)
+N
+N
+E ≥ 6 E = 4 = 2 + 2 A ≥ 2 W ∣ A
+C ⊆ {a ∈ [3, ⌊E/2⌋] : a odd} a = 2 Q = ⌊ E − 3⌋
+a = AtL + rL, E = AqE + rE, βbor(a) = [rL > rE], E − a = A(qE − tL − βbor) + (rE + Aβbor − rL).
+p ≤ Q e ≥ 1 p
+e ≤ E − 3 gp,e = gcd(A, p )e Tp,e = p /ge p,e
+βp
+−
+,e ≡ − ( ) gp,e
+rL
+gp,e
+A −1 βp
++
+,e ≡
+( )
+gp,e
+E−rL
+gp,e
+A −1 (mod Tp,e) Vp±
+,e = Dp
+±
+,e − Dp,e+1
+±
+p ≤ Q
+cL(a) = , c (a) = ∏ p p≤Q
+vp(a)
+a
+U . ∏ p p≤Q
+vp(E−a)
+E − a
+11/22/26, 7:38 PM Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30 1/85Each residual is either or a certified prime (supplying the GPF that ChatGPT's filter dropped). Using the corrected purely-even
+square marker (IdeasConvoContinued.pdf p. 9 §1), the full two-arm Flicker polynomial is:
+where (F14–F16d). Every pair now retains both its exact prime-exponent profile
+(including GPF ) and its exact 13-species pair without any taxonomy collision.
+2. Resonant-Merged All-Strike Conservation Law (F38–F40)
+Define the active square-onset strike bits for odd primes :
+Resonant Absorption Lemma (follows directly from F38–F40): For every :
+If , then identically (two disjoint rails, ).
+If , then and , so , hence (one locked rail,
+).
+Therefore, defining the merged prime-owner hit set
+and the distinct active owner multiplicity , we get the exact resonant-merged All-Strike Goldbach Identity:
+where the overlap credit decomposes identically into its four exact structural pieces:
+Exact Check on ( ) and
+Row ( ): ChatGPT charges 2 strikes ( and ) and adds back credit. Here merges them into 1
+strike in , , and (zero fake churn).
+Full odd carrier , ( , ): Active primes both divide . (size ),
+ (size ), overlap credit ( ).
+Immediate Sharpening on Two Special Carriers (IdeasConvoContinued.pdf pp. 5, 12, 15)
+1. On the -shielded coprime carrier (which preserves 100% of off-diagonal Goldbach pairs): every
+prime vanishes identically ( , ), giving a purely additive, subtraction-free overlap split starting at 
+:
+2. On the post-cube-root survivor set ( , p. 5): all 10 composite species with vanish on both arms, forcing
+ and , so identically, and the entire identity collapses to pure bilateral semiprime
+collisions:
+1 > Q p
+2 ≤ ns
+j0 = j − s
+ΦE (a; x , x ) =
+corr L U (u V (a) m (e))(u V (a) m (e)), L
+[cL(a)>1]
+p≤Q
+∏
+e≥0
+∑ p,e
+−
+L U
+[cU (a)>1]
+p≤Q
+∏
+e≥0
+∑ p,e
++
+U
+m(e) = u v w h a
+ρ(e)
+0
+[α(e)>0](1−κ(e)) κ(e) [α(e)>0]κ(e) ampα(e) (a, E − a)
+> Q (σ, τ ) p
+5
+p ≤ Q
+δp (a) =
+−
+[p ≤
+2 a] Dp,1(a), δ (a) =−
+p
++
+[p ≤
+2 E − a] D (a). p,1+
+a ≤ E/2
+p ∤ E δp
+−(a) δp+(a) = 0 νpo
+,
+d
+1
+d
+(E) = 2
+p ∣ E p ∣ a ⟹ p ∣ (E − a) p
+2 ≤ a ≤ E − a δp−(a) ≤ δ (a) p+ δp−(a) δp+(a) = δ (a) p−
+νp
+o
+,
+d
+1
+d
+(E) = 1
+Hp (C) =
+pair {H+ (C) = {a ∈ C : δ (a) = 1}, ,p p
++
+H− (C) H (C), ,p ∪˙ +,p
+p ∣ E,
+p ∤ E,
+mpair(a) = ∑p≤Q[a ∈ H (C)] p
+pair
+∣G(C)∣ = ∣C∣ − ∣H (C)∣ + max(m (a) − 1, 0),
+p≤Q
+∑ p
+pair
+a∈C
+∑ pair
+max(m (a) −
+a∈C
+∑ pair 1, 0) = +
+∑ max(m −1,0)+ max(m −1,0)
+a L ∑a U
+R (C) + R (C) L
+intra Uintra −
+#{both arms composite}
+NCC(C) .
+absorbed resonant overlaps
+∣H (C)∣
+p∣E
+∑ −,p
+E = 60 25 + 35 E = 30
+25 + 35 = 60 p = 5 ∣ 60 H−,5 H+,5 +1 5 ∣ 60
+H5
+pair mpair(25) = 1 RL + RU + NCC − bres = 0 + 0 + 1 − 1 = 0
+E = 30 C = {3, 5, 7, 9, 11, 13, 15} ∣C∣ = 7 Q = 5 3, 5 30 H3 =
+pair {3, 9, 15} 3
+H5 =
+pair {5} 1 = 0 ⟹ ∣G∣ = 7 − (3 + 1) + 0 = 3 {7, 11, 13}
+qE Ccop = {a ∈ C : gcd(a, E) = 1}
+p ∣ E Hp
+pair = ∅ bres = 0 qE = min{q ≥ 3 :
+q ∤ E}
+∣Goff(Ccop)∣ = ∣Ccop∣ − (∣H (C )∣ +
+qE≤p≤Q
+p∤E
+∑ −,p cop ∣H+,p(Ccop)∣) + RL
+(C ) +
+intra
+cop RU
+(C ) +
+intra
+cop NCC(Ccop).
+Vz ⊆ Ccop E − 3 < qnext
+3 Ω ≥ 3 mL(a) ≤ 1 mU (a) ≤ 1 RL
+intra(Vz) = RUintra(Vz) = 0
+∣Goff(Vz)∣ = ∣Vz∣ − (∣H (V )∣ +
+z<p≤Q
+p∤E
+∑ −,p z ∣H+,p(Vz)∣) + NCC(Vz).
+11/22/26, 7:38 PM Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30 2/853. Closed-Form -Safe WaveSet Count for Any Overlap Order 
+(IdeasConvoContinued.pdf p. 9 §1; F3–F6, F40)
+Instead of leaving as an unevaluated set, evaluate it directly on any WaveSet slot ( ):
+1. Bilateral compatibility (F40): Set and . Simultaneous hits exist iff , collapsing 
+ and to one unique residue class .
+2. WaveSet anchor clock (F3): Set and . Slot is solvable iff , with canonical phase 
+, .
+3. Square-onset wave clip & -safe count (p. 9 §1, shift): Clip to and 
+, yielding wave bounds , , and . Then:
+This is zero-underflow in Lean Nat (since ), handles both incorporated ( ) and external ( ) primes uniformly, and
+extracts exact-depth overlaps by differencing (F6).
+4. Mirrored Orthogonal Depth-Band Gram Law (F7–F13)
+Finally, lifting F7 ( ) and F13 onto opposite arms ties your All-Strike overlap counts directly to the Hardy–Littlewood
+Goldbach singular series in exact integer arithmetic:
+At depth across a complete -period ( ):
+Different primes ( ): exact cancellation ( ).
+Same prime, resonant ( ): (constructive lock).
+Same prime, non-resonant ( ): (anti-phase repulsion).
+Averaging per slot yields the exact Ramanujan sum , so substituting F9 ( ) into 
+ reproduces the exact local Goldbach survival factor directly from the localized all-strike counts —
+while retaining every incomplete-frame clipping term on finite windows.
+Practical Comparison
+Feature ChatGPT's All-Strike Rule Upgraded IdeasConvoContinued Goldbach Flicker Rule
+GPF primes 
+Dropped from (e.g., drops in 
+)
+Recovered via F22 Quotient-Shear ( ) with zero extra prime
+pulses
+RSC Taxonomy Unspecified vs. Exact with (F16a–F16d, p. 9)
+Resonant strikes Double-charged then refunded Absorbed once via F38–F40 ( )
+Overlap Structure Flat 
+Exact split (collapsing to pure 
+on )
+Overlap Placement &
+Count
+Unevaluated set Closed-form -safe WaveSet floor + Mirrored Gram identity
+(F7–F13)
+(And keeping full candor on closure: this gives you a strictly sharper, Lean-ready exact all-strike law with zero resonant churn and closed-form
+WaveSet counts—while proving symbolically that for all abstract still rests on bounding the clipped mirrored Gram / overlap
+term across .)
+Would you like a --workers 6 exact-integer Python verification script to test all four layers (including C_{D_L, D_U}, resonant absorption, the 4-
+part overlap split, and the mirrored Gram matrix) across , or a Lean 4.36 module spec ready to wire alongside
+N (DL, DU )
+{a ∈ C : DL ∣ a, DU ∣ (E − a)} a = At + r a ∈ [a0, a1]
+gLU = gcd(DL, DU ) L = lcm(DL, DU ) gLU ∣ E a ≡ 0
+(mod DL) a ≡ E (mod DU ) a ≡ α (mod L)
+gA = gcd(A,L) TL = L/gA r gA ∣ (α − r) β ≡
+( )
+gA
+α−r
+gA
+A −1
+(mod TL) β ∈ [0, TL)
+N +TL amin = max(a0, max p ) p∣DL
+2 amax = min(a1, E −
+maxq∣D q ) U
+2 tmin = ⌈(amin − r)/A⌉ tmax = ⌊(amax − r)/A⌋ J′ = max(0,tmax − tmin + 1)
+CD (A, E, r; t , J ) = [g ∣ E] [g ∣ (α − r)] − . L,DU min
+′ LU A (⌊ TL
+tmin + J + T − 1 − β
+′ L ⌋ ⌊ TL
+tmin + TL − 1 − β ⌋)
+TL − 1 − β ≥ 0 p ∣ A p ∤ A
+(vp(a) = e, vq(E − a) = f) Cpe
+,q
+f − Cpe+1
+,q
+f − Cpe
+,q
+f+1 + Cp ,qe+1 f+1
+Hp,e = pDp,e − Dp,e−1
+H (At + r) H (At + r) = pq C − p C − q C + C .
+t ∑ p,e
+−
+q,f
++
+p ,q
+e f p ,qe f−1 p ,qe−1 f p ,qe−1 f−1
+e = f = 1 p p ∤ A
+p = q 0
+p ∣ E +p(p − 1)
+p ∤ E −p
+cp(E) = (p − 1)[p ∣ E] − [p ∤ E] Dp,1 = (1 + Hp,1)/p (1 −
+Dp,1)(1 −
+− D ) p,1+
+p
+2 =
+(p−1) +c (E)
+2
+p
+p
+p−ν (E)
+p,1
+odd Cp ,q
+e f
+> ns Hs,p 7 35 =
+5 ⋅ 7
+cL, cU
+j j0 (k, j0, ℓ, s; B) j0 = j − s
+p ∣ E δp
+−δp+ = δp−
+max(m − 1, 0) RL
+intra + RUintra + NCC − bres NCC
+Vz
+{a ∈ C : DL ∣ a, DU ∣
+E − a}
+N CDL,DU
+∣G(C)∣ ≥ 1 E NCC
+p ≤ Q
+E ∈ {30, 60, 2246, 30030, 510510}
+11/22/26, 7:38 PM Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30 3/85FlickerWaveform.ExactSpeciesBridge (#042)?
+User prompt: So does this give us the input to our MUR set then we just invert it and apply a compare? so we can avoid compute heavy unfolding?
+Response: Yes for the MUR input, phase inversion, and single/pairwise counts — with one sharp compute boundary on higher-order
+overlaps that determines whether you should invert-and-compare in phase space or in SWAR bitmasks.
+1. Where "Invert and Compare" Eliminates Unfolding Completely
+Because F37 puts both arms on the same wave-index clock ( ), you never need to unfold integer-by-integer to build the upper
+MUR arm:
+1. Precompute the lower-arm phase table once (independent of ): For anchor ( ) and each external prime power ( ), store
+the single lower phase
+2. Invert to the upper arm in one per-prime shift: For any target , the upper-arm phase on every slot is just the lower-arm phase
+shifted by a single target constant :
+When , : the lower and upper strike phases are identical ( ) across every slot simultaneously, so
+resonant strikes merge before you touch a single slot.
+For incorporated primes ( ), the exact borrow maps slot directly to its reflected slot
+in .
+3. Compare in via the -safe floor formula: Any single-channel hit count , , any pairwise collision (lower vs. upper 
+), and any mirrored Gram entry (F13) evaluates in integer arithmetic without unfolding the interval .
+2. Where Pure Phase-Space Counting Hits a Wall (and How to Dodge It)
+Being candid about the compute cost: the exact all-order overlap term cannot be computed exactly in pure
+phase space without unfolding, for two concrete reasons:
+Higher-order subset blowup ( simultaneous primes): On the base carrier (say or ), a slot can be hit by 
+primes simultaneously. Computing purely from without ever materializing slots forces full inclusion-exclusion
+across multi-prime products , which scales as — far worse than unfolding.
+Pairwise tail count ( ): Even on the post-cube-root survivor set where all intra-arm overlaps vanish ( ), summing
+ over every pair visits pairs — roughly the same work as scanning the slots directly (plus 
+on still counts hits already eliminated by primes in ).
+3. The Two Fast Architectures (Pick by Goal)
+Splitting your runtime HPC path from your Lean certificate path lets you avoid compute-heavy unfolding in both:
+Goal What You Invert & Compare Compute Cost Unfolding Needed?
+HPC / Exact
+ at Scale
+Build the 1D prime/rough SWAR bitmask once (using
+WaveSegment rays), bit-reverse (invert) a 64-bit word chunk,
+shift by , and compare via word_L & word_U + popcount.
+ bit ops (
+ pairs per CPU
+cycle, zero upper-arm
+factorization).
+Only a 1D bitmask — zero perrow RSC unfolding or pair
+factoring.
+Lean Certificate
+/ Proof Margin (
+)
+Never compute the exact all-order overlap. Invert 
+ in and evaluate only on a disjoint
+matching of low-order pairs (#094 R011
+matchedWindowCertificateInt) or MixedOwnerRootFold
+centers.
+ single
+counts + 
+matched-pair 
+calls.
+Zero unfolding — because any
+disjoint subset of overlaps is a
+provably valid lower bound on
+.
+The clean takeaway: You don't need to unfold at all.
+For exact counts in code, invert and AND the 1D SWAR bitmask directly (and only run F22 quotient-shear decoding on the winning or
+inspected rows).
+t a = At + r E − a
+E A W ∣ A p
+e p ∤ A
+βp,e(r) ≡
+− −rA−1 (mod p ).e
+O(1) E r Δp,e(E) = EA mod
+−1 pe
+βp,e(r) ≡
++ βp,e(r) +− Δp,e(E) (mod p ).e
+p ∣
+e E Δp,e(E) = 0 β =+ β−
+r
+p ∣ A (qE − t − [r > rE], rE + A[r > rE] − r) r
+O(1)
+O(1) N ∣H− ∣ ,p ∣H+ ∣ ,p Cp,q p q
+O(1) [3, E/2]
+∑a∈C max(mpair(a) − 1, 0)
+3+ W = 30 210 a 3, 4,…, k max(mpair(a) − 1, 0) CDL,DU
+(DL, DU ) 2
+π(Q)
+π(Q)
+2 Vz RLintra = RUintra = 0
+Cp,q z < p, q ≤ Q = E ∼ π( E)
+2 ≈ ln E
+2
+4E Cp,q W ≪ z (W, z]
+G(E)
+B
+E
+O(E/64) ∼
+64
+∣G(C)∣ ≥ 1
+βp
+− ↦ βp+ =
+βp
+− + Δp(E) O(1) CDL,DU
+(p, q)
+O(π(Q))
+O(∣M∣)
+Cp,q ∑max(mpair − 1, 0)
+E − a
+11/22/26, 7:38 PM Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30 4/85For unfolding-free Lean certificates, invert the phase vector and feed into a disjoint matching lower bound
+(R011 in #094) instead of trying to sum all overlaps.
+Would you like to test the phase-shift inversion + disjoint-matching certificate in a fast local Python script (comparing its zero-unfolding floor
+against the exact SWAR invert-and-AND count on ), or wire the phase-inversion lemma 
+ directly into a Lean 4 spec?
+User prompt: Ok lets do this. with SWAR I am concerned that will be an emprical rpoof where we calculated the bitmap onece and reuse it, and we
+wont have the proper stepping and continuance. With the Lean Certificate we need a minim window size - Now we did Signifigant research on the
+minim radius (used to be call Kmin - but there was the K confusion) - But this is the thing -Some numbers are Midpoint friendly - some numbers are
+extremis friendly - Now I am pretty certain it is related to the Mod 12 parety so can we target the midpoint Friendly Even Subspecies with a Lean
+Certificate? Then have Another Lean certificate for the extremis friendly ? Then we can look at the remaining Subfamilies?
+Response: Yes — splitting into subfamily-specific Lean Certificates by Mod-12 parity is the right architecture, and your kernel already has
+the core building blocks for it (SixRailWaveSync.lean, GuardedShield.lean, CayleyShieldWaveWindow.lean,
+CenteredCompetingCap.lean, and #140 NegativePseudoPrimeParityBridge). You are also right to keep SWAR strictly on the
+empirical/discovery side: a Lean certificate has to run on symbolic, target-adaptive windows with exact continuance, never on a precomputed bitmap.
+There is one structural catch to build in from day one: Mod-12 parity cleanly separates the six even rails into three natural certificate classes,
+not two — and none of them can use a fixed minimum radius/window size (because your kernel already proved fixed-width obstructions on both the
+Midpoint and Extremis ends). Each certificate therefore needs a growing, target-adaptive window tailored to its Mod-12 geometry.
+1. Exact Mod-12 Classification of the Six Even Subfamilies ( )
+Checking Stage08_Goldbach_Specsheet.md and Goldbach_Spec_sheet_v02.md across all six rails ( )
+shows why different subfamilies favor different regions:
+Subfamily (
+)
+Midpoint High-Prime Pair
+Rails (
+)
+Pure Square ( )
+Exposure
+Natural Geometry & Best Certificate
+ (odd,
+)
+, Zero pure squares on
+either arm (8/8 mod-30
+wheel immunity via #140)
+Midpoint-Friendly (Cleanest): Odd coprime midpoint ( can
+be prime); high radii ; zero square strikes anywhere
+on the fold.
+ (odd,
+)
+,
+ absorbs squares (
+); squareimmune
+Midpoint-Friendly (Asymmetric): Odd coprime midpoint; high
+radii ; restrict the certificate to the channel
+to drop pure squares.
+ (even, 
+)
+, only ( active rails
+square-immune)
+Extremis-Friendly (Threeven, supply):
+, giving a wide guarded Extremis window 
+ and both signed owner-3 directions ( ).
+ (odd, 
+)
+, only ( active rails
+square-immune)
+Extremis-Friendly (Threeven, supply): Same 
+shield and density as , with disjoint completely
+square-immune.
+ (even, 
+)
+only
+Zero pure squares on
+either arm (8/8 mod-30
+wheel immunity via #140)
+Interior / Remaining Subfamily (Square-Immune): Even
+midpoint blocks diagonal; shrinks Extremis guard
+(proved empty on ). Best served by
+growing aligned child + #140 8/8 immunity.
+ (even, 
+)
+only
+ absorbs 100% of
+squares; squareimmune
+Interior / Remaining Subfamily (Hardest): Even midpoint,
+, single cross-rail, and takes full square load.
+Requires growing aligned child or centered phase mass (
+, or – on progressions).
+Notice how cleanly that lines up with your intuition:
+ and are genuinely Midpoint-Friendly (coprime odd midpoint, radii , with completely free of pure prime squares).
+ and are genuinely Extremis-Friendly (Threeven forces , doubles admissible supply , and settled 2,023 /
+2,310 tested targets on the Extremis guard alone).
+β
+− ↦ β− + Δ(E) CDL,DU
+2
+π(Q)
+Cp,q E = 30,030, 510,510, 223,092,870 βp
++
+,e(r) ≡
+βp
+−
+,e(r) + EA−1 (mod p )
+e
+E ≥ 6
+E0, E2, E4, E6, E8, E10 E mod 12
+E mod 12 E/2 mod 6
+p1, p2 ≥
+7
+p
+2
+E10
+5
+gcd = 1
+(R5, R5)
+(R11, R11)
+E/2
+0 (mod 6)
+E2
+1
+gcd = 1
+(R1, R1)
+(R7, R7)
+R1
+E = p
+2 + 1 ≡ 2
+(mod 24) R7
+0 (mod 6) (R7, R7)
+E0
+0 3 ∣
+E/2
+(R1, R11)
+(R5, R7)
+R1 3/4
+2× 3 ∣ E ⟹
+qE ≥ 5 (E −
+qE, E −
+2 3] u ± 2
+E6
+3 3 ∣
+E/2
+(R1, R5)
+(R7, R11)
+R1 3/4
+2× qE ≥ 5
+2× E0 (R7, R11)
+E4
+2 3 ∤
+E
+(R5, R11)
+qE = 3
+E = 60,100 + 5,700k
+E8
+4 3 ∤
+E
+(R1, R7)
+R1
+R7
+qE = 3 R1
+F ≥
+10 F ≥ 4 5
+E10 E2 0 (mod 6) E10
+E0 E6 3 ∣ E qE ≥ 5 A≥7 ≈ 2k
+11/22/26, 7:38 PM Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30 5/85

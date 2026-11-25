@@ -1,0 +1,93 @@
+{
+  "module": "MURClosure.PromotionOwnerLedger",
+  "source_sha256": "ef43e66f43d75066b9acc6789a2a91a334f6fc28af5a6e4761bb6dbb1ae21b28",
+  "public_theorem_count": 9,
+  "theorems": [
+    "not_earlierOwnersClear_iff_composite_minFac",
+    "earlier_clear_card_add_owner_rows",
+    "native_promotion_candidates_balance",
+    "native_promotion_earlier_loss_le_credit_cap",
+    "native_promotion_candidate_floor",
+    "promotionEarlierCreditCap_le_full",
+    "promotionEarlierCreditCap_antitone_sources",
+    "native_promotion_winner_of_earlier_credit_and_last_capacity",
+    "native_promotion_winner_of_guarded_credit_capacity"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/PromotionOwnerLedger_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/PromotionOwnerLedger_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/PromotionOwnerLedger_kernel.log"
+    }
+  },
+  "audit_source": "Verification/PromotionOwnerLedgerAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.not_earlierOwnersClear_iff_composite_minFac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.earlier_clear_card_add_owner_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_candidates_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_earlier_loss_le_credit_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_candidate_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_le_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_antitone_sources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_earlier_credit_and_last_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_guarded_credit_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "full_square_cutoff": true,
+  "cofactor_rank_restriction": false,
+  "positive_margin_asserted": false,
+  "native_sources_modified": false,
+  "scope": "Exact earlier-owner clearance ledger on the physical upper prime bank, nonresonant LPF cofactor balance, earlier-credit candidate floor, and guarded reciprocal last-source promotion receiver.",
+  "remaining_quantitative_obligation": "The explicit sum of earlier-owner credit cap and guarded last-source prime-cofactor capacity must be strictly below actual upper prime supply for every target in the anchored tail."
+}

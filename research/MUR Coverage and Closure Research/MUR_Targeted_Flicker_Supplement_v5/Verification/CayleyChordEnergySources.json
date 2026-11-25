@@ -1,0 +1,113 @@
+{
+  "module": "MURClosure.CayleyChordEnergy",
+  "source_path": "MURClosure/CayleyChordEnergy.lean",
+  "source_sha256": "f85358e98bce06e000db7ef564cd67aa118c768ea2f74ae4337d63db9b7da719",
+  "public_theorem_count": 15,
+  "definition_count": 5,
+  "private_helper_count": 1,
+  "line_count": 216,
+  "verification_receipt": "Verification/CayleyChordEnergyVerification.json",
+  "verification_receipt_sha256": "53c792b9b8628af2381e90b957184e0ab7e0e988fb4f064d6b04c2825b598c85",
+  "verification_status": "strict compile, all 15 public axiom checks, and independent leanchecker passed; standard foundations only",
+  "notes": "Verification/CayleyChordEnergyNotes.md",
+  "notes_sha256": "9dedee20da75f5dd2578c608d5f0f3c1e2986bfd5c662269a6911ff35e7880ef",
+  "prior_verified_dependency": {
+    "path": "MURClosure/CayleyPhasePosition.lean",
+    "sha256": "19807da0fc3f4f91bdc08124ed4ca9f043ab2e54baddcacf6f6af9c7a04dae3d",
+    "status": "unchanged prior locally verified module",
+    "declarations": [
+      "nativeCayleyPosition",
+      "nativeCayleyPosition_injective"
+    ]
+  },
+  "current_source_provenance": {
+    "name": "PtolemyPythagorasEnergyPincerAndMomentFloor.lean",
+    "id": "1ZfBMELbut2t1hczfb-ecXi9sZUvaEl5O",
+    "url": "https://drive.google.com/file/d/1ZfBMELbut2t1hczfb-ecXi9sZUvaEl5O/view?usp=drivesdk",
+    "mime_type": "application/octet-stream",
+    "size_bytes": 34919,
+    "modified_time": "2026-11-24T03:14:20.326Z",
+    "status": "source-only wider module; selected identity and nonnegativity independently proved in the new module",
+    "path": "native_reference/cayley_update/PtolemyPythagorasEnergyPincerAndMomentFloor.lean",
+    "sha256": "2087b471ab81641ba997a2c6bf609df2b70f13b7c652cea04faa6aa89e5f50d4",
+    "local_size_bytes": 34919,
+    "selected_declarations": [
+      "cmPtolemyGapEnergy",
+      "cm_ptolemy_insertion_drop_eq_and_nonneg"
+    ],
+    "imported_by_new_module": false
+  },
+  "mathlib": {
+    "pinned_commit": "8f0b06a5e55dda386538d4d631fca67d6a523055",
+    "lean_version": "4.36.0",
+    "source_files": [
+      {
+        "path": "runtime/mathlib4/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "sha256": "6a94e8f22b235bd6cd978b9ccbdfa5c232c253cb079955410434a8cf527637b4"
+      },
+      {
+        "path": "runtime/mathlib4/Mathlib/Data/Finset/Sort.lean",
+        "sha256": "dac698bd2a7d5ab90888bf34bd68591a9e71ff97e64cbcc9421101a1e32af1eb"
+      },
+      {
+        "path": "runtime/mathlib4/Mathlib/Data/List/Sort.lean",
+        "sha256": "4519491473dacdf7b1816ada028717440f48a92abc38ff6b9c06d73b708c78e2"
+      }
+    ],
+    "selected_declarations": [
+      "EuclideanSpace.dist_sq_eq",
+      "Finset.pairwise_sort",
+      "Finset.sort_nodup",
+      "List.sublist_of_subperm_of_pairwise"
+    ]
+  },
+  "geometry_metric": "Actual EuclideanSpace real Fin 2 metric; not the default product-space norm of a pair.",
+  "rational_insertion_equality_guard": "M > 0; arbitrary rational x,y,z.",
+  "rational_insertion_nonnegativity_guards": [
+    "M > 0",
+    "-M <= x",
+    "x <= y",
+    "y <= z",
+    "z <= M"
+  ],
+  "natural_insertion_guards": [
+    "M > 0",
+    "x <= y <= z; strict drop when x < y < z"
+  ],
+  "finite_bank_refinement": "A subset B with B bounded between shared lo,hi implies energy(B) <= energy(A). Banks are sorted and boundary sentinels are not added to bank cardinality.",
+  "conditional_witness_guards": [
+    "M > 0",
+    "hi <= M",
+    "A and C are the specified finite natural-radius carriers",
+    "lo < r < hi for each r in A",
+    "lo <= r <= hi for each r in C",
+    "energy(A) < energy(C), supplied as an explicit hypothesis"
+  ],
+  "conditional_witness_conclusion": "An actual r in A minus C, strictly interior and at most M, with a distinct Euclidean point outside C image; 1 <= card(A minus C), and image cardinality equals that same physical cardinality.",
+  "positive_deficit_produced": false,
+  "primality_or_global_closure_conclusion": false,
+  "remaining_application_obligations": [
+    "Bind A to the actual admissible native radius bank and C to a correctly scoped obstruction catalog",
+    "Prove the strict energy comparison or a quantitative count bound on those actual banks",
+    "Preserve all native ownership, proper-onset, resonance, routing and denominator conditions when using the result in the arithmetic ledger"
+  ],
+  "native_or_prior_sources_modified": false,
+  "full_current_source_replay_status_unchanged": true,
+  "new_theorem_names": [
+    "nativeCayleyEuclideanPoint_dist_sq",
+    "nativeCayleyChordSq_eq",
+    "nativeCayleyChordSq_eq_rat",
+    "nativeCayleyChordSq_nonneg",
+    "cayleyChordEnergyQ_insertion_drop",
+    "cayleyChordEnergyQ_insertion_nonneg",
+    "nativeCayleyChordSq_insertion_drop",
+    "nativeCayleyChordSq_insertion_nonneg",
+    "nativeCayleyChordSq_insertion_pos",
+    "nativeCayleyEuclideanPoint_injective",
+    "card_image_nativeCayleyEuclideanPoint",
+    "nativeCayleyPathEnergy_antitone_sublist",
+    "nativeCayleyBankEnergy_antitone",
+    "nativeCayleyBankEnergy_deficit_witness",
+    "nativeCayleyBankEnergy_deficit_card"
+  ]
+}

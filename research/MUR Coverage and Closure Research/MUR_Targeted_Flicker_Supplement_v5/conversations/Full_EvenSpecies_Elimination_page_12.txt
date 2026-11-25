@@ -1,0 +1,63 @@
+ ∀ E : ℕ, E₀ ≤ E → IsResidualEven E → classifyEvenMod12 E = sub →
+   Nonempty (MidpointAdaptiveCert E)
+def SubfamilyExtremisMarginAbove (E₀ : ℕ) (sub : EvenMod12Subfamily) : Prop :=
+ ∀ E : ℕ, E₀ ≤ E → IsResidualEven E → classifyEvenMod12 E = sub →
+   Nonempty (ExtremisThreevenCert E)
+def SubfamilyInteriorMarginAbove (E₀ : ℕ) (sub : EvenMod12Subfamily) : Prop :=
+ ∀ E : ℕ, E₀ ≤ E → IsResidualEven E → classifyEvenMod12 E = sub →
+   Nonempty (InteriorSubfamilyCert E)
+3.4 Exported Theorems (14 Public Declarations)
+-- Section 1: Exact Mod-12 Partition & `#140` v1.13.1 Three-Tier Square-Immunity Wiring
+theorem even_mod12_six_way_exhaustion {E : ℕ} (hEven : 2 ∣ E) :
+   classifyEvenMod12 E = .E0 ∨ classifyEvenMod12 E = .E2 ∨
+   classifyEvenMod12 E = .E4 ∨ classifyEvenMod12 E = .E6 ∨
+   classifyEvenMod12 E = .E8 ∨ classifyEvenMod12 E = .E10
+theorem mod12_E4_E10_exact_eight_of_eight_square_extinction {E : ℕ}
+   (hRail : classifyEvenMod12 E = .E4 ∨ classifyEvenMod12 E = .E10) :
+   E % 6 = 4 ∧ mod30WheelSquareImmunityTier E = 8
+theorem mod12_E2_R7_channel_zero_pure_squares {E a T : ℕ}
+   (hRail : classifyEvenMod12 E = .E2) (ha7 : a % 12 = 7) (haE : a ≤ E) (hT5 : 5 ≤ T) :
+   a ≠ T * T ∧ (E - a) ≠ T * T
+theorem mod12_threeven_qE_ge_five {E qE : ℕ}
+   (hRail : classifyEvenMod12 E = .E0 ∨ classifyEvenMod12 E = .E6)
+   (hq_prime : Nat.Prime qE) (hq3 : 3 ≤ qE) (hq_ndvd : ¬ (qE ∣ E)) :
+   5 ≤ qE
+-- Section 2: Unfolding-Free Phase Inversion & Resonant-Merged All-Strike Soundness
+theorem upperWavePhase_eq_lower_add_targetShift {A p e E r : ℕ}
+   (hp : Nat.Prime p) (he : 1 ≤ e) (hcop : Nat.Coprime A (p ^ e)) :
+   upperWavePhaseInverted A p e E r =
+     FlickerWaveform.PrimeFlicker_Definitions.clockPhaseNat A (p ^ e) ((r : ℤ) - (E : ℤ)) ∧
+   (p ^ e ∣ E → upperWavePhaseInverted A p e E r = lowerWavePhase A p e r)
+theorem resonant_merged_allStrike_conservation {E : ℕ}
+   (C activePrimes : Finset ℕ)
+   (hC : ∀ a ∈ C, 3 ≤ a ∧ a ≤ E / 2 ∧ a % 2 = 1)
+   (hP : ∀ p : ℕ, Nat.Prime p → 3 ≤ p → p * p ≤ E - 3 → p ∈ activePrimes) :
+   let hitSet := fun p => C.filter (fun a =>
+     (p ∣ E ∧ p * p ≤ E - a ∧ p ∣ (E - a)) ∨
+     (¬ (p ∣ E) ∧ ((p * p ≤ a ∧ p ∣ a) ∨ (p * p ≤ E - a ∧ p ∣ (E - a)))))
+   let mult := fun a => (activePrimes.filter (fun p => a ∈ hitSet p)).card
+   let winners := C.filter (fun a => IsCarrierPrime a ∧ IsCarrierPrime (E - a))
+   winners.card + (∑ p ∈ activePrimes, (hitSet p).card) =
+     C.card + (∑ a ∈ C, (mult a - 1))
+theorem goldbach_of_phaseInvertedAllStrikeCert {E : ℕ} (cert : PhaseInvertedAllStrikeCert E) :
+   HasGoldbachPair E
+-- Section 3: Individual Certificate Soundness (Midpoint, Extremis, Interior)
+theorem goldbach_of_midpointAdaptiveCert {E : ℕ} (cert : MidpointAdaptiveCert E) :
+   HasGoldbachPair E
+theorem goldbach_of_extremisThreevenCert {E : ℕ} (cert : ExtremisThreevenCert E) :
+   HasGoldbachPair E
+theorem goldbach_of_interiorSubfamilyCert {E : ℕ} (cert : InteriorSubfamilyCert E) :
+   HasGoldbachPair E
+-- Section 4: Standalone 1/6-Density Subfamily Capstones (Close One Rail at a Time)
+theorem conditional_subfamily_E10_goldbach {E₀ : ℕ}
+   (h_prefix : ∀ E : ℕ, 4 ≤ E → E < E₀ → 2 ∣ E → classifyEvenMod12 E = .E10 → HasGoldbachPair E)
+   (h_E10 : SubfamilyMidpointMarginAbove E₀ .E10) :
+   ∀ E : ℕ, 4 ≤ E → 2 ∣ E → classifyEvenMod12 E = .E10 → HasGoldbachPair E
+theorem conditional_threeven_E0_E6_goldbach {E₀ : ℕ}
+   (h_prefix : ∀ E : ℕ, 4 ≤ E → E < E₀ → 2 ∣ E →
+     (classifyEvenMod12 E = .E0 ∨ classifyEvenMod12 E = .E6) → HasGoldbachPair E)
+   (h_E0 : SubfamilyExtremisMarginAbove E₀ .E0)
+11/22/26, 8:37 AM
+Branch • Goldbach Closure Path
+https://gemini.google.com/app/91920e4014eae124
+35/37

@@ -1,0 +1,64 @@
+{
+  "module": "MURClosure.CreditCutoffPromotion",
+  "source_path": "MURClosure/CreditCutoffPromotion.lean",
+  "source_sha256": "ca9d57b4be6bb2dd6d8a3e3299ed37610d11f2f730e89d93dde5a1203201b8a9",
+  "native_sources": [
+    {
+      "module": "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+      "path": "native_kernel/FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.lean",
+      "sha256": "bc076eb1c1918fca9d61aa44f5e90e0ec7c5d4b58d272ccae9754f991263f207",
+      "provider_file_id": "11t6UloT-M2CN6q2XIiq2-ZEVeiJ923X5",
+      "provider_url": "https://drive.google.com/file/d/11t6UloT-M2CN6q2XIiq2-ZEVeiJ923X5/view",
+      "reused_declarations": [
+        "PnPlusOneEvolutionStep",
+        "PnPlusOneEvolutionStep.h_lt",
+        "PnPlusOneEvolutionStep.h_adj",
+        "PnPlusOneEvolutionStep.hp_after"
+      ]
+    },
+    {
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "path": "native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+      "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+      "provider_file_id": "1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs",
+      "provider_url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+      "reused_declarations": [
+        "derivedGeneratorFinset",
+        "mem_derivedGeneratorFinset_iff_prime"
+      ]
+    }
+  ],
+  "local_dependencies": [
+    {
+      "module": "MURClosure.JointPlacementCredit",
+      "path": "MURClosure/JointPlacementCredit.lean",
+      "sha256": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951"
+    },
+    {
+      "module": "MURClosure.NativePromotionMUR",
+      "path": "MURClosure/NativePromotionMUR.lean",
+      "sha256": "9d51261e3f727f5a9e6f68aa42bda61a44b9902e0e13baecbe37624e3c4fc76b"
+    },
+    {
+      "module": "MURClosure.CreditBankGrowth",
+      "path": "MURClosure/CreditBankGrowth.lean",
+      "sha256": "be0171498277b17aac4fea4d2407998b5a51f3a7e9c44227b208774d0497c44f"
+    }
+  ],
+  "credit_growth_receipt": "Verification/CreditBankGrowthVerification.json",
+  "credit_growth_receipt_sha256": "8e94816f234cfcad5c1a0b953b2edbcf0edac16d613eb6440cb94ec0598c3ff6",
+  "existing_physical_apis_reused": [
+    "jointComplementOwnerRow",
+    "jointProperCredit_subset_rejected",
+    "jointOwnedCofactors_subset_owned",
+    "murUpper_owned_reflection_bounds",
+    "jointNovelCredit",
+    "jointCreditUnion_insert_card"
+  ],
+  "native_step_orientation": "s.p_next < s.p_after; h_adj excludes prime values strictly between them. The next contiguous credit bank inserts s.p_after.",
+  "prime_bank_scope": "The exact native derivedGeneratorFinset includes every prime through its cutoff, including two and three. No completeness claim about W_n is needed.",
+  "physical_guard": "For M>=3 and prime outer p, existing upper-product bounds give M < 2M-p*k <= 2M-3 on the joint carrier. Thus reflected addresses exceed one without an added occupancy premise.",
+  "square_guard": "Novel proper strikes retain r^2<=g. For physical composite reflected LPF-r rows, Nat.minFac_sq_le_self proves the same onset; reflected prime r is excluded.",
+  "scope": "Exact next-prime admission and reflected-LPF ownership; no positive novelty or uniform tail margin is asserted.",
+  "native_or_prior_sources_modified": false
+}

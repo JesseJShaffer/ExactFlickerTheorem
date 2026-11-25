@@ -1,0 +1,9 @@
+import MURClosure.IncorporatedCreditClock
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.incorporatedCreditSource_dvd_jointPeriod
+#print axioms FiveUP.MUR.ReciprocalCofactor.incorporatedCreditPhase_lt
+#print axioms FiveUP.MUR.ReciprocalCofactor.incorporated_reflected_strike_iff_phase
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_incorporated_resonance_empty
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_eq_incorporatedResidueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_incorporated_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_incorporated_floor_bounds

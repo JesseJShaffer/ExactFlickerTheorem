@@ -1,0 +1,130 @@
+For 
+ with 
+, fixing the first 
+ factors  forces the remaining two factors 
+ to move strictly antitone
+(zero repeated middle primes ).
+For 
+, 
+ forces at most one odd mirror per 
+-prefix in the entire square shell.
+2. Pre-Formalization Crosscheck Finding (Step 5 Guardrail)
+Before scripting or formalizing, one structural association jumps out immediately from #102 (PureNDyadicPrimeSupply.lean):
+erdosDyadicPrimeFloor M bounds the full union 
+, not the single sub-channel 
+ by
+itself.
+If we restrict purely to 
+, we eliminate 100% of .PS_SQ squares, but we give up #102's already-proven prime-free lower supply
+floor unless we prove a separate pure-ℕ mod-12 prime-rail floor on {R5, R7} / {R7, R11}.
+Conversely, if we keep the split full Threeven carrier 
+:
+1. We retain 100% of #102's constructive erdosDyadicPrimeFloor M (and full 
+ Threeven supply),
+2. We still apply 100% .PS_SQ extinction to 
+ and cap .SQ_A on 
+ explicitly by 
+,
+3. And both channels feed directly into a single generalized dynamic-stage theorem ZeroSlackQuotientShearDynamicStage that
+closes #113 via MidpointWaveActivationWitness / FubiniFlickerMarginAbove.
+The local script below tests both side-by-side so we can see exact numbers for 
+ vs. full 
+, exact quotientShearUpperFiber
+distributions, exact KRoot shell multiplicities, and exact cross-rail savings across E_R0 and E_R6 targets up through and past the Lean verified
+prefix 
+.
+3. Local 5UP Precomputation & Audit Script (Steps 1–3 of Research Path)
+Save this as research/eft_stage08_threeven_track1/01_threeven_sqfree_quotientshear_kroot_audit.py.
+Architecture Compliance: Zero Eratosthenes sieves, zero Miller–Rabin, zero floats in any bound or assertion (100% int /
+fractions.Fraction), pure 5iBER Wave-Segment Lighthouse + nested 
+ phase rays + Q_shear closure, full (Q, r) + omcDefect +
+(k, j_0, ell, s; B) RSC retention, <= 6 workers, < 256 MB RAM.
+Outputs Written to research/eft_stage08_threeven_track1/outputs/:
+threeven_track1_audit.log (substantive verification log)
+threeven_track1_space_comparison.csv (Space 1 lower FTDM vs. Space 2 upper Quotient-Shear + -Root shells)
+threeven_track1_manifest.json (full structured audit + SHA-256 digests)
+#!/usr/bin/env python3
+"""
+01_threeven_sqfree_quotientshear_kroot_audit.py
+Track 1 Precomputation & Audit:
+ Threeven (E_R0, E_R6) Bilateral Square-Immune Sub-Channel (OSP-04)
+ + Dynamic Stage-s Top-Down Quotient-Shear Partition (#088, zero +1 slack)
+ + Prime-Free Erdos Dyadic Floor (#102)
+ + KRootReciprocalPlacement Square-Shell Rigidity
+Architectural Guarantees:
+ - ZERO Eratosthenes / SPF bytearrays (pure 5iBER P(n+1) Wave-Segment Lighthouse + nested q^e rays + Q_shear)
+ - ZERO naked 1D CRT (full (Q, r), omcDefect, 3-level Wave/Coset, and (k, j0, ell, s; B) RSC retained)
+ - ZERO IEEE-754 floats in any bound or assertion (100% int / fractions.Fraction)
+ - Multiprocessing capped strictly at <= 6 workers for S1-Dextop (Ryzen 5 3600 / 32 GiB RAM)
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter, defaultdict
+import csv
+from dataclasses import dataclass
+from fractions import Fraction
+import hashlib
+import json
+import logging
+import math
+from multiprocessing import Pool
+Ω(u) = k ≥3
+B < qnext
+k+1
+k −2
+d
+(q, r)
+q
+Ω(u) = k ≥5 d >
+2
+B
+(k −2)
+R
+​(M) =
+sub
+R
+​(M) ⊔
+sqFree
+R
+​(M)
+sqAct
+R
+​(M)
+sqFree
+R
+​(M)
+sqFree
+R
+​(M) =
+s
+R
+​(M) ⊔
+sqFree,s
+R
+​(M)
+sqAct,s
+2×
+R
+​(M)
+sqFree,s
+R
+​(M)
+sqAct,s
+⌊
+​⌋−
+3M/2
+⌊
+​⌋
+M
+R
+​
+sqFree,s
+R
+​s
+E = 4,194,304
+qe
+k
+11/21/26, 3:00 AM
+Kernel Architecture Review
+https://gemini.google.com/app/ada3cfea847626db
+13/42

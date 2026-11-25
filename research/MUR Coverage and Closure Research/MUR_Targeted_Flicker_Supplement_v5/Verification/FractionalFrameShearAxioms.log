@@ -1,0 +1,38 @@
+'FiveUP.MUR.ReciprocalCofactor.native_unit_anchor_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_sample_threeLevel_address' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_threeLevel_reconstruction' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.native_qr_shear_carry' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.native_threeLevel_shear_carry' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.native_shear_quotient_witnesses' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.guarded_reflection_shear' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.fractional_pair_sum' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.native_pairedRead_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_reflectedQR_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fractional_target_of_divisibility' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.twelfth_frame_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.twelfth_target_parity' depends on axioms: [propext]
+'FiveUP.MUR.ReciprocalCofactor.twelfth_lower_frame_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.twelfth_native_pairedRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_shear_winner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shear_bank_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shear_reflected_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fixed_upper_reflection_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_fixed_upper_pairedRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fixed_upper_reflection_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.fixed_upper_reflected_bank_shear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.dual_success_add_badUnion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.dual_badUnion_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.dual_success_add_badRows_eq_supply_add_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.dual_success_native_winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_dual_witness_of_union_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.twelfth_native_dual_witness_of_union_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

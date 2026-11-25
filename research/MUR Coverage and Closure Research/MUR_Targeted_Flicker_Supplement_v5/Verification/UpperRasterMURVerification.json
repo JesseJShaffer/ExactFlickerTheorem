@@ -1,0 +1,19 @@
+{
+  "module": "MURClosure.UpperRasterMUR",
+  "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/UpperRasterMUR.lean",
+  "source_sha256": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02",
+  "compile_warningAsError": true,
+  "compile_exit_code": 0,
+  "public_theorems_audited": 8,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "audit_exit_code": 0,
+  "audit_log": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/UpperRasterMURAxiomAudit.log",
+  "leanchecker_exit_code": 0,
+  "leanchecker_log": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/UpperRasterMURLeanchecker.log",
+  "new_module_forbidden_token_scan": [],
+  "scope": "UpperRasterMUR new module and dedicated verification artifacts only; root/native sources unchanged"
+}

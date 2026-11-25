@@ -1,0 +1,457 @@
+Each residual is either  or a certified prime 
+ (supplying the GPF that ChatGPT's 
+ filter dropped). Using the corrected purely-even
+square marker 
+ (IdeasConvoContinued.pdf p. 9 §1), the full two-arm Flicker polynomial is:
+where 
+ (F14–F16d). Every pair 
+ now retains both its exact prime-exponent profile
+(including GPF 
+) and its exact 13-species pair 
+ without any 
+ taxonomy collision.
+2. Resonant-Merged All-Strike Conservation Law (F38–F40)
+Define the active square-onset strike bits for odd primes 
+:
+Resonant Absorption Lemma (follows directly from F38–F40): For every 
+:
+If 
+, then 
+ identically (two disjoint rails, 
+).
+If 
+, then 
+ and 
+, so 
+, hence 
+ (one locked rail,
+).
+Therefore, defining the merged prime-owner hit set
+and the distinct active owner multiplicity 
+, we get the exact resonant-merged All-Strike Goldbach Identity:
+where the overlap credit decomposes identically into its four exact structural pieces:
+Exact Check on 
+ (
+) and 
+Row 
+ (
+): ChatGPT charges 2 strikes (
+ and 
+) and adds back 
+ credit. Here 
+ merges them into 1
+strike in 
+, 
+, and 
+ (zero fake churn).
+Full odd carrier 
+, 
+ (
+, 
+): Active primes 
+ both divide 
+. 
+ (size ),
+ (size ), overlap credit 
+ (
+).
+Immediate Sharpening on Two Special Carriers (IdeasConvoContinued.pdf pp. 5, 12, 15)
+1. On the 
+-shielded coprime carrier 
+ (which preserves 100% of off-diagonal Goldbach pairs): every
+prime 
+ vanishes identically (
+, 
+), giving a purely additive, subtraction-free overlap split starting at 
+:
+2. On the post-cube-root survivor set 
+ (
+, p. 5): all 10 composite species with 
+ vanish on both arms, forcing
+ and 
+, so 
+ identically, and the entire identity collapses to pure bilateral semiprime
+collisions:
+1
+> Q
+p ≤
+2
+n
+​s
+j
+​ =
+0
+j −s
+Φ
+​(a; x
+​, x
+​) =
+E
+corr
+L
+U
+(u
+​
+​
+​V
+​(a) m
+​(e))(u
+​
+​
+​V
+​(a) m
+​(e)),
+L
+[c
+​(a)>1]
+L
+p≤Q
+∏
+e≥0
+∑
+p,e
+−
+L
+U
+[c
+​(a)>1]
+U
+p≤Q
+∏
+e≥0
+∑
+p,e
++
+U
+m(e) = u
+v
+​w
+h
+a
+​
+ρ(e)
+0
+[α(e)>0](1−κ(e))
+κ(e)
+[α(e)>0]κ(e)
+amp
+α(e)
+(a, E −a)
+> Q
+(σ, τ)
+p5
+p ≤Q
+δ
+​(a) =
+p
+−
+[p ≤
+2
+a] D
+​(a),
+δ
+​(a) =
+p,1
+−
+p
++
+[p ≤
+2
+E −a] D
+​(a).
+p,1
++
+a ≤E/2
+p ∤E
+δ
+​(a) δ
+​(a) =
+p
+−
+p
++
+0
+ν
+​(E) =
+p,1
+odd
+2
+p ∣E
+p ∣a ⟹p ∣(E −a)
+p ≤
+2
+a ≤E −a
+δ
+​(a) ≤
+p
+−
+δ
+​(a)
+p
++
+δ
+​(a) δ
+​(a) =
+p
+−
+p
++
+δ
+​(a)
+p
+−
+ν
+​(E) =
+p,1
+odd
+1
+H
+​(C) =
+p
+pair
+​
+​
+{H
+​(C) = {a ∈C : δ
+​(a) = 1},
++,p
+p
++
+H
+​(C)
+H
+​(C),
+−,p
+∪˙
++,p
+p ∣E,
+p ∤E,
+m
+​(a) =
+pair
+​[a ∈
+∑p≤Q
+H
+​(C)]
+p
+pair
+​
+∣G(C)∣= ∣C∣−
+​∣H
+​(C)∣+
+​max(m
+​(a) −1, 0),
+p≤Q
+∑
+p
+pair
+a∈C
+∑
+pair
+​max(m
+​(a) −
+a∈C
+∑
+pair
+1, 0) =
+​ +
+​ max(m
+​−1,0)+
+​ max(m
+​−1,0)
+∑a
+L
+∑a
+U
+​
+R
+​(C) + R
+​(C)
+L
+intra
+U
+intra
+​ −
+#{both arms composite}
+​
+N
+​(C)
+CC
+​.
+absorbed resonant overlaps
+​
+​∣H
+​(C)∣
+p∣E
+∑
+−,p
+E = 60 25 + 35
+E = 30
+25 + 35 = 60 p = 5 ∣60
+H
+​
+−,5
+H
+​
++,5
++1
+5 ∣60
+H
+​
+5
+pair m
+​(25) =
+pair
+1
+R
+​ +
+L
+R
+​ +
+U
+N
+​ −
+CC
+b
+​ =
+res
+0 + 0 + 1 −1 = 0
+E = 30 C = {3, 5, 7, 9, 11, 13, 15} ∣C∣= 7 Q = 5
+3, 5
+30 H
+​ =
+3
+pair
+{3, 9, 15}
+3
+H
+=
+5
+pair
+{5}
+1
+= 0 ⟹∣G∣= 7 −(3 + 1) + 0 = 3 {7, 11, 13}
+q
+​
+E
+C
+​ =
+cop
+{a ∈C : gcd(a, E) = 1}
+p ∣E
+H
+​ =
+p
+pair
+∅b
+​ =
+res
+0
+q
+​ =
+E
+min{q ≥3 :
+q ∤E}
+∣G
+​(C
+​)∣=
+off
+cop
+∣C
+​∣−
+cop
+​(∣H
+​(C
+​)∣+
+​
+q
+​≤p≤Q
+E
+p∤E
+∑
+−,p
+cop
+∣H
+​(C
+​)∣) +
++,p
+cop
+R
+(C
+​) +
+L
+intra
+cop
+R
+​(C
+​) +
+U
+intra
+cop
+N
+​(C
+​).
+CC
+cop
+V
+​ ⊆
+z
+C
+​
+cop E −3 < q
+​
+next
+3
+Ω ≥3
+m
+​(a) ≤
+L
+1
+m
+​(a) ≤
+U
+1
+R
+​(V
+​) =
+L
+intra
+z
+R
+​(V
+​) =
+U
+intra
+z
+0
+∣G
+​(V
+​)∣=
+off
+z
+∣V
+​∣−
+z
+​(∣H
+(V
+​)∣+
+​
+z<p≤Q
+p∤E
+∑
+−,p
+z
+∣H
+​(V
+​)∣) +
++,p
+z
+N
+​(V
+​).
+CC
+z
+11/22/26, 7:38 PM
+Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30
+2/85

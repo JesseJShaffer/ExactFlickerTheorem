@@ -1,0 +1,57 @@
+   (h_E6 : SubfamilyExtremisMarginAbove E₀ .E6) :
+   ∀ E : ℕ, 4 ≤ E → 2 ∣ E →
+     (classifyEvenMod12 E = .E0 ∨ classifyEvenMod12 E = .E6) → HasGoldbachPair E
+-- Section 5: Master Six-Rail Binary Goldbach Portfolio Capstone (GUARD-38)
+theorem conditional_binary_goldbach_of_mod12_portfolio {E₀ : ℕ}
+   (hE₀ : 8 ≤ E₀)
+   (h_prefix : ∀ E : ℕ, 4 ≤ E → E < E₀ → 2 ∣ E → HasGoldbachPair E)
+   (h_E10 : SubfamilyMidpointMarginAbove E₀ .E10)
+   (h_E2  : SubfamilyMidpointMarginAbove E₀ .E2)
+   (h_E0  : SubfamilyExtremisMarginAbove E₀ .E0)
+   (h_E6  : SubfamilyExtremisMarginAbove E₀ .E6)
+   (h_E4  : SubfamilyInteriorMarginAbove E₀ .E4)
+   (h_E8  : SubfamilyInteriorMarginAbove E₀ .E8) :
+   ∀ E : ℕ, 4 ≤ E → 2 ∣ E → HasGoldbachPair E
+4. Zero-omega / Zero-decide Proof Blueprints
+1. mod12_E4_E10_exact_eight_of_eight_square_extinction:
+From E % 12 = 4 or E % 12 = 10, apply Nat.mod_mod_of_dvd E (⟨2, rfl⟩ : 6 ∣ 12) to obtain E % 6 = 4 in two lines.
+Pass E % 6 = 4 directly into #140's
+NegativePseudoPrimeParityBridge.mod30_wheel_exact_eight_sqa_immune_of_mod6_eq_four, proving all 8 mod-30
+wheel lanes are pure-square-free without re-proving any modular arithmetic.
+2. mod12_E2_R7_channel_zero_pure_squares:
+Write T = 12 * q + r with r = T % 12 < 12. Since T ≥ 5 is odd and ¬ (3 ∣ T) (if 2 ∣ T or 3 ∣ T then T^2 % 12 ∈ {0,
+4, 9}), case-split on r ∈ {0..11} via Nat.div_add_mod to show (T * T) % 12 ∈ {0, 1, 4, 9} — never 7.
+From E % 12 = 2 and a % 12 = 7 with a ≤ E, obtain (E - a) % 12 = 7, so neither a nor E - a can equal T * T.
+3. upperWavePhase_eq_lower_add_targetShift:
+Expand clockPhaseNat using Step225/#040's dvd_wave_iff_clock: since Nat.Coprime A (p ^ e), T = p ^ e, β^- ≡ -r
+* A⁻¹ (mod p^e), and β^+ ≡ (E - r) * A⁻¹ ≡ β^- + E * A⁻¹ (mod p^e).
+When p ^ e ∣ E, clockPhaseNat A (p ^ e) E = 0, so targetPhaseShift = 0 and upperWavePhaseInverted =
+lowerWavePhase identically.
+4. resonant_merged_allStrike_conservation & goldbach_of_phaseInvertedAllStrikeCert:
+Prove rowwise for each a ∈ C:
+If IsCarrierPrime a ∧ IsCarrierPrime (E - a): neither arm has a divisor p with p^2 ≤ n, so mult a = 0, contributing
+1 + 0 = 1 + 0.
+If either arm is composite: let q := minFac of the composite arm. Because 3 ≤ a ≤ E/2, q is an odd prime with q^2 ≤ E - 3,
+hence q ∈ activePrimes and a ∈ hitSet q (using a ≤ E - a to absorb q ∣ E into the upper guard q^2 ≤ E - a). Thus
+1 ≤ mult a, contributing 0 + mult a = 1 + (mult a - 1).
+Sum over a ∈ C and swap the double sum (Finset.sum_comm) to get winners.card + ∑ p, (hitSet p).card = C.card +
+∑ a, (mult a - 1).
+For goldbach_of_phaseInvertedAllStrikeCert: apply #094's
+matched_overlap_certificate_and_second_moment_floor (2 * cOf a ≤ mult a, hence cOf a ≤ mult a - 1
+whenever 1 ≤ mult a), chain h_hit_sound, h_credit_sound, and h_strict_margin to force 1 ≤ winners.card, and extract
+a ∈ winners.
+5. goldbach_of_extremisThreevenCert (Branch 2A):
+Given g prime with E < g + qE * qE and g + 3 ≤ E, set a := E - g. Then 3 ≤ a < qE * qE and a is odd.
+If a were composite, p := a.minFac satisfies Nat.Prime p, 3 ≤ p, and p * p ≤ a < qE * qE, so p < qE. By hqE_min, p ∣
+E; since p ∣ a = E - g, p ∣ g. Because g is prime, p = g, contradicting p < qE and qE^2 > a = E - g (for E ≥ 2 * qE, or
+directly via GuardedShield.extremis_winner_of_guarded_prime).
+6. conditional_binary_goldbach_of_mod12_portfolio:
+If E < E₀, invoke h_prefix.
+If E₀ ≤ E, check IsCarrierPrime (E / 2) (diagonal witness a = E / 2) and IsCarrierPrime (E - 3) (seed witness a =
+3).
+Otherwise IsResidualEven E holds. Match classifyEvenMod12 E across all 6 cases using
+even_mod12_six_way_exhaustion, extract the corresponding subfamily certificate, and apply its soundness theorem.
+11/22/26, 8:37 AM
+Branch • Goldbach Closure Path
+https://gemini.google.com/app/91920e4014eae124
+36/37

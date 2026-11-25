@@ -1,0 +1,30 @@
+import MURClosure.FractionalFrameShear
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_unit_anchor_address
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_sample_threeLevel_address
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_threeLevel_reconstruction
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_qr_shear_carry
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_threeLevel_shear_carry
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_shear_quotient_witnesses
+#print axioms FiveUP.MUR.ReciprocalCofactor.guarded_reflection_shear
+#print axioms FiveUP.MUR.ReciprocalCofactor.fractional_pair_sum
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_pairedRead_shear
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_reflectedQR_shear
+#print axioms FiveUP.MUR.ReciprocalCofactor.fractional_target_of_divisibility
+#print axioms FiveUP.MUR.ReciprocalCofactor.twelfth_frame_geometry
+#print axioms FiveUP.MUR.ReciprocalCofactor.twelfth_target_parity
+#print axioms FiveUP.MUR.ReciprocalCofactor.twelfth_lower_frame_guard
+#print axioms FiveUP.MUR.ReciprocalCofactor.twelfth_native_pairedRead
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_shear_winner_iff
+#print axioms FiveUP.MUR.ReciprocalCofactor.shear_bank_card
+#print axioms FiveUP.MUR.ReciprocalCofactor.shear_reflected_bank
+#print axioms FiveUP.MUR.ReciprocalCofactor.fixed_upper_reflection_shear
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_fixed_upper_pairedRead
+#print axioms FiveUP.MUR.ReciprocalCofactor.fixed_upper_reflection_card
+#print axioms FiveUP.MUR.ReciprocalCofactor.fixed_upper_reflected_bank_shear
+#print axioms FiveUP.MUR.ReciprocalCofactor.dual_success_add_badUnion_eq
+#print axioms FiveUP.MUR.ReciprocalCofactor.dual_badUnion_card_eq
+#print axioms FiveUP.MUR.ReciprocalCofactor.dual_success_add_badRows_eq_supply_add_overlap
+#print axioms FiveUP.MUR.ReciprocalCofactor.dual_success_native_winners
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_dual_witness_of_union_cap
+#print axioms FiveUP.MUR.ReciprocalCofactor.twelfth_native_dual_witness_of_union_cap

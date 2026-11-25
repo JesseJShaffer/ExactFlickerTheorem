@@ -1,0 +1,259 @@
+{
+  "module": "MURClosure.CayleyPhasePosition",
+  "source_path": "MURClosure/CayleyPhasePosition.lean",
+  "source_sha256": "19807da0fc3f4f91bdc08124ed4ca9f043ab2e54baddcacf6f6af9c7a04dae3d",
+  "public_theorem_count": 11,
+  "new_source_verification": "warningAsError compile, complete public axiom audit, and independent leanchecker all exit 0; only propext, Classical.choice, Quot.sound",
+  "verification_receipt": "Verification/CayleyPhasePositionVerification.json",
+  "verification_receipt_sha256": "b9512d80b6d0e872d92737a33db49c31e00faa6b45e9d1621ac58c74723f43bf",
+  "review_path": "Verification/CayleyVariationalPositionReview.md",
+  "review_sha256": "bd9cb16fddf7115c08b0dc7782e6e970c19da6dc74c9861957fd2f49e906621d",
+  "physical_carrier": "Natural midpoint M and radius r, with M retained; fixed-frame position is an injective encoding of actual finite address banks.",
+  "native_definition_reused": "ExactFlickerTheorem.Operations.MUR.MURWaveSymmetricSumRules.murRadiusTanPhiQ",
+  "integral_claim": "Integral from r to s of 2M/(M^2+x^2) equals lifted phase difference; from radius zero this reconstructs the exact encoded circle point.",
+  "geometric_guard": "0 < M; quarter arc additionally requires r <= M. The oriented integral identity itself holds under Lean real-division conventions even at M=0.",
+  "new_assertions_not_made": [
+    "A stationary-action model of prime placement",
+    "A uniform positive margin for actual MUR banks",
+    "Injectivity across different midpoint scales without retaining M",
+    "Unconditional injectivity of higher harmonic powers",
+    "Local compilation or replay of the two retrieved current energy/decoder modules"
+  ],
+  "native_baseline_sources": [
+    {
+      "module": "Goldbach.Research.PairedContinuation.CayleyPeanoPromotion",
+      "path": "native_kernel/Goldbach/Research/PairedContinuation/CayleyPeanoPromotion.lean",
+      "url": "https://drive.google.com/file/d/1IA1Z-wrro0M3JU0hpInNZKbveptxPpPb/view",
+      "drive_id": "1IA1Z-wrro0M3JU0hpInNZKbveptxPpPb",
+      "sha256": "d36235e227c648354b137ae00a181be95c6f2a694322a84845ce04fc360a2d71",
+      "size_bytes": 10201,
+      "verification_status": "previously_compiled_native_baseline_source_unchanged",
+      "fresh_module_replay_performed_in_this_review": false,
+      "olean_available": true,
+      "selected_declarations": [
+        {
+          "name": "final_copy_of_occupancy",
+          "statement": "theorem final_copy_of_occupancy (s : PnPlusOneEvolutionStep) (T : Finset ℕ) (t E : ℕ)\n    (bank : ∀ i ∈ T, let x := s.W_n*t+i\n      2 ≤ x ∧ x ≤ E/2 ∧ E-x < s.p_after^2 ∧\n      earlierOwnersClear s.W_n s.p_next x ∧ earlierOwnersClear s.W_n s.p_next (E-x))\n    (occ : (if (E : ZMod s.p_next) = 0 then 1 else 2) < (occupiedPhases s.p_next T).card) :\n    ∃ i ∈ T, s.W_n*t+i ∈ frameWinners s.W_n E"
+        }
+      ]
+    },
+    {
+      "module": "Goldbach.Research.TernaryContinuance.PeanoOffset",
+      "path": "native_kernel/Goldbach/Research/TernaryContinuance/PeanoOffset.lean",
+      "url": "https://drive.google.com/file/d/1jRe7pq6tDFn-w3P8iK7U5VWGmVmKbZ89/view",
+      "drive_id": "1jRe7pq6tDFn-w3P8iK7U5VWGmVmKbZ89",
+      "sha256": "e14d6c9f6355e430faa4d8e07dadf9d5ddfddbfe4466585943063baa8b1e9f28",
+      "size_bytes": 9361,
+      "verification_status": "previously_compiled_native_baseline_source_unchanged",
+      "fresh_module_replay_performed_in_this_review": false,
+      "olean_available": true,
+      "selected_declarations": [
+        {
+          "name": "cayley_peano_translation",
+          "statement": "theorem cayley_peano_translation (E h x : ℤ) :\n    (cayleyReflection (E + h) * cayleyReflection E) x = x + h"
+        }
+      ]
+    },
+    {
+      "module": "Goldbach.Research.SecantCubeFloorPtolemyDecoder",
+      "path": "native_kernel/Goldbach/Research/SecantCubeFloorPtolemyDecoder.lean",
+      "url": "https://drive.google.com/file/d/1AbMARnK6MscZ-aB9_74OIVw20iCfivA-/view",
+      "drive_id": "1AbMARnK6MscZ-aB9_74OIVw20iCfivA-",
+      "sha256": "39c16d8040ddbb335b1b9d7994a5962c34a0cbb1a7760e081aa040b4a5069d9a",
+      "size_bytes": 48487,
+      "verification_status": "previously_compiled_native_baseline_source_unchanged",
+      "fresh_module_replay_performed_in_this_review": false,
+      "olean_available": true,
+      "selected_declarations": []
+    },
+    {
+      "module": "Goldbach.SecantParabola",
+      "path": "native_kernel/Goldbach/SecantParabola.lean",
+      "url": "https://drive.google.com/file/d/1v98MhKVp-g95_Z7FdVVtHxCvmTQropDt/view",
+      "drive_id": "1v98MhKVp-g95_Z7FdVVtHxCvmTQropDt",
+      "sha256": "827dfdab20551f30f0a6177619f56252feeddcf5b306ce178c6946653ed33a72",
+      "size_bytes": 1275,
+      "verification_status": "previously_compiled_native_baseline_source_unchanged",
+      "fresh_module_replay_performed_in_this_review": false,
+      "olean_available": true,
+      "selected_declarations": []
+    },
+    {
+      "module": "Goldbach.CayleyTrianglesPyelotomy",
+      "path": "native_kernel/Goldbach/CayleyTrianglesPyelotomy.lean",
+      "url": "https://drive.google.com/file/d/13FGAVqcPQS19GJVuZKY_Yx0sLxXSXMN5/view",
+      "drive_id": "13FGAVqcPQS19GJVuZKY_Yx0sLxXSXMN5",
+      "sha256": "5d1c368ec7e8649434d23615331529dfc6b92bd65a657740fe6b432aed397b7d",
+      "size_bytes": 9404,
+      "verification_status": "previously_compiled_native_baseline_source_unchanged",
+      "fresh_module_replay_performed_in_this_review": false,
+      "olean_available": true,
+      "selected_declarations": [
+        {
+          "name": "cayley_retained_source_tangent_and_mod12_radius_classes",
+          "statement": "theorem cayley_retained_source_tangent_and_mod12_radius_classes\n    {M r k : ℕ} (hM : 0 < M) (hr : r ≤ M)\n    (hodd : (M - r) % 2 = 1) (h3L : (M - r) % 3 ≠ 0) (h3U : (M + r) % 3 ≠ 0) :\n    (r + k) * M - r * (M + k) = k * (M - r) ∧\n    (((r : ℚ) + (k : ℚ)) / ((M : ℚ) + (k : ℚ))) - ((r : ℚ) / (M : ℚ)) =\n      ((k : ℚ) * ((M : ℚ) - (r : ℚ))) / (((M : ℚ) + (k : ℚ)) * (M : ℚ)) ∧\n    ((2 * M) % 12 = 0 → r % 6 = 1 ∨ r % 6 = 5) ∧\n    ((2 * M) % 12 = 2 ∨ (2 * M) % 12 = 10 → r % 6 = 0) ∧\n    ((2 * M) % 12 = 4 ∨ (2 * M) % 12 = 8 → r % 6 = 3) ∧\n    ((2 * M) % 12 = 6 → r % 6 = 2 ∨ r % 6 = 4)"
+        }
+      ]
+    },
+    {
+      "module": "Operations.MUR.MURWaveSymmetricSumRules",
+      "path": "native_kernel/Operations/MUR/MURWaveSymmetricSumRules.lean",
+      "url": "https://drive.google.com/file/d/1kRKyQFaEfjMra3cYTDyknmkPxEpvD3D7/view",
+      "drive_id": "1kRKyQFaEfjMra3cYTDyknmkPxEpvD3D7",
+      "sha256": "932ad3b576e5a5b2988a3a096a30c7ca0148ec533f15894319e70e61fb5c9d1e",
+      "size_bytes": 20236,
+      "verification_status": "previously_compiled_native_baseline_source_unchanged",
+      "fresh_module_replay_performed_in_this_review": false,
+      "olean_available": true,
+      "selected_declarations": [
+        {
+          "name": "murRadiusTanPhiQ",
+          "statement": "def murRadiusTanPhiQ (M r : ℕ) : ℚ := (r : ℚ) / (M : ℚ)"
+        },
+        {
+          "name": "source_retained_wave_transport_and_upper_qr_carry",
+          "statement": "theorem source_retained_wave_transport_and_upper_qr_carry\n    {M r k q t W : ℕ} (hr : r ≤ M) (hq : 0 < q) :\n    (M + k) - (r + k) = M - r ∧\n    (M + k) + (r + k) = (M + r) + 2 * k ∧\n    ((M + k) - (r + k)) * ((M + k) + (r + k)) - (M - r) * (M + r) = 2 * k * (M - r) ∧\n    (q ∣ W → ((M + t * W) + (r + t * W)) % q = (M + r) % q) ∧\n    ((M + r) + 2 * k) / q = (M + r) / q + ((M + r) % q + 2 * k) / q"
+        }
+      ]
+    }
+  ],
+  "current_sources": [
+    {
+      "name": "PtolemyPythagorasEnergyPincerAndMomentFloor.lean",
+      "id": "1ZfBMELbut2t1hczfb-ecXi9sZUvaEl5O",
+      "url": "https://drive.google.com/file/d/1ZfBMELbut2t1hczfb-ecXi9sZUvaEl5O/view?usp=drivesdk",
+      "mime_type": "application/octet-stream",
+      "size_bytes": 34919,
+      "modified_time": "2026-11-24T03:14:20.326Z",
+      "status": "source_inspected_not_locally_replayed",
+      "path": "native_reference/cayley_update/PtolemyPythagorasEnergyPincerAndMomentFloor.lean",
+      "sha256": "2087b471ab81641ba997a2c6bf609df2b70f13b7c652cea04faa6aa89e5f50d4",
+      "local_size_bytes": 34919,
+      "selected_declarations": [
+        {
+          "name": "cm_ptolemy_insertion_drop_eq_and_nonneg",
+          "statement": "theorem cm_ptolemy_insertion_drop_eq_and_nonneg {M x y z : ℚ} (hM : 0 < M)\n    (hx : -M ≤ x) (hxy : x ≤ y) (hyz : y ≤ z) (hz : z ≤ M) :\n    cmPtolemyGapEnergy M x z - cmPtolemyGapEnergy M x y - cmPtolemyGapEnergy M y z =\n      8 * M ^ 2 * (y - x) * (z - y) * (M ^ 2 + x * z) /\n        ((M ^ 2 + x ^ 2) * (M ^ 2 + y ^ 2) * (M ^ 2 + z ^ 2)) ∧\n    0 ≤ cmPtolemyGapEnergy M x z - cmPtolemyGapEnergy M x y - cmPtolemyGapEnergy M y z"
+        },
+        {
+          "name": "ptolemy_modular_gaussian_poles_and_inert_denom",
+          "statement": "theorem ptolemy_modular_gaussian_poles_and_inert_denom {q : ℕ} {M : ℤ}\n    (hq : q.Prime) (hq_odd : q ≠ 2) (hndvd : ¬ (q : ℤ) ∣ M) :\n    (∀ r : ℤ, (q : ℤ) ∣ (M - r) →\n      (q : ℤ) ∣ (M ^ 2 - r ^ 2) ∧ (q : ℤ) ∣ (2 * M * r - (M ^ 2 + r ^ 2)) ∧ ¬ (q : ℤ) ∣ (M ^ 2 + r ^ 2)) ∧\n    (∀ r : ℤ, (q : ℤ) ∣ (M + r) →\n      (q : ℤ) ∣ (M ^ 2 - r ^ 2) ∧ (q : ℤ) ∣ (2 * M * r + (M ^ 2 + r ^ 2)) ∧ ¬ (q : ℤ) ∣ (M ^ 2 + r ^ 2)) ∧\n    (q % 4 = 3 → ∀ r : ℤ, ¬ (q : ℤ) ∣ (M ^ 2 + r ^ 2))"
+        },
+        {
+          "name": "diminishing_capacity_cardinality_witness",
+          "statement": "theorem diminishing_capacity_cardinality_witness {ι : Type*} (J : Finset ι)\n    (e : ι → ℚ) (k : ι → ℕ) (δ e_max : ℚ)\n    (he_nn : ∀ j ∈ J, 0 ≤ e j)\n    (he_le : ∀ j ∈ J, e j ≤ e_max)\n    (hdrop : δ ≤ ∑ j ∈ J, e j * ((k j : ℚ) / ((k j + 1 : ℕ) : ℚ))) :\n    (0 < δ → 1 ≤ ∑ j ∈ J, k j) ∧\n    (0 ≤ e_max → δ ≤ e_max * ((∑ j ∈ J, k j : ℕ) : ℚ))"
+        }
+      ]
+    },
+    {
+      "name": "DualCayleyEndpointDecoder.lean",
+      "id": "17wXxgR0XdVRhTz5oxm6drm05bo65mO32",
+      "url": "https://drive.google.com/file/d/17wXxgR0XdVRhTz5oxm6drm05bo65mO32/view?usp=drivesdk",
+      "mime_type": "application/octet-stream",
+      "size_bytes": 30711,
+      "modified_time": "2026-11-23T16:20:18.320Z",
+      "status": "source_inspected_not_locally_replayed",
+      "path": "native_reference/cayley_update/DualCayleyEndpointDecoder.lean",
+      "sha256": "59834a99e45de9c658e2a2cd45e211235d12c37547966c34869d954d6986c75d",
+      "local_size_bytes": 30711,
+      "selected_declarations": [
+        {
+          "name": "cayley_circle_constant_power",
+          "statement": "theorem cayley_circle_constant_power (M r : ℤ) :\n    let p := M + r\n    let s := M - r\n    let radSq := M ^ 2 + r ^ 2\n    (p - M) ^ 2 + (0 - M) ^ 2 = radSq ∧\n    (s - M) ^ 2 + (0 - M) ^ 2 = radSq ∧\n    (2 * M - M) ^ 2 + (p - M) ^ 2 = radSq ∧\n    (2 * M - M) ^ 2 + (s - M) ^ 2 = radSq ∧\n    ((M - M) ^ 2 + (s - M) ^ 2) - radSq = -(M ^ 2) ∧\n    ((M - M) ^ 2 + (p - M) ^ 2) - radSq = -(M ^ 2)"
+        },
+        {
+          "name": "cayley_rational_slope_and_sector_lock",
+          "statement": "theorem cayley_rational_slope_and_sector_lock {M r : ℕ} (hr0 : 0 < r) (hrM : r < M) :\n    let k := (M + r) / (M - r)\n    cayleyW M r = cayleyT M r / (1 + cayleyT M r) ∧\n    cayleyV M r = cayleyW M r / (1 - 2 * cayleyW M r) ∧\n    ((M - r : ℕ) : ℚ) / ((M + r : ℕ) : ℚ) = (1 - cayleyT M r) / (1 + cayleyT M r) ∧\n    ((M - r : ℕ) : ℚ) / ((M + r : ℕ) : ℚ) = 1 - 2 * cayleyW M r ∧\n    ((k - 1 : ℕ) : ℚ) / (2 * (k : ℚ)) ≤ cayleyW M r ∧\n    cayleyW M r < (k : ℚ) / (2 * ((k + 1 : ℕ) : ℚ))"
+        },
+        {
+          "name": "cayley_reduced_denominators_recover_endpoints",
+          "statement": "theorem cayley_reduced_denominators_recover_endpoints {M r : ℕ} (hrM : r < M) :\n    let g := Nat.gcd M r\n    Nat.gcd r (M + r) = g ∧\n    Nat.gcd r (M - r) = g ∧\n    (cayleyW M r).den = (M + r) / g ∧\n    (cayleyV M r).den = (M - r) / g ∧\n    (Nat.Coprime M r → (cayleyW M r).den = M + r ∧ (cayleyV M r).den = M - r)"
+        },
+        {
+          "name": "bilateral_boolean_radius_ledger_and_goldbach",
+          "statement": "theorem bilateral_boolean_radius_ledger_and_goldbach {M : ℕ} (hM : 3 ≤ M) (S : Finset ℕ)\n    (hS : ∀ r ∈ S, r ≤ M - 3) :\n    let H_up := S.filter (fun r => ¬ (M + r).Prime)\n    let H_lo := S.filter (fun r => ¬ (M - r).Prime)\n    let G := S \\ (H_up ∪ H_lo)\n    G.card + H_up.card + H_lo.card = S.card + (H_up ∩ H_lo).card ∧\n    (H_up.card + H_lo.card < S.card + (H_up ∩ H_lo).card →\n      G.Nonempty ∧\n      (omcWitnessPA (2 * M) (Finset.Icc 3 M)).Nonempty ∧\n      HasGoldbachPair (2 * M))"
+        },
+        {
+          "name": "BilateralRadiusMaskSurvivalGate",
+          "statement": "def BilateralRadiusMaskSurvivalGate (N₀ : ℕ) : Prop :=\n  ∀ M : ℕ, (factorialExec N₀) ^ 2 ≤ 2 * M →\n    ∃ S : Finset ℕ, (∀ r ∈ S, r ≤ M - 3) ∧\n      (S.filter (fun r => ¬ (M + r).Prime)).card +\n      (S.filter (fun r => ¬ (M - r).Prime)).card <\n      S.card + ((S.filter (fun r => ¬ (M + r).Prime)) ∩\n                (S.filter (fun r => ¬ (M - r).Prime))).card"
+        }
+      ]
+    },
+    {
+      "name": "CayleyPeanoPromotion.lean",
+      "id": "1ms7OlQHLYPxzbUa7-4IjA_IxvLskWPrW",
+      "url": "https://drive.google.com/file/d/1ms7OlQHLYPxzbUa7-4IjA_IxvLskWPrW/view?usp=drivesdk",
+      "mime_type": "application/octet-stream",
+      "size_bytes": 10201,
+      "modified_time": "2026-11-22T16:35:41.085Z",
+      "status": "byte_identical_to_previously_compiled_native_baseline",
+      "path": "native_reference/cayley_update/CayleyPeanoPromotion.lean",
+      "sha256": "d36235e227c648354b137ae00a181be95c6f2a694322a84845ce04fc360a2d71",
+      "local_size_bytes": 10201,
+      "selected_declarations": []
+    },
+    {
+      "name": "REPORT_Ptolemy_Harmonic_Shadow_v2.md",
+      "id": "1GwXSpGBWfcpDwkH9XPrw7LtQpeQObi5U",
+      "url": "https://docs.google.com/document/d/1GwXSpGBWfcpDwkH9XPrw7LtQpeQObi5U/edit?usp=drivesdk&ouid=117156588016014647230&rtpof=true&sd=true",
+      "mime_type": "text/markdown",
+      "modified_time": "2026-11-24T21:18:09.925Z",
+      "provider_size_bytes": 11823,
+      "status": "research_report_source_only_no_Lean_build_claim",
+      "path": "native_reference/cayley_update/REPORT_Ptolemy_Harmonic_Shadow_v2.md",
+      "sha256": "fb7993a7cc5d082e861823f9c3a08083a27887acab36054e55fecc465d875764",
+      "local_size_bytes": 11824,
+      "provider_text_size_match": false,
+      "serialization_note": "Readable text was saved with a trailing newline; local serialized size is one byte above provider metadata. Hash identifies the saved text, not a claimed raw byte-identical download.",
+      "selected_declarations": []
+    }
+  ],
+  "current_source_manifest": "native_reference/cayley_update/source_manifest.json",
+  "current_source_manifest_sha256": "eac7a19107f0c8cf19b7d0ac1522844e7d6a8ed05d6eea6c6e16f6d5c009f280",
+  "mathlib": {
+    "lean_version": "4.36.0",
+    "pinned_commit": "8f0b06a5e55dda386538d4d631fca67d6a523055",
+    "source_files": [
+      {
+        "path": "runtime/mathlib4/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean",
+        "sha256": "f92024b6638e9b84828138ad5af800fa00c619da7396f072756963f3373fc847"
+      },
+      {
+        "path": "runtime/mathlib4/Mathlib/Analysis/SpecialFunctions/Trigonometric/Arctan.lean",
+        "sha256": "ad057c570f139ce5e9fcf132f92061a1016be6ad8268f9e0d8de761e68e661c2"
+      }
+    ],
+    "used_integral_declarations": [
+      "integral_div_sq_add_sq",
+      "intervalIntegral.integral_const_mul"
+    ]
+  },
+  "primary_external_sources": [
+    {
+      "title": "Mathlib integration of specific interval integrals",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.html",
+      "retrieval_ref": "turn208456897view0",
+      "use": "integral_div_sq_add_sq and scalar interval integral; actual proof uses pinned local source"
+    },
+    {
+      "title": "Mathlib arctangent derivative",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Trigonometric/ArctanDeriv.html",
+      "retrieval_ref": "turn665433041view0",
+      "use": "Derivative of arctangent; phase primitive interpretation"
+    },
+    {
+      "title": "Mathlib circle map",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/CircleMap.html",
+      "retrieval_ref": "turn665433041view2",
+      "use": "Angle periodicity and distinction between circle point and angle lift"
+    },
+    {
+      "title": "David Tong, Cambridge, Classical Dynamics, section 2",
+      "url": "https://www.damtp.cam.ac.uk/user/tong/dynamics/dynhtml/S2.html",
+      "retrieval_ref": "turn665433041view1",
+      "use": "Stationary action, fixed-endpoint variation, and holonomic constraint multipliers; no assertion that this is the uniquely intended user interpretation"
+    }
+  ],
+  "fresh_native_sources_modified": false,
+  "remaining_quantitative_link": "Prove the energy/credit deficit on the actual clipped, ordered finite donor and obstruction carrier, with all proper-source and coordinate guards, and transfer its integer bound to the native strict-margin receiver.",
+  "potential_next_lemma": "Squared distance between nativeCayleyPosition M r and nativeCayleyPosition M s equals 4*M^2*(s-r)^2/((M^2+r^2)*(M^2+s^2)); then connect to the current rational insertion-energy source with unchanged address sets."
+}

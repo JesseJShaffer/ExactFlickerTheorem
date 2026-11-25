@@ -1,0 +1,52 @@
+[
+  {
+    "name": "PtolemyPythagorasEnergyPincerAndMomentFloor.lean",
+    "id": "1ZfBMELbut2t1hczfb-ecXi9sZUvaEl5O",
+    "url": "https://drive.google.com/file/d/1ZfBMELbut2t1hczfb-ecXi9sZUvaEl5O/view?usp=drivesdk",
+    "mime_type": "application/octet-stream",
+    "size_bytes": 34919,
+    "modified_time": "2026-11-24T03:14:20.326Z",
+    "status": "source_inspected_not_locally_replayed",
+    "path": "native_reference/cayley_update/PtolemyPythagorasEnergyPincerAndMomentFloor.lean",
+    "sha256": "2087b471ab81641ba997a2c6bf609df2b70f13b7c652cea04faa6aa89e5f50d4",
+    "local_size_bytes": 34919
+  },
+  {
+    "name": "DualCayleyEndpointDecoder.lean",
+    "id": "17wXxgR0XdVRhTz5oxm6drm05bo65mO32",
+    "url": "https://drive.google.com/file/d/17wXxgR0XdVRhTz5oxm6drm05bo65mO32/view?usp=drivesdk",
+    "mime_type": "application/octet-stream",
+    "size_bytes": 30711,
+    "modified_time": "2026-11-23T16:20:18.320Z",
+    "status": "source_inspected_not_locally_replayed",
+    "path": "native_reference/cayley_update/DualCayleyEndpointDecoder.lean",
+    "sha256": "59834a99e45de9c658e2a2cd45e211235d12c37547966c34869d954d6986c75d",
+    "local_size_bytes": 30711
+  },
+  {
+    "name": "CayleyPeanoPromotion.lean",
+    "id": "1ms7OlQHLYPxzbUa7-4IjA_IxvLskWPrW",
+    "url": "https://drive.google.com/file/d/1ms7OlQHLYPxzbUa7-4IjA_IxvLskWPrW/view?usp=drivesdk",
+    "mime_type": "application/octet-stream",
+    "size_bytes": 10201,
+    "modified_time": "2026-11-22T16:35:41.085Z",
+    "status": "byte_identical_to_previously_compiled_native_baseline",
+    "path": "native_reference/cayley_update/CayleyPeanoPromotion.lean",
+    "sha256": "d36235e227c648354b137ae00a181be95c6f2a694322a84845ce04fc360a2d71",
+    "local_size_bytes": 10201
+  },
+  {
+    "name": "REPORT_Ptolemy_Harmonic_Shadow_v2.md",
+    "id": "1GwXSpGBWfcpDwkH9XPrw7LtQpeQObi5U",
+    "url": "https://docs.google.com/document/d/1GwXSpGBWfcpDwkH9XPrw7LtQpeQObi5U/edit?usp=drivesdk&ouid=117156588016014647230&rtpof=true&sd=true",
+    "mime_type": "text/markdown",
+    "modified_time": "2026-11-24T21:18:09.925Z",
+    "provider_size_bytes": 11823,
+    "status": "research_report_source_only_no_Lean_build_claim",
+    "path": "native_reference/cayley_update/REPORT_Ptolemy_Harmonic_Shadow_v2.md",
+    "sha256": "fb7993a7cc5d082e861823f9c3a08083a27887acab36054e55fecc465d875764",
+    "local_size_bytes": 11824,
+    "provider_text_size_match": false,
+    "serialization_note": "Readable text was saved with a trailing newline; local serialized size is one byte above provider metadata. Hash identifies the saved text, not a claimed raw byte-identical download."
+  }
+]

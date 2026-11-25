@@ -1,0 +1,104 @@
+{
+  "module": "MURClosure.MURFrameTransport",
+  "source_path": "MURClosure/MURFrameTransport.lean",
+  "source_sha256": "da273a2cad3b29395bad1404fbc58f86943f6a31930496292ec20a7544debd18",
+  "public_theorem_count": 18,
+  "definition_count": 3,
+  "private_helper_count": 2,
+  "line_count": 296,
+  "verification_receipt": "Verification/MURFrameTransportVerification.json",
+  "verification_receipt_sha256": "405a350ca60dc3a21db2590d53b9d16363964d2bd243053551121abd1491575b",
+  "verification_status": "Strict compile, complete 18-declaration public axiom audit, and independent leanchecker passed; standard foundations only.",
+  "notes": "Verification/MURFrameTransportNotes.md",
+  "notes_sha256": "af40b9ef8bcd039324587df9325236b135e921b45090038a057cab1b88408ded",
+  "verified_dependencies": [
+    {
+      "module": "MURClosure.NativeCayleyEscape",
+      "path": "MURClosure/NativeCayleyEscape.lean",
+      "sha256": "f9d09fd8fa40230ac96bf5b6018236bc73adccc914d317505d7f4df7a500dd1a",
+      "status": "unchanged previously locally verified dependency",
+      "receipt": "Verification/NativeCayleyEscapeVerification.json"
+    },
+    {
+      "module": "MURClosure.CayleyChordEnergy",
+      "path": "MURClosure/CayleyChordEnergy.lean",
+      "sha256": "f85358e98bce06e000db7ef564cd67aa118c768ea2f74ae4337d63db9b7da719",
+      "status": "unchanged previously locally verified dependency",
+      "receipt": "Verification/CayleyChordEnergyVerification.json"
+    },
+    {
+      "module": "MURClosure.UpperRasterMUR",
+      "path": "MURClosure/UpperRasterMUR.lean",
+      "sha256": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02",
+      "status": "unchanged previously locally verified dependency"
+    }
+  ],
+  "native_source": {
+    "module": "Goldbach.Research.ForwardBitmapStepping",
+    "path": "native_kernel/Goldbach/Research/ForwardBitmapStepping.lean",
+    "url": "https://drive.google.com/file/d/1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO/view",
+    "drive_id": "1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO",
+    "sha256": "2da3d65ef13a9110a4c5c4f624c180a3fc35bcc24d658323b6e64e36ef6e10c3",
+    "declaration": "mem_frameWinners",
+    "status": "unchanged compiled native baseline; no new direct native-module audit claimed"
+  },
+  "physical_convention": "M changes to M+d while each retained upper prime donor g stays at the same integer address.",
+  "bank_guards": [
+    "M >= 3",
+    "d is an arbitrary natural, including zero and disjoint-window steps"
+  ],
+  "retained_window": "M+d < g <= 2*M-3, with g prime",
+  "removed_window": "M < g <= min(2*M-3,M+d), with g prime",
+  "newborn_window": "max(2*M-3,M+d) < g <= 2*(M+d)-3, with g prime",
+  "bank_conservation": "card(new bank)+card(removed)=card(old bank)+card(newborn)",
+  "exact_counts": {
+    "retained": "pi(2*M-3)-pi(M+d)",
+    "removed": "pi(min(2*M-3,M+d))-pi(M)",
+    "newborn": "pi(2*(M+d)-3)-pi(max(2*M-3,M+d))"
+  },
+  "count_subtraction": "Natural-number truncation, valid for empty or inverted overlap windows.",
+  "radius_transport": "Retained radii have d<rho; new radius rho-d belongs to the actual new radius bank and satisfies (rho-d)+d=rho. The translated retained image is injective and preserves cardinality.",
+  "lower_endpoint_transport": "a_new = a_old + 2*d, where a_old = 2*M-g",
+  "modular_transport_guard": "Every natural q > 0; can instantiate at any positive prime power.",
+  "quotient_transport": "(a+2*d)/q = a/q + (a%q+2*d)/q",
+  "remainder_transport": "(a+2*d)%q = (a%q+2*d)%q",
+  "proper_source_signature": "q*q <= a_new and q divides a_new iff q*q <= a_old+2*d and (a_old%q+2*d)%q=0. The identity is proved for positive q; prime-source interpretation retains native prime/proper-onset conventions.",
+  "native_winner_guards": [
+    "A > 0",
+    "M >= 3",
+    "g belongs to the actual retained upper prime bank"
+  ],
+  "native_winner_conclusion": "a_old+2*d is in frameWinners A (2*(M+d)) iff a_old+2*d is prime.",
+  "old_lower_primality_assumed": false,
+  "new_lower_primality_asserted_unconditionally": false,
+  "removed_means_composite": false,
+  "positive_margin_produced": false,
+  "full_owner_or_credit_transport_claimed": false,
+  "remaining_application_obligations": [
+    "Bound or classify actual shifted lower endpoints, whose source ownership and primality can change",
+    "Incorporate the exact removed/newborn donor terms in any cross-frame count estimate",
+    "Preserve the changed proper onsets, target resonance and owner horizon when applying the all-modulus transport"
+  ],
+  "native_or_prior_sources_modified": false,
+  "wider_current_source_replay_status_unchanged": true,
+  "new_theorem_names": [
+    "mem_retainedUpperPrimeBank",
+    "mem_removedUpperPrimeBank",
+    "mem_newbornUpperPrimeBank",
+    "upperPrimeBank_old_partition",
+    "upperPrimeBank_new_partition",
+    "upperPrimeBank_frame_card_balance",
+    "card_retainedUpperPrimeBank",
+    "card_removedUpperPrimeBank",
+    "card_newbornUpperPrimeBank",
+    "retainedUpperPrimeBank_radius_image",
+    "retained_radius_transport",
+    "retained_radius_transport_injective",
+    "retained_translated_radius_image",
+    "card_retained_translated_radii",
+    "retained_lower_endpoint_transport",
+    "retained_lower_div_mod_carry",
+    "retained_lower_proper_strike_iff",
+    "retained_new_winner_iff_shifted_lower_prime"
+  ]
+}

@@ -1,0 +1,20 @@
+import MURClosure.MURFrameTransport
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.mem_retainedUpperPrimeBank
+#print axioms FiveUP.MUR.ReciprocalCofactor.mem_removedUpperPrimeBank
+#print axioms FiveUP.MUR.ReciprocalCofactor.mem_newbornUpperPrimeBank
+#print axioms FiveUP.MUR.ReciprocalCofactor.upperPrimeBank_old_partition
+#print axioms FiveUP.MUR.ReciprocalCofactor.upperPrimeBank_new_partition
+#print axioms FiveUP.MUR.ReciprocalCofactor.upperPrimeBank_frame_card_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_retainedUpperPrimeBank
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_removedUpperPrimeBank
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_newbornUpperPrimeBank
+#print axioms FiveUP.MUR.ReciprocalCofactor.retainedUpperPrimeBank_radius_image
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_radius_transport
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_radius_transport_injective
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_translated_radius_image
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_retained_translated_radii
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_lower_endpoint_transport
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_lower_div_mod_carry
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_lower_proper_strike_iff
+#print axioms FiveUP.MUR.ReciprocalCofactor.retained_new_winner_iff_shifted_lower_prime
