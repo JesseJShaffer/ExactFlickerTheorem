@@ -1,0 +1,12 @@
+{
+  "targets": 6840,
+  "receipts": 504,
+  "checks": {
+    "cells": 504,
+    "factorial_head_incidences": 3394320,
+    "seam_address_checks": 59875
+  },
+  "seconds": 2.8028613120004593,
+  "violations": 0,
+  "scope": "finite; no universal closure; no upper PA labels used by producer"
+}

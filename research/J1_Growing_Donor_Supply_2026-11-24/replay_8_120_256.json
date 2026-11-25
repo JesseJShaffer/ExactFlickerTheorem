@@ -1,0 +1,1407 @@
+{
+  "order": 8,
+  "H": 40320,
+  "X": 1260,
+  "delta": 120,
+  "donor_clip": [
+    631,
+    945
+  ],
+  "old_head": 8,
+  "analytic_head": 4,
+  "receiver_head": 8,
+  "tile_frames": 256,
+  "rows": [
+    {
+      "E": 40322,
+      "offset": 2,
+      "supply": 2,
+      "by_rail": {
+        "7": 2
+      },
+      "inherited": 2,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 823,
+      "donor_multiplicity": {
+        "1": 1,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 1,
+        "0": 1
+      }
+    },
+    {
+      "E": 40324,
+      "offset": 4,
+      "supply": 7,
+      "by_rail": {
+        "5": 4,
+        "11": 3
+      },
+      "inherited": 7,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 881,
+      "donor_multiplicity": {
+        "1": 5,
+        "2": 1,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 7,
+        "2": 1,
+        "0": 1
+      }
+    },
+    {
+      "E": 40326,
+      "offset": 6,
+      "supply": 14,
+      "by_rail": {
+        "1": 4,
+        "5": 2,
+        "7": 4,
+        "11": 4
+      },
+      "inherited": 14,
+      "raw_floor": 5,
+      "union_floor": 5,
+      "multiple_donor_floor": 4,
+      "witness": 659,
+      "donor_multiplicity": {
+        "0": 6,
+        "1": 8
+      },
+      "hull_multiplicity": {
+        "0": 6,
+        "1": 8,
+        "2": 2
+      }
+    },
+    {
+      "E": 40328,
+      "offset": 8,
+      "supply": 6,
+      "by_rail": {
+        "1": 2,
+        "7": 4
+      },
+      "inherited": 6,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 0,
+      "witness": 661,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 3
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 3
+      }
+    },
+    {
+      "E": 40330,
+      "offset": 10,
+      "supply": 9,
+      "by_rail": {
+        "5": 4,
+        "11": 5
+      },
+      "inherited": 9,
+      "raw_floor": 0,
+      "union_floor": 2,
+      "multiple_donor_floor": 2,
+      "witness": 761,
+      "donor_multiplicity": {
+        "1": 5,
+        "2": 2,
+        "0": 2
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 2,
+        "2": 3
+      }
+    },
+    {
+      "E": 40332,
+      "offset": 12,
+      "supply": 0,
+      "by_rail": {},
+      "inherited": 0,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {},
+      "hull_multiplicity": {}
+    },
+    {
+      "E": 40334,
+      "offset": 14,
+      "supply": 7,
+      "by_rail": {
+        "1": 3,
+        "7": 4
+      },
+      "inherited": 7,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 727,
+      "donor_multiplicity": {
+        "0": 2,
+        "1": 4,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 2,
+        "1": 5,
+        "2": 1
+      }
+    },
+    {
+      "E": 40336,
+      "offset": 16,
+      "supply": 6,
+      "by_rail": {
+        "5": 2,
+        "11": 4
+      },
+      "inherited": 6,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {
+        "1": 5,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 6,
+        "2": 1
+      }
+    },
+    {
+      "E": 40338,
+      "offset": 18,
+      "supply": 16,
+      "by_rail": {
+        "1": 3,
+        "5": 6,
+        "7": 5,
+        "11": 2
+      },
+      "inherited": 16,
+      "raw_floor": 2,
+      "union_floor": 4,
+      "multiple_donor_floor": 2,
+      "witness": 769,
+      "donor_multiplicity": {
+        "1": 8,
+        "2": 4,
+        "0": 4
+      },
+      "hull_multiplicity": {
+        "1": 8,
+        "2": 4,
+        "0": 4
+      }
+    },
+    {
+      "E": 40340,
+      "offset": 20,
+      "supply": 6,
+      "by_rail": {
+        "1": 3,
+        "7": 3
+      },
+      "inherited": 6,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 2,
+      "witness": 631,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 2,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 2,
+        "2": 1
+      }
+    },
+    {
+      "E": 40342,
+      "offset": 22,
+      "supply": 2,
+      "by_rail": {
+        "5": 2
+      },
+      "inherited": 2,
+      "raw_floor": 0,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 773,
+      "donor_multiplicity": {
+        "0": 1,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 1,
+        "2": 1
+      }
+    },
+    {
+      "E": 40344,
+      "offset": 24,
+      "supply": 12,
+      "by_rail": {
+        "1": 4,
+        "5": 3,
+        "7": 3,
+        "11": 2
+      },
+      "inherited": 12,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 677,
+      "donor_multiplicity": {
+        "0": 1,
+        "1": 9,
+        "2": 2
+      },
+      "hull_multiplicity": {
+        "0": 2,
+        "1": 10,
+        "2": 3
+      }
+    },
+    {
+      "E": 40346,
+      "offset": 26,
+      "supply": 5,
+      "by_rail": {
+        "1": 3,
+        "7": 2
+      },
+      "inherited": 5,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": 739,
+      "donor_multiplicity": {
+        "1": 4,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 1
+      }
+    },
+    {
+      "E": 40348,
+      "offset": 28,
+      "supply": 7,
+      "by_rail": {
+        "5": 6,
+        "11": 1
+      },
+      "inherited": 7,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {
+        "1": 6,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 6,
+        "2": 1
+      }
+    },
+    {
+      "E": 40350,
+      "offset": 30,
+      "supply": 13,
+      "by_rail": {
+        "1": 3,
+        "5": 3,
+        "7": 5,
+        "11": 2
+      },
+      "inherited": 13,
+      "raw_floor": 4,
+      "union_floor": 5,
+      "multiple_donor_floor": 5,
+      "witness": 641,
+      "donor_multiplicity": {
+        "0": 5,
+        "1": 6,
+        "2": 2
+      },
+      "hull_multiplicity": {
+        "0": 5,
+        "1": 8,
+        "2": 2
+      }
+    },
+    {
+      "E": 40352,
+      "offset": 32,
+      "supply": 4,
+      "by_rail": {
+        "1": 2,
+        "7": 2
+      },
+      "inherited": 4,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 3,
+      "witness": 643,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 1
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 1
+      }
+    },
+    {
+      "E": 40354,
+      "offset": 34,
+      "supply": 8,
+      "by_rail": {
+        "5": 3,
+        "11": 5
+      },
+      "inherited": 8,
+      "raw_floor": 0,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 911,
+      "donor_multiplicity": {
+        "1": 5,
+        "2": 2,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 8,
+        "2": 2,
+        "0": 1
+      }
+    },
+    {
+      "E": 40356,
+      "offset": 36,
+      "supply": 14,
+      "by_rail": {
+        "1": 3,
+        "5": 4,
+        "7": 4,
+        "11": 3
+      },
+      "inherited": 14,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 1,
+      "witness": 647,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 10,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "E": 40358,
+      "offset": 38,
+      "supply": 5,
+      "by_rail": {
+        "7": 5
+      },
+      "inherited": 5,
+      "raw_floor": 4,
+      "union_floor": 4,
+      "multiple_donor_floor": 3,
+      "witness": 631,
+      "donor_multiplicity": {
+        "0": 4,
+        "1": 1
+      },
+      "hull_multiplicity": {
+        "0": 4,
+        "1": 1
+      }
+    },
+    {
+      "E": 40360,
+      "offset": 40,
+      "supply": 5,
+      "by_rail": {
+        "5": 2,
+        "11": 3
+      },
+      "inherited": 5,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {
+        "1": 5
+      },
+      "hull_multiplicity": {
+        "1": 6
+      }
+    },
+    {
+      "E": 40362,
+      "offset": 42,
+      "supply": 6,
+      "by_rail": {
+        "1": 1,
+        "5": 2,
+        "7": 2,
+        "11": 1
+      },
+      "inherited": 6,
+      "raw_floor": 3,
+      "union_floor": 4,
+      "multiple_donor_floor": 3,
+      "witness": 653,
+      "donor_multiplicity": {
+        "0": 4,
+        "1": 1,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 4,
+        "1": 1,
+        "2": 1
+      }
+    },
+    {
+      "E": 40364,
+      "offset": 44,
+      "supply": 6,
+      "by_rail": {
+        "1": 2,
+        "7": 4
+      },
+      "inherited": 6,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 757,
+      "donor_multiplicity": {
+        "1": 3,
+        "0": 2,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "2": 1,
+        "0": 2
+      }
+    },
+    {
+      "E": 40366,
+      "offset": 46,
+      "supply": 5,
+      "by_rail": {
+        "5": 2,
+        "11": 3
+      },
+      "inherited": 5,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 797,
+      "donor_multiplicity": {
+        "1": 3,
+        "0": 1,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 4,
+        "2": 1,
+        "0": 1
+      }
+    },
+    {
+      "E": 40368,
+      "offset": 48,
+      "supply": 13,
+      "by_rail": {
+        "1": 2,
+        "5": 5,
+        "7": 3,
+        "11": 3
+      },
+      "inherited": 13,
+      "raw_floor": 5,
+      "union_floor": 5,
+      "multiple_donor_floor": 5,
+      "witness": 641,
+      "donor_multiplicity": {
+        "1": 6,
+        "0": 5,
+        "2": 2
+      },
+      "hull_multiplicity": {
+        "1": 6,
+        "0": 5,
+        "2": 2
+      }
+    },
+    {
+      "E": 40370,
+      "offset": 50,
+      "supply": 7,
+      "by_rail": {
+        "1": 4,
+        "7": 3
+      },
+      "inherited": 7,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 3,
+      "witness": 643,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 4
+      },
+      "hull_multiplicity": {
+        "0": 5,
+        "1": 5
+      }
+    },
+    {
+      "E": 40372,
+      "offset": 52,
+      "supply": 3,
+      "by_rail": {
+        "5": 2,
+        "11": 1
+      },
+      "inherited": 3,
+      "raw_floor": 0,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 929,
+      "donor_multiplicity": {
+        "1": 1,
+        "2": 1,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 1,
+        "2": 1,
+        "0": 1
+      }
+    },
+    {
+      "E": 40374,
+      "offset": 54,
+      "supply": 10,
+      "by_rail": {
+        "1": 3,
+        "5": 2,
+        "7": 3,
+        "11": 2
+      },
+      "inherited": 10,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 647,
+      "donor_multiplicity": {
+        "0": 1,
+        "1": 9
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 9,
+        "2": 1
+      }
+    },
+    {
+      "E": 40376,
+      "offset": 56,
+      "supply": 7,
+      "by_rail": {
+        "1": 4,
+        "7": 3
+      },
+      "inherited": 7,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 2,
+      "witness": 709,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 3,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 4,
+        "2": 1
+      }
+    },
+    {
+      "E": 40378,
+      "offset": 58,
+      "supply": 7,
+      "by_rail": {
+        "5": 6,
+        "11": 1
+      },
+      "inherited": 7,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 809,
+      "donor_multiplicity": {
+        "1": 6,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 6,
+        "0": 1
+      }
+    },
+    {
+      "E": 40380,
+      "offset": 60,
+      "supply": 16,
+      "by_rail": {
+        "1": 5,
+        "5": 4,
+        "7": 4,
+        "11": 3
+      },
+      "inherited": 16,
+      "raw_floor": 5,
+      "union_floor": 6,
+      "multiple_donor_floor": 5,
+      "witness": 653,
+      "donor_multiplicity": {
+        "1": 8,
+        "0": 6,
+        "2": 2
+      },
+      "hull_multiplicity": {
+        "1": 12,
+        "0": 7,
+        "2": 2
+      }
+    },
+    {
+      "E": 40382,
+      "offset": 62,
+      "supply": 3,
+      "by_rail": {
+        "1": 1,
+        "7": 2
+      },
+      "inherited": 3,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 673,
+      "donor_multiplicity": {
+        "1": 1,
+        "0": 2
+      },
+      "hull_multiplicity": {
+        "1": 2,
+        "0": 2
+      }
+    },
+    {
+      "E": 40384,
+      "offset": 64,
+      "supply": 7,
+      "by_rail": {
+        "5": 5,
+        "11": 2
+      },
+      "inherited": 7,
+      "raw_floor": 0,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 941,
+      "donor_multiplicity": {
+        "1": 4,
+        "2": 2,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 7,
+        "2": 2,
+        "0": 1
+      }
+    },
+    {
+      "E": 40386,
+      "offset": 66,
+      "supply": 13,
+      "by_rail": {
+        "1": 3,
+        "5": 3,
+        "7": 3,
+        "11": 4
+      },
+      "inherited": 13,
+      "raw_floor": 4,
+      "union_floor": 4,
+      "multiple_donor_floor": 2,
+      "witness": 659,
+      "donor_multiplicity": {
+        "0": 4,
+        "1": 7,
+        "2": 2
+      },
+      "hull_multiplicity": {
+        "0": 5,
+        "1": 9,
+        "2": 2
+      }
+    },
+    {
+      "E": 40388,
+      "offset": 68,
+      "supply": 4,
+      "by_rail": {
+        "1": 1,
+        "7": 3
+      },
+      "inherited": 4,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 661,
+      "donor_multiplicity": {
+        "1": 3,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 3,
+        "0": 1
+      }
+    },
+    {
+      "E": 40390,
+      "offset": 70,
+      "supply": 6,
+      "by_rail": {
+        "5": 3,
+        "11": 3
+      },
+      "inherited": 6,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 821,
+      "donor_multiplicity": {
+        "1": 4,
+        "0": 1,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 6,
+        "2": 1,
+        "0": 1
+      }
+    },
+    {
+      "E": 40392,
+      "offset": 72,
+      "supply": 5,
+      "by_rail": {
+        "5": 2,
+        "7": 2,
+        "11": 1
+      },
+      "inherited": 5,
+      "raw_floor": 2,
+      "union_floor": 2,
+      "multiple_donor_floor": 1,
+      "witness": 683,
+      "donor_multiplicity": {
+        "1": 3,
+        "0": 2
+      },
+      "hull_multiplicity": {
+        "1": 3,
+        "0": 2
+      }
+    },
+    {
+      "E": 40394,
+      "offset": 74,
+      "supply": 8,
+      "by_rail": {
+        "1": 4,
+        "7": 4
+      },
+      "inherited": 8,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 2,
+      "witness": 727,
+      "donor_multiplicity": {
+        "1": 4,
+        "0": 3,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 3,
+        "2": 1
+      }
+    },
+    {
+      "E": 40396,
+      "offset": 76,
+      "supply": 6,
+      "by_rail": {
+        "5": 2,
+        "11": 4
+      },
+      "inherited": 6,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 827,
+      "donor_multiplicity": {
+        "1": 5,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 1,
+        "2": 1
+      }
+    },
+    {
+      "E": 40398,
+      "offset": 78,
+      "supply": 13,
+      "by_rail": {
+        "1": 2,
+        "5": 6,
+        "7": 4,
+        "11": 1
+      },
+      "inherited": 13,
+      "raw_floor": 2,
+      "union_floor": 2,
+      "multiple_donor_floor": 0,
+      "witness": 829,
+      "donor_multiplicity": {
+        "1": 9,
+        "2": 2,
+        "0": 2
+      },
+      "hull_multiplicity": {
+        "1": 9,
+        "2": 2,
+        "0": 2
+      }
+    },
+    {
+      "E": 40400,
+      "offset": 80,
+      "supply": 8,
+      "by_rail": {
+        "1": 3,
+        "7": 5
+      },
+      "inherited": 8,
+      "raw_floor": 4,
+      "union_floor": 4,
+      "multiple_donor_floor": 4,
+      "witness": 673,
+      "donor_multiplicity": {
+        "1": 4,
+        "0": 4
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 5
+      }
+    },
+    {
+      "E": 40402,
+      "offset": 82,
+      "supply": 0,
+      "by_rail": {},
+      "inherited": 0,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {},
+      "hull_multiplicity": {}
+    },
+    {
+      "E": 40404,
+      "offset": 84,
+      "supply": 16,
+      "by_rail": {
+        "1": 3,
+        "5": 5,
+        "7": 4,
+        "11": 4
+      },
+      "inherited": 16,
+      "raw_floor": 3,
+      "union_floor": 3,
+      "multiple_donor_floor": 2,
+      "witness": 677,
+      "donor_multiplicity": {
+        "1": 12,
+        "0": 3,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 14,
+        "0": 4,
+        "2": 1
+      }
+    },
+    {
+      "E": 40406,
+      "offset": 86,
+      "supply": 6,
+      "by_rail": {
+        "1": 2,
+        "7": 4
+      },
+      "inherited": 6,
+      "raw_floor": 2,
+      "union_floor": 2,
+      "multiple_donor_floor": 2,
+      "witness": 739,
+      "donor_multiplicity": {
+        "0": 2,
+        "1": 4
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "1": 4
+      }
+    },
+    {
+      "E": 40408,
+      "offset": 88,
+      "supply": 8,
+      "by_rail": {
+        "5": 6,
+        "11": 2
+      },
+      "inherited": 8,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 839,
+      "donor_multiplicity": {
+        "1": 5,
+        "2": 2,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "2": 2,
+        "0": 1
+      }
+    },
+    {
+      "E": 40410,
+      "offset": 90,
+      "supply": 15,
+      "by_rail": {
+        "1": 3,
+        "5": 3,
+        "7": 3,
+        "11": 6
+      },
+      "inherited": 15,
+      "raw_floor": 5,
+      "union_floor": 5,
+      "multiple_donor_floor": 3,
+      "witness": 631,
+      "donor_multiplicity": {
+        "0": 5,
+        "1": 9,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 6,
+        "1": 9,
+        "2": 1
+      }
+    },
+    {
+      "E": 40412,
+      "offset": 92,
+      "supply": 2,
+      "by_rail": {
+        "1": 2
+      },
+      "inherited": 2,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {
+        "1": 2
+      },
+      "hull_multiplicity": {
+        "1": 2
+      }
+    },
+    {
+      "E": 40414,
+      "offset": 94,
+      "supply": 5,
+      "by_rail": {
+        "5": 3,
+        "11": 2
+      },
+      "inherited": 5,
+      "raw_floor": 0,
+      "union_floor": 0,
+      "multiple_donor_floor": 0,
+      "witness": null,
+      "donor_multiplicity": {
+        "1": 4,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "2": 1
+      }
+    },
+    {
+      "E": 40416,
+      "offset": 96,
+      "supply": 8,
+      "by_rail": {
+        "1": 3,
+        "5": 1,
+        "7": 2,
+        "11": 2
+      },
+      "inherited": 8,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 0,
+      "witness": 809,
+      "donor_multiplicity": {
+        "1": 7,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 9,
+        "0": 1
+      }
+    },
+    {
+      "E": 40418,
+      "offset": 98,
+      "supply": 8,
+      "by_rail": {
+        "1": 3,
+        "7": 5
+      },
+      "inherited": 8,
+      "raw_floor": 6,
+      "union_floor": 6,
+      "multiple_donor_floor": 5,
+      "witness": 691,
+      "donor_multiplicity": {
+        "1": 2,
+        "0": 6
+      },
+      "hull_multiplicity": {
+        "1": 2,
+        "0": 6
+      }
+    },
+    {
+      "E": 40420,
+      "offset": 100,
+      "supply": 5,
+      "by_rail": {
+        "5": 3,
+        "11": 2
+      },
+      "inherited": 5,
+      "raw_floor": 0,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 641,
+      "donor_multiplicity": {
+        "0": 1,
+        "1": 3,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 1,
+        "2": 1,
+        "1": 3
+      }
+    },
+    {
+      "E": 40422,
+      "offset": 102,
+      "supply": 6,
+      "by_rail": {
+        "1": 2,
+        "5": 1,
+        "7": 2,
+        "11": 1
+      },
+      "inherited": 6,
+      "raw_floor": 2,
+      "union_floor": 3,
+      "multiple_donor_floor": 2,
+      "witness": 643,
+      "donor_multiplicity": {
+        "0": 3,
+        "1": 2,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 3,
+        "2": 1,
+        "1": 2
+      }
+    },
+    {
+      "E": 40424,
+      "offset": 104,
+      "supply": 7,
+      "by_rail": {
+        "1": 3,
+        "7": 4
+      },
+      "inherited": 7,
+      "raw_floor": 2,
+      "union_floor": 2,
+      "multiple_donor_floor": 2,
+      "witness": 757,
+      "donor_multiplicity": {
+        "1": 5,
+        "0": 2
+      },
+      "hull_multiplicity": {
+        "1": 6,
+        "0": 4
+      }
+    },
+    {
+      "E": 40426,
+      "offset": 106,
+      "supply": 7,
+      "by_rail": {
+        "5": 4,
+        "11": 3
+      },
+      "inherited": 7,
+      "raw_floor": 2,
+      "union_floor": 2,
+      "multiple_donor_floor": 1,
+      "witness": 647,
+      "donor_multiplicity": {
+        "0": 2,
+        "1": 5
+      },
+      "hull_multiplicity": {
+        "0": 2,
+        "1": 6
+      }
+    },
+    {
+      "E": 40428,
+      "offset": 108,
+      "supply": 15,
+      "by_rail": {
+        "5": 7,
+        "7": 5,
+        "11": 3
+      },
+      "inherited": 15,
+      "raw_floor": 6,
+      "union_floor": 6,
+      "multiple_donor_floor": 5,
+      "witness": 701,
+      "donor_multiplicity": {
+        "1": 8,
+        "0": 7
+      },
+      "hull_multiplicity": {
+        "1": 9,
+        "0": 7
+      }
+    },
+    {
+      "E": 40430,
+      "offset": 110,
+      "supply": 5,
+      "by_rail": {
+        "1": 2,
+        "7": 3
+      },
+      "inherited": 5,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 823,
+      "donor_multiplicity": {
+        "1": 4,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 3
+      }
+    },
+    {
+      "E": 40432,
+      "offset": 112,
+      "supply": 3,
+      "by_rail": {
+        "5": 2,
+        "11": 1
+      },
+      "inherited": 3,
+      "raw_floor": 1,
+      "union_floor": 2,
+      "multiple_donor_floor": 1,
+      "witness": 653,
+      "donor_multiplicity": {
+        "0": 2,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "0": 2,
+        "2": 1
+      }
+    },
+    {
+      "E": 40434,
+      "offset": 114,
+      "supply": 14,
+      "by_rail": {
+        "1": 2,
+        "5": 4,
+        "7": 4,
+        "11": 4
+      },
+      "inherited": 14,
+      "raw_floor": 1,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 827,
+      "donor_multiplicity": {
+        "1": 11,
+        "2": 2,
+        "0": 1
+      },
+      "hull_multiplicity": {
+        "1": 13,
+        "0": 3,
+        "2": 2
+      }
+    },
+    {
+      "E": 40436,
+      "offset": 116,
+      "supply": 9,
+      "by_rail": {
+        "1": 5,
+        "7": 4
+      },
+      "inherited": 9,
+      "raw_floor": 5,
+      "union_floor": 5,
+      "multiple_donor_floor": 5,
+      "witness": 709,
+      "donor_multiplicity": {
+        "1": 4,
+        "0": 5
+      },
+      "hull_multiplicity": {
+        "1": 4,
+        "0": 5
+      }
+    },
+    {
+      "E": 40438,
+      "offset": 118,
+      "supply": 8,
+      "by_rail": {
+        "5": 5,
+        "11": 3
+      },
+      "inherited": 8,
+      "raw_floor": 0,
+      "union_floor": 1,
+      "multiple_donor_floor": 1,
+      "witness": 659,
+      "donor_multiplicity": {
+        "1": 5,
+        "0": 1,
+        "2": 2
+      },
+      "hull_multiplicity": {
+        "1": 5,
+        "0": 1,
+        "2": 2
+      }
+    },
+    {
+      "E": 40440,
+      "offset": 120,
+      "supply": 14,
+      "by_rail": {
+        "1": 4,
+        "5": 4,
+        "7": 3,
+        "11": 3
+      },
+      "inherited": 14,
+      "raw_floor": 2,
+      "union_floor": 3,
+      "multiple_donor_floor": 3,
+      "witness": 661,
+      "donor_multiplicity": {
+        "1": 10,
+        "0": 3,
+        "2": 1
+      },
+      "hull_multiplicity": {
+        "1": 14,
+        "0": 4,
+        "2": 1
+      }
+    }
+  ]
+}

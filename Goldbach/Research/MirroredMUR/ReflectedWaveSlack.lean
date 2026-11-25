@@ -126,19 +126,19 @@ theorem six_wave_phase_examples :
   refine ⟨?_, ?_, rfl, ?_, ?_, rfl, by norm_num1, by norm_num1, rfl⟩
   · ext r; simp only [lowerPrimeRadii, Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
     constructor
-    · rintro ⟨hr, hp⟩; interval_cases r <;> norm_num at hp ⊢
+    · rintro ⟨hr, hp⟩; interval_cases r <;> first | (norm_num at hp; done) | norm_num
     · rintro rfl; norm_num
   · ext r; simp only [upperPrimeRadii, Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
     constructor
-    · rintro ⟨hr, hp⟩; interval_cases r <;> norm_num at hp ⊢
+    · rintro ⟨hr, hp⟩; interval_cases r <;> first | (norm_num at hp; done) | norm_num
     · rintro rfl; norm_num
   · ext r; simp only [lowerPrimeRadii, Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
     constructor
-    · rintro ⟨hr, hp⟩; interval_cases r <;> norm_num at hp ⊢
+    · rintro ⟨hr, hp⟩; interval_cases r <;> first | (norm_num at hp; done) | norm_num
     · rintro rfl; norm_num
   · ext r; simp only [upperPrimeRadii, Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
     constructor
-    · rintro ⟨hr, hp⟩; interval_cases r <;> norm_num at hp ⊢
+    · rintro ⟨hr, hp⟩; interval_cases r <;> first | (norm_num at hp; done) | norm_num
     · rintro rfl; norm_num
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

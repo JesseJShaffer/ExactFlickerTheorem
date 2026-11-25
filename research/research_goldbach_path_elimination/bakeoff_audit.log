@@ -1,0 +1,73 @@
+=== Goldbach Defined-Bound Path Elimination Bake-Off ===
+UTC Timestamp: 2026-11-24T06:01:37.720762+00:00 | Max E: 4,000,000
+
+[1] Route A1 (ALL_semi / |V_b|): Threeven (E00) vs Non-Threeven (E02, E04)
+  E=   99,996 (E00): |V_b|=   842, ALL_semi=   445, ratio=0.5285 -> PASS
+  E=   99,998 (E02): |V_b|=   381, ALL_semi=   445, ratio=1.1680 -> FAIL
+  E=  100,000 (E04): |V_b|=   517, ALL_semi=   445, ratio=0.8607 -> PASS
+  E=  499,992 (E00): |V_b|= 2,843, ALL_semi= 1,774, ratio=0.6240 -> PASS
+  E=  499,994 (E02): |V_b|= 1,549, ALL_semi= 1,774, ratio=1.1453 -> FAIL
+  E=  499,996 (E04): |V_b|= 1,693, ALL_semi= 1,774, ratio=1.0478 -> FAIL
+  E=  999,996 (E00): |V_b|= 5,050, ALL_semi= 3,190, ratio=0.6317 -> PASS
+  E=  999,998 (E02): |V_b|= 2,567, ALL_semi= 3,190, ratio=1.2427 -> FAIL
+  E=1,000,000 (E04): |V_b|= 3,345, ALL_semi= 3,190, ratio=0.9537 -> PASS
+  E=1,999,992 (E00): |V_b|= 9,025, ALL_semi= 5,852, ratio=0.6484 -> PASS
+  E=1,999,994 (E02): |V_b|= 4,438, ALL_semi= 5,718, ratio=1.2884 -> FAIL
+  E=1,999,996 (E04): |V_b|= 4,592, ALL_semi= 5,852, ratio=1.2744 -> FAIL
+  E=3,628,800 (E00): |V_b|=23,594, ALL_semi= 9,923, ratio=0.4206 -> PASS
+  E=3,628,802 (E02): |V_b|= 7,702, ALL_semi= 9,923, ratio=1.2884 -> FAIL
+  E=3,628,804 (E04): |V_b|= 7,414, ALL_semi= 9,923, ratio=1.3384 -> FAIL
+
+[2] Route A4 Reset-Circle Parseval Tail vs DC Mass
+  H=    2,400: DC=     23.8, Parseval_Tail=    145.2 (6.10x DC) -> FAIL
+  H=   10,080: DC=     69.3, Parseval_Tail=    521.7 (7.53x DC) -> FAIL
+  H=   40,320: DC=    204.8, Parseval_Tail=   1827.2 (8.92x DC) -> FAIL
+  H=  362,880: DC=   1245.7, Parseval_Tail=  13788.3 (11.07x DC) -> FAIL
+  H=1,000,000: DC=   2917.6, Parseval_Tail=  35276.4 (12.09x DC) -> FAIL
+  H=3,628,800: DC=   8794.4, Parseval_Tail= 117524.6 (13.36x DC) -> FAIL
+
+[3] Fixed-k Anchor Forest Uncredited Tail Crossovers
+  1-anchor (11 only; tail >= 13)    : tail > 1 at q=1627 (H ~ 2,647,129)
+  2-anchor (11,13; tail >= 17)      : tail > 1 at q=2999 (H ~ 8,994,001)
+  3-anchor (11,13,17; tail >= 19)   : tail > 1 at q=4931 (H ~ 24,314,761)
+  4-anchor (11..19; tail >= 23)     : tail > 1 at q=7759 (H ~ 60,202,081)
+  5-anchor (11..23; tail >= 29)     : tail > 1 at q=11677 (H ~ 136,352,329)
+
+[4] Fixed-h Full-Shell Laguerre-Samuelson (ls2) Failure Regimes
+  h=210 (7#)      : turns negative at N=26! (ratio=0.9747)
+  h=2310 (11#)    : turns negative at N=115! (ratio=0.9962)
+  h=30030 (13#)   : turns negative at N=697! (ratio=1.0)
+  h=510510 (17#)  : turns negative at N=6140! (ratio=0.9999)
+
+[5] Burau on Screened Carrier K_B(M): P3-E07 (Max-Gap) vs P3-E08 (Energy)
+  E=   10,000: D_S=  330 vs D_R= 168 (P3-E07=True), D_S^2=    108,900 vs E_R=     327,114 (P3-E08=False)
+  E=  100,000: D_S= 1529 vs D_R= 330 (P3-E07=True), D_S^2=  2,337,841 vs E_R=   5,103,738 (P3-E08=False)
+  E=  500,000: D_S= 5234 vs D_R= 936 (P3-E07=True), D_S^2= 27,394,756 vs E_R=  35,419,474 (P3-E08=False)
+  E=1,000,000: D_S= 7090 vs D_R= 759 (P3-E07=True), D_S^2= 50,268,100 vs E_R=  81,043,326 (P3-E08=False)
+  E=2,000,000: D_S=18081 vs D_R=1007 (P3-E07=True), D_S^2=326,922,561 vs E_R= 178,346,386 (P3-E08=True)
+  E=3,628,800: D_S=37921 vs D_R=1359 (P3-E07=True), D_S^2=1,438,002,241 vs E_R= 151,600,206 (P3-E08=True)
+
+[6] R025/R027 Core Margin (S_z - U_z == PP - SS)
+  E=   99,996 (E00, z= 46): PP-SS= 1,021 / PP= 1,301 (ratio=0.7848, asymp=0.5195)
+  E=   99,998 (E02, z= 46): PP-SS=   451 / PP=   603 (ratio=0.7479, asymp=0.5195)
+  E=  100,000 (E04, z= 46): PP-SS=   640 / PP=   808 (ratio=0.7921, asymp=0.5195)
+  E=  499,992 (E00, z= 79): PP-SS= 3,368 / PP= 4,594 (ratio=0.7331, asymp=0.5195)
+  E=  499,994 (E02, z= 79): PP-SS= 1,901 / PP= 2,539 (ratio=0.7487, asymp=0.5195)
+  E=  499,996 (E04, z= 79): PP-SS= 2,040 / PP= 2,706 (ratio=0.7539, asymp=0.5195)
+  E=  999,996 (E00, z= 99): PP-SS= 5,829 / PP= 8,188 (ratio=0.7119, asymp=0.5195)
+  E=  999,998 (E02, z= 99): PP-SS= 2,950 / PP= 4,203 (ratio=0.7019, asymp=0.5195)
+  E=1,000,000 (E04, z=100): PP-SS= 3,790 / PP= 5,398 (ratio=0.7021, asymp=0.5195)
+  E=1,999,992 (E00, z=125): PP-SS=10,199 / PP=14,667 (ratio=0.6954, asymp=0.5195)
+  E=1,999,994 (E02, z=125): PP-SS= 5,061 / PP= 7,245 (ratio=0.6986, asymp=0.5195)
+  E=1,999,996 (E04, z=125): PP-SS= 5,234 / PP= 7,529 (ratio=0.6952, asymp=0.5195)
+  E=3,628,800 (E00, z=153): PP-SS=27,082 / PP=38,704 (ratio=0.6997, asymp=0.5195)
+  E=3,628,802 (E02, z=153): PP-SS= 8,858 / PP=12,690 (ratio=0.6980, asymp=0.5195)
+  E=3,628,804 (E04, z=153): PP-SS= 8,610 / PP=12,261 (ratio=0.7022, asymp=0.5195)
+
+[7] Step-by-6 / Step-by-12 3-Point Disjoint Lock & Short-Lag ls2 (L=60, bank<5000, E0~1,000,000)
+  E00 (E0=999,996): shared_LPF(d6,d12,pm6)=(0,0,0), min=117, mean=146.18, var/mean=3.317, ls2=-22.96
+  E02 (E0=999,998): shared_LPF(d6,d12,pm6)=(0,0,0), min= 57, mean= 72.52, var/mean=1.655, ls2=-11.62
+  E04 (E0=1,000,000): shared_LPF(d6,d12,pm6)=(0,0,0), min= 56, mean= 72.80, var/mean=1.830, ls2=-15.85
+  E06 (E0=1,000,002): shared_LPF(d6,d12,pm6)=(0,0,0), min=113, mean=145.42, var/mean=3.749, ls2=-33.93
+  E08 (E0=1,000,004): shared_LPF(d6,d12,pm6)=(0,0,0), min= 56, mean= 72.83, var/mean=2.158, ls2=-23.46
+  E10 (E0=1,000,006): shared_LPF(d6,d12,pm6)=(0,0,0), min= 56, mean= 73.57, var/mean=1.945, ls2=-18.32

@@ -1,0 +1,54 @@
+# 5UP — Symbolic Shadow Transfer v6
+
+## Objective and custody
+User's objective is an unconditional symbolic proof that the exact PA–PA OMC bitmap succeeds on every required target, not another finite Goldbach sweep. This report provides an unconditional local-to-global capacity inequality and a new certificate format; it does not discharge the final all-scale inequality. Read v5 REPORT.md and recovery.py, v3 resonance_envelope.py, current mounted OwnerPersistenceAndCenteredReplayCover.lean and OverlapFrontiersAndForestCapsArchiveImport.lean, and FactorialCosetOMCRatchet.lean. Relevant existing receivers: `exact_step_conservation_and_disjoint_lpf_partition`, `external_lpf_owner_zero_persistence`, `f0196_acyclic_forest_cap_ge_covered`, `jesse_three_way_survival_equivalence`, `FactorialCosetSteppingSurvivalGate`, `RepeatingMiddleRatchetSurvivalGate`. No source edits or new Lean build. Existing exact native v07 Wave-0 source copied unchanged; heuristic forecasts not used. The v4 traces are audit inputs, not inputs to the capacity producer.
+
+## 1. Ordered finite-memory debit (unconditional)
+Fix finite actual prime donor set F; every complement >=2; all already incorporated guarded strikes excluded. Use complete remaining prime horizon through floor(sqrt B) for upper endpoint ceiling B. Let E_t=E0+h*t, 0<=t<L, S_i(t)={a in F:p_i divides E_t-a and p_i^2<=E_t-a}, p_i ascending. Net shadow N_t=|union S_i(t)|. Exact first-owner debit is |S_i \ union_{j<i} S_j|. For integer w>=1 define
+
+  d_i^(w)(t)=|S_i(t) \ union_{max(1,i-w)<=j<i} S_j(t)|.
+
+Then N_t <= sum_i d_i^(w)(t); w increasing strengthens the cap, and w>=number of sources-1 gives the exact partition. Proof pointwise: earliest strike at every blocked address contributes 1; additional contributions are nonnegative. For each address, the sum counts starts of hit clusters separated by more than w source indices, so the exact slack is the number of extra cluster starts. For w=1 it is a path forest cap. For w=2 it is NOT a forest credit with arbitrary cycles; the triple correction is the exact local union difference, so no duplicate credit.
+
+For p<q<r consecutive, d_r^(2)=|S_r|-|S_p cap S_r|-|S_q cap S_r|+|S_p cap S_q cap S_r|. All four terms share the r^2 guard: r^2<=b implies p^2,q^2<=b. Thus the local debit is the count of donors satisfying q/r/p divisibility requirements, not an independent subtraction of upper bounds. The first two-source debit is |S_p union S_q|. No exact-depth pulse is charged twice, and the upper self-prime guard is retained. Use only true primes as donors; roughness is not PA.
+
+## 2. Exact local orbit/physical guard
+For any local source product m, T=m/gcd(m,h). A reachable phase z has unique first lag t0 in [0,T) solving E0+h*t=z mod m; retain t0<L. Last occurrence is t*=t0+T*floor((L-1-t0)/T). This preserves the quotient and clip. Set X=E0+h*t*. Define H_m(z,c)=#{a in F:a mod m=z,a<=c}, exact clipped PA donor prefix, NOT all-integer count. For fixed local phase z, ascending-source guard ensures that d_r^(2) is nondecreasing with t within that phase: it counts a fixed eligible congruence subset intersected with a<=E_t-r^2. Hence its exact local maximum is
+
+  g_i(z)=H_r(z mod r,X-r^2)-H_pr(z mod pr,X-r^2)-H_qr(z mod qr,X-r^2)+H_pqr(z,X-r^2).
+
+The base g_2(z) at m=p1*p2 is H_p1(z mod p1,X-p1²)+H_p2(z mod p2,X-p2²)-H_m(z,X-p2²). Pair union also monotone at fixed phase. The earlier branch-end guard inflation gives a weaker valid g. The source product never substitutes for physical quotient/guard; use signed arithmetic for subtraction, prove nonnegative via sets. All source products and array encoding fit int64 on the tested 8!/9! ranges; arbitrary-scale Lean uses unbounded integers.
+
+## 3. Source-state transfer theorem
+Let M_2(x)=g_2(x) for reachable x mod p1*p2. For i>=3, q=p_(i-1), p=p_(i-2), r=p_i, define
+
+  M_i(y)=max_{z reachable mod p*q*r, z mod(q*r)=y} [M_(i-1)(z mod(p*q))+g_i(z)].
+
+The states are consecutive source-pair phases, not merely cardinalities. Every legal global lag gives a legal path. Induction gives prefix actual debit <= M_i(E_t mod p_(i-1)*p_i); thus K=max_y M_m(y) >= N_t for EVERY t in the branch. MUR witness floor |F|-K; if >0 then the exact PA–PA comparator succeeds on the entire branch. Seed reserve W0 implies maximum cumulative loss <= W0-(|F|-K). This is an unconditional theorem for any finite carrier/scale with the stated guards. It is not an unconditional theorem that the floor is positive. Allowing local paths not realized by one global lag is a relaxation in the safe direction. The path tree (w=1) is analogous; a star tree uses actual local pair phase relations and existing forest cap; disjoint pair groups are a subforest of the path. For same branch-end guards, triple path <= path <= disjoint pairs <= independent raw cap. Star and path not generally comparable. Guarded triple transfer dominates inflated triple path because each local debit uses a smaller or equal physical clip.
+
+## 4. Symbolic potential certificate (next producer, no all-target evaluation required to state or prove)
+Instead of evaluating maxima, supply integer functions Phi_i on pair states and budgets b_i. Prove locally: g_2(x)<=b_2+Phi_2(x); for each reachable triple z,
+
+  Phi_(i-1)(z mod p*q)+g_i(z) <= b_i+Phi_i(z mod q*r).
+
+Then telescope along any true target path: net shadow <= sum b_i + max Phi_last. This is the desired proof format: use exact WaveSet prefixes and P(n+1) continuation to bound these local quantities symbolically, not a stored bitmap or a Goldbach-equivalent assumed reserve. The computed M_i yield one finite instantiation (Phi_i=M_i-K_i, b_i=K_i-K_(i-1), K_i=max M_i); finding closed arithmetic majorants stable under anchor promotion is OPEN. The code's local orbit enumeration may encode every lag: when the pair period exceeds L, reachable pair states uniquely identify the lag, and most tail pair/triple factors in the 9! examples have 432 entries. No claim of a genuine sublinear all-lag algorithm or of elimination of the need for a uniform positivity producer. The separate relaxed_tree test ignores cross-source lag compatibility, allows all combinations of individually reachable phases, and maximizes a sparse conditional pair-intersection tree without enumerating joint lag orbits. It remains negative for the larger cases, establishing why common-phase restriction cannot simply be dropped from this certificate.
+
+## 5. Finite regression (not the research target)
+Reused 64 v5 selected branches, 9408 lags, all six even families, 8!/9!, original and broader fixed-donor test clips. Audit against v4 exact minima. No new full Goldbach scan. Results (minimum lower bound over 16 selected branches):
+
+| Clip | N | v5 grouped/refined | raw | pair | path | star | triple | guarded triple | relaxed path | relaxed star |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|original|8|33|-8|33|97|103|110|110|5|26|
+|broader|8|25|-72|-40|32|6|46|58|-64|-50|
+|original|9|158|-694|-361|84|-20|238|238|-488|-260|
+|broader|9|17|-789|-541|-185|-295|102|114|-650|-407|
+
+All 64 guarded bounds positive and <= audited exact minima. No source-phase refinement tree needed for this finite portfolio. Worst broader9 bound: phase356 E08, E0=363236, L=432, F=2318, W0=848, floor114, actual min736, measured loss112, certified loss<=734. Earlier v5 binding phase10: W0=1242, min987, new floor196, loss<=1046 instead of 1225. All six broader9 selected-family minimum floors: E00=317 E02=123 E04=131 E06=313 E08=114 E10=137. These aggregate minima are not universal and do not cover all mod420 branches. In the broader test carrier a donor a can exceed E/2 at early targets, so the result is an oriented donor count, not necessarily distinct unordered lower-half pairs. For a positive witness map (a,E-a) to min(a,E-a) for the existing lower-half capstone; do not transfer the oriented count without deduplication. This test carrier is not the exact A.7 moving ratchet domain. The current capstone has an existential witness window; to establish the intended operational producer, retain prescribed clips rather than selecting a singleton around a known witness.
+
+## 6. Uniform promotion and necessary growth
+A fixed finite donor bank cannot give universal survival by itself. For any finite F of primes and fixed branch E≡E0 mod h, choose distinct primes q_a not dividing h and greater than every a. CRT supplies an arithmetic progression of E satisfying E≡a mod q_a for every a and the branch congruence. Choose E large enough that E-a>=q_a² and E>=2 max F. All donors are obstructed. This is a constructive fixed-bank limitation, NOT a counterexample to Goldbach or to a growing prescribed J1 frame. Retain quotient: the CRT solution is E=alpha+k*h*prod q_a, with arbitrarily large k. A product exceeding the current target is not by itself an exclusion because the least residue might still lie inside the clip. Actual anchor growth and guard horizon must be controlled.
+
+On any phase interval with fixed common core F, the theorem gives survival from core alone. For disjoint physical donor tiles F_j, sum max(0,|F_j|-K_j); no negative tile estimate can cancel a valid survivor on another tile. At promotion with an enlarged source bank, an existing transfer bound cannot be reused without revalidating target interval, guards and bank. A sufficient renewal rule is: on the new domain, let K_old bound the old-source union on retained core F, and K_new bound additional-source union on the same core; if K_old+K_new<|F| then core survives. More refined use local debits after earlier-source intersections, with the same physical clip. For p coprime to 12, on a single rail donor interval of span d, at most min(card F_rail,1+floor(d/(12p))) hits (zero if p²>B); sum disjoint rail bounds. This is a rigorous promotion ceiling, but not established sufficiently small for arbitrary factorial reset. New donor tiles may add reserve only when independently certified on the new target range. Need cover every even target and all legal reset boundaries; use actual J1 carriers and full square cutoff, not cube-root roughness. Exact owner switch alone does not force release. All-scale objective remains to derive closed bounds on local potentials / promotion loss that yield positive margin uniformly, and wire to existing PA-PA capstone. No custom axioms, no disguised positivity premise, no new Lean compilation claimed.
+
+## Reproduce
+Python 3 + NumPy. `python transfer.py --traces /path/to/5UP_Net_Shadow_Excursion_v4` uses stored trace only for independent audit; `python transfer.py --prospective-only --out prospective.csv` does not read trace. Default 64 selected branches; optional --all-phases for larger finite regression, not needed for mathematical claim. Files: transfer.csv, transfer.py, native_v07_reference.py. No Drive changes.

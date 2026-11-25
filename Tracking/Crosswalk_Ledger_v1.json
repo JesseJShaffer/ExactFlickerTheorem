@@ -1,11 +1,11 @@
 {
-  "version": "1.15.1",
-  "date": "2026-11-23",
-  "total_modules": 151,
+  "version": "1.15.2",
+  "date": "2026-11-24",
+  "total_modules": 152,
   "main_backbone_modules": 130,
   "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
-  "rh_complex_quarantined_modules": 8,
+  "rh_complex_quarantined_modules": 9,
   "legendre_discrete_modules": 6,
   "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
   "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
@@ -1662,6 +1662,7 @@
         "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
         "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
         "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
         "Operations.OvercomingSelbergParity",
         "Mathlib.NumberTheory.LSeries.ZetaZeros"
       ],
@@ -2090,6 +2091,18 @@
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection"
       ],
       "quarantined_rc": false
+    },
+    {
+      "index": 152,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/DirichletMellinAbsorberBridge.leanholder",
+      "direct_public_imports": [
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber"
+      ],
+      "quarantined_rc": true
     }
   ]
 }

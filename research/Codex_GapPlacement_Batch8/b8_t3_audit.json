@@ -1,0 +1,10 @@
+{
+  "audit_seconds": 0.511,
+  "audited_twin_slots": 1603662,
+  "audited_windows": 12,
+  "byte_identical": true,
+  "peak_rss_kib": 92260,
+  "prospective_seconds": 0.491,
+  "prospective_sha256": "6ddcec3f7aca00bc1004a40a55d48167f5db8cb899b643055e9a9107071cbe0f",
+  "soundness_violations": 0
+}

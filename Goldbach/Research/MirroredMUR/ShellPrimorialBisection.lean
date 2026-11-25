@@ -243,7 +243,7 @@ theorem legendre_of_primorial_extensions (W h : ℕ → ℕ) (base : 25 ≤ W 0)
     (step : ∀ k, W (k+1) = (2*h k+1)*W k) (grows : ∀ k, 1 ≤ h k)
     (seed : ∀ N, 1 ≤ N → shellTop N < W 0 →
       ∃ p, N^2 < p ∧ p < (N+1)^2 ∧ p.Prime)
-    (matches : ∀ k N, 5 ≤ N → W k ≤ shellTop N → shellTop N < (2*h k+1)*W k →
+    (hmatches : ∀ k N, 5 ≤ N → W k ≤ shellTop N → shellTop N < (2*h k+1)*W k →
       ∃ B a b, 6 ∣ B ∧ a+b=2*B ∧ a ∈ oddShellHead N ∧ b ∈ oddShellHead N) :
     LegendreClosure.LegendreSingleSquareShellCapstone.LegendreConjectureTarget := by
   have reach (k : ℕ) : W 0+k ≤ W k := by
@@ -266,7 +266,7 @@ theorem legendre_of_primorial_extensions (W h : ℕ → ℕ) (base : 25 ≤ W 0)
           have cap := Nat.mul_le_mul (show N ≤ 4 by omega) (show N+2 ≤ 6 by omega)
           unfold shellTop at prior
           omega
-        obtain ⟨B,a,b,aligned,sum,ha,hb⟩ := matches k N large (by omega) (step k ▸ inside)
+        obtain ⟨B,a,b,aligned,sum,ha,hb⟩ := hmatches k N large (by omega) (step k ▸ inside)
         have witness {n : ℕ} (row : n ∈ oddShellHead N) (prime : n.Prime) :
             ∃ p, N^2 < p ∧ p < (N+1)^2 ∧ p.Prime := by
           obtain ⟨lo,hi⟩ := Finset.mem_Ioo.mp (Finset.mem_filter.mp row).1

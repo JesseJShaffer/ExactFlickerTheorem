@@ -1,0 +1,4 @@
+policy,frames,targets,certified,actual_positive,receipts,later_targets,later_certified,later_actual,old_covered,prior_eligible_old,prior_eligible_final,complete_later_frames,min_floor,min_actual
+monotone,528,4730,4730,4730,399,4180,4180,4180,4097,3685,3749,494,1,2
+strict720,528,4730,4614,4730,403,4180,4081,4180,3988,3511,3594,429,0,1
+strict5040,528,4730,4730,4730,404,4180,4180,4180,3992,3414,3582,494,1,25

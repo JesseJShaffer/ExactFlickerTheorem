@@ -1,0 +1,22 @@
+fact12 done
+fact12_next done
+fact12_next_expanded done
+binding_25282582_promote done
+binding_25287608_promote done
+binding_25295072_promote done
+binding_25295108_promote done
+binding_25306354_promote done
+binding_25316042_promote done
+binding_25335944_promote done
+binding_25342400_promote done
+binding_25345172_promote done
+binding_25346974_promote done
+binding_25378268_promote done
+binding_25380266_promote done
+binding_25380302_promote done
+binding_25384054_promote done
+binding_25387772_promote done
+binding_25388162_promote done
+binding_25393376_promote done
+binding_25281600_promote done
+Counter({'capacity_group_source_rows': 21507592, 'full_bank_truth_incidences': 1623120, 'cofactor_grid_max': 611753, 'selected_donor_incidences': 42080, 'guarded_coordinates': 42080, 'targets': 4320, 'streams': 450, 'elapsed': 37.936})

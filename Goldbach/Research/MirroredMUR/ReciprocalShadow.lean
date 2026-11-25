@@ -181,8 +181,8 @@ theorem primorial_half_wave_exact {ws z S A B k : ℕ} {T D : Finset ℕ}
         have h1 : (3 * k + n % 3) % 2 = 1 := by rwa [← nf, hdiv_n]
         have h2 : (3 * k + (q * r) % 3) % 2 = 1 := by rwa [← sameFrame, hdiv_qr]
         have hlt1 := Nat.mod_lt (3 * k) Nat.zero_lt_two
-        have hlt2 := Nat.mod_lt (n % 3) (by norm_num : 0 < 3)
-        have hlt3 := Nat.mod_lt ((q * r) % 3) (by norm_num : 0 < 3)
+        have hlt2 := Nat.mod_lt n (by norm_num : 0 < 3)
+        have hlt3 := Nat.mod_lt (q * r) (by norm_num : 0 < 3)
         rw [Nat.add_mod] at h1 h2
         generalize ha : (3 * k) % 2 = a at hlt1 h1 h2
         generalize hb : n % 3 = b at hlt2 hn_m3 h1

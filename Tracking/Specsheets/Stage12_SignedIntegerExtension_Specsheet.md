@@ -1130,4 +1130,35 @@
   theorem sc_ef05_squareorial_cuborial_nextPrime_gates
   theorem sc_ef06_korial_monotone_termination
   theorem sc_ef07_anchor_prod_eq_stage_and_lighthouses
+  def lcmAnchorNat : Nat -> Nat
+  def lcmAnchorStep : Nat -> Nat
+  def lcmAnchorSeq : Topologies.EuclideanFractionSignatures.AnchorSeq
+  theorem lcmAnchorNat_pos
+  theorem lcmAnchorNat_dvd_succ
+  theorem lcmAnchorStep_pos
+  theorem lcm_ef01_prod_eq_lcmAnchorNat_and_finset_lcm
+  theorem lcm_ef02_divisibility_hierarchy_and_termination_sandwich
+  ```
+
+---
+
+## `#152` — `RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` (`v1.15.2`, Stage 10 Quarantined Hurwitz–Mellin Absorber Bridge)
+- **Live Module:** [DirichletMellinAbsorberBridge.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/DirichletMellinAbsorberBridge.lean)
+- **Quarantine Status:** `Stage 10 QUARANTINED ComplexBridge (quarantined_rc: true; split from #123 so 152/152 canonical modules < 900L)`
+- **Exact Module Header:**
+  ```lean
+  module
+
+  public import RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber
+
+  set_option autoImplicit false
+
+  namespace ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge
+
+  @[expose] public section
+  ```
+- **Exported Declarations:**
+  ```lean
+  theorem completedCharAbsorber_even_eq_completedLFunction_bridge
+  theorem completedCharAbsorber_odd_eq_completedLFunction_bridge
   ```

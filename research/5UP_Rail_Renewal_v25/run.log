@@ -1,0 +1,18 @@
+0 7 518400 extremis min 6
+0 7 518520 extremis min 5
+1 7 25401480 extremis min 2
+2 8 25401600 extremis min 36
+2 8 25401720 extremis min 35
+3 8 223093320 extremis min 20
+3 8 223094040 extremis min 22
+4 8 1625701680 extremis min 18
+5 9 1625702400 extremis min 221
+5 9 1625703120 extremis min 230
+6 9 131681893680 extremis min 183
+7 7 5040 midpoint min 23
+7 7 5160 midpoint min 23
+8 7 7560 midpoint min 29
+8 7 7680 midpoint min 33
+9 8 40320 midpoint min 126
+9 8 40440 midpoint min 124
+Counter({'square_immune_upper_slots': 8020530, 'replayed_slots': 30401, 'four_term_lane': 7520, 'lane_step': 7248, 'full_reconstruction': 2820, 'dense_phase_step': 2400})

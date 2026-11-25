@@ -677,6 +677,123 @@ theorem sc_ef07_anchor_prod_eq_stage_and_lighthouses (m : ℕ) :
   · rw [hSq, hP, hL]; rfl
   · rw [hCb, hP, hL]; rfl
 
+-- ============================================================================
+-- 5. Compressed Chebyshev Anchor `L_m = lcm(1..m)` as a `#150` `AnchorSeq`
+-- ============================================================================
+
+/-- Cumulative compressed LCM anchor `L_0 = 1`, `L_{m+1} = lcm(L_m, m + 1) = lcm(1..m+1)`. -/
+def lcmAnchorNat : ℕ → ℕ
+  | 0 => 1
+  | m + 1 => Nat.lcm (lcmAnchorNat m) (m + 1)
+
+theorem lcmAnchorNat_pos : ∀ m : ℕ, 0 < lcmAnchorNat m
+  | 0 => Nat.zero_lt_one
+  | m + 1 => Nat.lcm_pos (lcmAnchorNat_pos m) (Nat.succ_pos m)
+
+theorem lcmAnchorNat_dvd_succ (m : ℕ) : lcmAnchorNat m ∣ lcmAnchorNat (m + 1) :=
+  Nat.dvd_lcm_left (lcmAnchorNat m) (m + 1)
+
+/-- Incremental step factor of the compressed LCM anchor: `L_{m+1} / L_m` (`= p` at prime powers `p^k`, `1` otherwise). -/
+def lcmAnchorStep : ℕ → ℕ
+  | 0 => 1
+  | m + 1 => lcmAnchorNat (m + 1) / lcmAnchorNat m
+
+theorem lcmAnchorStep_pos : ∀ m : ℕ, 1 ≤ lcmAnchorStep m
+  | 0 => Nat.le_refl 1
+  | m + 1 => by
+      unfold lcmAnchorStep
+      have hpos : 0 < lcmAnchorNat m := lcmAnchorNat_pos m
+      have hle : lcmAnchorNat m ≤ lcmAnchorNat (m + 1) :=
+        Nat.le_of_dvd (lcmAnchorNat_pos (m + 1)) (lcmAnchorNat_dvd_succ m)
+      exact Nat.div_pos hle hpos
+
+/-- Canonical `#150` `AnchorSeq` instance for the compressed Chebyshev anchor `L_m = lcm(1..m) = exp(ψ(m))`. -/
+def lcmAnchorSeq : EuclideanFractionSignatures.AnchorSeq where
+  factor := lcmAnchorStep
+  hpos := lcmAnchorStep_pos
+
+/-- Exact product identity: `lcmAnchorSeq.prod m = lcmAnchorNat m = (Finset.Icc 1 m).lcm id`. -/
+theorem lcm_ef01_prod_eq_lcmAnchorNat_and_finset_lcm (m : ℕ) :
+    lcmAnchorSeq.prod m = lcmAnchorNat m ∧
+    lcmAnchorNat m = (Finset.Icc 1 m).lcm id := by
+  have hprod : ∀ k : ℕ, lcmAnchorSeq.prod k = lcmAnchorNat k := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ r ih =>
+        rw [EuclideanFractionSignatures.AnchorSeq.prod, ih]
+        change lcmAnchorNat r * (lcmAnchorNat (r + 1) / lcmAnchorNat r) = lcmAnchorNat (r + 1)
+        exact Nat.mul_div_cancel' (lcmAnchorNat_dvd_succ r)
+  have hfin : ∀ k : ℕ, lcmAnchorNat k = (Finset.Icc 1 k).lcm id := by
+    intro k
+    induction k with
+    | zero => simp [lcmAnchorNat]
+    | succ r ih =>
+        have hIcc : Finset.Icc 1 (r + 1) = insert (r + 1) (Finset.Icc 1 r) := by
+          ext x
+          simp only [Finset.mem_Icc, Finset.mem_insert]
+          constructor
+          · intro ⟨h1, h2⟩
+            rcases Nat.eq_or_lt_of_le h2 with rfl | hlt
+            · exact Or.inl rfl
+            · exact Or.inr ⟨h1, Nat.le_of_lt_succ hlt⟩
+          · rintro (rfl | ⟨h1, h2⟩)
+            · exact ⟨Nat.succ_pos r, Nat.le_refl _⟩
+            · exact ⟨h1, Nat.le_succ_of_le h2⟩
+        rw [lcmAnchorNat, ih, hIcc, Finset.lcm_insert, id_eq, Nat.lcm_comm]; rfl
+  exact ⟨hprod m, hfin m⟩
+
+/-- `lcm_ef02`: Exact divisibility hierarchy `primorialLighthouse m ∣ lcmAnchorSeq.prod m ∣ m!`
+    and exact termination transfer across the three `#150` anchors (`primorial ≤ lcmAnchor ≤ factorial`). -/
+theorem lcm_ef02_divisibility_hierarchy_and_termination_sandwich (m : ℕ) :
+    FactorialPrimorial_Anchor_Lighthouse.primorialLighthouse m ∣ lcmAnchorSeq.prod m ∧
+    lcmAnchorSeq.prod m ∣ Nat.factorial m ∧
+    (∀ x : EuclideanFractionSignatures.FractionPair,
+      ((EuclideanFractionSignatures.mixedRadixPlaceExec lcmAnchorSeq x m).rem = 0 →
+        (EuclideanFractionSignatures.mixedRadixPlaceExec EuclideanFractionSignatures.factorialAnchor x m).rem = 0)) := by
+  have hprod := (lcm_ef01_prod_eq_lcmAnchorNat_and_finset_lcm m).1
+  have hfin := (lcm_ef01_prod_eq_lcmAnchorNat_and_finset_lcm m).2
+  have hdiv_all : ∀ k : ℕ, 1 ≤ k → k ≤ m → k ∣ lcmAnchorNat m := by
+    intro k hk1 hkm
+    rw [hfin]
+    exact Finset.dvd_lcm (Finset.mem_Icc.mpr ⟨hk1, hkm⟩)
+  have hP_dvd : FactorialPrimorial_Anchor_Lighthouse.primorialLighthouse m ∣ lcmAnchorNat m := by
+    unfold FactorialPrimorial_Anchor_Lighthouse.primorialLighthouse
+      PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+    have hfinP : ∀ S : Finset ℕ,
+        (∀ p ∈ S, Nat.Prime p ∧ p ∣ lcmAnchorNat m) → (∏ p ∈ S, p) ∣ lcmAnchorNat m := by
+      intro S
+      induction S using Finset.induction_on with
+      | empty => intro _; simp
+      | @insert a t ha ih =>
+          intro hS
+          rw [Finset.prod_insert ha]
+          have ⟨ha_pr, ha_dvd⟩ := hS a (Finset.mem_insert_self a t)
+          have ht_dvd := ih fun p hp => hS p (Finset.mem_insert_of_mem hp)
+          have hcop : Nat.Coprime a (∏ p ∈ t, p) := by
+            refine Nat.Coprime.prod_right fun p hp => ?_
+            have hp_pr := (hS p (Finset.mem_insert_of_mem hp)).1
+            exact (Nat.coprime_primes ha_pr hp_pr).mpr fun heq => ha (heq ▸ hp)
+          exact hcop.mul_dvd_of_dvd_of_dvd ha_dvd ht_dvd
+    apply hfinP
+    intro p hp
+    obtain ⟨hp_le, hp_pr⟩ :=
+      PrimePulseGenerator.FactorialPrimorialGeneratorSource.mem_derivedGeneratorFinset_iff_prime.mp hp
+    exact ⟨hp_pr, hdiv_all p hp_pr.one_le hp_le⟩
+  have hL_dvd_F : ∀ k : ℕ, lcmAnchorNat k ∣ Nat.factorial k := by
+    intro k
+    induction k with
+    | zero => exact dvd_refl 1
+    | succ r ih =>
+        rw [lcmAnchorNat, Nat.factorial_succ]
+        exact Nat.lcm_dvd (dvd_mul_of_dvd_right ih (r + 1)) (dvd_mul_right (r + 1) (Nat.factorial r))
+  rw [hprod]
+  refine ⟨hP_dvd, hL_dvd_F m, fun x hrem => ?_⟩
+  rw [EuclideanFractionSignatures.ef18_anchor_terminates_iff_dvd] at hrem ⊢
+  rw [EuclideanFractionSignatures.factorialAnchor_prod]
+  rw [hprod] at hrem
+  exact dvd_trans hrem (hL_dvd_F m)
+
 end
 
 #print axioms nativePrimeAt_prime
@@ -695,5 +812,10 @@ end
 #print axioms sc_ef05_squareorial_cuborial_nextPrime_gates
 #print axioms sc_ef06_korial_monotone_termination
 #print axioms sc_ef07_anchor_prod_eq_stage_and_lighthouses
+#print axioms lcmAnchorNat_pos
+#print axioms lcmAnchorNat_dvd_succ
+#print axioms lcmAnchorStep_pos
+#print axioms lcm_ef01_prod_eq_lcmAnchorNat_and_finset_lcm
+#print axioms lcm_ef02_divisibility_hierarchy_and_termination_sandwich
 
 end ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge

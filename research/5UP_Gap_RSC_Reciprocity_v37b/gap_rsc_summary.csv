@@ -1,0 +1,8 @@
+family,targets,v37_positive,gap_child_cell_positive,gap_child_owner_positive,min_owner
+ALL,2160,2135,2147,2160,6
+E00,360,360,360,360,72
+E02,360,356,359,360,6
+E04,360,354,358,360,46
+E06,360,360,360,360,53
+E08,360,348,358,360,22
+E10,360,357,352,360,57

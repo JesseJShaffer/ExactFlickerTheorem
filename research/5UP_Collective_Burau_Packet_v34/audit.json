@@ -1,0 +1,10 @@
+{
+  "capacity_group_source_rows": 21507592,
+  "selected_donor_incidences": 42080,
+  "full_bank_truth_incidences": 1623120,
+  "guarded_coordinates": 42080,
+  "streams": 450,
+  "targets": 4320,
+  "cofactor_grid_max": 611753,
+  "elapsed": 37.936
+}

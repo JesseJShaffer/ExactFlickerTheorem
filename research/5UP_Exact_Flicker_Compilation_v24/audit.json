@@ -1,0 +1,17 @@
+{
+  "lag_records": 2820,
+  "zero_lags": 0,
+  "donor_bisection_checks": 2820,
+  "lag_bisections": 17,
+  "reverse_coordinate_checks": 2820,
+  "phase_renewal_checks": 1530,
+  "OMC_ledger_checks": 2820,
+  "RSC_records": 167653,
+  "reset_checks": 7,
+  "alphabet_counts": {
+    "7": 675,
+    "8": 4231,
+    "9": 30969
+  },
+  "max_endpoint": 131681894400
+}

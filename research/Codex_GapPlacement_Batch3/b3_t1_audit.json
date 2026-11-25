@@ -1,0 +1,14 @@
+{
+  "audit_seconds": 21.948,
+  "audited_crossing_bounds": 1512000,
+  "audited_lpf_gpf_sites": 19617729,
+  "audited_phase_boxes": 23004,
+  "audited_targets": 372960,
+  "byte_identical": true,
+  "direct_omc_samples": 180,
+  "direct_source_covariance_checks": 48,
+  "peak_rss_kib": 1390108,
+  "prospective_build_seconds": 195.854,
+  "receipt_sha256": "b9b2b2bb0658058d796e9b874a6e23adc151e048d99f94a85ec4e8885aa2e62f",
+  "soundness_violations": 0
+}

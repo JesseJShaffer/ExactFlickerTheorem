@@ -1,9 +1,9 @@
 {
-  "version": "1.15.1",
-  "date": "2026-11-23",
+  "version": "1.15.2",
+  "date": "2026-11-24",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 151,
+  "total_modules": 152,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1824,6 +1824,18 @@
       "canonicalNamespace": "ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge",
       "relDiskPath": "FlickerWaveform/EuclideanAnchorBridge.lean",
       "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 152,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "DirichletMellinAbsorberBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/DirichletMellinAbsorberBridge.lean",
+      "quarantinedRC": true
     }
   ]
 }

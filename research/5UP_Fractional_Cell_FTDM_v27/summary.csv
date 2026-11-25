@@ -1,0 +1,13 @@
+scope,family,targets,min_W,zero_W,min_unit,zero_unit,zero_preferred,min_occupied_macros,max_occupied_macros
+full,E00,843,1,0,1,0,0,1,6
+full,E02,842,2,0,1,0,0,2,7
+full,E04,842,2,0,1,0,0,2,6
+full,E06,842,2,0,2,0,0,2,7
+full,E08,842,2,0,1,0,2,2,7
+full,E10,842,3,0,2,0,0,3,7
+rung,E00,248,5,0,5,0,2,2,6
+rung,E02,245,2,0,2,0,0,2,7
+rung,E04,245,3,0,3,0,1,2,6
+rung,E06,245,4,0,4,0,0,2,7
+rung,E08,245,2,0,2,0,0,2,7
+rung,E10,245,2,0,2,0,0,2,7

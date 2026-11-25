@@ -450,6 +450,7 @@ Stage 10 enforces **physical, build-system, DAG, and auditor quarantine** so the
   public import RiemannHypothesis.SingleSourceFlickerAndGaussBurau
   public import RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation
   public import RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber
+  public import RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge
   public import Operations.OvercomingSelbergParity
   public import Mathlib.NumberTheory.LSeries.ZetaZeros
 

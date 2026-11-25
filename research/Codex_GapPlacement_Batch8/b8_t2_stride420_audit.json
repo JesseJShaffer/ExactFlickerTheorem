@@ -1,0 +1,11 @@
+{
+  "audit_seconds": 0.038,
+  "audited_frame_targets": 2520,
+  "audited_stride_420_cells": 210,
+  "byte_identical": true,
+  "peak_rss_kib": 88800,
+  "prospective_seconds": 54.184,
+  "prospective_sha256": "7511f60886ac8c9546e4e4aebbb72f365e32b0cbf7c872e78bdc265739c8589a",
+  "rebuild_crt_seconds": 54.129,
+  "soundness_violations": 0
+}

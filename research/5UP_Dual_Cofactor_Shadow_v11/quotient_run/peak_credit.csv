@@ -1,0 +1,9 @@
+N,carrier,phase,E,raw,credit,witness,squarefree_highGPF,squarefree_highGPF_credit,squarefree_lowGPF,squarefree_lowGPF_credit,powered_highGPF,powered_highGPF_credit,powered_lowGPF,powered_lowGPF_credit
+8,old1,10,46210,352,87,170,213,2,37,74,6,0,9,11
+8,old1,146,45506,259,69,136,151,1,29,58,2,0,8,10
+8,old2,10,57550,188,53,97,105,1,23,46,2,0,5,6
+8,old2,146,54746,127,38,71,67,0,15,30,1,0,6,8
+9,old1,10,377170,3097,1005,1115,1623,141,381,786,34,0,54,78
+9,old1,146,424766,2341,766,810,1219,123,284,584,31,0,41,59
+9,old2,10,529630,1586,526,504,820,75,192,402,16,0,32,49
+9,old2,146,541526,1217,392,385,645,63,142,296,15,0,23,33

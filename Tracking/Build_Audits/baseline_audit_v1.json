@@ -1,17 +1,18 @@
 {
-  "version": "1.15.1",
-  "date": "2026-11-23",
+  "version": "1.15.2",
+  "date": "2026-11-24",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": false,
-  "total_crosswalk_modules": 151,
+  "total_crosswalk_modules": 152,
   "main_backbone_modules": 130,
   "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
-  "rh_complex_quarantined_modules": 8,
+  "rh_complex_quarantined_modules": 9,
   "legendre_discrete_modules": 6,
   "quarantined_rc_modules": [
     "Operations.ReciprocityRules.ComplexReciprocalRules",
     "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+    "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
     "RiemannHypothesis.ComplexBridge.DualChannelSQABackbone",
     "RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge",
     "RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber",
@@ -22,7 +23,7 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 151,
+  "active_lean_modules": 152,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
@@ -53,7 +54,7 @@
   "rc_quarantine_verified": true,
   "mathlib_closure_files_checked": 1704,
   "canonical_namespace_tracker_verified": true,
-  "specsheets_verified_modules": 151,
+  "specsheets_verified_modules": 152,
   "stage_counts": {
     "Topologies": 19,
     "PrimePulseGenerator": 6,
@@ -64,7 +65,7 @@
     "Operations": 21,
     "Goldbach": 17,
     "TwinPrimes": 6,
-    "RiemannHypothesis": 9,
+    "RiemannHypothesis": 10,
     "LegendreClosure": 6
   },
   "errors": [
@@ -72,9 +73,7 @@
     "Baseline file missing: InitialIntendedStructureNotes2.txt",
     "Unpinned root file in ExactFlickerTheorem/: Four-Rail Prime Transition Infographic.png"
   ],
-  "warnings": [
-    "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate: file length 1167 lines exceeds target cap 900"
-  ],
+  "warnings": [],
   "baseline_sha256_checks": {
     "lakefile.toml": {
       "skipped_reason": "active_lean_modules_present",

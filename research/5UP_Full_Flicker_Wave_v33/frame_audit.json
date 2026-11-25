@@ -1,0 +1,8 @@
+{
+  "donor_target_audits": 200900,
+  "protected_bank_checks": 345,
+  "independent_refinement_regressions": 1,
+  "uniform_capacity_checks": 1035,
+  "independent_cached_addresses": 11726,
+  "elapsed_seconds": 4.525
+}

@@ -1,0 +1,24 @@
+{
+  "audit": {
+    "refund_identities": 307460,
+    "independent_rank_receipts": 298,
+    "all_depth_phase_checks": 147036,
+    "full_grid_rows": 10079
+  },
+  "grid": {
+    "prefix_words": 37964,
+    "prefix_queries": 3599316
+  },
+  "thresholds": [
+    782,
+    1564,
+    3128,
+    6256,
+    12512
+  ],
+  "B": 479007360,
+  "seconds": 4.587656628000332,
+  "rank_receipts": 298,
+  "coarse_targets": 2160,
+  "physical_rsc_rows": 5520
+}

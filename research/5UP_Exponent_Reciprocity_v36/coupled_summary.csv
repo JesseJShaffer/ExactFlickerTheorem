@@ -1,0 +1,13 @@
+stage,scope,targets,old_positive,novel_positive,combined_positive,mixed_only
+k5,ALL,2160,36,6,43,1
+k5,later_frames,1800,36,0,37,1
+k4,ALL,2160,299,93,380,7
+k4,later_frames,1800,299,27,314,7
+k3,ALL,2160,1712,961,2077,17
+k3,later_frames,1800,1712,634,1750,17
+head782,ALL,2160,1712,961,2077,17
+head782,later_frames,1800,1712,634,1750,17
+head1564,ALL,2160,1798,1429,2157,0
+head1564,later_frames,1800,1798,1070,1798,0
+head3128,ALL,2160,1800,1759,2160,0
+head3128,later_frames,1800,1800,1399,1800,0

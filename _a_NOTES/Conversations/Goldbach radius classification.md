@@ -182,4 +182,4 @@ We already have two especially useful structural distinctions: E06 and E12 have 
 
 **One boundary on verification:** I inspected the current Lean theorem statements and proof bodies directly, but did not run a fresh Lean build of this newly supplied kernel snapshot. The results above distinguish source-stated theorems from my separately calculated finite examples.
 
-The most interesting question now is whether the **residue-lattice structure predicts where the first successful Goldbach radius appears**, rather than merely where one is allowed. That is a natural connection between the six even families and the original Midpoint–Extremis research.
+The most interesting question now is whether the **residue-lattice structure predicts where the first successful Goldbach radius appears**, rather than merely where one is allowed. That is a natural connection between the six even families and the original Midpoint–Extremis research.You are actualy HIGHLITING THE PROBLEM) you see you are Lean blind. meaning you have a "

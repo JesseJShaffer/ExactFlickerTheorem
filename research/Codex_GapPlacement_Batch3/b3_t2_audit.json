@@ -1,0 +1,15 @@
+{
+  "audit_seconds": 25.05,
+  "audited_carriers": 7,
+  "audited_empty_clips": 2,
+  "audited_first_incidence_widths": 585,
+  "audited_odd_prime_power_events": 0,
+  "audited_prefix": 500000000,
+  "audited_seams": 792,
+  "audited_whole_shells": 56,
+  "byte_identical": true,
+  "peak_rss_kib": 1236300,
+  "prospective_build_seconds": 42.256,
+  "receipt_sha256": "f8ad29427e4aeab25952da1810dbc5998462bca1d35da384195b235767873169",
+  "soundness_violations": 0
+}

@@ -232,3 +232,4 @@ structure CanonicalNamespaceStructure where
 | `#149` | 9 | `TwinPrimes` | `—` | `SignedPolignacTwinBridge` | `TwinPrimes.SignedPolignacTwinBridge` | `ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge` | `false` |
 | `#150` | 1 | `Topologies` | `—` | `EuclideanFractionSignatures` | `Topologies.EuclideanFractionSignatures` | `ExactFlickerTheorem.Topologies.EuclideanFractionSignatures` | `false` |
 | `#151` | 4 | `FlickerWaveform` | `—` | `EuclideanAnchorBridge` | `FlickerWaveform.EuclideanAnchorBridge` | `ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge` | `false` |
+| `#152` | 10 | `RiemannHypothesis` | `ComplexBridge` | `DirichletMellinAbsorberBridge` | `RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` | **QUAR** |

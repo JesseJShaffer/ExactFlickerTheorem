@@ -1,0 +1,18 @@
+{
+  "alphabet7": 675,
+  "alphabet8": 4231,
+  "full_metadata_addresses": 40344,
+  "independent_factor_checks": 40343,
+  "promoted_coordinate_checks": 40345,
+  "powered_bomb_checks": 3626,
+  "full_targets": 5053,
+  "rung_targets": 1473,
+  "paired_profile_records": 91612,
+  "window_ledgers": 1344,
+  "cross_lane_checks": 41,
+  "same_family_steps": 5005,
+  "max_migrating_odd_slots": 12,
+  "full_zero": 0,
+  "rung_zero": 0,
+  "seconds": 8.096
+}

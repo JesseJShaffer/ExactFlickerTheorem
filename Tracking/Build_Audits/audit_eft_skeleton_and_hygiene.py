@@ -318,6 +318,7 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
         "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
         "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
         "Operations.OvercomingSelbergParity",
         "Mathlib.NumberTheory.LSeries.ZetaZeros",
     ], True),
@@ -496,16 +497,21 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Topologies.SignedModularSignatures",
         "Mathlib.Data.Rat.Defs",
     ], False),
-    # v1.15.1: Stage 4 Euclidean Primorial / K-orial / Squareorial / Cuborial Anchor Bridge (#151)
+    # v1.15.1: Stage 4 Euclidean Primorial / K-orial / Squareorial / Cuborial / LCM Anchor Bridge (#151)
     (4, "FlickerWaveform", "FlickerWaveform.EuclideanAnchorBridge", [
         "Topologies.EuclideanFractionSignatures",
         "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
         "FlickerWaveform.SquariorialCuborial_Anchor_Lighthouse",
         "FlickerWaveform.NumberLine_ObstructionDensity_Bisection",
     ], False),
+    # v1.15.2: Stage 10 Quarantined Dirichlet Hurwitz-Mellin Absorber Bridge (#152, split from #123 so 152/152 < 900L)
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge", [
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+    ], True),
 ]
 
 # Backward-compatibility aliases
+MODULES_152 = MODULES_145
 MODULES_151 = MODULES_145
 MODULES_150 = MODULES_145
 MODULES_149 = MODULES_145
@@ -521,8 +527,7 @@ PINNED_BASELINE_SHA256: Dict[str, str] = {
     "lakefile.toml": "8fdac33e2f7ba14742ecf533df301d083d25705485ad7717b48abb04b0340672",
     "lake-manifest.json": "aaa894096aa8f56d01766f66003ffa6c3c72a8983994f40741faee94be8be7bb",
     "lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
-    "InitialIntendedStructureNotes.txt": "7d1ecb08a307603c625967234ccf22ee9a880ee5fa750bd0079515f77265f35f",
-    "InitialIntendedStructureNotes2.txt": "d6f5b1325b48bf730a10eca194af1a6652620c53796608ec79efbfae198a62b1",
+    "Four-Rail Prime Transition Infographic.png": "ecc7aad3fe5de707578027fabe72e8aeb33a7302e2b9100108366d03f21ddc60",
     "ExactSpecies/PrimeEvenSubfamilies.MD": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
     "Topologies/AbsorbersNeutralElementsAndExclusions.leanholder": "68016e07613aac14396caabe51f7d93bda7749c7122da49d302e5518f4c71064",
     "ExactSpecies/ExactSpecies_canonicalDefinitions.leanholder": "2f83238ac35173f72993d91ea85c74de6648f905337f0bc7306c73eff277b61d",
@@ -674,8 +679,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 151:
-        errors.append(f"Expected 151 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 152:
+        errors.append(f"Expected 152 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
@@ -1110,8 +1115,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     main_backbone_count = sum(1 for s, *_ in MODULES_141 if s <= 8)
 
     report: Dict[str, object] = {
-        "version": "1.15.1",
-        "date": "2026-11-23",
+        "version": "1.15.2",
+        "date": "2026-11-24",
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
         "total_crosswalk_modules": len(MODULES_145),
@@ -1140,8 +1145,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.15.1",
-            "date": "2026-11-23",
+            "version": "1.15.2",
+            "date": "2026-11-24",
             "total_modules": len(MODULES_145),
             "main_backbone_modules": main_backbone_count,
             "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_145 if s == 9),
@@ -1168,8 +1173,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.15.1",
-            "date": "2026-11-23",
+            "version": "1.15.2",
+            "date": "2026-11-24",
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
             "total_modules": len(namespace_entries),
@@ -1187,8 +1192,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.15.1",
-            "date": "2026-11-23",
+            "version": "1.15.2",
+            "date": "2026-11-24",
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
             "total_modules": len(MODULES_145),
@@ -1201,7 +1206,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
                 "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
                 "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (140 discrete / 11 quarantined)",
+                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (140 discrete / 12 quarantined)",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -1217,7 +1222,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 151-module DAG & 4-wall quarantine hygiene (v1.15.1)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 152-module DAG & 4-wall quarantine hygiene (v1.15.2)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -1234,13 +1239,13 @@ def main() -> None:
         rep["errors"].append("Strict Mathlib mode: mathlib_closure_files_checked == 0")
         rep["passed"] = False
     print(
-        f"ExactFlickerTheorem Audit v1.15.1: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.15.2: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}, rh_discrete={rep['rh_discrete_modules']}, "
         f"rh_complex_quarantined={rep['rh_complex_quarantined_modules']}, "
         f"legendre_discrete={rep['legendre_discrete_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "
-        f"specsheets={rep['specsheets_verified_modules']}/151 | "
+        f"specsheets={rep['specsheets_verified_modules']}/152 | "
         f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | "
         f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']})"

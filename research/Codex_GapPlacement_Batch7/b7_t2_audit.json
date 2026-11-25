@@ -1,0 +1,18 @@
+{
+  "audit_seconds": 4.925,
+  "audited_8factorial_target_incidences": 360000,
+  "audited_coset_targets": 14820,
+  "audited_legacy_cells": 8,
+  "audited_ordered_lanes": 39520,
+  "audited_trial_division_flags": 0,
+  "byte_identical": true,
+  "peak_rss_kib": 1510984,
+  "prospective_seconds": 37.499,
+  "prospective_sha256": "d4ea68beb94f68651f6adc7114523acc786a05c02e30e3282037b70a3fd683f2",
+  "rebuild_parts_seconds": {
+    "compilation": 5.242,
+    "legacy": 31.865,
+    "stress": 0.318
+  },
+  "soundness_violations": 0
+}

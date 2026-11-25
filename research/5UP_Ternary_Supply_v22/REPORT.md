@@ -1,0 +1,73 @@
+# 5UP v22 — Ternary supply and collective first-owner capacity
+
+## Status and proof policy
+Continuation of v21. New exact combinatorial implications, finite all-triples comparison and arithmetic source-isolation audit. **Unconditional bitmap success remains open.** No new Lean declarations compiled; no Drive or kernel edits; no additional axioms, sorry, decide/native_decide, or disguised closure hypothesis introduced. The mathematical shifted-target supply result invokes ordinary odd ternary Goldbach; that theorem's dependency is not admitted to the protected Lean path in this work. Finite certificates use native prime generation and explicit distinct triples, not an assumed ternary oracle.
+
+Reviewed mounted snapshots `SemiprimeWitnessReturn.lean`, `BurauAnchoredSemiprimeExclusion.lean`, `ExactFTDMWaveform.lean`, the v21 report/implementation and enriched offset catalog. Reuse existing `witness_size`, `factors_are_donors`, `paired_floor_on_target` only with its fixed-center guards, `burauScreened_lower_prime_and_upper_semiprime` and `burauScreened_sdiff_yields_goldbach` on their actual carriers. Wider additive banks use the full square guard and ordinary PA-PA membership; do not silently transport the narrow return matching ceiling. Reuse `weightedBonferroniMoment`, `weightedBonferroniTrunc_eq_covered_sum`, and physical bisection in `TargetEnvelopeBisection.lean` (the completeness receiver requires pointwise capacity, not vice versa).
+
+## 1. New supply without tight ternary representations
+Let E=2M=a+pq, X=pq>M, p,q distinct odd primes >=5, a odd prime coprime to pq. Let b be an upper bound on the original narrow factor bank, b<2p. All odd primes <=b count as old for this theorem (not just original Q). Form shifted odd targets T_k=X-2kp satisfying 3b<T_k<M. Their count is the exact clipped progression cardinality. Ordinary odd ternary Goldbach supplies T_k=u+v+w with odd primes. All contributors <M; at least one >b. Retain multiplicities in the identity X=2kp+u+v+w, but deduplicate physical addresses. These are representations of shifted descendants, not necessarily three-prime representations of X.
+
+If m distinct shifted targets are represented using r distinct new primes above b, group by the number of new contributor occurrences. Fixing one new prime, the other two old odd primes sum to an even integer between 6 and 2b. The shifted target stride is 2p, so at most floor((2b-6)/(2p))+1 <=2 targets occur per new prime. Fixing two new primes (repetition permitted), the old contributor ranges over [3,b], admitting at most floor((b-3)/(2p))+1=1 target. Three new occurrences give at most binom(r+2,3) multisets. Hence
+
+    m <= 2r + binom(r+1,2) + binom(r+2,3).
+
+Invert this increasing integer polynomial to obtain a guaranteed distinct legal supply. More generally, allow all m' odd targets in (3b,M) with stride 2. Their representations require
+
+    m' <= (b-2)r + floor((b-1)/2) binom(r+1,2) + binom(r+2,3).
+
+The old pair sums occupy at most b-2 even integers. The old odd primes occupy at most floor((b-1)/2) addresses. These bounds are unconditional consequences of the mathematical ternary theorem, not certified Lean imports. For the tested 9! roots the inverse shifted cap gives 9–10 new primes and the all-odd cap gives 19–20. For 10! roots, 15 and 36–38 respectively. These are lower bounds on a selected union of ternary contributors, not an estimate of the actual prime population. Shifted sums are divisible by p, so all three contributors cannot be p-struck (3a nonzero mod p); the guaranteed p-clear contributor is not necessarily new. None of the supply inequalities establishes external-source survival or a tight triple of X. In the narrow geometry b=O(sqrt(M)), with comparable lower bound, these polynomial inverses grow only on the order of M^(1/6) for m proportional to sqrt(M), or M^(1/4) for m' proportional to M. This is not a sufficient comparison with the full composite capacity.
+
+## 2. All eligible tight triples, exact incidence
+For each original primitive rough distinct-factor semiprime X at the first target of a physical cell, let I_X=[L_X,U_X] where L=max(b+1,5,ceil((X-D)/3)), U=min(M_min-1,floor((X+D)/3)), D=min(1080,3p-1), p<q. This fixed numerical cutoff is for the finite comparison only. Let P_X be the known odd-prime bank within I_X. Retain every unordered distinct triple u<v<w from P_X with u+v+w=X. Let R_X count them and d_X(u) count incident triples at u. Pair convolution gives, for u in P_X,
+
+    2 d_X(u) = sum_{v in P_X} [X-u-v in P_X]
+                 - [(X-u)/2 in P_X and X-u even]
+                 - 2 [X-2u in P_X and X!=3u].
+
+The diagonal subtraction removes repeated v=w. The last term removes v=u or w=u from the remaining distinct pair, and excludes X=3u already removed by the diagonal term. Thus sum_u d_X(u)=3R_X. For fixed u, the other two distinct primes form disjoint unordered pairs with sum X-u, so d_X(u)<=floor((|P_X|-1)/2). For all X define degree ceiling D(u)=sum_{X:u in P_X} floor((|P_X|-1)/2). The additive union must have cardinality at least the smallest k with the k largest D(u) summing to >=3 sum_X R_X. This requires only the clipped candidate counts and triple counts, not enumeration of individual triple lists. It remains conditional on producing nontrivial R_X lower bounds. A certified native prime in the window can be used as a donor even if it does not occur in a triple; keep the unrestricted window bank as a control rather than falsely ascribing all improvements to ternary ancestry.
+
+## 3. Uniform inherited source clearance across a cell
+For E_t=E0+420t, 0<=t<J, define B_X to be all odd addresses in I_X reachable by either p or q as a divisibility strike at any lag. Use a=E_t mod s with odd representative modulo 2s, and first physical point L+(a-L mod 2s) <=U; retain quotient and residual. Since U-L<2min(p,q), each source can hit at most one address per lag. Thus |B_X|<=2J. Define s_X=min(|P_X|,|B_X|). A distinct triple with no uniformly inherited-clear vertex must be formed entirely from these at most s_X vertices. Each unordered pair determines at most one third contributor, and each triple uses three distinct pairs. Consequently
+
+    R_X_bad <= floor(s_X(s_X-1)/6)
+    R_X_robust >= max(0,R_X-floor(s_X(s_X-1)/6)).
+
+This is stronger than charging all binom(s_X,3) potential triples. The count of uniformly inherited-clear incidences is at least max(R_X_robust_lower, 3R_X - s_X floor((|P_X|-1)/2)). Full overlap between two sources is absorbed by set union. This is valid across the entire cell, not merely at the original semiprime's target. Bisection reduces the possible strike pool, and the old triples remain usable if their physical addresses remain legal. If the child recomputes a different X or a different inherited source pair, do not transfer its inherited-clear annotation without checking its actual clocks. Physical primes themselves can be retained.
+
+## 4. Deduplicated weighted first-owner obstruction
+For the current cell assign each donor u a weight w(u)=sum_X d_X(u)[u clears p_X and q_X for every lag]. This preserves distinct physical donors while representing multiplicity of ancestry incidences. Let I=sum_u w(u). Any obstruction of a positive-weight donor has its actual least prime owner outside the inherited pair of every incidence counted for that u. The same source can be external to many witnesses; do not assume distinct sources per incidence. Per source s, in each balance window, cap the number of potential affected donors by the exact odd congruence count in [L_X,min(U_X,E_t-s^2)], or the corresponding same-rail stride 12s when coprime. Multiply the cap by the largest allowable incidence degrees, summing over X with s outside inherited pair. This is an arithmetic upper bound on weighted debit; the exact first-owner restriction only strengthens it. No claim this raw cap has a positive uniform margin.
+
+For the finite certificate, generate ascending square-guarded prime rays and assign each donor-lag obstruction exactly once to its first owner. No upper return prime label is read during bank construction or source capacity calculation. Define L_w(t)=sum_s ownerWeight_s(t), S_w=sum_t L_w, T_w=sum_t L_w^2. Obtain S_w,T_w from mask-intersection cardinalities (these are finite exact source constructions, not an all-scale symbolic estimate). The existing v17 centered bound gives maximum weighted debit
+
+    K_w <= min(I, floor((S_w+sqrt((J-1)(J*T_w-S_w^2)))/J)).
+
+A positive I-K_w forces a prime return. More quantitatively at least the smallest k with sum of the k largest donor weights >= I-K_w distinct donors return. The separate upper cap sum_s max_t ownerWeight_s(t) is also evaluated. All 72 records had positive separate weighted reserve. Weighted certificate did not outperform the unweighted full-bank certificate on any record. The latter is stronger for numerical reserve and is retained.
+
+## 5. Proper physical bisection and finite results
+Reconstruct Q at each physical child using z=floor(sqrt(E_max/2))+1 and b=floor((E_min-3)/z); rerun the original primitive semiprime catalog at the new child first target; retain legal parent donor addresses and union the new ones; recalculate complete reflected upper square-guarded obstruction rays. No new locked clock introduced: same stride 420 branches as v21 at these scales. No extension of sample scale. 24 root cells (all six families in both subframes at 9! and 10!), 48 physical children; 72 distinct root lags and 144 lag incidences across refinement levels. All minima reported separately across the selected records; the binding records need not coincide across methods.
+
+| Anchor | v21 root | v22 root | v22 child | v22 root actual minimum | unrestricted window root | unrestricted window child |
+|---|---:|---:|---:|---:|---:|---:|
+| 9! |45|361|361|361|361|361|
+| 10! |244|2167|2254|2254|2185|2266|
+
+At binding 10! root E0=4,082,546, J=4, narrow Q=189, original events=864, tight triples=47,119, additive bank=26,427 (v21=2,505); degree supply floor=1,339; robust degree supply floor=366; exact uniform inherited-clear support=26,336, weighted incidences=140,699; weighted survival floor=15,171 gives 789 distinct additive returns; ordinary combined floor=2,167, actual=2,355. Unrestricted window bank=27,542 additional primes, floor=2,185. At binding 9! root E0=408,244, additive bank=3,412, 9,670 tight triples and floor=361. All 24 root certificates exceed their v21 root values. Much of the numerical gain is simply retaining more legal addresses, not a new uniform obstruction ceiling. The unrestricted geometric control performs as well or better at the scale minima.
+
+Receipts: 45,290 event-cell records; 2,644,834 distinct-triple event-cell incidences (not globally distinct triples); 83,969 independent local pair-degree formula checks. The arithmetic raw reachable-set bound certifies at least 2,639,329 uniformly inherited-clear triples, and at least 6,646,708 uniformly inherited-clear incidences; exact observed values 2,644,834 and 7,908,763. Every one of 45,290 events has a positive robust-triple lower bound in the finite test. The native generator agrees with an independent ordinary sieve on all primes through 4,991,006 (347,939 primes); source mask truth checked after prospective selection, no violations. The source raster loops over short finite lag cells; it is not an all-scale analytic moment producer.
+
+## 6. Exact and offset PseudoPrime metadata
+The event ledger retains original p,q,X,Y and physical quotient/residual; X=RS^2C^3=DT^2, R=D=X, S=C=T=1, PS_PB ranks 2/2. `clock_catalog.csv` joins 11,826 distinct (N,X) event keys to the earlier independently audited v21 metadata. It preserves Y support, primary and pseudo RSC, ranks, LPF/GPF, factorial quotient/residual, distinct graded/full squareorial and graded cubeorial offsets and source-depth return periods. This is a reuse and key/identity check, not an independent new re-decoding of Y. All new contributors are known P-A events, with R=D=u, other components one, ranks 1/1, placement from quotient/remainder; physical identities are reconstructible by `supply.py`. Full earlier composite RSC and pseudo-species metadata are not individually exported for each reflected failure; source-owner projections are retained. Powered clocks are nested, not separate independent kills.
+
+## 7. Proposed kernel connections and unresolved gate
+Extend existing homes, not a new closure spine:
+- `SemiprimeWitnessReturn.lean`: shifted ternary supply inverse cap (conditional on admitted ternary producer), local distinct triple incidence formula and uniform inherited-clear pair-packing cap.
+- `SemiprimeWitnessPacking.lean`: degree-majorization donor cardinality and robust incidence transfer.
+- `TargetEnvelopeBisection.lean`: retained-address union, reconstructed child products/clock guards; reuse existing soundness/completeness distinction.
+- Existing owner/weighted moment homes: weighted first-owner allocation, top-degree survival inverse, exact centered receiver.
+- `ExactFTDMWaveform`/`PseudoFTDMWaveform`: retain native decoders; no duplicate prime source detector.
+
+The remaining substantive objective is a **uniform strict producer**, not another rephrasing of nonemptiness. Need either (i) a lower bound on local distinct triple counts or another legal additive supply strong enough for the prescribed physical carrier, and (ii) a coupled upper bound on the outside first-owner load in the same windows. Ordinary ternary existence gives the shifted-target supply theorem but neither tightness nor sufficient quantitative reserve. The exact implication is I > K_w, with I from robust ancestry incidences and K_w from genuine first-owner capacities. The supplied finite K_w does not prove that inequality for all factorial rungs/cells. No external ternary axiom/import used for finite proof certificates. No unconditional closure claim.
+
+## Reproduce
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python supply.py --N 9 10 --depth 1` (numpy, one process; existing native reference). `python robust_audit.py --v21-enriched /path/to/v21/events_enriched.csv` reconstructs the raw reachable bounds and joins the v21 clock catalog. The v21 cell inputs and native generator/ancestry helper are bundled. Clock catalog is included, so reading the results does not require v21. The v21 enriched input is needed only to reproduce the metadata join; v21 package contains it. No network or external primality service required. `receipt.json` records finite test counts. `owner_capacity.csv` includes first-owner totals and maxima over the full geometric bank; weighted columns count only current uniformly inherited-clear incidences.
