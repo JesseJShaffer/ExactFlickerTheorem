@@ -20,7 +20,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 | **`E_R10`** | `10` | `5` ($M_0 - 1$) | `(R5, R5)`, `(R11, R11)` *(pure homo-rail)* | `0, 6` | $k$ ($k \ge 2$; $1$ at $E=22$) | Homo-rail, **0 squares** |
 
 ### Four Structural Referee Guards Enforced Across Stage 8
-1. **No `×5 (mod 12)` Primality/Square Elimination Fallacy:** Multiplication by $5 \pmod{12}$ is an additive bijection, not a multiplicative automorphism ($5 \cdot 5 \equiv 1 \pmod{12}$); `R1` absorbs 100% of squares and homo-rail semiprimes while `R5, R7, R11` are square-free (`#030`, `#104`).
+1. **No `×5 (mod 12)` Primality/Square Elimination Fallacy:** Multiplication by $5 \pmod{12}$ is an additive bijection, not a multiplicative automorphism ($5 \cdot 5 \equiv 1 \pmod{12}$); `R1` absorbs 100% of squares and homo-rail semiprimes while `R5, R7, R11` contain no perfect squares (square-immune / zero `.PS_SQ`; mixed composites like `245 = 5 * 7^2` still lie on `R5`) (`#030`, `#104`).
 2. **One-Way Twin-Anchor Bridge Only (Referee Trap 1):** While $(p_-, p_+) \in E_6 \implies (p_- + 2, p_+) \in E_8$ and $E_0 \implies E_2$ whenever $p_- + 2$ is prime (`#105`), requiring a twin-bridged pair mandates a harder $\Theta(E / (\ln E)^3)$ 3-tuple; Stage 8 registers twin-anchor shifts strictly as **one-way sufficiency lemmas** and proves survival via MUR de-obstruction (`#096`, `#112`, `#113`).
 3. **Subtraction-Free 5-Term Parent-Prime-Corrected MUR Conservation (Referee Traps 3 & 4):** Unconditional striker division sums $I_{\mathrm{div}}(E)$ strike parent primes $7 \le q \le \lfloor\sqrt{E}\rfloor$ once (`P_self`), and linear intra-endpoint overlap $R_{\mathrm{intra}} = \sum_{\mathrm{comp}}(d(z) - 1)$ is kept distinct from nonlinear Catalan tree weights $C_{\Omega(z)-1}$, locking `G_ge7 + I_div = A_ge7 + P_self + R_intra + R_bilateral` (`#096`, `#112`, `#113`).
 4. **Empirical Crossover Guard (`(2^{20}, 2^{21}]` `E_R4` Minima & Non-Squarefree Striker Boost):** Because scale-normalized octave minima cross from `E_R8`/`E_R2` into `E_R4` at $E = 2{,}090{,}584 = 2^3 \cdot 261{,}323$, **zero declarations assume an empirical `E_8 < E_4` ordering**; all four non-Threeven lanes share a uniform odd-coprime proof obligation (`#106`, `#113`), while non-squarefree odd cores ($S > 1 \lor C > 1$) unconditionally activate an in-phase striker $q \le \lfloor\sqrt{E}\rfloor$ (`#104`).
@@ -28,7 +28,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#098` — `Goldbach.limits.EvenToMidpointRelationships`
-- **Stub:** [EvenToMidpointRelationships.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/EvenToMidpointRelationships.leanholder)
+- **Live Module:** [EvenToMidpointRelationships.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/EvenToMidpointRelationships.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room bijection between even targets $E = 2M \ge 4$ (`E = 4 ↔ M = 2`, `E ≥ 6 ↔ M ≥ 3`), `SixRail_EvenSpecies`, and midpoint parity (`M % 2 = 0 → r` odd; `M % 2 = 1 → r` even).
 - **Exact Module Header:**
@@ -58,6 +58,16 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 
   def midpointSaturationDeficit (Q_curr : ℕ) (C_curr : Finset ℕ) : ℕ :=
     (Q_curr - 2) - C_curr.card
+
+  /-- **Certified Midpoint Wave-Activation Witness (`v1.7.0` `#098 → #113` Carrier Handoff):** -/
+  structure MidpointWaveActivationWitness (M : ℕ) where
+    q_next : ℕ
+    prevOddPrimes : Finset ℕ
+    hq_prime : q_next ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier
+    hq_ge3 : 3 ≤ q_next
+    h_prev_primes : ∀ p ∈ prevOddPrimes,
+      p ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧ 3 ≤ p ∧ p < q_next
+    h_mem_wave : M ∈ midpointGenerationWave q_next prevOddPrimes
   ```
 - **Exported Theorems:**
   ```lean
@@ -67,6 +77,24 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       (M - r) % 2 = 1 ↔ (M + r) % 2 = 1 ∧ r % 2 ≠ M % 2
   theorem midpoint_prime_immediate_goldbach {M : ℕ} (hp : Nat.Prime M) :
       Nat.Prime M ∧ M + M = 2 * M
+  theorem mem_midpointGenerationWave_iff_pair_sum
+      {Q_next M : ℕ} (prevOddPrimes : Finset ℕ)
+      (hQ_odd : Q_next % 2 = 1)
+      (h_prev_odd : ∀ p ∈ prevOddPrimes, p % 2 = 1) :
+      M ∈ midpointGenerationWave Q_next prevOddPrimes ↔
+        ∃ p ∈ insert Q_next prevOddPrimes, p + Q_next = 2 * M
+  theorem midpointWaveActivation_recovers_prime_pair
+      {M : ℕ} (W : MidpointWaveActivationWitness M) :
+      ∃ p ∈ insert W.q_next W.prevOddPrimes,
+        p ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+        W.q_next ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+        3 ≤ p ∧ p ≤ M ∧ M ≤ W.q_next ∧ p + W.q_next = 2 * M
+  theorem midpointWaveActivation_of_nextPrimeAboveCutoff
+      {Q_prev q_next M : ℕ} (hQ : 2 ≤ Q_prev)
+      (hq_next : PrimePulseGenerator.FactorialPrimorialGeneratorSource.IsNextPrimeAboveCutoff Q_prev q_next)
+      (h_mem : M ∈ midpointGenerationWave q_next ((Finset.Icc 3 Q_prev).filter Nat.Prime)) :
+      ∃ W : MidpointWaveActivationWitness M,
+        W.q_next = q_next ∧ W.prevOddPrimes = (Finset.Icc 3 Q_prev).filter Nat.Prime
   /-- **`P_n+1` Part II Version 12 (New-Prime Midpoint Coverage & Deficit Recurrence `D_{j+1} - D_j = (Q_{j+1} - Q_j) - (j + 1) + O_{j+1}`):** -/
   theorem newPrime_midpoint_activation_and_deficit_transition
       {Q_j Q_next : ℕ} (prevOddPrimes C_j : Finset ℕ)
@@ -109,7 +137,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#099` — `Goldbach.limits.EvenToPrimeComplementRelationships`
-- **Stub:** [EvenToPrimeComplementRelationships.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/EvenToPrimeComplementRelationships.leanholder)
+- **Live Module:** [EvenToPrimeComplementRelationships.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/EvenToPrimeComplementRelationships.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room synthesis of $E - p_1$ complement divisibility, mod-12 admissible prime-rail pairs from `SixRail_EvenSpecies`, and `BilateralShieldCoalescence`.
 - **Exact Module Header:**
@@ -155,7 +183,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#100` — `Goldbach.limits.MidpointToPrimeComplementRelationships`
-- **Stub:** [MidpointToPrimeComplementRelationships.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/MidpointToPrimeComplementRelationships.leanholder)
+- **Live Module:** [MidpointToPrimeComplementRelationships.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/MidpointToPrimeComplementRelationships.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean) & `Step254a` (**Sub-Half $2r < M$ Automatic Coprimality**: when $2r < M$ and $M - r$ is prime, $M - r > M / 2 > r$, so $M - r \nmid M$ and $\mathrm{Coprime}\; M\; r$ holds with `0` `Nat.gcd` calls; Tier 1 `0` `omega`!).
 - **Exact Module Header:**
@@ -208,7 +236,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#101` — `Goldbach.limits.PrimeToPrimeComplementRelationships`
-- **Stub:** [PrimeToPrimeComplementRelationships.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/PrimeToPrimeComplementRelationships.leanholder)
+- **Live Module:** [PrimeToPrimeComplementRelationships.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/PrimeToPrimeComplementRelationships.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Bilateral target prime–prime pair `(p₁, p₂)` symmetry (`p₁ = M - r`, `p₂ = M + r`, strictly reserving `p₁, p₂` for prime–prime targets per `GUARD-24`) + `QuotientWaveShearCRT` (`q_shear = M + r` criterion).
 - **Exact Module Header:**
@@ -252,7 +280,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#102` — `Goldbach.limits.PureNDyadicPrimeSupply`
-- **Stub:** [PureNDyadicPrimeSupply.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/PureNDyadicPrimeSupply.leanholder)
+- **Live Module:** [PureNDyadicPrimeSupply.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/PureNDyadicPrimeSupply.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step255a_KummerValuationErdosTwoThirdsAndPrimeFreeDyadicFloor_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step255a_KummerValuationErdosTwoThirdsAndPrimeFreeDyadicFloor_v1.lean) & `Step254a` (**Tier 1, `0` `omega` across all `859` lines!** Formalizes Legendre–Kummer $q^{v_q(\binom{2n}{n})} \le 2n$, Erdős $(2n/3, n]$ prime exclusion, odd-binomial primorial cap $\prod_{p \le m} p \le 4^m$, and the **100% prime-free `erdosDyadicPrimeFloor`**).
 - **Exact Module Header:**
@@ -304,7 +332,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#103` — `Goldbach.limits.FibonacciAndEulerRelationships`
-- **Stub:** [FibonacciAndEulerRelationships.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/FibonacciAndEulerRelationships.leanholder)
+- **Live Module:** [FibonacciAndEulerRelationships.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/limits/FibonacciAndEulerRelationships.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)` — **Strictly `ℕ` / `ℤ` / `ℚ` (`0` `ℝ`/`ℂ`).**
 - **Allowed Source Provenance:** Reflected Catalan–Fibonacci sign law (`Step231.catalanWeight_reflected_mul`) + Euler totient ratio `∏ (q - 2) / q` over `ℚ`.
 - **Exact Module Header:**
@@ -342,7 +370,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#104` — `Goldbach.GoldbachEvenSpecies`
-- **Stub:** [GoldbachEvenSpecies.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/GoldbachEvenSpecies.leanholder)
+- **Live Module:** [GoldbachEvenSpecies.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/GoldbachEvenSpecies.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** $13 \times 13$ Mirrored Odd-Candidate ExactSpecies Matrix across `(M - r, M + r)` (`IdeasConvoContinued.pdf` + `Step165`/`Step185`).
 - **Exact Module Header:**
@@ -379,6 +407,15 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
   theorem mirroredSpecies_PA_PA_pos_imp_goldbachPrimePair {M : ℕ} (hM : 4 ≤ M)
       (h_pos : 1 ≤ mirroredSpeciesCellCount M .P_A .P_A) :
       Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M))
+  /-- **`v1.5.5` Carrier Continuity: `mirroredSpeciesCellCount` Equals `BilateralFTDMPairCarrier` Cell Cardinality:** -/
+  theorem mirroredSpeciesCellCount_eq_bilateralFTDM_card
+      {A W M : ℕ} (hW : 0 < W) (hM : 4 ≤ M)
+      (sp_lo sp_hi : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14) :
+      let R_odd := (Finset.Icc 1 (M - 3)).filter (fun r => (M - r) % 2 = 1)
+      let C := Operations.OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_odd
+      mirroredSpeciesCellCount M sp_lo sp_hi =
+        (R_odd.filter (fun r =>
+          (C.loSample r).species14 = sp_lo ∧ (C.hiSample r).species14 = sp_hi)).card
   /-- **`Primes Minus One Modulo` pp. 39–40, 44: Non-Squarefree Odd-Core Striker Boost & Coalescence (`S > 1 ∨ C > 1`):**
       Every even `E ≥ 18` whose odd core `U = evenOddCore E` is non-squarefree (`Core_PurePower` or `Core_Mixed`) satisfies
       `2 * q^2 ≤ E` for an odd prime `q ∈ UnifiedPrimeCarrier`, forcing `q ≤ isqrtExec E`, `q ∣ (E / 2)`, and bilateral ray coalescence
@@ -417,7 +454,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#105` — `Goldbach.ValidGoldbachEvenRules`
-- **Stub:** [ValidGoldbachEvenRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/ValidGoldbachEvenRules.leanholder)
+- **Live Module:** [ValidGoldbachEvenRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/ValidGoldbachEvenRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Immediate valid Goldbach dispatches: $E = 4 = 2 + 2$, $M$ prime ($2M = M + M$), $2M - 3$ prime ($2M = 3 + (2M - 3)$), and near-midpoint $H_3(M)$ witness dispatch.
 - **Exact Module Header:**
@@ -441,7 +478,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair 6)
   theorem goldbach_or_residualMidpoint {M : ℕ} (hM : 3 ≤ M) :
       Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M)) ∨
-      LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.ResidualMidpoint M
+      (4 ≤ M ∧ ¬ Nat.Prime M ∧ ¬ Nat.Prime (2 * M - 3))
   /-- **`Primes Minus One Modulo` pp. 41, 44–45: Exact `P_Lower` (`{2, 3, 5}`) Prefix Closure of `4 ≤ E ≤ 26`:**
       Every even `4 ≤ E ≤ 26` admits a certified Goldbach pair `p₁ + p₂ = E` with `primeSubfamilyOf p₁ = some .P_Lower`, handing off cleanly at `E ≥ 28`! -/
   theorem lower_prime_prefix_closes_four_through_twentysix {E : ℕ}
@@ -464,7 +501,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#106` — `Goldbach.CountercaseGoldbachRules`
-- **Stub:** [CountercaseGoldbachRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/CountercaseGoldbachRules.leanholder)
+- **Live Module:** [CountercaseGoldbachRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/CountercaseGoldbachRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Complete adversary constraints under ` ¬ Nonempty (GoldbachPrimePair (2 * M))`: forces `AntiShieldCountercase M`, `6 ≤ M`, and 100% upper-composite obstruction on `subHalfLowerPrimeRadii M` + **`Step253c` Addition-Only Five-Population Peano Predecessor Turnover & Wheel vs. `W_s`-Rough Split** ([ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 65–66, 75).
 - **Exact Module Header:**
@@ -495,6 +532,21 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
     blkWheel     : Finset ℕ  -- p ∈ I_m ∩ I_N: 2m - p prime, 2N - p composite, ¬ Coprime (2N - p) W_s
     entrantWin   : Finset ℕ  -- p ∈ I_N \ I_m with Nat.Prime (2N - p) (= ∅ when N = m + 1 and ¬ Nat.Prime N)
     exitWin      : Finset ℕ  -- p ∈ I_m \ I_N with Nat.Prime (2m - p) (= ∅ when m < N)
+
+  noncomputable def buildPeanoFivePopulationLedger (W_s m N : ℕ) :
+      PeanoFivePopulationLedger W_s m N :=
+    let I_m := (Finset.Icc 3 m).filter Nat.Prime
+    let I_N := (Finset.Icc 3 N).filter Nat.Prime
+    let I_both := I_m ∩ I_N
+    { winPrev := I_m.filter (fun p => Nat.Prime (2 * m - p))
+      winCurr := I_N.filter (fun p => Nat.Prime (2 * N - p))
+      retainedTwin := I_both.filter (fun p => Nat.Prime (2 * m - p) ∧ Nat.Prime (2 * N - p))
+      relRough := I_both.filter (fun p => ¬ Nat.Prime (2 * m - p) ∧ Nat.Prime (2 * N - p) ∧ Nat.Coprime (2 * N - p) W_s)
+      relWheel := I_both.filter (fun p => ¬ Nat.Prime (2 * m - p) ∧ Nat.Prime (2 * N - p) ∧ ¬ Nat.Coprime (2 * N - p) W_s)
+      blkRough := I_both.filter (fun p => Nat.Prime (2 * m - p) ∧ ¬ Nat.Prime (2 * N - p) ∧ Nat.Coprime (2 * N - p) W_s)
+      blkWheel := I_both.filter (fun p => Nat.Prime (2 * m - p) ∧ ¬ Nat.Prime (2 * N - p) ∧ ¬ Nat.Coprime (2 * N - p) W_s)
+      entrantWin := (I_N \ I_m).filter (fun p => Nat.Prime (2 * N - p))
+      exitWin := (I_m \ I_N).filter (fun p => Nat.Prime (2 * m - p)) }
   ```
 - **Exported Theorems:**
   ```lean
@@ -504,6 +556,29 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.AntiShieldCountercase M ∧
       (∀ r ∈ limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M,
         LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r))
+  theorem buildPeanoFivePopulationLedger_membership_and_disjoint_unions
+      (W_s m N : ℕ) :
+      let L := buildPeanoFivePopulationLedger W_s m N
+      let I_m := (Finset.Icc 3 m).filter Nat.Prime
+      let I_N := (Finset.Icc 3 N).filter Nat.Prime
+      (∀ p, p ∈ L.retainedTwin ↔ p ∈ I_m ∩ I_N ∧ Nat.Prime (2 * m - p) ∧ Nat.Prime (2 * N - p)) ∧
+      (∀ p, p ∈ L.relRough ↔ p ∈ I_m ∩ I_N ∧ ¬ Nat.Prime (2 * m - p) ∧ Nat.Prime (2 * N - p) ∧ Nat.Coprime (2 * N - p) W_s) ∧
+      (∀ p, p ∈ L.relWheel ↔ p ∈ I_m ∩ I_N ∧ ¬ Nat.Prime (2 * m - p) ∧ Nat.Prime (2 * N - p) ∧ ¬ Nat.Coprime (2 * N - p) W_s) ∧
+      (∀ p, p ∈ L.blkRough ↔ p ∈ I_m ∩ I_N ∧ Nat.Prime (2 * m - p) ∧ ¬ Nat.Prime (2 * N - p) ∧ Nat.Coprime (2 * N - p) W_s) ∧
+      (∀ p, p ∈ L.blkWheel ↔ p ∈ I_m ∩ I_N ∧ Nat.Prime (2 * m - p) ∧ ¬ Nat.Prime (2 * N - p) ∧ ¬ Nat.Coprime (2 * N - p) W_s) ∧
+      (∀ p, p ∈ L.entrantWin ↔ p ∈ I_N \ I_m ∧ Nat.Prime (2 * N - p)) ∧
+      (∀ p, p ∈ L.exitWin ↔ p ∈ I_m \ I_N ∧ Nat.Prime (2 * m - p)) ∧
+      (Disjoint L.retainedTwin L.relRough ∧
+        Disjoint (L.retainedTwin ∪ L.relRough) L.relWheel ∧
+        Disjoint (L.retainedTwin ∪ L.relRough ∪ L.relWheel) L.entrantWin ∧
+        L.winCurr = L.retainedTwin ∪ L.relRough ∪ L.relWheel ∪ L.entrantWin) ∧
+      (Disjoint L.retainedTwin L.blkRough ∧
+        Disjoint (L.retainedTwin ∪ L.blkRough) L.blkWheel ∧
+        Disjoint (L.retainedTwin ∪ L.blkRough ∪ L.blkWheel) L.exitWin ∧
+        L.winPrev = L.retainedTwin ∪ L.blkRough ∪ L.blkWheel ∪ L.exitWin) ∧
+      (N = m + 1 → ∀ p ∈ L.blkRough ∪ L.blkWheel ∪ L.relRough ∪ L.relWheel,
+        2 * (m + 1) - p = (2 * m - p) + 2 ∧
+        Nat.Coprime (2 * m - p) (2 * (m + 1) - p))
   /-- **`Step253c` Exact `ℕ` Five-Population Peano Conservation (`ResearchConvoBisections.pdf` p. 75):**
       For any `W_s ≥ 2` and `3 ≤ m ≤ N`, constructs `L : PeanoFivePopulationLedger W_s m N` proving:
       1. `L.winCurr.card = L.retainedTwin.card + L.relRough.card + L.relWheel.card + L.entrantWin.card`,
@@ -570,7 +645,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#107` — `Goldbach.SemiprimeWitness`
-- **Stub:** [SemiprimeWitness.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/SemiprimeWitness.leanholder)
+- **Live Module:** [SemiprimeWitness.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/SemiprimeWitness.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **Role-A Auxiliary Composite Accounting (`GUARD-24`)** — Strictly decomposes upper composite obstructions $M + r = d \cdot u$ (`d = minFac(M + r)`, `u` cofactor) on the sub-cubic / semiprime floor (`k = 2` vs. `SQ_A`) + **Clean-Room Role-A Semiprime + Higher-Omega Pigeonhole Binary Goldbach Threshold** (`GUARD-17` / `GUARD-24`: `0` Chen target weakening!).
 - **Exact Module Header:**
@@ -605,6 +680,17 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       (hc : LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r)) :
       ∃ W : UpperCompositeFactorWitness M r,
         W.d = (M + r).minFac ∧ ¬ (W.d ∣ 2 * M)
+  /-- **`v1.5.5` Carrier Continuity: Role-A `UpperCompositeFactorWitness` Directly from `(C.hiSample r)` (`d = lpfDivisor`, `u = lpfCofactor`):** -/
+  theorem upperCompositeFactorWitness_of_ftdm_hiSample
+      {A W M r : ℕ} (hW : 0 < W)
+      (hr : r ∈ limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M) :
+      let C := Operations.OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW
+        (limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M)
+      (C.hiSample r).species14 ≠ .P_A →
+        ∃ W_wit : UpperCompositeFactorWitness M r,
+          W_wit.d = (C.hiSample r).lpfDivisor ∧
+          W_wit.u = (C.hiSample r).lpfCofactor ∧
+          ¬ (W_wit.d ∣ 2 * M)
   /-- **Role-A Semiprime + Higher-Omega Pigeonhole Binary Goldbach Threshold (`GUARD-17`, `GUARD-24`):**
       On any validated lower-prime radius set `R_low ⊆ [1, M - 1]` (`∀ r ∈ R_low, Nat.Prime (M - r)`),
       partitioning `M + r` into prime mirrors (`Ω = 1`), Role-A semiprimes (`Ω = 2`, `.SQ_A` + `PureP(2)`), and higher-`Ω` tail (`Ω ≥ 3`)
@@ -622,7 +708,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#108` — `Goldbach.SemiprimeWitnessLock`
-- **Stub:** [SemiprimeWitnessLock.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/SemiprimeWitnessLock.leanholder)
+- **Live Module:** [SemiprimeWitnessLock.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/SemiprimeWitnessLock.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Welds `SemiprimeWitness` to `Operations.OvercomingSelbergParity` (`OSP-02`–`OSP-06`), locking the Role-A semiprime/higher-$\Omega$ obstruction budget strictly inside `ParityBypassCertificate`.
 - **Exact Module Header:**
@@ -640,6 +726,16 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
   ```
 - **Exported Theorems:**
   ```lean
+  theorem parityBypass_on_subHalf_subset_yields_goldbachPrimePair
+      {M : ℕ} {S_sel : Finset ℕ}
+      (hS_sub : S_sel ⊆ limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M)
+      (P : Operations.OvercomingSelbergParity.ParityBypassCertificate)
+      (h_supply : P.A_supply = S_sel.card)
+      (h_credit : P.C_credit = 0)
+      (h_actual : P.O_actual =
+        (S_sel.filter
+          (fun r => LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r))).card) :
+      Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M))
   theorem parityBypass_on_subHalf_yields_goldbachPrimePair
       {M : ℕ} (hM : 6 ≤ M)
       (P : Operations.OvercomingSelbergParity.ParityBypassCertificate)
@@ -654,7 +750,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#109` — `Goldbach.SecantParabola`
-- **Stub:** [SecantParabola.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/SecantParabola.leanholder)
+- **Live Module:** [SecantParabola.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/SecantParabola.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Secant-parabola hyperbola intersection $(M - r)(M + r) = M^2 - r^2$ (`GUARD-33` linear `sumFromTo` differences).
 - **Exact Module Header:**
@@ -687,7 +783,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#110` — `Goldbach.CayleyTrianglesPyelotomy`
-- **Stub:** [CayleyTrianglesPyelotomy.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/CayleyTrianglesPyelotomy.leanholder)
+- **Live Module:** [CayleyTrianglesPyelotomy.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/CayleyTrianglesPyelotomy.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Cross-sector Cayley multiplication / pyelotomy wedge slicing `(d, u)` divisor cones across `(M - r, M + r)` (`Step130` / `ModularComplementRules`, `0` `omega`).
 - **Exact Module Header:**
@@ -732,9 +828,9 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 ---
 
 ## `#111` — `Goldbach.OtherLocalLawsAndLimits`
-- **Stub:** [OtherLocalLawsAndLimits.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/OtherLocalLawsAndLimits.leanholder)
+- **Live Module:** [OtherLocalLawsAndLimits.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/OtherLocalLawsAndLimits.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** [Step256a_VerifiedSqrtPrimeEvaluatorAndPrefix5550Closure_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step256a_VerifiedSqrtPrimeEvaluatorAndPrefix5550Closure_v1.lean) & [Step256b_ConstructivePrefixClosure30030_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step256b_ConstructivePrefixClosure30030_v1.lean) (**Tier 1, `0` `omega` and `0` `decide`!** Uses `isqrtExec` + constructive base-prefix prime witness lookup for finite threshold midpoints `3 ≤ M ≤ M_base`).
+- **Allowed Source Provenance:** [Step256a_VerifiedSqrtPrimeEvaluatorAndPrefix5550Closure_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step256a_VerifiedSqrtPrimeEvaluatorAndPrefix5550Closure_v1.lean) & [Step256b_ConstructivePrefixClosure30030_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step256b_ConstructivePrefixClosure30030_v1.lean) (**Tier 1, `0` `omega` and `0` `decide`!** Uses `isqrtExec` + constructive base-prefix prime witness lookup for finite threshold midpoints `3 ≤ M ≤ 30030`, plus explicit separation of `M_max` vs. `Q_max` via `PrefixWaveHorizonSpec`).
 - **Exact Module Header:**
   ```lean
   module
@@ -763,21 +859,45 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       (cond (Nat.beq n 2 || Nat.beq n 3) true
         (cond (Nat.beq (n % 2) 0 || Nat.beq (n % 3) 0) false
           (noDivisor6kLoop n 5 (Topologies.Domains.NaturalNumbers.isqrtExec n / 6 + 2))))
+
+  /-- **Explicit Separation of Verified Midpoint Horizon `M_max` vs. Generating-Prime Ceiling `Q_max` (`v1.7.0` Repair 4):** -/
+  structure PrefixWaveHorizonSpec where
+    M_max : ℕ
+    Q_max : ℕ
+    h_le : M_max ≤ Q_max
+    h_upper_cap : Q_max ≤ 2 * M_max - 3
+    h_wave_covers : ∀ M : ℕ, 3 ≤ M → M ≤ M_max →
+      ∃ q ∈ (Finset.Icc 3 Q_max).filter Nat.Prime,
+        M ∈ limits.EvenToMidpointRelationships.midpointGenerationWave q
+          ((Finset.Icc 3 (q - 1)).filter Nat.Prime)
+
+  /-- Pure `Bool` `6k ± 1` Goldbach witness scanner up to `d ≤ M` (`0` `decide`). -/
+  def hasGoldbach6kLoop (M d : ℕ) : ℕ → Bool
+
+  def hasGoldbachMidpointExec (M : ℕ) : Bool
+
+  /-- Balanced binary-tree range verifier over `[lo, hi]` (`O(log(hi - lo))` stack depth, `0` `decide`). -/
+  def checkGoldbachRangeTree : ℕ → ℕ → ℕ → Bool
   ```
 - **Exported Theorems:**
   ```lean
   theorem isPrimeSqrtExec_eq_true_iff_prime (n : ℕ) :
       isPrimeSqrtExec n = true ↔ n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier
+  /-- **Concrete `M = 30,026` Horizon Regression (`v1.7.0` Repair 4):**
+      Certifies `60,052 = 29,759 + 30,293` while proving no prime `q ∈ [30026, 30030]` has prime mirror `2 * 30026 - q`. -/
+  theorem regression_midpoint_30026_requires_prime_above_30030 :
+      (isPrimeSqrtExec 29759 = true ∧ isPrimeSqrtExec 30293 = true ∧ 29759 + 30293 = 2 * 30026) ∧
+      Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * 30026)) ∧
+      ∀ q ∈ Finset.Icc 30026 30030, ¬ (Nat.Prime q ∧ Nat.Prime (2 * 30026 - q))
   theorem constructive_small_prefix_goldbach_closure {M : ℕ}
       (hM_lo : 3 ≤ M) (hM_hi : M ≤ 30030) :
       Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M))
   ```
-  *(Note: if `30,030` exceeds the `< 900`-line file cap in a single file, cap `OtherLocalLawsAndLimits` cleanly at the exact analytic/combinatorial crossover `M_0` required by `FubiniCellTranspose6dPlacement`, e.g. `M ≤ 5550` as in `Step256a`, keeping `< 900` lines and `0` `decide`.)*
 
 ---
 
 ## `#112` — `Goldbach.FubiniCellTranspose6dPlacement`
-- **Stub:** [FubiniCellTranspose6dPlacement.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/FubiniCellTranspose6dPlacement.leanholder)
+- **Live Module:** [FubiniCellTranspose6dPlacement.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/FubiniCellTranspose6dPlacement.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean) (**Tier 1, `0` `omega` across all `1,147` lines!** Pre-clipped `commonTargetCell S a q_up k`, `odd_wheel_commonTarget_cell_owner_fubini_bijection`, and 6D residual cell placement).
 - **Exact Module Header:**
@@ -839,16 +959,43 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       S_sel.card =
         (∑ k ∈ K_sel, (commonTargetPrimeSlice M S a q_up k).card) +
         (∑ d ∈ D_tr, (commonTargetGlobalOwnerFiber M S_sel d).card)
+  /-- **`v1.7.0` Repair 3b: Pre-Clipped Fubini Margin Directly Produces Subset `ParityBypassCertificate` & `GoldbachPrimePair`:** -/
+  theorem goldbachPrimePair_of_preclipped_fubini_margin
+      {M q_up a b_hi : ℕ} (S K_sel D_tr : Finset ℕ)
+      (hq3 : 3 ≤ q_up)
+      (hS_odd_rough : ∀ r ∈ S, a ≤ r ∧ r ≤ b_hi ∧ (M + r) % 2 = 1 ∧
+        (¬ Nat.Prime (M + r) → 2 ≤ M + r ∧ q_up ≤ (M + r).minFac ∧ (M + r).minFac ∈ D_tr))
+      (h_sub : K_sel.biUnion (commonTargetCell S a q_up) ⊆
+        limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M)
+      (h_margin :
+        (∑ d ∈ D_tr, (commonTargetGlobalOwnerFiber M
+          (K_sel.biUnion (commonTargetCell S a q_up)) d).card) <
+        (K_sel.biUnion (commonTargetCell S a q_up)).card) :
+      let S_sel := K_sel.biUnion (commonTargetCell S a q_up)
+      (∃ P : Operations.OvercomingSelbergParity.ParityBypassCertificate,
+        P.A_supply = S_sel.card ∧
+        P.C_credit = 0 ∧
+        P.O_actual = (S_sel.filter
+          (fun r => LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r))).card) ∧
+      Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M))
   /-- **Exact Weld of `murAdmissibleRadiiGe7` to `closedFormChordCountGe7` Across All 6 Mod-12 Lanes (`Primes Minus One Modulo` p. 44):** -/
   theorem murAdmissibleRadiiGe7_card_eq_closedFormChordCountGe7 {M : ℕ} (hM : 7 ≤ M) :
       (Operations.MUR.MURsummation.murAdmissibleRadiiGe7 M).card =
         ExactSpecies.SixRail_EvenSpecies.closedFormChordCountGe7 (2 * M)
+  /-- **`v1.5.5` Carrier Continuity: Pre-Clipped Cell Owner Image Equals Modulated `(C.hiSample r).lpfDivisor` Image:** -/
+  theorem commonTargetCompositeOwnerImage_eq_ftdm_lpfDivisor_image
+      {A W M a q_up k : ℕ} (hW : 0 < W) (hM : 2 ≤ M)
+      (S : Finset ℕ) (hS : ∀ r ∈ S, r ≤ M - 2) :
+      let C := Operations.OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW S
+      commonTargetCompositeOwnerImage M S a q_up k =
+        ((commonTargetCell S a q_up k).filter (fun r => (C.hiSample r).species14 ≠ .P_A)).image
+          (fun r => (C.hiSample r).lpfDivisor)
   ```
 
 ---
 
 ## `#113` — `Goldbach.ExactFlickerGeneralizedGoldbachBinary`
-- **Stub:** [ExactFlickerGeneralizedGoldbachBinary.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/ExactFlickerGeneralizedGoldbachBinary.leanholder)
+- **Live Module:** [ExactFlickerGeneralizedGoldbachBinary.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Master Stage 8 Binary Goldbach synthesis welding `ValidGoldbachEvenRules`, `OtherLocalLawsAndLimits` (constructive finite prefix), `PureNDyadicPrimeSupply` (`erdosDyadicPrimeFloor`), `FubiniCellTranspose6dPlacement`, `CountercaseGoldbachRules`, and `OvercomingSelbergParity`.
 - **Exact Module Header:**
@@ -869,32 +1016,41 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
   ```
 - **Exported Definitions & Types:**
   ```lean
-  /-- **FTDM-Modulated Bilateral Goldbach Carrier (`PREF-1` Quotients + `PREF-2` Untrimmed Fibers + `PREF-4` RSC Identities):**
-      Consumes `#064`'s `FTDMLocalWindowSet A 2 (2 * M)` directly so every bilateral radius `r` retains full
-      `(waveQuot, waveSlot)`, LPF/GPF `(divisor, cofactor)` quotients, and band-decoded `IndexedRSC5Tuple` / `.P_A × .P_A` samples! -/
-  structure GoldbachModulatedCarrier (A M : ℕ) where
-    window : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMLocalWindowSet A 2 (2 * M)
+  /-- **FTDM-Modulated Bilateral Goldbach Carrier (`v1.5.5`, `PREF-1` Quotients + `PREF-2` Untrimmed Fibers + `PREF-4` RSC Identities):**
+      Embeds `#088`'s 100%-computable `BilateralFTDMPairCarrier A W M` (`FTDMLocalWindowSet A 2 (2 * M)`, `(waveQuot, waveSlot)`,
+      LPF/GPF `(divisor, cofactor)`, `PairedWaveShearAddress`, and `TDMTimeSlot`) alongside `#042`'s forward
+      `mirroredGoldbachFlickerPoly A M` (`M_E`) projection! -/
+  structure GoldbachModulatedCarrier (A W M : ℕ) where
+    bilateral : Operations.OMC.QuotientWaveShearCRT.BilateralFTDMPairCarrier A W M
     pairSampleAt : ℕ →
       FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A ×
       FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A
 
-  def buildGoldbachModulatedCarrier (A M : ℕ) : GoldbachModulatedCarrier A M :=
-    let L := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.buildFTDMLocalWindowSet A 2 (2 * M) (le_refl 2)
-    { window := L
-      pairSampleAt := fun r => (L.sampleAt (M - r), L.sampleAt (M + r)) }
+  def buildGoldbachModulatedCarrier (A W M : ℕ) (hW : 0 < W) : GoldbachModulatedCarrier A W M :=
+    let B := Operations.OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW
+      (LimitsAndBounds.LPFownershipRules.midpointOddRadiusFinset M)
+    { bilateral := B
+      pairSampleAt := fun r => (B.loSample r, B.hiSample r) }
 
-  /-- **Asymptotic Fubini–Flicker Margin Family (`M > M_prefix`):**
-      Explicit zero-axiom producer interface packaging the Fubini cell-transpose `ParityBypassCertificate`
-      above the constructive prefix cutoff `M_prefix`, so every theorem remains `0`-`sorry` and `0`-`axiom`
-      while the final asymptotic margin discharge is transparently typed and auditable (`GUARD-01`, `CANDIDATE-GUARD-43`). -/
+  noncomputable def GoldbachModulatedCarrier.flickerPoly {A W M : ℕ}
+      (_C : GoldbachModulatedCarrier A W M) : Polynomial (MvPolynomial (Fin 5) ℤ) :=
+    FlickerWaveform.ExactSpeciesBridge.mirroredGoldbachFlickerPoly A M
+
+  /-- **Asymptotic Fubini–Flicker Margin Family (`M > M_prefix`, `v1.7.0` Repair 3c Subset-Generalized):**
+      Explicit zero-axiom producer interface packaging a cell-selected `S_sel ⊆ subHalfLowerPrimeRadii M`
+      and its Fubini cell-transpose `ParityBypassCertificate` above the constructive prefix cutoff `M_prefix`,
+      so every theorem remains `0`-`sorry` and `0`-`axiom` while the final asymptotic margin discharge is
+      transparently typed and auditable (`GUARD-01`, `CANDIDATE-GUARD-43`). -/
   def FubiniFlickerMarginAbove (M_prefix : ℕ) : Prop :=
     ∀ M : ℕ, M_prefix < M →
       LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.ResidualMidpoint M →
-      ∃ P : Operations.OvercomingSelbergParity.ParityBypassCertificate,
-        P.A_supply = (limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M).card ∧
-        P.C_credit = 0 ∧
-        P.O_actual = ((limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M).filter
-          (fun r => LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r))).card
+      ∃ S_sel : Finset ℕ,
+        S_sel ⊆ limits.MidpointToPrimeComplementRelationships.subHalfLowerPrimeRadii M ∧
+        ∃ P : Operations.OvercomingSelbergParity.ParityBypassCertificate,
+          P.A_supply = S_sel.card ∧
+          P.C_credit = 0 ∧
+          P.O_actual = (S_sel.filter
+            (fun r => LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r))).card
 
   /-- **`Step253a`–`Step253c` Stage-`s` Bisected Zero-Slack Quotient-Shear & Peano Margin Family (`ResearchConvoBisections.pdf` p. 75):**
       Typed producer contract on the stage-`s` rescued coset `inStageCoset s (M + r)` (`s = 7 → P_7#`, `s = 8 → P_8#`),
@@ -922,12 +1078,30 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
           (M + r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)).card →
         L.G_ge7 + L.I_div = L.A_ge7 + L.P_self + L.R_intra + L.R_bilateral →
         L.I_div < L.A_ge7 + L.P_self + L.R_intra + L.R_bilateral
+
+  /-- **4th Direct FTDM / `M_E` Selector Deconstruction Margin Family (`v1.5.5` Carrier Continuity Lock):**
+      States that for every residual midpoint `M > M_prefix`, the 12-composite-species reflected quota sum
+      `∑_{sp ∈ S_comp} |B_sp^{odd}(2M)|` is strictly smaller than the odd-prime source count `π_{odd}(M)`
+      (which `#042`'s `mirroredGoldbachFlickerPoly_eval_one_PA_and_total` equates to
+      `0 < ((mirroredGoldbachFlickerPoly A M).eval 1).coeff (fiveMarkerDeg 1 0 0 0 0)`). -/
+  def FTDMFlickerSelectorMarginAbove (_A M_prefix : ℕ) : Prop :=
+    ∀ M : ℕ, M_prefix < M →
+      LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.ResidualMidpoint M →
+      let S_comp := Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A
+      (∑ sp ∈ S_comp, (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M).card) <
+        ((Finset.Icc 3 M).filter Nat.Prime).card
+
+  /-- **5th Direct `#098 → #113` Midpoint Wave-Activation Producer Family (`v1.7.0` Repair 5a):** -/
+  def MidpointWaveActivationAbove (M_prefix : ℕ) : Prop :=
+    ∀ M : ℕ, M_prefix < M →
+      LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.ResidualMidpoint M →
+      Nonempty (limits.EvenToMidpointRelationships.MidpointWaveActivationWitness M)
   ```
 - **Exported Theorems:**
   ```lean
-  theorem goldbachPrimePair_of_ftdm_modulated_carrier {A M r : ℕ}
-      (hA : 1 ≤ A) (hr_lt : r < M) (hr_lo : 2 ≤ M - r)
-      (h_pa : let C := buildGoldbachModulatedCarrier A M
+  theorem goldbachPrimePair_of_ftdm_modulated_carrier {A W M r : ℕ}
+      (hA : 1 ≤ A) (hW : 0 < W) (hr_lt : r < M) (hr_lo : 2 ≤ M - r)
+      (h_pa : let C := buildGoldbachModulatedCarrier A W M hW
               (C.pairSampleAt r).1.species14 = .P_A ∧ (C.pairSampleAt r).2.species14 = .P_A) :
       ∃ G : limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M),
         G.p₁ = M - r ∧ G.p₂ = M + r
@@ -962,12 +1136,48 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
           p₁ ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
           p₂ ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
           p₁ ≤ p₂ ∧ p₁ + p₂ = E
+  /-- **4th Direct FTDM / `M_E` Selector Deconstruction Capstone (`v1.5.5` Carrier Continuity Lock):**
+      Welds `#042`'s `mirroredGoldbachFlickerPoly_eval_one_PA_and_total` + `GoldbachModulatedCarrier A W M`
+      so composite-species deconstruction directly extracts a `.P_A × .P_A` pair from the modulated FTDM wave! -/
+  theorem binary_goldbach_from_ftdm_flicker_selector_deconstruction
+      {A W M_prefix : ℕ} (hA : 1 ≤ A) (hW : 0 < W)
+      (h_prefix : ∀ M : ℕ, 2 ≤ M → M ≤ M_prefix →
+        Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M)))
+      (h_sel : FTDMFlickerSelectorMarginAbove A M_prefix) :
+      ∀ E : ℕ, 4 ≤ E → E % 2 = 0 →
+        ∃ p₁ p₂ : ℕ,
+          p₁ ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+          p₂ ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+          p₁ ≤ p₂ ∧ p₁ + p₂ = E
+  /-- **`v1.7.0` Repair 5a: Wave-Activation Witness Directly Certifies Positive `M_E` `.P_A` Coefficient, Strict Composite Quota Margin & `GoldbachPrimePair`:** -/
+  theorem ftdm_selector_margin_of_midpointWaveActivation
+      {A W M : ℕ} (_hA : 1 ≤ A) (hW : 0 < W) (hM : 3 ≤ M)
+      (act : limits.EvenToMidpointRelationships.MidpointWaveActivationWitness M) :
+      let S_comp := Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A
+      let C := buildGoldbachModulatedCarrier A W M hW
+      0 < ((C.flickerPoly.eval 1).coeff (FlickerWaveform.ExactSpeciesBridge.fiveMarkerDeg 1 0 0 0 0)) ∧
+      (∑ sp ∈ S_comp, (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M).card) <
+        ((Finset.Icc 3 M).filter Nat.Prime).card ∧
+      Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M))
+  /-- **`v1.7.0` Repair 5a: Binary Goldbach Capstone from Prefix + `MidpointWaveActivationAbove` via FTDM Selector Bridge:** -/
+  theorem binary_goldbach_from_wave_activation_and_ftdm_selector
+      {A W M_prefix : ℕ} (hA : 1 ≤ A) (hW : 0 < W)
+      (h_prefix : ∀ M : ℕ, 2 ≤ M → M ≤ M_prefix →
+        Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M)))
+      (h_act : MidpointWaveActivationAbove M_prefix) :
+      ∀ E : ℕ, 4 ≤ E → E % 2 = 0 →
+        Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair E)
+  /-- **`v1.7.0` Repair 5a: Single-Premise Binary Goldbach Capstone above Constructive `30,030` Prefix (`E ≤ 60,060` Unconditional):** -/
+  theorem binary_goldbach_from_constructive_base_and_wave_activation
+      (h_act : MidpointWaveActivationAbove 30030) :
+      ∀ E : ℕ, 4 ≤ E → E % 2 = 0 →
+        Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair E)
   ```
 
 ---
 
 ## `#114` — `Goldbach.TernaryCrossover`
-- **Stub:** [TernaryCrossover.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/TernaryCrossover.leanholder)
+- **Live Module:** [TernaryCrossover.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Goldbach/TernaryCrossover.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room pure-`ℕ` port of `ternary_goldbach_of_mur_binary` from [FiveUPTernaryCrossover.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/FiveUPTernaryCrossover.lean#L191-L206) — **WARNING: DO NOT copy Part I (`Complex` / `Real.sqrt` imports) of `ES_Zeros/FiveUPTernaryCrossover.lean` (`GUARD-06`, `GUARD-30`); keep 100% in `ℕ`!**
 - **Exact Module Header:**
@@ -998,5 +1208,35 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
   theorem ternary_goldbach_of_binary_goldbach
       (hBinary : ∀ E : ℕ, 4 ≤ E → E % 2 = 0 →
         Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair E)) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  /-- **`v1.7.0` Repair 5b: Pure-`ℕ` Composed Wave-Activation $\to$ FTDM Selector $\to$ Ternary Goldbach Capstone:** -/
+  theorem ternary_goldbach_from_wave_activation_and_ftdm_selector
+      {A W M_prefix : ℕ} (hA : 1 ≤ A) (hW : 0 < W)
+      (h_prefix : ∀ M : ℕ, 2 ≤ M → M ≤ M_prefix →
+        Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M)))
+      (h_act : ExactFlickerGeneralizedGoldbachBinary.MidpointWaveActivationAbove M_prefix) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  /-- **`v1.7.0` Repair 5b: Single-Premise Ternary Goldbach Capstone above Constructive `30,030` Prefix (`N_odd ≤ 60,063` Unconditional):** -/
+  theorem ternary_goldbach_from_constructive_base_and_wave_activation
+      (h_act : ExactFlickerGeneralizedGoldbachBinary.MidpointWaveActivationAbove 30030) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  /-- **Unconditional Constructive Ternary Goldbach Prefix Closure (`7 ≤ N_odd ≤ 60,063`, Zero Open Hypotheses):** -/
+  theorem constructive_small_prefix_ternary_goldbach_closure {N_odd : ℕ}
+      (h7 : 7 ≤ N_odd) (h_hi : N_odd ≤ 60063) (hOdd : N_odd % 2 = 1) :
+      IsThreeUnifiedPrimeSum N_odd
+  /-- **Single-Premise Ternary Goldbach Capstones for All Remaining `#113` Gates (`HYP-GB-01`–`HYP-GB-04`):** -/
+  theorem ternary_goldbach_from_constructive_base_and_fubini_flicker
+      (h_asymp : ExactFlickerGeneralizedGoldbachBinary.FubiniFlickerMarginAbove 30030) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  theorem ternary_goldbach_from_constructive_base_and_quotient_shear_bisection
+      {s : ℕ} (hs1 : 1 ≤ s)
+      (h_qs : ExactFlickerGeneralizedGoldbachBinary.ZeroSlackQuotientShearPeanoMarginAbove 30030 s) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  theorem ternary_goldbach_from_constructive_base_and_fiveTerm_mur_recovery
+      (h_mur5 : ExactFlickerGeneralizedGoldbachBinary.FiveTermMURMarginAbove 30030) :
+      ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
+  theorem ternary_goldbach_from_constructive_base_and_ftdm_selector
+      {A : ℕ} (hA : 1 ≤ A)
+      (h_sel : ExactFlickerGeneralizedGoldbachBinary.FTDMFlickerSelectorMarginAbove A 30030) :
       ∀ N_odd : ℕ, 7 ≤ N_odd → N_odd % 2 = 1 → IsThreeUnifiedPrimeSum N_odd
   ```

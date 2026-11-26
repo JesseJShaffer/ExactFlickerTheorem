@@ -1,0 +1,129 @@
+{
+  "sources": [
+    {
+      "module": "Goldbach.Research.ForwardBitmapStepping",
+      "url": "https://drive.google.com/file/d/1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO/view",
+      "file_id": "1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/ForwardBitmapStepping.lean",
+      "sha256": "2da3d65ef13a9110a4c5c4f624c180a3fc35bcc24d658323b6e64e36ef6e10c3",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "gapReaches; shift_occurs_iff_first_incidence; first_gap_reaching_ten",
+      "finding": "Native first incidence is a consecutive-prime threshold, not an aligned full-wave event."
+    },
+    {
+      "module": "FlickerWaveform.WaveSegmentDefinition",
+      "url": "https://drive.google.com/file/d/1yXLeR1ngN9huE7KSW3R6EiQ961xEVeVn/view",
+      "file_id": "1yXLeR1ngN9huE7KSW3R6EiQ961xEVeVn",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/WaveSegmentDefinition.lean",
+      "sha256": "1d8cda9ee7ab251f5951e1b02506ef7aaef88eaa6036e55d12d5ff52fa19379d",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "waveSurvivorSegment; mem_waveSurvivorSegment_iff; threeLevel_wave_coset_open_gap_displacement",
+      "finding": "Unit-survivor subset differs from the entire wave; open-gap displacement retains the minus-one endpoint correction."
+    },
+    {
+      "module": "Goldbach.Research.LocalPrimeGap",
+      "url": "https://drive.google.com/file/d/1UplBShIMutpG6cKict58cSJvs5i3VZFl/view",
+      "file_id": "1UplBShIMutpG6cKict58cSJvs5i3VZFl",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/LocalPrimeGap.lean",
+      "sha256": "9335655dca9064528d0df17b6c2315a40e2fa34e0060c540ed4c2e2132a2fa23",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "nextPrime_le_two_mul_of_subCubic_species_surplus",
+      "finding": "Conditional local surplus yields a next-prime bound; it does not identify first whole-wave emptiness."
+    },
+    {
+      "module": "FlickerWaveform.PrefixCoset_Definition",
+      "url": "https://drive.google.com/file/d/1QjwB975aP-dVYzzeRCWaCF128ECPAfn3/view",
+      "file_id": "1QjwB975aP-dVYzzeRCWaCF128ECPAfn3",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrefixCoset_Definition.lean",
+      "sha256": "721c52e197ca55783a311c50b3486a8a9842fc924ff6b4a2a19cd098fe1bea7d",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "bilateralPrefixCoset; circular_bit_rotation_and_non_repeating_flicker",
+      "finding": "Coset survivors and periodic phase transport do not themselves certify a prime or paired prime in every wave."
+    },
+    {
+      "module": "Topologies.CoordinateGridTopology",
+      "url": "https://drive.google.com/file/d/1we1UtZ1DOXTDolw1bjniidK13KIrv5Ko/view",
+      "file_id": "1we1UtZ1DOXTDolw1bjniidK13KIrv5Ko",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Topologies/CoordinateGridTopology.lean",
+      "sha256": "2881fb813caa50661b57a4bcfd518dacd7d202833b5ea229f9b14632d6eea171",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "waveGridFinset; GridCoord; ofGridCoord_toGridCoord",
+      "finding": "Full physical grid retains q and residue; reused without replacement."
+    },
+    {
+      "module": "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+      "url": "https://drive.google.com/file/d/1gmjsxsibYaYF_dnhQK1gqNK1UgG07Jtn/view",
+      "file_id": "1gmjsxsibYaYF_dnhQK1gqNK1UgG07Jtn",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean",
+      "sha256": "ac2708d50d7df6014f99f503d0419ee03246de4990a8a49a9523d2399001871d",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "lighthouse_dipole_prime_free_corridor",
+      "finding": "Used to prove a blocked full wave exists after every prescribed quotient."
+    },
+    {
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+      "file_id": "1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+      "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+      "status": "existing compiled native baseline; originals unchanged",
+      "declarations": "factorialExec_pos_and_dvd; IsNextPrimeAboveCutoff",
+      "finding": "Supplies the factorial size/divisibility certificate and exact next-prime cutoff interface."
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.StitchedWideBandGapAndFirstIncidence",
+      "url": "https://drive.google.com/file/d/1bkFZYgfJdhlyyC2uNwXRzHo9vkoKYUVS/view?usp=drivesdk",
+      "file_id": "1bkFZYgfJdhlyyC2uNwXRzHo9vkoKYUVS",
+      "local_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/anchor_update/StitchedWideBandGapAndFirstIncidence.lean",
+      "sha256": "1f4ce848fd66b4437866c47beb60e901175d5a2a98b07d4e111f834ca146df37",
+      "status": "source inspected only; not imported or kernel replayed in this work",
+      "declarations": "IsRailGap; IsFirstIncidenceRailGap; full_window_empty_or_nonempty_gap_cap; stitch_orderedFinsetBlocks_exact",
+      "finding": "Exact-width occupied-endpoint rail gaps and empty-clip seam stitching are distinct from emptiness of an aligned half-open whole wave."
+    }
+  ],
+  "alignment": {
+    "whole_wave": "[q*W,(q+1)*W)",
+    "open_gap": "(P,Q)",
+    "earliest_quotient": "floor(P/W)+1 = ceil((P+1)/W)",
+    "exact_criterion": "(floor(P/W)+2)*W <= Q; for P<=Q, equivalent to 2*W - (P mod W) <= Q-P",
+    "necessary_endpoint_width": "W < Q-P",
+    "phase_independent_sufficient_endpoint_width": "2*W <= Q-P",
+    "interior_integer_count": "Q-P-1"
+  },
+  "formal_distinction_witnesses": [
+    {
+      "kind": "native first gap reaching a length threshold need not contain a full wave",
+      "W": 10,
+      "P": 113,
+      "Q": 127,
+      "endpoint_gap": 14,
+      "earliest_quotient": 12,
+      "earliest_wave_start": 120,
+      "earliest_wave_end_exclusive": 130,
+      "theorem": "native_first_length_gap_not_full_wave"
+    },
+    {
+      "kind": "paired blockage does not imply primal blockage",
+      "A": 1,
+      "E": 46,
+      "W": 6,
+      "q": 1,
+      "prime_addresses": [
+        7,
+        11
+      ],
+      "reflected_endpoints": [
+        39,
+        35
+      ],
+      "theorem": "mur_full_wave_blockage_need_not_be_primal"
+    }
+  ],
+  "limitations": [
+    "The first blocked quotient is for a fixed width W and explicit starting quotient q0.",
+    "The factorial construction proves existence, not a useful numerical first-blocked-wave estimate.",
+    "Primal full-wave occupancy does not imply fixed-target paired MUR occupancy.",
+    "The paired exact ledger requires a positive FTDM anchor and a wave inside the native lower frame.",
+    "Gap endpoint difference Q-P is distinct from the number Q-P-1 of interior integers."
+  ]
+}

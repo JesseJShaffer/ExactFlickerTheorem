@@ -1,0 +1,4 @@
+carrier,targets,actual_holes,head19_proven_holes,head59_proven_holes,cubic_proven_holes,coarse_safe,unresolved,unresolved_positive,z
+parent,60000,15,0,0,0,53945,6055,6040,293
+child,60000,0,0,0,0,55894,4106,4106,293
+promoted,60000,0,0,0,0,36368,23632,23632,293

@@ -1,0 +1,67 @@
+{
+  "new_module": "MURClosure.GroupedVetoClock",
+  "source_sha256": "4ec1c260bf3c2b1553a8d9b541f066667c2057a2b87be224792ce52b38a9f194",
+  "native_source_manifest": "native_kernel/source_manifest.json",
+  "native_source_manifest_sha256": "665fef018b7859f4d4258043626ab0057c81262cbe0156714a656190bc5d1962",
+  "native_sources": [
+    {
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "provider_file_id": "1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs",
+      "provider_url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+      "path": "native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+      "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+      "hash_matches_manifest": true,
+      "reused_declarations": [
+        "derivedGeneratorFinset",
+        "mem_derivedGeneratorFinset_iff_prime",
+        "primorialUpTo",
+        "prime_dvd_primorialUpTo_iff"
+      ]
+    }
+  ],
+  "local_dependencies": [
+    {
+      "module": "MURClosure.VetoOwnerLedger",
+      "path": "MURClosure/VetoOwnerLedger.lean",
+      "sha256": "253c0a31f36cd0a37aa2df42d843fcd331384f4e6ca1b03aa069501122a9602d"
+    },
+    {
+      "module": "MURClosure.ShortCreditPairClock",
+      "path": "MURClosure/ShortCreditPairClock.lean",
+      "sha256": "dc3bc3cfed13d9c049b8d112d15024ce26d9ee85d5c42126cba2ff4d3237b67a"
+    },
+    {
+      "module": "MURClosure.ShortWindowCredit",
+      "path": "MURClosure/ShortWindowCredit.lean",
+      "sha256": "14e12338126aefaf33ab02e1af89e75f84df9dbe0a9fc08e6c61ad9421d85504"
+    },
+    {
+      "module": "MURClosure.AnchoredCosetBisection",
+      "path": "MURClosure/AnchoredCosetBisection.lean",
+      "sha256": "d1af20a608f17cdcbeb2dfa115901db053aa707f8b178d81ffd3820fee646088"
+    }
+  ],
+  "pinned_mathlib_sources": [
+    {
+      "path": "runtime/mathlib4/Mathlib/Data/Nat/GCD/BigOperators.lean",
+      "sha256": "19ecfc23f2190395f744f0f806cf50284a8b3522ccdc8446fde3da64b950bfcc",
+      "reused_declarations": [
+        "Nat.coprime_prod_right_iff"
+      ]
+    }
+  ],
+  "local_public_apis_reused": [
+    "shortBlockSources",
+    "shortBlockRaw",
+    "shortBlockVeto",
+    "shortBlockLowerBound",
+    "shortCreditRaw_eq_residueWindow",
+    "shortCreditRaw_pair_eq_residueWindow",
+    "shortCreditPairClipLength",
+    "residueWindow_intersection",
+    "card_residueWindow_quotient_remainder"
+  ],
+  "native_source_mutations": false,
+  "other_local_source_mutations": false,
+  "new_source_status": "warningAsError compiled; all public declarations audited; independently kernel-replayed"
+}

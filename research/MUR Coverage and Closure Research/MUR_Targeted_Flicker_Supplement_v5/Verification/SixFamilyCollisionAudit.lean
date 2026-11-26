@@ -1,0 +1,27 @@
+import MURClosure.SixFamilyCollision
+
+set_option autoImplicit false
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.cofactorCollisionResidues_subset
+#print axioms FiveUP.MUR.ReciprocalCofactor.cofactorResidue_mem_of_sum
+#print axioms FiveUP.MUR.ReciprocalCofactor.cofactorResidue_mem_of_prime_donor
+#print axioms FiveUP.MUR.ReciprocalCofactor.cofactorCollisionResidues_eq_units_of_threeven
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_cofactorCollisionResidues_threeven
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_cofactorCollisionResidues_nonThreeven
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_cofactorCollisionResidues
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_cofactorCollisionResidues_nativeFamily
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_cofactorCollisionSlots
+#print axioms FiveUP.MUR.ReciprocalCofactor.cofactorCollisionClockCount_eq_floor_sum
+#print axioms FiveUP.MUR.ReciprocalCofactor.cofactorCollisionClockCount_le_slots
+#print axioms FiveUP.MUR.ReciprocalCofactor.selected_cofactor_card_le_collisionClock
+#print axioms FiveUP.MUR.ReciprocalCofactor.alignedCofactors_subset_collisionSlots
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_alignedCofactors_le_collisionClock
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_alignedCofactors_le_primeCount_min_collisionClock
+#print axioms FiveUP.MUR.ReciprocalCofactor.aligned_collision_cap_min
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_semiprimeDonorLosses_le_collision_sum
+#print axioms FiveUP.MUR.ReciprocalCofactor.prime_owner_coprime_six
+#print axioms FiveUP.MUR.ReciprocalCofactor.ownedPvenCofactor_coprime_six
+#print axioms FiveUP.MUR.ReciprocalCofactor.alignedOwnedPvenCofactors_subset_collisionSlots
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_alignedOwnedPvenCofactors_le_collisionClock
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_alignedOwnedPvenCofactors_le_owned_min_collisionClock
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_ownedPvenDonorLosses_le_owned_min_collisionClock

@@ -1,0 +1,40 @@
+Goldbach semiprime witness returns | 21 November 2026, Phoenix
+
+Repository reference 51dd2de. Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+All three opt-in modules compiled in an isolated object directory with one job and warnings as errors.
+The five existing project imports CofactorWindow, SemiprimeDifference, SignedWaveSum,
+CayleyShieldWaveWindow and FactorTransferClocks were also rebuilt from source.
+Remaining imports used the existing pinned dependency objects.
+
+Standalone leanchecker -v replay passed on all three final modules.
+All 25 public theorems passed #print axioms. The aggregate dependencies were
+propext, Classical.choice and Quot.sound. The new source contains no proof placeholders,
+axiom declarations or uses of decide or native_decide.
+
+Public theorems  SHA-256 of the source  Module
+12  63ac887813ffcf3acb191020d91456c7ed50428762e2cb29a764dc2952dc5020  Goldbach/Research/PairedContinuation/SemiprimeWitnessReturn.lean
+ 6  ac9faff841bbc58f82a2829d8cc7231fb52237bfe1b0ab57e01ab6212a0f6d27  Goldbach/Research/PairedContinuation/SemiprimeWitnessPacking.lean
+ 7  452359eba039c25b912b87b9cb54ee05349bc77786e26c92313d4a68310773c2  Goldbach/Research/PairedContinuation/SemiprimeWitnessBranches.lean
+
+Numerical replay
+Both CSV files reproduced byte for byte from the script with its default limit of 20,000.
+An independent smallest-factor sieve and forward product table reproduced every numeric
+column on all six rails covering 9,999 targets. Independent SymPy primality and
+factorization checked the 35 saved targets, including each recorded fallback radius.
+Across the small sweep 9,988 targets had a semiprime witness, 9,982 had a returned
+pair and all 17 remaining targets had a centered fallback. The first-seed paired floor
+was strictly positive on 3,574 targets, including 2,683 with nonpositive single-arm floor.
+
+SHA-256  Audit input and results
+73545abf1e25ac3ba6edc1efb4287411819e7c69ebb676ffcd9dc2fad1f1cffe  Tracking/Build_Audits/audit_goldbach_witness_return.py
+408432c9884d47b8f9ffdc884f0a62ae05bc65e7f2df37c3a9212353c096abfb  Tracking/Build_Audits/Goldbach_Witness_Return_Rails_2026-11-21.csv
+c2103ac5665759a3f7347c333e200eec4fa13fdf1896dc81816c6f4606d50128  Tracking/Build_Audits/Goldbach_Witness_Return_Examples_2026-11-21.csv
+
+Reproduce in the project environment
+  python3 -B Tracking/Build_Audits/audit_goldbach_witness_return.py --limit 20000 --out Tracking/Build_Audits
+  Compile SemiprimeWitnessReturn and SemiprimeWitnessPacking, then SemiprimeWitnessBranches.
+  With the compiled research objects on LEAN_PATH, invoke leanchecker -v on each full
+  module name under Goldbach.Research.PairedContinuation.
+
+The Cai–Lu and Montgomery–Vaughan deduction about sufficiently large centered misses
+is recorded on paper in the v03 specification. Its analytic inputs are outside this Lean replay.

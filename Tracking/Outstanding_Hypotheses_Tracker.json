@@ -1,0 +1,335 @@
+{
+  "version": "1.9.1",
+  "date": "2026-11-21",
+  "scanned_lean_files": 146,
+  "canonical_modules": 123,
+  "research_modules": 23,
+  "sorry_count": 0,
+  "admit_count": 0,
+  "custom_axiom_count": 0,
+  "open_formalization_gap_count": 0,
+  "external_literature_monograph_count": 3,
+  "open_conjecture_count": 16,
+  "open_bridge_count": 1,
+  "unconditional_verified_floors": {
+    "goldbach_binary_canonical_max_E": 60060,
+    "goldbach_binary_canonical_max_M": 30030,
+    "goldbach_binary_research_max_E": 223093290,
+    "goldbach_binary_research_max_M": 111546645,
+    "goldbach_binary_research_source": "Goldbach/Research/MirroredMUR/Stage23DonorWindow.lean",
+    "goldbach_binary_research_stage19_source": "Goldbach/Research/PairedContinuation/PrimorialWaveStage19.lean",
+    "goldbach_ternary_canonical_max_N_odd": 60063,
+    "goldbach_ternary_research_max_N_odd": 319093301,
+    "goldbach_ternary_research_source": "Goldbach/Research/MirroredMUR/Stage23DonorWindow.lean",
+    "goldbach_ternary_research_third_primes_3_5_7_max_N_odd": 223093297,
+    "riemann_zeta_real_interval_nonzero": "unconditional on (1/2, 1) via #123 completedXiAbsorber_nonzero_on_real_critical_interval",
+    "dirichlet_L_halfplane_and_strip_symmetry": "unconditional Re(s) >= 1 non-vanishing & primitive s <-> 1-s strip symmetry via #123",
+    "bertrand_kummer_pure_nat": "unconditional via #073 kummer_centralBinomial_bertrand_witness"
+  },
+  "newly_formalized_closures": [
+    {
+      "id": "HYP-RH-03a",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "lines": [793, 913, 1019],
+      "theorems": [
+        "completedCharAbsorber_even_eq_completedLFunction",
+        "completedCharAbsorber_odd_eq_completedLFunction",
+        "dirichlet_LFunction_nonzero_on_real_critical_interval_of_charAbsorber_positivity"
+      ]
+    },
+    {
+      "id": "HYP-RH-05",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "lines": [1050, 1060, 1071],
+      "theorems": [
+        "principalSiegelZeroParityInterface",
+        "siegelZeroParityInterface_of_parityBypass",
+        "siegelZeroParityInterface_of_charAbsorber_positivity"
+      ]
+    },
+    {
+      "id": "HYP-RH-06",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "lines": [28, 326, 335, 341, 359],
+      "theorems": [
+        "GeneralizedRiemannHypothesisTarget",
+        "grh_implies_riemannHypothesisTarget",
+        "dirichlet_LFunction_ne_zero_of_one_le_re",
+        "primitive_dirichlet_rootNumber_ne_zero",
+        "primitive_dirichlet_LFunction_zero_symm_one_sub"
+      ]
+    },
+    {
+      "id": "HYP-GB-10-LOCAL",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "Goldbach/TernaryCrossover.lean",
+      "lines": [71, 94, 104, 115, 126],
+      "theorems": [
+        "constructive_small_prefix_ternary_goldbach_closure",
+        "ternary_goldbach_from_constructive_base_and_fubini_flicker",
+        "ternary_goldbach_from_constructive_base_and_quotient_shear_bisection",
+        "ternary_goldbach_from_constructive_base_and_fiveTerm_mur_recovery",
+        "ternary_goldbach_from_constructive_base_and_ftdm_selector"
+      ]
+    },
+    {
+      "id": "HYP-RH-01a-ALGEBRAIC",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "lines": [1090, 1103, 1155],
+      "theorems": [
+        "jensenPoly_deg1_hyperbolic",
+        "jensenPoly_deg2_hyperbolic_iff_turan",
+        "allJensenHyperbolic_imp_turan_inequality"
+      ]
+    },
+    {
+      "id": "HYP-RH-02-CONCRETE-FORM",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "RiemannHypothesis/ComplexBridge/DualChannelSQABackbone.lean",
+      "lines": [210, 214, 218, 1161],
+      "theorems": [
+        "singleSourceVonMangoldtR",
+        "singleSourcePrimePowerEnergy",
+        "singleSourcePrimePowerEnergy_support_and_nonneg",
+        "singleSourcePrimePowerEnergy_satisfies_weilPositivityContract"
+      ]
+    },
+    {
+      "id": "HYP-RH-04a-ALGEBRAIC",
+      "status": "DISCHARGED_UNCONDITIONALLY",
+      "file": "RiemannHypothesis/SingleSourceFlickerAndGaussBurau.lean",
+      "lines": [843, 872],
+      "theorems": [
+        "split_minus_inert_eq_prime_char_sum",
+        "inert_prime_bias_forces_split_deficit"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-GB-01",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113/#114)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 40,
+      "symbol": "FubiniFlickerMarginAbove",
+      "consumer": "binary_goldbach_from_prefix_and_fubini_flicker / ternary_goldbach_from_constructive_base_and_fubini_flicker",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-GB-02",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113/#114)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 52,
+      "symbol": "ZeroSlackQuotientShearPeanoMarginAbove",
+      "consumer": "binary_goldbach_from_prefix_and_quotient_shear_bisection / ternary_goldbach_from_constructive_base_and_quotient_shear_bisection",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-GB-03",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113/#114)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 63,
+      "symbol": "FiveTermMURMarginAbove",
+      "consumer": "binary_goldbach_from_lowerPrefix_and_fiveTerm_mur_recovery / ternary_goldbach_from_constructive_base_and_fiveTerm_mur_recovery",
+      "status": "OPEN_CONJECTURE",
+      "research_note": "HistoricalPlacementWeights.goldbach_of_folded_credit feeds the deduplicated B116 overlap into the paired FTDM tile identity. At E=56000002 the three weights 93, 43, 14 occupy 135 physical pairs. The historical external margin is +379 with exact q credits. A strict floor on every residual target is still open.",
+      "research_source": "Tracking/Goldbach_Historical_FTDM_Cardinality_2026-11-21.md"
+    },
+    {
+      "id": "HYP-GB-04",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113/#114)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 75,
+      "symbol": "FTDMFlickerSelectorMarginAbove",
+      "consumer": "binary_goldbach_from_ftdm_flicker_selector_deconstruction / ternary_goldbach_from_constructive_base_and_ftdm_selector",
+      "status": "OPEN_CONJECTURE",
+      "implied_by": ["HYP-GB-05"],
+      "implies": ["HYP-GB-05"],
+      "research_note": "The two residual families are equivalent at every prefix. The selector proposition is independent of its parameter A."
+    },
+    {
+      "id": "HYP-GB-05",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#113/#114)",
+      "file": "Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean",
+      "line": 83,
+      "symbol": "MidpointWaveActivationAbove",
+      "consumer": "binary_goldbach_from_constructive_base_and_wave_activation / ternary_goldbach_from_constructive_base_and_wave_activation",
+      "status": "OPEN_CONJECTURE",
+      "implies": ["HYP-GB-04"],
+      "implied_by": ["HYP-GB-04"],
+      "research_note": "MirroredMUR.binary_from_activation_above_111546645 reduces the remaining premise to residual M >= 111546646. On genuine a+qr rows with a,q > 3 and q < r, source_three_pools classifies both reflected source-3 pools on each rail. The square-root screen still has to furnish a winner at each residual target. The large-failure concentration argument is a written deduction."
+    },
+    {
+      "id": "HYP-GB-06",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/CubicSpecies.lean",
+      "line": 158,
+      "symbol": "CubicSpeciesMarginAbove",
+      "consumer": "binary_goldbach_of_cubicSpecies_margin_above_30030",
+      "status": "OPEN_CONJECTURE",
+      "implies": ["HYP-GB-08"],
+      "audit_equivalence": "At a given M the gate is equivalent to an ordered prime pair p+q=2M with 3 <= p and 2M < p^3.",
+      "notes": "SquareTailCoverage proves zero square-root loss on its stated carrier. The separate research activation theorem uses the verified prefix 4 <= E <= 223093290 and takes residual M >= 111546646. CubicSpeciesMarginAbove retains the parameter of its own capstone."
+    },
+    {
+      "id": "HYP-GB-07",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/OffsetTimingReciprocalWave.lean",
+      "line": 410,
+      "symbol": "OffsetTimingMarginAbove",
+      "consumer": "binary_goldbach_of_offsetTiming_margin_above_30030",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-GB-08",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/MURTargetSums.lean",
+      "line": 282,
+      "symbol": "PositiveTrackFloor (residual family)",
+      "consumer": "binary_goldbach_of_residual_track_floors",
+      "implied_by": ["HYP-GB-06"],
+      "audit_equivalence": "At E some PositiveTrackFloor exists exactly when an ordered prime pair p+q=E has q < p^3.",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-GB-09",
+      "family": "Goldbach",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean",
+      "line": 226,
+      "symbol": "shiftedOverlapHits.Nonempty (remaining composite offsets with target above 223093290)",
+      "consumer": "binary_goldbach_of_remaining_composite_steps in Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean, via binary_goldbach_of_composite_step_hits",
+      "research_source": "Tracking/Goldbach_MUR_Moving_Donor_Window_v01.md",
+      "earlier_pair_prediction": "G2.22 counts the clipped losses from two earlier FTDM pair tables and their physical intersection. Its sufficient earlier-pair bound was positive on 30,000 consecutive even targets in Python. G2.23 identifies a twin slot with a particular shell-tail debit. Positive bilateral supply at every residual E remains open.",
+      "primorial_tails_and_slack": "G2.24–G2.26 prove the entire earlier source list has vanishing density in its own band and a sufficiently large head matching forces a prime row. All steps of gap at most 534 have integer slack at most 12. For all evens, 18500000*X < E uses published single-prime inputs and the native exact prefix. Legendre's independent shell displacement satisfies 56627999*d <= S with the same published windows. Zero slack at every target remains open. See Tracking/Goldbach_Legendre_Primorial_Tails_and_Integer_Slack_2026-11-22.md.",
+      "notes": "The residual integer condition is bitmapRemainder < 2. Every fixed positive fraction of E bounds it eventually. The received radius ledger identifies composite losses with disjoint upper owner fibers on the same lower-prime bank. A two-residue square promotion closes a prescribed shift when its bank supplies both residues. Independent primes in two mirrored wave tiles give signed slack under one wavelength in magnitude. A common occupied radius phase on the same tile gives zero. G2.18 also supplies a proved batch lower bound from marked cofactors on a donor clip. G2.19 gives a second-moment floor and an exact double-shadow correction on that bank. G2.20 predicts the factor-count signs at physical addresses and replaces near-square source rows by proper square-deficit tests on each wing. Its paired forecast equals the complete received count. Pointwise supply for all residual targets remains open.",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-GB-10",
+      "family": "Goldbach",
+      "layer": "Stage 08 Canonical (#114)",
+      "file": "Goldbach/TernaryCrossover.lean",
+      "line": 22,
+      "symbol": "Direct odd-only Ternary Goldbach above N_odd > 60063 (Helfgott 2013)",
+      "consumer": "ternary_goldbach_of_binary_goldbach",
+      "research_note": "MirroredMUR.ternary_through_319093301 extends the native finite prefix. The historical PrimorialWaveStage19 all-odd route requires ThreevenMURCoverageFrom 319092876. CircleCertificate.ternary_from_received_tail has its own pointwise arc-margin hypothesis.",
+      "status": "EXTERNAL_LITERATURE_THEOREM"
+    },
+    {
+      "id": "HYP-TP-01",
+      "family": "TwinPrimes",
+      "layer": "Stage 09 Canonical (#118)",
+      "file": "TwinPrimes/TwinSegmentRelayAndBisection.lean",
+      "line": 361,
+      "symbol": "allH_twin_of_independent_unique_loss_bound (hBeyond, hUpper, hStrict)",
+      "consumer": "allH_twin_of_independent_unique_loss_bound",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-TP-02",
+      "family": "TwinPrimes",
+      "layer": "Stage 09 Canonical (#118)",
+      "file": "TwinPrimes/TwinSegmentRelayAndBisection.lean",
+      "line": 387,
+      "symbol": "BilateralTwinBisectionLedger collimation family",
+      "consumer": "unbounded_twin_primes_from_bisected_collimation",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-TP-03",
+      "family": "TwinPrimes",
+      "layer": "Stage 09 Canonical (#115)",
+      "file": "TwinPrimes/TwinWaveFunctions.lean",
+      "line": 464,
+      "symbol": "h_bridge (twinFiniteDensityModelQ <= physical twin count)",
+      "consumer": "k09_008_finite_twin_positivity_bridge_rat",
+      "status": "OPEN_BRIDGE"
+    },
+    {
+      "id": "HYP-TP-04",
+      "family": "TwinPrimes",
+      "layer": "Opt-In Goldbach/Research",
+      "file": "Goldbach/Research/MURPlacements.lean",
+      "line": 168,
+      "symbol": "hbridge (eventual mod-12 twin-prime Goldbach representation)",
+      "consumer": "unbounded_twins_of_eventual_twin_bridge",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-RH-01a",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 298,
+      "symbol": "h_polya_jensen : AllJensenHyperbolicContract -> RiemannHypothesisTarget",
+      "consumer": "conditional_rh_of_jensen_hyperbolicity_bridge",
+      "status": "EXTERNAL_LITERATURE_THEOREM",
+      "notes": "Degree-1 & degree-2 Turan-Jensen equivalence proved in #123 (L1089-L1154); full Polya 1927 entire-function cyclic-limit theorem is external literature."
+    },
+    {
+      "id": "HYP-RH-01b",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 46,
+      "symbol": "AllJensenHyperbolicContract",
+      "consumer": "conditional_rh_of_jensen_hyperbolicity_bridge",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-RH-02",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#120/#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 50,
+      "symbol": "WeilExplicitPositivityContract (full zero-sum quadratic form)",
+      "consumer": "singleSourcePrimePowerEnergy_satisfies_weilPositivityContract",
+      "status": "OPEN_CONJECTURE",
+      "notes": "Concrete singleSourcePrimePowerEnergy proved non-negative & support-invariant in #120/#123; positivity of full zero-sum Weil explicit quadratic form is equivalent to RH."
+    },
+    {
+      "id": "HYP-RH-03b",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 33,
+      "symbol": "NoSiegelZeroPositivityContract (completedCharAbsorber N chiZ eps)",
+      "consumer": "dirichlet_LFunction_nonzero_on_real_critical_interval_of_charAbsorber_positivity",
+      "status": "OPEN_CONJECTURE"
+    },
+    {
+      "id": "HYP-RH-04a",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#119/#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 306,
+      "symbol": "h_inert_pileup : L_at_beta = 0 -> splitPrimeCountUpTo chi X < minSplit",
+      "consumer": "conditional_no_siegel_zero_of_split_prime_supply",
+      "status": "EXTERNAL_LITERATURE_THEOREM",
+      "notes": "Discrete split-minus-inert character sum & inert-bias reduction proved in #119 (L843-L872); analytic Deuring-Heilbronn zero repulsion is external literature."
+    },
+    {
+      "id": "HYP-RH-04b",
+      "family": "RiemannHypothesis",
+      "layer": "Stage 10 Quarantined ComplexBridge (#123)",
+      "file": "RiemannHypothesis/ComplexBridge/SpectralPositivityAndSiegelGate.lean",
+      "line": 54,
+      "symbol": "EffectiveSplitPrimeDensityContract",
+      "consumer": "conditional_no_siegel_zero_of_split_prime_supply",
+      "status": "OPEN_CONJECTURE"
+    }
+  ]
+}

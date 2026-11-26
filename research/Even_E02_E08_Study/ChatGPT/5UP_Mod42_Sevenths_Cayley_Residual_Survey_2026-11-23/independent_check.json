@@ -1,0 +1,8 @@
+{
+  "sampled_targets": 139,
+  "fractional_checks": 834,
+  "endpoint_checks": 278,
+  "universe_max_E": 10000000,
+  "result": "PASS",
+  "method": "independent Python exact sieve plus bisect-based nearest-prime ordering"
+}

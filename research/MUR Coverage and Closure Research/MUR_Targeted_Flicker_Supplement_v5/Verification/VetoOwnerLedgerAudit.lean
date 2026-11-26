@@ -1,0 +1,13 @@
+import MURClosure.VetoOwnerLedger
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.firstSelectedVetoRows_disjoint
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortVetoUnion_eq_firstVetoRows
+#print axioms FiveUP.MUR.ReciprocalCofactor.card_shortVetoUnion_eq_sum
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_firstVeto_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_eq_sdiff
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_subset_shortBlockRaw
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_eq_shortBlockRaw_sdiff
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_le_jointProperCredit
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditLowerBound_le_shortBlockLowerBound
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_empty
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_full

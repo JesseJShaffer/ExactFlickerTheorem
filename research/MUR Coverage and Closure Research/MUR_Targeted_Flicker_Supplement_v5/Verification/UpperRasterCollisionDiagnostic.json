@@ -1,0 +1,1391 @@
+{
+  "status": "Finite deterministic efficacy diagnostic; not a formal proof or a universal claim.",
+  "definitions": {
+    "donors": "D = primes in [M+1, 2M-3]",
+    "sources": "P = primes p <= floor(sqrt(M-1)) with p not dividing 2M",
+    "actual_A_p": "#{k in [p, floor((M-1)/p)]: minFac(p*k)=p and 2M-p*k in D}",
+    "ambient_O_p": "#{k in [p, floor((M-1)/p)]: minFac(p*k)=p}",
+    "collision_residues": "{r in {1,5,7,11}: (2M-p*r) mod 12 in {1,5,7,11}}",
+    "clock_C_p": "Exact count of those residues in [p, floor((M-1)/p)], retaining both tails",
+    "row_cap": "b3=A3 if 3 in P; b_p=min(O_p,C_p) for p>=5",
+    "strict_margin": "supply - B, B=sum(b_p); positive is sufficient, zero/negative is inconclusive",
+    "joint_diagnostic": "J=A3+sum_{p>=5}#(owned slots intersect collision slots); J is measured only"
+  },
+  "range": {
+    "consecutive_M": [
+      6,
+      2000
+    ],
+    "consecutive_count": 1995,
+    "larger_checkpoints": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      100000,
+      100001,
+      100002,
+      100003,
+      100004,
+      100005
+    ],
+    "total_tested": 2007
+  },
+  "source_sha256": {
+    "MURClosure/SixFamilyCollision.lean": "f4313d32d97f5e5dba618f492f6b8b3a9e9f67ec45805665d91b70a7253cfa17",
+    "MURClosure/UpperRasterMUR.lean": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02"
+  },
+  "checks": {
+    "exact_ledger_checks": 2007,
+    "row_checks": 16262,
+    "clock_formula_matches_enumeration": true,
+    "ledger_mismatches": 0,
+    "upper_bound_violations": 0,
+    "ownership_or_slot_bound_violations": 0
+  },
+  "consecutive_summary": {
+    "strict_margin_positive": 724,
+    "strict_margin_zero": 31,
+    "strict_margin_negative": 1240,
+    "first_nonpositive_margin": {
+      "M": 271,
+      "E": 542,
+      "even_family_mod12": 2,
+      "supply": 41,
+      "winners": 9,
+      "actual_losses": 32,
+      "cap_B": 41,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 40,
+      "ambient_owner_cap": 78,
+      "unrestricted_cap": 192,
+      "separate_min_slack": 1,
+      "donor_primality_slack": 8,
+      "source_count": 5
+    },
+    "first_negative_margin": {
+      "M": 337,
+      "E": 674,
+      "even_family_mod12": 2,
+      "supply": 53,
+      "winners": 14,
+      "actual_losses": 39,
+      "cap_B": 54,
+      "strict_margin_supply_minus_B": -1,
+      "owned_clock_intersection_cap": 52,
+      "ambient_owner_cap": 101,
+      "unrestricted_cap": 251,
+      "separate_min_slack": 2,
+      "donor_primality_slack": 13,
+      "source_count": 6
+    },
+    "worst_absolute_margin": {
+      "M": 1992,
+      "E": 3984,
+      "even_family_mod12": 0,
+      "supply": 249,
+      "winners": 94,
+      "actual_losses": 155,
+      "cap_B": 365,
+      "strict_margin_supply_minus_B": -116,
+      "owned_clock_intersection_cap": 365,
+      "ambient_owner_cap": 365,
+      "unrestricted_cap": 1338,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 210,
+      "source_count": 12
+    }
+  },
+  "six_family_summary": [
+    {
+      "even_family_mod12": 0,
+      "tested": 333,
+      "strict_margin_failed": 182,
+      "first_failure": {
+        "M": 486,
+        "E": 972,
+        "even_family_mod12": 0,
+        "supply": 71,
+        "winners": 32,
+        "actual_losses": 39,
+        "cap_B": 71,
+        "strict_margin_supply_minus_B": 0,
+        "owned_clock_intersection_cap": 71,
+        "ambient_owner_cap": 71,
+        "unrestricted_cap": 234,
+        "separate_min_slack": 0,
+        "donor_primality_slack": 32,
+        "source_count": 6
+      },
+      "largest_cap_excess": 116
+    },
+    {
+      "even_family_mod12": 2,
+      "tested": 333,
+      "strict_margin_failed": 241,
+      "first_failure": {
+        "M": 271,
+        "E": 542,
+        "even_family_mod12": 2,
+        "supply": 41,
+        "winners": 9,
+        "actual_losses": 32,
+        "cap_B": 41,
+        "strict_margin_supply_minus_B": 0,
+        "owned_clock_intersection_cap": 40,
+        "ambient_owner_cap": 78,
+        "unrestricted_cap": 192,
+        "separate_min_slack": 1,
+        "donor_primality_slack": 8,
+        "source_count": 5
+      },
+      "largest_cap_excess": 105
+    },
+    {
+      "even_family_mod12": 4,
+      "tested": 333,
+      "strict_margin_failed": 218,
+      "first_failure": {
+        "M": 452,
+        "E": 904,
+        "even_family_mod12": 4,
+        "supply": 67,
+        "winners": 17,
+        "actual_losses": 50,
+        "cap_B": 67,
+        "strict_margin_supply_minus_B": 0,
+        "owned_clock_intersection_cap": 64,
+        "ambient_owner_cap": 139,
+        "unrestricted_cap": 360,
+        "separate_min_slack": 3,
+        "donor_primality_slack": 14,
+        "source_count": 7
+      },
+      "largest_cap_excess": 98
+    },
+    {
+      "even_family_mod12": 6,
+      "tested": 332,
+      "strict_margin_failed": 181,
+      "first_failure": {
+        "M": 489,
+        "E": 978,
+        "even_family_mod12": 6,
+        "supply": 71,
+        "winners": 35,
+        "actual_losses": 36,
+        "cap_B": 71,
+        "strict_margin_supply_minus_B": 0,
+        "owned_clock_intersection_cap": 71,
+        "ambient_owner_cap": 71,
+        "unrestricted_cap": 234,
+        "separate_min_slack": 0,
+        "donor_primality_slack": 35,
+        "source_count": 6
+      },
+      "largest_cap_excess": 114
+    },
+    {
+      "even_family_mod12": 8,
+      "tested": 332,
+      "strict_margin_failed": 234,
+      "first_failure": {
+        "M": 304,
+        "E": 608,
+        "even_family_mod12": 8,
+        "supply": 48,
+        "winners": 13,
+        "actual_losses": 35,
+        "cap_B": 48,
+        "strict_margin_supply_minus_B": 0,
+        "owned_clock_intersection_cap": 47,
+        "ambient_owner_cap": 90,
+        "unrestricted_cap": 221,
+        "separate_min_slack": 1,
+        "donor_primality_slack": 12,
+        "source_count": 6
+      },
+      "largest_cap_excess": 103
+    },
+    {
+      "even_family_mod12": 10,
+      "tested": 332,
+      "strict_margin_failed": 215,
+      "first_failure": {
+        "M": 449,
+        "E": 898,
+        "even_family_mod12": 10,
+        "supply": 67,
+        "winners": 18,
+        "actual_losses": 49,
+        "cap_B": 67,
+        "strict_margin_supply_minus_B": 0,
+        "owned_clock_intersection_cap": 64,
+        "ambient_owner_cap": 138,
+        "unrestricted_cap": 357,
+        "separate_min_slack": 3,
+        "donor_primality_slack": 15,
+        "source_count": 7
+      },
+      "largest_cap_excess": 98
+    }
+  ],
+  "near_1000_six_family_samples": [
+    {
+      "M": 996,
+      "E": 1992,
+      "even_family_mod12": 0,
+      "supply": 133,
+      "winners": 59,
+      "actual_losses": 74,
+      "cap_B": 166,
+      "strict_margin_supply_minus_B": -33,
+      "owned_clock_intersection_cap": 166,
+      "ambient_owner_cap": 166,
+      "unrestricted_cap": 580,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 92,
+      "source_count": 9
+    },
+    {
+      "M": 997,
+      "E": 1994,
+      "even_family_mod12": 2,
+      "supply": 132,
+      "winners": 26,
+      "actual_losses": 106,
+      "cap_B": 166,
+      "strict_margin_supply_minus_B": -34,
+      "owned_clock_intersection_cap": 152,
+      "ambient_owner_cap": 331,
+      "unrestricted_cap": 910,
+      "separate_min_slack": 14,
+      "donor_primality_slack": 46,
+      "source_count": 10
+    },
+    {
+      "M": 998,
+      "E": 1996,
+      "even_family_mod12": 4,
+      "supply": 133,
+      "winners": 28,
+      "actual_losses": 105,
+      "cap_B": 161,
+      "strict_margin_supply_minus_B": -28,
+      "owned_clock_intersection_cap": 146,
+      "ambient_owner_cap": 331,
+      "unrestricted_cap": 910,
+      "separate_min_slack": 15,
+      "donor_primality_slack": 41,
+      "source_count": 10
+    },
+    {
+      "M": 999,
+      "E": 1998,
+      "even_family_mod12": 6,
+      "supply": 133,
+      "winners": 56,
+      "actual_losses": 77,
+      "cap_B": 166,
+      "strict_margin_supply_minus_B": -33,
+      "owned_clock_intersection_cap": 166,
+      "ambient_owner_cap": 166,
+      "unrestricted_cap": 580,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 89,
+      "source_count": 9
+    },
+    {
+      "M": 1000,
+      "E": 2000,
+      "even_family_mod12": 8,
+      "supply": 134,
+      "winners": 37,
+      "actual_losses": 97,
+      "cap_B": 133,
+      "strict_margin_supply_minus_B": 1,
+      "owned_clock_intersection_cap": 119,
+      "ambient_owner_cap": 266,
+      "unrestricted_cap": 716,
+      "separate_min_slack": 14,
+      "donor_primality_slack": 22,
+      "source_count": 9
+    },
+    {
+      "M": 1001,
+      "E": 2002,
+      "even_family_mod12": 10,
+      "supply": 135,
+      "winners": 44,
+      "actual_losses": 91,
+      "cap_B": 117,
+      "strict_margin_supply_minus_B": 18,
+      "owned_clock_intersection_cap": 112,
+      "ambient_owner_cap": 259,
+      "unrestricted_cap": 632,
+      "separate_min_slack": 5,
+      "donor_primality_slack": 21,
+      "source_count": 7
+    }
+  ],
+  "larger_samples": [
+    {
+      "M": 10000,
+      "E": 20000,
+      "even_family_mod12": 8,
+      "supply": 1033,
+      "winners": 231,
+      "actual_losses": 802,
+      "cap_B": 1636,
+      "strict_margin_supply_minus_B": -603,
+      "owned_clock_intersection_cap": 1241,
+      "ambient_owner_cap": 3105,
+      "unrestricted_cap": 9986,
+      "separate_min_slack": 395,
+      "donor_primality_slack": 439,
+      "source_count": 23
+    },
+    {
+      "M": 10001,
+      "E": 20002,
+      "even_family_mod12": 10,
+      "supply": 1033,
+      "winners": 176,
+      "actual_losses": 857,
+      "cap_B": 1944,
+      "strict_margin_supply_minus_B": -911,
+      "owned_clock_intersection_cap": 1557,
+      "ambient_owner_cap": 3759,
+      "unrestricted_cap": 11918,
+      "separate_min_slack": 387,
+      "donor_primality_slack": 700,
+      "source_count": 23
+    },
+    {
+      "M": 10002,
+      "E": 20004,
+      "even_family_mod12": 0,
+      "supply": 1033,
+      "winners": 337,
+      "actual_losses": 696,
+      "cap_B": 2106,
+      "strict_margin_supply_minus_B": -1073,
+      "owned_clock_intersection_cap": 2106,
+      "ambient_owner_cap": 2106,
+      "unrestricted_cap": 8652,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 1410,
+      "source_count": 23
+    },
+    {
+      "M": 10003,
+      "E": 20006,
+      "even_family_mod12": 2,
+      "supply": 1033,
+      "winners": 201,
+      "actual_losses": 832,
+      "cap_B": 1733,
+      "strict_margin_supply_minus_B": -700,
+      "owned_clock_intersection_cap": 1385,
+      "ambient_owner_cap": 3392,
+      "unrestricted_cap": 10562,
+      "separate_min_slack": 348,
+      "donor_primality_slack": 553,
+      "source_count": 23
+    },
+    {
+      "M": 10004,
+      "E": 20008,
+      "even_family_mod12": 4,
+      "supply": 1033,
+      "winners": 180,
+      "actual_losses": 853,
+      "cap_B": 1904,
+      "strict_margin_supply_minus_B": -871,
+      "owned_clock_intersection_cap": 1535,
+      "ambient_owner_cap": 3711,
+      "unrestricted_cap": 11679,
+      "separate_min_slack": 369,
+      "donor_primality_slack": 682,
+      "source_count": 22
+    },
+    {
+      "M": 10005,
+      "E": 20010,
+      "even_family_mod12": 6,
+      "supply": 1033,
+      "winners": 477,
+      "actual_losses": 556,
+      "cap_B": 1306,
+      "strict_margin_supply_minus_B": -273,
+      "owned_clock_intersection_cap": 1306,
+      "ambient_owner_cap": 1306,
+      "unrestricted_cap": 5931,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 750,
+      "source_count": 20
+    },
+    {
+      "M": 100000,
+      "E": 200000,
+      "even_family_mod12": 8,
+      "supply": 8391,
+      "winners": 1417,
+      "actual_losses": 6974,
+      "cap_B": 18708,
+      "strict_margin_supply_minus_B": -10317,
+      "owned_clock_intersection_cap": 12737,
+      "ambient_owner_cap": 33742,
+      "unrestricted_cap": 123083,
+      "separate_min_slack": 5971,
+      "donor_primality_slack": 5763,
+      "source_count": 63
+    },
+    {
+      "M": 100001,
+      "E": 200002,
+      "even_family_mod12": 10,
+      "supply": 8392,
+      "winners": 1172,
+      "actual_losses": 7220,
+      "cap_B": 20535,
+      "strict_margin_supply_minus_B": -12143,
+      "owned_clock_intersection_cap": 15026,
+      "ambient_owner_cap": 38331,
+      "unrestricted_cap": 133999,
+      "separate_min_slack": 5509,
+      "donor_primality_slack": 7806,
+      "source_count": 63
+    },
+    {
+      "M": 100002,
+      "E": 200004,
+      "even_family_mod12": 0,
+      "supply": 8392,
+      "winners": 2547,
+      "actual_losses": 5845,
+      "cap_B": 19935,
+      "strict_margin_supply_minus_B": -11543,
+      "owned_clock_intersection_cap": 19935,
+      "ambient_owner_cap": 19935,
+      "unrestricted_cap": 95470,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 14090,
+      "source_count": 62
+    },
+    {
+      "M": 100003,
+      "E": 200006,
+      "even_family_mod12": 2,
+      "supply": 8392,
+      "winners": 1070,
+      "actual_losses": 7322,
+      "cap_B": 22041,
+      "strict_margin_supply_minus_B": -13649,
+      "owned_clock_intersection_cap": 16070,
+      "ambient_owner_cap": 40409,
+      "unrestricted_cap": 143082,
+      "separate_min_slack": 5971,
+      "donor_primality_slack": 8748,
+      "source_count": 64
+    },
+    {
+      "M": 100004,
+      "E": 200008,
+      "even_family_mod12": 4,
+      "supply": 8392,
+      "winners": 1113,
+      "actual_losses": 7279,
+      "cap_B": 21328,
+      "strict_margin_supply_minus_B": -12936,
+      "owned_clock_intersection_cap": 15695,
+      "ambient_owner_cap": 39668,
+      "unrestricted_cap": 138757,
+      "separate_min_slack": 5633,
+      "donor_primality_slack": 8416,
+      "source_count": 63
+    },
+    {
+      "M": 100005,
+      "E": 200010,
+      "even_family_mod12": 6,
+      "supply": 8392,
+      "winners": 2884,
+      "actual_losses": 5508,
+      "cap_B": 16705,
+      "strict_margin_supply_minus_B": -8313,
+      "owned_clock_intersection_cap": 16705,
+      "ambient_owner_cap": 16705,
+      "unrestricted_cap": 87347,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 11197,
+      "source_count": 60
+    }
+  ],
+  "first_failure_examples": [
+    {
+      "M": 271,
+      "E": 542,
+      "even_family_mod12": 2,
+      "supply": 41,
+      "winners": 9,
+      "actual_losses": 32,
+      "cap_B": 41,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 40,
+      "ambient_owner_cap": 78,
+      "unrestricted_cap": 192,
+      "separate_min_slack": 1,
+      "donor_primality_slack": 8,
+      "source_count": 5,
+      "rows": [
+        {
+          "p": 3,
+          "actual_A": 21,
+          "ambient_O": 44,
+          "clock_C": null,
+          "cap_b": 21,
+          "owned_clock_intersection": 21,
+          "unrestricted_slots": 88,
+          "residues": []
+        },
+        {
+          "p": 5,
+          "actual_A": 7,
+          "ambient_O": 17,
+          "clock_C": 9,
+          "cap_b": 9,
+          "owned_clock_intersection": 9,
+          "unrestricted_slots": 50,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 2,
+          "ambient_O": 9,
+          "clock_C": 6,
+          "cap_b": 6,
+          "owned_clock_intersection": 5,
+          "unrestricted_slots": 32,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 1,
+          "ambient_O": 5,
+          "clock_C": 3,
+          "cap_b": 3,
+          "owned_clock_intersection": 3,
+          "unrestricted_slots": 14,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 1,
+          "ambient_O": 3,
+          "clock_C": 2,
+          "cap_b": 2,
+          "owned_clock_intersection": 2,
+          "unrestricted_slots": 8,
+          "residues": [
+            1,
+            7
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 5,
+          "reflection": 25,
+          "candidate_donor": 517,
+          "candidate_donor_min_fac": 11
+        },
+        {
+          "p": 5,
+          "k": 23,
+          "reflection": 115,
+          "candidate_donor": 427,
+          "candidate_donor_min_fac": 7
+        },
+        {
+          "p": 7,
+          "k": 7,
+          "reflection": 49,
+          "candidate_donor": 493,
+          "candidate_donor_min_fac": 17
+        }
+      ]
+    },
+    {
+      "M": 304,
+      "E": 608,
+      "even_family_mod12": 8,
+      "supply": 48,
+      "winners": 13,
+      "actual_losses": 35,
+      "cap_B": 48,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 47,
+      "ambient_owner_cap": 90,
+      "unrestricted_cap": 221,
+      "separate_min_slack": 1,
+      "donor_primality_slack": 12,
+      "source_count": 6,
+      "rows": [
+        {
+          "p": 3,
+          "actual_A": 25,
+          "ambient_O": 50,
+          "clock_C": null,
+          "cap_b": 25,
+          "owned_clock_intersection": 25,
+          "unrestricted_slots": 99,
+          "residues": []
+        },
+        {
+          "p": 5,
+          "actual_A": 5,
+          "ambient_O": 19,
+          "clock_C": 10,
+          "cap_b": 10,
+          "owned_clock_intersection": 10,
+          "unrestricted_slots": 56,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 2,
+          "ambient_O": 11,
+          "clock_C": 7,
+          "cap_b": 7,
+          "owned_clock_intersection": 6,
+          "unrestricted_slots": 37,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 2,
+          "ambient_O": 5,
+          "clock_C": 3,
+          "cap_b": 3,
+          "owned_clock_intersection": 3,
+          "unrestricted_slots": 17,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 1,
+          "ambient_O": 4,
+          "clock_C": 2,
+          "cap_b": 2,
+          "owned_clock_intersection": 2,
+          "unrestricted_slots": 11,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 17,
+          "actual_A": 0,
+          "ambient_O": 1,
+          "clock_C": 1,
+          "cap_b": 1,
+          "owned_clock_intersection": 1,
+          "unrestricted_slots": 1,
+          "residues": [
+            5,
+            11
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 5,
+          "reflection": 25,
+          "candidate_donor": 583,
+          "candidate_donor_min_fac": 11
+        },
+        {
+          "p": 5,
+          "k": 11,
+          "reflection": 55,
+          "candidate_donor": 553,
+          "candidate_donor_min_fac": 7
+        },
+        {
+          "p": 5,
+          "k": 23,
+          "reflection": 115,
+          "candidate_donor": 493,
+          "candidate_donor_min_fac": 17
+        }
+      ]
+    },
+    {
+      "M": 337,
+      "E": 674,
+      "even_family_mod12": 2,
+      "supply": 53,
+      "winners": 14,
+      "actual_losses": 39,
+      "cap_B": 54,
+      "strict_margin_supply_minus_B": -1,
+      "owned_clock_intersection_cap": 52,
+      "ambient_owner_cap": 101,
+      "unrestricted_cap": 251,
+      "separate_min_slack": 2,
+      "donor_primality_slack": 13,
+      "source_count": 6,
+      "rows": [
+        {
+          "p": 3,
+          "actual_A": 28,
+          "ambient_O": 55,
+          "clock_C": null,
+          "cap_b": 28,
+          "owned_clock_intersection": 28,
+          "unrestricted_slots": 110,
+          "residues": []
+        },
+        {
+          "p": 5,
+          "actual_A": 6,
+          "ambient_O": 22,
+          "clock_C": 11,
+          "cap_b": 11,
+          "owned_clock_intersection": 11,
+          "unrestricted_slots": 63,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 3,
+          "ambient_O": 12,
+          "clock_C": 7,
+          "cap_b": 7,
+          "owned_clock_intersection": 6,
+          "unrestricted_slots": 42,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 2,
+          "ambient_O": 6,
+          "clock_C": 4,
+          "cap_b": 4,
+          "owned_clock_intersection": 4,
+          "unrestricted_slots": 20,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 0,
+          "ambient_O": 4,
+          "clock_C": 3,
+          "cap_b": 3,
+          "owned_clock_intersection": 2,
+          "unrestricted_slots": 13,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 17,
+          "actual_A": 0,
+          "ambient_O": 2,
+          "clock_C": 1,
+          "cap_b": 1,
+          "owned_clock_intersection": 1,
+          "unrestricted_slots": 3,
+          "residues": [
+            5,
+            11
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 5,
+          "reflection": 25,
+          "candidate_donor": 649,
+          "candidate_donor_min_fac": 11
+        },
+        {
+          "p": 5,
+          "k": 17,
+          "reflection": 85,
+          "candidate_donor": 589,
+          "candidate_donor_min_fac": 19
+        },
+        {
+          "p": 5,
+          "k": 23,
+          "reflection": 115,
+          "candidate_donor": 559,
+          "candidate_donor_min_fac": 13
+        }
+      ]
+    },
+    {
+      "M": 449,
+      "E": 898,
+      "even_family_mod12": 10,
+      "supply": 67,
+      "winners": 18,
+      "actual_losses": 49,
+      "cap_B": 67,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 64,
+      "ambient_owner_cap": 138,
+      "unrestricted_cap": 357,
+      "separate_min_slack": 3,
+      "donor_primality_slack": 15,
+      "source_count": 7,
+      "rows": [
+        {
+          "p": 3,
+          "actual_A": 33,
+          "ambient_O": 74,
+          "clock_C": null,
+          "cap_b": 33,
+          "owned_clock_intersection": 33,
+          "unrestricted_slots": 147,
+          "residues": []
+        },
+        {
+          "p": 5,
+          "actual_A": 8,
+          "ambient_O": 29,
+          "clock_C": 14,
+          "cap_b": 14,
+          "owned_clock_intersection": 14,
+          "unrestricted_slots": 85,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 2,
+          "ambient_O": 16,
+          "clock_C": 9,
+          "cap_b": 9,
+          "owned_clock_intersection": 8,
+          "unrestricted_slots": 58,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 2,
+          "ambient_O": 8,
+          "clock_C": 5,
+          "cap_b": 5,
+          "owned_clock_intersection": 4,
+          "unrestricted_slots": 30,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 3,
+          "ambient_O": 6,
+          "clock_C": 3,
+          "cap_b": 3,
+          "owned_clock_intersection": 3,
+          "unrestricted_slots": 22,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 17,
+          "actual_A": 0,
+          "ambient_O": 3,
+          "clock_C": 2,
+          "cap_b": 2,
+          "owned_clock_intersection": 1,
+          "unrestricted_slots": 10,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 19,
+          "actual_A": 1,
+          "ambient_O": 2,
+          "clock_C": 1,
+          "cap_b": 1,
+          "owned_clock_intersection": 1,
+          "unrestricted_slots": 5,
+          "residues": [
+            5,
+            11
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 13,
+          "reflection": 65,
+          "candidate_donor": 833,
+          "candidate_donor_min_fac": 7
+        },
+        {
+          "p": 5,
+          "k": 19,
+          "reflection": 95,
+          "candidate_donor": 803,
+          "candidate_donor_min_fac": 11
+        },
+        {
+          "p": 5,
+          "k": 37,
+          "reflection": 185,
+          "candidate_donor": 713,
+          "candidate_donor_min_fac": 23
+        }
+      ]
+    },
+    {
+      "M": 452,
+      "E": 904,
+      "even_family_mod12": 4,
+      "supply": 67,
+      "winners": 17,
+      "actual_losses": 50,
+      "cap_B": 67,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 64,
+      "ambient_owner_cap": 139,
+      "unrestricted_cap": 360,
+      "separate_min_slack": 3,
+      "donor_primality_slack": 14,
+      "source_count": 7,
+      "rows": [
+        {
+          "p": 3,
+          "actual_A": 33,
+          "ambient_O": 74,
+          "clock_C": null,
+          "cap_b": 33,
+          "owned_clock_intersection": 33,
+          "unrestricted_slots": 148,
+          "residues": []
+        },
+        {
+          "p": 5,
+          "actual_A": 8,
+          "ambient_O": 29,
+          "clock_C": 14,
+          "cap_b": 14,
+          "owned_clock_intersection": 14,
+          "unrestricted_slots": 86,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 5,
+          "ambient_O": 16,
+          "clock_C": 9,
+          "cap_b": 9,
+          "owned_clock_intersection": 8,
+          "unrestricted_slots": 58,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 2,
+          "ambient_O": 9,
+          "clock_C": 5,
+          "cap_b": 5,
+          "owned_clock_intersection": 4,
+          "unrestricted_slots": 31,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 1,
+          "ambient_O": 6,
+          "clock_C": 3,
+          "cap_b": 3,
+          "owned_clock_intersection": 3,
+          "unrestricted_slots": 22,
+          "residues": [
+            5,
+            11
+          ]
+        },
+        {
+          "p": 17,
+          "actual_A": 0,
+          "ambient_O": 3,
+          "clock_C": 2,
+          "cap_b": 2,
+          "owned_clock_intersection": 1,
+          "unrestricted_slots": 10,
+          "residues": [
+            1,
+            7
+          ]
+        },
+        {
+          "p": 19,
+          "actual_A": 1,
+          "ambient_O": 2,
+          "clock_C": 1,
+          "cap_b": 1,
+          "owned_clock_intersection": 1,
+          "unrestricted_slots": 5,
+          "residues": [
+            5,
+            11
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 7,
+          "reflection": 35,
+          "candidate_donor": 869,
+          "candidate_donor_min_fac": 11
+        },
+        {
+          "p": 5,
+          "k": 25,
+          "reflection": 125,
+          "candidate_donor": 779,
+          "candidate_donor_min_fac": 19
+        },
+        {
+          "p": 5,
+          "k": 31,
+          "reflection": 155,
+          "candidate_donor": 749,
+          "candidate_donor_min_fac": 7
+        }
+      ]
+    },
+    {
+      "M": 486,
+      "E": 972,
+      "even_family_mod12": 0,
+      "supply": 71,
+      "winners": 32,
+      "actual_losses": 39,
+      "cap_B": 71,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 71,
+      "ambient_owner_cap": 71,
+      "unrestricted_cap": 234,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 32,
+      "source_count": 6,
+      "rows": [
+        {
+          "p": 5,
+          "actual_A": 20,
+          "ambient_O": 32,
+          "clock_C": 32,
+          "cap_b": 32,
+          "owned_clock_intersection": 32,
+          "unrestricted_slots": 93,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 8,
+          "ambient_O": 17,
+          "clock_C": 21,
+          "cap_b": 17,
+          "owned_clock_intersection": 17,
+          "unrestricted_slots": 63,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 6,
+          "ambient_O": 10,
+          "clock_C": 12,
+          "cap_b": 10,
+          "owned_clock_intersection": 10,
+          "unrestricted_slots": 34,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 4,
+          "ambient_O": 7,
+          "clock_C": 9,
+          "cap_b": 7,
+          "owned_clock_intersection": 7,
+          "unrestricted_slots": 25,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 17,
+          "actual_A": 1,
+          "ambient_O": 3,
+          "clock_C": 4,
+          "cap_b": 3,
+          "owned_clock_intersection": 3,
+          "unrestricted_slots": 12,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 19,
+          "actual_A": 0,
+          "ambient_O": 2,
+          "clock_C": 3,
+          "cap_b": 2,
+          "owned_clock_intersection": 2,
+          "unrestricted_slots": 7,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 11,
+          "reflection": 55,
+          "candidate_donor": 917,
+          "candidate_donor_min_fac": 7
+        },
+        {
+          "p": 5,
+          "k": 25,
+          "reflection": 125,
+          "candidate_donor": 847,
+          "candidate_donor_min_fac": 7
+        },
+        {
+          "p": 5,
+          "k": 31,
+          "reflection": 155,
+          "candidate_donor": 817,
+          "candidate_donor_min_fac": 19
+        }
+      ]
+    },
+    {
+      "M": 489,
+      "E": 978,
+      "even_family_mod12": 6,
+      "supply": 71,
+      "winners": 35,
+      "actual_losses": 36,
+      "cap_B": 71,
+      "strict_margin_supply_minus_B": 0,
+      "owned_clock_intersection_cap": 71,
+      "ambient_owner_cap": 71,
+      "unrestricted_cap": 234,
+      "separate_min_slack": 0,
+      "donor_primality_slack": 35,
+      "source_count": 6,
+      "rows": [
+        {
+          "p": 5,
+          "actual_A": 17,
+          "ambient_O": 32,
+          "clock_C": 32,
+          "cap_b": 32,
+          "owned_clock_intersection": 32,
+          "unrestricted_slots": 93,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 7,
+          "actual_A": 9,
+          "ambient_O": 17,
+          "clock_C": 21,
+          "cap_b": 17,
+          "owned_clock_intersection": 17,
+          "unrestricted_slots": 63,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 11,
+          "actual_A": 4,
+          "ambient_O": 10,
+          "clock_C": 12,
+          "cap_b": 10,
+          "owned_clock_intersection": 10,
+          "unrestricted_slots": 34,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 13,
+          "actual_A": 3,
+          "ambient_O": 7,
+          "clock_C": 9,
+          "cap_b": 7,
+          "owned_clock_intersection": 7,
+          "unrestricted_slots": 25,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 17,
+          "actual_A": 1,
+          "ambient_O": 3,
+          "clock_C": 4,
+          "cap_b": 3,
+          "owned_clock_intersection": 3,
+          "unrestricted_slots": 12,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        },
+        {
+          "p": 19,
+          "actual_A": 2,
+          "ambient_O": 2,
+          "clock_C": 3,
+          "cap_b": 2,
+          "owned_clock_intersection": 2,
+          "unrestricted_slots": 7,
+          "residues": [
+            1,
+            5,
+            7,
+            11
+          ]
+        }
+      ],
+      "surviving_composite_donor_witnesses": [
+        {
+          "p": 5,
+          "k": 7,
+          "reflection": 35,
+          "candidate_donor": 943,
+          "candidate_donor_min_fac": 23
+        },
+        {
+          "p": 5,
+          "k": 11,
+          "reflection": 55,
+          "candidate_donor": 923,
+          "candidate_donor_min_fac": 13
+        },
+        {
+          "p": 5,
+          "k": 13,
+          "reflection": 65,
+          "candidate_donor": 913,
+          "candidate_donor_min_fac": 11
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The p=3 contribution remains the exact actual row count, not an independent closed upper formula.",
+    "A failed strict cap margin does not contradict the valid upper bound or imply no winner.",
+    "Minima of separate cardinal bounds can exceed the cardinality of the intersection.",
+    "Even the owned/residue intersection can retain candidate donors with prime factors above 3.",
+    "Only this specified finite diagnostic set was computed; no universal or exhaustive empirical Goldbach claim is made."
+  ]
+}

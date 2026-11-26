@@ -1,0 +1,13 @@
+import MURClosure.ShortWindowCredit
+
+set_option autoImplicit false
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_subset_shortCreditRaw
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditVeto_self_empty_of_nonresonant
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointProperCredit_eq_shortCreditRaw_sdiff
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditLowerBound_le_jointProperCredit
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_eq_residueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditVeto_eq_residueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_card_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditVeto_card_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortCreditLowerBound_eq_small_windows

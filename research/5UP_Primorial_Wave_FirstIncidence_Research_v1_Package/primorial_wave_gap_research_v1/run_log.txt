@@ -1,0 +1,128 @@
+Computing independent finite control gap populations with original P(n+1) wave generator...
+{
+  "dataset_first_widths": 94,
+  "finite_primes": 148933,
+  "phase_summary": [
+    {
+      "W": 30,
+      "n_first_widths": 94,
+      "n_with_p_at_least_W": 93,
+      "phase_favorability_p_at_least_W": 0.54749,
+      "anchor_favorability_p_at_least_W": 0.47043,
+      "mean_phase_favorability": 0.55053,
+      "mean_anchor_favorability": 0.47252,
+      "fraction_phase_top_quartile": 0.20213,
+      "fraction_anchor_top_quartile": 0.26596
+    },
+    {
+      "W": 210,
+      "n_first_widths": 94,
+      "n_with_p_at_least_W": 89,
+      "phase_favorability_p_at_least_W": 0.5627,
+      "anchor_favorability_p_at_least_W": 0.4858,
+      "mean_phase_favorability": 0.57651,
+      "mean_anchor_favorability": 0.48416,
+      "fraction_phase_top_quartile": 0.35106,
+      "fraction_anchor_top_quartile": 0.24468
+    },
+    {
+      "W": 2310,
+      "n_first_widths": 94,
+      "n_with_p_at_least_W": 83,
+      "phase_favorability_p_at_least_W": 0.58858,
+      "anchor_favorability_p_at_least_W": 0.51009,
+      "mean_phase_favorability": 0.61807,
+      "mean_anchor_favorability": 0.51939,
+      "fraction_phase_top_quartile": 0.38298,
+      "fraction_anchor_top_quartile": 0.23404
+    },
+    {
+      "W": 30030,
+      "n_first_widths": 94,
+      "n_with_p_at_least_W": 73,
+      "phase_favorability_p_at_least_W": 0.60829,
+      "anchor_favorability_p_at_least_W": 0.51909,
+      "mean_phase_favorability": 0.65445,
+      "mean_anchor_favorability": 0.56694,
+      "fraction_phase_top_quartile": 0.44681,
+      "fraction_anchor_top_quartile": 0.37234
+    }
+  ],
+  "joint_clock_summary": [
+    {
+      "W": 30,
+      "n_first_widths": 91,
+      "mean_joint_q_favorability": 0.59572,
+      "fraction_joint_q_top_quartile": 0.32967,
+      "mean_observed_new_placements": 6.28571,
+      "mean_conditional_null_placements": 6.00851
+    },
+    {
+      "W": 210,
+      "n_first_widths": 90,
+      "mean_joint_q_favorability": 0.63022,
+      "fraction_joint_q_top_quartile": 0.35556,
+      "mean_observed_new_placements": 4.16667,
+      "mean_conditional_null_placements": 3.76907
+    },
+    {
+      "W": 2310,
+      "n_first_widths": 89,
+      "mean_joint_q_favorability": 0.63724,
+      "fraction_joint_q_top_quartile": 0.37079,
+      "mean_observed_new_placements": 3.25843,
+      "mean_conditional_null_placements": 2.79498
+    },
+    {
+      "W": 30030,
+      "n_first_widths": 89,
+      "mean_joint_q_favorability": 0.65716,
+      "fraction_joint_q_top_quartile": 0.4382,
+      "mean_observed_new_placements": 2.58427,
+      "mean_conditional_null_placements": 2.09865
+    }
+  ],
+  "control_by_stage": [
+    {
+      "W": 30,
+      "n_widths_with_later_controls": 36,
+      "mean_first_vs_later_open_percentile": 0.58297,
+      "mean_first_vs_later_anchor_percentile": 0.45023
+    },
+    {
+      "W": 210,
+      "n_widths_with_later_controls": 32,
+      "mean_first_vs_later_open_percentile": 0.54751,
+      "mean_first_vs_later_anchor_percentile": 0.475
+    },
+    {
+      "W": 2310,
+      "n_widths_with_later_controls": 26,
+      "mean_first_vs_later_open_percentile": 0.52589,
+      "mean_first_vs_later_anchor_percentile": 0.50059
+    },
+    {
+      "W": 30030,
+      "n_widths_with_later_controls": 16,
+      "mean_first_vs_later_open_percentile": 0.407,
+      "mean_first_vs_later_anchor_percentile": 0.52181
+    }
+  ],
+  "wave_control_by_stage": [
+    {
+      "W": 210,
+      "n_widths": 32,
+      "mean_first_joint_favorability": 0.63626,
+      "mean_later_joint_favorability": 0.59484,
+      "mean_first_vs_later_joint_percentile": 0.55022
+    },
+    {
+      "W": 2310,
+      "n_widths": 26,
+      "mean_first_joint_favorability": 0.64528,
+      "mean_later_joint_favorability": 0.60851,
+      "mean_first_vs_later_joint_percentile": 0.54041
+    }
+  ]
+}
+All outputs: /mnt/data/primorial_wave_gap_research_v1

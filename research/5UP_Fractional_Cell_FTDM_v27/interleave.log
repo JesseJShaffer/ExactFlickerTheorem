@@ -1,0 +1,19 @@
+steps 15005 max migration 12
+{'step': 2, 'family': 'E00', 'targets': 834, 'retained_unit_PA_PA': 17063, 'max_migration': 0, 'activation': 0, 'deactivation': 352365}
+{'step': 2, 'family': 'E02', 'targets': 834, 'retained_unit_PA_PA': 0, 'max_migration': 0, 'activation': 352365, 'deactivation': 352365}
+{'step': 2, 'family': 'E04', 'targets': 834, 'retained_unit_PA_PA': 17740, 'max_migration': 0, 'activation': 352365, 'deactivation': 0}
+{'step': 2, 'family': 'E06', 'targets': 834, 'retained_unit_PA_PA': 17122, 'max_migration': 0, 'activation': 0, 'deactivation': 352365}
+{'step': 2, 'family': 'E08', 'targets': 834, 'retained_unit_PA_PA': 0, 'max_migration': 0, 'activation': 352365, 'deactivation': 352365}
+{'step': 2, 'family': 'E10', 'targets': 834, 'retained_unit_PA_PA': 17817, 'max_migration': 12, 'activation': 352365, 'deactivation': 0}
+{'step': 6, 'family': 'E00', 'targets': 834, 'retained_unit_PA_PA': 34289, 'max_migration': 0, 'activation': 0, 'deactivation': 0}
+{'step': 6, 'family': 'E02', 'targets': 834, 'retained_unit_PA_PA': 16583, 'max_migration': 0, 'activation': 0, 'deactivation': 0}
+{'step': 6, 'family': 'E04', 'targets': 834, 'retained_unit_PA_PA': 17818, 'max_migration': 0, 'activation': 0, 'deactivation': 0}
+{'step': 6, 'family': 'E06', 'targets': 834, 'retained_unit_PA_PA': 34324, 'max_migration': 11, 'activation': 0, 'deactivation': 0}
+{'step': 6, 'family': 'E08', 'targets': 833, 'retained_unit_PA_PA': 16433, 'max_migration': 11, 'activation': 0, 'deactivation': 0}
+{'step': 6, 'family': 'E10', 'targets': 833, 'retained_unit_PA_PA': 17883, 'max_migration': 12, 'activation': 0, 'deactivation': 0}
+{'step': 12, 'family': 'E00', 'targets': 834, 'retained_unit_PA_PA': 33909, 'max_migration': 9, 'activation': 0, 'deactivation': 0}
+{'step': 12, 'family': 'E02', 'targets': 833, 'retained_unit_PA_PA': 16597, 'max_migration': 10, 'activation': 0, 'deactivation': 0}
+{'step': 12, 'family': 'E04', 'targets': 833, 'retained_unit_PA_PA': 17390, 'max_migration': 10, 'activation': 0, 'deactivation': 0}
+{'step': 12, 'family': 'E06', 'targets': 833, 'retained_unit_PA_PA': 33919, 'max_migration': 11, 'activation': 0, 'deactivation': 0}
+{'step': 12, 'family': 'E08', 'targets': 833, 'retained_unit_PA_PA': 16495, 'max_migration': 11, 'activation': 0, 'deactivation': 0}
+{'step': 12, 'family': 'E10', 'targets': 833, 'retained_unit_PA_PA': 17412, 'max_migration': 12, 'activation': 0, 'deactivation': 0}

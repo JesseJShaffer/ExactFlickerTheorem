@@ -1,0 +1,39 @@
+9 1 12 V 63 T 12 cap 0 0 0 return 12 expanded 12
+9 1 146 V 61 T 5 cap 3 0 0 return 5 expanded 7
+9 1 4 V 58 T 9 cap 0 0 0 return 9 expanded 10
+9 1 6 V 64 T 18 cap 0 0 0 return 18 expanded 18
+9 1 8 V 62 T 6 cap 0 0 0 return 6 expanded 6
+9 1 10 V 63 T 11 cap 0 0 0 return 11 expanded 11
+9 2 12 V 70 T 14 cap 4 1 1 return 13 expanded 13
+9 2 146 V 61 T 5 cap 5 1 1 return 4 expanded 4
+9 2 4 V 61 T 7 cap 4 2 2 return 5 expanded 7
+9 2 6 V 68 T 14 cap 4 2 2 return 12 expanded 14
+9 2 8 V 66 T 7 cap 3 1 1 return 6 expanded 8
+9 2 10 V 66 T 8 cap 4 1 1 return 7 expanded 9
+done 9 0.18
+10 1 12 V 184 T 42 cap 9 3 1 return 41 expanded 41
+10 1 146 V 185 T 20 cap 9 2 2 return 18 expanded 18
+10 1 4 V 177 T 19 cap 8 2 1 return 18 expanded 18
+10 1 6 V 187 T 37 cap 8 5 5 return 32 expanded 32
+10 1 8 V 183 T 16 cap 9 3 3 return 13 expanded 15
+10 1 10 V 185 T 24 cap 8 4 3 return 21 expanded 22
+10 2 12 V 193 T 35 cap 7 3 2 return 33 expanded 34
+10 2 146 V 188 T 20 cap 8 1 1 return 19 expanded 20
+10 2 4 V 188 T 21 cap 7 2 2 return 19 expanded 19
+10 2 6 V 194 T 44 cap 7 4 3 return 41 expanded 41
+10 2 8 V 185 T 16 cap 7 2 2 return 14 expanded 16
+10 2 10 V 193 T 26 cap 7 2 2 return 24 expanded 24
+done 10 0.72
+11 1 12 V 522 T 76 cap 21 9 5 return 71 expanded 73
+11 1 146 V 514 T 47 cap 21 5 2 return 45 expanded 46
+11 1 4 V 516 T 41 cap 21 7 5 return 36 expanded 38
+11 1 6 V 523 T 96 cap 21 17 11 return 85 expanded 86
+11 1 8 V 511 T 43 cap 21 4 2 return 41 expanded 43
+11 1 10 V 518 T 45 cap 21 10 4 return 41 expanded 42
+11 2 12 V 571 T 94 cap 21 8 6 return 88 expanded 89
+11 2 146 V 565 T 37 cap 16 1 1 return 36 expanded 38
+11 2 4 V 562 T 47 cap 18 9 6 return 41 expanded 43
+11 2 6 V 576 T 92 cap 21 11 6 return 86 expanded 88
+11 2 8 V 563 T 47 cap 17 4 4 return 43 expanded 44
+11 2 10 V 566 T 72 cap 21 11 7 return 65 expanded 67
+done 11 3.64

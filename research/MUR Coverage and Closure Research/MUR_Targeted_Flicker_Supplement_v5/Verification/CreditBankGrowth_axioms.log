@@ -1,0 +1,41 @@
+'FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_subset_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_disjoint_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_insert_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_insert_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_subset_uncredited' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_eq_empty_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_insert_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_admission_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_row_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_le_novel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_pos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_admission_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_insert_eq_sub_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_admission_path_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionCreditAdmissionTotal_le_initial_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_admission_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

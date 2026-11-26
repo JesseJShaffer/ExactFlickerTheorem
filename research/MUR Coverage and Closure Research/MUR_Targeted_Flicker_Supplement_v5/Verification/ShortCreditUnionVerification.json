@@ -1,0 +1,111 @@
+{
+  "module": "MURClosure.ShortCreditUnion",
+  "source_sha256": "f4b7a58e911908bfe3be1354c5e1a9e0f641acc4e34344a93dc35b7adbc07089",
+  "public_theorem_count": 12,
+  "theorems": [
+    "firstSelectedCreditRows_disjoint",
+    "jointCreditUnion_eq_firstSelectedRows",
+    "card_jointCreditUnion_eq_sum_firstSelectedRows",
+    "firstSelectedCreditRow_card_ge",
+    "jointCreditUnion_card_ge_firstSourceFloor",
+    "shortCreditFirstSourceFloor_le_union",
+    "incorporatedWholeCreditFloor_sup_le_union",
+    "shortCreditCombinedFloor_le_union",
+    "murUpperShortCreditRowCap_bounds",
+    "murUpperShortCreditCap_bounds",
+    "native_promotion_shortCredit_floor",
+    "square_horizon_shortCredit_budget_winner"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/ShortCreditUnion_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/ShortCreditUnion_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/ShortCreditUnion_kernel.log"
+    }
+  },
+  "audit_source": "Verification/ShortCreditUnionAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.firstSelectedCreditRows_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_eq_firstSelectedRows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_jointCreditUnion_eq_sum_firstSelectedRows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.firstSelectedCreditRow_card_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_card_ge_firstSourceFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortCreditFirstSourceFloor_le_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.incorporatedWholeCreditFloor_sup_le_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortCreditCombinedFloor_le_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.murUpperShortCreditRowCap_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.murUpperShortCreditCap_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_shortCredit_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.square_horizon_shortCredit_budget_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "full_square_cutoff": true,
+  "cofactor_rank_restriction": false,
+  "positive_margin_asserted": false,
+  "native_sources_modified": false,
+  "scope": "Exact first-selected-source credit partition, short-window overlap-safe additive credit, preserved later/incorporated/single-source floors, full physical row cap and selected-stage promotion receiver.",
+  "remaining_quantitative_obligation": "The short-window raw/veto/pair arithmetic must establish a strict prescribed-target supply margin throughout the anchored tail; no monotonicity in arbitrary source-bank enlargement is asserted."
+}

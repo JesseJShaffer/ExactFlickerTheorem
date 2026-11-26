@@ -1,0 +1,18 @@
+{
+  "audit_seconds": 45.693,
+  "byte_identical": true,
+  "independent_sparse_dense_quotient_fixtures": 6,
+  "peak_rss_kib": 972896,
+  "prospective_seconds": 59.846,
+  "prospective_sha256": "fe87821c213965b12a6628c768cfb51690ee0661adba92e4a16853e85328c461",
+  "rebuild_band_seconds": {
+    "10000": 0.035,
+    "100000": 0.05,
+    "1000000": 0.139,
+    "10000000": 2.469,
+    "100000000": 24.341,
+    "300000000": 32.397
+  },
+  "soundness_violations": 0,
+  "verified_shells": 128
+}

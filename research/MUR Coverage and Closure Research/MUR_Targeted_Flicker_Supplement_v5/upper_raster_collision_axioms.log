@@ -1,0 +1,28 @@
+'FiveUP.MUR.ReciprocalCofactor.murUpperPrimeBank_prime_ge_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperCollisionRowCap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.two_not_mem_murUpperCollisionOwners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.card_murUpperAlignedOwned_le_collisionRowCap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperCollisionRowCap_le_owned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperAlignedLossSum_le_collisionCap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperCollisionCap_le_nonresonant_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperCollisionCap_le_full_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperStrictWinners_card_ge_supply_sub_collisionCap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpper_native_winner_of_collision_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

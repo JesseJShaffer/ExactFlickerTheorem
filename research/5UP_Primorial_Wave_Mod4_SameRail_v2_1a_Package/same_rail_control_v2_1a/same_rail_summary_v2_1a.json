@@ -1,0 +1,137 @@
+{
+  "source": "5UP native P(n+1) generator + v2.1 phase_spectrum",
+  "scan_limit": 2000000,
+  "prime_count": 148933,
+  "control_rows": 232,
+  "by_stage_and_mode": [
+    {
+      "W": 30,
+      "control_mode": "spread_same_subfamily",
+      "widths": 36,
+      "mean_delta_unsigned": 0.057999,
+      "mean_delta_signed": 0.084514,
+      "mean_increment_signed_over_unsigned": 0.026515,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.010328,
+        0.174648
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.096072,
+        0.154453
+      ]
+    },
+    {
+      "W": 30,
+      "control_mode": "nearest_same_subfamily",
+      "widths": 36,
+      "mean_delta_unsigned": 0.0343,
+      "mean_delta_signed": 0.08728,
+      "mean_increment_signed_over_unsigned": 0.05298,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.014676,
+        0.185892
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.075147,
+        0.182103
+      ]
+    },
+    {
+      "W": 210,
+      "control_mode": "spread_same_subfamily",
+      "widths": 34,
+      "mean_delta_unsigned": 0.05147,
+      "mean_delta_signed": 0.096295,
+      "mean_increment_signed_over_unsigned": 0.044825,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.010166,
+        0.195619
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.106399,
+        0.185508
+      ]
+    },
+    {
+      "W": 210,
+      "control_mode": "nearest_same_subfamily",
+      "widths": 34,
+      "mean_delta_unsigned": 0.021695,
+      "mean_delta_signed": 0.101303,
+      "mean_increment_signed_over_unsigned": 0.079608,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.002119,
+        0.201768
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.068892,
+        0.223712
+      ]
+    },
+    {
+      "W": 2310,
+      "control_mode": "spread_same_subfamily",
+      "widths": 28,
+      "mean_delta_unsigned": 0.022463,
+      "mean_delta_signed": -0.007844,
+      "mean_increment_signed_over_unsigned": -0.030307,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.11219,
+        0.101876
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.155035,
+        0.102708
+      ]
+    },
+    {
+      "W": 2310,
+      "control_mode": "nearest_same_subfamily",
+      "widths": 28,
+      "mean_delta_unsigned": 0.007339,
+      "mean_delta_signed": 0.002359,
+      "mean_increment_signed_over_unsigned": -0.00498,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.105981,
+        0.112139
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.140546,
+        0.129172
+      ]
+    },
+    {
+      "W": 30030,
+      "control_mode": "spread_same_subfamily",
+      "widths": 18,
+      "mean_delta_unsigned": 0.037124,
+      "mean_delta_signed": -0.055684,
+      "mean_increment_signed_over_unsigned": -0.092808,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.196582,
+        0.089846
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.320015,
+        0.139279
+      ]
+    },
+    {
+      "W": 30030,
+      "control_mode": "nearest_same_subfamily",
+      "widths": 18,
+      "mean_delta_unsigned": 0.022877,
+      "mean_delta_signed": -0.051189,
+      "mean_increment_signed_over_unsigned": -0.074067,
+      "delta_signed_width_bootstrap_95pct": [
+        -0.194655,
+        0.093086
+      ],
+      "increment_width_bootstrap_95pct": [
+        -0.301749,
+        0.156356
+      ]
+    }
+  ],
+  "warning": "Exploratory finite retrospect. First occurrence is earlier than all later controls; no causal or predictive guarantee."
+}

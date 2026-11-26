@@ -1,0 +1,17 @@
+----------------------------------------------------------------------
+Ran 13 tests in 1.598s
+
+OK
+PASS source P(n+1) against independent oracle
+PASS arbitrary integer cube horizon and shell bounds
+PASS cofactor wheel prime factors <= S; independent of cube horizon
+PASS old G6 shell capacity exact count crosswalk
+PASS exact positive-margin conservation under any physical split
+PASS noncircular local positive margin recovers negative global shells
+PASS oracle-free proof-preserving dyadic prime witness construction
+PASS finite local certificate bounds against independent primes
+PASS ordered shallow-void unused-capacity temporal replay
+PASS million-scale adversarial depth and honest limited-depth failures
+PASS full two-axis cell/time owner capacity and local release conservation
+PASS two-dimensional positive certificate yields prime after owner releases
+PASS no prospective prime-label or post-hoc predictor leakage

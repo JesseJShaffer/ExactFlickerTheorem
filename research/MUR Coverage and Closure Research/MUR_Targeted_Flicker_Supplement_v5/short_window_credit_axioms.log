@@ -1,0 +1,27 @@
+'FiveUP.MUR.ReciprocalCofactor.jointProperCredit_subset_shortCreditRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditVeto_self_empty_of_nonresonant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointProperCredit_eq_shortCreditRaw_sdiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditLowerBound_le_jointProperCredit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_eq_residueWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditVeto_eq_residueWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditRaw_card_exact_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditVeto_card_exact_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditLowerBound_eq_small_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

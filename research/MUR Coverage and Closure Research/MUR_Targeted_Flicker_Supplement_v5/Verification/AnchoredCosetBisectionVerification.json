@@ -1,0 +1,187 @@
+{
+  "module": "MURClosure.AnchoredCosetBisection",
+  "source_sha256": "d1af20a608f17cdcbeb2dfa115901db053aa707f8b178d81ffd3820fee646088",
+  "public_theorem_count": 25,
+  "theorems": [
+    "mem_residueWindow",
+    "card_residueWindow_add",
+    "card_residueWindow_two_halves",
+    "card_residueWindow_period_shift",
+    "card_residueWindow_period",
+    "card_residueWindow_mul_period",
+    "card_residueWindow_quotient_remainder",
+    "card_residueWindow_partial_le",
+    "card_residueWindow_floor_bounds",
+    "card_residueWindow_anchor_extension",
+    "residueDiscrepancy_full_periods",
+    "residueDiscrepancy_eq_tail",
+    "abs_residueDiscrepancy_le",
+    "residueDiscrepancy_anchor_extension",
+    "residueWindow_intersection",
+    "card_residueWindow_intersection_exact_periods",
+    "card_ownedResiduePattern",
+    "ownedPvenCofactors_eq_residueWindow",
+    "ownedPvenCofactors_exact_periods",
+    "nativeOwnedCompositeWindow_exact_periods",
+    "cofactorCollisionResidues_target_coset",
+    "cofactorCollisionSlots_eq_residueWindow",
+    "cofactorCollisionClock_exact_periods",
+    "cofactorCollisionClock_floor_bounds",
+    "residueWindow_owner_sum_anchor_extension"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/AnchoredCosetBisection_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/AnchoredCosetBisection_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/AnchoredCosetBisection_kernel.log"
+    }
+  },
+  "audit_source": "Verification/AnchoredCosetBisectionAudit.lean",
+  "all_public_theorems_audited": true,
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.mem_residueWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_two_halves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_period_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_mul_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_quotient_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_partial_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_floor_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_anchor_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.residueDiscrepancy_full_periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.residueDiscrepancy_eq_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.abs_residueDiscrepancy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.residueDiscrepancy_anchor_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.residueWindow_intersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_residueWindow_intersection_exact_periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_ownedResiduePattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.ownedPvenCofactors_eq_residueWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.ownedPvenCofactors_exact_periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeOwnedCompositeWindow_exact_periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.cofactorCollisionResidues_target_coset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.cofactorCollisionSlots_eq_residueWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.cofactorCollisionClock_exact_periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.cofactorCollisionClock_floor_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.residueWindow_owner_sum_anchor_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "native_sources_modified": false,
+  "scope": "Exact anchored prefix/tail periodic count transport, native full-rank owner rows, collision clocks, and lcm intersection patterns. No prime periodicity, changing-owner transport, or global positive margin is asserted.",
+  "anchor_scope": "The anchor H is arbitrary and preserved exactly; no finite-prefix cutoff is reduced or replaced.",
+  "remaining_quantitative_obligation": "Control actual donor/prime supply and newly activated or reclassified owner rows across stages; the periodic discrepancy bound alone does not prove a strict global surplus."
+}

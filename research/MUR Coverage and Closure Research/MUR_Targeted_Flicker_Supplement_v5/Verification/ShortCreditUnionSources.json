@@ -1,0 +1,14 @@
+{
+  "module": "MURClosure.ShortCreditUnion",
+  "source_sha256": "f4b7a58e911908bfe3be1354c5e1a9e0f641acc4e34344a93dc35b7adbc07089",
+  "imports": [
+    "MURClosure.ShortWindowCredit",
+    "MURClosure.SquareHorizonStage",
+    "MURClosure.IncorporatedCreditClock"
+  ],
+  "verification_receipt": "Verification/ShortCreditUnionVerification.json",
+  "physical_carrier": "Actual joint proper-credit sets on cofactor slots; least selected reflected source partitions their physical union.",
+  "nonregression": "Row cap is min with preceding whole-period floor row cap; combined credit retains later/incorporated/single-source/additive floors.",
+  "source_bank_conditions": "Prime bank for rejected-placement/actual-loss use; positive bank suffices for short-credit union floors.",
+  "remaining_obligation": "Strict supply minus earlier-cap and final-cap margin throughout the anchored tail; no monotonicity in arbitrary Q enlargement is asserted."
+}

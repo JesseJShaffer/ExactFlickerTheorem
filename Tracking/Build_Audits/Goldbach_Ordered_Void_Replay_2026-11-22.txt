@@ -1,0 +1,76 @@
+Ordered void release on physical Goldbach donor clips · 22 November 2026
+ExactFlickerTheorem, working sources based on f98f571, branch ClosingStep08.
+
+Lean 4.36.0, pinned Mathlib and project dependencies, isolated object tree.
+Both opt-in modules compiled with -j1 -DwarningAsError=true. Independent
+leanchecker replay passed. The #print axioms output for all twelve public
+theorems uses only propext, Classical.choice and Quot.sound.
+replaying Goldbach.Research.MirroredMUR.OrderedVoidTransfer
+replaying Goldbach.Research.MirroredMUR.VoidCofactorRelease
+
+Archived module check
+The v0.1 and v0.2 files as supplied each fail at the quotient-equality rewrite
+and the open anonymous public section. For v0.2, replacing the proof of the
+multiplied quotient equality with congrArg (q * ·) heq, closing the anonymous
+section before its named namespace, and renaming the unused first hzS argument
+to _hzS produced an isolated build and kernel replay. The working generalized
+implementation lives in the two Goldbach modules above.
+
+Reference suite results
+ALL EIGHT VOID SEQUENCE TEST FAMILIES PASSED
+ALL NINE STAGE11 COFACTOR CAPACITY RESEARCH TEST FAMILIES PASSED
+ALL SEVEN STAGE11 FRONTIER CHECKS PASSED
+
+Frontier replay
+S=33..5000        4968 positive initially
+S=5001..10000     4485 positive initially, 515 recovered, maximum 14 stages
+S=10001..10475    first later depth above 14 at S=10475, 16 stages, q=587, -101 to +1
+The 5000-row archive and JSON summary for S=5001..10000 were byte-identical
+to the newly generated files. The first two spans are finite shell certificates
+produced by Python. They were not re-certified one by one in Lean.
+
+Reproduction from ExactFlickerTheorem with the pinned Lake environment
+  lake build +Goldbach.Research.MirroredMUR.VoidCofactorRelease
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.OrderedVoidTransfer
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.VoidCofactorRelease
+  python3 -B Tracking/Build_Audits/audit_goldbach_void_release.py
+  python3 -B research/5UP_Stage11_W210_ShallowRelease_Frontier_v0_1b_Package/5UP_Stage11_W210_ShallowRelease_Frontier_v0_1b.py --start 5001 --end 10000 --out-dir /tmp/eft-w210-frontier-repeat
+The same frontier command with the ranges above reproduces the other spans.
+The donor audit produced byte-identical output twice. The actual final counts
+use a separate square-root sieve. The prospective columns use only the head
+screen, known donors, integer quotient ranges and the indicated cofactor gcds.
+
+Donor audit output
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 33 15 10 0 0 10 10
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 177 51 19 0 0 30 30
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 316 88 33 0 0 47 51
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 608 150 46 0 0 76 90
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 1000 243 74 0 0 124 152
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 3000 610 56 0 0 216 340
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 5000 1006 106 0 0 365 613
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 6715 1258 -1 1 1 379 752
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 45097940 sum 149 -1110 2 0 0 40 92
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 45097940 difference 167 -1092 19 0 0 55 101
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 45097940 either 316 -943 21 0 0 95 193
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 6900 1290 -11 4 6 357 759
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 9489 1729 -70 14 33 435 1014
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 10000 1809 -1 1 1 497 1081
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 10475 1863 -101 16 39 461 1090
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 109736100 sum 399 -1565 -8 6 12 127 253
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 109736100 difference 411 -1553 -61 54 208 73 229
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 109736100 either 810 -1154 -69 30 92 200 482
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 15000 2613 -149 24 66 660 1585
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 20000 3381 -292 40 117 790 2020
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 50000 7796 -1482 187 854 1187 4605
+whole shell S, supply, initial, exact stages, predicted stages, marked floor, final 100000 14581 -3670 403 2620 1563 8668
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 10000100000 sum 1366 -16885 -194 205 1666 145 790
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 10000100000 difference 1376 -16875 -266 298 2815 115 842
+target, branch, supply, uncut, clipped, first, predicted, marked floor, final 10000100000 either 2742 -15509 -460 248 2168 260 1632
+six rails across all sample shells sum {'targets': 96, 'raw full-wheel cap succeeds': 2, 'clipped cap succeeds initially': 48, 'marked lower bound succeeds': 96, 'actual strict stage': 96}
+six rails across all sample shells difference {'targets': 96, 'raw full-wheel cap succeeds': 0, 'clipped cap succeeds initially': 58, 'marked lower bound succeeds': 96, 'actual strict stage': 96}
+six rails across all sample shells either {'targets': 96, 'raw full-wheel cap succeeds': 6, 'clipped cap succeeds initially': 53, 'marked lower bound succeeds': 96, 'actual strict stage': 96}
+
+SHA-256 of new proof and regression sources
+39aeea24b126f7c7d9e043b05be8cdecba4c53afe4dcf8b659d71290e0f44c3c  Goldbach/Research/MirroredMUR/OrderedVoidTransfer.lean
+64606aea886c6927f06973011fc8e7a435aa68cd3138155c06ac7dc02b811d8a  Goldbach/Research/MirroredMUR/VoidCofactorRelease.lean
+b6ab4cfce0702342b3868d3a442b5724d84ca9ed0a4420bccf64beee95d597e7  Tracking/Build_Audits/audit_goldbach_void_release.py

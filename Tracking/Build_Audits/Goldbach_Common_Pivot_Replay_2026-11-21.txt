@@ -1,0 +1,47 @@
+Goldbach shared pivots, square strata and Stage 11 shell replay
+21 November 2026, Phoenix. Repository reference 51dd2de.
+
+Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+All five opt-in modules compiled with warnings as errors in a temporary object directory.
+The Stage 11 LegendreSingleSquareShellCapstone and missing project dependencies built
+from the local sources. Other imports used the previously validated dependency objects.
+Each of the five finished modules passed standalone leanchecker -v replay.
+All 43 public theorem declarations passed #print axioms. Their aggregate dependency
+set is propext, Classical.choice and Quot.sound. The five opt-in files contain zero
+new axioms, proof placeholders, decide calls or native_decide calls.
+
+Public theorems, SHA-256 and module under Goldbach/Research/PairedContinuation
+ 9  bf8577badfe35372086d1968a471255a361d07903e4b3c0f417298c98b9251f0  WitnessCommonPivots.lean
+12  6f697c4cad5a0947191e38a02cbbbdad2c6e66285f2e7b1daeff13e2b15ea7d5  WitnessSquareCatalog.lean
+ 3  c739a597b9600196cd5f7d948eb57237b3534a05ae45d113b884ca0c5c266d91  WitnessCommonClocks.lean
+15  087ea828785f50e4b49e6b7d2a27473541fb8bd343da744834a982ac1feef623  LegendreShellReturns.lean
+ 4  f2d942345e192b55669a89d4ef4176050572ca3ef8a50bc784fa98c69b2575f6  LegendreFirstMixedBand.lean
+
+Python replay from ExactFlickerTheorem
+  python3 -B Tracking/Build_Audits/audit_goldbach_common_pivots.py --limit 6000 --out Tracking/Build_Audits
+
+SHA-256 of script and saved outputs
+de5aaa367bdce07226901c59d51be412b585bbe079cf1e34079856523c9866d1  audit_goldbach_common_pivots.py
+6ae4f6986d395e6bc155f4e55cb5bec600ea189d37d9855075d75ddbb2d438a0  Goldbach_Common_Pivot_Examples_2026-11-21.csv
+df27f4ef12f8020a691bb05189b5658d7d5fcbc51cea25e5f003584486463bc3  Goldbach_Common_Pivot_Rails_2026-11-21.csv
+
+The second run produced byte-identical CSVs in a scratch directory, with all checks active.
+2,999 even targets, 135,437 nonempty two-center banks, 219,681 shared address memberships.
+1,036 screened banks at 542 targets needed joint compatibility to pass on the same bank.
+14,196 prime-root pairs checked, with 87 inert-divisor cases, all diagonal.
+2,048 complete square shells checked by an independent smallest-prime-factor sieve.
+195,216 rough composite positions, comprising 3,322 near-owner and 191,894 far-owner positions.
+All 491,427 head survivors split into those 195,216 products and 296,211 prime positions.
+Every shell had positive computed margin. The minimum for indices 33 through 2,048 was 9,
+first attained at index 34. These numerical counts are separate from the symbolic Lean proof.
+16,518 extra-band rough composites across 24 prime transitions included precisely 24 cubes.
+The two endpoint carries and primorial-step growth passed on 104 old-source and
+72 incoming-source cases at shell steps 6, 30, 210 and 2,310.
+165 integer-root brackets and 1,320 physical addresses checked at depths 1 through 5.
+The phase clock gave 110 pure-power hits and 330 hits with an extra prime factor.
+
+To reproduce the Lean checks, compile WitnessCommonPivots first, then WitnessSquareCatalog, WitnessCommonClocks
+and LegendreShellReturns, followed by LegendreFirstMixedBand, against the pinned dependencies, with -DwarningAsError=true. Invoke
+leanchecker -v Goldbach.Research.PairedContinuation.<module> for each module.
+The sufficiently-large analytic deduction, its unspecified onset and the ongoing
+v1.3 production build are outside this five-module kernel audit.

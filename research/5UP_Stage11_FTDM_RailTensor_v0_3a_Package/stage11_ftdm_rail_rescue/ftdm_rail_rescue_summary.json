@@ -1,0 +1,15 @@
+{
+  "W": 210,
+  "tested_shells_recomputed": 515,
+  "prior_full_shell_positives": 4485,
+  "rail_whole_positive": 493,
+  "rail_positive_after_subdivision": 22,
+  "inconclusive": 0,
+  "max_depth_allowed": 1,
+  "depth_distribution": {
+    "0": 493,
+    "1": 22
+  },
+  "total_shells_accounted": 5000,
+  "source": "exact cube-root rough and modulo12 wheel \u00d7 cofactor periodic prefix, no prime-label queries"
+}

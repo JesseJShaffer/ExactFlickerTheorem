@@ -1,0 +1,418 @@
+{
+  "status": "Reused exact finite counts with source/data reconciliation; no fresh full enumeration or Lean numerical certification.",
+  "method": "frozen_qCut31_evidence_crosswalk",
+  "fresh_full_enumeration": false,
+  "credit_bank": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31
+  ],
+  "historical_credit_bank": "All primes\u226431; sources2 and3 are empty on this J carrier.",
+  "historical_qcut_index": 2,
+  "points": [
+    {
+      "M": 2097153,
+      "E": 4194306,
+      "H": 2097152,
+      "supply": 140336,
+      "saved_exact_full_cap": 254394,
+      "saved_exact_earlier_cap": 254394,
+      "guarded_final_capacity": 1,
+      "ideal_guarded_promotion_cap": 254395,
+      "supply_minus_ideal_cap": -114059,
+      "exact_fixed_bank_deficit": 114059,
+      "current_grouped_promotion_cap": 314279,
+      "remaining_counting_overestimate": 59884,
+      "ideal_fixed_bank_strict": false,
+      "minimum_reflected_address": 2097154,
+      "maximum_bank_source_square": 961,
+      "all_bank_square_clips_inactive_inside_carrier": true,
+      "owner_rows_baseline_reconciled": 226,
+      "saved_selected_exact_credit_rows_reconciled": 12,
+      "final_owner": {
+        "q": 1447,
+        "O": 1,
+        "J": 1,
+        "old_b": 1,
+        "exact_credit": 1,
+        "ideal_row_cap": 0,
+        "current_grouped_row_cap": 0
+      },
+      "saved_adaptive_first_strict_cutoff": 661,
+      "saved_adaptive_guarded_margin": 66
+    },
+    {
+      "M": 2097154,
+      "E": 4194308,
+      "H": 2097153,
+      "supply": 140336,
+      "saved_exact_full_cap": 196734,
+      "saved_exact_earlier_cap": 196734,
+      "guarded_final_capacity": 1,
+      "ideal_guarded_promotion_cap": 196735,
+      "supply_minus_ideal_cap": -56399,
+      "exact_fixed_bank_deficit": 56399,
+      "current_grouped_promotion_cap": 224613,
+      "remaining_counting_overestimate": 27878,
+      "ideal_fixed_bank_strict": false,
+      "minimum_reflected_address": 2097155,
+      "maximum_bank_source_square": 961,
+      "all_bank_square_clips_inactive_inside_carrier": true,
+      "owner_rows_baseline_reconciled": 227,
+      "saved_selected_exact_credit_rows_reconciled": 12,
+      "final_owner": {
+        "q": 1447,
+        "O": 1,
+        "J": 1,
+        "old_b": 1,
+        "exact_credit": 1,
+        "ideal_row_cap": 0,
+        "current_grouped_row_cap": 0
+      },
+      "saved_adaptive_first_strict_cutoff": 643,
+      "saved_adaptive_guarded_margin": 127
+    },
+    {
+      "M": 111546646,
+      "E": 223093292,
+      "H": 111546645,
+      "supply": 5896966,
+      "saved_exact_full_cap": 10172581,
+      "saved_exact_earlier_cap": 10172581,
+      "guarded_final_capacity": 1,
+      "ideal_guarded_promotion_cap": 10172582,
+      "supply_minus_ideal_cap": -4275616,
+      "exact_fixed_bank_deficit": 4275616,
+      "current_grouped_promotion_cap": 12379745,
+      "remaining_counting_overestimate": 2207163,
+      "ideal_fixed_bank_strict": false,
+      "minimum_reflected_address": 111546647,
+      "maximum_bank_source_square": 961,
+      "all_bank_square_clips_inactive_inside_carrier": true,
+      "owner_rows_baseline_reconciled": 1287,
+      "saved_selected_exact_credit_rows_reconciled": 13,
+      "final_owner": {
+        "q": 10559,
+        "O": 1,
+        "J": 1,
+        "old_b": 1,
+        "exact_credit": 1,
+        "ideal_row_cap": 0,
+        "current_grouped_row_cap": 0
+      },
+      "saved_adaptive_first_strict_cutoff": 5477,
+      "saved_adaptive_guarded_margin": 38
+    },
+    {
+      "M": 111546648,
+      "E": 223093296,
+      "H": 111546647,
+      "supply": 5896965,
+      "saved_exact_full_cap": 14426204,
+      "saved_exact_earlier_cap": 14426204,
+      "guarded_final_capacity": 1,
+      "ideal_guarded_promotion_cap": 14426205,
+      "supply_minus_ideal_cap": -8529240,
+      "exact_fixed_bank_deficit": 8529240,
+      "current_grouped_promotion_cap": 18826920,
+      "remaining_counting_overestimate": 4400715,
+      "ideal_fixed_bank_strict": false,
+      "minimum_reflected_address": 111546649,
+      "maximum_bank_source_square": 961,
+      "all_bank_square_clips_inactive_inside_carrier": true,
+      "owner_rows_baseline_reconciled": 1285,
+      "saved_selected_exact_credit_rows_reconciled": 12,
+      "final_owner": {
+        "q": 10559,
+        "O": 1,
+        "J": 1,
+        "old_b": 1,
+        "exact_credit": 1,
+        "ideal_row_cap": 0,
+        "current_grouped_row_cap": 0
+      },
+      "saved_adaptive_first_strict_cutoff": 5443,
+      "saved_adaptive_guarded_margin": 874
+    }
+  ],
+  "definition_reconciliation": [
+    {
+      "topic": "Physical bank and interval",
+      "result": "The saved odd n\u2208[3,M\u22121] reflects to g=2M\u2212n in the native upper bank [M+1,2M\u22123]. Even reflected lower addresses cannot pair with a prime upper donor in this regime."
+    },
+    {
+      "topic": "Full ownership",
+      "result": "The old least-factor row minFac(p*k)=p agrees with the compiled native owner/cofactor bridge. k\u2265p and p*k\u2264M\u22121 preserve the full square-cutoff carrier and every cofactor rank."
+    },
+    {
+      "topic": "Target-dividing outer owners",
+      "result": "Both constructions omit exactly p\u22232M; all retained p satisfy p\u00b2\u2264M\u22121 and p\u22242M. Owner2 is consequently absent."
+    },
+    {
+      "topic": "Joint carrier",
+      "result": "For p\u22655 both use the same owned row intersected with k and reflected g on mod-12 unit rails. The original residue expression matches the current existential collision-mask definition."
+    },
+    {
+      "topic": "Low source3",
+      "result": "When present, p=3 keeps J=O and old_b=A. The exact union subtraction cannot reduce the cap below A, and the saved refined row equals A at every recorded cutoff."
+    },
+    {
+      "topic": "Credit sources2 and3",
+      "result": "The historical Q\u226431 bank and current Q={5,\u2026,31} give the same credit union: g is odd throughout; high-owner J forces g mod12 to be a unit, and for p=3, g\u2261E mod3\u22600 because that owner is retained only when3\u2224E."
+    },
+    {
+      "topic": "Diagonal ell=p",
+      "result": "No retained row has a diagonal credit: p\u2223(E\u2212p*k) would imply p\u2223E, contrary to the outer-owner filter."
+    },
+    {
+      "topic": "Target-dividing credit sources",
+      "result": "Credit sources are not globally pruned by ell\u2223E. Earlier resonant sources are automatically empty through cofactor ownership; later target-dividing sources remain eligible. The original reflected-LPF threshold respects this distinction."
+    },
+    {
+      "topic": "Proper square onset",
+      "result": "The original code checks LPF(g)\u00b2\u2264g before recording credit. For these four points and Q\u226431, g\u2265M+1>31\u00b2, so the explicit reciprocal square clips do not further shorten the physical carrier."
+    },
+    {
+      "topic": "Union and multiplicity",
+      "result": "For the contiguous prime bank\u226431, an address has any proper strike iff its reflected LPF\u226431. Recording its LPF counts that physical address once, agreeing with jointCreditUnion."
+    },
+    {
+      "topic": "Exact cap",
+      "result": "The historical min(old_b,J\u2212credit_union) is exactly the current ideal row expression. Its saved aggregate is reused; selected exact rows and full baseline sums are reconciled without re-enumeration."
+    },
+    {
+      "topic": "Promotion",
+      "result": "All owners lie at or below the stored final q. Its saved exact row cap is0, while the target-aware final-source capacity is1, so ideal guarded promotion cap equals the saved exact full cap plus1."
+    }
+  ],
+  "frozen_input_sha256": {
+    "AnchoredJointCreditDiagnostic.json": "c2e40949a68047788440ca44716a20fcd984ee2d9208b4dcc0fb0fee46770fa6",
+    "AnchoredJointCreditDiagnostic.cpp": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+    "AnchoredJointCreditDiagnostic.py": "5b65a66ca0afa1a49d2c1f91f626c026da0ec80a1a993b2e2f6770f9bb0593b7",
+    "PromotionCapacityDiagnostic.json": "885839f466074c746763bcc6eb8c0b297b32d5464701df9d8fb8da5f5e080bb0",
+    "ShortWindowCreditDiagnostic.json": "4ac68ff4f01cc6bad9b9b6281016b37d323ff830c25b7429734263eb8e757e96",
+    "VetoRefinementDiagnostic.json": "48e36872186bf9b1750e173c725afb9debb0747cb2e8ef269ee840f51a4bea18"
+  },
+  "source_sha256": {
+    "Verification/AnchoredJointCreditDiagnostic.cpp": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+    "MURClosure/NativePvenCofactor.lean": "b99b78c1ef7704870482f404265955888c1f61041d4238ad6d5663acaaf4ab24",
+    "MURClosure/JointPlacementCredit.lean": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+    "MURClosure/SixFamilyCollision.lean": "f4313d32d97f5e5dba618f492f6b8b3a9e9f67ec45805665d91b70a7253cfa17",
+    "MURClosure/UpperRasterCollision.lean": "f5a8c6a24df754217aef78eef7c4624e6da01467047b8768960f7d3684bfef61",
+    "MURClosure/UpperRasterMUR.lean": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02",
+    "MURClosure/PromotionOwnerLedger.lean": "ef43e66f43d75066b9acc6789a2a91a334f6fc28af5a6e4761bb6dbb1ae21b28",
+    "MURClosure/LastSourceCapacity.lean": "0da768274105a7c990f3cfa79cc5905df2dfbed2d21fc15c42e0cfc877dd8636"
+  },
+  "evidence_locations": [
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 15,
+      "anchor": "constexpr std::array<u32, 4> CUTS",
+      "observed_source_line": "constexpr std::array<u32, 4> CUTS{7, 19, 31, 97};"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 90,
+      "anchor": "if (E % p == 0) continue;",
+      "observed_source_line": "if (E % p == 0) continue;"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 101,
+      "anchor": "for (u32 n = 3; n <= U; n += 2)",
+      "observed_source_line": "for (u32 n = 3; n <= U; n += 2) {"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 116,
+      "anchor": "const bool joint = p < 5",
+      "observed_source_line": "const bool joint = p < 5 || (unit12(k) && unit12(g));"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 122,
+      "anchor": "const u32 first_strike = sieve.odd_lpf[g / 2]",
+      "observed_source_line": "const u32 first_strike = sieve.odd_lpf[g / 2];"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 125,
+      "anchor": "first_strike) * first_strike <= g",
+      "observed_source_line": "require(u64(first_strike) * first_strike <= g && g % first_strike == 0,"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 131,
+      "anchor": "if (first_strike <= CUTS[i])",
+      "observed_source_line": "if (first_strike <= CUTS[i]) ++row.credit[i];"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 139,
+      "anchor": "row.old_cap = row.p < 5",
+      "observed_source_line": "row.old_cap = row.p < 5 ? row.actual : std::min(row.owned, row.clock);"
+    },
+    {
+      "path": "Verification/AnchoredJointCreditDiagnostic.cpp",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/AnchoredJointCreditDiagnostic.cpp",
+      "sha256": "c35b2a07b52ec0b062f551dcdb6e78d3a193bf49ebcbeef9d0a84ac6b6131df0",
+      "line": 146,
+      "anchor": "row.refined[i] = std::min",
+      "observed_source_line": "row.refined[i] = std::min(row.old_cap, row.joint - row.credit[i]);"
+    },
+    {
+      "path": "MURClosure/NativePvenCofactor.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/NativePvenCofactor.lean",
+      "sha256": "b99b78c1ef7704870482f404265955888c1f61041d4238ad6d5663acaaf4ab24",
+      "line": 81,
+      "anchor": "theorem mem_ownedPvenCofactors_iff_product",
+      "observed_source_line": "theorem mem_ownedPvenCofactors_iff_product {L U p k : \u2115} (hp : p.Prime) :"
+    },
+    {
+      "path": "MURClosure/JointPlacementCredit.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/JointPlacementCredit.lean",
+      "sha256": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+      "line": 25,
+      "anchor": "def jointOwnedCofactors",
+      "observed_source_line": "def jointOwnedCofactors (E L U p : \u2115) : Finset \u2115 :="
+    },
+    {
+      "path": "MURClosure/JointPlacementCredit.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/JointPlacementCredit.lean",
+      "sha256": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+      "line": 34,
+      "anchor": "def jointProperCredit",
+      "observed_source_line": "def jointProperCredit (E L U p q : \u2115) : Finset \u2115 :="
+    },
+    {
+      "path": "MURClosure/JointPlacementCredit.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/JointPlacementCredit.lean",
+      "sha256": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+      "line": 39,
+      "anchor": "def jointCreditUnion",
+      "observed_source_line": "def jointCreditUnion (E L U p : \u2115) (Q : Finset \u2115) : Finset \u2115 :="
+    },
+    {
+      "path": "MURClosure/JointPlacementCredit.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/JointPlacementCredit.lean",
+      "sha256": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+      "line": 236,
+      "anchor": "def murUpperJointCreditCap",
+      "observed_source_line": "def murUpperJointCreditCap (A M : \u2115) (hM : 6 \u2264 M) (Q : Finset \u2115) : \u2115 :="
+    },
+    {
+      "path": "MURClosure/SixFamilyCollision.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/SixFamilyCollision.lean",
+      "sha256": "f4313d32d97f5e5dba618f492f6b8b3a9e9f67ec45805665d91b70a7253cfa17",
+      "line": 28,
+      "anchor": "def cofactorCollisionResidues",
+      "observed_source_line": "def cofactorCollisionResidues (E p : \u2115) : Finset \u2115 :="
+    },
+    {
+      "path": "MURClosure/UpperRasterCollision.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/UpperRasterCollision.lean",
+      "sha256": "f5a8c6a24df754217aef78eef7c4624e6da01467047b8768960f7d3684bfef61",
+      "line": 25,
+      "anchor": "def murUpperCollisionRowCap",
+      "observed_source_line": "def murUpperCollisionRowCap (A M : \u2115) (hM : 6 \u2264 M) (p : \u2115) : \u2115 :="
+    },
+    {
+      "path": "MURClosure/UpperRasterMUR.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/UpperRasterMUR.lean",
+      "sha256": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02",
+      "line": 116,
+      "anchor": "def murUpperPrimeBank",
+      "observed_source_line": "def murUpperPrimeBank (A M : \u2115) (hM : 3 \u2264 M) : Finset \u2115 :="
+    },
+    {
+      "path": "MURClosure/PromotionOwnerLedger.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/PromotionOwnerLedger.lean",
+      "sha256": "ef43e66f43d75066b9acc6789a2a91a334f6fc28af5a6e4761bb6dbb1ae21b28",
+      "line": 80,
+      "anchor": "def promotionEarlierOwners",
+      "observed_source_line": "def promotionEarlierOwners (M q : \u2115) : Finset \u2115 :="
+    },
+    {
+      "path": "MURClosure/PromotionOwnerLedger.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/PromotionOwnerLedger.lean",
+      "sha256": "ef43e66f43d75066b9acc6789a2a91a334f6fc28af5a6e4761bb6dbb1ae21b28",
+      "line": 145,
+      "anchor": "def promotionEarlierCreditCap",
+      "observed_source_line": "def promotionEarlierCreditCap (A M q : \u2115) (hM : 6 \u2264 M) (Q : Finset \u2115) : \u2115 :="
+    },
+    {
+      "path": "MURClosure/LastSourceCapacity.lean",
+      "absolute_path": "/workspace/scratch/f9893c601305/reciprocal_work/MURClosure/LastSourceCapacity.lean",
+      "sha256": "0da768274105a7c990f3cfa79cc5905df2dfbed2d21fc15c42e0cfc877dd8636",
+      "line": 229,
+      "anchor": "theorem native_promotion_upper_failure_card_le_guarded",
+      "observed_source_line": "theorem native_promotion_upper_failure_card_le_guarded (s : PnPlusOneEvolutionStep)"
+    }
+  ],
+  "diagnostic_sha256": {
+    "FixedBankCeilingDiagnostic.py": "0f865f72ab9c9f96735244e71b5212ac9a2fa11395110ef4c664d92de961763e"
+  },
+  "anchor_provider_status": [
+    {
+      "E": 4194304,
+      "M": 2097152,
+      "status": "previously independently compiled native prefix",
+      "declaration": "SquareTailCoverage.goldbach_through_4194304"
+    },
+    {
+      "E": 223093290,
+      "M": 111546645,
+      "status": "actual source read; not independently kernel replayed",
+      "declaration": "MirroredMUR.goldbach_through_223093290"
+    }
+  ],
+  "checks": {
+    "all_frozen_inputs_unchanged": true,
+    "original_recorded_source_hashes_match": true,
+    "all_four_targets_and_supplies_match": true,
+    "anchor_statuses_preserved": true,
+    "all_owner_baseline_fields_reconciled": true,
+    "all_saved_selected_exact_rows_reconciled": true,
+    "source_three_preserved": true,
+    "historical_and_current_collision_masks_agree": true,
+    "final_owner_exact_rows_zero": true,
+    "guarded_final_capacity_one": true,
+    "all_fixed_bank_ideal_margins_non_strict": true
+  },
+  "unverified_or_reused": [
+    "The original numerical execution is reused as finite evidence; it is not a Lean-certified finite proof.",
+    "Full per-owner qCut31 credit rows were not retained. Exact aggregate caps are imported from the frozen original output; only its stored selected credit rows are individually reconciled.",
+    "No original sieve or full credit enumeration was rerun. Carrier equivalence is supported by source inspection, the compiled ownership bridge, and the recorded arithmetic reconciliation."
+  ],
+  "scope": "Perfect fixed-Q ownership/overlap accounting with the current J and old_b cannot make this particular strict receiver succeed on these four targets. No claim about every possible proof or every target is made.",
+  "resources": {
+    "cpu_count": 1,
+    "affinity": [
+      0
+    ],
+    "peak_rss_kib": 35968,
+    "elapsed_seconds": 0.4220203630029573
+  }
+}

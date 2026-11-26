@@ -1,0 +1,170 @@
+{
+  "audit": "Native Omega v4.0 Pre-Audit (P1, ExactFlickerTheorem v1.14.0)",
+  "passed": true,
+  "workers": 6,
+  "suite1_rotor_and_osp_range_1_to_100k": {
+    "checked_magnitudes": 100000,
+    "signed_coords_covered": 200001,
+    "even_bigOmega_zero_im_verified": 49856,
+    "p2_semiprimes_neg_one_real": 23313,
+    "sqa_squares_neg_one_real": 65,
+    "primes_pos_one_imag": 9592,
+    "complete_multiplicativity_pairs_verified": 40000
+  },
+  "suite2_fixtures_and_neg_grid": {
+    "bang_zero_symmetry_pass": true,
+    "neg15_vs_neg20_vs_pos20_pass": true,
+    "neg_pseudoprime_imag_S_up_to_T500": true,
+    "shared_source_32_96_pass": true,
+    "cofactor_315_1859_pass": true
+  },
+  "suite3_screened_horizons": {
+    "mod30_rough_lt343_exact_prime_iff_im1_count": 90,
+    "w30030_rough_lt4913_exact_prime_iff_im1_count": 942,
+    "first_wrap5_N": 32,
+    "first_wrap5_mod30": 16807,
+    "first_wrap5_w30030": 1419857
+  },
+  "suite4_wheel_and_7way_pven": {
+    "even_E_up_to_40000_tier_counts": {
+      "8": 6667,
+      "7": 5333,
+      "6": 7999
+    },
+    "signed_pven_7way_checks": 120006
+  },
+  "suite5_quarter_turn_euler_product": [
+    {
+      "case": "zeta_s2.5",
+      "dirichlet_partial_5000": [
+        0.9464560223354889,
+        0.26375740334716574
+      ],
+      "euler_product_5000": [
+        0.946455861506165,
+        0.26375708201347187
+      ],
+      "factor_identity_err": 0.0,
+      "series_vs_euler_diff": 3.5933468275773383e-07
+    },
+    {
+      "case": "zeta_s2.5+3i",
+      "dirichlet_partial_5000": [
+        1.1295601613863775,
+        -0.1763431238998923
+      ],
+      "euler_product_5000": [
+        1.1295599876030142,
+        -0.17634301506145428
+      ],
+      "factor_identity_err": 7.050626451071251e-15,
+      "series_vs_euler_diff": 2.050523419355691e-07
+    },
+    {
+      "case": "chi4_s2.5",
+      "dirichlet_partial_5000": [
+        0.9962549137134381,
+        -0.054678442657484956
+      ],
+      "euler_product_5000": [
+        0.9962549083292791,
+        -0.05467843930035143
+      ],
+      "factor_identity_err": 0.0,
+      "series_vs_euler_diff": 6.345038514716703e-09
+    },
+    {
+      "case": "chi4_s2.5+3i",
+      "dirichlet_partial_5000": [
+        0.9917667002627087,
+        0.057601214598599376
+      ],
+      "euler_product_5000": [
+        0.9917666958380775,
+        0.05760121937070225
+      ],
+      "factor_identity_err": 1.289840339314203e-14,
+      "series_vs_euler_diff": 6.507712903373103e-09
+    }
+  ],
+  "suite6_bisected_anchor_modular_frequency": [
+    {
+      "anchor_name": "arbitrary_1000",
+      "A": 1000,
+      "exact_integer_prime_cycles": {
+        "2": 500,
+        "5": 200
+      },
+      "exact_integer_prime_sq_cycles": {
+        "4": 250,
+        "25": 40
+      },
+      "max_dft_orthogonality_err_on_divisors": 1.0791887509375933e-12,
+      "first_nondivisor_prime": 3,
+      "nondivisor_boundary_leakage": 0.9999999999992959
+    },
+    {
+      "anchor_name": "primorial_P3_30",
+      "A": 30,
+      "exact_integer_prime_cycles": {
+        "2": 15,
+        "3": 10,
+        "5": 6
+      },
+      "exact_integer_prime_sq_cycles": {},
+      "max_dft_orthogonality_err_on_divisors": 3.831878116016778e-15,
+      "first_nondivisor_prime": 7,
+      "nondivisor_boundary_leakage": 1.801937735804843
+    },
+    {
+      "anchor_name": "factorial_6fact_720",
+      "A": 720,
+      "exact_integer_prime_cycles": {
+        "2": 360,
+        "3": 240,
+        "5": 144
+      },
+      "exact_integer_prime_sq_cycles": {
+        "4": 180,
+        "9": 80
+      },
+      "max_dft_orthogonality_err_on_divisors": 1.224231498562474e-12,
+      "first_nondivisor_prime": 7,
+      "nondivisor_boundary_leakage": 1.0000000000003824
+    },
+    {
+      "anchor_name": "squarorial_P3sq_900",
+      "A": 900,
+      "exact_integer_prime_cycles": {
+        "2": 450,
+        "3": 300,
+        "5": 180
+      },
+      "exact_integer_prime_sq_cycles": {
+        "4": 225,
+        "9": 100,
+        "25": 36
+      },
+      "max_dft_orthogonality_err_on_divisors": 9.85077022105645e-13,
+      "first_nondivisor_prime": 7,
+      "nondivisor_boundary_leakage": 2.2469796037175107
+    },
+    {
+      "anchor_name": "primorial_P6_30030",
+      "A": 30030,
+      "exact_integer_prime_cycles": {
+        "2": 15015,
+        "3": 10010,
+        "5": 6006,
+        "7": 4290,
+        "11": 2730,
+        "13": 2310
+      },
+      "exact_integer_prime_sq_cycles": {},
+      "max_dft_orthogonality_err_on_divisors": 5.1356189868247495e-11,
+      "first_nondivisor_prime": 17,
+      "nondivisor_boundary_leakage": 5.418975723701331
+    }
+  ],
+  "elapsed_ms": 462.41
+}

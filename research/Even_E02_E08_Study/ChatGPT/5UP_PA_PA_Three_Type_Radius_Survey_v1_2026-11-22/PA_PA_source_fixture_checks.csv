@@ -1,0 +1,15 @@
+E,field,expected,observed,pass
+2410,mid_pref_PA_PA,11,11,True
+4810,mid_pref_PA_PA,5,5,True
+2402,mid_pref_PA_PA,2,2,True
+4802,mid_pref_PA_PA,1,1,True
+30030,g2_shield_PA_PA,23,23,True
+30030,g2_outer_PA_PA,476,476,True
+60060,g2_shield_PA_PA,20,20,True
+60060,g2_outer_PA_PA,837,837,True
+24004,g3_PA_PA,38,38,True
+24008,g3_PA_PA,31,31,True
+60100,g3_PA_PA,106,106,True
+60104,g3_PA_PA,87,87,True
+10262,mid_2A_PA_PA,0,0,True
+14132,mid_2A_PA_PA,0,0,True

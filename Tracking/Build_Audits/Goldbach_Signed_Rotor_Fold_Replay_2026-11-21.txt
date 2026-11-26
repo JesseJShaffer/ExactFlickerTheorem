@@ -1,0 +1,144 @@
+Goldbach signed-fold and Native Omega v4 research verification
+21 November 2026, Phoenix. The run started at 51dd2de. The live upstream rotor
+and OMC sources match the Native Omega v4 checkpoint fad19a9. The final
+Goldbach workspace sources and replay are identified individually by hash.
+
+Lean 4.36.0 compiled the two live V4 producers and all three opt-in research
+modules with -DwarningAsError=true using the pinned project/Mathlib dependency
+objects and an isolated output directory. The signed producer spine was also
+rebuilt from the worktree. Each of the five final modules passed independent
+kernel replay. All 23 new public theorems and the measuredLedger constructor
+were inspected. The only axioms were propext, Classical.choice and Quot.sound.
+All three new sources are ASCII. The standalone source scan found zero tokens
+for sorry, admit, axiom, decide, native_decide or the omega tactic.
+
+The new namespaced fold filter was also checked equal in Lean, for every M and C,
+to the existing ShellFactorGeometry.pairedLoss M C. Its mixed-owner module imports
+ForwardBitmapStepping directly. This keeps its dependency tree discrete.
+
+Targeted rebuild in an initialized Lake checkout from the ExactFlickerTheorem root
+
+  lake build +Goldbach.Research.PairedContinuation.SignedPvenFoldLedger +Goldbach.Research.PairedContinuation.ScreenedRotorFold +Goldbach.Research.PairedContinuation.MixedOwnerRootFold
+
+The recorded run invoked the pinned lean compiler with isolated .olean outputs
+and leanchecker -v on each module. This receipt covers the listed Lean builds.
+The canonical workspace check below is the read-only structural audit.
+
+kernel ExactSpecies.NativeOmegaV4_QuarterTurnRotor
+replaying ExactSpecies.NativeOmegaV4_QuarterTurnRotor
+kernel Operations.OMC.NativeOmegaV4_OSPBridge
+replaying Operations.OMC.NativeOmegaV4_OSPBridge
+kernel Goldbach.Research.PairedContinuation.SignedPvenFoldLedger
+replaying Goldbach.Research.PairedContinuation.SignedPvenFoldLedger
+kernel Goldbach.Research.PairedContinuation.ScreenedRotorFold
+replaying Goldbach.Research.PairedContinuation.ScreenedRotorFold
+kernel Goldbach.Research.PairedContinuation.MixedOwnerRootFold
+replaying Goldbach.Research.PairedContinuation.MixedOwnerRootFold
+
+Read-only canonical audit
+
+  python3 -B Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py --strict-mathlib
+
+  WARN: RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate: file length 1167 lines exceeds target cap 900
+ExactFlickerTheorem Audit v1.14.0: passed=True | modules=148 (backbone=128, twin=5, rh_discrete=1, rh_complex_quarantined=8, legendre_discrete=6) | stubs=0 | active_lean=148 | specsheets=148/148 | namespaces=True | DAG_acyclic=True | RC_quarantine=True (mathlib_files=1704)
+
+Additional import walk on each opt-in research source using the project quarantine patterns
+
+SignedPvenFoldLedger: 134 project modules, 1751 Mathlib imports, zero quarantine matches
+ScreenedRotorFold: 137 project modules, 1751 Mathlib imports, zero quarantine matches
+MixedOwnerRootFold: 125 project modules, 1751 Mathlib imports, zero quarantine matches
+
+Physical replay
+
+  python3 -B Tracking/Build_Audits/audit_goldbach_signed_rotor_fold.py > /tmp/goldbach_signed_rotor_fold.json
+  cmp /tmp/goldbach_signed_rotor_fold.json Tracking/Build_Audits/Goldbach_Signed_Rotor_Fold_2026-11-21.json
+
+Two replays produced identical JSON. On 2,999 even targets they compared
+4,498,500 oriented rows and 174,941 unordered prime pairs. The other checks
+cover signed bands, mod-30 clipping, sharp rotor cutoffs and two distant
+shell sizes. Persistent output is the JSON listed below.
+
+SHA-256 under ExactFlickerTheorem
+
+f45df30d5c335ccf5de0f48f3de8cc3f0060862f5377cbe06bdcf43abcadb28a  ExactSpecies/NativeOmegaV4_QuarterTurnRotor.lean
+2303a0b96d0f3fb88efeaf5d6137f5de268269ef23d00777fbb1b60093aea87b  Operations/OMC/NativeOmegaV4_OSPBridge.lean
+8746266e356d282ecd5e72083d6c2620f6a42d6771af4789e22b898ed604e7f3  Goldbach/Research/PairedContinuation/SignedPvenFoldLedger.lean
+b02bd3af8482b3657c6cbb7be0b9b156b82a45305d9abee9b8f9c06f9b17067c  Goldbach/Research/PairedContinuation/ScreenedRotorFold.lean
+1110bf016d4add57c84985032e246630c0d61fb24d8e7a791ade54b12ab541be  Goldbach/Research/PairedContinuation/MixedOwnerRootFold.lean
+e446e0ad629f1eef3366e749fd32edcb4f31821df50be2d5a549b2dea65f978d  Tracking/Build_Audits/audit_goldbach_signed_rotor_fold.py
+3ff861c6fa4ff50910437ce61d735681466f25cd79c38ab88855e17223ca9240  Tracking/Build_Audits/Goldbach_Signed_Rotor_Fold_2026-11-21.json
+
+Final Lean axiom output
+
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.exact_square_lane_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.square_roots_empty_of_mod_six_eq_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.root_phase_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.rough_root_passes_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.screened_roots_eq_phase_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.mem_ownerBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.bandpass_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.measuredLedger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.frame_winners_from_signed_bands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.reflected_prime_square_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedFold.reflected_same_owner_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.rotor_im_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.prime_iff_rotor_below_fifth_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.sample_repeat_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.eligible_prefix_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.prime_iff_screened_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.composite_at_five_prime_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.frame_winners_from_screened_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.fold_with_five_successors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.prefix_after_thirteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ScreenedRotorFold.boundary_row_after_thirteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.MixedOwnerRootFold.two_root_candidates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.MixedOwnerRootFold.unique_divisors_in_wing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.MixedOwnerRootFold.mixed_credit_from_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

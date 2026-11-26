@@ -1,9 +1,10 @@
 name = "ExactFlickerTheorem"
-version = "0.5.0"
+version = "0.10.0"
 buildDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/build"
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
-# Stage 1–5 activated: Topologies, PrimePulseGenerator, ExactSpecies, FlickerWaveform & FTDM_Orthogonal_WaveModulator library targets live.
-defaultTargets = ["Topologies", "PrimePulseGenerator", "ExactSpecies", "FlickerWaveform", "FTDM_Orthogonal_WaveModulator"]
+# Stage 1–9 defaultTargets (118/118 discrete spine + 3 legacy quarantined leaves).
+# Stage 10 RiemannHypothesisDiscrete (#119) & QUARANTINED RiemannHypothesisComplexBridge (#120-#123) remain strictly opt-in!
+defaultTargets = ["Topologies", "PrimePulseGenerator", "ExactSpecies", "FlickerWaveform", "FTDM_Orthogonal_WaveModulator", "LimitsAndBounds", "Operations", "Goldbach", "TwinPrimes"]
 
 [leanOptions]
 autoImplicit = false
@@ -32,20 +33,76 @@ globs = ["FlickerWaveform.+"]
 [[lean_lib]]
 name = "FTDM_Orthogonal_WaveModulator"
 globs = ["FTDM_Orthogonal_WaveModulator.+"]
-#
-# [[lean_lib]]
-# name = "LimitsAndBounds"
-#
-# [[lean_lib]]
-# name = "Operations"
-#
-# [[lean_lib]]
-# name = "Goldbach"
-#
-# [[lean_lib]]
-# name = "TwinPrimes"
+
+[[lean_lib]]
+name = "LimitsAndBounds"
+globs = ["LimitsAndBounds.+"]
+
+[[lean_lib]]
+name = "Operations"
+globs = ["Operations.+"]
+
+[[lean_lib]]
+name = "Goldbach"
+globs = [
+  "Goldbach.limits.+",
+  "Goldbach.CayleyTrianglesPyelotomy",
+  "Goldbach.CountercaseGoldbachRules",
+  "Goldbach.ExactFlickerGeneralizedGoldbachBinary",
+  "Goldbach.FubiniCellTranspose6dPlacement",
+  "Goldbach.GoldbachEvenSpecies",
+  "Goldbach.OtherLocalLawsAndLimits",
+  "Goldbach.SecantParabola",
+  "Goldbach.SemiprimeWitness",
+  "Goldbach.SemiprimeWitnessLock",
+  "Goldbach.TernaryCrossover",
+  "Goldbach.ValidGoldbachEvenRules",
+]
+
+[[lean_lib]]
+name = "TwinPrimes"
+globs = [
+  "TwinPrimes.TwinWaveFunctions",
+  "TwinPrimes.TwinReciprocalSegmentReduction",
+  "TwinPrimes.TwinMod24ParityExclusion",
+  "TwinPrimes.TwinSegmentRelayAndBisection",
+  "TwinPrimes.TwinLowerRailSquareImmunityWeld",
+  "TwinPrimes.SignedPolignacTwinBridge",
+]
+
+[[lean_lib]]
+name = "GoldbachResearch"
+roots = ["Goldbach.Research"]
+globs = ["Goldbach.Research.+"]
+
+[[lean_lib]]
+name = "TwinPrimesResearch"
+roots = ["TwinPrimes.Research"]
+globs = ["TwinPrimes.Research.+"]
+
+# Opt-in Stage 10 Discrete Core (#119 — pure ℕ/ℤ, 0 ℝ/ℂ imports; never in defaultTargets):
+[[lean_lib]]
+name = "RiemannHypothesisDiscrete"
+roots = ["RiemannHypothesis.SingleSourceFlickerAndGaussBurau"]
+globs = ["RiemannHypothesis.SingleSourceFlickerAndGaussBurau"]
+
+# Opt-in Stage 10 QUARANTINED Complex Analytic Bridge (#120-#123 — NEVER in defaultTargets):
+[[lean_lib]]
+name = "RiemannHypothesisComplexBridge"
+roots = ["RiemannHypothesis.ComplexBridge"]
+globs = ["RiemannHypothesis.ComplexBridge.+"]
+
+# Opt-in Stage 10 GRH Research Extensions (NEVER in defaultTargets):
+[[lean_lib]]
+name = "RiemannHypothesisResearch"
+roots = ["RiemannHypothesis.Research"]
+globs = ["RiemannHypothesis.Research.+"]
+
+# Opt-in Stage 11 Discrete Legendre Closure (5/5 pure ℕ/ℤ/ℚ; builds via `lake build LegendreClosure`):
+[[lean_lib]]
+name = "LegendreClosure"
+roots = ["LegendreClosure"]
+globs = ["LegendreClosure.+"]
 #
 # [[lean_lib]]
 # name = "ExactFlickerTheorem"
-
-

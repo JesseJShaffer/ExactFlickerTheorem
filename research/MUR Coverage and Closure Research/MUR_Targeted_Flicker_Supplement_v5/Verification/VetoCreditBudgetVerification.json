@@ -1,0 +1,81 @@
+{
+  "module": "MURClosure.VetoCreditBudget",
+  "source_sha256": "60e476d23d845caba105d6e78cf72d222c4d202ee11cc1e04324f5fc621f1c78",
+  "public_theorem_count": 7,
+  "theorems": [
+    "blockCreditFirstSourceFloor_le_union",
+    "shortCreditFirstSourceFloor_le_blockCreditFirstSourceFloor",
+    "blockCreditCombinedFloor_le_union",
+    "murUpperBlockCreditRowCap_bounds",
+    "murUpperBlockCreditCap_bounds",
+    "native_promotion_blockCredit_floor",
+    "square_horizon_blockCredit_budget_winner"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/VetoCreditBudget_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/VetoCreditBudget_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/VetoCreditBudget_kernel.log"
+    }
+  },
+  "audit_source": "Verification/VetoCreditBudgetAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.blockCreditFirstSourceFloor_le_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.shortCreditFirstSourceFloor_le_blockCreditFirstSourceFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.blockCreditCombinedFloor_le_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.murUpperBlockCreditRowCap_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.murUpperBlockCreditCap_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_blockCredit_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.square_horizon_blockCredit_budget_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "full_square_cutoff": true,
+  "cofactor_rank_restriction": false,
+  "positive_margin_asserted": false,
+  "native_sources_modified": false,
+  "scope": "Grouped-veto single-source floors and tighter grouped pair ceilings feed the disjoint first-source union, preserve every prior fixed-bank cap, and supply the full physical owner and native selected-stage promotion receivers.",
+  "remaining_quantitative_obligation": "The grouped block is explicit and cannot weaken the old fixed-bank estimates. The remaining quantitative obligation is the strict prescribed-target margin; arbitrary-Q monotonicity and a positive all-target margin are not claimed."
+}

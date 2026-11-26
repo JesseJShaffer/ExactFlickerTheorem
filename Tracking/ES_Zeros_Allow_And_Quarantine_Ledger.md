@@ -39,6 +39,8 @@ These `ES_Zeros` root modules already satisfy `Lean 4.36` `module` + `@[expose] 
 
 ## Tier 2 — Clean-Room Rewrite (Valid Mechanics Using `omega` in Earlier `ES_Zeros` Steps)
 
+The 2026-11-21 ESRH audit traces Steps 30, 233 and 234 to the current opt-in Stage 10 library. It includes a release-checked example that recovers the native Euler product and fourteen-family Dirichlet partition from the current kernel. [Research inventory and proof](ES_Zeros_ESRH_Research_Inventory_2026-11-21.md) · [Declaration-level crosswalk](ES_Zeros_ESRH_Declaration_Inventory_2026-11-21.csv)
+
 These `ES_Zeros` modules (`among the 282 omega-using root files`) contain core mathematical structures needed by Stages 1–8, **but use `omega` (or legacy multi-carrier prime predicates) and must be rewritten cleanly in pure branch-free $\mathbb{N}$**:
 - **Stage 1 (`Topologies`):** `SquareOnsetWaveSumBridge_v1.lean` (`PureBaseN`), `Step83_RaysShearsAndSquareRTReciprocityMasterWeld_v1.lean` (`GeometricTopologies` & `ReciprocityRules`), `SpeciesPhase420AndClassElimination_v1.lean` (`ModularSignatures`), `Step30`/`Step233`/`Step234` *(quarantined strictly inside `Domains.RealNumbers` & `ComplexExtensionTopology`)*.
 - **Stage 2 (`PrimePulseGenerator`):** `ArithmeticPulsePrimeSquareGenerator.lean` (`PrimePulseGeneratorSource` — rewrite without `omega`) and `Step76_NativeFirstOwnershipAndDerivedPrimeGenerators_v1.lean` (`FactorialPrimorialGeneratorSource`).

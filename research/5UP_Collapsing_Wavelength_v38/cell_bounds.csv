@@ -1,0 +1,16 @@
+carrier,width,groups,singleton_donor_groups,success,failure,unresolved,actual_holes,unresolved_holes
+parent,0,4,0,53945,0,6055,15,15
+parent,240,12,0,59403,0,597,15,15
+parent,120,16,0,59782,0,218,15,15
+parent,60,31,1,59964,3,33,15,12
+parent,12,79,79,59985,15,0,15,0
+child,0,4,0,55894,0,4106,0,0
+child,240,12,0,59735,0,265,0,0
+child,120,24,0,59977,0,23,0,0
+child,60,39,1,59999,0,1,0,0
+child,12,103,103,60000,0,0,0,0
+promoted,0,4,0,36368,0,23632,0,0
+promoted,240,84,0,60000,0,0,0,0
+promoted,120,160,3,60000,0,0,0,0
+promoted,60,304,85,60000,0,0,0,0
+promoted,12,627,627,60000,0,0,0,0

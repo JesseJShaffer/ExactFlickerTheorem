@@ -1,0 +1,13 @@
+{
+  "tested_inconclusive_shells": 515,
+  "rail_rescued": 493,
+  "still_inconclusive": 22,
+  "positive_rail_histogram": {
+    "2": 255,
+    "3": 37,
+    "1": 201,
+    "0": 22
+  },
+  "strictly_positive_criterion": "at least one of the four mod12 rail-specific prospective lower margins > 0",
+  "no_full_owner_channels_or_prime_labels_used": true
+}

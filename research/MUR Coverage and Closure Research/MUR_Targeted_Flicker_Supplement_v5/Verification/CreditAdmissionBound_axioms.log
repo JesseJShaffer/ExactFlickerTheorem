@@ -1,0 +1,30 @@
+'FiveUP.MUR.ReciprocalCofactor.native_creditAdmission_clean_eq_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.creditAdmissionVeto_card_eq_clock_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.creditAdmissionLowerBound_le_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_creditAdmissionLowerBound_le_novel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_creditAdmissionGain_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpper_creditAdmissionLowerBound_le_novel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionCreditAdmissionFloor_le_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_native_admission_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.mem_cleanJoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.CatalanCorrelatedOwners.t11_lower_le_cleanJoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

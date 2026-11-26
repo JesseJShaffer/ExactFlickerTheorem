@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.5.4`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.15.1`)
 
-- **Version:** `v1.5.4`
-- **Date:** `2026-11-19`
+- **Version:** `v1.15.1`
+- **Date:** `2026-11-23`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -10,21 +10,21 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#118`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#151`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..118
-  stageNumber        : Nat           -- 1..8 (Main Backbone) or 9 (Parked TwinPrimes)
+  moduleIndex        : Nat           -- 1..151
+  stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
-  domainLib          : String        -- One of the 9 [[lean_lib]] top-level folders
-  subpackage         : Option String -- Optional 2nd-level subtree (11 canonical subtrees)
-  moduleStem         : String        -- Exact .lean / .leanholder filename stem
+  domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
+  subpackage         : Option String -- Optional 2nd-level subtree (12 canonical subtrees, incl. ComplexBridge)
+  moduleStem         : String        -- Exact .lean filename stem
   importPath         : String        -- <domainLib>[.<subpackage>].<moduleStem>
   canonicalNamespace : String        -- ExactFlickerTheorem.<importPath>
   relDiskPath        : String        -- <domainLib>[/<subpackage>]/<moduleStem>.lean
-  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085
+  quarantinedRC      : Bool          -- True ONLY for #004, #015, #085 and opt-in #120..#123, #141, #144, #145, #148
 ```
 
 ### Structural Invariants (`NS-1` – `NS-6`)
@@ -58,24 +58,26 @@ structure CanonicalNamespaceStructure where
 
 ---
 
-## 2. Domain Library & Subpackage Summary (`9` Libraries, `11` Subpackages)
+## 2. Domain Library & Subpackage Summary (`11` Domain Folders, `12` Subpackages)
 
 | Stage | `domainLib` (`[[lean_lib]]`) | Root Modules | Canonical `subpackage`s (Count) | Total | Quarantined `ℝ`/`ℂ` |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| **1** | `Topologies` | `11` | `Domains` (`4`) | `15` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
-| **2** | `PrimePulseGenerator` | `5` | *(none)* | `5` | *(none)* |
-| **3** | `ExactSpecies` | `7` | `PrimeEX` (`4`), `Catalan` (`2`) | `13` | *(none)* |
+| **1** | `Topologies` | `14` | `Domains` (`5`) | `19` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
+| **2** | `PrimePulseGenerator` | `6` | *(none)* | `6` | *(none)* |
+| **3** | `ExactSpecies` | `11` | `PrimeEX` (`4`), `Catalan` (`2`) | `17` | *(none)* |
 | **4** | `FlickerWaveform` | `10` | `Evolution` (`5`) | `15` | *(none)* |
-| **5** | `FTDM_Orthogonal_WaveModulator` | `12` | `Experimental` (`4`) | `16` | *(none)* |
+| **5** | `FTDM_Orthogonal_WaveModulator` | `13` | `Experimental` (`4`) | `17` | *(none)* |
 | **6** | `LimitsAndBounds` | `10` | `Shield_AntiShield` (`3`), `PrimeGaps` (`4`) | `17` | *(none)* |
-| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`6`), `MUR` (`5`) | `16` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
+| **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`10`), `MUR` (`6`) | `21` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
-| **9** | `TwinPrimes` *(Parked)* | `4` | *(none)* | `4` | *(none)* |
-| **Total** | **`9` Libraries** | **`71`** | **`11` Subpackages (`47` modules)** | **`118`** | **`3` Quarantined / `115` Discrete** |
+| **9** | `TwinPrimes` *(Activated)* | `6` | *(none)* | `6` | *(none)* |
+| **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`8`) | `9` | `#120`–`#123`, `#141`, `#144`–`#145`, `#148` `ComplexBridge.*` *(Strictly Quarantined)* |
+| **11** | `LegendreClosure` *(Opt-In Pure Discrete: `LegendreClosure`)* | `6` | *(none)* | `6` | *(none — `6/6` pure discrete `ℕ`/`ℤ`/`ℚ`)* |
+| **Total** | **`11` Domain Folders** | **`88`** | **`12` Subpackages (`61` modules)** | **`149`** | **`11` Quarantined (`3` legacy + `8` opt-in) / `138` Discrete** |
 
 ---
 
-## 3. Complete `118`-Module Canonical Namespace Registry (`#001` – `#118`)
+## 3. Complete `149`-Module Canonical Namespace Registry (`#001` – `#149`)
 
 | `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
 | ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -197,3 +199,37 @@ structure CanonicalNamespaceStructure where
 | `#116` | 9 | `TwinPrimes` | `—` | `TwinReciprocalSegmentReduction` | `TwinPrimes.TwinReciprocalSegmentReduction` | `ExactFlickerTheorem.TwinPrimes.TwinReciprocalSegmentReduction` | `false` |
 | `#117` | 9 | `TwinPrimes` | `—` | `TwinMod24ParityExclusion` | `TwinPrimes.TwinMod24ParityExclusion` | `ExactFlickerTheorem.TwinPrimes.TwinMod24ParityExclusion` | `false` |
 | `#118` | 9 | `TwinPrimes` | `—` | `TwinSegmentRelayAndBisection` | `TwinPrimes.TwinSegmentRelayAndBisection` | `ExactFlickerTheorem.TwinPrimes.TwinSegmentRelayAndBisection` | `false` |
+| `#119` | 10 | `RiemannHypothesis` | `—` | `SingleSourceFlickerAndGaussBurau` | `RiemannHypothesis.SingleSourceFlickerAndGaussBurau` | `ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau` | `false` |
+| `#120` | 10 | `RiemannHypothesis` | `ComplexBridge` | `DualChannelSQABackbone` | `RiemannHypothesis.ComplexBridge.DualChannelSQABackbone` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DualChannelSQABackbone` | **QUAR** |
+| `#121` | 10 | `RiemannHypothesis` | `ComplexBridge` | `LighthouseQuadrupoleContinuation` | `RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation` | **QUAR** |
+| `#122` | 10 | `RiemannHypothesis` | `ComplexBridge` | `ClockToThetaMellinAbsorber` | `RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber` | **QUAR** |
+| `#123` | 10 | `RiemannHypothesis` | `ComplexBridge` | `SpectralPositivityAndSiegelGate` | `RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate` | **QUAR** |
+| `#124` | 11 | `LegendreClosure` | `—` | `Gate1WPhaseTemplates` | `LegendreClosure.Gate1WPhaseTemplates` | `ExactFlickerTheorem.LegendreClosure.Gate1WPhaseTemplates` | `false` |
+| `#125` | 11 | `LegendreClosure` | `—` | `KorialFTDMFilterBank` | `LegendreClosure.KorialFTDMFilterBank` | `ExactFlickerTheorem.LegendreClosure.KorialFTDMFilterBank` | `false` |
+| `#126` | 11 | `LegendreClosure` | `—` | `KRootReciprocalTower` | `LegendreClosure.KRootReciprocalTower` | `ExactFlickerTheorem.LegendreClosure.KRootReciprocalTower` | `false` |
+| `#127` | 11 | `LegendreClosure` | `—` | `TwinLaneBlockageAndDualGears` | `LegendreClosure.TwinLaneBlockageAndDualGears` | `ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears` | `false` |
+| `#128` | 11 | `LegendreClosure` | `—` | `LegendreSingleSquareShellCapstone` | `LegendreClosure.LegendreSingleSquareShellCapstone` | `ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone` | `false` |
+| `#129` | 1 | `Topologies` | `Domains` | `SignedIntegerDomains` | `Topologies.Domains.SignedIntegerDomains` | `ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains` | `false` |
+| `#130` | 1 | `Topologies` | `—` | `SignedModularSignatures` | `Topologies.SignedModularSignatures` | `ExactFlickerTheorem.Topologies.SignedModularSignatures` | `false` |
+| `#131` | 2 | `PrimePulseGenerator` | `—` | `SquareOnsetWaveSumBridge` | `PrimePulseGenerator.SquareOnsetWaveSumBridge` | `ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge` | `false` |
+| `#132` | 3 | `ExactSpecies` | `—` | `SignedRSC_CarrierBridge` | `ExactSpecies.SignedRSC_CarrierBridge` | `ExactFlickerTheorem.ExactSpecies.SignedRSC_CarrierBridge` | `false` |
+| `#133` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `SignedFTDMGaussBurauBridge` | `FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge` | `false` |
+| `#134` | 7 | `Operations` | `MUR` | `SignedMURReflection` | `Operations.MUR.SignedMURReflection` | `ExactFlickerTheorem.Operations.MUR.SignedMURReflection` | `false` |
+| `#135` | 1 | `Topologies` | `—` | `SignedCoordinateGridTopology` | `Topologies.SignedCoordinateGridTopology` | `ExactFlickerTheorem.Topologies.SignedCoordinateGridTopology` | `false` |
+| `#136` | 7 | `Operations` | `OMC` | `SignedOMC5iBER_Arithmetic` | `Operations.OMC.SignedOMC5iBER_Arithmetic` | `ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic` | `false` |
+| `#137` | 3 | `ExactSpecies` | `—` | `SignedPvenDefinitions` | `ExactSpecies.SignedPvenDefinitions` | `ExactFlickerTheorem.ExactSpecies.SignedPvenDefinitions` | `false` |
+| `#138` | 7 | `Operations` | `OMC` | `SignedPvenFTDMBridge` | `Operations.OMC.SignedPvenFTDMBridge` | `ExactFlickerTheorem.Operations.OMC.SignedPvenFTDMBridge` | `false` |
+| `#139` | 3 | `ExactSpecies` | `—` | `SignedPseudoRSC_AbsorberBridge` | `ExactSpecies.SignedPseudoRSC_AbsorberBridge` | `ExactFlickerTheorem.ExactSpecies.SignedPseudoRSC_AbsorberBridge` | `false` |
+| `#140` | 7 | `Operations` | `OMC` | `NegativePseudoPrimeParityBridge` | `Operations.OMC.NegativePseudoPrimeParityBridge` | `ExactFlickerTheorem.Operations.OMC.NegativePseudoPrimeParityBridge` | `false` |
+| `#141` | 10 | `RiemannHypothesis` | `ComplexBridge` | `NegativePseudoPrimeSpectralBridge` | `RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge` | **QUAR** |
+| `#142` | 9 | `TwinPrimes` | `—` | `TwinLowerRailSquareImmunityWeld` | `TwinPrimes.TwinLowerRailSquareImmunityWeld` | `ExactFlickerTheorem.TwinPrimes.TwinLowerRailSquareImmunityWeld` | `false` |
+| `#143` | 11 | `LegendreClosure` | `—` | `LegendreWaveSumAndPvenFreeWindow` | `LegendreClosure.LegendreWaveSumAndPvenFreeWindow` | `ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow` | `false` |
+| `#144` | 10 | `RiemannHypothesis` | `ComplexBridge` | `GeneralizedDirichletThetaAbsorber` | `RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber` | **QUAR** |
+| `#145` | 10 | `RiemannHypothesis` | `ComplexBridge` | `GRHSiegelZeroAndQuadrupoleBridge` | `RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge` | **QUAR** |
+| `#146` | 3 | `ExactSpecies` | `—` | `NativeOmegaV4_QuarterTurnRotor` | `ExactSpecies.NativeOmegaV4_QuarterTurnRotor` | `ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor` | `false` |
+| `#147` | 7 | `Operations` | `OMC` | `NativeOmegaV4_OSPBridge` | `Operations.OMC.NativeOmegaV4_OSPBridge` | `ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge` | `false` |
+| `#148` | 10 | `RiemannHypothesis` | `ComplexBridge` | `NativeOmegaV4_QuarterTurnEulerBridge` | `RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge` | **QUAR** |
+| `#149` | 9 | `TwinPrimes` | `—` | `SignedPolignacTwinBridge` | `TwinPrimes.SignedPolignacTwinBridge` | `ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge` | `false` |
+| `#150` | 1 | `Topologies` | `—` | `EuclideanFractionSignatures` | `Topologies.EuclideanFractionSignatures` | `ExactFlickerTheorem.Topologies.EuclideanFractionSignatures` | `false` |
+| `#151` | 4 | `FlickerWaveform` | `—` | `EuclideanAnchorBridge` | `FlickerWaveform.EuclideanAnchorBridge` | `ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge` | `false` |
+| `#152` | 10 | `RiemannHypothesis` | `ComplexBridge` | `DirichletMellinAbsorberBridge` | `RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` | **QUAR** |

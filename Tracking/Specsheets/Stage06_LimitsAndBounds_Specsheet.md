@@ -23,14 +23,14 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
 | **1. Universal Integer Symmetry & Cofactor Reduction** | $\mathrm{LPF}(ab) = \min(\mathrm{LPF}(a), \mathrm{LPF}(b))$; $z = n/\mathrm{LPF}(n)$ (`GPD`) obeys $z = 1 \lor (z \ge p \land \mathrm{LPF}(z) \ge p)$; iterating $T(n) = n/\mathrm{LPF}(n)$ takes $\Omega(n)-1$ steps to $\mathrm{GPF}(n)$. | $\mathrm{GPF}(ab) = \max(\mathrm{GPF}(a), \mathrm{GPF}(b))$; $\mathrm{GPFSignature}(n) = \mathrm{reverse}(\mathrm{LPFSignature}(n))$; disjoint joint shells $\mathbb{N}_{\ge 2} = \bigsqcup_{r \le g} \mathcal{J}_{r,g}$ ($r = g \iff \omega = 1$). | `#066`, `#068`, `#069` |
 | **2. Multiplicative Depth ($\Omega$), Valuation ($v_p$) & Height ($H$) Limits** | $q^{\Omega(n)} \le n$ (`lpf_power_depth_le_carrier`); fixed-LPF $P_i$ squarefree $k$-factor floor $n \ge \prod_{j=0}^{k-1} P_{i+j}$; composite activation $p^2 \le n \iff p \le \lfloor\sqrt{n}\rfloor$. | Dual envelope $q^{\Omega(n)} \le n \le g^{\Omega(n)}$; Track F root-power floor $g^{v_g} b^{\Omega - v_g} \le n$, general $g \cdot 2^{\Omega-1} \le n$, odd $g \cdot 3^{\Omega-1} \le n$ & $g^{v_g} \cdot 3^{\Omega - v_g} \le n$; height caps $p^{v_p(n)} \le H$, $2^{\Omega(n)} \le H$ (odd $3^{\Omega(n)} \le H$). | `#065`, `#066`, `#068` |
 | **3. Fixed-Stage Horizons & Carrier-Specific Species Bounds** | LPF rail count $\#(\mathcal{L}_p \cap [2,H]) = \mathbf{1}_{p \le H} + \sum_{m=p}^{\lfloor H/p\rfloor} \mathbf{1}_{\gcd(m, P_{<p})=1}$; rough stage floor $q_{\mathrm{next}} \le \mathrm{LPF}(n)$. | Semiprime horizon $\max \mathcal{PP}(p_n) = p_n^2$ ($p^2 < pg < g^2$, turnover $p_n p_{n+1} > p_n^2$); higher fixed-pattern ceiling $\prod q_j^{e_j} \le \prod p_{n-j+1}^{e_j} \le p_n^{\sum e_j}$ (`CR-HOR-004`); fixed-GPF general vs. odd species floors (`2g/3g`, `6g/15g`, two `(2,1)` orientations `q^2g` vs. `qg^2`) & upper $\mathrm{GPF}_{\max}(\tau, q_0, q_1, q_2, X)$ across Full `(2,3,5)`, Odd/MUR `(3,5,7)`, and $q_E$-Shielded `(q_E, q_{E,2}, q_{E,3})`; above-$\sqrt{E}$ 8-species `k=0` extinction. | `#066`, `#068`, `#072` |
-| **4. CatalanRefocus History Multiplicity & Alternate-History Onsets** | LPF-first telescoping surplus $\prod_{i=1}^k h_i - 1 = \sum_{i=1}^k (h_i - 1)\prod_{j<i} h_j$; LPF-source 4th-power onset $N_{\min}(r, g) = r^4 g$ ($r^4$ on diagonal $r=g$). | Reversal invariance $m(\mathrm{LPFSignature}) = m(\mathrm{GPFSignature}) = \prod_{p\mid n}\mathrm{part}(b(v_p))$; local onset $h_p(e) > 1 \iff e \in \{4\} \cup \{6,7,\dots\}$; ordered source-located thresholds $r^4 g < r p^4 g < r g^4$ (`CR-HOR-005`–`006`). | `#069`, `#072` |
+| **4. CatalanRefocus History Multiplicity & Alternate-History Onsets** | LPF-first telescoping surplus $\prod_{i=1}^k h_i - 1 = \sum_{i=1}^k (h_i - 1)\prod_{j<i} h_j$; LPF-source 4th-power onset $N_{\min}(r, g) = r^4 g$ ($r^4$ on diagonal $r=g$). | Reversal invariance $m(\mathrm{LPFSignature}) = m(\mathrm{GPFSignature}) = \prod_{p\mid n}\mathrm{part}(b(v_p))$; local onset $h_p(e) > 1 \iff e \in \{4\} \cup \{6,7,\dots\}$; source-located thresholds $r^4 g < \min(r p^4 g, r g^4)$ with $r p^4 g < r g^4 \iff p^4 < g^3$ (`CR-HOR-005`–`006`, `CHG-S6-01`). | `#069`, `#072` |
 | **5. `ExactGapSignature` Processions & Anchored Factorial Waves** | Anchored `New_r(B, L)` ($B = m!, r = P_{\mathrm{next}}(m)$) exact LPF-$r$ sieve; power-offset ray $s_{e+1} = s_e + t_e r^e$ with termination $s_e > L \implies 0$; 4th-power cofactor band $\lfloor B/p^4\rfloor + 1 \le a \le \lfloor(B+L)/p^4\rfloor$. | Fixed-base varying-prime open gap $G(B q_1^e, B q_2^e) = B(q_2^e - q_1^e) - 1$ (`G(pq_1, pq_2) = p(q_2 - q_1) - 1`); pure power step $p^{e+1}-p^e = p^e(p-1)$; 4 distance origins (`pq`, `pq-1`, `p(q-1)`, `p(q-1)-1`). | `#066`, `#068` |
 | **6. Bilateral MUR / Track A / Track F Paired-Endpoint & Shield Limits** | Joint `(p,q,z,w)` partition $pz + qw = 2M$ into 4 regimes `PP/PC/CP/CC`; **CC square budget** $p^2 + q^2 \le 2M$ ($2M < p^2+q^2 \implies \mathrm{Prime}(L)\lor\mathrm{Prime}(U)$); `pairProperOwner = min` proper LPF; ESR4 union excess; U1 `CP` nonresonance ($p \nmid 2M, g \leftrightarrow (2M-g)/p$) vs. ESR5 `PC` orientation (`TF-S02-ORIENT-01`); Target Shield $E - p < (P+1)^2 \implies \mathrm{Prime}(E-p)$. | Species radius clipping $\max(0, B_{\min}-M) \le R \le M - A_{\min}$ (empty if $A_{\min}+B_{\min} > 2M$); ESR3 disjoint `lowerGpfFiber` (`g_lowerGPF` kept distinct from `g_upperPrimeSource`); Quotient-Band reciprocity $C(n,q) = (m,r)$ for $m \le \lfloor\sqrt{n}\rfloor$ & reflected borrow $C(E-L, d)$. | `#065`, `#066`, `#067`, `#068`, `#075` |
 
 ---
 
 ## `#065` — `LimitsAndBounds.CompositeKnowledgeRules`
-- **Stub:** [CompositeKnowledgeRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/CompositeKnowledgeRules.leanholder)
+- **Live Module:** [CompositeKnowledgeRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/CompositeKnowledgeRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room synthesis of `Step243.not_prime_mul_of_primes` + `elim_mul` (`Step253a`) + **Height/Valuation/Multiplicity Ceilings** (`2026-10-11` §5.3 & `TrackF_ES_MinimumProductBounds.uniform_floor_pow_le_carrier`) + **Quotient-Band Reciprocity (`S02.13`) & Reflected QR Signature Borrow (`S02.14`)** (`2026-10-23` `FullModularQuotientBands` & `UnitModularSignatureComplementBridge`, `0` `omega`).
 - **Exact Module Header:**
@@ -52,8 +52,9 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
   def IsProperComposite (n : ℕ) : Prop :=
     2 ≤ n ∧ ¬ (n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)
 
-  /-- Constructive integer floor base-`b` logarithm `⌊log_b H⌋` (`0` for `b < 2 ∨ H = 0`). -/
-  def ilogBaseExec (b H : ℕ) : ℕ
+  /-- Constructive integer floor base-`b` logarithm `⌊log_b H⌋` (`0` for `b < 2 ∨ H = 0`), reusing `eMaxExec H b`. -/
+  def ilogBaseExec (b H : ℕ) : ℕ :=
+    Topologies.Domains.ExactExponentDomains_PrimeEx.eMaxExec H b
 
   /-- Exact quotient band `B_q(n) = {m ∈ [1, n] | n / (q + 1) < m ∧ m ≤ n / q}` (`FullModularQuotientBands`, `S02` §5.1). -/
   def quotientBandFinset (n q : ℕ) : Finset ℕ :=
@@ -68,6 +69,12 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       (L : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMLocalWindowSet A lo hi) (H : ℕ) :
       Finset (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A) :=
     (L.carrier.filter (· ≤ H)).image L.sampleAt
+
+  /-- Composable height-scoped `ScopedFTDMCarrier` filter (`v1.5.5` FTDM Carrier Continuity Lock, zero `decide`). -/
+  def scopeCarrierByHeight {A : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A) (H : ℕ) :
+      FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A :=
+    S.filterBy (fun s => Nat.ble s.n H)
   ```
 - **Exported Theorems:**
   ```lean
@@ -90,6 +97,16 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       (n % 2 = 1 → 3 ^ Ω ≤ H ∧ Ω ≤ ilogBaseExec 3 H) ∧
       p ^ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p ≤ H ∧
       Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p ≤ ilogBaseExec p H
+  /-- **`v1.5.5` Carrier Continuity: Valuation & Multiplicative-Depth Bounds Directly on `scopeCarrierByHeight S H`:** -/
+  theorem scopeCarrierByHeight_valuation_and_depth_bounds {A H : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A) :
+      let S_H := scopeCarrierByHeight S H
+      ∀ n ∈ S_H.carrier,
+        let s := S_H.sampleAt n
+        s.n ≤ H ∧
+        s.lpfDivisor ^ s.bigOmega ≤ s.n ∧
+        2 ^ s.bigOmega ≤ H ∧
+        (s.n % 2 = 1 → 3 ^ s.bigOmega ≤ H)
   /-- **`S02.13` Quotient-Band Membership, Cardinality & `≤ √n` Reciprocity (`FullModularQuotientBands`):**
       1. For `1 ≤ q, m ≤ n`, `n / m = q ↔ m ∈ quotientBandFinset n q`, with `(quotientBandFinset n q).card = n / q - n / (q + 1)`,
       2. For `2 ≤ m ≤ isqrtExec n`, setting `q = n / m` and `r = n % m` gives `m ≤ q`, `r < m`, and exact reciprocal QR state `(n / q, n % q) = (m, r)`! -/
@@ -108,7 +125,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
 ---
 
 ## `#066` — `LimitsAndBounds.LPFownershipRules`
-- **Stub:** [LPFownershipRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/LPFownershipRules.leanholder)
+- **Live Module:** [LPFownershipRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/LPFownershipRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [JointOwnerPartition.lean](file:///home/nothideokuze/NewMagik/FiberSpace/Core/First_Ownership/JointOwnerPartition.lean) + `S02` (`2026-10-23`: `S02.1`–`S02.12` sharp cofactor gap `z = 1 ∨ z ≥ p`, `InverseProcession` cofactor roughness `LPF(z) ≥ p`, 4 joint regimes `PP/PC/CP/CC`, CC owner-square budget `p^2 + q^2 ≤ 2M`, symmetric pair gcd, and `pairProperOwner`) + `CatalanRefocus` (`CR-OWN-001`, `CR-HOR-003`, `CR-PHY-001`–`006` anchored factorial first-owner sieve & power-ray termination) + `2026-10-12` Rails/Shells §§1–3 (`GPD = n / LPF(n)` iterated reduction to `GPF(n)` & fixed-LPF squarefree floor) + `Step253a` (`0` `omega`).
 - **Exact Module Header:**
@@ -256,12 +273,18 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
         (R_M.filter (fun r => classifyJointCofactorRegime M r = .PP)).card +
         ∑ p_st ∈ (Finset.Icc 3 (Topologies.Domains.NaturalNumbers.isqrtExec (2 * M))).filter Nat.Prime,
           (R_M.filter (fun r => pairProperOwner M r = p_st)).card
+  /-- **`v1.5.5` Carrier Continuity: `ScopedFTDMCarrier` LPF-Fiber Ownership & Cofactor Floor:** -/
+  theorem scopedCarrier_lpfFiber_and_cofactor_laws {A q : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A) :
+      ∀ n ∈ S.lpfFiber q,
+        let s := S.sampleAt n
+        s.lpfDivisor = q ∧ q * q ≤ n ∧ q ≤ s.lpfCofactor ∧ q * s.lpfCofactor = n
   ```
 
 ---
 
 ## `#067` — `LimitsAndBounds.PseudoLPFownershipRules`
-- **Stub:** [PseudoLPFownershipRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PseudoLPFownershipRules.leanholder)
+- **Live Module:** [PseudoLPFownershipRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PseudoLPFownershipRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step185_NativeOmegaV3IndexedRSCDecomposerAndOMCCrosswalk_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step185_NativeOmegaV3IndexedRSCDecomposerAndOMCCrosswalk_v1.lean) (`V3-L01`, `V3-L02` One-Step LPF Cofactor Role Ladder) + **`S02` §§8–9 (`TrackA_ActiveOwnerCofactorAccounting`, `TrackF_ES_ProperSupportExcessBridge` ESR4 proper-support union/excess `S02.23`, and U1 `CP` vs. ESR5 `PC` Orientation Bridge `S02.17`–`S02.21` / `TF-S02-ORIENT-01`)**.
 - **Exact Module Header:**
@@ -287,10 +310,10 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
   /-- **`S02` §9.2 (`ESR4` Proper Prime Support `q < n` & Union Pair Support, `MISC-S02-006`):**
       Uses strict `q < n` so prime-self has `∅`, and unions lower/upper supports so a target-resonant prime `q ∣ 2M`
       striking both endpoints counts **once** in `pairProperSupport` (`0` single-label excess at `(9, 9)`!). -/
-  noncomputable def properPrimeSupport (J : Finset ℕ) (n : ℕ) : Finset ℕ :=
+  def properPrimeSupport (J : Finset ℕ) (n : ℕ) : Finset ℕ :=
     (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n ∩ J).filter (· < n)
 
-  noncomputable def pairProperSupport (M R : ℕ) (J : Finset ℕ) : Finset ℕ :=
+  def pairProperSupport (M R : ℕ) (J : Finset ℕ) : Finset ℕ :=
     properPrimeSupport J (M - R) ∪ properPrimeSupport J (M + R)
 
   /-- **Track A `U1` Upper-Prime Source Carrier `C_M = {g ∈ [M, 2M - 3] | Nat.Prime g}` & Active Nonresonant Owners (`S02` §8.1):** -/
@@ -339,12 +362,18 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
         (upperPrimeSources M).card ∧
       (upperPrimeSources M).card = PP.card + CP.card ∧
       R_M.card = (upperPrimeSources M).card + PC.card + CC.card
+  theorem isSingletonLPFPeel_iff_and_pseudoSq_false {n : ℕ} :
+      (isSingletonLPFPeel n = true ↔
+        Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n (LPFownershipRules.lpfOf n) = 1) ∧
+      (CompositeKnowledgeRules.IsProperComposite n →
+        ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ →
+        isSingletonLPFPeel n = false)
   ```
 
 ---
 
 ## `#068` — `LimitsAndBounds.GPFownershipRules`
-- **Stub:** [GPFownershipRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/GPFownershipRules.leanholder)
+- **Live Module:** [GPFownershipRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/GPFownershipRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room formalization of Greatest Prime Factor `gpfOf n`, **One-Step Quotient-Zone Cofactor `gpfCofactor n = n / gpfOf n` (`m_{one}`) vs. Coprime GPF-Shell Precursor `gpfShellPrecursor n = n / gpfOf(n)^{v_{gpf}(n)}` (`m_{shell}`)**, `GPFAttachmentMode`, **Page 8 Above-$\sqrt{E}$ 8-Species Extinction**, **Page 13 Master Parameterized `GPF_max(τ, X)` & `N_min(τ)` Table** across Full `[2, E]`, Odd `[3, E]`, Lower MUR `[3, M-1]`, and $q_E$-Shielded carriers ([IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) pp. 6–8, 12–13, 15, 19) + **Drive `TrackF_ES_MinimumProductBounds.lean` (`profileFloorProduct`, `gpf_power_floor_le_carrier`, `gpf_two_floor_le_carrier`, `gpf_odd_floor_le_carrier`, `gpf_odd_full_power_floor_le_carrier`)** + **`2026-10-11` §§5.2, 6.2 Fixed-GPF General vs. Odd Species Floors & Physical Radius Clipping** + **`CR-HOR-001`–`004`, `CR-HOR-007`, `S02.7`, `S02.22`, and `2026-10-24` §§7–9 `ExactGapSignature` Fixed-Base Species Progression Gaps**.
 - **Exact Module Header:**
@@ -391,10 +420,18 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
     | UnitNeutral | PrimeSource | LinearPAttach | SelfPowerLift
     deriving DecidableEq, Repr
 
-  def gpfAttachmentModeOf (n : ℕ) : GPFAttachmentMode
+  def gpfAttachmentModeOf (n : ℕ) : GPFAttachmentMode :=
+    if Nat.ble n 1 then .UnitNeutral else if gpfCofactor n == 1 then .PrimeSource
+    else if Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n (gpfOf n) == 1 then .LinearPAttach else .SelfPowerLift
 
-  /-- Constructive integer `e`-th floor root `⌊X^{1/e}⌋` (`irootExec X e`). -/
-  def irootExec (X e : ℕ) : ℕ
+  /-- Constructive integer `e`-th floor root `⌊X^{1/e}⌋` (`irootExec X e`, `O(log X)` binary halving). -/
+  def irootLoop (X e lo hi : ℕ) : ℕ → ℕ
+    | 0 => lo
+    | fuel + 1 => cond (Nat.ble hi lo) lo (let mid := (lo + hi + 1) / 2
+        cond (Nat.ble (mid ^ e) X) (irootLoop X e mid hi fuel) (irootLoop X e lo (mid - 1) fuel))
+
+  def irootExec (X e : ℕ) : ℕ :=
+    cond (Nat.beq e 0) 0 (cond (Nat.ble X 1) X (irootLoop X e 1 X (Topologies.Domains.NaturalNumbers.ilog2Exec X + 2)))
 
   /-- **Page 13 Master Table (`R12` Explicit 14-Species Branch-Free `natMin` Bodies): Minimum Birth `N_min` & Parameterized `GPF_max`:**
       Unifies Full `[2, E]` `(2, 3, 5)`, Odd `[3, E]` / Lower MUR `[3, M-1]` `(3, 5, 7)`, and `q_E`-shielded `(q_E, q_{E,2}, q_{E,3})`! -/
@@ -485,7 +522,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
 
   /-- **`S02.22` (`ESR3` Placed Lower-Endpoint GPF Fiber, `MISC-S02-004`):**
       Partitions placed physical radii `S` by `g_lowerGPF = gpfOf (M - R)` (kept strictly distinct from upper prime source `g_upperPrimeSource`!). -/
-  noncomputable def lowerEndpointGPFFiber (M : ℕ) (S : Finset ℕ) (g_lowerGPF : ℕ) : Finset ℕ :=
+  def lowerEndpointGPFFiber (M : ℕ) (S : Finset ℕ) (g_lowerGPF : ℕ) : Finset ℕ :=
     S.filter (fun R => gpfOf (M - R) = g_lowerGPF)
 
   /-- **`2026-10-24` §7.1 Four Distinct Semiprime Distance Origins (`pq`, `pq - 1`, `p(q - 1)`, `p(q - 1) - 1`):** -/
@@ -495,7 +532,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
   def basePrimeInteriorGap  (p q : ℕ) : ℕ := p * (q - 1) - 1
 
   /-- Maximum GPF over a finite window `W : Finset ℕ`. -/
-  noncomputable def windowGPFMax (W : Finset ℕ) : ℕ :=
+  def windowGPFMax (W : Finset ℕ) : ℕ :=
     W.sup gpfOf
   ```
 - **Exported Theorems (`IdeasConvoContinued.pdf`, `TrackF_ES_MinimumProductBounds`, `CR-HOR-001`–`007` & `S02`):**
@@ -617,14 +654,35 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       mixedGPFq.card = S_n.card ∧
       allOmega2GPFq = insert (q * q) mixedGPFq ∧
       allOmega2GPFq.card = S_n.card + 1
+  /-- **`v1.5.5` Carrier Continuity: `ScopedFTDMCarrier` Below-Birth Extinction & `speciesGPFMaxBound` Clipping:** -/
+  theorem scopedCarrier_speciesBirth_and_gpfMax_clip {A q0 q1 q2 X : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A)
+      (hq : 2 ≤ q0 ∧ q0 < q1 ∧ q1 < q2)
+      (h_elig : ∀ n ∈ S.carrier, n ≤ X ∧
+        ∀ p ∈ ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n,
+          p = q0 ∨ p = q1 ∨ q2 ≤ p)
+      (sp : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14) :
+      (X < speciesMinBirth sp q0 q1 q2 → S.speciesFiber sp = ∅) ∧
+      (∀ n ∈ S.speciesFiber sp, (S.sampleAt n).gpfDivisor ≤ speciesGPFMaxBound sp q0 q1 q2 X)
+  theorem gpfOf_eq_gpfMaxPrime (n : ℕ) :
+      gpfOf n = FlickerWaveform.ExactFlicker.gpfMaxPrime n := rfl
+  theorem gpfAttachmentModeOf_and_windowGPFMax_spec {n : ℕ} (W : Finset ℕ) :
+      (n ≤ 1 → gpfAttachmentModeOf n = .UnitNeutral) ∧
+      (2 ≤ n → (gpfAttachmentModeOf n = .PrimeSource ↔
+        n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)) ∧
+      (2 ≤ n → ¬ Nat.Prime n → (gpfAttachmentModeOf n = .LinearPAttach ↔
+        Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n (gpfOf n) = 1)) ∧
+      (2 ≤ n → (gpfAttachmentModeOf n = .SelfPowerLift ↔
+        2 ≤ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n (gpfOf n))) ∧
+      (∀ x ∈ W, gpfOf x ≤ windowGPFMax W)
   ```
 
 ---
 
 ## `#069` — `LimitsAndBounds.PseudoGPFownershipRules`
-- **Stub:** [PseudoGPFownershipRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PseudoGPFownershipRules.leanholder)
+- **Live Module:** [PseudoGPFownershipRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PseudoGPFownershipRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Clean-room synthesis of **`2026-10-24` §§1–3 `LPFSignature` / `GPFSignature` Reversal Symmetry**, **`CR-OWN-002` Disjoint `(LPF, GPF)` Joint Shells**, **`LPF = GPF` Pure-Prime-Power Criterion**, **CC-07 `(I, D)` Same/Distinct-Source `SQ/C` Counts** (`2026-10-19` Note 03/05 §3), and **`CR-COM-003`–`007` + `CR-HOR-005`–`006` CatalanRefocus Construction-History Multiplicity, Telescoping Surplus, & Alternate-History Onset Limits** (`r^4 g < r p^4 g < r g^4`).
+- **Allowed Source Provenance:** Clean-room synthesis of **`2026-10-24` §§1–3 `LPFSignature` / `GPFSignature` Reversal Symmetry**, **`CR-OWN-002` Disjoint `(LPF, GPF)` Joint Shells**, **`LPF = GPF` Pure-Prime-Power Criterion**, **CC-07 `(I, D)` Same/Distinct-Source `SQ/C` Counts** (`2026-10-19` Note 03/05 §3), and **`CR-COM-003`–`007` + `CR-HOR-005`–`006` CatalanRefocus Construction-History Multiplicity, Telescoping Surplus, & Alternate-History Onset Limits** (`r^4 g < min(r p^4 g, r g^4)`, `r p^4 g < r g^4 ↔ p^4 < g^3`, `CHG-S6-01`).
 - **Exact Module Header:**
   ```lean
   module
@@ -640,27 +698,33 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
   ```
 - **Exported Definitions & Types (`ExactSignature` Symmetry, Joint Shells & Alternate-History Onsets):**
   ```lean
-  noncomputable def isSinglePrimePowerTower (n : ℕ) : Prop :=
+  def isSinglePrimePowerTower (n : ℕ) : Prop :=
     2 ≤ n ∧ LPFownershipRules.lpfOf n = GPFownershipRules.gpfOf n
 
   /-- **`CR-OWN-002` Bounded Joint `(r, g)` Owner Shell `J_{r, g}(H) = {2 ≤ n ≤ H | lpfOf n = r ∧ gpfOf n = g}`:** -/
-  noncomputable def jointOwnerShellFinset (r g H : ℕ) : Finset ℕ :=
+  def jointOwnerShellFinset (r g H : ℕ) : Finset ℕ :=
     (Finset.Icc 2 H).filter (fun n =>
       LPFownershipRules.lpfOf n = r ∧ GPFownershipRules.gpfOf n = g)
 
-  /-- Constructive integer partition count `partExec b = p(b)` (`partExec 0 = 1`, `partExec 1 = 1`, `partExec 2 = 2`, ...). -/
-  def partExec (b : ℕ) : ℕ
+  /-- Structural 2-argument integer partition recurrence `partAux n k` (`0` `decide`) & `partExec b = p(b)`. -/
+  def partAux : ℕ → ℕ → ℕ
+    | 0, _ => 1
+    | _ + 1, 0 => 0
+    | n + 1, k + 1 =>
+      partAux (n + 1) k + (if Nat.ble k n then partAux (n - k) (k + 1) else 0)
+
+  def partExec (b : ℕ) : ℕ := partAux b b
 
   /-- **`CR-COM-003` Local & Global Construction-History Multiplicity `m(n) = ∏_{p ∣ n} p(b(v_p(n)))` & Surplus `s(n) = m(n) - 1`:**
       Counts unordered groupings of same-prime elementary square blocks (`sqExp`), never duplicating canonical integers! -/
   def localHistoryCount (e : ℕ) : ℕ :=
     partExec (ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp e)
 
-  noncomputable def historyMultiplicity (n : ℕ) : ℕ :=
+  def historyMultiplicity (n : ℕ) : ℕ :=
     ∏ p ∈ ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n,
       localHistoryCount (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p)
 
-  noncomputable def historySurplus (n : ℕ) : ℕ :=
+  def historySurplus (n : ℕ) : ℕ :=
     historyMultiplicity n - 1
 
   /-- **`CR-HOR-006` Source-Located Alternate-History Minimum Threshold `N_min(r, g | p)` (`r ≤ p ≤ g`, `r < g`):** -/
@@ -671,7 +735,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
     else r * (p ^ 4) * g
 
   /-- **`2026-10-19` Note 03/05 §3 Exact `(I, D)` Same-Source vs. Distinct-Source `SQ/C` Pair Counts:** -/
-  noncomputable def sqCubeSameAndDistinctCounts (n : ℕ) : ℕ × ℕ :=
+  def sqCubeSameAndDistinctCounts (n : ℕ) : ℕ × ℕ :=
     let I_cnt := (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).s
     let A_cnt := (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n).filter
       (fun p => 1 ≤ ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp
@@ -699,12 +763,12 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
         ∑ r ∈ (Finset.Icc 2 H).filter Nat.Prime,
           ∑ g ∈ (Finset.Icc r H).filter Nat.Prime,
             (jointOwnerShellFinset r g H).card
-  /-- **`CR-COM-006`–`007` & `CR-HOR-005`–`006` (Telescoping Surplus Reversal Invariance & Exact Alternate-History Onsets):**
+  /-- **`CR-COM-006`–`007` & `CR-HOR-005`–`006` (Telescoping Surplus Reversal Invariance & Exact Alternate-History Onsets, `CHG-S6-01`):**
       1. `localHistoryCount e > 1 ↔ e = 4 ∨ 6 ≤ e` (`e = 5` has `localHistoryCount 5 = 1`!),
       2. LPF-first and GPF-first telescoping sums both equal `historySurplus n = historyMultiplicity n - 1`,
       3. In any joint shell `r < g` (`n ∈ jointOwnerShellFinset r g H`), `1 < historyMultiplicity n → r ^ 4 * g ≤ n`,
          and if `1 < localHistoryCount (eDepthExec n p)` at prime `r ≤ p ≤ g`, then `altHistoryMinOnset r g p ≤ n`,
-         with strict ordering `r ^ 4 * g < r * p ^ 4 * g ∧ r * p ^ 4 * g < r * g ^ 4` whenever `2 ≤ r < p < g`! -/
+         with `r ^ 4 * g < r * p ^ 4 * g ∧ r ^ 4 * g < r * g ^ 4` and exact comparison `r * p ^ 4 * g < r * g ^ 4 ↔ p ^ 4 < g ^ 3` (`(2,3,5)` vs. `(3,5,7)`)! -/
   theorem historySurplus_telescoping_and_altHistory_onsets
       {n H r p g e : ℕ} (hn : 2 ≤ n) :
       (1 < localHistoryCount e ↔ e = 4 ∨ 6 ≤ e) ∧
@@ -714,13 +778,23 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       (Nat.Prime p → r ≤ p → p ≤ g → n ∈ jointOwnerShellFinset r g H →
         1 < localHistoryCount (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p) →
         altHistoryMinOnset r g p ≤ n) ∧
-      (2 ≤ r → r < p → p < g → r ^ 4 * g < r * (p ^ 4) * g ∧ r * (p ^ 4) * g < r * (g ^ 4))
+      (2 ≤ r → r < p → p < g →
+        r ^ 4 * g < r * (p ^ 4) * g ∧ r ^ 4 * g < r * (g ^ 4) ∧
+        (r * (p ^ 4) * g < r * (g ^ 4) ↔ p ^ 4 < g ^ 3))
+  theorem sqCubeSameAndDistinctCounts_sum_eq_prod (n : ℕ) :
+      let p := sqCubeSameAndDistinctCounts n
+      let A_cnt := ((ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n).filter
+        (fun q => 1 ≤ ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp
+          (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n q))).card
+      let C_cnt := (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell
+      p.1 = (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).s ∧
+      p.1 + p.2 = A_cnt * C_cnt
   ```
 
 ---
 
 ## `#070` — `LimitsAndBounds.UniversalModularRestrictions`
-- **Stub:** [UniversalModularRestrictions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/UniversalModularRestrictions.leanholder)
+- **Live Module:** [UniversalModularRestrictions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/UniversalModularRestrictions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Universal mod-3, mod-4, mod-6, mod-8, mod-12, and mod-24 square/cube exclusions (`TP-CC.pdf` Section 4 + `ModularSignatures`).
 - **Exact Module Header:**
@@ -753,7 +827,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
 ---
 
 ## `#071` — `LimitsAndBounds.LocalModularRestrictions`
-- **Stub:** [LocalModularRestrictions.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/LocalModularRestrictions.leanholder)
+- **Live Module:** [LocalModularRestrictions.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/LocalModularRestrictions.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **`Step253b` Simultaneous Square-Free & Cube-Free MUR Lane Extinction** ([ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 33–34, 45, 74–75: `powerFreeMURLaneSet W_s M` covering `79.71%` at $P_7\#$ and **`91.57%` (`≥ 346,755 / 378,675`) of MUR-safe lanes at $P_8\#$**, permanently extinguishing `.SQ_A`, `.SQ_B`, `.SQ_SQ`, `.C_A`, and pure `.C_C` across all waves $t \in \mathbb{N}$ to $\infty$) + `TP-CC.pdf` p. 18 `power_free_lanes`.
 - **Exact Module Header:**
@@ -790,6 +864,12 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       (L : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMLocalWindowSet A lo hi) (W_s : ℕ) :
       Finset (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A) :=
     (L.carrier.filter (fun n => n % W_s ∈ powerFreeUnitLanes W_s)).image L.sampleAt
+
+  /-- Composable `ScopedFTDMCarrier` filter onto power-free unit lanes modulo `W_s` (`v1.5.5` Carrier Continuity Lock, zero `decide`). -/
+  def scopeCarrierPowerFreeMURLanes {A : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A) (W_s : ℕ) :
+      FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A :=
+    S.filterBy (fun s => if s.n % W_s ∈ powerFreeUnitLanes W_s then true else false)
   ```
 - **Exported Theorems:**
   ```lean
@@ -812,12 +892,23 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       (∀ C : ℕ, X_U ≠ C ^ 3) ∧
       sp ≠ .SQ_A ∧ sp ≠ .SQ_B ∧ sp ≠ .SQ_SQ ∧ sp ≠ .C_A ∧
       (sp = .C_C → 1 ≤ I.s)
+  /-- **`v1.5.5` Carrier Continuity: Simultaneous `.PS_SQ` & Five-Species Fiber Extinction on `scopeCarrierPowerFreeMURLanes S W_s`:** -/
+  theorem scopeCarrierPowerFreeMURLanes_five_species_empty {A W_s : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A)
+      (hW : 2 ≤ W_s) :
+      let S_pf := scopeCarrierPowerFreeMURLanes S W_s
+      S_pf.pseudo9Fiber .PS_SQ = ∅ ∧
+      S_pf.speciesFiber .SQ_A = ∅ ∧
+      S_pf.speciesFiber .SQ_B = ∅ ∧
+      S_pf.speciesFiber .SQ_SQ = ∅ ∧
+      S_pf.speciesFiber .C_A = ∅ ∧
+      (∀ n ∈ S_pf.speciesFiber .C_C, 1 ≤ (S_pf.sampleAt n).rsc5.s)
   ```
 
 ---
 
 ## `#072` — `LimitsAndBounds.UniversalExactSpeciesDensities`
-- **Stub:** [UniversalExactSpeciesDensities.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/UniversalExactSpeciesDensities.leanholder)
+- **Live Module:** [UniversalExactSpeciesDensities.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/UniversalExactSpeciesDensities.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Pure discrete `ℕ` cumulative counting identities from [IdeasConvoContinued.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf) p. 14 §§1–4 (**Exact Single-Source Prime-Power Root Counts, Mod-6 Wheel Cap `Π_6(y)`, Closed `SQ/SQ` Odd-Square Identity, Disjoint GPF-Stage `PureP(k)` Sums, and Pairwise-Coprime `(R, S_0^2, K_odd)` Exact Sums & Discrete Floor Ceilings** — **excluding** the 3 tail-dropped rough constants `⌊(⌊X^{1/3}/3⌋-1)/2⌋`, `0.145 X^{1/2}`, and `0.0224 X` caught in our mathematical audit!).
 - **Exact Module Header:**
@@ -961,7 +1052,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
 ---
 
 ## `#073` — `LimitsAndBounds.PrimeProgressionPnPlusOneRules`
-- **Stub:** [PrimeProgressionPnPlusOneRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeProgressionPnPlusOneRules.leanholder)
+- **Live Module:** [PrimeProgressionPnPlusOneRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeProgressionPnPlusOneRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **100% Pure-`ℕ` Kummer / Central-Binomial Bertrand Proof (`Step254a` / `Step255a` pattern, `0` `Mathlib.NumberTheory.Bertrand` / `ℝ` / Calculus imports per `LAW-4`!)** + odd-prime step $p_n + 2 \le p_{n+1}$ (`Step243.odd_prime_step_ge_two`, `0` `omega`).
 - **Exact Module Header:**
@@ -1008,7 +1099,7 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
 ---
 
 ## `#074` — `LimitsAndBounds.PrimorialProgressionPnPlusOneRules`
-- **Stub:** [PrimorialProgressionPnPlusOneRules.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimorialProgressionPnPlusOneRules.leanholder)
+- **Live Module:** [PrimorialProgressionPnPlusOneRules.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimorialProgressionPnPlusOneRules.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Primorial vs. square-onset dominance $p_{n+1}^2 < P_n\#$ for $n \ge 4$ (`P_4# = 210 > 11^2 = 121`) + `Step240` `< W * p` coset-slice single-hit law + `Step22` `high_primorial_pn1_corrected_continuance` + **Unified 5-Field `PnPlusOneContinuanceCertificate`**.
 - **Exact Module Header:**
@@ -1072,6 +1163,10 @@ To prevent conflating calculation traversal, combinatorial root ownership, cofac
       (hS : 0 < S_n) (hq3 : 3 ≤ q) (hω : ω_q = 1 ∨ ω_q = 2)
       (h_seg_budget : B_X + O_X < S_n) :
       S_n ≤ (q - ω_q) * S_n ∧ (5 ≤ q → S_n < (q - ω_q) * S_n) ∧ 0 < S_n - (B_X + O_X)
+  theorem pnPlusOneContinuanceCertificate_witnessNext_pos {A W q : ℕ}
+      (C : PnPlusOneContinuanceCertificate A W q)
+      (h_margin : C.witnessLoss < C.witnessCurr + C.witnessGain + C.diagEntry) :
+      1 ≤ C.witnessNext
   ```
 
 ---
@@ -1093,7 +1188,7 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
 ---
 
 ## `#075` — `LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence`
-- **Stub:** [BilateralShieldCoalescence.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/Shield_AntiShield/BilateralShieldCoalescence.leanholder)
+- **Live Module:** [BilateralShieldCoalescence.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/Shield_AntiShield/BilateralShieldCoalescence.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** **Guarded $q_E^2$ Upper-Prime Shield** from [Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step253a_OddWheelFubiniDLocalCofactorAndResonantDeletion_v1.lean) (`GUARD-29`, `0` `omega`!) + **`P_n+1` Part II Version 16 Adaptive Shield Bridge** + **Protective & Complete Shield Rules (`UnitModularTargetShield`, `2026-10-23` First-Missing-Prime $r(2M)$, Remaining-Owner $\mathcal{Q}(E, x)$, Universal TDM Prefix Horizon $B_{\max} = 2m(m+1)-1$), 12 Quotient-One Modulo Rules (`R01`–`R12`) & Active Obstruction Alphabet $T_E$, and Local / Primorial-Ray / Diameter / 4-Way Triangle / Factorial-Bracket Anti-Shield Laws** (`2026-10-28` Shield & Anti-Shield syntheses; `Step22/23`, `Step40`, `Step66`, `Step68`).
 - **Exact Module Header:**
@@ -1315,7 +1410,7 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
 ---
 
 ## `#076` — `LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover`
-- **Stub:** [AntiShieldCountercaseCover.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/Shield_AntiShield/AntiShieldCountercaseCover.leanholder)
+- **Live Module:** [AntiShieldCountercaseCover.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/Shield_AntiShield/AntiShieldCountercaseCover.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step243_ThreePrimeHorizonBertrandAndCoalescedPincerWeld_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step243_ThreePrimeHorizonBertrandAndCoalescedPincerWeld_v1.lean) (`ResidualMidpoint`, `residualMidpoint_six_le`, Tier 1 `0` `omega`!) + **Track BC `V56/V58` Perfect Anti-Shield Coverage, Computable `(Bool × ℕ)` Canonical Blocked-Owner Partition, `V59C` Strike-Incidence & Redundancy Excess Conservation, Semiprime-Parabola $\Omega(M^2 - r^2) = 2$ Equivalence, September `H/D/C` First-Moment Envelope, `V68` Compensated Shield ($G + B = S + J + X$), Bilateral Base/Tail Overlap, & Master 6-Method `AntiShieldRefutationCertificate`** ([TrackBC_V58AntiShieldCoverage.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackBC/Capacity_and_Transfer/TrackBC_V58AntiShieldCoverage.lean), [TrackBC_V68ACompensatedShield.lean](file:///home/nothideokuze/NewMagik/FiberSpace/TrackBC/Capacity_and_Transfer/TrackBC_V68ACompensatedShield.lean), `Step68`, `Step69`).
 - **Exact Module Header:**
@@ -1516,7 +1611,7 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
 ---
 
 ## `#077` — `LimitsAndBounds.Shield_AntiShield.ThreePrimeHorizonPincer`
-- **Stub:** [ThreePrimeHorizonPincer.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/Shield_AntiShield/ThreePrimeHorizonPincer.leanholder)
+- **Live Module:** [ThreePrimeHorizonPincer.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/Shield_AntiShield/ThreePrimeHorizonPincer.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** [Step243_ThreePrimeHorizonBertrandAndCoalescedPincerWeld_v1.lean](file:///home/nothideokuze/NewMagik/ES_Zeros/Step243_ThreePrimeHorizonBertrandAndCoalescedPincerWeld_v1.lean) & `Step253b` (**`H_3(M) = natMin (q_1 ^ 2) (q_0 * q_2)`** with $\le 2$ exceptions `q_0^2 - M` and `q_0 * q_1 - M`; `0` `omega`, blocking the refuted `M = 18,754` `q_0 * q_1` / `< 2q_0` trap!) + **Catalog Onset Positions `(s_1, s_2, s_3)`, Positive Prefix Surplus, ESR6 Signed Midpoint-Transport Shield, & Master 10-Route `TenRouteShieldCertificate` (`BC25` / `Step67`)** (`Complete Conditions for Goldbach Pair Preservation` §§3F, 4J, 5).
 - **Exact Module Header:**
@@ -1641,12 +1736,18 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
       {M : ℕ} (hM : 3 ≤ M) (h_cert : TenRouteShieldCertificate M) :
       ∃ R ∈ LPFownershipRules.midpointOddRadiusFinset M,
         Nat.Prime (M - R) ∧ Nat.Prime (M + R)
+  theorem catalogOnset_order_and_horizon_eq {M : ℕ} (T : FirstThreeNonDivisorPrimes M) :
+      catalogOnsetS1 T ≤ catalogOnsetS2 T ∧
+      (T.q1 ≤ T.q0 * T.q0 → catalogOnsetS2 T ≤ catalogOnsetS3 T) ∧
+      (M ≤ T.q0 * T.q0 → M + catalogOnsetS1 T = T.q0 * T.q0) ∧
+      (M ≤ T.q0 * T.q1 → M + catalogOnsetS2 T = T.q0 * T.q1) ∧
+      (M ≤ threePrimeHorizonH3 T → M + catalogOnsetS3 T = threePrimeHorizonH3 T)
   ```
 
 ---
 
 ## `#078` — `LimitsAndBounds.PrimeGaps.MaxNextPrimeGap`
-- **Stub:** [MaxNextPrimeGap.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/MaxNextPrimeGap.leanholder)
+- **Live Module:** [MaxNextPrimeGap.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/MaxNextPrimeGap.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Clean-room synthesis of consecutive composite run bounds & Bertrand gap cap $p_{n+1} - p_n < p_n$.
 - **Exact Module Header:**
@@ -1688,12 +1789,22 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
       (h_gt1 : 1 < u / d) (h_sq : u / d < q_next * q_next) :
       let Z := u / d
       d * Z = u ∧ Z ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier
+  /-- **`v1.5.5` Carrier Continuity: Sub-Cubic `q_next`-Rough 10-Species Extinction & `.P_B` Cofactor Automatic Primality:** -/
+  theorem scopedCarrier_subCubic_higherOmega_species_empty {A q_next : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A)
+      (hq : 2 ≤ q_next)
+      (h_sub : ∀ n ∈ S.carrier, q_next ≤ LPFownershipRules.lpfOf n ∧ n < q_next ^ 3) :
+      let S_omega3 : List ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 :=
+        [.SQ_B, .SQ_SQ, .C_A, .SQ_A_C_A, .SQ_B_C_A, .C_C, .P_SQ, .P_C, .SQ_C, .P_SQ_C]
+      (∀ sp ∈ S_omega3, S.speciesFiber sp = ∅) ∧
+      (∀ n ∈ S.speciesFiber .P_B,
+        (S.sampleAt n).lpfCofactor ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)
   ```
 
 ---
 
 ## `#079` — `LimitsAndBounds.PrimeGaps.MaxNextPrimeGapInjectivity`
-- **Stub:** [MaxNextPrimeGapInjectivity.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/MaxNextPrimeGapInjectivity.leanholder)
+- **Live Module:** [MaxNextPrimeGapInjectivity.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/MaxNextPrimeGapInjectivity.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** `< 2q_0` odd-wheel LPF owner injectivity on `W_s`-rough composite runs (`Step253a` `odd_wheel_preclipped_cell_composite_owner_bijOn` pattern, `0` `omega`).
 - **Exact Module Header:**
@@ -1737,7 +1848,7 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
 ---
 
 ## `#080` — `LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator`
-- **Stub:** [MaxPrimeGapGenerator.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/MaxPrimeGapGenerator.leanholder)
+- **Live Module:** [MaxPrimeGapGenerator.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/MaxPrimeGapGenerator.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** Origin-Collimated vs. Burau De-Collimated gap generator laws (`TP-CC.pdf` pp. 25–27) + **`R_Q / T_Q` Species-Resolved Maximal-Gap Budget** (`README_5UP_RecordGap_BurauPrefixTensor_v4` §2: `N_{PA}(R_Q) = |R_Q| - B_Q ≥ |R_Q| - T_Q`) + **`Step232` Anchored Gap Occupancy & Survivor Extraction** (`anchored_survivor_of_computed_gap`).
 - **Exact Module Header:**
@@ -1763,17 +1874,19 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
     hW : 2 ≤ W_s
     hX : 1 ≤ X_0
 
-  /-- `BurauPrefixTensor_v4` §2: Odd coordinates in `[lo, hi]` surviving proper small-root strikes `q ≤ Q` (`q^2 ≤ n → ¬ q ∣ n`). -/
+  /-- `BurauPrefixTensor_v4` §2: Odd coordinates in `[lo, hi]` surviving proper small-root strikes `q ≤ Q` (`q^2 ≤ n → ¬ q ∣ n`, `0` `decide`). -/
   def smallRootSurvivorSetRQ (Q lo hi : ℕ) : Finset ℕ :=
+    let P_sm := (Finset.Icc 3 Q).filter (fun q => Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)
     (Finset.Icc lo hi).filter (fun n =>
-      2 ≤ n ∧ n % 2 = 1 ∧
-      ∀ q ∈ (Finset.Icc 3 Q).filter Nat.Prime, q * q ≤ n → ¬ (q ∣ n))
+      Nat.ble 2 n && (n % 2 == 1) &&
+      (P_sm.filter (fun q => Nat.ble (q * q) n && (n % q == 0)) == ∅))
 
-  /-- Raw future-strike sum `T_Q(lo, hi) = ∑_{Q < q ≤ ⌊√hi⌋ prime} #{n ∈ R_Q | q * q ≤ n ∧ q ∣ n}`. -/
+  /-- Raw future-strike sum `T_Q(lo, hi) = ∑_{Q < q ≤ ⌊√hi⌋ prime} #{n ∈ R_Q | q * q ≤ n ∧ q ∣ n}` (`0` `decide`). -/
   def rawFutureStrikeBudgetTQ (Q lo hi : ℕ) : ℕ :=
     let RQ := smallRootSurvivorSetRQ Q lo hi
-    ∑ q ∈ (Finset.Icc (Q + 1) (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter Nat.Prime,
-      (RQ.filter (fun n => q * q ≤ n ∧ q ∣ n)).card
+    ∑ q ∈ (Finset.Icc (Q + 1) (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter
+        (fun q => Nat.ble 2 q && (Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)),
+      (RQ.filter (fun n => Nat.ble (q * q) n && (n % q == 0))).card
   ```
 - **Exported Theorems:**
   ```lean
@@ -1790,7 +1903,7 @@ Across the historical corpus (`UnitModularTargetShield`, Track A `2026-10-23`, S
 ---
 
 ## `#081` — `LimitsAndBounds.PrimeGaps.FibonacciGapGrowthRate`
-- **Stub:** [FibonacciGapGrowthRate.leanholder](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/FibonacciGapGrowthRate.leanholder)
+- **Live Module:** [FibonacciGapGrowthRate.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/FibonacciGapGrowthRate.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
 - **Allowed Source Provenance:** First-order wave-sum square-onset gap expansion (`TP-CC.pdf` `counter_case_gap_ge_four_expands_segment` + `LucasLimiters`, `0` `omega`).
 - **Exact Module Header:**

@@ -1,0 +1,16 @@
+{
+  "stages": {
+    "k5": 2135,
+    "k3": 12,
+    "k4": 12,
+    "head1564": 1
+  },
+  "stats": {
+    "k5_targets": 2160,
+    "certified": 2160,
+    "k4_targets": 25,
+    "k3_targets": 13,
+    "refund_cells": 14,
+    "extra_cut_targets": 1
+  }
+}

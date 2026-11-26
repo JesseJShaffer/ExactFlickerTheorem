@@ -1,0 +1,49 @@
+{
+  "new_module": "MURClosure.SquareHorizonStage",
+  "native_source_manifest": "native_kernel/source_manifest.json",
+  "native_source_manifest_sha256": "665fef018b7859f4d4258043626ab0057c81262cbe0156714a656190bc5d1962",
+  "native_sources": [
+    {
+      "module": "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+      "provider_file_id": "11t6UloT-M2CN6q2XIiq2-ZEVeiJ923X5",
+      "provider_url": "https://drive.google.com/file/d/11t6UloT-M2CN6q2XIiq2-ZEVeiJ923X5/view",
+      "path": "native_kernel/FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.lean",
+      "sha256": "bc076eb1c1918fca9d61aa44f5e90e0ec7c5d4b58d272ccae9754f991263f207",
+      "hash_matches_manifest": true,
+      "reused_declarations": [
+        "PnPlusOneEvolutionStep"
+      ]
+    },
+    {
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "provider_file_id": "1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs",
+      "provider_url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+      "path": "native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+      "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+      "hash_matches_manifest": true,
+      "reused_declarations": [
+        "exists_unique_nextPrimeAboveCutoff",
+        "primorialUpTo",
+        "primorialUpTo_pos",
+        "prime_dvd_primorialUpTo_iff"
+      ]
+    }
+  ],
+  "native_mutations": false,
+  "local_dependencies": [
+    {
+      "path": "MURClosure/ProperCreditBudget.lean",
+      "sha256": "5ccf6e3d438d4d3dd472b935cffee0e86ede96e7422d912e81163497cee4def9"
+    }
+  ],
+  "mathlib_source_references": [
+    {
+      "path": "runtime/mathlib4/Mathlib/Data/Nat/Find.lean",
+      "sha256": "f3dd1ca6e3e70aeef1790994b4c51b95641b3e16cd41414d5abd591b9011adb0"
+    },
+    {
+      "path": "runtime/mathlib4/Mathlib/Data/Nat/Sqrt.lean",
+      "sha256": "1e61ada5495ef1986e06fdffc14ae7a5163e839baae71ade5e39118889786bf5"
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "audit_date": "2026-11-25",
+  "scope": "read_only_promotion_applicability_no_new_theorems",
+  "conclusion": "Existing promotion, reciprocal strike transport, full Wave-0 generation, and complete incorporated-wheel tiles are applicable. No inspected theorem discharges all prescribed residual-target paired occupancy. This does not preclude deriving it from combined existing rules.",
+  "new_theorem_count": 0,
+  "selected_existing_native_theorem_count": 9,
+  "fresh_native_module_replay_count": 6,
+  "selected_axioms": {
+    "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.card_prefixSurvivors_mul_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.circular_bit_rotation_and_non_repeating_flicker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.prefixCosetOccupancyTensor_nested_and_periodic": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.Goldbach.Research.ForwardBitmapStepping.replayed_hits_add_pven_losses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimorialWaveSteps.wave_coverage_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.Goldbach.Research.CosetContinuation.unbounded_prime_pairs_on_coset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.Goldbach.Research.CosetContinuation.prime_pair_outside_both_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount_prefix_diff_and_period_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.wave_to_prefix_cycle_reconstruction_poly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "native_audit": {
+    "audit_kind": "read_only_print_axioms_from_existing_native_oleans",
+    "command": [
+      "python",
+      "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+      "--stdin"
+    ],
+    "source_stdin": "import FlickerWaveform.PrefixCoset_Definition\nimport FTDM_Orthogonal_WaveModulator.CosetTensorBridge\nimport Goldbach.Research.ForwardBitmapStepping\nimport Goldbach.Research.PairedContinuation.PrimorialWaveSteps\nimport Goldbach.Research.CosetContinuation\nset_option autoImplicit false\n#print axioms ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.card_prefixSurvivors_mul_prime\n#print axioms ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.circular_bit_rotation_and_non_repeating_flicker\n#print axioms ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.prefixCosetOccupancyTensor_nested_and_periodic\n#print axioms ExactFlickerTheorem.Goldbach.Research.ForwardBitmapStepping.replayed_hits_add_pven_losses\n#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimorialWaveSteps.wave_coverage_iff\n#print axioms ExactFlickerTheorem.Goldbach.Research.CosetContinuation.unbounded_prime_pairs_on_coset\n#print axioms ExactFlickerTheorem.Goldbach.Research.CosetContinuation.prime_pair_outside_both_windows\n",
+    "exit_code": 0,
+    "stdout": "'ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.card_prefixSurvivors_mul_prime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.circular_bit_rotation_and_non_repeating_flicker' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.prefixCosetOccupancyTensor_nested_and_periodic' depends on axioms: [propext,\n Quot.sound]\n'ExactFlickerTheorem.Goldbach.Research.ForwardBitmapStepping.replayed_hits_add_pven_losses' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimorialWaveSteps.wave_coverage_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ExactFlickerTheorem.Goldbach.Research.CosetContinuation.unbounded_prime_pairs_on_coset' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ExactFlickerTheorem.Goldbach.Research.CosetContinuation.prime_pair_outside_both_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": "",
+    "names": [
+      "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.card_prefixSurvivors_mul_prime",
+      "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.circular_bit_rotation_and_non_repeating_flicker",
+      "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.prefixCosetOccupancyTensor_nested_and_periodic",
+      "ExactFlickerTheorem.Goldbach.Research.ForwardBitmapStepping.replayed_hits_add_pven_losses",
+      "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimorialWaveSteps.wave_coverage_iff",
+      "ExactFlickerTheorem.Goldbach.Research.CosetContinuation.unbounded_prime_pairs_on_coset",
+      "ExactFlickerTheorem.Goldbach.Research.CosetContinuation.prime_pair_outside_both_windows"
+    ],
+    "modules": [
+      "FlickerWaveform.PrefixCoset_Definition",
+      "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+      "Goldbach.Research.ForwardBitmapStepping",
+      "Goldbach.Research.PairedContinuation.PrimorialWaveSteps",
+      "Goldbach.Research.CosetContinuation"
+    ],
+    "lighthouse_audit": {
+      "source_stdin": "import FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse\nset_option autoImplicit false\n#print axioms ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount_prefix_diff_and_period_sum\n#print axioms ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.wave_to_prefix_cycle_reconstruction_poly\n",
+      "names": [
+        "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount_prefix_diff_and_period_sum",
+        "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.wave_to_prefix_cycle_reconstruction_poly"
+      ],
+      "exit_code": 0,
+      "stdout": "'ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount_prefix_diff_and_period_sum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.wave_to_prefix_cycle_reconstruction_poly' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    "initial_kernel_search_path_attempts": [
+      {
+        "module": "FlickerWaveform.PrefixCoset_Definition",
+        "command": [
+          "python",
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+          "leanchecker",
+          "-v",
+          "FlickerWaveform.PrefixCoset_Definition"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "uncaught exception: Could not find any oleans for: FlickerWaveform.PrefixCoset_Definition\n",
+        "seconds": 4.029
+      },
+      {
+        "module": "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+        "command": [
+          "python",
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+          "leanchecker",
+          "-v",
+          "FTDM_Orthogonal_WaveModulator.CosetTensorBridge"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "uncaught exception: Could not find any oleans for: FTDM_Orthogonal_WaveModulator.CosetTensorBridge\n",
+        "seconds": 3.856
+      },
+      {
+        "module": "Goldbach.Research.ForwardBitmapStepping",
+        "command": [
+          "python",
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+          "leanchecker",
+          "-v",
+          "Goldbach.Research.ForwardBitmapStepping"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "uncaught exception: Could not find any oleans for: Goldbach.Research.ForwardBitmapStepping\n",
+        "seconds": 3.971
+      },
+      {
+        "module": "Goldbach.Research.PairedContinuation.PrimorialWaveSteps",
+        "command": [
+          "python",
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+          "leanchecker",
+          "-v",
+          "Goldbach.Research.PairedContinuation.PrimorialWaveSteps"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "uncaught exception: Could not find any oleans for: Goldbach.Research.PairedContinuation.PrimorialWaveSteps\n",
+        "seconds": 3.913
+      },
+      {
+        "module": "Goldbach.Research.CosetContinuation",
+        "command": [
+          "python",
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/run_lean.py",
+          "leanchecker",
+          "-v",
+          "Goldbach.Research.CosetContinuation"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "uncaught exception: Could not find any oleans for: Goldbach.Research.CosetContinuation\n",
+        "seconds": 3.888
+      }
+    ],
+    "independent_native_replays": [
+      {
+        "module": "FlickerWaveform.PrefixCoset_Definition",
+        "command": [
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/bin/leanchecker",
+          "-v",
+          "FlickerWaveform.PrefixCoset_Definition"
+        ],
+        "search_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work",
+        "exit_code": 0,
+        "stdout": "replaying FlickerWaveform.PrefixCoset_Definition\n",
+        "stderr": "",
+        "seconds": 4.415
+      },
+      {
+        "module": "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+        "command": [
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/bin/leanchecker",
+          "-v",
+          "FTDM_Orthogonal_WaveModulator.CosetTensorBridge"
+        ],
+        "search_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work",
+        "exit_code": 0,
+        "stdout": "replaying FTDM_Orthogonal_WaveModulator.CosetTensorBridge\n",
+        "stderr": "",
+        "seconds": 4.602
+      },
+      {
+        "module": "Goldbach.Research.ForwardBitmapStepping",
+        "command": [
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/bin/leanchecker",
+          "-v",
+          "Goldbach.Research.ForwardBitmapStepping"
+        ],
+        "search_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work",
+        "exit_code": 0,
+        "stdout": "replaying Goldbach.Research.ForwardBitmapStepping\n",
+        "stderr": "",
+        "seconds": 15.084
+      },
+      {
+        "module": "Goldbach.Research.PairedContinuation.PrimorialWaveSteps",
+        "command": [
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/bin/leanchecker",
+          "-v",
+          "Goldbach.Research.PairedContinuation.PrimorialWaveSteps"
+        ],
+        "search_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work",
+        "exit_code": 0,
+        "stdout": "replaying Goldbach.Research.PairedContinuation.PrimorialWaveSteps\n",
+        "stderr": "",
+        "seconds": 5.567
+      },
+      {
+        "module": "Goldbach.Research.CosetContinuation",
+        "command": [
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/bin/leanchecker",
+          "-v",
+          "Goldbach.Research.CosetContinuation"
+        ],
+        "search_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work",
+        "exit_code": 0,
+        "stdout": "replaying Goldbach.Research.CosetContinuation\n",
+        "stderr": "",
+        "seconds": 5.462
+      },
+      {
+        "module": "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+        "command": [
+          "/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/bin/leanchecker",
+          "-v",
+          "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse"
+        ],
+        "search_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/mathlib4/.lake/build/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work/runtime/lean-4.36.0-linux/lib/lean:/workspace/scratch/f9893c601305/reciprocal_work",
+        "exit_code": 0,
+        "stdout": "replaying FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse\n",
+        "stderr": "",
+        "seconds": 4.458
+      }
+    ],
+    "search_path_correction": "The wrapper prepends reciprocal_work before its nested native_kernel; leanchecker enumerates modules using the first parent path, so native modules are misnamed native_kernel.*. Reorder LEAN_PATH to put native_kernel first for read-only replay."
+  },
+  "sources": [
+    {
+      "module": "FlickerWaveform.PrefixCoset_Definition",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrefixCoset_Definition.lean",
+      "url": "https://drive.google.com/file/d/1QjwB975aP-dVYzzeRCWaCF128ECPAfn3/view",
+      "sha256": "721c52e197ca55783a311c50b3486a8a9842fc924ff6b4a2a19cd098fe1bea7d",
+      "size_bytes": 6865,
+      "manifest_hash_matches": true,
+      "olean_sha256": "4a63f13d4b85a8b4594ef619059e6895115d96f818197617e7e12a4e5fae4c44",
+      "status": "existing_compiled_native_selected_declarations_fresh_axiom_audit_and_module_replay"
+    },
+    {
+      "module": "FTDM_Orthogonal_WaveModulator.CosetTensorBridge",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.lean",
+      "url": "https://drive.google.com/file/d/17OGJ3gVlkwAP9GeriGxt88b8sxcSNRKV/view",
+      "sha256": "22b3f7fbf1d18efd5b2944c4441a6a7692409fea302efb69dbe3931c452b1ae3",
+      "size_bytes": 12771,
+      "manifest_hash_matches": true,
+      "olean_sha256": "f46014af27ea571365ca3ddb707b7c0840d98c321c1c682780328df77c5b04d9",
+      "status": "existing_compiled_native_selected_declarations_fresh_axiom_audit_and_module_replay"
+    },
+    {
+      "module": "Goldbach.Research.ForwardBitmapStepping",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/ForwardBitmapStepping.lean",
+      "url": "https://drive.google.com/file/d/1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO/view",
+      "sha256": "2da3d65ef13a9110a4c5c4f624c180a3fc35bcc24d658323b6e64e36ef6e10c3",
+      "size_bytes": 24365,
+      "manifest_hash_matches": true,
+      "olean_sha256": "c1a5efd95718c1dc0b9811891a738b7aa945ad2123bb4c40bf0becbfe13394c1",
+      "status": "existing_compiled_native_selected_declarations_fresh_axiom_audit_and_module_replay"
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.PrimorialWaveSteps",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PairedContinuation/PrimorialWaveSteps.lean",
+      "url": "https://drive.google.com/file/d/1hHzb7rScGbA6zZOy0R3dkYTPDB8YONf4/view",
+      "sha256": "e10c0a9f80f32bf083b9f1cc89a93eae6286c27a646b82112abdabbe21404a82",
+      "size_bytes": 14344,
+      "manifest_hash_matches": true,
+      "olean_sha256": "31779713bac4a175d35c66021568868217145bf1263936b3818cd71e4702edaa",
+      "status": "existing_compiled_native_selected_declarations_fresh_axiom_audit_and_module_replay"
+    },
+    {
+      "module": "Goldbach.Research.CosetContinuation",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CosetContinuation.lean",
+      "url": "https://drive.google.com/file/d/1N4SLLJ0phn46vUTGTGVfEBlkst_T_M3C/view",
+      "sha256": "95d992304d66617c8af0dc0535069013291680e2bf4933c4673eb5e100e6a916",
+      "size_bytes": 15090,
+      "manifest_hash_matches": true,
+      "olean_sha256": "584aa0f829df10cc75fc3a3aa329d6edb51890d9188e3cb89bbaaefc7cff67f5",
+      "status": "existing_compiled_native_selected_declarations_fresh_axiom_audit_and_module_replay"
+    },
+    {
+      "module": "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean",
+      "url": "https://drive.google.com/file/d/1gmjsxsibYaYF_dnhQK1gqNK1UgG07Jtn/view",
+      "sha256": "ac2708d50d7df6014f99f503d0419ee03246de4990a8a49a9523d2399001871d",
+      "size_bytes": 44414,
+      "manifest_hash_matches": true,
+      "olean_sha256": "56ef141a49d8cfaea9e790f0f11381db28480fe5e2110df825ae393f1414b41a",
+      "status": "existing_compiled_native_selected_declarations_fresh_axiom_audit_and_module_replay"
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "url": "https://drive.google.com/file/d/1kXTporRz6CNgaf3sDJ82FWeFYE6hjtN0/view?usp=drivesdk",
+      "sha256": "772396034202694f272c23dc6efad45442328ccde5faca92db07f9e51b790211",
+      "size_bytes": 41763,
+      "modified_time": "2026-11-23T11:49:36.457Z",
+      "manifest_hash_matches": true,
+      "status": "current_source_inspected_not_locally_compiled_or_replayed",
+      "same_bytes_as_prior_retrieval": true
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "url": "https://drive.google.com/file/d/1zEXQOP1vVhhGv8g0psMpcbE5IuKkDB4u/view?usp=drivesdk",
+      "sha256": "ed303d38449032aed446523203531959f1ba02fd679e9e386dd4d5b5e24c5405",
+      "size_bytes": 35413,
+      "modified_time": "2026-11-23T11:53:52.364Z",
+      "manifest_hash_matches": true,
+      "status": "current_source_inspected_not_locally_compiled_or_replayed",
+      "same_bytes_as_prior_retrieval": true
+    },
+    {
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "url": "https://drive.google.com/file/d/1EnhcO7NJ7X_cuznozGKGRQ_94p-6Vy8U/view",
+      "sha256": "b58987c361a15123d87f369208ede53f7a530d07165836eb1a04f16656ae3b8b",
+      "size_bytes": 43465,
+      "modified_time": "2026-11-25T05:09:29.951Z",
+      "status": "current_source_inspected_not_locally_compiled_or_replayed"
+    },
+    {
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/research/v39/REPORT.md",
+      "url": "https://docs.google.com/document/d/1CnF2H_cnmh6M4QKUAUb6JoM2A72JGzee/edit?usp=drivesdk&ouid=117156588016014647230&rtpof=true&sd=true",
+      "sha256": "3d10f221650dafa98ee3b62458198b22e9cc74733b49341214a66cdbaa0be5aa",
+      "size_bytes": 19101,
+      "modified_time": "2026-11-25T03:37:08.123Z",
+      "status": "research_report_source_inspected_not_a_universal_proof"
+    }
+  ],
+  "declaration_signatures": [
+    {
+      "name": "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.card_prefixSurvivors_mul_prime",
+      "signature": "theorem card_prefixSurvivors_mul_prime {W q : \u2115}\n    (_hW : 1 \u2264 W) (hq : Nat.Prime q) (hqW : \u00ac (q \u2223 W)) :\n    (Topologies.ModularTopologies.unitResidueFinset (q * W)).card =\n      (q - 1) * (Topologies.ModularTopologies.unitResidueFinset W).card",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrefixCoset_Definition.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition.circular_bit_rotation_and_non_repeating_flicker",
+      "signature": "theorem circular_bit_rotation_and_non_repeating_flicker\n    (C : Finset \u2115) {W p j k r : \u2115}\n    (hC : C \u2286 Finset.range W) (h_cop : Nat.Coprime W p)\n    (hp2 : 2 \u2264 p) (hk_pos : 1 \u2264 k) (hk_lt : k < p) (h_hit : p \u2223 j * W + r) :\n    (C.image (rotWaveSlot W)).card = C.card \u2227\n    \u00ac (p \u2223 (j + k) * W + r) \u2227\n    \u00ac (p \u2223 (j + 1) * W + r)",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrefixCoset_Definition.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CosetTensorBridge.prefixCosetOccupancyTensor_nested_and_periodic",
+      "signature": "theorem prefixCosetOccupancyTensor_nested_and_periodic (A j r q e : \u2115) (_hq : 1 \u2264 q) :\n    let P_ret",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FTDM_Orthogonal_WaveModulator/CosetTensorBridge.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.ForwardBitmapStepping.replayed_hits_add_pven_losses",
+      "signature": "theorem replayed_hits_add_pven_losses {P Q s H : \u2115} (A : \u2115) (J : Finset \u2115)\n    (hp : P.Prime) (h3 : 3 \u2264 P) (hQ : IsNextPrimeAboveCutoff P Q)\n    (hstop : P+3+2*s \u2264 Q+1)\n    (hJ : \u2200 j \u2208 J, (P-2*j).Prime \u2227 oddSlot (s+j) \u2264 H) :\n    (J \u2229 shiftedOverlapHits P s).card +\n      \u2211 q \u2208 replayOwnerSources P s H J, (J.filter fun j =>\n        oddSlot (s+j) \u2208 (buildFTDMLocalWindowSet A 2 H le_rfl).lpfFiber q).card = J.card",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/ForwardBitmapStepping.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimorialWaveSteps.wave_coverage_iff",
+      "signature": "theorem wave_coverage_iff {W B : \u2115} (hW : 0 < W) (hB : 6 \u2264 B) (bank : Finset \u2115)\n    (valid : \u2200 d \u2208 bank, d \u2264 B \u2227 (B-d).Prime) :\n    (\u2200 E \u2208 targets B (B+W), (frameWinners W E).Nonempty) \u2194\n    (\u2200 E \u2208 residualTargets B W bank, (frameWinners W E).Nonempty)",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PairedContinuation/PrimorialWaveSteps.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.CosetContinuation.unbounded_prime_pairs_on_coset",
+      "signature": "theorem unbounded_prime_pairs_on_coset {W : \u2115} (hW : 0 < W) (M K : \u2115) :\n    \u2203 p : \u2115, K < p \u2227 Nat.Prime p \u2227 \u2200 B : \u2115, \u2203 q : \u2115,\n      max p B < q \u2227 Nat.Prime q \u2227 p + q \u2261 2*M [MOD W]",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CosetContinuation.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.CosetContinuation.prime_pair_outside_both_windows",
+      "signature": "theorem prime_pair_outside_both_windows {W : \u2115} (hW : 0 < W) (M R H : \u2115) :\n    \u2203 N : \u2115, H < N \u2227 N \u2261 M [MOD W] \u2227\n      (\u2203 G : GoldbachPrimePair (2*N), G.p\u2081 \u2208\n        SemiprimeDifference.matchingRectangles (Finset.Icc 2 N) (2*N)) \u2227\n      (\u2200 a \u2264 R, \u00ac Nat.Prime (2*N-a)) \u2227\n      (\u2200 r \u2264 R, \u00ac Nat.Prime (N-r) \u2227 \u00ac Nat.Prime (N+r))",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/CosetContinuation.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount_prefix_diff_and_period_sum",
+      "signature": "theorem waveExternalStrikeCount_prefix_diff_and_period_sum {A W q j : \u2115}\n    (hW : 1 \u2264 W) (hA : W \u2264 A) (hdvd : W \u2223 A) (hq2 : 2 \u2264 q) (hcop : Nat.Coprime q W) (hj1 : 1 \u2264 j) :\n    let \u03b3",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.wave_to_prefix_cycle_reconstruction_poly",
+      "signature": "theorem wave_to_prefix_cycle_reconstruction_poly {N q : \u2115}\n    (_hN : 2 \u2264 N)\n    (hq_next : PrimePulseGenerator.FactorialPrimorialGeneratorSource.IsNextPrimeAboveCutoff N q) :\n    let A",
+      "source_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean",
+      "status": "fresh_selected_native_axiom_audit"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.waveSegmentPA_exact_prime_iff",
+      "signature": "theorem waveSegmentPA_exact_prime_iff {N t x : \u2115}\n    (hN : 3 \u2264 N) (ht1 : 1 \u2264 t) (htA : t < factorialExec N)\n    (hlo : t * factorialExec N \u2264 x) (hhi : x < (t + 1) * factorialExec N) :\n    x \u2208 waveSegmentPA N t \u2194 Nat.Prime x",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.waveSegmentPA_clip_eq",
+      "signature": "theorem waveSegmentPA_clip_eq {N t a b : \u2115}\n    (hN : 3 \u2264 N) (ht1 : 1 \u2264 t) (htA : t < factorialExec N)\n    (ha : t * factorialExec N \u2264 a) (hb : b \u2264 (t + 1) * factorialExec N) :\n    (waveSegmentPA N t).filter (fun x => a \u2264 x \u2227 x < b) = clippedWindowPA a b",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.stepOMC_self_contained_promotion",
+      "signature": "theorem stepOMC_self_contained_promotion {N : \u2115} (hN : 4 \u2264 N) :\n    Nat.sqrt (factorialExec (N + 1)) < factorialExec N",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.disjoint_lpf_owner_partition",
+      "signature": "theorem disjoint_lpf_owner_partition {E : \u2115} {W_win : Finset \u2115}\n    (hwin : \u2200 a \u2208 W_win, a + 2 \u2264 E) :\n    let Q",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.FactorialCosetSteppingSurvivalGate",
+      "signature": "def FactorialCosetSteppingSurvivalGate (N\u2080 : \u2115) : Prop",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only",
+      "definition_body": ":=\n  \u2200 E : \u2115, (factorialExec N\u2080) ^ 2 \u2264 E \u2192 2 \u2223 E \u2192\n    \u2203 W_win : Finset \u2115, W_win \u2286 Finset.Icc 3 (E / 2) \u2227 (omcWitnessPA E W_win).Nonempty"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.RepeatingMiddleRatchetSurvivalGate",
+      "signature": "def RepeatingMiddleRatchetSurvivalGate (N\u2080 : \u2115) : Prop",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only",
+      "definition_body": ":=\n  \u2200 E : \u2115, (factorialExec N\u2080) ^ 2 \u2264 E \u2192 2 \u2223 E \u2192\n    \u2203 H s j : \u2115,\n      2 * j + 1 \u2264 H \u2227\n      E = H + 2 + 2 * s \u2227\n      ratchetForwardLower s j \u2264 E / 2 \u2227\n      Nat.Prime (ratchetForwardLower s j) \u2227\n      Nat.Prime (ratchetPinnedUpper H j)"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet.binary_goldbach_of_factorial_coset_stepping_above_fact7_sq",
+      "signature": "theorem binary_goldbach_of_factorial_coset_stepping_above_fact7_sq\n    (h_step : FactorialCosetSteppingSurvivalGate 7) :\n    \u2200 E : \u2115, 4 \u2264 E \u2192 2 \u2223 E \u2192 HasGoldbachPair E",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert.ladder_four_unconditional_invariants",
+      "signature": "theorem ladder_four_unconditional_invariants {N : \u2115} (hN : 6 \u2264 N) :\n    Nat.sqrt (factorialExec (N + 1)) < factorialExec N \u2227\n    (72 \u2223 factorialExec N \u2227 2 * ladderPrimorial N \u2223 ladderStride N) \u2227\n    (\u2200 c : \u2115, c = 6 \u2228 c = 12 \u2192 ladderModulus N \u2223 ladderMiddleWidth N c) \u2227\n    (\u2200 c : \u2115, c \u2264 12 \u2192 2 * ladderExtremisWidth N c < (factorialExec (N - 1)) ^ 2)",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert.SquareGroupLadderSurvivalGate",
+      "signature": "def SquareGroupLadderSurvivalGate (N\u2080 : \u2115) : Prop",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "status": "current_source_only",
+      "definition_body": ":=\n  \u2200 E : \u2115, (factorialExec N\u2080) ^ 2 \u2264 E \u2192 E % 6 = 2 \u2192\n    \u2203 N c : \u2115, 6 \u2264 N \u2227 (c = 6 \u2228 c = 12) \u2227\n      (c - 1) * ladderStride N \u2264 E / 2 \u2227\n      3 \u2264 ladderStride N \u2227\n      (omcWitnessPA E (lowerExtremisSqImmWindow N c)).Nonempty"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.factorial_sibling_external_depth_single_hit",
+      "signature": "theorem factorial_sibling_external_depth_single_hit {N p e r a : \u2115}\n    (hp : p.Prime) (hNp : N < p) (he : 1 \u2264 e) (ha : a < N.factorial + r) :\n    (\u2211 t \u2208 Finset.Icc 1 N, depthPulseNat p e (t * N.factorial + r - a)) \u2264 1",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "status": "current_source_only"
+    },
+    {
+      "name": "ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap.factorial_sibling_same_source_disjoint_donor_debit",
+      "signature": "theorem factorial_sibling_same_source_disjoint_donor_debit {N r a : \u2115}\n    (ha : a < N.factorial + r) (P_ext : Finset \u2115) (hP : \u2200 p \u2208 P_ext, p.Prime \u2227 N < p) :\n    let H_sib : \u2115 \u2192 Finset \u2115",
+      "source_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean",
+      "status": "current_source_only"
+    }
+  ],
+  "current_ladder_dependency_availability": [
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.Mod12ZeroOverlapChildMUR"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12ZeroOverlapChildMUR",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12ZeroOverlapChildMUR.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.Mod12BilateralWaveAndGram",
+        "Goldbach.Research.PairedContinuation.Mod12PeanoCertificatePortfolio",
+        "Goldbach.Research.MirroredMUR.Stage23DonorWindow"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12BilateralWaveAndGram",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12BilateralWaveAndGram.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.Mod12CubeRoughAllStrike"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12PeanoCertificatePortfolio",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12PeanoCertificatePortfolio.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.Mod12CubeRoughAllStrike",
+        "Goldbach.CountercaseGoldbachRules",
+        "Goldbach.Research.ProofPathChecks.CenteredCompetingCap",
+        "Goldbach.Research.PairedContinuation.WitnessCommonPivots"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.MirroredMUR.Stage23DonorWindow",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/anchor_update/Stage23DonorWindow.lean",
+      "imports": [
+        "Goldbach.Research.MirroredMUR.MovingDonorWindow",
+        "Goldbach.Research.PairedContinuation.PrimorialWaveStage19",
+        "Mathlib.Tactic.Primality"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12CubeRoughAllStrike",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12CubeRoughAllStrike.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.Mod12SquareImmunityAndF37",
+        "Operations.MUR.MURVariableWindowRules"
+      ]
+    },
+    {
+      "module": "Goldbach.CountercaseGoldbachRules",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/CountercaseGoldbachRules.lean"
+    },
+    {
+      "module": "Goldbach.Research.ProofPathChecks.CenteredCompetingCap",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/ProofPathChecks/CenteredCompetingCap.lean",
+      "imports": [
+        "Goldbach.Research.ProofPathChecks.ProgressionTargetMoments"
+      ],
+      "separate_centered_replay_object_available": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/modules/Goldbach/Research/ProofPathChecks/CenteredCompetingCap.olean",
+      "note": "Separate previously replayed branch; no fresh replay in this audit."
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.WitnessCommonPivots",
+      "status": "source_and_native_object_not_available"
+    },
+    {
+      "module": "Goldbach.Research.MirroredMUR.MovingDonorWindow",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/anchor_update/MovingDonorWindow.lean",
+      "imports": [
+        "Goldbach.Research.MirroredMUR.BitmapRemainder",
+        "Goldbach.Research.PairedContinuation.PrimorialWaveSteps",
+        "Goldbach.Research.OffsetTimingReciprocalWave",
+        "Mathlib.NumberTheory.LSeries.PrimesInAP"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.PrimorialWaveStage19",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/anchor_update/PrimorialWaveStage19.lean",
+      "imports": [
+        "Goldbach.Research.PairedContinuation.PrimorialWaveBank",
+        "Goldbach.Research.PairedContinuation.PeanoCofactorBand",
+        "Mathlib.Tactic.Eval"
+      ]
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.Mod12SquareImmunityAndF37",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/PairedContinuation/Mod12SquareImmunityAndF37.lean",
+      "imports": [
+        "Topologies.Domains.NaturalNumbers",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+        "ExactSpecies.SixRail_EvenSpecies",
+        "FlickerWaveform.PrimeFlicker_Definitions",
+        "Operations.OMC.NegativePseudoPrimeParityBridge",
+        "Goldbach.ExactFlickerGeneralizedGoldbachBinary"
+      ]
+    },
+    {
+      "module": "Operations.MUR.MURVariableWindowRules",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Operations/MUR/MURVariableWindowRules.lean"
+    },
+    {
+      "module": "Goldbach.Research.ProofPathChecks.ProgressionTargetMoments",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/ProofPathChecks/ProgressionTargetMoments.lean",
+      "imports": [
+        "Goldbach.Research.MURTargetSums",
+        "Goldbach.Research.ProofPathChecks.PrimorialBisection",
+        "Goldbach.Research.SquareTailCoverage"
+      ],
+      "separate_centered_replay_object_available": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/modules/Goldbach/Research/ProofPathChecks/ProgressionTargetMoments.olean",
+      "note": "Separate previously replayed branch; no fresh replay in this audit."
+    },
+    {
+      "module": "Goldbach.Research.MirroredMUR.BitmapRemainder",
+      "status": "source_and_native_object_not_available"
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.PrimorialWaveSteps",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/PairedContinuation/PrimorialWaveSteps.lean"
+    },
+    {
+      "module": "Goldbach.Research.OffsetTimingReciprocalWave",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/OffsetTimingReciprocalWave.lean"
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.PrimorialWaveBank",
+      "status": "source_and_native_object_not_available"
+    },
+    {
+      "module": "Goldbach.Research.PairedContinuation.PeanoCofactorBand",
+      "status": "source_and_native_object_not_available"
+    },
+    {
+      "module": "Topologies.Domains.NaturalNumbers",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Topologies/Domains/NaturalNumbers.lean"
+    },
+    {
+      "module": "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/PrimePulseGenerator/FTDMPrimeSourceGenerator.lean"
+    },
+    {
+      "module": "ExactSpecies.SixRail_EvenSpecies",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/ExactSpecies/SixRail_EvenSpecies.lean"
+    },
+    {
+      "module": "FlickerWaveform.PrimeFlicker_Definitions",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrimeFlicker_Definitions.lean"
+    },
+    {
+      "module": "Operations.OMC.NegativePseudoPrimeParityBridge",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_reference/latest_strikes/NegativePseudoPrimeParityBridge.lean",
+      "imports": [
+        "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+        "Operations.OMC.SignedPvenFTDMBridge",
+        "Operations.OvercomingSelbergParity"
+      ]
+    },
+    {
+      "module": "Goldbach.ExactFlickerGeneralizedGoldbachBinary",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/ExactFlickerGeneralizedGoldbachBinary.lean"
+    },
+    {
+      "module": "Goldbach.Research.MURTargetSums",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/MURTargetSums.lean",
+      "imports": [
+        "Goldbach.Research.MURPlacements",
+        "Goldbach.OtherLocalLawsAndLimits"
+      ],
+      "separate_centered_replay_object_available": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/modules/Goldbach/Research/MURTargetSums.olean",
+      "note": "Separate previously replayed branch; no fresh replay in this audit."
+    },
+    {
+      "module": "Goldbach.Research.ProofPathChecks.PrimorialBisection",
+      "status": "source_only",
+      "path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/Goldbach/Research/ProofPathChecks/PrimorialBisection.lean",
+      "imports": [
+        "Goldbach.Research.TwinGoldbachTransfer"
+      ],
+      "separate_centered_replay_object_available": "/workspace/scratch/f9893c601305/even_flicker_research/centered_cap_replay/modules/Goldbach/Research/ProofPathChecks/PrimorialBisection.olean",
+      "note": "Separate previously replayed branch; no fresh replay in this audit."
+    },
+    {
+      "module": "Goldbach.Research.SquareTailCoverage",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/SquareTailCoverage.lean"
+    },
+    {
+      "module": "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+      "status": "source_and_native_object_not_available"
+    },
+    {
+      "module": "Operations.OMC.SignedPvenFTDMBridge",
+      "status": "source_and_native_object_not_available"
+    },
+    {
+      "module": "Operations.OvercomingSelbergParity",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Operations/OvercomingSelbergParity.lean"
+    },
+    {
+      "module": "Goldbach.Research.MURPlacements",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/MURPlacements.lean"
+    },
+    {
+      "module": "Goldbach.OtherLocalLawsAndLimits",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/OtherLocalLawsAndLimits.lean"
+    },
+    {
+      "module": "Goldbach.Research.TwinGoldbachTransfer",
+      "status": "native_object_available",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/TwinGoldbachTransfer.lean"
+    }
+  ],
+  "dependency_lookup_scope": "native_kernel objects; shared snapshot, latest_strikes, anchor_update sources; separately detected centered_cap_replay module objects. Not a global remote inventory.",
+  "current_unavailable_dependency_frontier": [
+    "Goldbach.Research.PairedContinuation.WitnessCommonPivots",
+    "Goldbach.Research.MirroredMUR.BitmapRemainder",
+    "Goldbach.Research.PairedContinuation.PrimorialWaveBank",
+    "Goldbach.Research.PairedContinuation.PeanoCofactorBand",
+    "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+    "Operations.OMC.SignedPvenFTDMBridge"
+  ],
+  "strongest_source_anchor": {
+    "theorem": "goldbach_through_223093290",
+    "inclusive_even_target_cutoff": 223093290,
+    "status": "actual_provider_source_inspected_not_locally_replayed",
+    "newly_retrieved_direct_dependencies": [
+      "MovingDonorWindow",
+      "PrimorialWaveStage19"
+    ],
+    "remaining_stage23_frontier": [
+      "BitmapRemainder",
+      "PrimorialWaveBank",
+      "PeanoCofactorBand"
+    ]
+  },
+  "compiled_native_anchor": {
+    "theorem": "goldbach_through_4194304",
+    "inclusive_even_target_cutoff": 4194304,
+    "status": "existing_compiled_native_prefix_prior_audit_preserved"
+  },
+  "proposed_adapter": {
+    "name": "incorporated_middle_pattern_exact",
+    "implemented": false,
+    "assumptions": [
+      "N>=6",
+      "c=6 or c=12",
+      "D divides 4*primorialUpTo N",
+      "R subset range D"
+    ],
+    "conclusion": "card(residueWindow D R a ((c-2)*(N!/12))) = (((c-2)*(N!/12))/D)*card(R); scaled discrepancy zero",
+    "ingredients": [
+      "current-source ladder_four_unconditional_invariants",
+      "compiled card_residueWindow_mul_period",
+      "compiled residueDiscrepancy_full_periods"
+    ],
+    "scope_limits": [
+      "No claim of complete periods for external sources",
+      "Preserve exact remainder after an additional clip or cofactor reparameterization",
+      "No asserted global positive margin"
+    ]
+  },
+  "native_sources_modified": false,
+  "new_lean_sources_written": false,
+  "packaging_run": false,
+  "notes": {
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/Verification/CosetPromotionApplicability.md",
+    "sha256": "cff6141f23676b36ff60b9a3be8bcd685717e6fc2ba90ff57fe7f12166797d08"
+  },
+  "raw_audit_artifact_sha256": {
+    "Verification/CosetPromotionApplicability.NativeAudit.lean": "838dc6b47e5c1f6a1e4de0379e01871a7e167684eabe169f6714d52f8f34683a",
+    "Verification/CosetPromotionApplicability.NativeAudit.log": "fd8f62bbd8c8f58bc19e95645e4ea67a92dfb55df06f0c3c42930fac63b4badb",
+    "Verification/CosetPromotionApplicability.LighthouseAudit.lean": "882242f43179462eae4b0f911f2364507d7c08fe61b582787dc8bda80b43e701",
+    "Verification/CosetPromotionApplicability.LighthouseAudit.log": "a75f395570f0539a4f1a7d7afaebbc3ad0a78212003afb0e41312deb0014e193",
+    "Verification/CosetPromotionApplicability.Kernel.log": "4c3bddefe1256998c79c12fa491cd72e57491cf352ac1bf8cf3e424493aed84a"
+  },
+  "raw_audit_provenance": "The .lean files reproduce the exact executed --stdin scripts; raw outputs are copied verbatim from the captured successful runs. The Kernel.log concatenates the recorded successful replay outputs, labeled by module/exit."
+}

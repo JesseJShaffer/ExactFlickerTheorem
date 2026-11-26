@@ -1,0 +1,33 @@
+2026-11-21 03:35:13,291 | INFO | Running Space 1 (Part b): Exhaustive Ptolemy / Dual Cayley Quadratic Decoder audit up to q=101...
+2026-11-21 03:35:13,436 | INFO | Part (b) PASSED: 25 odd primes, 75,993 residue pairs, 75,984 Ptolemy products, 12 Pythagorean & 12 Eisenstein Dual Cayley triangles.
+2026-11-21 03:35:13,437 | INFO | Running Space 2 (Part a): Cube-Floor Semiprime Wing audit across 29 stages (P_n=5..127, q=7..131, workers=6)...
+2026-11-21 03:35:13,998 | INFO | P_n=  5 -> q=  7 (2q= 14, 2q^1.5=   36, q^2=    49) | FullZone zeros= 1 (minW= 0@16) | Contig=[  18..   44] (hi/2q^1.5=1.2222, hi/q^2=0.8980) | Beyond_q2=2/3 | leaks=0
+2026-11-21 03:35:13,998 | INFO | P_n=  7 -> q= 11 (2q= 22, 2q^1.5=   72, q^2=   121) | FullZone zeros= 0 (minW= 1@22) | Contig=[  22..   96] (hi/2q^1.5=1.3333, hi/q^2=0.7934) | Beyond_q2=1/5 | leaks=0
+2026-11-21 03:35:13,998 | INFO | P_n= 11 -> q= 13 (2q= 26, 2q^1.5=   92, q^2=   169) | FullZone zeros= 1 (minW= 0@28) | Contig=[  30..  102] (hi/2q^1.5=1.1087, hi/q^2=0.6036) | Beyond_q2=3/6 | leaks=0
+2026-11-21 03:35:13,998 | INFO | P_n= 13 -> q= 17 (2q= 34, 2q^1.5=  140, q^2=   289) | FullZone zeros= 1 (minW= 0@44) | Contig=[  46..  192] (hi/2q^1.5=1.3714, hi/q^2=0.6644) | Beyond_q2=3/8 | leaks=0
+2026-11-21 03:35:13,998 | INFO | P_n= 17 -> q= 19 (2q= 38, 2q^1.5=  164, q^2=   361) | FullZone zeros= 2 (minW= 0@40) | Contig=[  46..  204] (hi/2q^1.5=1.2439, hi/q^2=0.5651) | Beyond_q2=4/9 | leaks=0
+2026-11-21 03:35:13,998 | INFO | P_n= 19 -> q= 23 (2q= 46, 2q^1.5=  220, q^2=   529) | FullZone zeros= 3 (minW= 0@48) | Contig=[  58..  288] (hi/2q^1.5=1.3091, hi/q^2=0.5444) | Beyond_q2=3/11 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 23 -> q= 29 (2q= 58, 2q^1.5=  312, q^2=   841) | FullZone zeros= 1 (minW= 0@64) | Contig=[  66..  510] (hi/2q^1.5=1.6346, hi/q^2=0.6064) | Beyond_q2=5/14 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 29 -> q= 31 (2q= 62, 2q^1.5=  344, q^2=   961) | FullZone zeros= 4 (minW= 0@64) | Contig=[  78..  510] (hi/2q^1.5=1.4826, hi/q^2=0.5307) | Beyond_q2=4/15 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 31 -> q= 37 (2q= 74, 2q^1.5=  450, q^2=  1369) | FullZone zeros= 2 (minW= 0@76) | Contig=[  94..  834] (hi/2q^1.5=1.8533, hi/q^2=0.6092) | Beyond_q2=2/18 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 37 -> q= 41 (2q= 82, 2q^1.5=  524, q^2=  1681) | FullZone zeros= 2 (minW= 0@92) | Contig=[ 100.. 1014] (hi/2q^1.5=1.9351, hi/q^2=0.6032) | Beyond_q2=4/20 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 41 -> q= 43 (2q= 86, 2q^1.5=  562, q^2=  1849) | FullZone zeros= 3 (minW= 0@88) | Contig=[ 100..  836] (hi/2q^1.5=1.4875, hi/q^2=0.4521) | Beyond_q2=4/21 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 43 -> q= 47 (2q= 94, 2q^1.5=  644, q^2=  2209) | FullZone zeros= 6 (minW= 0@96) | Contig=[ 118.. 1124] (hi/2q^1.5=1.7453, hi/q^2=0.5088) | Beyond_q2=3/23 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 47 -> q= 53 (2q=106, 2q^1.5=  770, q^2=  2809) | FullZone zeros= 3 (minW= 0@108) | Contig=[ 118.. 1572] (hi/2q^1.5=2.0416, hi/q^2=0.5596) | Beyond_q2=7/26 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 53 -> q= 59 (2q=118, 2q^1.5=  906, q^2=  3481) | FullZone zeros= 2 (minW= 0@124) | Contig=[ 138.. 1760] (hi/2q^1.5=1.9426, hi/q^2=0.5056) | Beyond_q2=7/29 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 59 -> q= 61 (2q=122, 2q^1.5=  952, q^2=  3721) | FullZone zeros= 5 (minW= 0@124) | Contig=[ 150.. 1760] (hi/2q^1.5=1.8487, hi/q^2=0.4730) | Beyond_q2=8/30 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 61 -> q= 67 (2q=134, 2q^1.5= 1096, q^2=  4489) | FullZone zeros= 2 (minW= 0@136) | Contig=[ 150.. 2172] (hi/2q^1.5=1.9818, hi/q^2=0.4838) | Beyond_q2=8/33 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 67 -> q= 71 (2q=142, 2q^1.5= 1196, q^2=  5041) | FullZone zeros= 2 (minW= 0@148) | Contig=[ 166.. 2556] (hi/2q^1.5=2.1371, hi/q^2=0.5070) | Beyond_q2=10/35 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 71 -> q= 73 (2q=146, 2q^1.5= 1246, q^2=  5329) | FullZone zeros= 5 (minW= 0@148) | Contig=[ 166.. 2556] (hi/2q^1.5=2.0514, hi/q^2=0.4796) | Beyond_q2=8/36 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 73 -> q= 79 (2q=158, 2q^1.5= 1404, q^2=  6241) | FullZone zeros= 4 (minW= 0@160) | Contig=[ 176.. 3084] (hi/2q^1.5=2.1966, hi/q^2=0.4942) | Beyond_q2=9/39 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 79 -> q= 83 (2q=166, 2q^1.5= 1512, q^2=  6889) | FullZone zeros= 6 (minW= 0@168) | Contig=[ 190.. 3084] (hi/2q^1.5=2.0397, hi/q^2=0.4477) | Beyond_q2=10/41 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 83 -> q= 89 (2q=178, 2q^1.5= 1678, q^2=  7921) | FullZone zeros= 4 (minW= 0@180) | Contig=[ 190.. 3936] (hi/2q^1.5=2.3456, hi/q^2=0.4969) | Beyond_q2=10/44 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 89 -> q= 97 (2q=194, 2q^1.5= 1910, q^2=  9409) | FullZone zeros= 1 (minW= 0@196) | Contig=[ 198.. 5240] (hi/2q^1.5=2.7435, hi/q^2=0.5569) | Beyond_q2=11/48 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n= 97 -> q=101 (2q=202, 2q^1.5= 2030, q^2= 10201) | FullZone zeros= 1 (minW= 0@224) | Contig=[ 226.. 5466] (hi/2q^1.5=2.6926, hi/q^2=0.5358) | Beyond_q2=12/50 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n=101 -> q=103 (2q=206, 2q^1.5= 2090, q^2= 10609) | FullZone zeros= 4 (minW= 0@208) | Contig=[ 234.. 5466] (hi/2q^1.5=2.6153, hi/q^2=0.5152) | Beyond_q2=9/51 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n=103 -> q=107 (2q=214, 2q^1.5= 2212, q^2= 11449) | FullZone zeros= 5 (minW= 0@224) | Contig=[ 244.. 5466] (hi/2q^1.5=2.4711, hi/q^2=0.4774) | Beyond_q2=11/53 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n=107 -> q=109 (2q=218, 2q^1.5= 2274, q^2= 11881) | FullZone zeros= 9 (minW= 0@220) | Contig=[ 258.. 6096] (hi/2q^1.5=2.6807, hi/q^2=0.5131) | Beyond_q2=14/54 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n=109 -> q=113 (2q=226, 2q^1.5= 2402, q^2= 12769) | FullZone zeros=12 (minW= 0@228) | Contig=[ 274.. 6126] (hi/2q^1.5=2.5504, hi/q^2=0.4798) | Beyond_q2=11/56 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n=113 -> q=127 (2q=254, 2q^1.5= 2862, q^2= 16129) | FullZone zeros= 4 (minW= 0@256) | Contig=[ 294.. 9242] (hi/2q^1.5=3.2292, hi/q^2=0.5730) | Beyond_q2=14/63 | leaks=0
+2026-11-21 03:35:13,999 | INFO | P_n=127 -> q=131 (2q=262, 2q^1.5= 2998, q^2= 17161) | FullZone zeros= 5 (minW= 0@264) | Contig=[ 294.. 9678] (hi/2q^1.5=3.2282, hi/q^2=0.5640) | Beyond_q2=12/65 | leaks=0
+2026-11-21 03:35:14,000 | INFO | Done in 708 ms | CSV -> research/eft_secant_cubefloor_ptolemy/outputs/part_a_cubefloor_secant_wing_stages.csv (sha256=ff3d1676089f...) | JSON -> research/eft_secant_cubefloor_ptolemy/outputs/secant_cubefloor_ptolemy_manifest.json

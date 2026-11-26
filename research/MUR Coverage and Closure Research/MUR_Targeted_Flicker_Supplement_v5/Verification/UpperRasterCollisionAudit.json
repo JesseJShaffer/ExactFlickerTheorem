@@ -1,0 +1,64 @@
+{
+  "module": "MURClosure.UpperRasterCollision",
+  "source_sha256": "f5a8c6a24df754217aef78eef7c4624e6da01467047b8768960f7d3684bfef61",
+  "public_theorem_count": 10,
+  "private_helper_theorem_count": 0,
+  "warningAsError_compile": {
+    "exit_code": 0,
+    "log": "upper_raster_collision_compile.log",
+    "note": "Recorded empty stdout/stderr from the successful final source compilation."
+  },
+  "axiom_audit": {
+    "exit_code": 0,
+    "source": "Verification/UpperRasterCollisionAudit.lean",
+    "log": "upper_raster_collision_axioms.log",
+    "audited_public_theorems": 10,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_dependencies_allowed": true
+  },
+  "independent_kernel_replay": {
+    "exit_code": 0,
+    "command": "leanchecker -v MURClosure.UpperRasterCollision",
+    "log": "upper_raster_collision_kernel.log"
+  },
+  "forbidden_exactword_source_scan": {
+    "tokens": [
+      "sorry",
+      "admit",
+      "decide",
+      "native_decide",
+      "bv_decide",
+      "omega",
+      "axiom"
+    ],
+    "hits": [],
+    "scope": "Whole new source, including comments."
+  },
+  "imports": [
+    "MURClosure.SixFamilyCollision",
+    "MURClosure.UpperRasterMUR"
+  ],
+  "source_constraints": {
+    "autoImplicit": false,
+    "upstream_source_rewrites": false,
+    "cofactor_rank_cutoff": false,
+    "prime_distribution_premise": false
+  },
+  "receiver_status": "The native winner receiver explicitly assumes strict cap < supply; no universal strict margin is asserted.",
+  "theorems": [
+    "murUpperPrimeBank_prime_ge_seven",
+    "murUpperCollisionRowCap_three",
+    "two_not_mem_murUpperCollisionOwners",
+    "card_murUpperAlignedOwned_le_collisionRowCap",
+    "murUpperCollisionRowCap_le_owned",
+    "murUpperAlignedLossSum_le_collisionCap",
+    "murUpperCollisionCap_le_nonresonant_ambient",
+    "murUpperCollisionCap_le_full_ambient",
+    "murUpperStrictWinners_card_ge_supply_sub_collisionCap",
+    "murUpper_native_winner_of_collision_margin"
+  ]
+}

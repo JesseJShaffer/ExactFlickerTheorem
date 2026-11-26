@@ -1,0 +1,159 @@
+Goldbach G2.19 and Stage 11 Legendre spatial replay
+22 November 2026
+Base revision b6fca0a on ClosingStep08
+Pinned toolchain leanprover/lean4:v4.36.0
+
+Native Lean verification
+
+Each of the following five opt-in modules was compiled from its workspace source with
+-DwarningAsError=true and its resulting object independently replayed with leanchecker -v.
+The run used isolated objects and the pinned dependency cache. Verification scope was
+the five modules below and the two repaired archival snapshots described later.
+
+In an initialized ExactFlickerTheorem Lake checkout the two leaf targets build the five
+modules through their imports.
+
+lake build +Goldbach.Research.MirroredMUR.ShellIndexSlack +Goldbach.Research.MirroredMUR.ShellShadowMoments
+lake env leanchecker -v Goldbach.Research.MirroredMUR.SpatialVoidMargin
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ReciprocalShadow
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ShellFTDMReadout
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ShellIndexSlack
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ShellShadowMoments
+
+The run used Lean's #print axioms on every public theorem declared in the five modules.
+All 30 returned only propext, Classical.choice and Quot.sound.
+
+Public declarations by module
+SpatialVoidMargin (6)
+    clipped_cofactors_filter
+    cell_void_margin_split
+    positive_part_of_spatial_split
+    rough_cofactor_card_eq_owner
+    rough_clip_margin_exact
+    shadow_debits_recover_prime_count
+ReciprocalShadow (6)
+    reciprocal_sqrt_le_head
+    cofactor_head_iff_reciprocal_clear
+    shadow_forces_missing_square
+    physical_late_source_cap
+    double_late_divisor_has_head_multiplier
+    primorial_half_wave_exact
+ShellFTDMReadout (5)
+    full_window_zero_iff_profile_empty
+    shell_amplitude_at
+    shell_ftdm_weight_eq
+    shell_ftdm_grid_eq_quotient_zone
+    million_shell_donor_witnesses
+ShellIndexSlack (8)
+    last_occupied_square_shell
+    zero_shell_slack_iff
+    shell_slack_step_of_empty
+    empty_run_le_shell_slack
+    shell_slack_cost
+    shell_slack_twentieth_power
+    eventual_shell_slack_proportion
+    last_shell_prime_has_unit_amplitude
+ShellShadowMoments (5)
+    physical_row_margin_values
+    shell_shadow_moment_floor
+    shell_shadow_second_moment_exact
+    reflected_prime_card_eq_frame
+    received_frame_count_of_shadow_moments
+
+Archived research replay
+
+Run the v0.2 commands from research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package.
+Each full invocation includes every range, focus shell and wheel used for comparison.
+
+python3 -B test_5UP_Stage11_SpatialTemporal_VoidCapacity_v0_2.py
+python3 -B 5UP_Stage11_SpatialTemporal_VoidCapacity_v0_2.py --range-start 5001 --range-end 10000 --focus-shells 6715 6900 9489 10000 20000 30000 50000 --wheels 210 --max-depth 8 --min-cell-width 64 --owner-limit 16 --audit-witness --out-dir /tmp/eft-g6-spatial-replay-5000-nov22
+python3 -B 5UP_Stage11_SpatialTemporal_VoidCapacity_v0_2.py --range-start 10001 --range-end 10300 --focus-shells 6715 9489 20000 50000 --wheels 210 --max-depth 8 --min-cell-width 64 --owner-limit 0 --audit-witness --out-dir /tmp/eft-g6-spatial-replay-300-nov22
+python3 -B 5UP_Stage11_SpatialTemporal_VoidCapacity_v0_2.py --range-start 1000000 --range-end 1000000 --focus-shells 20000 30000 50000 100000 250000 1000000 --wheels 210 2310 30030 510510 --max-depth 14 --min-cell-width 64 --owner-limit 0 --audit-witness --out-dir /tmp/eft-g6-spatial-replay-million-nov22
+
+Run the v0.3 commands from research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package.
+
+python3 -B test_5UP_Stage11_FullFTDM_VoidCardinality_v0_3.py
+python3 -B 5UP_Stage11_FullFTDM_VoidCardinality_v0_3.py --shells 36 177 316 6715 9489 10000 50000 --wheel 210 --cells 8 --audit --export-void-coordinates --export-prime-positions --general-window 2 1000 --out-dir /tmp/eft-g6-full-ftdm-v03-nov22
+
+Both supplied suites passed 13 regression families each. The three v0.2 runs reproduced
+all nine archived CSV/JSON results. The v0.3 run reproduced all nine CSV/JSON results.
+
+SHA-256 of matching archived and recomputed results
+fe85ad2cf14dee11e29742554906d8322a41c66a1f6fe07cc275a3a9909e2959  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/5001_to_10000/focus_certificates.json
+aa4c90845e8dab080dbe5ba6be1c46bed3c7c978a0a18969e0cdc1e203ec5d52  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/5001_to_10000/spatial_temporal_capacity_rows.csv
+c3d64917fe3f28477dd8a6d9a7fa381f07ca55f308e4c6cc8f29960cc40481ce  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/5001_to_10000/summary.json
+d6a7235597ec609e18d51a465b03b5a7baf1bc66b3984b4650fd10b29f50e49f  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/10001_to_10300/focus_certificates.json
+fdcc880d00b5f58662c85f8acbfec56f2a3e9d5138db80c172ab70fb0de3d2de  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/10001_to_10300/spatial_temporal_capacity_rows.csv
+cc8b3abbe4c72aae757cb7828a294046a69280488d28262293dcb6848a063877  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/10001_to_10300/summary.json
+79709983f59e973a10cd496f1d84da9fa9c2c044dae8956e80bd8e8c9ba483e1  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/large_focus_to_1M/focus_certificates.json
+ec1c5be158197ad9a1e77b41d52e9fe392b939fd0ff5839ab76ee3566bbe0e95  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/large_focus_to_1M/spatial_temporal_capacity_rows.csv
+09d20f79373c63b51e49c46d20d2495c158a9007dfa3d54dae7d73ef56bde555  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package/results/large_focus_to_1M/summary.json
+efe86766973b3c5038aaebfa353cb11f32d7e8353fe90266711c7202dfbf3cdf  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_cell_cardinalities.csv
+fb1eedbbc2410fb7a07070737e49cc8e69991feaa06ab1b52206fd80331ff1fe  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_early_shadow_provenance.csv
+b990ed8f9e735dba7ee45ad1b5ebef9996c058bb8f9dafd323acd34a95f4b089  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_general_window_spectrum.json
+7bc8bfd021db86583cc4b0c4addbc4b2c009c9b1a80d7e34c85f8c39a51a5310  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_owner_stage_bounds.csv
+33e8b4eec85bebd8356aed9a259045181030e3a16ad92ee5bc81aed6fc4730be  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_prime_subfamily_cardinalities.csv
+2c6e22c29c38408225912cc821054916d6c917adfd7026ef218b64ef88d55716  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_summary.json
+9bed1b36d2ab81975bb4b9b0e607cbe7374f85b8ae86256d2530570239e60436  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_void_coordinate_histories.csv
+025ad6d70fd36356e6162088d5bf406ed574c174ecd9d6add0b9c6aaa4af2b02  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_wave_frames.csv
+12f27921047d79e85d8e5799db7c734e3fa926209ac7197370eda71922efcc1a  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package/stage11_ftdm_cardinality/ftdm_zero_hit_prime_positions.csv
+
+Archived Lean fixes, tested on copies
+
+In LegendreSpatialTemporalVoidCapacity_v0_2_UNCOMPILED.lean, use congrArg (q * ·) heq
+in place of by rw [heq] at original lines 52 and 149. Rename the first unused hzS
+binder to _hzS, use push Not at hnot at line 221, and close the public section with
+end before the named namespace end. In LegendreFullFTDMVoidCardinality_v0_3_UNCOMPILED.lean,
+close the public section before the final namespace end. Both repaired copies compiled
+with warnings as errors and passed individual leanchecker reviews.
+
+The v0.2 CLI generates primes only up to the largest requested index plus 40. At 19,610
+it supplies 19,609 as the last prime and the reader rejects its prefix. The next prime
+is 19,661. The new audit uses twice its required source horizon to guarantee the
+successor by Bertrand, and independently checks the full supplied prime prefix.
+
+Local audit
+
+Run from ExactFlickerTheorem.
+
+python3 -B Tracking/Build_Audits/audit_goldbach_spatial_shadow.py
+
+Two independent executions produced byte-identical stdout. Each ordinary or signed
+population counts only donors whose physical partner lies in the prescribed square
+shell. The script cross-checks the moment identity with a separate segmented sieve.
+The numerical shell and donor populations below are Python calculations. The formulae
+and the displayed trillion-scale sum and difference witnesses are checked in Lean.
+
+SHA-256 of the local audit stdout
+11516e9047048bf95f0a2444082018ca0c3cf1fa08317a84284eff045584a410
+
+S=19610 archived +40 sentinel rejected the complete prime prefix through S
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 33 10 10 0 0 10 1091 10
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 177 19 19 7 2 30 31357 28
+refined target, branch, width, floor, exact 31508 sum 30 2 3
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 316 33 33 10 4 51 99859 48
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 6715 -1 137 259 247 752 45091231 666
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 9489 -70 150 424 330 1014 90041431 873
+same shell after 14 owners 6 180 440 284 1014 90041431 868
+target, branch, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 90050610 sum -3 64 82 78 235 90041291 208
+target, branch, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 90050610 difference 9 60 89 72 242 90050617 213
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 10475 -101 153 455 368 1090 109725661 939
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 19610 -201 328 915 622 1958 384552583 1653
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 50000 -1482 391 2649 1719 4605 2500000001 3722
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 100000 -3670 566 5508 3415 8668 10000000631 6832
+target, branch, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 10000100000 sum -194 309 436 274 790 10000000711 645
+target, branch, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 10000100000 difference -266 277 466 321 842 10000100003 687
+shell S, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 1000000 -62203 2056 63992 35312 72413 1000000003027 51083
+target, branch, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 1000001000000 sum -4532 1674 4637 2460 5025 1000000002667 3480
+target, branch, raw, tiled, one-shadow, double-shadow, exact, witness, quadratic floor 1000001000000 difference -4803 1655 4728 2524 4973 1000001000773 3397
+donor totals [(('difference', 'corrected positive'), 60), (('difference', 'quadratic positive'), 60), (('difference', 'raw positive'), 29), (('difference', 'targets'), 60), (('difference', 'tiled positive'), 60), (('sum', 'corrected positive'), 60), (('sum', 'quadratic positive'), 60), (('sum', 'raw positive'), 21), (('sum', 'targets'), 60), (('sum', 'tiled positive'), 59)]
+
+SHA-256 of reviewed inputs and new source files
+709e7b527d5fb4ec0d60f6740b30559a25e93e538a788d18fecb2e4e85c08c39  research/5UP_Stage11_Generalized_SpatialTemporal_v0_2_Package.zip
+0ab6b166bca4aeb8d761bc99208850bc0d32e803b6c54d2e8d709ba0190de88f  research/5UP_Stage11_FullFTDM_VoidCardinality_v0_3_Package.zip
+789f53c6cad6c1e0788f7e5aec74243b4e42f4f4727c62c18ecab03873837c18  Goldbach/Research/MirroredMUR/SpatialVoidMargin.lean
+5a1ef09ff0d9fa3ae7cc427852dfc90fc19a9cbfdf03ce0059b164dbf50b7118  Goldbach/Research/MirroredMUR/ReciprocalShadow.lean
+e4ec369e74cc37d26e0564cee028bb406bcd111cd5dc06779531ae0b7f1ab832  Goldbach/Research/MirroredMUR/ShellFTDMReadout.lean
+ec61cfa751bd0046f8ce496611eb55cee9bdc112c1c7746c1fceb98c1986aa8b  Goldbach/Research/MirroredMUR/ShellIndexSlack.lean
+1346e8d369a1de6d85231954c37e30506c5e0c79402c09f048a4286fd39d21a6  Goldbach/Research/MirroredMUR/ShellShadowMoments.lean
+eeb12a0827bf5e227bcd95e168a670417ab8da7f2191c71c91dbf02b5b985465  Tracking/Build_Audits/audit_goldbach_spatial_shadow.py

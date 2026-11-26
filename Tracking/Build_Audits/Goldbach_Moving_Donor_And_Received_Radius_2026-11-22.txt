@@ -1,0 +1,101 @@
+Option 1 verification · moving donors, received radii and reflected primorial waves
+22 November 2026 · ExactFlickerTheorem · ClosingStep08
+Working sources based on f98f571fbc8b1ee48dacd3070a46672d1175fd16
+
+Lean 4.36.0 compiled the eight opt-in Goldbach modules below with -j1 and
+-DwarningAsError=true against the pinned project and Mathlib objects in an
+isolated object tree. Standalone leanchecker replay passed on each module.
+#print axioms was run on every public theorem in those eight sources.
+Of the 76 declarations, 74 use propext, Classical.choice and Quot.sound.
+The other two use propext and Quot.sound. The source scan found zero sorry,
+admit, axiom or native_decide tokens in these modules.
+
+At E = 37508 the finite square-onset bitmap was checked by kernel reduction
+against segmentPrime. The received carrier equalities give the seven physical
+horizon radii, the predecessor count 81 and the full unordered count 274.
+The separate turnover theorem reads 219 previous, 25 retained, 56 released
+and 194 newly blocked. Refactoring the 1536-row historical census is a
+Python comparison. Each of the two audit scripts produced byte-identical
+output across two runs.
+
+The new stage-23 seam uses Lucas proofs for its sixteen primes and transparent
+finite reductions for its offsets. Joining it to the existing stage-19 prefix
+inherits the historical finite decide +kernel certificate. Infinitely many
+successful copies in a multiplier class do not prescribe the multiplier.
+The promoted-square theorem and common-phase theorem give pointwise criteria.
+A construction of their inputs at every residual target remains open.
+The two applications of Baker–Harman–Pintz in the specification are a paper
+deduction. The eventual proportional bound from the prime number theorem is
+included in the Lean replay.
+
+Individual kernel replays
+replaying Goldbach.Research.MirroredMUR.BitmapRemainder
+replaying Goldbach.Research.MirroredMUR.SmallOffsetCover
+replaying Goldbach.Research.MirroredMUR.ProportionalSlack
+replaying Goldbach.Research.MirroredMUR.MovingDonorWindow
+replaying Goldbach.Research.MirroredMUR.Stage23DonorWindow
+replaying Goldbach.Research.MirroredMUR.ReceivedRadiusLedger
+replaying Goldbach.Research.MirroredMUR.RadiusLedgerBenchmark
+replaying Goldbach.Research.MirroredMUR.ReflectedWaveSlack
+
+Reproduction in a project installation with the pinned Lake dependencies
+  lake build +Goldbach.Research.MirroredMUR.Stage23DonorWindow +Goldbach.Research.MirroredMUR.ProportionalSlack +Goldbach.Research.MirroredMUR.SmallOffsetCover +Goldbach.Research.MirroredMUR.RadiusLedgerBenchmark +Goldbach.Research.MirroredMUR.ReflectedWaveSlack
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.BitmapRemainder
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.SmallOffsetCover
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.ProportionalSlack
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.MovingDonorWindow
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.Stage23DonorWindow
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.ReceivedRadiusLedger
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.RadiusLedgerBenchmark
+  lake env leanchecker -v Goldbach.Research.MirroredMUR.ReflectedWaveSlack
+  python3 -B Tracking/Build_Audits/audit_goldbach_moving_donor_window.py
+  python3 -B Tracking/Build_Audits/audit_goldbach_received_radius_ledger.py
+
+The actual build used the equivalent direct lean invocation with the pinned
+dependency path and wrote each .olean under a temporary library root.
+The radius benchmark allows an 8200 MB Lean process limit. The scripts
+read the historical ES_Zeros archive alongside the ExactFlickerTheorem folder.
+
+Moving-donor audit output
+base offsets, min/max bank pairs, 29-phase checks 211 2 16 6119
+single donor 43 / 61 simultaneous offsets 77 75
+one-residue offsets at depth 420 and their repaired banks {244: [199, 439], 314: [293, 509]}
+physical k=1..29, 6119 offsets, frozen wins and complete blocks 4659 1
+refilled bank, source, wins, complete blocks, first miss 29 6113 24 (15, 58, 3346393108)
+refilled bank, source, wins, complete blocks, first miss 31 6118 28 (15, 268, 3346393318)
+refilled bank, source, wins, complete blocks, first miss 37 6119 29 None
+refilled bank, source, wins, complete blocks, first miss 41 6119 29 None
+new promoted wins and two-residue certificates [((29, 'new'), 5), ((29, 'two residues'), 1), ((31, 'new'), 1), ((31, 'two residues'), 1)]
+small evens, exhaustive minimum; sharp anchor tails through 535 / at 537 598 12 14
+fixed donor integer slack, primorial and target fractions, alternative zero pair 12 2/37182145 2/72712189 (436272961, 173)
+moving anchor 223092872 223132870 rails [(0, 3333), (2, 3333), (4, 3333), (6, 3333), (8, 3334), (10, 3334)] anchor / earlier wins 13464 6536 deepest (718, 223126076, 223126067, 223125349, 727)
+moving anchor 436273012 436273292 rails [(0, 23), (2, 23), (4, 24), (6, 24), (8, 24), (10, 23)] anchor / earlier wins 60 81 deepest (278, 436273198, 436273009, 436272731, 467)
+
+Received-radius and wave audit output
+horizon radii [297, 315, 327, 387, 453, 465, 555] full unordered carrier winners 274
+two-arm factorizations 15 {7: 1, 2677: 1} {137: 2}
+two-arm factorizations 289 {3: 1, 5: 1, 1231: 1} {137: 1, 139: 1}
+two-arm factorizations 297 {18457: 1} {19051: 1}
+horizon lower-prime supply / distinct losses / raw proper strikes 57 50 99
+previous / retained / released / newly blocked / entering / exiting / current 219 25 56 194 0 0 81
+released with a rough old upper / rough new upper 13 56
+census keys / endpoint records 1536 3072 target rails [0, 2, 4, 6, 8, 10] species [('C_A', 8), ('P_A', 1900), ('P_B', 1077), ('P_SQ', 33), ('SQ_A', 54)]
+fixed width 6, midpoint, radii, signed slack 156 5 1 4
+fixed width 6, midpoint, radii, signed slack 54 1 5 -4
+native width, aligned centers, paired, forced by counts, first shortfall (k,D,L,U,G) 6 4 4 4 None
+native width, aligned centers, paired, forced by counts, first shortfall (k,D,L,U,G) 30 6 6 6 None
+native width, aligned centers, paired, forced by counts, first shortfall (k,D,L,U,G) 210 10 10 10 None
+native width, aligned centers, paired, forced by counts, first shortfall (k,D,L,U,G) 2310 12 12 6 (7, 480, 242, 237, 117)
+native width, aligned centers, paired, forced by counts, first shortfall (k,D,L,U,G) 30030 16 16 1 (2, 5760, 2814, 2664, 1276)
+
+SHA-256 of the verified Lean sources and regression scripts
+12b2632800aa5884b77df04041220650ad102b7fa48d5a61b162f6b70932625b  Goldbach/Research/MirroredMUR/BitmapRemainder.lean
+0d66a1911079f2960f4d95cf9ce61b5820961fc730ddb2284fda4d07c3f02eec  Goldbach/Research/MirroredMUR/SmallOffsetCover.lean
+ef96a4c9adc06e6dd3eb694885571a9e9cf75af41849ad8d501e0ca5f56ddfe5  Goldbach/Research/MirroredMUR/ProportionalSlack.lean
+97b6203d377e8920b538652934d4cbe5762c72a81121fae3abcde53f9f2750d6  Goldbach/Research/MirroredMUR/MovingDonorWindow.lean
+29b913322656102d80e5d586675af12ccc0f311dd1a6f1f3cbaaa4d375d1b7fa  Goldbach/Research/MirroredMUR/Stage23DonorWindow.lean
+97d55ac630be8172298ab56b92956f49dfff9f7227cd2a6cad99640ce992b024  Goldbach/Research/MirroredMUR/ReceivedRadiusLedger.lean
+5bbd0c78d4f2611ace566b51f2aa182c66d48cfdf7b50fb9cb0dc995459fca5d  Goldbach/Research/MirroredMUR/RadiusLedgerBenchmark.lean
+be9a569a4db4fa91739542faa9d0d69d2540992f26eb62b53ef0292fda46f58c  Goldbach/Research/MirroredMUR/ReflectedWaveSlack.lean
+02d5ac939c625ca9948c337779456e25190eac44e8a5c33abb1fbe41542591c8  Tracking/Build_Audits/audit_goldbach_moving_donor_window.py
+244e65215ee91cecd64c72c07dbd7cf6dd8635a8d6a0773893df88c96c2171f7  Tracking/Build_Audits/audit_goldbach_received_radius_ledger.py

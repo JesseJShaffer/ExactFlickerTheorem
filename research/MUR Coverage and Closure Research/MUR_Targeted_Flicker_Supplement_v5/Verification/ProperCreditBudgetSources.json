@@ -1,0 +1,38 @@
+{
+  "native_sources": [
+    {
+      "module": "FlickerWaveform.PrimeFlicker_Definitions",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrimeFlicker_Definitions.lean",
+      "url": "https://drive.google.com/file/d/1V36RDWJhsvrsKb2Lid-JrwQDdub0rB8n/view",
+      "sha256": "b107feb002bd2d6e94993e70901fc182df33eb8ab02440514e3361912c4bb6b5",
+      "hash_matches_manifest": true
+    },
+    {
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+      "url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+      "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+      "hash_matches_manifest": true
+    }
+  ],
+  "package_sources": {
+    "MURClosure/ProperCreditClock.lean": "cce014729df6ee0db0c95c5d330e49f8a1fe555659e041fe021a419c2a00cc58",
+    "MURClosure/PromotionOwnerLedger.lean": "ef43e66f43d75066b9acc6789a2a91a334f6fc28af5a6e4761bb6dbb1ae21b28",
+    "MURClosure/JointPlacementCredit.lean": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+    "MURClosure/UpperRasterCollision.lean": "f5a8c6a24df754217aef78eef7c4624e6da01467047b8768960f7d3684bfef61",
+    "MURClosure/UpperRasterMUR.lean": "99dbf943922748a2ef70bc1d22fe9a5be72e4f7baf0af11dbd307075b3bf3e02",
+    "MURClosure/LastSourceCapacity.lean": "0da768274105a7c990f3cfa79cc5905df2dfbed2d21fc15c42e0cfc877dd8636"
+  },
+  "reused_budget_rules": [
+    "ProperCreditClock.jointProperCredit_floor_bounds",
+    "JointPlacementCredit.jointProperCredit_subset_rejected",
+    "JointPlacementCredit.murUpper_joint_row_balance",
+    "UpperRasterMUR.murUpperPrimeBank_fullPven_balance",
+    "PromotionOwnerLedger.native_promotion_candidates_balance",
+    "LastSourceCapacity.native_promoted_upper_winner_of_guarded_last_source_capacity"
+  ],
+  "source_overlap_policy": "Finset.sup of guarded single-source floors; no sum of overlapping source credits.",
+  "credit_bank_requires_prime_only_entries": false,
+  "credit_bank_validation": "Each term guards 5<=p, p<r, r.Prime and r*r<=E; otherwise zero.",
+  "physical_carrier": "The actual full-square native upper raster and its existing earlier-owner promotion subset."
+}

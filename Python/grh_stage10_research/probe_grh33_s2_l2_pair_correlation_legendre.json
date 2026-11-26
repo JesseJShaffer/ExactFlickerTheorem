@@ -1,0 +1,445 @@
+{
+  "lane": "S2_GRH33",
+  "elapsed_sec": 4.4705,
+  "probe_passed": true,
+  "shells_tested": [
+    36,
+    177,
+    10000,
+    1000000,
+    10000000000,
+    1000000000000000,
+    100000000000000000000
+  ],
+  "decimal_precision_crosscheck": {
+    "max_mag_rel_err": 5.658160481253783e-16,
+    "max_complex_rel_err": 1.4643891248742065e-10,
+    "samples_count": 15
+  },
+  "diagonal_l2_vs_l1_table": [
+    {
+      "S": 36,
+      "fejer_main_D": 36.5,
+      "delta": 0.026661796932067203,
+      "oddPowerCap_S": 5.6858,
+      "effective_margin": 30.8142,
+      "L1_paired_over_D_RH_GUARD_19a": 2.2651,
+      "L1_first30_paired_over_D": 1.2378,
+      "diag30_pos": 17.661138,
+      "diag_pos_stieltjes": 20.748145837409243,
+      "diag_paired_stieltjes": 41.49629167481849,
+      "diag_pos_over_S_logS": 0.16083,
+      "asymp_third_S_logS": 43.002227261473315,
+      "asymp_two_thirds_S_logS": 86.00445452294663,
+      "diag_tight_dyadic_pos": 53.806737451663686,
+      "diag_lean_dyadic_pos": 88.00247783661553,
+      "diag_lean_dyadic_over_S_logS": 0.6822,
+      "markov_ratio_diag_pos_over_D_sq": 0.015573763060543625,
+      "markov_ratio_diag_paired_over_D_sq": 0.03114752612108725,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 0.18536257493245578,
+      "L2_gain_factor_over_L1_ratio": 145.44053488312485,
+      "S_over_logS": 10.04599127792245
+    },
+    {
+      "S": 177,
+      "fejer_main_D": 177.5,
+      "delta": 0.005602196692336826,
+      "oddPowerCap_S": 9.8986,
+      "effective_margin": 167.6014,
+      "L1_paired_over_D_RH_GUARD_19a": 3.7857,
+      "L1_first30_paired_over_D": 0.3339,
+      "diag30_pos": 29.274429,
+      "diag_pos_stieltjes": 191.03857062648217,
+      "diag_paired_stieltjes": 382.07714125296434,
+      "diag_pos_over_S_logS": 0.208517,
+      "asymp_third_S_logS": 305.3928342218559,
+      "asymp_two_thirds_S_logS": 610.7856684437118,
+      "diag_tight_dyadic_pos": 521.5303610251236,
+      "diag_lean_dyadic_pos": 543.1268030544226,
+      "diag_lean_dyadic_over_S_logS": 0.5928,
+      "markov_ratio_diag_pos_over_D_sq": 0.006063513449759402,
+      "markov_ratio_diag_paired_over_D_sq": 0.012127026899518804,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 0.03867015471378622,
+      "L2_gain_factor_over_L1_ratio": 624.3366947320186,
+      "S_over_logS": 34.19530136196179
+    },
+    {
+      "S": 10000,
+      "fejer_main_D": 10000.5,
+      "delta": 9.998500199975003e-05,
+      "oddPowerCap_S": 23.2905,
+      "effective_margin": 9977.2095,
+      "L1_paired_over_D_RH_GUARD_19a": 7.7947,
+      "L1_first30_paired_over_D": 0.006,
+      "diag30_pos": 29.999768,
+      "diag_pos_stieltjes": 24143.375332440355,
+      "diag_paired_stieltjes": 48286.75066488071,
+      "diag_pos_over_S_logS": 0.262133,
+      "asymp_third_S_logS": 30701.13457325394,
+      "asymp_two_thirds_S_logS": 61402.26914650788,
+      "diag_tight_dyadic_pos": 53078.8664663973,
+      "diag_lean_dyadic_pos": 58830.064307449895,
+      "diag_lean_dyadic_over_S_logS": 0.6387,
+      "markov_ratio_diag_pos_over_D_sq": 0.00024140961175970354,
+      "markov_ratio_diag_paired_over_D_sq": 0.0004828192235194071,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 0.001181982740692312,
+      "L2_gain_factor_over_L1_ratio": 32288.346949227245,
+      "S_over_logS": 1085.7362047581294
+    },
+    {
+      "S": 1000000,
+      "fejer_main_D": 1000000.5,
+      "delta": 9.99998500002e-07,
+      "oddPowerCap_S": 40.8849,
+      "effective_margin": 999959.6151,
+      "L1_paired_over_D_RH_GUARD_19a": 12.3983,
+      "L1_first30_paired_over_D": 0.0001,
+      "diag30_pos": 30.0,
+      "diag_pos_stieltjes": 3949148.6774949166,
+      "diag_paired_stieltjes": 7898297.354989833,
+      "diag_pos_over_S_logS": 0.285849,
+      "asymp_third_S_logS": 4605170.185988091,
+      "asymp_two_thirds_S_logS": 9210340.371976182,
+      "diag_tight_dyadic_pos": 8532168.84946305,
+      "diag_lean_dyadic_pos": 9276451.002768958,
+      "diag_lean_dyadic_over_S_logS": 0.6715,
+      "markov_ratio_diag_pos_over_D_sq": 3.949144728349201e-06,
+      "markov_ratio_diag_paired_over_D_sq": 7.898289456698402e-06,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 1.8554400609934686e-05,
+      "L2_gain_factor_over_L1_ratio": 3139492.240389197,
+      "S_over_logS": 72382.41365054197
+    },
+    {
+      "S": 10000000000,
+      "fejer_main_D": 10000000000.5,
+      "delta": 9.9999999985e-11,
+      "oddPowerCap_S": 79.6707,
+      "effective_margin": 9999999920.8293,
+      "L1_paired_over_D_RH_GUARD_19a": 21.6067,
+      "L1_first30_paired_over_D": 0.0,
+      "diag30_pos": 30.0,
+      "diag_pos_stieltjes": 70192382992.70882,
+      "diag_paired_stieltjes": 140384765985.41763,
+      "diag_pos_over_S_logS": 0.304842,
+      "asymp_third_S_logS": 76752836433.13486,
+      "asymp_two_thirds_S_logS": 153505672866.2697,
+      "diag_tight_dyadic_pos": 144536239604.12958,
+      "diag_lean_dyadic_pos": 160710090733.67578,
+      "diag_lean_dyadic_over_S_logS": 0.698,
+      "markov_ratio_diag_pos_over_D_sq": 7.019238298568958e-10,
+      "markov_ratio_diag_paired_over_D_sq": 1.4038476597137916e-09,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 3.2142018655676575e-09,
+      "L2_gain_factor_over_L1_ratio": 30782047602.607887,
+      "S_over_logS": 434294481.9032518
+    },
+    {
+      "S": 1000000000000000,
+      "fejer_main_D": 1000000000000000.5,
+      "delta": 9.999999999999983e-16,
+      "oddPowerCap_S": 133.8567,
+      "effective_margin": 999999999999866.6,
+      "L1_paired_over_D_RH_GUARD_19a": 33.1183,
+      "L1_first30_paired_over_D": 0.0,
+      "diag30_pos": 30.0,
+      "diag_pos_stieltjes": 1.0856821926599876e+16,
+      "diag_paired_stieltjes": 2.171364385319975e+16,
+      "diag_pos_over_S_logS": 0.314337,
+      "asymp_third_S_logS": 1.1512925464970228e+16,
+      "asymp_two_thirds_S_logS": 2.3025850929940456e+16,
+      "diag_tight_dyadic_pos": 2.3222549761202428e+16,
+      "diag_lean_dyadic_pos": 2.456426938560846e+16,
+      "diag_lean_dyadic_over_S_logS": 0.7112,
+      "markov_ratio_diag_pos_over_D_sq": 1.0856821926599864e-14,
+      "markov_ratio_diag_paired_over_D_sq": 2.171364385319973e-14,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 4.912853877123003e-14,
+      "L2_gain_factor_over_L1_ratio": 3050461678314089.0,
+      "S_over_logS": 28952965460216.79
+    },
+    {
+      "S": 100000000000000000000,
+      "fejer_main_D": 1e+20,
+      "delta": 1e-20,
+      "oddPowerCap_S": 191.2607,
+      "effective_margin": 1e+20,
+      "L1_paired_over_D_RH_GUARD_19a": 44.6286,
+      "L1_first30_paired_over_D": 0.0,
+      "diag30_pos": 30.0,
+      "diag_pos_stieltjes": 1.4694354866866112e+21,
+      "diag_paired_stieltjes": 2.9388709733732225e+21,
+      "diag_pos_over_S_logS": 0.319084,
+      "asymp_third_S_logS": 1.535056728662697e+21,
+      "asymp_two_thirds_S_logS": 3.070113457325394e+21,
+      "diag_tight_dyadic_pos": 3.06979219369343e+21,
+      "diag_lean_dyadic_pos": 3.305752970505114e+21,
+      "diag_lean_dyadic_over_S_logS": 0.7178,
+      "markov_ratio_diag_pos_over_D_sq": 1.469435486686611e-19,
+      "markov_ratio_diag_paired_over_D_sq": 2.938870973373222e-19,
+      "markov_ratio_lean_dyadic_paired_over_margin_sq": 6.611505941010228e-19,
+      "L2_gain_factor_over_L1_ratio": 3.037126585683043e+20,
+      "S_over_logS": 2.171472409516259e+18
+    }
+  ],
+  "pair_correlation_and_actual_zeros": {
+    "first30_actual_zeros_shell_averaged": [
+      {
+        "X": 36,
+        "num_shells_sampled": 37,
+        "mean_Z30_sq": 37.9615,
+        "mean_diag30_paired": 45.6435,
+        "off_diag_ratio_mean_sq_over_diag": 0.8317,
+        "max_abs_Z30_over_D": 0.381,
+        "max_L1_30_over_D": 1.2378
+      },
+      {
+        "X": 177,
+        "num_shells_sampled": 178,
+        "mean_Z30_sq": 45.8502,
+        "mean_diag30_paired": 59.2676,
+        "off_diag_ratio_mean_sq_over_diag": 0.7736,
+        "max_abs_Z30_over_D": 0.1149,
+        "max_L1_30_over_D": 0.3339
+      },
+      {
+        "X": 10000,
+        "num_shells_sampled": 401,
+        "mean_Z30_sq": 52.3204,
+        "mean_diag30_paired": 59.9998,
+        "off_diag_ratio_mean_sq_over_diag": 0.872,
+        "max_abs_Z30_over_D": 0.0022,
+        "max_L1_30_over_D": 0.006
+      }
+    ],
+    "unphased_GUE_linear_statistic_reduction": [
+      {
+        "S": 36,
+        "diag_continuous": 20.2502,
+        "bulk_diff_variance": 0.0358,
+        "spectral_edge_variance": 0.2702,
+        "unphased_GUE_variance": 0.306,
+        "GUE_repulsion_subtracted": 19.9442,
+        "variance_reduction_factor": 66.18
+      },
+      {
+        "S": 177,
+        "diag_continuous": 190.3468,
+        "bulk_diff_variance": 0.0072,
+        "spectral_edge_variance": 0.3107,
+        "unphased_GUE_variance": 0.3179,
+        "GUE_repulsion_subtracted": 190.0289,
+        "variance_reduction_factor": 598.69
+      },
+      {
+        "S": 10000,
+        "diag_continuous": 24135.8719,
+        "bulk_diff_variance": 0.0001,
+        "spectral_edge_variance": 0.3125,
+        "unphased_GUE_variance": 0.3126,
+        "GUE_repulsion_subtracted": 24135.5593,
+        "variance_reduction_factor": 77208.45
+      }
+    ],
+    "phased_goldston_montgomery_vs_selberg": [
+      {
+        "S": 36,
+        "diag_paired_L2": 41.49629167481849,
+        "selberg_RH_only_L2_est": 65.1630689259196,
+        "selberg_inflation_over_diag": 1.5703,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 6.856546012867222e-06,
+        "high_tail_gamma_gt_2piM_GUE": 6.552852610354852e-06,
+        "high_tail_GUE_over_diag_ratio": 0.95571
+      },
+      {
+        "S": 177,
+        "diag_paired_L2": 382.07714125296434,
+        "selberg_RH_only_L2_est": 696.8360407333387,
+        "selberg_inflation_over_diag": 1.8238,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 4.3045674765758975e-07,
+        "high_tail_gamma_gt_2piM_GUE": 4.170315839506262e-07,
+        "high_tail_GUE_over_diag_ratio": 0.96881
+      },
+      {
+        "S": 10000,
+        "diag_paired_L2": 48286.75066488071,
+        "selberg_RH_only_L2_est": 119068.9076978926,
+        "selberg_inflation_over_diag": 2.4659,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 2.4053121477554586e-10,
+        "high_tail_gamma_gt_2piM_GUE": 2.362546336093579e-10,
+        "high_tail_GUE_over_diag_ratio": 0.98222
+      },
+      {
+        "S": 1000000,
+        "diag_paired_L2": 7898297.354989833,
+        "selberg_RH_only_L2_est": 25265127.261011653,
+        "selberg_inflation_over_diag": 3.1988,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 3.5876315742561777e-14,
+        "high_tail_gamma_gt_2piM_GUE": 3.544853059261903e-14,
+        "high_tail_GUE_over_diag_ratio": 0.98808
+      },
+      {
+        "S": 10000000000,
+        "diag_paired_L2": 140384765985.41763,
+        "selberg_RH_only_L2_est": 654849728640.7697,
+        "selberg_inflation_over_diag": 4.6647,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 5.950884584131044e-22,
+        "high_tail_gamma_gt_2piM_GUE": 5.908105940813871e-22,
+        "high_tail_GUE_over_diag_ratio": 0.99281
+      },
+      {
+        "S": 1000000000000000,
+        "diag_paired_L2": 2.171364385319975e+16,
+        "selberg_RH_only_L2_est": 1.410739130636965e+17,
+        "selberg_inflation_over_diag": 6.497,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 8.904937557190354e-32,
+        "high_tail_gamma_gt_2piM_GUE": 8.862158913860344e-32,
+        "high_tail_GUE_over_diag_ratio": 0.9952
+      },
+      {
+        "S": 100000000000000000000,
+        "diag_paired_L2": 2.9388709733732225e+21,
+        "selberg_RH_only_L2_est": 2.447890254235992e+22,
+        "selberg_inflation_over_diag": 8.3294,
+        "GM_main_band_alpha_ge_1_ratio_to_diag": 1.0,
+        "high_tail_gamma_gt_2piM_diag": 1.1858990528477002e-41,
+        "high_tail_gamma_gt_2piM_GUE": 1.181621188514701e-41,
+        "high_tail_GUE_over_diag_ratio": 0.99639
+      }
+    ]
+  },
+  "empirical_segmented_sieve_variance": [
+    {
+      "X": 36,
+      "num_shells": 37,
+      "empty_shells_observed": 0,
+      "min_psi_Fej_over_D": 0.6726,
+      "empirical_mean_sq_err": 62.803,
+      "theoretical_GM_diag_mean_var": 76.475,
+      "empirical_over_theoretical_ratio": 0.8212
+    },
+    {
+      "X": 177,
+      "num_shells": 178,
+      "empty_shells_observed": 0,
+      "min_psi_Fej_over_D": 0.7758,
+      "empirical_mean_sq_err": 578.03,
+      "theoretical_GM_diag_mean_var": 647.149,
+      "empirical_over_theoretical_ratio": 0.8932
+    },
+    {
+      "X": 1000,
+      "num_shells": 1001,
+      "empty_shells_observed": 0,
+      "min_psi_Fej_over_D": 0.8293,
+      "empirical_mean_sq_err": 5650.918,
+      "theoretical_GM_diag_mean_var": 5370.859,
+      "empirical_over_theoretical_ratio": 1.0521
+    }
+  ],
+  "almost_all_and_guard24": {
+    "almost_all_legendre_table": [
+      {
+        "X": 36,
+        "total_dyadic_GM_L2_energy_approx": 1493.8665002934656,
+        "single_shell_margin_sq": 949.51492164,
+        "total_energy_over_margin_sq_RH_GUARD_24": 1.5733,
+        "chebyshev_max_empty_shells_GM": 3.1466,
+        "chebyshev_max_empty_shells_lean_dyadic": 13.3461,
+        "chebyshev_max_empty_shells_selberg_RH": 4.9412,
+        "exceptional_fraction_bound_GM": 0.08740524393897083,
+        "exceptional_fraction_bound_lean": 0.3707260447665966,
+        "exceptional_fraction_bound_selberg_RH": 0.13725549212722238
+      },
+      {
+        "X": 177,
+        "total_dyadic_GM_L2_energy_approx": 67627.65400177469,
+        "single_shell_margin_sq": 28090.229281960004,
+        "total_energy_over_margin_sq_RH_GUARD_24": 2.4075,
+        "chebyshev_max_empty_shells_GM": 4.815,
+        "chebyshev_max_empty_shells_lean_dyadic": 13.6892,
+        "chebyshev_max_empty_shells_selberg_RH": 8.7817,
+        "exceptional_fraction_bound_GM": 0.027203561595585866,
+        "exceptional_fraction_bound_lean": 0.07734031610816752,
+        "exceptional_fraction_bound_selberg_RH": 0.0496141226715339
+      },
+      {
+        "X": 10000,
+        "total_dyadic_GM_L2_energy_approx": 482867506.6488071,
+        "single_shell_margin_sq": 99544709.40689027,
+        "total_energy_over_margin_sq_RH_GUARD_24": 4.8508,
+        "chebyshev_max_empty_shells_GM": 9.7015,
+        "chebyshev_max_empty_shells_lean_dyadic": 23.6397,
+        "chebyshev_max_empty_shells_selberg_RH": 23.9227,
+        "exceptional_fraction_bound_GM": 0.0009701520242026726,
+        "exceptional_fraction_bound_lean": 0.0023639654847745347,
+        "exceptional_fraction_bound_selberg_RH": 0.002392269933928822
+      },
+      {
+        "X": 1000000,
+        "total_dyadic_GM_L2_energy_approx": 7898297354989.833,
+        "single_shell_margin_sq": 999919231830.9403,
+        "total_energy_over_margin_sq_RH_GUARD_24": 7.8989,
+        "chebyshev_max_empty_shells_GM": 15.7979,
+        "chebyshev_max_empty_shells_lean_dyadic": 37.1088,
+        "chebyshev_max_empty_shells_selberg_RH": 50.5343,
+        "exceptional_fraction_bound_GM": 1.5797870675069133e-05,
+        "exceptional_fraction_bound_lean": 3.710880122100645e-05,
+        "exceptional_fraction_bound_selberg_RH": 5.0534336087823764e-05
+      },
+      {
+        "X": 10000000000,
+        "total_dyadic_GM_L2_energy_approx": 1.4038476598541765e+21,
+        "single_shell_margin_sq": 9.9999998416586e+19,
+        "total_energy_over_margin_sq_RH_GUARD_24": 14.0385,
+        "chebyshev_max_empty_shells_GM": 28.077,
+        "chebyshev_max_empty_shells_lean_dyadic": 64.284,
+        "chebyshev_max_empty_shells_selberg_RH": 130.9699,
+        "exceptional_fraction_bound_GM": 2.8076953641657946e-09,
+        "exceptional_fraction_bound_lean": 6.428403731135276e-09,
+        "exceptional_fraction_bound_selberg_RH": 1.3096994780195041e-08
+      },
+      {
+        "X": 1000000000000000,
+        "total_dyadic_GM_L2_energy_approx": 2.171364385319975e+31,
+        "single_shell_margin_sq": 9.999999999997332e+29,
+        "total_energy_over_margin_sq_RH_GUARD_24": 21.7136,
+        "chebyshev_max_empty_shells_GM": 43.4273,
+        "chebyshev_max_empty_shells_lean_dyadic": 98.2571,
+        "chebyshev_max_empty_shells_selberg_RH": 282.1478,
+        "exceptional_fraction_bound_GM": 4.342728770641109e-14,
+        "exceptional_fraction_bound_lean": 9.825707754246005e-14,
+        "exceptional_fraction_bound_selberg_RH": 2.8214782612746825e-13
+      },
+      {
+        "X": 100000000000000000000,
+        "total_dyadic_GM_L2_energy_approx": 2.9388709733732223e+41,
+        "single_shell_margin_sq": 1e+40,
+        "total_energy_over_margin_sq_RH_GUARD_24": 29.3887,
+        "chebyshev_max_empty_shells_GM": 58.7774,
+        "chebyshev_max_empty_shells_lean_dyadic": 132.2301,
+        "chebyshev_max_empty_shells_selberg_RH": 489.5781,
+        "exceptional_fraction_bound_GM": 5.877741946746444e-19,
+        "exceptional_fraction_bound_lean": 1.3223011882020456e-18,
+        "exceptional_fraction_bound_selberg_RH": 4.895780508471983e-18
+      }
+    ],
+    "crossover_X_where_dyadic_L2_energy_exceeds_single_shell_margin_sq": 14,
+    "crossover_S_where_diag_pos_exceeds_D": 141
+  },
+  "guardrails": [
+    {
+      "id": "RH-GUARD-19a-L2-BYPASS",
+      "status": "CONFIRMED_ALMOST_ALL",
+      "statement": "Passing from L^1 triangle sum (RH-GUARD-19a, sum 2|w_tilde| ~ (1/pi)*S*log S > S+1/2) to L^2 second moment reduces the per-shell normalized variance from O(log S) to O((log S)/S) -> 0: sum_{gamma>0} |w_tilde(1/2+i*gamma)|^2 ~ (1/3)*S*log S << (S+1/2)^2, already 0.0156*(S+1/2)^2 at S=36 and 1.469e-19*(S+1/2)^2 at S=10^20 (gaining S/log S). Even the Lean-provable T_cut = 2/delta Backlund dyadic upper bound beats (S+1/2-oddPowerCap)^2 for all S >= 36 (ratio 0.1854 at S=36)."
+    },
+    {
+      "id": "RH-GUARD-24",
+      "status": "HONEST_OBSTRUCTION",
+      "statement": "Worst-Case Single-Shell L^2 Markov/Chebyshev Barrier: Bounded L^2 variance (1/X) * sum_{S in [X, 2X]} |Z_Fej(S)|^2 <= C * X * log X proves almost-all Legendre closure #(empty shells in [X, 2X]) / X <= C' * (log X) / X -> 0 (or O((log X)^2 / X) under RH alone without pair correlation). However, multiplying per-shell O(X log X) variance across X shells gives total dyadic L^2 energy ~ c * X^2 * log X, which exceeds the single-shell empty-spike threshold (X + 1/2 - oddPowerCap(X))^2 ~ X^2 for all X >= 14. Thus Chebyshev/Markov leaves O(log X) potentially empty exceptional shells unexcluded and cannot force #(empty) < 1 for worst-case single-shell point exclusion. Furthermore, under Goldston-Montgomery S-averaging (alpha = log(M)/log(gamma/(2*pi)) ~ 2 > 1 in the main band gamma <= M ~ S^2), Montgomery's 1 - (sin(pi*u)/(pi*u))^2 eliminates Selberg's extra log S clustering factor down to diagonal ~(2/3)*S*log S and reduces the high tail gamma > 2*pi*M (alpha < 1), while dramatic O(S log S) -> O(1) GUE repulsion applies to unphased zero-count statistics rather than removing the (2/3)*S*log S diagonal of the oscillatory explicit formula."
+    }
+  ]
+}

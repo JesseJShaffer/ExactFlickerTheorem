@@ -679,7 +679,7 @@
 ## `#057` — `FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform`
 - **Live Module:** [ExactFTDMWaveform.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/ExactFTDMWaveform.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Clean-room synthesis combining `ExactRSCBridge` and `PrimeWavePulseFrequencyBridge` into the exact 14-species FTDM waveform.
+- **Allowed Source Provenance:** Clean-room synthesis combining `ExactRSCBridge` and `PrimeWavePulseFrequencyBridge` into the exact 14-species FTDM waveform (`v1.5.5` Carrier Continuity Lock).
 - **Exact Module Header:**
   ```lean
   module
@@ -701,13 +701,32 @@
     grid : Topologies.CoordinateGridTopology.GridCoord A
     rsc5 : ExactSpecies.RSC_canonicalDefinitions.IndexedRSC5Tuple
     species : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14
+    deriving DecidableEq, Repr
+
+  /-- Computable FTDM band-decoded `ExactFTDMSample A` constructor (`v1.5.5` Carrier Continuity Lock). -/
+  def decodeExactFTDMSample (A : ℕ) (hA : 1 ≤ A) (n : ℕ) : ExactFTDMSample A :=
+    let rsc := ExactRSCBridge.bandDecodedIndexedRSC5 n
+    { n := n
+      grid := Topologies.CoordinateGridTopology.toGridCoord A hA n
+      rsc5 := rsc
+      species := ExactSpecies.ExactSpecies_canonicalDefinitions.classify5Tuple rsc }
   ```
 - **Exported Theorems:**
   ```lean
-  theorem exactFTDMSample_prime_iff_zero_freq_pulses {A : ℕ} (hA : 2 ≤ A) {n : ℕ} (hn : 2 ≤ n) :
+  theorem exactFTDMSample_prime_iff_zero_freq_pulses {A : ℕ} (_hA : 2 ≤ A) {n : ℕ} (hn : 2 ≤ n) :
       ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A ↔
         ∀ q : ℕ, Nat.Prime q → q ≤ Topologies.Domains.NaturalNumbers.isqrtExec n →
           PrimeWavePulseFrequencyBridge.scaledFreqPulse q n = 0
+  theorem decodeExactFTDMSample_sound {A : ℕ} (hA : 1 ≤ A) (n : ℕ) :
+      let S := decodeExactFTDMSample A hA n
+      Topologies.CoordinateGridTopology.ofGridCoord S.grid = n ∧
+      (1 ≤ n →
+        S.rsc5 = ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n ∧
+        S.species = ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n) ∧
+      (2 ≤ n →
+        (S.species = .P_A ↔
+          ∀ q : ℕ, Nat.Prime q → q ≤ Topologies.Domains.NaturalNumbers.isqrtExec n →
+            PrimeWavePulseFrequencyBridge.scaledFreqPulse q n = 0))
   ```
 
 ---
@@ -715,7 +734,7 @@
 ## `#058` — `FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform`
 - **Live Module:** [PseudoFTDMWaveform.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/PseudoFTDMWaveform.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Clean-room dual-band / Coarse-9 pseudo-waveform paired with `PseudoLucasLimiters`.
+- **Allowed Source Provenance:** Clean-room dual-band / Coarse-9 pseudo-waveform paired with `PseudoLucasLimiters` (`v1.5.5` Carrier Continuity Lock decoding purely from `PseudoRSCBridge.ftdmTriadicRankTriple` via `j = 0 ↔ B = 0`).
 - **Exact Module Header:**
   ```lean
   module
@@ -736,6 +755,18 @@
     rankA : ℕ
     rankB : ℕ
     pseudoSpecies : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9
+    deriving DecidableEq, Repr
+
+  def classifyCoarse9FromTriadicTriple (k B ell : ℕ) :
+      ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9
+
+  /-- Computable FTDM band-decoded `PseudoFTDMSample` constructor (`v1.5.5` Carrier Continuity Lock). -/
+  def decodePseudoFTDMSample (n : ℕ) : PseudoFTDMSample :=
+    let (k, B, ell) := PseudoRSCBridge.ftdmTriadicRankTriple n
+    { n := n
+      rankA := k + B + 2 * ell
+      rankB := k + ell + Topologies.Domains.NaturalNumbers.natMin 1 (B + ell)
+      pseudoSpecies := classifyCoarse9FromTriadicTriple k B ell }
   ```
 - **Exported Theorems:**
   ```lean
@@ -743,6 +774,12 @@
       ((Finset.Icc lo hi).filter
         (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ)).card ≤
       FlickerWaveform.Evolution.PseudoLucasLimiters.pseudoSquareIntervalCap lo hi
+  theorem decodePseudoFTDMSample_sound {n : ℕ} (hn : 1 ≤ n) :
+      let S := decodePseudoFTDMSample n
+      let I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n
+      S.rankA = ExactSpecies.PseudoRSC_canonicalDefinitions.pseudoRankModelA I ∧
+      S.rankB = ExactSpecies.PseudoRSC_canonicalDefinitions.pseudoRankModelB I ∧
+      S.pseudoSpecies = ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n
   ```
 
 ---
@@ -836,7 +873,7 @@
 ## `#060` — `FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler`
 - **Live Module:** [PrimePulseWaveSampler.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimePulseWaveSampler.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Sequential channel power-up sampler (`W_0 → W_1 → ... → W_s`, activating one prime channel `q` at a time from unit `1`) modeled on `WaveCaterpillar` (`TP-CC.pdf` pp. 11–13) + `FTDMWaveform`.
+- **Allowed Source Provenance:** Sequential channel power-up sampler (`W_0 → W_1 → ... → W_s`, activating one prime channel `q` at a time from unit `1`) modeled on `WaveCaterpillar` (`TP-CC.pdf` pp. 11–13) + `FTDMWaveform` (`v1.5.5` Frequency-Wave Power-Up Bridge).
 - **Exact Module Header:**
   ```lean
   module
@@ -855,6 +892,14 @@
   /-- Partial-channel pulse survivor state over an arbitrary finite active prime channel list `channels : List ℕ`. -/
   def partialChannelSurvivor (channels : List ℕ) (n : ℕ) : Bool :=
     channels.all (fun q => PrimePulseGenerator.PrimePulseGeneratorSource.bPulse q (n - 1) 1 == 0)
+
+  /-- Partial-channel FTDM frequency-wave survivor state (`scaledFreqPulse q n == 0`). -/
+  def partialFreqWaveSurvivor (channels : List ℕ) (n : ℕ) : Bool :=
+    channels.all (fun q => PrimeWavePulseFrequencyBridge.scaledFreqPulse q n == 0)
+
+  /-- Square-onset gated FTDM frequency-wave sampler (`!Nat.ble (q * q) n || scaledFreqPulse q n == 0`). -/
+  def gatedFreqWaveSampler (channels : List ℕ) (n : ℕ) : Bool :=
+    channels.all (fun q => !Nat.ble (q * q) n || (PrimeWavePulseFrequencyBridge.scaledFreqPulse q n == 0))
   ```
 - **Exported Theorems:**
   ```lean
@@ -863,6 +908,15 @@
   theorem partialChannelSurvivor_sound_for_primes {channels : List ℕ} {p : ℕ}
       (hp : Nat.Prime p) (h_ch : ∀ q ∈ channels, 2 ≤ q ∧ q < p) :
       partialChannelSurvivor channels p = true
+  theorem partialChannelSurvivor_eq_partialFreqWaveSurvivor {channels : List ℕ} {n : ℕ}
+      (hn : 1 ≤ n) (h_ch : ∀ q ∈ channels, 1 ≤ q) :
+      partialChannelSurvivor channels n = partialFreqWaveSurvivor channels n
+  theorem gatedFreqWaveSampler_iff_unifiedPrime_and_PA {channels : List ℕ} {n : ℕ}
+      (hn : 2 ≤ n)
+      (h_comp : PrimePulseGenerator.PrimeKnowledgeRules.IsSqrtCompletePrimeList channels n) :
+      gatedFreqWaveSampler channels n = true ↔
+        (n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+         (FTDMWaveform.buildFTDMWindowDeconstruction {n}).primesPA = {n})
   ```
 
 ---
@@ -870,7 +924,7 @@
 ## `#061` — `FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope`
 - **Live Module:** [PrimeEX_oscilloscope.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/Experimental/PrimeEX_oscilloscope.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Clean-room PrimeEX multi-trace depth oscilloscope inspecting `(linExp, sqExp, cbExp)` traces across a localized coordinate stretch `[lo, hi]`.
+- **Allowed Source Provenance:** Clean-room PrimeEX multi-trace depth oscilloscope inspecting `(linExp, sqExp, cbExp)` and band-decoded `(R, S^2, C^3)` traces (`v1.5.5` Carrier Continuity Lock).
 - **Exact Module Header:**
   ```lean
   module
@@ -906,6 +960,20 @@
   def readOscilloscopeSample (P : Finset ℕ) (n : ℕ) : PrimeEXOscilloscopeSample :=
     let (r, s, c) := oscilloscopeTraceAt P n
     { n := n, freqR := r, amplitudeSq := s ^ 2, phaseCb := c ^ 3 }
+
+  /-- FTDM-band-decoded oscilloscope trace `(R, S, C)` computed from `ExactRSCBridge.bandDecodedDepth p n n` (`v1.5.5`). -/
+  def bandOscilloscopeTraceAt (P : Finset ℕ) (n : ℕ) : ℕ × ℕ × ℕ :=
+    (∏ p ∈ P, p ^ ExactSpecies.PrimeEX.PrimeExDefinitions.linExp
+        (ExactRSCBridge.bandDecodedDepth p n n),
+     ∏ p ∈ P, p ^ ExactSpecies.PrimeEX.PrimeExDefinitions.sqExp
+        (ExactRSCBridge.bandDecodedDepth p n n),
+     ∏ p ∈ P, p ^ ExactSpecies.PrimeEX.PrimeExDefinitions.cbExp
+        (ExactRSCBridge.bandDecodedDepth p n n))
+
+  /-- FTDM-band-decoded oscilloscope sample storing `(freqR := R, amplitudeSq := S^2, phaseCb := C^3)`. -/
+  def readBandOscilloscopeSample (P : Finset ℕ) (n : ℕ) : PrimeEXOscilloscopeSample :=
+    let (r, s, c) := bandOscilloscopeTraceAt P n
+    { n := n, freqR := r, amplitudeSq := s ^ 2, phaseCb := c ^ 3 }
   ```
 - **Exported Theorems:**
   ```lean
@@ -916,6 +984,14 @@
   theorem oscilloscopeTraceAt_complete_eq_n {n : ℕ} (hn : 1 ≤ n) :
       let (R_t, S_t, C_t) := oscilloscopeTraceAt (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n) n
       R_t * S_t ^ 2 * C_t ^ 3 = n
+  theorem readBandOscilloscopeSample_eq_native_and_reconstruct {n : ℕ} (hn : 1 ≤ n) :
+      let P := ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n
+      let S := readBandOscilloscopeSample P n
+      S = readOscilloscopeSample P n ∧
+      S.freqR * S.amplitudeSq * S.phaseCb = n ∧
+      Squarefree S.freqR ∧
+      (S.amplitudeSq = 1 ↔ (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).B = 0) ∧
+      (S.phaseCb = 1 ↔ (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell = 0)
   ```
 
 ---
@@ -944,7 +1020,7 @@
       (rail : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail) (t_0 J : ℕ) : Finset ℕ :=
     let r := ExactSpecies.FourRailPrimeSpecies.mod12RailResidue rail
     ((Finset.Ico t_0 (t_0 + J)).image (fun t => 12 * t + r)).filter
-      (fun n => 2 ≤ n && Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+      (fun n => Nat.ble 2 n && Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
   ```
 - **Exported Theorems:**
   ```lean
@@ -997,7 +1073,7 @@
 ## `#064` — `FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet`
 - **Live Module:** [FTDMPulseLocalSet.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/FTDMPulseLocalSet.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Clean-room Stage 5 terminal gateway bundling localized FTDM survivors, LPF-orthogonal composite channels, and mod-12 rail-separated Prime / PseudoPrime rasters for Stages 6, 8, and 9.
+- **Allowed Source Provenance:** Clean-room Stage 5 terminal gateway (`v1.5.5` FTDM Carrier Continuity Lock) bundling localized FTDM survivors, LPF/GPF-orthogonal composite channels, band-decoded oscilloscope `(R, S^2, C^3)`, genealogical offsets, `(6a-1)`-chiral `Ω_{-1}`, `χ_4` & rational Catalan weight, mod-12 rail-separated Prime / PseudoPrime rasters, and composable `ScopedFTDMCarrier` filters for Stages 6, 7, 8, and 9.
 - **Exact Module Header:**
   ```lean
   module
@@ -1013,10 +1089,7 @@
   ```
 - **Exported Definitions & Types:**
   ```lean
-  /-- **Complete Modulator-Coded Coordinate Sample (`FTDMCodedSample`, `PREF-1` + `PREF-2` + `PREF-4`):**
-      Carries `(waveQuot, waveSlot)` at anchor `A`, LPF/GPF `(divisor, cofactor)` quotients, FTDM band-decoded
-      `IndexedRSC5Tuple`, oscilloscope `(R, S, C)`, `ExactSpecies14`, `PseudoSpecies9`, `(rankA, rankB)`, and `mod12Rail`
-      directly into Stages 6, 7, 8 (`#113`), and 9 (`#115`) with zero downstream fragment reassembly! -/
+  /-- **Complete Modulator-Coded Coordinate Sample (`FTDMCodedSample`, `PREF-1` + `PREF-2` + `PREF-4`, `v1.5.5`):** -/
   structure FTDMCodedSample (A : ℕ) where
     n : ℕ
     waveQuot : ℕ
@@ -1025,77 +1098,128 @@
     lpfCofactor : ℕ
     gpfDivisor : ℕ
     gpfCofactor : ℕ
+    gpfShellPrecursor : ℕ
+    offsetFromLPF : ℕ
+    offsetFromGPF : ℕ
     rsc5 : ExactSpecies.RSC_canonicalDefinitions.IndexedRSC5Tuple
+    bigOmega : ℕ
+    smallOmega : ℕ
+    repeatDelta : ℕ
     oscRSC : ℕ × ℕ × ℕ
+    oscSample : Experimental.PrimeEX_oscilloscope.PrimeEXOscilloscopeSample
     species14 : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14
     pseudo9 : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9
     rankA : ℕ
     rankB : ℕ
     mod12Rail : Option ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail
+    primeSubfamily : Option ExactSpecies.FourRailPrimeSpecies.PrimeSubfamily
+    chiralBigOmega : ℕ
+    chi4 : ℤ
     deriving DecidableEq, Repr
 
-  def decodeFTDMSample (A n : ℕ) : FTDMCodedSample A :=
-    let rsc := ExactRSCBridge.bandDecodedIndexedRSC5 n
-    let gpf := FlickerWaveform.ExactFlicker.gpfMaxPrime n
-    { n := n
-      waveQuot := n / A
-      waveSlot := n % A
-      lpfDivisor := Topologies.Domains.PvenDomains.unitYV4 n
-      lpfCofactor := Topologies.Domains.PvenDomains.unitZV4 n
-      gpfDivisor := gpf
-      gpfCofactor := n / gpf
-      rsc5 := rsc
-      oscRSC := Experimental.PrimeEX_oscilloscope.oscilloscopeTraceAt
-        (ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n) n
-      species14 := ExactSpecies.ExactSpecies_canonicalDefinitions.classify5Tuple rsc
-      pseudo9 := ExactSpecies.PseudoExactSpeciesDefinitions.presenceCoarse9Of rsc
-      rankA := ExactSpecies.PseudoRSC_canonicalDefinitions.pseudoRankModelA rsc
-      rankB := ExactSpecies.PseudoRSC_canonicalDefinitions.pseudoRankModelB rsc
-      mod12Rail := ExactSpecies.FourRailPrimeSpecies.mod12PrimeRailOf n }
+  def FTDMCodedSample.threeLevelAt {A : ℕ} (s : FTDMCodedSample A) (W : ℕ) :
+      FlickerWaveform.WaveSegmentDefinition.ThreeLevelWaveCosetCoord A W :=
+    { waveJ := s.waveQuot, cosetC := s.waveSlot / W, slotA := s.waveSlot % W }
 
-  /-- **Stage 5 Terminal Gateway (`FTDMLocalWindowSet`, Untrimmed Carrier + Quotient & RSC Fibers):**
-      Packages `[lo, hi]` (`2 ≤ lo ≤ hi`) with its untrimmed `carrier`, √`hi` `activeChannels`, `primeSet`,
-      `compositeSet`, `lpfFiber`, `speciesFiber`, `FTDMWindowDeconstruction`, and per-point `sampleAt`! -/
+  def FTDMCodedSample.catalanWeightQ {A : ℕ} (s : FTDMCodedSample A) : ℚ :=
+    ExactSpecies.Catalan.CatalanWeightingFunctions.catalanWeightQ s.n
+
+  def decodeFTDMSample (A n : ℕ) : FTDMCodedSample A
+
   structure FTDMLocalWindowSet (A lo hi : ℕ) where
     carrier : Finset ℕ
     activeChannels : Finset ℕ
     primeSet : Finset ℕ
     compositeSet : Finset ℕ
     lpfFiber : ℕ → Finset ℕ
+    gpfFiber : ℕ → Finset ℕ
     speciesFiber : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 → Finset ℕ
+    pseudo9Fiber : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9 → Finset ℕ
+    primeRailFiber : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail → Finset ℕ
     deconstruction : FTDMWaveform.FTDMWindowDeconstruction (Finset.Icc lo hi)
     sampleAt : ℕ → FTDMCodedSample A
     h_disj : Disjoint primeSet compositeSet
     h_union : primeSet ∪ compositeSet = Finset.Icc lo hi
 
-  def buildFTDMLocalWindowSet (A lo hi : ℕ) (_hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi :=
-    let C := Finset.Icc lo hi
-    let P_set := C.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
-    let Comp_set := C.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
-    { carrier := C
-      activeChannels := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter
-        (fun q => Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)
-      primeSet := P_set
-      compositeSet := Comp_set
-      lpfFiber := fun q => Comp_set.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
-      speciesFiber := fun sp => C.filter
-        (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
-      deconstruction := FTDMWaveform.buildFTDMWindowDeconstruction C
-      sampleAt := decodeFTDMSample A
-      h_disj := Finset.disjoint_filter.mpr (fun _ _ h1 h2 => by simp [h1] at h2)
-      h_union := by
-        ext n; simp only [C, P_set, Comp_set, Finset.mem_union, Finset.mem_filter]
-        by_cases hd : Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅ <;> simp [hd] }
+  def buildFTDMLocalWindowSet (A lo hi : ℕ) (_hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi
+
+  /-- **Composable Structure-Preserving Sub-Carrier (`ScopedFTDMCarrier`, `v1.5.5`):** -/
+  structure ScopedFTDMCarrier (A : ℕ) where
+    carrier : Finset ℕ
+    h_pos : ∀ n ∈ carrier, 2 ≤ n
+    activeChannels : Finset ℕ
+    primeSet : Finset ℕ
+    compositeSet : Finset ℕ
+    lpfFiber : ℕ → Finset ℕ
+    gpfFiber : ℕ → Finset ℕ
+    speciesFiber : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 → Finset ℕ
+    pseudo9Fiber : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9 → Finset ℕ
+    primeRailFiber : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail → Finset ℕ
+    sampleAt : ℕ → FTDMCodedSample A
+    h_disj : Disjoint primeSet compositeSet
+    h_union : primeSet ∪ compositeSet = carrier
+    h_prime : primeSet = carrier.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+    h_comp : compositeSet = carrier.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
+    h_act : ∀ n ∈ compositeSet, Topologies.Domains.PvenDomains.unitYV4 n ∈ activeChannels
+    h_lpf : ∀ q, lpfFiber q = compositeSet.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
+    h_gpf : ∀ g, gpfFiber g = compositeSet.filter (fun n => FlickerWaveform.ExactFlicker.gpfMaxPrime n = g)
+    h_species : ∀ sp, speciesFiber sp = carrier.filter
+      (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
+    h_pseudo9 : ∀ ps, pseudo9Fiber ps = carrier.filter
+      (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = ps)
+    h_primeRail : ∀ rail, primeRailFiber rail = primeSet.filter
+      (fun n => ExactSpecies.FourRailPrimeSpecies.mod12PrimeRailOf n = some rail)
+    h_sample : sampleAt = decodeFTDMSample A
+
+  def FTDMLocalWindowSet.toScopedCarrier {A lo hi : ℕ}
+      (_L : FTDMLocalWindowSet A lo hi) (hlo : 2 ≤ lo) : ScopedFTDMCarrier A
+
+  def ScopedFTDMCarrier.filterBy {A : ℕ} (S : ScopedFTDMCarrier A)
+      (pred : FTDMCodedSample A → Bool) : ScopedFTDMCarrier A
+
+  def ScopedFTDMCarrier.sortedMembers {A : ℕ} (S : ScopedFTDMCarrier A) : List ℕ :=
+    S.carrier.sort (· ≤ ·)
+
+  def ScopedFTDMCarrier.gapLabels {A : ℕ} (S : ScopedFTDMCarrier A) :
+      List BurauPseudoGapRepresentation.PhysicalGapLabel :=
+    S.sortedMembers.map BurauPseudoGapRepresentation.physicalGapLabelOf
+
+  def ScopedFTDMCarrier.burauStepEnergy {A : ℕ} (S : ScopedFTDMCarrier A) : ℤ :=
+    BurauGapRepresentation.listQuadraticEnergy
+      (S.sortedMembers |> ExactSpecies.ExactSpecies_canonicalDefinitions.adjacentStepList |>.map (fun d => (d : ℤ)))
   ```
 - **Exported Theorems:**
   ```lean
-  theorem decodeFTDMSample_reconstruct_and_rsc_sound {A n : ℕ} (hA : 1 ≤ A) (hn : 2 ≤ n) :
+  theorem composite_unitYV4_mem_window_channels {lo hi n : ℕ} (hlo : 2 ≤ lo)
+      (hn : n ∈ (Finset.Icc lo hi).filter
+        (fun m => !(Topologies.Domains.PvenDomains.detectionZeroSupport m == ∅))) :
+      Topologies.Domains.PvenDomains.unitYV4 n ∈
+        (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter
+          (fun q => Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)
+  theorem decodeFTDMSample_reconstruct_and_rsc_sound {A n : ℕ} (_hA : 1 ≤ A) (hn : 2 ≤ n) :
       let S := decodeFTDMSample A n
+      let I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n
       A * S.waveQuot + S.waveSlot = n ∧
+      (∀ W : ℕ, S.threeLevelAt W = FlickerWaveform.WaveSegmentDefinition.toThreeLevelWaveCoset A W n) ∧
       S.lpfDivisor * S.lpfCofactor = n ∧
       S.gpfDivisor * S.gpfCofactor = n ∧
-      S.rsc5 = ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n ∧
-      (S.species14 = .P_A ↔ n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)
+      (Nat.Coprime S.gpfShellPrecursor S.gpfDivisor ∧
+        S.gpfShellPrecursor *
+          (S.gpfDivisor ^ Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n S.gpfDivisor) = n) ∧
+      (S.offsetFromLPF = n - n.minFac ∧ S.offsetFromGPF = n - S.gpfDivisor) ∧
+      S.rsc5 = I ∧
+      (S.bigOmega = Topologies.Domains.ExactExponentDomains_PrimeEx.bigOmega n ∧
+        S.smallOmega = Topologies.Domains.ExactExponentDomains_PrimeEx.smallOmega n ∧
+        S.repeatDelta = Topologies.Domains.ExactExponentDomains_PrimeEx.repeatIndexDelta n) ∧
+      (S.oscSample.freqR * S.oscSample.amplitudeSq * S.oscSample.phaseCb = n ∧
+        Squarefree S.oscSample.freqR) ∧
+      ((S.species14 = .P_A ↔ n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier) ∧
+        S.species14 = ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ∧
+        S.pseudo9 = ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n) ∧
+      (S.rankA = ExactSpecies.PseudoRSC_canonicalDefinitions.pseudoRankModelA I ∧
+        S.rankB = ExactSpecies.PseudoRSC_canonicalDefinitions.pseudoRankModelB I) ∧
+      (S.chiralBigOmega = ExactSpecies.FourRailPrimeSpecies.minusOneChiralBigOmega n ∧
+        S.catalanWeightQ = (S.chi4 : ℚ) / ((S.n : ℚ) ^ 2))
   theorem mkFTDMLocalWindowSet (A : ℕ) {lo hi : ℕ} (hlo : 2 ≤ lo) :
       let L := buildFTDMLocalWindowSet A lo hi hlo
       L.carrier = Finset.Icc lo hi ∧
@@ -1104,7 +1228,32 @@
         (fun n => n ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier) ∧
       L.compositeSet.card =
         ∑ q ∈ L.activeChannels, (L.lpfFiber q).card ∧
+      (∀ q : ℕ, ((L.lpfFiber q).card : ℤ) =
+        ∑ n ∈ L.compositeSet, TimeDivisionGapMultiplexor.chiLPF n q) ∧
+      L.compositeSet.card =
+        ∑ g ∈ L.compositeSet.image FlickerWaveform.ExactFlicker.gpfMaxPrime, (L.gpfFiber g).card ∧
       (∀ sp, L.speciesFiber sp = (Finset.Icc lo hi).filter
         (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)) ∧
+      (∀ ps, L.pseudo9Fiber ps = (Finset.Icc lo hi).filter
+        (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = ps)) ∧
+      (∀ n ∈ L.pseudo9Fiber .PS_SQ, Nat.Coprime n 6 → n % 12 = 1 ∧ n % 24 = 1) ∧
+      (∀ t_0 J rail, 1 ≤ t_0 → 1 ≤ J → lo = 12 * t_0 → hi = 12 * (t_0 + J) - 1 →
+        L.primeRailFiber rail = Experimental.PrimeLike_Raster.primeMod12RasterSlice rail t_0 J) ∧
       L.sampleAt = decodeFTDMSample A
+  theorem scopedFTDMCarrier_filterBy_and_gap_conservation {A : ℕ}
+      (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A)
+      (pred : FTDMCodedSample A → Bool) :
+      let S' := S.filterBy pred
+      let S13 : List ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 :=
+        [.P_A, .P_B, .SQ_A, .SQ_B, .SQ_SQ, .C_A, .SQ_A_C_A, .SQ_B_C_A, .C_C, .P_SQ, .P_C, .SQ_C, .P_SQ_C]
+      S'.carrier = S.carrier.filter (fun n => pred (S.sampleAt n)) ∧
+      S'.primeSet.card + S'.compositeSet.card = S'.carrier.card ∧
+      S'.compositeSet.card = ∑ q ∈ S'.activeChannels, (S'.lpfFiber q).card ∧
+      S'.compositeSet.card =
+        ∑ g ∈ S'.compositeSet.image FlickerWaveform.ExactFlicker.gpfMaxPrime, (S'.gpfFiber g).card ∧
+      S'.carrier.card = ∑ sp ∈ S13.toFinset, (S'.speciesFiber sp).card ∧
+      S'.gapLabels.length = S'.carrier.card ∧
+      S'.burauStepEnergy =
+        (ExactSpecies.ExactSpecies_canonicalDefinitions.gapStepPolyG S'.sortedMembers).derivative.derivative.eval 1 +
+        (ExactSpecies.ExactSpecies_canonicalDefinitions.gapStepPolyG S'.sortedMembers).derivative.eval 1
   ```

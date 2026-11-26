@@ -1,0 +1,12 @@
+'ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample_reconstruct_and_rsc_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.scopedFTDMCarrier_filterBy_and_gap_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.ExactSpecies.FourRailPrimeSpecies.five_in_lowerPrefix_and_rail_R5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

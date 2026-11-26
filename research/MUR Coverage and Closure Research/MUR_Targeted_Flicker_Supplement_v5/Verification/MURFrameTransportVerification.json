@@ -1,0 +1,148 @@
+{
+  "module": "MURClosure.MURFrameTransport",
+  "source_sha256": "da273a2cad3b29395bad1404fbc58f86943f6a31930496292ec20a7544debd18",
+  "public_theorem_count": 18,
+  "theorems": [
+    "mem_retainedUpperPrimeBank",
+    "mem_removedUpperPrimeBank",
+    "mem_newbornUpperPrimeBank",
+    "upperPrimeBank_old_partition",
+    "upperPrimeBank_new_partition",
+    "upperPrimeBank_frame_card_balance",
+    "card_retainedUpperPrimeBank",
+    "card_removedUpperPrimeBank",
+    "card_newbornUpperPrimeBank",
+    "retainedUpperPrimeBank_radius_image",
+    "retained_radius_transport",
+    "retained_radius_transport_injective",
+    "retained_translated_radius_image",
+    "card_retained_translated_radii",
+    "retained_lower_endpoint_transport",
+    "retained_lower_div_mod_carry",
+    "retained_lower_proper_strike_iff",
+    "retained_new_winner_iff_shifted_lower_prime"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/MURFrameTransport_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/MURFrameTransport_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/MURFrameTransport_kernel.log"
+    }
+  },
+  "audit_source": "Verification/MURFrameTransportAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.mem_retainedUpperPrimeBank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.mem_removedUpperPrimeBank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.mem_newbornUpperPrimeBank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.upperPrimeBank_old_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.upperPrimeBank_new_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.upperPrimeBank_frame_card_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_retainedUpperPrimeBank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_removedUpperPrimeBank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_newbornUpperPrimeBank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retainedUpperPrimeBank_radius_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_radius_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_radius_transport_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_translated_radius_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_retained_translated_radii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_lower_endpoint_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_lower_div_mod_carry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_lower_proper_strike_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.retained_new_winner_iff_shifted_lower_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "native_sources_modified": false,
+  "physical_carrier": "Actual native upper prime banks at midpoints M and M+d; retained donors are their intersection and keep the identical integer address g.",
+  "native_definition_reused": "murUpperPrimeBank, nativeCayleyUpperRadii, and native frameWinners",
+  "transport_interpretation": "Fixed upper donor g: rho becomes rho-d, midpoint becomes M+d, reflected lower endpoint becomes a+2*d; all quotient/remainder and proper-onset phase conditions are retained.",
+  "positive_margin_asserted": false,
+  "scale_condition": "Both midpoints and the fixed physical donor g are explicit; no normalized coordinate is used to identify different frame scales.",
+  "scope": "Exact arbitrary-step retained/removed/newborn bank partitions, clipped prime counts and cardinal conservation; retained-radius injection and physical lower-endpoint modular transport; new winner iff shifted lower primality."
+}

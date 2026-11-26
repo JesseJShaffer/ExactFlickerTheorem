@@ -1,0 +1,342 @@
+For unfolding-free Lean certificates, invert the phase vector 
+ and feed 
+ into a disjoint matching lower bound
+(R011 in #094) instead of trying to sum all 
+ overlaps.
+Would you like to test the phase-shift inversion + disjoint-matching 
+ certificate in a fast local Python script (comparing its zero-unfolding floor
+against the exact SWAR invert-and-AND count on 
+), or wire the phase-inversion lemma 
+ directly into a Lean 4 spec?
+User prompt: Ok lets do this. with SWAR I am concerned that will be an emprical rpoof where we calculated the bitmap onece and reuse it, and we
+wont have the proper stepping and continuance. With the Lean Certificate we need a minim window size - Now we did Signifigant research on the
+minim radius (used to be call Kmin - but there was the K confusion) - But this is the thing -Some numbers are Midpoint friendly - some numbers are
+extremis friendly - Now I am pretty certain it is related to the Mod 12 parety so can we target the midpoint Friendly Even Subspecies with a Lean
+Certificate? Then have Another Lean certificate for the extremis friendly ? Then we can look at the remaining Subfamilies?
+Response: Yes — splitting into subfamily-specific Lean Certificates by Mod-12 parity is the right architecture, and your kernel already has
+the core building blocks for it (SixRailWaveSync.lean, GuardedShield.lean, CayleyShieldWaveWindow.lean,
+CenteredCompetingCap.lean, and #140 NegativePseudoPrimeParityBridge). You are also right to keep SWAR strictly on the
+empirical/discovery side: a Lean certificate has to run on symbolic, target-adaptive windows with exact continuance, never on a precomputed bitmap.
+There is one structural catch to build in from day one: Mod-12 parity cleanly separates the six even rails into three natural certificate classes,
+not two — and none of them can use a fixed minimum radius/window size (because your kernel already proved fixed-width obstructions on both the
+Midpoint and Extremis ends). Each certificate therefore needs a growing, target-adaptive window tailored to its Mod-12 geometry.
+1. Exact Mod-12 Classification of the Six Even Subfamilies (
+)
+Checking Stage08_Goldbach_Specsheet.md and Goldbach_Spec_sheet_v02.md across all six rails 
+ (
+)
+shows why different subfamilies favor different regions:
+Subfamily (
+)
+Midpoint
+High-Prime Pair
+Rails (
+)
+Pure Square (
+)
+Exposure
+Natural Geometry & Best Certificate
+ (odd,
+)
+,
+Zero pure squares on
+either arm (8/8 mod-30
+wheel immunity via #140)
+Midpoint-Friendly (Cleanest): Odd coprime midpoint (
+ can
+be prime); high radii 
+; zero square strikes anywhere
+on the fold.
+ (odd,
+)
+,
+ absorbs squares (
+); 
+ square-
+immune
+Midpoint-Friendly (Asymmetric): Odd coprime midpoint; high
+radii 
+; restrict the certificate to the 
+ channel
+to drop pure squares.
+ (even, 
+)
+,
+ only (
+ active rails
+square-immune)
+Extremis-Friendly (Threeven, 
+ supply): 
+, giving a wide guarded Extremis window 
+ and both signed owner-3 directions (
+).
+ (odd, 
+)
+,
+ only (
+ active rails
+square-immune)
+Extremis-Friendly (Threeven, 
+ supply): Same 
+shield and 
+ density as 
+, with disjoint 
+ completely
+square-immune.
+ (even, 
+)
+ only
+Zero pure squares on
+either arm (8/8 mod-30
+wheel immunity via #140)
+Interior / Remaining Subfamily (Square-Immune): Even
+midpoint blocks diagonal; 
+ shrinks Extremis guard
+(proved empty on 
+). Best served by
+growing aligned child + #140 8/8 immunity.
+ (even, 
+)
+ only
+ absorbs 100% of
+squares; 
+ square-
+immune
+Interior / Remaining Subfamily (Hardest): Even midpoint,
+, single cross-rail, and 
+ takes full square load.
+Requires growing aligned child or centered phase mass (
+, or 
+–  on progressions).
+Notice how cleanly that lines up with your intuition:
+ and 
+ are genuinely Midpoint-Friendly (coprime odd midpoint, radii 
+, with 
+ completely free of pure prime squares).
+ and 
+ are genuinely Extremis-Friendly (Threeven 
+ forces 
+, doubles admissible supply 
+, and settled 2,023 /
+2,310 tested targets on the Extremis guard alone).
+β
+↦
+−
+β
++
+−
+Δ(E)
+C
+​
+D
+​,D
+​
+L
+U
+2π(Q)
+C
+​
+p,q
+E = 30,030, 510,510, 223,092,870
+β
+​(r) ≡
+p,e
++
+β
+​(r) +
+p,e
+−
+EA−1 (mod p )
+e
+E ≥6
+E
+​, E
+​, E
+​, E
+​, E
+​, E
+​
+0
+2
+4
+6
+8
+10 E mod 12
+E mod 12
+E/2 mod 6
+p
+​, p
+​ ≥
+1
+2
+7
+p2
+E
+​
+10
+5
+gcd = 1
+(R
+​, R
+​)
+5
+5
+(R
+​, R )
+11
+11
+E/2
+0 (mod 6)
+E
+​2
+1
+gcd = 1
+(R
+​, R
+​)
+1
+1
+(R
+​, R
+​)
+7
+7
+R
+​1
+E = p +
+2
+1 ≡2
+(mod 24) R
+​7
+0 (mod 6)
+(R
+​, R
+​)
+7
+7
+E
+​0
+0
+3 ∣
+E/2
+(R
+​, R
+​)
+1
+11
+(R
+​, R
+​)
+5
+7
+R
+​1
+3/4
+2×
+3 ∣E ⟹
+q
+​ ≥
+E
+5
+(E −
+q
+​, E −
+E
+2
+3]
+u ± 2
+E
+​6
+3
+3 ∣
+E/2
+(R
+​, R
+​)
+1
+5
+(R
+​, R
+​)
+7
+11
+R
+​1
+3/4
+2×
+q
+​ ≥
+E
+5
+2×
+E
+​0
+(R
+​, R
+​)
+7
+11
+E
+​4
+2
+3 ∤
+E
+(R
+​, R
+​)
+5
+11
+q
+​ =
+E
+3
+E = 60,100 + 5,700k
+E
+​8
+4
+3 ∤
+E
+(R
+​, R
+​)
+1
+7
+R
+​1
+R
+​7
+q
+​ =
+E
+3
+R
+​1
+F ≥
+10
+F ≥4 5
+E
+​
+10
+E
+​2
+0 (mod 6)
+E
+​
+10
+E
+​0
+E
+​6
+3 ∣E
+q
+​ ≥
+E
+5
+A
+​ ≈
+≥7
+2k
+11/22/26, 7:38 PM
+Branch • Branch • Goldbach Closure Path
+https://gemini.google.com/app/3a14d22171192b30
+5/85

@@ -1,0 +1,24 @@
+module: FlickerWaveform.PrefixCoset_Definition
+exit_code: 0
+replaying FlickerWaveform.PrefixCoset_Definition
+
+module: FTDM_Orthogonal_WaveModulator.CosetTensorBridge
+exit_code: 0
+replaying FTDM_Orthogonal_WaveModulator.CosetTensorBridge
+
+module: Goldbach.Research.ForwardBitmapStepping
+exit_code: 0
+replaying Goldbach.Research.ForwardBitmapStepping
+
+module: Goldbach.Research.PairedContinuation.PrimorialWaveSteps
+exit_code: 0
+replaying Goldbach.Research.PairedContinuation.PrimorialWaveSteps
+
+module: Goldbach.Research.CosetContinuation
+exit_code: 0
+replaying Goldbach.Research.CosetContinuation
+
+module: FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse
+exit_code: 0
+replaying FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse
+

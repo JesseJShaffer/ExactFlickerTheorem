@@ -1,0 +1,24 @@
+'FiveUP.MUR.TargetTaxonomy.mem_compositeExactSpecies12_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.card_compositeExactSpecies12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.even_target_species_ne_unit_ne_PA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.even_target_species_mem_composite12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_thirty_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_thirty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_one_twenty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_two_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_twenty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_seventy_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.species_three_sixty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.same_cell_distinct_species_eight_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.TargetTaxonomy.same_labels_distinct_rails_and_sources_seventy_two_two_hundred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

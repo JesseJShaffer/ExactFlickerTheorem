@@ -1,0 +1,14 @@
+{
+  "depth_ray_records": 424124,
+  "promotion_rows": 86309,
+  "factor_audit": 86309,
+  "phase_transport": 270268,
+  "six_tuple": 255,
+  "renewal": 204,
+  "shadow_join": 306,
+  "factorial_lock_depth": 378,
+  "binding_targets": 17,
+  "comparisons": 255,
+  "owner_rows": 649,
+  "factorial_lock_rows": 318
+}

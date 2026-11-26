@@ -1,0 +1,4 @@
+group,n_targets,mid_faster,ext_faster,ties,mid_faster_pct,ext_faster_pct,mean_mid_first_prime_rank,mean_ext_first_prime_rank,mean_PA_PA_count,mean_PA_PA_per_chord,mid_2A_hit_pct,ext_2A_hit_pct,interior_clip_applicable,interior_clip_hit_pct_if_applicable,group_assigned_clip_hit_pct,radial_Z0_pct,radial_Z1_pct,radial_Z2_pct,radial_Z3_pct
+Extremis,1524,935,401,188,61.35,26.31,3.4364,4.582,3257.678,0.109565,100.0,100.0,1110,100.0,100.0,23.56,23.86,24.63,27.95
+Interior,1527,600,772,155,39.29,50.56,6.4512,5.7472,1662.155,0.109606,99.93,100.0,1103,100.0,100.0,23.58,23.84,24.63,27.96
+Midpoint,1527,733,560,234,48.0,36.67,5.1343,5.8788,1637.678,0.110411,99.93,100.0,1092,100.0,99.41,23.57,23.85,24.6,27.98

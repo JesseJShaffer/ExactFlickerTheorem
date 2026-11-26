@@ -1,0 +1,2791 @@
+{
+  "E00_prime_pair_pole_events": 2357,
+  "E02_prime_pair_pole_events": 968,
+  "E04_prime_pair_pole_events": 1000,
+  "E06_prime_pair_pole_events": 2004,
+  "E08_prime_pair_pole_events": 1183,
+  "E10_prime_pair_pole_events": 1308,
+  "audit_seconds": 1.107,
+  "build_seconds": 35.82,
+  "byte_identical": true,
+  "command": "t3_gap_placement_pincer_newton_lighthouse.py --audit",
+  "lighthouse_pairs": 36203,
+  "newton_certified_lag_cells": 12548,
+  "peak_rss_kib": 121464,
+  "pincer_audited_witnesses_with_overlapping_configs": 1486216,
+  "pincer_cells": 31979,
+  "prime_pair_pole_counterexample": {
+    "M": 1000,
+    "a": 7,
+    "b": 1993,
+    "poles": [
+      13,
+      37
+    ]
+  },
+  "prospective_sha256": "b80838cc353381b11185b51f0791d82bcf95b55c64cf9a152b34fa969e624a9a",
+  "soundness_violations": 0,
+  "true_pair_gaussian_poles": 8820,
+  "yield_audit_rows": [
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 1301
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 1301
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 1301
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 1301
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 1323
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 1323
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 1323
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 1323
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 1335
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 1335
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 1335
+    },
+    {
+      "actual_witnesses": 1417,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 1335
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 1096
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 1108
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 1108
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 1108
+    },
+    {
+      "actual_witnesses": 1171,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 100001,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 1108
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 2332
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 2332
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 2332
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 2332
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 2369
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 2369
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 2369
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 2369
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 2401
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 2401
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 2401
+    },
+    {
+      "actual_witnesses": 2547,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 100002,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 2401
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 984
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 984
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 984
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 994
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 1001
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 1001
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 1001
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 1010
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 1016
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 1016
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 1016
+    },
+    {
+      "actual_witnesses": 1069,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 100003,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 1022
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 1038
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 1038
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 1038
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 1042
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 1055
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 1055
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 1055
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 1058
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 1067
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 1067
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 1067
+    },
+    {
+      "actual_witnesses": 1113,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 100004,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 1070
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 2667
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 2667
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 2667
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 2667
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 2705
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 2705
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 2705
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 2705
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 2737
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 2737
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 2737
+    },
+    {
+      "actual_witnesses": 2884,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 100005,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 2737
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 4886
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 4886
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 4886
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 4886
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 4969
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 4969
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 4969
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 4969
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 5037
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 5037
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 5037
+    },
+    {
+      "actual_witnesses": 5402,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 500000,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 5037
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 7395
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 7395
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 7395
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 7395
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 7523
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 7523
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 7523
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 7523
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 7617
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 7617
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 7617
+    },
+    {
+      "actual_witnesses": 8200,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 500001,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 7617
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 3763
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 3763
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 3763
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 3763
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 3826
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 3826
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 3826
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 3826
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 3873
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 3873
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 3873
+    },
+    {
+      "actual_witnesses": 4160,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 500002,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 3873
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 4376
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 4376
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 4376
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 4376
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 4453
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 4453
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 4453
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 4453
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 4512
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 4512
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 4512
+    },
+    {
+      "actual_witnesses": 4870,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 500003,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 4512
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 8641
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 8641
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 8641
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 8641
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 8772
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 8772
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 8772
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 8772
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 8870
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 8870
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 8870
+    },
+    {
+      "actual_witnesses": 9380,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 500004,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 8870
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 5451
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 5525
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 5525
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 5525
+    },
+    {
+      "actual_witnesses": 5951,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 500005,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 5525
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 8693
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 8693
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 8693
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 8693
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 8850
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 8850
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 8850
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 8850
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 8970
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 8970
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 8970
+    },
+    {
+      "actual_witnesses": 9720,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E08",
+      "pivot": 1000000,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 8970
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 6604
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 6604
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 6604
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 6604
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 6724
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 6724
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 6724
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 6724
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 6804
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 6804
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 6804
+    },
+    {
+      "actual_witnesses": 7332,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E10",
+      "pivot": 1000001,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 6804
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 13046
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 13046
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 13046
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 13046
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 13280
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 13280
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 13280
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 13280
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 13452
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 13452
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 13452
+    },
+    {
+      "actual_witnesses": 14588,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E00",
+      "pivot": 1000002,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 13452
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 6549
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 6549
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 6549
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 6549
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 6660
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 6660
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 6660
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 6660
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 6748
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 6748
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 6748
+    },
+    {
+      "actual_witnesses": 7334,
+      "coupling": "W++",
+      "domain": "Goldbach",
+      "family": "E02",
+      "pivot": 1000003,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 6748
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 6846
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 6846
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 6846
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 6846
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 6970
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 6970
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 6970
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 6970
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 7060
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 7060
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 7060
+    },
+    {
+      "actual_witnesses": 7591,
+      "coupling": "W--",
+      "domain": "Goldbach",
+      "family": "E04",
+      "pivot": 1000004,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 7060
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 16,
+      "wheel": 210,
+      "witness_floor": 17524
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 64,
+      "wheel": 210,
+      "witness_floor": 17524
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 128,
+      "wheel": 210,
+      "witness_floor": 17524
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 256,
+      "wheel": 210,
+      "witness_floor": 17524
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 16,
+      "wheel": 2310,
+      "witness_floor": 17843
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 64,
+      "wheel": 2310,
+      "witness_floor": 17843
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 128,
+      "wheel": 2310,
+      "witness_floor": 17843
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 256,
+      "wheel": 2310,
+      "witness_floor": 17843
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 16,
+      "wheel": 30030,
+      "witness_floor": 18080
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 64,
+      "wheel": 30030,
+      "witness_floor": 18080
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 128,
+      "wheel": 30030,
+      "witness_floor": 18080
+    },
+    {
+      "actual_witnesses": 19553,
+      "coupling": "W-+",
+      "domain": "Goldbach",
+      "family": "E06",
+      "pivot": 1000005,
+      "tiles": 256,
+      "wheel": 30030,
+      "witness_floor": 18080
+    },
+    {
+      "actual_witnesses": 292,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 10000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 292
+    },
+    {
+      "actual_witnesses": 292,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 10000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 292
+    },
+    {
+      "actual_witnesses": 292,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 10000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 292
+    },
+    {
+      "actual_witnesses": 292,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 10000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 292
+    },
+    {
+      "actual_witnesses": 267,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 10000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 267
+    },
+    {
+      "actual_witnesses": 267,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 10000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 267
+    },
+    {
+      "actual_witnesses": 267,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 10000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 267
+    },
+    {
+      "actual_witnesses": 267,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 10000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 267
+    },
+    {
+      "actual_witnesses": 272,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 10000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 272
+    },
+    {
+      "actual_witnesses": 272,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 10000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 272
+    },
+    {
+      "actual_witnesses": 272,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 10000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 272
+    },
+    {
+      "actual_witnesses": 272,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 10000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 272
+    },
+    {
+      "actual_witnesses": 250,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 10000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 250
+    },
+    {
+      "actual_witnesses": 250,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 10000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 250
+    },
+    {
+      "actual_witnesses": 250,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 10000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 250
+    },
+    {
+      "actual_witnesses": 250,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 10000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 250
+    },
+    {
+      "actual_witnesses": 1081,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 10000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 1081
+    },
+    {
+      "actual_witnesses": 1081,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 10000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 1081
+    },
+    {
+      "actual_witnesses": 1081,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 10000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 1081
+    },
+    {
+      "actual_witnesses": 1081,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 10000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 1081
+    },
+    {
+      "actual_witnesses": 1166,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 50000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 1166
+    },
+    {
+      "actual_witnesses": 1166,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 50000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 1166
+    },
+    {
+      "actual_witnesses": 1166,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 50000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 1166
+    },
+    {
+      "actual_witnesses": 1166,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 50000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 1166
+    },
+    {
+      "actual_witnesses": 1128,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 50000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 1128
+    },
+    {
+      "actual_witnesses": 1128,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 50000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 1128
+    },
+    {
+      "actual_witnesses": 1128,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 50000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 1128
+    },
+    {
+      "actual_witnesses": 1128,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 50000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 1128
+    },
+    {
+      "actual_witnesses": 1177,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 50000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 1177
+    },
+    {
+      "actual_witnesses": 1177,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 50000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 1177
+    },
+    {
+      "actual_witnesses": 1177,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 50000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 1177
+    },
+    {
+      "actual_witnesses": 1177,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 50000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 1177
+    },
+    {
+      "actual_witnesses": 1134,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 50000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 1134
+    },
+    {
+      "actual_witnesses": 1134,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 50000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 1134
+    },
+    {
+      "actual_witnesses": 1134,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 50000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 1134
+    },
+    {
+      "actual_witnesses": 1134,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 50000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 1134
+    },
+    {
+      "actual_witnesses": 4605,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 50000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 4605
+    },
+    {
+      "actual_witnesses": 4605,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 50000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 4605
+    },
+    {
+      "actual_witnesses": 4605,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 50000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 4605
+    },
+    {
+      "actual_witnesses": 4605,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 50000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 4605
+    },
+    {
+      "actual_witnesses": 2178,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 2178
+    },
+    {
+      "actual_witnesses": 2178,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 2178
+    },
+    {
+      "actual_witnesses": 2178,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 2178
+    },
+    {
+      "actual_witnesses": 2178,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R1",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 2178
+    },
+    {
+      "actual_witnesses": 2169,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 2169
+    },
+    {
+      "actual_witnesses": 2169,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 2169
+    },
+    {
+      "actual_witnesses": 2169,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 2169
+    },
+    {
+      "actual_witnesses": 2169,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R5",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 2169
+    },
+    {
+      "actual_witnesses": 2130,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 2130
+    },
+    {
+      "actual_witnesses": 2130,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 2130
+    },
+    {
+      "actual_witnesses": 2130,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 2130
+    },
+    {
+      "actual_witnesses": 2130,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R7",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 2130
+    },
+    {
+      "actual_witnesses": 2191,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 2191
+    },
+    {
+      "actual_witnesses": 2191,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 2191
+    },
+    {
+      "actual_witnesses": 2191,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 2191
+    },
+    {
+      "actual_witnesses": 2191,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "R11",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 2191
+    },
+    {
+      "actual_witnesses": 8668,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 100000,
+      "tiles": 16,
+      "wheel": null,
+      "witness_floor": 8668
+    },
+    {
+      "actual_witnesses": 8668,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 100000,
+      "tiles": 64,
+      "wheel": null,
+      "witness_floor": 8668
+    },
+    {
+      "actual_witnesses": 8668,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 100000,
+      "tiles": 128,
+      "wheel": null,
+      "witness_floor": 8668
+    },
+    {
+      "actual_witnesses": 8668,
+      "coupling": null,
+      "domain": "Legendre",
+      "family": "Rall",
+      "pivot": 100000,
+      "tiles": 256,
+      "wheel": null,
+      "witness_floor": 8668
+    }
+  ]
+}

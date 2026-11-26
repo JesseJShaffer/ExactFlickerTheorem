@@ -1,0 +1,189 @@
+Even
+Subspecies (
+)
+Active High-Prime
+Rail Pairs (
+)
+Structural Advantage Already Proven in Lean
+Primary Closure Lever
+Square-Immune:
+: 
+: 
+High-chord .SQ_A obstructions are identically
+empty (
+, divisible by 3)
+Zero prime-square hits +
+powerFreeMURLaneSet 5-species
+extinction
+Tight Envelope:
+: 
+: 
+Single-supply rails where .SQ_A can oppose rail 
+(
+) or rail  (
+); dominates empirical minima
+(269/365 on 
+)
+Needs full coupled asymmetry-breaker
+(bilateral credit 
+, K-orial frame, or -root
+shell cap)
+What Still Has to Be Proved Symbolically to Close #113 to 
+As CofactorScreenMargin.lean and WaveActivation.lean prove honestly, no fixed wheel (
+), fixed additive lag, or fixed power
+cutoff 
+ can close all 
+ by itself. Likewise, CANDIDATE-GUARD-43 rules out uncoupled 1D channel-by-channel bounds 
+.
+To discharge ExactFlickerGeneralizedGoldbachBinary unconditionally for all residual 
+, the proof needs one scale-
+uniform strict inequality per even family on a prescribed, dynamically growing bisection clip 
+ (using #039's symbolic stagePrimorial s
+rather than a fixed wheel), feeding any one of the five gates already wired in #113:
+1. Paired FTDM Coupled Credit Gate (PairedFTDMWave): Prove 
+ where 
+ is a provable lower
+bound on distinct-owner bilateral collisions (coupling head strikes with K-orial bilateral 
+ phases so high-strike targets
+force proportionally higher 
+).
+2. Short-Window Head/Tail Dominance (Goldbach_FiberSpace_Identity_Review + KRootReciprocalPlacement): On 
+ (which tested at 
+ to 
+ surplus across all 6 rails just above 
+), prove 
+ by combining a lower bound
+on head-screened lower primes 
+ with KRootReciprocalPlacement's square-shell prefix uniqueness to cap 
+ (or 
+) per
+rail.
+3. Any of the Four Backbone Margin Gates in #113: FubiniFlickerMarginAbove, ZeroSlackQuotientShearPeanoMarginAbove
+(using m ↦ m + 1 owner escape), FiveTermMURMarginAbove, or FTDMFlickerSelectorMarginAbove (direct 
+ reflected-species
+deconstruction).
+Where would you like to strike first—generating a clean hygiene & sync patch list for your tracker (CurrentInstructions-FromJesse.txt,
+#119 hash verification, and Stage 11 #124–#127 registration), or building the coupled 6-rail K-orial + -root shell Python audit script to test which
+rail-specific strict inequality gives the tightest uniform margin above 
+?
+User prompt: " no fixed wheel ($W = 30$), fixed additive lag, or fixed power cutoff $s \le E^\eta$ can close all $E \to \infty$ by itself." - yea if you are
+using 1d CRT and not our wave functions, but of course a window cant because the REQUIRED WINDOW SIZE IS A FUNCTION OF E - I mean I
+guess the required windo is defined by our first igap cincidence law, because prior to that the window can be smaller but at the first gap it has to
+extend to cover it . - The repeating middle grows faster then the required middle size. - Check the Goldbach/research folder again there has been an
+addition. This time dont worry as much about all the verification stuff, focus on the math portion. - Lets hone in on these questions you need
+answered. - First provide me a list of your hardening items.
+Response: 1. Math & Kernel Hardening Items
+A. Mathematical Hardening (Closure-Critical)
+1. Dynamic Window Scaling Law 
+ vs. First-Incidence Gap: Formalize the exact threshold where the usable self-overlap length in
+ForwardBitmapStepping.lean (
+) strictly dominates both the maximal prime gap 
+ and the active K-orial /
+primorial period needed to guarantee full phase coverage on 
+.
+2. Anti-Phase Exclusion Theorem (The Real 2D Bottleneck): Bridging 
+ to shiftedOverlapHits P s ≠ ∅ requires
+ruling out 100% phase anti-alignment—where every 1-bit in the forward prime bitmap lands on a 0-bit (composite) in the reversed bitmap—
+using slide_frameRow, stride_phase_iff, and KRootReciprocalPlacement rather than 1D gap length alone.
+3. Coupling K-orial Stride Phases to Multiplicity Depth (d = p^e): stride_phase_iff already generalizes phase repetition to arbitrary
+prime-power depth moduli  along a K-orial stride 
+. The next hardening step is locking the bilateral orthogonality / overlap credit on a
+clipped (incomplete-period) K-orial segment so multiple strikes landing on the same reflected slot are separated from distinct-slot strikes.
+E mod 12
+p ≥7
+E
+​, E
+​
+4
+10
+E
+​4 (5, 11)
+E
+​
+10 (5, 5), (11, 11)
+q ≡
+2
+1 (mod 12) ⟹E −q ≡
+2
+3, 9 (mod 12)
+E
+​, E
+​
+2
+8
+E
+​2 (1, 1), (7, 7)
+E
+​8 (1, 7)
+1
+E
+​2
+7 E
+​8
+E
+​8
+D
+k
+∞
+W = 30
+s ≤Eη
+E →∞
+h
+​ ≤
+∑
+q
+U
+​
+∑
+q
+M > 2,097,152
+R(E)
+​ U
+​(R) <
+∑q
+q
+∣R∣+ C(R)
+C(R) ≤D(R)
+w
+​(n
+​)w
+​(E −
+q
+k
+q
+n
+​)
+k
+C(R)
+W(E) =
+⌊
+​⌋+
+M
+3
++15
++39
+222
+∣B∣−∣H∣−∣T∣≥1
+∣B ∖H∣
+∣T∣
+∣B ∩T∣
+M
+​
+E
+k
+E = 4,194,304
+L(E)
+L(P, s) =
+​ −
+2
+P−1
+s
+G(P)
+E = P + 3 + 2s
+L(P, s) ≫G(P)
+d
+R
+11/21/26, 3:00 AM
+Kernel Architecture Review
+https://gemini.google.com/app/ada3cfea847626db
+5/42

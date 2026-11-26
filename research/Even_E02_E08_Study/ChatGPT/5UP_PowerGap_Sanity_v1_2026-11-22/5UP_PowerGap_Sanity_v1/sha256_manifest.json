@@ -1,0 +1,46 @@
+{
+  "README.md": {
+    "bytes": 6673,
+    "sha256": "df95ed995235917f0887428a003c8a59dd76880b9b7797f25edeb163286d80f7"
+  },
+  "anchors_comparison.csv": {
+    "bytes": 7294,
+    "sha256": "f5c772654f2067d413d953ebf2a41837c5466f14f88feb5fe882fff1196d42a7"
+  },
+  "controls_factor_adjusted.csv": {
+    "bytes": 4660,
+    "sha256": "c69a17c61b5c356d63e7916ea77f6a14ddce77f845d56ed4ec435e4bcebb0979"
+  },
+  "factor_summary.json": {
+    "bytes": 15318,
+    "sha256": "f94e3d273411026eacfc50815a4012aeb066f5763b5b600a325627032825b19e"
+  },
+  "local_midpoint_extremis_gap_comparison.csv": {
+    "bytes": 5865,
+    "sha256": "348837fa6dbf5bab3f0937ce1ca95e02e55e697739ddca7ee16b2cb2b24b2ae1"
+  },
+  "local_zones.py": {
+    "bytes": 2034,
+    "sha256": "7b22462f5e37a11de2f61242e91eb650ce9b3508d2298b7f207d874b6242939e"
+  },
+  "manifest.json": {
+    "bytes": 3623,
+    "sha256": "f2777cdaa75bf9453538ba7c5ca864b030b2f0361644505a13dcf52dca159743"
+  },
+  "matched_controls.csv": {
+    "bytes": 172141,
+    "sha256": "5fe04596c8aa602934d65a1537eabbe9618477d87f3774b2085f73b8285add92"
+  },
+  "power_family_summary.csv": {
+    "bytes": 725,
+    "sha256": "86c99f8f66f9ee8ada85981e7f999170a4a01423dbd540daee6e1514070183cd"
+  },
+  "refine.py": {
+    "bytes": 3085,
+    "sha256": "a1cfa1ac9269f2bcc408457ef2d3e39276f26ba264259526c03ddc6518124b6d"
+  },
+  "run.log": {
+    "bytes": 3540,
+    "sha256": "b94390d205be66f4fa60e7ca148c58bb01fae541de4cd5ccd59c26999f39c710"
+  }
+}

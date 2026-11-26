@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "source": "ExactFlickerTheorem Stage11 #128 + original P(n+1) generator",
+  "range": [
+    33,
+    33
+  ],
+  "shells_tested": 5,
+  "stage_rows": 11270,
+  "wheels": [
+    {
+      "wheel": 30,
+      "shells": 1,
+      "initially_certified": 1,
+      "initially_inconclusive": 0,
+      "mean_initial_margin": 9.0,
+      "minimum_initial_margin": 9,
+      "first_positive_later": 0
+    },
+    {
+      "wheel": 210,
+      "shells": 1,
+      "initially_certified": 1,
+      "initially_inconclusive": 0,
+      "mean_initial_margin": 10.0,
+      "minimum_initial_margin": 10,
+      "first_positive_later": 0
+    }
+  ],
+  "mathematical_status": "finite sufficient cofactor-wheel upper bound; no universal G6 proof",
+  "no_candidate_r_primality_test_in_upper_bound": true
+}

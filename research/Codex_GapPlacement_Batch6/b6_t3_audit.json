@@ -1,0 +1,28 @@
+{
+  "audit_band_seconds": {
+    "10000": 0.014,
+    "100000": 0.066,
+    "1000000": 0.168,
+    "10000000": 1.751,
+    "100000000": 21.539,
+    "300000000": 27.567
+  },
+  "audit_seconds": 52.738,
+  "audited_scales": 6,
+  "audited_shells": 128,
+  "byte_identical": true,
+  "independent_pair_fixture_shells": 8,
+  "independent_sawtooth_periods": 1049,
+  "peak_rss_kib": 1050168,
+  "prospective_seconds": 59.845,
+  "prospective_sha256": "3cb3fa74a71cea137524610b5f9aca2fe0a96fd0652d520f07e29c8c6c47676e",
+  "rebuild_band_seconds": {
+    "10000": 0.076,
+    "100000": 0.071,
+    "1000000": 0.222,
+    "10000000": 2.651,
+    "100000000": 25.627,
+    "300000000": 30.256
+  },
+  "soundness_violations": 0
+}

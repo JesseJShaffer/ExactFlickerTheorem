@@ -1,0 +1,8 @@
+policy,streams,frames,targets,packet_donors,retained,full_actual,full_certified,packet_certified,packet_actual,energy_bound,energy_actual,safe_streams,max_packet,min_packet
+base,6,1,360,83,0,360,360,360,360,0,0,6,16,13
+bisect_left,108,18,540,721,686,540,539,539,540,2,0,107,15,2
+bisect_right,108,18,540,695,686,540,536,536,540,10,0,105,15,2
+parent,108,18,1080,686,0,1061,1039,1039,1049,88,66,83,14,2
+promote,108,18,1080,726,686,1080,1080,1080,1080,0,0,108,15,2
+replay,6,1,360,136,83,360,360,360,360,0,0,6,25,21
+replay_expand,6,1,360,129,83,360,360,360,360,0,0,6,24,20

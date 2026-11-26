@@ -1,0 +1,1630 @@
+{
+  "anchor": 3628800,
+  "early_owner_cutoff": 153,
+  "source_horizon": 1904,
+  "archived_branches": {
+    "942": {
+      "donors_before_absorption": 59121,
+      "targets": 157,
+      "first_target": 3629952,
+      "last_target": 3990312,
+      "bounds": {
+        "global_forest": {
+          "minimum": 2584,
+          "maximum": 9707,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tiled_forest": {
+          "minimum": 6005,
+          "maximum": 10912,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "cofactor_2310": {
+          "minimum": 8004,
+          "maximum": 14068,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 8849,
+          "maximum": 14270,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tile_portfolio_2310": {
+          "minimum": 9202,
+          "maximum": 14276,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "cofactor_30030": {
+          "minimum": 9855,
+          "maximum": 14515,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 10360,
+          "maximum": 14639,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tile_portfolio_30030": {
+          "minimum": 10362,
+          "maximum": 14648,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "cofactor_510510": {
+          "minimum": 11155,
+          "maximum": 15450,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 11458,
+          "maximum": 15564,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "tile_portfolio_510510": {
+          "minimum": 11460,
+          "maximum": 15566,
+          "first_binding_target": 3976452,
+          "binding_target_mod_12": 0
+        },
+        "actual_audit": {
+          "minimum": 18468,
+          "maximum": 22056,
+          "first_binding_target": 3881742,
+          "binding_target_mod_12": 6
+        }
+      },
+      "families": {
+        "E00": {
+          "global_forest": {
+            "minimum": 2584,
+            "maximum": 8980,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tiled_forest": {
+            "minimum": 6005,
+            "maximum": 10185,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "cofactor_2310": {
+            "minimum": 8004,
+            "maximum": 14068,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tiled_cofactor_2310": {
+            "minimum": 8849,
+            "maximum": 14270,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tile_portfolio_2310": {
+            "minimum": 9202,
+            "maximum": 14276,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "cofactor_30030": {
+            "minimum": 9855,
+            "maximum": 14068,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tiled_cofactor_30030": {
+            "minimum": 10360,
+            "maximum": 14270,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tile_portfolio_30030": {
+            "minimum": 10362,
+            "maximum": 14276,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "cofactor_510510": {
+            "minimum": 11155,
+            "maximum": 15450,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tiled_cofactor_510510": {
+            "minimum": 11458,
+            "maximum": 15564,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "tile_portfolio_510510": {
+            "minimum": 11460,
+            "maximum": 15566,
+            "first_binding_target": 3976452,
+            "binding_target_mod_12": 0
+          },
+          "actual_audit": {
+            "minimum": 18575,
+            "maximum": 22056,
+            "first_binding_target": 3879432,
+            "binding_target_mod_12": 0
+          }
+        },
+        "E06": {
+          "global_forest": {
+            "minimum": 2873,
+            "maximum": 9707,
+            "first_binding_target": 3886362,
+            "binding_target_mod_12": 6
+          },
+          "tiled_forest": {
+            "minimum": 6163,
+            "maximum": 10912,
+            "first_binding_target": 3964902,
+            "binding_target_mod_12": 6
+          },
+          "cofactor_2310": {
+            "minimum": 8288,
+            "maximum": 13222,
+            "first_binding_target": 3974142,
+            "binding_target_mod_12": 6
+          },
+          "tiled_cofactor_2310": {
+            "minimum": 9118,
+            "maximum": 13486,
+            "first_binding_target": 3974142,
+            "binding_target_mod_12": 6
+          },
+          "tile_portfolio_2310": {
+            "minimum": 9452,
+            "maximum": 13603,
+            "first_binding_target": 3974142,
+            "binding_target_mod_12": 6
+          },
+          "cofactor_30030": {
+            "minimum": 10138,
+            "maximum": 14515,
+            "first_binding_target": 3881742,
+            "binding_target_mod_12": 6
+          },
+          "tiled_cofactor_30030": {
+            "minimum": 10604,
+            "maximum": 14639,
+            "first_binding_target": 3964902,
+            "binding_target_mod_12": 6
+          },
+          "tile_portfolio_30030": {
+            "minimum": 10608,
+            "maximum": 14648,
+            "first_binding_target": 3974142,
+            "binding_target_mod_12": 6
+          },
+          "cofactor_510510": {
+            "minimum": 11365,
+            "maximum": 14548,
+            "first_binding_target": 3881742,
+            "binding_target_mod_12": 6
+          },
+          "tiled_cofactor_510510": {
+            "minimum": 11668,
+            "maximum": 14698,
+            "first_binding_target": 3974142,
+            "binding_target_mod_12": 6
+          },
+          "tile_portfolio_510510": {
+            "minimum": 11671,
+            "maximum": 14702,
+            "first_binding_target": 3974142,
+            "binding_target_mod_12": 6
+          },
+          "actual_audit": {
+            "minimum": 18468,
+            "maximum": 21569,
+            "first_binding_target": 3881742,
+            "binding_target_mod_12": 6
+          }
+        }
+      },
+      "moments_by_family": {
+        "E00": {
+          "cofactor_2310": {
+            "count": 79,
+            "sum": 739722,
+            "square_sum": 7028429552,
+            "floor": -671
+          },
+          "cofactor_30030": {
+            "count": 79,
+            "sum": 872133,
+            "square_sum": 9689843713,
+            "floor": 3229
+          },
+          "cofactor_510510": {
+            "count": 79,
+            "sum": 965872,
+            "square_sum": 11861782596,
+            "floor": 5006
+          }
+        },
+        "E06": {
+          "cofactor_2310": {
+            "count": 78,
+            "sum": 730255,
+            "square_sum": 6942639265,
+            "floor": -858
+          },
+          "cofactor_30030": {
+            "count": 78,
+            "sum": 861023,
+            "square_sum": 9569014187,
+            "floor": 3066
+          },
+          "cofactor_510510": {
+            "count": 78,
+            "sum": 952819,
+            "square_sum": 11685793421,
+            "floor": 5440
+          }
+        }
+      }
+    },
+    "734": {
+      "donors_before_absorption": 29534,
+      "targets": 157,
+      "first_target": 3629744,
+      "last_target": 3990104,
+      "bounds": {
+        "global_forest": {
+          "minimum": 1233,
+          "maximum": 5628,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "tiled_forest": {
+          "minimum": 2930,
+          "maximum": 6059,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "cofactor_2310": {
+          "minimum": 3984,
+          "maximum": 6837,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 4409,
+          "maximum": 6948,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "tile_portfolio_2310": {
+          "minimum": 4563,
+          "maximum": 7316,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "cofactor_30030": {
+          "minimum": 4887,
+          "maximum": 7736,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 5131,
+          "maximum": 7780,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "tile_portfolio_30030": {
+          "minimum": 5131,
+          "maximum": 7781,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "cofactor_510510": {
+          "minimum": 5560,
+          "maximum": 7736,
+          "first_binding_target": 3978554,
+          "binding_target_mod_12": 2
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 5706,
+          "maximum": 7780,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "tile_portfolio_510510": {
+          "minimum": 5706,
+          "maximum": 7781,
+          "first_binding_target": 3980864,
+          "binding_target_mod_12": 8
+        },
+        "actual_audit": {
+          "minimum": 9211,
+          "maximum": 10922,
+          "first_binding_target": 3853814,
+          "binding_target_mod_12": 2
+        }
+      },
+      "families": {
+        "E02": {
+          "global_forest": {
+            "minimum": 1379,
+            "maximum": 3640,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tiled_forest": {
+            "minimum": 3016,
+            "maximum": 4488,
+            "first_binding_target": 3904634,
+            "binding_target_mod_12": 2
+          },
+          "cofactor_2310": {
+            "minimum": 4091,
+            "maximum": 5906,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tiled_cofactor_2310": {
+            "minimum": 4549,
+            "maximum": 6059,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tile_portfolio_2310": {
+            "minimum": 4716,
+            "maximum": 6061,
+            "first_binding_target": 3867674,
+            "binding_target_mod_12": 2
+          },
+          "cofactor_30030": {
+            "minimum": 4960,
+            "maximum": 6455,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tiled_cofactor_30030": {
+            "minimum": 5241,
+            "maximum": 6548,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tile_portfolio_30030": {
+            "minimum": 5243,
+            "maximum": 6550,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "cofactor_510510": {
+            "minimum": 5560,
+            "maximum": 6931,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tiled_cofactor_510510": {
+            "minimum": 5733,
+            "maximum": 7031,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "tile_portfolio_510510": {
+            "minimum": 5735,
+            "maximum": 7033,
+            "first_binding_target": 3978554,
+            "binding_target_mod_12": 2
+          },
+          "actual_audit": {
+            "minimum": 9211,
+            "maximum": 10300,
+            "first_binding_target": 3853814,
+            "binding_target_mod_12": 2
+          }
+        },
+        "E08": {
+          "global_forest": {
+            "minimum": 1233,
+            "maximum": 5628,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tiled_forest": {
+            "minimum": 2930,
+            "maximum": 6059,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "cofactor_2310": {
+            "minimum": 3984,
+            "maximum": 6837,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tiled_cofactor_2310": {
+            "minimum": 4409,
+            "maximum": 6948,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tile_portfolio_2310": {
+            "minimum": 4563,
+            "maximum": 7316,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "cofactor_30030": {
+            "minimum": 4887,
+            "maximum": 7736,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tiled_cofactor_30030": {
+            "minimum": 5131,
+            "maximum": 7780,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tile_portfolio_30030": {
+            "minimum": 5131,
+            "maximum": 7781,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "cofactor_510510": {
+            "minimum": 5563,
+            "maximum": 7736,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tiled_cofactor_510510": {
+            "minimum": 5706,
+            "maximum": 7780,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "tile_portfolio_510510": {
+            "minimum": 5706,
+            "maximum": 7781,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          },
+          "actual_audit": {
+            "minimum": 9215,
+            "maximum": 10922,
+            "first_binding_target": 3980864,
+            "binding_target_mod_12": 8
+          }
+        }
+      },
+      "moments_by_family": {
+        "E02": {
+          "cofactor_2310": {
+            "count": 78,
+            "sum": 365743,
+            "square_sum": 1733848285,
+            "floor": 373
+          },
+          "cofactor_30030": {
+            "count": 78,
+            "sum": 430818,
+            "square_sum": 2391657466,
+            "floor": 2065
+          },
+          "cofactor_510510": {
+            "count": 78,
+            "sum": 477366,
+            "square_sum": 2930780376,
+            "floor": 3097
+          }
+        },
+        "E08": {
+          "cofactor_2310": {
+            "count": 79,
+            "sum": 371167,
+            "square_sum": 1775773719,
+            "floor": -915
+          },
+          "cofactor_30030": {
+            "count": 79,
+            "sum": 437288,
+            "square_sum": 2440450388,
+            "floor": 1099
+          },
+          "cofactor_510510": {
+            "count": 79,
+            "sum": 484616,
+            "square_sum": 2987168258,
+            "floor": 2371
+          }
+        }
+      }
+    },
+    "268": {
+      "donors_before_absorption": 29572,
+      "targets": 157,
+      "first_target": 3629278,
+      "last_target": 3989638,
+      "bounds": {
+        "global_forest": {
+          "minimum": 1183,
+          "maximum": 4771,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tiled_forest": {
+          "minimum": 2931,
+          "maximum": 5441,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "cofactor_2310": {
+          "minimum": 3848,
+          "maximum": 6868,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 4322,
+          "maximum": 6957,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tile_portfolio_2310": {
+          "minimum": 4503,
+          "maximum": 6960,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "cofactor_30030": {
+          "minimum": 4802,
+          "maximum": 7144,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 5094,
+          "maximum": 7216,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tile_portfolio_30030": {
+          "minimum": 5096,
+          "maximum": 7218,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "cofactor_510510": {
+          "minimum": 5437,
+          "maximum": 7551,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 5608,
+          "maximum": 7595,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "tile_portfolio_510510": {
+          "minimum": 5610,
+          "maximum": 7597,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        },
+        "actual_audit": {
+          "minimum": 9150,
+          "maximum": 10960,
+          "first_binding_target": 3936508,
+          "binding_target_mod_12": 4
+        }
+      },
+      "families": {
+        "E04": {
+          "global_forest": {
+            "minimum": 1183,
+            "maximum": 4361,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tiled_forest": {
+            "minimum": 2931,
+            "maximum": 5062,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "cofactor_2310": {
+            "minimum": 3848,
+            "maximum": 6267,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tiled_cofactor_2310": {
+            "minimum": 4322,
+            "maximum": 6414,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tile_portfolio_2310": {
+            "minimum": 4503,
+            "maximum": 6461,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "cofactor_30030": {
+            "minimum": 4802,
+            "maximum": 6895,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tiled_cofactor_30030": {
+            "minimum": 5094,
+            "maximum": 6987,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tile_portfolio_30030": {
+            "minimum": 5096,
+            "maximum": 6989,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "cofactor_510510": {
+            "minimum": 5437,
+            "maximum": 7551,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tiled_cofactor_510510": {
+            "minimum": 5608,
+            "maximum": 7595,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "tile_portfolio_510510": {
+            "minimum": 5610,
+            "maximum": 7597,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          },
+          "actual_audit": {
+            "minimum": 9150,
+            "maximum": 10639,
+            "first_binding_target": 3936508,
+            "binding_target_mod_12": 4
+          }
+        },
+        "E10": {
+          "global_forest": {
+            "minimum": 1476,
+            "maximum": 4771,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tiled_forest": {
+            "minimum": 3079,
+            "maximum": 5441,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "cofactor_2310": {
+            "minimum": 4044,
+            "maximum": 6868,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tiled_cofactor_2310": {
+            "minimum": 4439,
+            "maximum": 6957,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tile_portfolio_2310": {
+            "minimum": 4639,
+            "maximum": 6960,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "cofactor_30030": {
+            "minimum": 5012,
+            "maximum": 7144,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tiled_cofactor_30030": {
+            "minimum": 5235,
+            "maximum": 7216,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tile_portfolio_30030": {
+            "minimum": 5238,
+            "maximum": 7218,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "cofactor_510510": {
+            "minimum": 5632,
+            "maximum": 7508,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tiled_cofactor_510510": {
+            "minimum": 5761,
+            "maximum": 7559,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "tile_portfolio_510510": {
+            "minimum": 5763,
+            "maximum": 7560,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          },
+          "actual_audit": {
+            "minimum": 9231,
+            "maximum": 10960,
+            "first_binding_target": 3911098,
+            "binding_target_mod_12": 10
+          }
+        }
+      },
+      "moments_by_family": {
+        "E04": {
+          "cofactor_2310": {
+            "count": 78,
+            "sum": 365191,
+            "square_sum": 1732621177,
+            "floor": -64
+          },
+          "cofactor_30030": {
+            "count": 78,
+            "sum": 431001,
+            "square_sum": 2396216845,
+            "floor": 1723
+          },
+          "cofactor_510510": {
+            "count": 78,
+            "sum": 477418,
+            "square_sum": 2934886726,
+            "floor": 2576
+          }
+        },
+        "E10": {
+          "cofactor_2310": {
+            "count": 79,
+            "sum": 371328,
+            "square_sum": 1768963156,
+            "floor": -125
+          },
+          "cofactor_30030": {
+            "count": 79,
+            "sum": 438433,
+            "square_sum": 2447796793,
+            "floor": 1755
+          },
+          "cofactor_510510": {
+            "count": 79,
+            "sum": 485115,
+            "square_sum": 2989887543,
+            "floor": 2854
+          }
+        }
+      }
+    }
+  },
+  "strict_extremis": {
+    "factorial_stepOMC_anchor": 362880,
+    "reset_width": 120,
+    "extremis_width": 90720,
+    "lower_clip": [
+      241,
+      90599
+    ],
+    "upper_clip": [
+      3538200,
+      3628679
+    ],
+    "gear_packets": {
+      "scale": 420,
+      "indices": [
+        3,
+        7
+      ],
+      "offsets": [
+        0,
+        840,
+        4620,
+        70140
+      ],
+      "available_packets": 223,
+      "disjoint_packets": 181,
+      "packet_donors": 724,
+      "first_packet": [
+        283,
+        1123,
+        4903,
+        70423
+      ]
+    },
+    "donors_before_absorption": 8717,
+    "targets": 60,
+    "first_target": 3628802,
+    "last_target": 3628920,
+    "bounds": {
+      "global_forest": {
+        "minimum": 58,
+        "maximum": 712,
+        "first_binding_target": 3628904,
+        "binding_target_mod_12": 8
+      },
+      "tiled_forest": {
+        "minimum": 192,
+        "maximum": 812,
+        "first_binding_target": 3628918,
+        "binding_target_mod_12": 10
+      },
+      "cofactor_2310": {
+        "minimum": 271,
+        "maximum": 961,
+        "first_binding_target": 3628904,
+        "binding_target_mod_12": 8
+      },
+      "tiled_cofactor_2310": {
+        "minimum": 311,
+        "maximum": 990,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "tile_portfolio_2310": {
+        "minimum": 316,
+        "maximum": 1021,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "packet_portfolio_2310": {
+        "minimum": 333,
+        "maximum": 1090,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "cofactor_30030": {
+        "minimum": 365,
+        "maximum": 1158,
+        "first_binding_target": 3628918,
+        "binding_target_mod_12": 10
+      },
+      "tiled_cofactor_30030": {
+        "minimum": 384,
+        "maximum": 1196,
+        "first_binding_target": 3628918,
+        "binding_target_mod_12": 10
+      },
+      "tile_portfolio_30030": {
+        "minimum": 384,
+        "maximum": 1196,
+        "first_binding_target": 3628918,
+        "binding_target_mod_12": 10
+      },
+      "packet_portfolio_30030": {
+        "minimum": 400,
+        "maximum": 1239,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "cofactor_510510": {
+        "minimum": 419,
+        "maximum": 1308,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "tiled_cofactor_510510": {
+        "minimum": 432,
+        "maximum": 1331,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "tile_portfolio_510510": {
+        "minimum": 432,
+        "maximum": 1331,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "packet_portfolio_510510": {
+        "minimum": 441,
+        "maximum": 1365,
+        "first_binding_target": 3628916,
+        "binding_target_mod_12": 8
+      },
+      "actual_audit": {
+        "minimum": 743,
+        "maximum": 2120,
+        "first_binding_target": 3628808,
+        "binding_target_mod_12": 8
+      }
+    },
+    "families": {
+      "E00": {
+        "global_forest": {
+          "minimum": 150,
+          "maximum": 712,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "tiled_forest": {
+          "minimum": 396,
+          "maximum": 812,
+          "first_binding_target": 3628824,
+          "binding_target_mod_12": 0
+        },
+        "cofactor_2310": {
+          "minimum": 573,
+          "maximum": 961,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 644,
+          "maximum": 990,
+          "first_binding_target": 3628824,
+          "binding_target_mod_12": 0
+        },
+        "tile_portfolio_2310": {
+          "minimum": 662,
+          "maximum": 1021,
+          "first_binding_target": 3628824,
+          "binding_target_mod_12": 0
+        },
+        "packet_portfolio_2310": {
+          "minimum": 717,
+          "maximum": 1090,
+          "first_binding_target": 3628824,
+          "binding_target_mod_12": 0
+        },
+        "cofactor_30030": {
+          "minimum": 735,
+          "maximum": 1158,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 772,
+          "maximum": 1196,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "tile_portfolio_30030": {
+          "minimum": 772,
+          "maximum": 1196,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "packet_portfolio_30030": {
+          "minimum": 819,
+          "maximum": 1239,
+          "first_binding_target": 3628824,
+          "binding_target_mod_12": 0
+        },
+        "cofactor_510510": {
+          "minimum": 844,
+          "maximum": 1308,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 864,
+          "maximum": 1331,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "tile_portfolio_510510": {
+          "minimum": 864,
+          "maximum": 1331,
+          "first_binding_target": 3628896,
+          "binding_target_mod_12": 0
+        },
+        "packet_portfolio_510510": {
+          "minimum": 906,
+          "maximum": 1365,
+          "first_binding_target": 3628836,
+          "binding_target_mod_12": 0
+        },
+        "actual_audit": {
+          "minimum": 1500,
+          "maximum": 2120,
+          "first_binding_target": 3628824,
+          "binding_target_mod_12": 0
+        }
+      },
+      "E02": {
+        "global_forest": {
+          "minimum": 78,
+          "maximum": 346,
+          "first_binding_target": 3628814,
+          "binding_target_mod_12": 2
+        },
+        "tiled_forest": {
+          "minimum": 216,
+          "maximum": 420,
+          "first_binding_target": 3628826,
+          "binding_target_mod_12": 2
+        },
+        "cofactor_2310": {
+          "minimum": 316,
+          "maximum": 533,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 332,
+          "maximum": 550,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "tile_portfolio_2310": {
+          "minimum": 344,
+          "maximum": 572,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "packet_portfolio_2310": {
+          "minimum": 367,
+          "maximum": 605,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "cofactor_30030": {
+          "minimum": 403,
+          "maximum": 658,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 413,
+          "maximum": 663,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "tile_portfolio_30030": {
+          "minimum": 413,
+          "maximum": 663,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "packet_portfolio_30030": {
+          "minimum": 428,
+          "maximum": 689,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "cofactor_510510": {
+          "minimum": 450,
+          "maximum": 729,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 457,
+          "maximum": 729,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "tile_portfolio_510510": {
+          "minimum": 457,
+          "maximum": 729,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "packet_portfolio_510510": {
+          "minimum": 470,
+          "maximum": 742,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        },
+        "actual_audit": {
+          "minimum": 758,
+          "maximum": 1086,
+          "first_binding_target": 3628862,
+          "binding_target_mod_12": 2
+        }
+      },
+      "E04": {
+        "global_forest": {
+          "minimum": 62,
+          "maximum": 276,
+          "first_binding_target": 3628912,
+          "binding_target_mod_12": 4
+        },
+        "tiled_forest": {
+          "minimum": 204,
+          "maximum": 360,
+          "first_binding_target": 3628852,
+          "binding_target_mod_12": 4
+        },
+        "cofactor_2310": {
+          "minimum": 295,
+          "maximum": 510,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 326,
+          "maximum": 533,
+          "first_binding_target": 3628816,
+          "binding_target_mod_12": 4
+        },
+        "tile_portfolio_2310": {
+          "minimum": 339,
+          "maximum": 544,
+          "first_binding_target": 3628816,
+          "binding_target_mod_12": 4
+        },
+        "packet_portfolio_2310": {
+          "minimum": 366,
+          "maximum": 578,
+          "first_binding_target": 3628816,
+          "binding_target_mod_12": 4
+        },
+        "cofactor_30030": {
+          "minimum": 376,
+          "maximum": 629,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 398,
+          "maximum": 643,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "tile_portfolio_30030": {
+          "minimum": 398,
+          "maximum": 643,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "packet_portfolio_30030": {
+          "minimum": 420,
+          "maximum": 670,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "cofactor_510510": {
+          "minimum": 437,
+          "maximum": 716,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 451,
+          "maximum": 727,
+          "first_binding_target": 3628816,
+          "binding_target_mod_12": 4
+        },
+        "tile_portfolio_510510": {
+          "minimum": 451,
+          "maximum": 727,
+          "first_binding_target": 3628816,
+          "binding_target_mod_12": 4
+        },
+        "packet_portfolio_510510": {
+          "minimum": 469,
+          "maximum": 754,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        },
+        "actual_audit": {
+          "minimum": 753,
+          "maximum": 1181,
+          "first_binding_target": 3628804,
+          "binding_target_mod_12": 4
+        }
+      },
+      "E06": {
+        "global_forest": {
+          "minimum": 126,
+          "maximum": 617,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "tiled_forest": {
+          "minimum": 379,
+          "maximum": 718,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "cofactor_2310": {
+          "minimum": 577,
+          "maximum": 904,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 627,
+          "maximum": 952,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "tile_portfolio_2310": {
+          "minimum": 645,
+          "maximum": 978,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "packet_portfolio_2310": {
+          "minimum": 699,
+          "maximum": 1029,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "cofactor_30030": {
+          "minimum": 739,
+          "maximum": 1132,
+          "first_binding_target": 3628902,
+          "binding_target_mod_12": 6
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 767,
+          "maximum": 1156,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "tile_portfolio_30030": {
+          "minimum": 767,
+          "maximum": 1156,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "packet_portfolio_30030": {
+          "minimum": 803,
+          "maximum": 1198,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "cofactor_510510": {
+          "minimum": 844,
+          "maximum": 1281,
+          "first_binding_target": 3628806,
+          "binding_target_mod_12": 6
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 862,
+          "maximum": 1297,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "tile_portfolio_510510": {
+          "minimum": 862,
+          "maximum": 1297,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "packet_portfolio_510510": {
+          "minimum": 892,
+          "maximum": 1337,
+          "first_binding_target": 3628866,
+          "binding_target_mod_12": 6
+        },
+        "actual_audit": {
+          "minimum": 1506,
+          "maximum": 2101,
+          "first_binding_target": 3628806,
+          "binding_target_mod_12": 6
+        }
+      },
+      "E08": {
+        "global_forest": {
+          "minimum": 58,
+          "maximum": 367,
+          "first_binding_target": 3628904,
+          "binding_target_mod_12": 8
+        },
+        "tiled_forest": {
+          "minimum": 197,
+          "maximum": 434,
+          "first_binding_target": 3628892,
+          "binding_target_mod_12": 8
+        },
+        "cofactor_2310": {
+          "minimum": 271,
+          "maximum": 671,
+          "first_binding_target": 3628904,
+          "binding_target_mod_12": 8
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 311,
+          "maximum": 688,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "tile_portfolio_2310": {
+          "minimum": 316,
+          "maximum": 688,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "packet_portfolio_2310": {
+          "minimum": 333,
+          "maximum": 715,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "cofactor_30030": {
+          "minimum": 367,
+          "maximum": 671,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 387,
+          "maximum": 688,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "tile_portfolio_30030": {
+          "minimum": 387,
+          "maximum": 688,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "packet_portfolio_30030": {
+          "minimum": 400,
+          "maximum": 715,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "cofactor_510510": {
+          "minimum": 419,
+          "maximum": 671,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 432,
+          "maximum": 688,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "tile_portfolio_510510": {
+          "minimum": 432,
+          "maximum": 688,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "packet_portfolio_510510": {
+          "minimum": 441,
+          "maximum": 715,
+          "first_binding_target": 3628916,
+          "binding_target_mod_12": 8
+        },
+        "actual_audit": {
+          "minimum": 743,
+          "maximum": 1179,
+          "first_binding_target": 3628808,
+          "binding_target_mod_12": 8
+        }
+      },
+      "E10": {
+        "global_forest": {
+          "minimum": 66,
+          "maximum": 330,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tiled_forest": {
+          "minimum": 192,
+          "maximum": 394,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "cofactor_2310": {
+          "minimum": 292,
+          "maximum": 550,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tiled_cofactor_2310": {
+          "minimum": 328,
+          "maximum": 561,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tile_portfolio_2310": {
+          "minimum": 334,
+          "maximum": 574,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "packet_portfolio_2310": {
+          "minimum": 364,
+          "maximum": 599,
+          "first_binding_target": 3628882,
+          "binding_target_mod_12": 10
+        },
+        "cofactor_30030": {
+          "minimum": 365,
+          "maximum": 660,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tiled_cofactor_30030": {
+          "minimum": 384,
+          "maximum": 664,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tile_portfolio_30030": {
+          "minimum": 384,
+          "maximum": 664,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "packet_portfolio_30030": {
+          "minimum": 407,
+          "maximum": 682,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "cofactor_510510": {
+          "minimum": 424,
+          "maximum": 737,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tiled_cofactor_510510": {
+          "minimum": 436,
+          "maximum": 738,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "tile_portfolio_510510": {
+          "minimum": 436,
+          "maximum": 738,
+          "first_binding_target": 3628918,
+          "binding_target_mod_12": 10
+        },
+        "packet_portfolio_510510": {
+          "minimum": 451,
+          "maximum": 756,
+          "first_binding_target": 3628882,
+          "binding_target_mod_12": 10
+        },
+        "actual_audit": {
+          "minimum": 748,
+          "maximum": 1251,
+          "first_binding_target": 3628882,
+          "binding_target_mod_12": 10
+        }
+      }
+    },
+    "moments_by_family": {
+      "E00": {
+        "cofactor_2310": {
+          "count": 10,
+          "sum": 7517,
+          "square_sum": 5872121,
+          "floor": 306
+        },
+        "cofactor_30030": {
+          "count": 10,
+          "sum": 9140,
+          "square_sum": 8589878,
+          "floor": 454
+        },
+        "cofactor_510510": {
+          "count": 10,
+          "sum": 10372,
+          "square_sum": 11030098,
+          "floor": 543
+        }
+      },
+      "E02": {
+        "cofactor_2310": {
+          "count": 10,
+          "sum": 3871,
+          "square_sum": 1555077,
+          "floor": 162
+        },
+        "cofactor_30030": {
+          "count": 10,
+          "sum": 4719,
+          "square_sum": 2285579,
+          "floor": 243
+        },
+        "cofactor_510510": {
+          "count": 10,
+          "sum": 5318,
+          "square_sum": 2896546,
+          "floor": 284
+        }
+      },
+      "E04": {
+        "cofactor_2310": {
+          "count": 10,
+          "sum": 3844,
+          "square_sum": 1538200,
+          "floor": 151
+        },
+        "cofactor_30030": {
+          "count": 10,
+          "sum": 4729,
+          "square_sum": 2304949,
+          "floor": 225
+        },
+        "cofactor_510510": {
+          "count": 10,
+          "sum": 5302,
+          "square_sum": 2891476,
+          "floor": 262
+        }
+      },
+      "E06": {
+        "cofactor_2310": {
+          "count": 10,
+          "sum": 6962,
+          "square_sum": 5004840,
+          "floor": 320
+        },
+        "cofactor_30030": {
+          "count": 10,
+          "sum": 8761,
+          "square_sum": 7876693,
+          "floor": 451
+        },
+        "cofactor_510510": {
+          "count": 10,
+          "sum": 9822,
+          "square_sum": 9859710,
+          "floor": 545
+        }
+      },
+      "E08": {
+        "cofactor_2310": {
+          "count": 10,
+          "sum": 3586,
+          "square_sum": 1424012,
+          "floor": 7
+        },
+        "cofactor_30030": {
+          "count": 10,
+          "sum": 4410,
+          "square_sum": 2043114,
+          "floor": 144
+        },
+        "cofactor_510510": {
+          "count": 10,
+          "sum": 4915,
+          "square_sum": 2493679,
+          "floor": 227
+        }
+      },
+      "E10": {
+        "cofactor_2310": {
+          "count": 10,
+          "sum": 3798,
+          "square_sum": 1515326,
+          "floor": 124
+        },
+        "cofactor_30030": {
+          "count": 10,
+          "sum": 4564,
+          "square_sum": 2184180,
+          "floor": 155
+        },
+        "cofactor_510510": {
+          "count": 10,
+          "sum": 5169,
+          "square_sum": 2794837,
+          "floor": 185
+        }
+      }
+    }
+  }
+}

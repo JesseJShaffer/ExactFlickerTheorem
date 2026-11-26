@@ -1,0 +1,299 @@
+Goldbach G2.20–G2.21 and Stage 11 forward shell prediction
+22 November 2026
+Baseline b6fca0a, branch ClosingStep08, Lean v4.36.0
+
+All five opt-in modules were elaborated with -DwarningAsError=true under the pinned toolchain. Each object was independently replayed with leanchecker -v. The build used isolated objects and the existing pinned project dependency cache. Scope was the five modules below. The analytic DHL[50,2] theorem is an input to the signed deduction. The three native shell and parity modules require no analytic tuple hypothesis.
+
+Kernel replay
+replaying Goldbach.Research.MirroredMUR.AdmissibleWaveOffsets
+replaying Goldbach.Research.MirroredMUR.SignedDifferenceOffsets
+replaying Goldbach.Research.MirroredMUR.RailCofactorPrefix
+replaying Goldbach.Research.MirroredMUR.ShellParityContinuation
+replaying Goldbach.Research.MirroredMUR.ShellClockPrediction
+
+Public theorem counts and source SHA-256
+5  f495d44adc96c0df414ff786f3748f05bb19d7abf227553d8fb81153e1ad01b6  Goldbach/Research/MirroredMUR/AdmissibleWaveOffsets.lean
+10  425888e3144ef33b00acc79c039c310e39307e597c84e447912c8db632336701  Goldbach/Research/MirroredMUR/SignedDifferenceOffsets.lean
+8  3c966448ae783b725042e7e5f4f02ccf021b3d16b3deebafd251c24765b867bc  Goldbach/Research/MirroredMUR/RailCofactorPrefix.lean
+15  19342dd9e46375d3288928311f57d54f56fbab4f5c9f2b6abdbad0f8203f6ad0  Goldbach/Research/MirroredMUR/ShellParityContinuation.lean
+22  95454144880c058cf4d86b19d5035addb830bcd834f1d58144cee05d4a6486a9  Goldbach/Research/MirroredMUR/ShellClockPrediction.lean
+3daa74827dc615dbec481c11e1cfb5ea013bbd67f542c2d5afd765c6ef64d6dd  Tracking/Build_Audits/audit_goldbach_difference_offsets.py
+4fc21d758e1232334ade7b119810ccd2e2498b1d7bce1bc6946909f37f0ad493  Tracking/Build_Audits/audit_legendre_rail_prediction.py
+2cb739e029141e0c7992691a0f71952bbf10d3ef7ce59fc65773969b03b3f1e4  research/5UP_Stage11_FTDM_RailTensor_v0_3a_Package.zip
+
+All 60 theorem axiom queries returned only the standard Lean foundations propext, Classical.choice and Quot.sound across the dependency sets. The full queries appear below.
+
+Reproduction in an initialized Lake checkout
+lake build +Goldbach.Research.MirroredMUR.SignedDifferenceOffsets +Goldbach.Research.MirroredMUR.ShellClockPrediction
+lake env leanchecker -v Goldbach.Research.MirroredMUR.AdmissibleWaveOffsets
+lake env leanchecker -v Goldbach.Research.MirroredMUR.SignedDifferenceOffsets
+lake env leanchecker -v Goldbach.Research.MirroredMUR.RailCofactorPrefix
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ShellParityContinuation
+lake env leanchecker -v Goldbach.Research.MirroredMUR.ShellClockPrediction
+python3 -B Tracking/Build_Audits/audit_legendre_rail_prediction.py --scan-frontier
+python3 -B Tracking/Build_Audits/audit_goldbach_difference_offsets.py
+
+Source v0.3a reproduction (from the package directory, using a fresh output directory for each run)
+python3 -B -m unittest discover -p test_5UP_Stage11_FTDM_RailTensor_v0_3a.py
+python3 -B 5UP_Stage11_FTDM_RailTensor_Capacity_v0_3a.py --audit --out-dir /tmp/stage11-rail-tensor-replay
+python3 -B 5UP_Stage11_FTDM_RailHalfShell_Sweep_v0_3a.py --wheel 210 --frontier-csv w210_frontier_all_shells.csv --max-depth 1 --out-dir /tmp/stage11-rail-frontier-replay
+
+Incoming suite: 16 tests, OK. The frontier replay reused 4,485 positive rows from the 5,000-row prior ledger and recomputed its 515 unresolved shells. The 561-shell extension computed every shell directly.
+byte match  5146234b9434ff7a30fcd27be9e03087f56026d96cb0a0db6e012a12e5dfb235  ftdm_rail_cell_capacity.csv
+byte match  f45f90f2b3026f2fd2ddf31247a39d0c6679e7853951e93731016f24f5151691  ftdm_rail_first_positive.csv
+byte match  2502446fb974058daf08dc78032cdad521336bfc16a94c0b334594be290649a3  ftdm_rail_owner_release.csv
+byte match  6cc636eb4eb55bf111a67772143ff22ca0b3bd18a442dc1834fb0e739843c34f  ftdm_rail_source_cofactor_tensor.csv
+same data, additional exact_periodic_floor_cap=true receipt field  c0357b8330dedca34a30c381f8b3062a291eb26196100f78823a0d8781cb5eed  ftdm_rail_summary.json
+byte match  9c7153df3352b34f1810919f54a2af9d6a6abf3195c7b6f4f96af1484e7cc6c8  ftdm_rail_rescue_certificates.csv
+byte match  afb546199512a45f5bcc9c41f698b72665ef16fd0f213a7170eca276c24735bf  ftdm_rail_rescue_summary.json
+byte match  a680ded163bd2ebd16dead652207dc6f30d38f47eb55ef075312213aa0ed3601  ftdm_unresolved_rail_halves.csv
+
+Raw shell and paired forecast output
+clip=[2,255] wave=30 z=6 head_clear=70 prime=54 semiprime=16 squares=[49, 121, 169]
+ E=256 rail=4 bank=14 pairs=8 both_semiprime=0 same_owner=0
+ E=258 rail=6 bank=26 pairs=14 both_semiprime=1 same_owner=0
+ E=260 rail=8 bank=17 pairs=9 both_semiprime=1 same_owner=0
+ E=262 rail=10 bank=13 pairs=8 both_semiprime=1 same_owner=0
+ E=264 rail=0 bank=25 pairs=15 both_semiprime=2 same_owner=1
+ E=266 rail=2 bank=13 pairs=7 both_semiprime=2 same_owner=2
+clip=[10151,10459] wave=210 z=21 head_clear=54 prime=35 semiprime=19 squares=[10201]
+ E=20610 rail=6 bank=14 pairs=8 both_semiprime=2 same_owner=0
+ E=20612 rail=8 bank=5 pairs=2 both_semiprime=2 same_owner=0
+ E=20614 rail=10 bank=7 pairs=4 both_semiprime=0 same_owner=0
+ E=20616 rail=0 bank=13 pairs=6 both_semiprime=1 same_owner=0
+ E=20618 rail=2 bank=7 pairs=1 both_semiprime=2 same_owner=0
+ E=20620 rail=4 bank=8 pairs=3 both_semiprime=0 same_owner=0
+clip=[111534722,111555843] wave=210 z=481 head_clear=1887 prime=1101 semiprime=786 squares=[]
+ E=223090564 rail=4 bank=118 pairs=41 both_semiprime=25 same_owner=0
+ E=223090566 rail=6 bank=217 pairs=80 both_semiprime=39 same_owner=0
+ E=223090568 rail=8 bank=102 pairs=27 both_semiprime=22 same_owner=0
+ E=223090570 rail=10 bank=154 pairs=40 both_semiprime=28 same_owner=0
+ E=223090572 rail=0 bank=220 pairs=67 both_semiprime=31 same_owner=0
+ E=223090574 rail=2 bank=126 pairs=50 both_semiprime=14 same_owner=0
+ half=0 210*11 old=[-12, -10, -6, -12] removed=[21, 26, 22, 21] new=[9, 16, 16, 9]
+ half=0 2310*13 old=[9, 16, 16, 9] removed=[14, 14, 21, 20] new=[23, 30, 37, 29]
+ half=1 210*11 old=[0, -9, -7, -28] removed=[21, 22, 18, 24] new=[21, 13, 11, -4]
+ half=1 2310*13 old=[21, 13, 11, -4] removed=[15, 16, 19, 18] new=[36, 29, 30, 14]
+promotion owner/rail/cell comparisons=19152 owners=1197
+clip=[111555845,111576968] wave=210 z=481 head_clear=1932 prime=1117 semiprime=815 squares=[]
+ E=223132812 rail=0 bank=273 pairs=90 both_semiprime=49 same_owner=1
+ E=223132814 rail=2 bank=138 pairs=53 both_semiprime=22 same_owner=0
+ E=223132816 rail=4 bank=113 pairs=35 both_semiprime=21 same_owner=0
+ E=223132818 rail=6 bank=238 pairs=82 both_semiprime=37 same_owner=0
+ E=223132820 rail=8 bank=180 pairs=53 both_semiprime=28 same_owner=0
+ E=223132822 rail=10 bank=133 pairs=47 both_semiprime=28 same_owner=0
+forward shell power-phase checks=4560
+S=33 earlier_table_to=105 predicted_losses=5 near_sources=2 near_losses=1 multiple_hit_sources=1
+S=101 earlier_table_to=472 predicted_losses=13 near_sources=3 near_losses=2 multiple_hit_sources=2
+S=103 earlier_table_to=470 predicted_losses=11 near_sources=3 near_losses=1 multiple_hit_sources=2
+S=177 earlier_table_to=990 predicted_losses=21 near_sources=3 near_losses=1 multiple_hit_sources=3
+S=316 earlier_table_to=2138 predicted_losses=37 near_sources=4 near_losses=0 multiple_hit_sources=6
+S=9489 earlier_table_to=200579 predicted_losses=715 near_sources=17 near_losses=1 multiple_hit_sources=144
+S=10561 earlier_table_to=231443 predicted_losses=786 near_sources=15 near_losses=2 multiple_hit_sources=157
+ closest multiple-hit source q=8363 (rise,cofactor,address)=[(289, 13337, 111537331), (290, 13339, 111554057)]
+S=10562 earlier_table_to=231487 predicted_losses=815 near_sources=15 near_losses=7 multiple_hit_sources=165
+S=19610 earlier_table_to=528284 predicted_losses=1376 near_sources=28 near_losses=7 multiple_hit_sources=262
+ S=10561 source_cutoff=10417 omitted_primes=15 exact_primes=1101
+ S=10562 source_cutoff=10418 omitted_primes=15 exact_primes=1117
+shortened cutoff shells=1002 addresses=1101438 exact_primes=83836 first failure at cutoff minus one (S,cutoff,n)=(5, 3, 33)
+ square_window S=3 H=1 source_cutoff=1 exact_primes=2
+ square_window S=3 H=4 source_cutoff=1 exact_primes=2
+ square_window S=3 H=60 source_cutoff=0 exact_primes=2
+ square_window S=101 H=1 source_cutoff=88 exact_primes=22
+ square_window S=101 H=4 source_cutoff=77 exact_primes=22
+ square_window S=101 H=30 source_cutoff=48 exact_primes=22
+ square_window S=10561 H=1 source_cutoff=10417 exact_primes=1101
+ square_window S=10561 H=4 source_cutoff=10275 exact_primes=1101
+ square_window S=10561 H=30 source_cutoff=9795 exact_primes=1101
+ square_window S=10561 H=210 source_cutoff=8655 exact_primes=1101
+first eight-cell failure beyond 10000 S=10561 raw=-84 halves={'half_0': {1: -12, 5: -10, 7: -6, 11: -12}, 'half_1': {1: 0, 5: -9, 7: -7, 11: -28}}
+
+Finite difference-offset replay output
+wave=2 start=152 maximum_offsets=151
+wave=6 start=102 maximum_offsets=101
+wave=12 start=102 maximum_offsets=101
+wave=30 start=82 maximum_offsets=81
+wave=210 start=71 maximum_offsets=70
+wave=420 start=71 maximum_offsets=70
+wave=614889782588491410 start=50 maximum_offsets=49
+S=177 width=210 interval=[31500,31683] primes=18 even_targets=92 realized_differences=68 finite_offsets=[0, 38, 142, 180]
+S=177 width=420 interval=[31500,31683] primes=18 even_targets=92 realized_differences=68 finite_offsets=[0, 38, 142, 180]
+S=177 width=2310 interval=[31330,31683] primes=30 even_targets=177 realized_differences=144 finite_offsets=[0, 38, 238]
+S=9489 width=210 interval=[90050520,90050729] primes=12 even_targets=105 realized_differences=44 finite_offsets=[0, 8, 16, 162, 170, 178]
+S=9489 width=420 interval=[90050520,90050939] primes=21 even_targets=210 realized_differences=114 finite_offsets=[0, 8, 22, 196, 352, 360, 374]
+S=9489 width=2310 interval=[90048420,90050729] primes=132 even_targets=1155 realized_differences=1080 finite_offsets=[0, 1328]
+S=1000000 width=210 interval=[1000000999830,1000001000039] primes=11 even_targets=105 realized_differences=44 finite_offsets=[0, 2, 26, 28, 144, 178]
+S=1000000 width=420 interval=[1000000999620,1000001000039] primes=22 even_targets=210 realized_differences=132 finite_offsets=[0, 10, 74, 84, 398, 408]
+S=1000000 width=2310 interval=[1000000998150,1000001000459] primes=101 even_targets=1155 realized_differences=978 finite_offsets=[0, 1094, 2188]
+
+Public theorem dependency readout
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.recurring_difference_in_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.sieve_offsets_on_wave' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.recurring_difference_on_wave' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.tuplePrimes50_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.wave_supply_50' depends on axioms: [propext]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.recurring_zero_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.finite_backward_difference_offsets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.difference_offsets_on_each_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.difference_offsets_on_multiples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.signed_even_151_offsets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.signed_420_seventy_offsets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.received_signed_difference_of_offset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.bounded_distinct_signed_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.recurring_copy_window_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.recurring_copy_prefix_from_tuples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.rail_cofactor_complete_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.cofactor_rail_of_product' depends on axioms: [propext]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.clipped_rail_cofactor_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.rail_prefix_promote' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.clipped_rail_promotion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.next_source_dvd_at_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.next_prime_rail_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.reciprocal_wheel_exact_on_bank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.factor_count_from_transmitted_depths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.onsetPulse_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.parityAfter_insert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.parityAfter_next_copy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.head_clear_iff_no_scheduled_hit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.scheduled_sources_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.scheduled_head_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.prime_clears_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.subcubic_composite_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.forecast_factor_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.forecast_received_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.paired_forecast_insert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.paired_forecast_counts_winners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.complete_pair_forecast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.complete_interval_forecast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_clock_advance' depends on axioms: [propext]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.future_shell_depth_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.head_clear_product_iff_cofactor_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_rise_range' depends on axioms: [propext, Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_rise_iff_physical_clip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_factor_pair_geometry' depends on axioms: [propext]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.odd_shell_multiple_iff_rises' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_owner_from_earlier_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_owner_iff_earlier_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.only_first_shell_rise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.odd_near_multiple_iff_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.near_owner_square_prediction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.nonsquare_deficit_clears_near_owners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.prime_shell_deficit_nonsquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.prime_iff_short_shell_forecast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.prime_iff_square_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.paired_short_shell_forecast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.short_shell_forecast_eq_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.short_forecasts_match_iff_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.legendre_iff_short_forecast_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_forecast_positive_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.Goldbach.Research.MirroredMUR.shell_slack_from_forecast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

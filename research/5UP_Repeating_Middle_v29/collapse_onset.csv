@@ -1,0 +1,5 @@
+A,physical_addresses,proper_external_factor_incidences,external_LPF_incidences,external_power_incidences,unit12_factor_incidences,factorial_coset_factor_incidences,nonempty_factor_edges
+24,310,84,0,0,14,14,32
+120,1558,332,0,0,55,21,32
+720,9358,1572,0,0,265,107,32
+5040,65518,8782,0,0,1473,106,32

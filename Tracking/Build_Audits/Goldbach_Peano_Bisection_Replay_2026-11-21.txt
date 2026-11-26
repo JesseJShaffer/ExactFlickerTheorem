@@ -1,0 +1,71 @@
+Goldbach Peano, Cayley and primorial bisection | 21 November 2026
+Lean 4.36.0 | six research modules | warnings treated as errors
+165 project sources in the import closure. 149 match revision dfe3366 byte for byte.
+10 previously replayed sources match the SHA-256 values in Goldbach_Continuance_Kernel_Replay_2026-11-21.txt.
+The existing SecantCubeFloorPtolemyDecoder was also compiled from current source.
+Every module below passed standalone leanchecker -v on its generated olean.
+Every one of the 39 public theorem declarations was inspected with #print axioms.
+No project-specific axioms or native_decide in these results.
+
+Module | public theorems | source SHA-256
+Goldbach.Research.PairedContinuation.CayleyPeanoPromotion | 12 | 97f5c3be51c9e0065d62a1033d77e23f1039e9a8a344910b108f776d0f7c00a7
+Goldbach.Research.PairedContinuation.PeanoOwnerWindow | 6 | 23956bd236208ccb88d481b2e8c040fc2ae90013fb5472098e2dba0ce0838154
+Goldbach.Research.PairedContinuation.CofactorWindow | 3 | 014dd412e7ebd7bbe629320bf7d14850b95d0b2bf3e589ab35ced9f85b174b01
+Goldbach.Research.PairedContinuation.PrimorialBisection | 5 | 906f849d4bb9e8c7c78374473256db4af43b65c49c3acd1bb40453884dacc073
+Goldbach.Research.PairedContinuation.PeanoOwnerBand | 4 | db7add55bd4ce9d27a1ea33baf1585953cb31d8799786ac2ac6477deeb1392ec
+Goldbach.Research.PairedContinuation.PeanoCofactorBand | 9 | aa5bed20050971892ad8f054c084e69994afc7eb4afb49d6eb3cf8296c2d53ca
+
+Foundations per declaration
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.mem_strikePhases | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.mem_clipped_clock_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.secant_strike_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.cayley_copy_transport | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.common_strike_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.source_escape_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.source_escape_of_occupancy | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.source_loss_count | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.earlierOwnersClear_iff | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.prime_at_square_stop | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.final_copy_row | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.final_copy_of_occupancy | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.peano_source_return | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.predecessor_protects_source | propext
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.peano_source_spacing | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.window_source_of_composite | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.window_owner_budget | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.prescribed_target_owner_budget | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.composite_mem_upperProducts | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.local_product_cap | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.frame_product_budget | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.productEnvelope_mono | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.gridCut_inside | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.bisectProductCap_sound | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.bisectProductCap_complete | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.bisected_frame_budget | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.parentSegment_bit | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.eleven_parent_groups | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.peano_owner_band | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.goldbach_through_14294278 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.five_products_per_target | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.band_product_and_square_counts | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.five_occupied_product_rows | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.cap_four_fails | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.six_winners_per_target | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.binary_from_activation_above_7147139 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.three_small_primes_through_14294285 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ternary_through_110294289 | propext, Classical.choice, Quot.sound
+ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ternary_from_remaining_threeven | propext, Classical.choice, Quot.sound
+
+Independent integer replay
+audit_goldbach_peano_owner_band.py SHA-256 0a1459b8d579410f44190c5f40ff591eac269957542acc076c653a722d170efb
+Archive: 10 K2 transitions, 13 fields each, rough deltas [0, 0, 0, 0, -4, -8, -6, -2, -22, -1]
+Raw and proper Cayley masks: 124750 physical rows, 164 winning seed restorations
+Bisection: 42 leaves, depth 12, widths 210 to 30030, splits {30030: 16, 2310: 22, 210: 3}
+Group width 673: 421 misses alone, 421 cumulative
+Group width 313: 628 misses alone, 11 cumulative
+Group width 149: 740 misses alone, 0 cumulative
+parents minimum 49 at E=13802632
+prime pairs minimum 49 at E=13802632
+proper losses maximum 5 at E=14286828
+Upper sources [3701, 3709, 3719, 3727, 3733, 3739, 3761, 3767, 3769, 3779]
+94 prime products including 8 squares, local histogram {0: 59649, 1: 98123, 2: 57175, 3: 32796, 4: 6908, 5: 604}

@@ -1,0 +1,60 @@
+{
+  "gate": "G0",
+  "spec_version": "v1.2",
+  "passed": true,
+  "workers_used": 6,
+  "elapsed_sec": 0.763,
+  "suites": [
+    {
+      "suite": "signed_qr_and_dual_clocks",
+      "passed": true,
+      "primes_checked": 11,
+      "total_checks": 1100011
+    },
+    {
+      "suite": "wave_sum_sq_onset",
+      "passed": true,
+      "prime_pairs_verified": 10000,
+      "max_prime": 104743
+    },
+    {
+      "suite": "gauss_burau_four_cycle",
+      "passed": true,
+      "odd_primes_verified": 1228,
+      "max_odd_prime": 9973
+    },
+    {
+      "suite": "clock_to_theta_absorber",
+      "passed": true,
+      "max_reciprocal_rel_err": 1.9975574933147612e-16,
+      "max_even_series_err": 6.106226635438361e-16
+    },
+    {
+      "suite": "omc_bang0_and_circle_switch",
+      "passed": true,
+      "omc_defect_checks": 1200000,
+      "polarization_m_max": 10000,
+      "factor_pairs_verified": 2500
+    },
+    {
+      "suite": "signed_pven_crosswalk",
+      "passed": true,
+      "signed_pven_pairs_verified": 400008,
+      "mod30_base_pven_slots": {
+        "twoVenSlot": 15,
+        "threeVenSlot": 5,
+        "fiveVenSlot": 2,
+        "openWheelSlot": 8
+      },
+      "seven_ven_owned_per_30": 8,
+      "bp_conservation_X10000": {
+        "carrier_card": 20001,
+        "bang0": 1,
+        "units": 2,
+        "signed_primes": 2458,
+        "bp1_owned": 16562,
+        "bp2_true_tail": 978
+      }
+    }
+  ]
+}

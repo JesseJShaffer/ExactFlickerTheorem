@@ -1,0 +1,56 @@
+[
+  {
+    "name": "SixRail_EvenSpecies.lean",
+    "id": "15aJv-or9QpdM4R5jLE1fycw79CohbAI6",
+    "url": "https://drive.google.com/file/d/15aJv-or9QpdM4R5jLE1fycw79CohbAI6/view",
+    "modified_time": "2026-11-21T14:16:16.478Z",
+    "created_time": "2026-11-25T09:12:55.218Z",
+    "local_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/ExactSpecies/SixRail_EvenSpecies.lean",
+    "size_bytes": 41421,
+    "sha256": "a083ef0fd1883a302c309e1c5108ead7eff0a0b2e66d7c365e4c4f4e1803243e",
+    "baseline_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/ExactSpecies/SixRail_EvenSpecies.lean",
+    "baseline_size_bytes": 41421,
+    "baseline_sha256": "a083ef0fd1883a302c309e1c5108ead7eff0a0b2e66d7c365e4c4f4e1803243e",
+    "identical_to_baseline": true
+  },
+  {
+    "name": "RSC_canonicalDefinitions.lean",
+    "id": "16C4vnfmm01MVME1Fam5oEXATf8smBKaK",
+    "url": "https://drive.google.com/file/d/16C4vnfmm01MVME1Fam5oEXATf8smBKaK/view",
+    "modified_time": "2026-11-19T11:36:44.938Z",
+    "created_time": "2026-11-25T09:12:55.418Z",
+    "local_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/ExactSpecies/RSC_canonicalDefinitions.lean",
+    "size_bytes": 47899,
+    "sha256": "08bc1e7246baaf57896adfd32316a5dc2bf2222e7c989340283625d2fd106333",
+    "baseline_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/ExactSpecies/RSC_canonicalDefinitions.lean",
+    "baseline_size_bytes": 47899,
+    "baseline_sha256": "08bc1e7246baaf57896adfd32316a5dc2bf2222e7c989340283625d2fd106333",
+    "identical_to_baseline": true
+  },
+  {
+    "name": "ExactSpecies_canonicalDefinitions.lean",
+    "id": "1A2AB-nq-jlIMQUScpnMBG-iZ9qyjPJo9",
+    "url": "https://drive.google.com/file/d/1A2AB-nq-jlIMQUScpnMBG-iZ9qyjPJo9/view",
+    "modified_time": "2026-11-19T10:27:44.486Z",
+    "created_time": "2026-11-25T09:12:55.156Z",
+    "local_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/ExactSpecies/ExactSpecies_canonicalDefinitions.lean",
+    "size_bytes": 30645,
+    "sha256": "a92ee9175e9e06ef3e07b109fc810ce936c272cfdbb2c677740951a1f1c59474",
+    "baseline_path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/ExactSpecies/ExactSpecies_canonicalDefinitions.lean",
+    "baseline_size_bytes": 30645,
+    "baseline_sha256": "a92ee9175e9e06ef3e07b109fc810ce936c272cfdbb2c677740951a1f1c59474",
+    "identical_to_baseline": true
+  },
+  {
+    "name": "PrimeEvenSubfamilies.MD",
+    "id": "1dMrf4dCZepGvhtlotVjf3ci3MLjrwtlM",
+    "url": "https://drive.google.com/file/d/1dMrf4dCZepGvhtlotVjf3ci3MLjrwtlM/view",
+    "modified_time": "2026-11-19T02:10:24.870Z",
+    "created_time": "2026-11-25T09:12:55.267Z",
+    "local_path": "/workspace/scratch/f9893c601305/even_flicker_research/user_shared_kernel/ExactSpecies/PrimeEvenSubfamilies.MD",
+    "size_bytes": 3373,
+    "sha256": "36bfd1b122082a8826862eab9ca5d555696060425c806603d09dd2f2d92bd28b",
+    "baseline_path": null,
+    "identical_to_baseline": null
+  }
+]

@@ -1,0 +1,7 @@
+family,fixed_records,fixed_supply,raw_CRT,PA_CRT,marginal_cap,macro_cap,block16_cap,block4_cap,actual_double_fail,step_records,step_supply,step_cap,step_actual_fail
+E00,42,984,1609,209,309,266,174,121,108,14,137,14,12
+E02,7,45,272,28,11,9,8,7,7,7,12,0,0
+E04,7,77,271,45,28,24,15,14,13,7,25,2,2
+E06,42,535,1615,213,160,119,81,68,67,14,83,4,4
+E08,7,44,284,35,11,8,9,8,7,7,29,2,2
+E10,7,87,264,23,18,16,10,7,7,7,31,1,1

@@ -1,0 +1,9 @@
+{
+  "physical_swap_color": 7320,
+  "negative_unit_shear": 21960,
+  "color_extrapolation": 6702,
+  "braid_and_disjoint_commute": 5225,
+  "tdm_commuting_endpoint": 10450,
+  "gap_bracket_incidences": 32360000,
+  "common_gap_target_checks": 180000
+}

@@ -1,0 +1,6 @@
+'ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount_prefix_diff_and_period_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.wave_to_prefix_cycle_reconstruction_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

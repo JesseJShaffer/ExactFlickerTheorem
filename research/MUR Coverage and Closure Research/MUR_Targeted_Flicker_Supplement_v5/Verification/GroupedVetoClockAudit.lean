@@ -1,0 +1,12 @@
+import MURClosure.GroupedVetoClock
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockWheel_pos
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlock_avoids_iff_coprime
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_eq_residueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockVeto_eq_residueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_card_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockVeto_card_exact_periods
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockLowerBound_eq_small_windows
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockPairWheel_pos
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_pair_eq_residueWindow
+#print axioms FiveUP.MUR.ReciprocalCofactor.shortBlockRaw_pair_card_exact_periods

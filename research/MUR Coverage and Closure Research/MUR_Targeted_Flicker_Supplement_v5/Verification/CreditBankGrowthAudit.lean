@@ -1,0 +1,19 @@
+import MURClosure.CreditBankGrowth
+
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_subset_joint
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_disjoint_old
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_insert_eq
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_insert_card
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_subset_uncredited
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_eq_empty_of_mem
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_card
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_insert_eq
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_admission_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_row_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_le_novel
+#print axioms FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_pos_iff
+#print axioms FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_admission_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_insert_eq_sub_gain
+#print axioms FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_admission_path_balance
+#print axioms FiveUP.MUR.ReciprocalCofactor.promotionCreditAdmissionTotal_le_initial_cap
+#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_admission_gain

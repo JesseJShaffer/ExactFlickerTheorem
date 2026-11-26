@@ -1,0 +1,76 @@
+{
+  "module": "MURClosure.NativeCayleyEscape",
+  "source_sha256": "f9d09fd8fa40230ac96bf5b6018236bc73adccc914d317505d7f4df7a500dd1a",
+  "public_theorem_count": 6,
+  "theorems": [
+    "mem_nativeCayleyUpperRadii",
+    "card_nativeCayleyUpperRadii",
+    "mem_nativeCayleyObstructionRadii",
+    "mem_nativeCayleyEscape",
+    "nativeCayley_energy_deficit_escape",
+    "nativeCayley_energy_deficit_winner"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/NativeCayleyEscape_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/NativeCayleyEscape_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/NativeCayleyEscape_kernel.log"
+    }
+  },
+  "audit_source": "Verification/NativeCayleyEscapeAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.mem_nativeCayleyUpperRadii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.card_nativeCayleyUpperRadii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.mem_nativeCayleyObstructionRadii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.mem_nativeCayleyEscape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayley_energy_deficit_escape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.nativeCayley_energy_deficit_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "native_sources_modified": false,
+  "physical_carrier": "Image of the actual native prime bank [M+1,2M-3] under g -> g-M; the obstruction catalog is exactly its reflected-nonprime filter.",
+  "native_definition_reused": "FiveUP.MUR.ReciprocalCofactor.murUpperPrimeBank and native frameWinners",
+  "energy_interpretation": "Actual upper-radius bank versus its complete reflected-nonprime catalog; common sentinels 0 and M-2 are outside the counted bank.",
+  "positive_margin_asserted": false,
+  "scale_condition": "Position alone does not identify the midpoint across different frames. M is retained in every position/recovery theorem.",
+  "scope": "Exact native radius membership, prime-supply cardinality, complete obstruction identification, and a conditional actual native winner from the explicit strict energy comparison."
+}

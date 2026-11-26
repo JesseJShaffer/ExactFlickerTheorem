@@ -1,0 +1,79 @@
+[
+  {
+    "module": "Goldbach.Research.ForwardBitmapStepping",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/ForwardBitmapStepping.lean",
+    "url": "https://drive.google.com/file/d/1hh3DLiqi4frbSUiBIc8dMvYcOzFkKHlO/view",
+    "sha256": "2da3d65ef13a9110a4c5c4f624c180a3fc35bcc24d658323b6e64e36ef6e10c3",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FTDM_Orthogonal_WaveModulator/FTDMPulseLocalSet.lean",
+    "url": "https://drive.google.com/file/d/1OIpKn53dMVkLTCqVM7YVDuhRo9SrDmVb/view",
+    "sha256": "a8e5ef1bb3030cd46898be12db0d0d0affa7e5158c454a88f1835503f6220965",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "FlickerWaveform.WaveSegmentDefinition",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/WaveSegmentDefinition.lean",
+    "url": "https://drive.google.com/file/d/1yXLeR1ngN9huE7KSW3R6EiQ961xEVeVn/view",
+    "sha256": "1d8cda9ee7ab251f5951e1b02506ef7aaef88eaa6036e55d12d5ff52fa19379d",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "Goldbach.Research.FlickerFTDMTransmission",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Goldbach/Research/FlickerFTDMTransmission.lean",
+    "url": "https://drive.google.com/file/d/11MzlRExf1IYsVR0wfAuaTMtulbw-MhIy/view",
+    "sha256": "b19c32a7d10db3cb9378633ef8a4983fce1ca9b5cc84a1b5a93a9186806aa11e",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "Topologies.ModularTopologies",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Topologies/ModularTopologies.lean",
+    "url": "https://drive.google.com/file/d/1hSXPfzDJuXyYeRK_MUqxa20_Z-hwMcnG/view",
+    "sha256": "ed378bbdb496b89aa903d6d69fa6c00eb72829c5e5ca4d33d493b904f856347f",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "FlickerWaveform.PrefixCoset_Definition",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrefixCoset_Definition.lean",
+    "url": "https://drive.google.com/file/d/1QjwB975aP-dVYzzeRCWaCF128ECPAfn3/view",
+    "sha256": "721c52e197ca55783a311c50b3486a8a9842fc924ff6b4a2a19cd098fe1bea7d",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "Topologies.CoordinateGridTopology",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Topologies/CoordinateGridTopology.lean",
+    "url": "https://drive.google.com/file/d/1we1UtZ1DOXTDolw1bjniidK13KIrv5Ko/view",
+    "sha256": "2881fb813caa50661b57a4bcfd518dacd7d202833b5ea229f9b14632d6eea171",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean",
+    "url": "https://drive.google.com/file/d/1gmjsxsibYaYF_dnhQK1gqNK1UgG07Jtn/view",
+    "sha256": "ac2708d50d7df6014f99f503d0419ee03246de4990a8a49a9523d2399001871d",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "LimitsAndBounds.CompositeKnowledgeRules",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/LimitsAndBounds/CompositeKnowledgeRules.lean",
+    "url": "https://drive.google.com/file/d/1G_QXWS9j-Bna-MdJjEd3IX2s9rqStllI/view",
+    "sha256": "840b6f1c6b6969dd82779e3d76134b26104ecd00462569bdcbd0bd09c88dddb5",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/Topologies/FiveUP_WaveShear_Quotient_CRT_BridgeGuard.lean",
+    "url": "https://drive.google.com/file/d/18HcAZlnHQCHAF1mQ3ojRB-_dKCfNUbxt/view",
+    "sha256": "40d38177cce97b94db80105738ad2d867b9fc95f9132188a3fee8ce22b252c9c",
+    "current_hash_matches_manifest": true
+  },
+  {
+    "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+    "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+    "url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+    "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+    "current_hash_matches_manifest": true
+  }
+]

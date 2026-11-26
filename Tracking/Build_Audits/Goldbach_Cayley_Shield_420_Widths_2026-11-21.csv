@@ -1,0 +1,5 @@
+rule,last_k,misses,first_miss_k,first_miss_E,nearest_at_first_miss,max_nearest,first_k_at_max,no_pair
+fixed_210,31602,315,1205,506100,223,449,22271,0
+fixed_420,31602,3,22271,9353820,449,449,22271,0
+adaptive_W,31602,0,,,,449,22271,0
+adaptive_2W,31602,0,,,,449,22271,0

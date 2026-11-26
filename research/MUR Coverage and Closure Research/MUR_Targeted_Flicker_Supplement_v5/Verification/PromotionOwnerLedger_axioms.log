@@ -1,0 +1,27 @@
+'FiveUP.MUR.ReciprocalCofactor.not_earlierOwnersClear_iff_composite_minFac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.earlier_clear_card_add_owner_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_candidates_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_earlier_loss_le_credit_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_candidate_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_le_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_antitone_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_earlier_credit_and_last_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_guarded_credit_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

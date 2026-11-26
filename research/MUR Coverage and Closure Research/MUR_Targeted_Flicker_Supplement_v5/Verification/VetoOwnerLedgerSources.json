@@ -1,0 +1,14 @@
+{
+  "module": "MURClosure.VetoOwnerLedger",
+  "source_path": "MURClosure/VetoOwnerLedger.lean",
+  "source_sha256": "253c0a31f36cd0a37aa2df42d843fcd331384f4e6ca1b03aa069501122a9602d",
+  "imports": [
+    "MURClosure.ShortCreditUnion"
+  ],
+  "physical_carrier": "The original raw reflected-credit cofactor row, exact collision mask, reciprocal interval and proper square onset; all earlier cofactor ranks retained.",
+  "selected_block": "An arbitrary finite B is internally intersected with the actual shortCreditVetoSources; no unverified subset hypothesis is supplied.",
+  "source_bank": "Q is fixed for nonregression; actual rejection caps require each reflected source in Q to be prime.",
+  "remaining_obligation": "Prove the strict prescribed-target margin beyond the retained anchor using the stronger grouped counts.",
+  "native_sources_modified": false,
+  "audit_receipt": "Verification/VetoOwnerLedgerVerification.json"
+}

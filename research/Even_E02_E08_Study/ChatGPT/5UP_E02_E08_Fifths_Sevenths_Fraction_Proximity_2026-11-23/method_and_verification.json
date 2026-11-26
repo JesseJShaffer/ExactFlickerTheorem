@@ -1,0 +1,19 @@
+{
+  "study": "Exact PA\u2013PA fraction proximity, mod30 fifths and mod42 sevenths",
+  "date": "2026-11-23",
+  "targets": 1500000,
+  "range": "1,000,000 < E <= 10,000,000",
+  "families": [
+    "E02 (E mod 12 =2)",
+    "E08 (E mod 12 =8)"
+  ],
+  "source_rows": "1,666,665 input rows in each q=5 and q=7 survey, fully matched by E and family",
+  "source_q5": "/mnt/data/5UP_Mod30_PA_PA_Fifths_10M.csv",
+  "source_q7": "/mnt/data/5UP_E02_E08_Mod42_Sevenths_2026-11-23/pa_pa_10M_mod42_sevenths_all_targets.csv.gz",
+  "fractional_landmarks": "p=j*M/q, j=1..q-1, where M=E/2",
+  "radius_landmarks": "r=(q-j)*M/q",
+  "distance": "d=|q*p-j*M|/q physical integer positions",
+  "withinW": "A target is counted as near if some actual Goldbach p+E-p has |q*p-j*M|<=q*W",
+  "check": "100% of 1.5M targets independently re-counted for +/-25 and +/-50 via prime bitmask; near25 exact agreement with nearest-hit data (0 mismatches)",
+  "interpretation": "descriptive finite study; physical proximity vs candidate-rank are different preference metrics; no universal proof of Goldbach"
+}

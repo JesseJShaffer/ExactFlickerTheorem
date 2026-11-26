@@ -1,0 +1,13 @@
+{
+  "audit_seconds": 33.737,
+  "audited_lane_targets": 36,
+  "audited_moment_targets": 3456,
+  "audited_owner_slots": 50019953,
+  "audited_strict_max_gap_tiles": 140705,
+  "audited_tile_cases": 24,
+  "byte_identical": true,
+  "peak_rss_kib": 778708,
+  "prospective_seconds": 20.066,
+  "prospective_sha256": "8299c90ea58751a4cd09edb0e0172e2286d2fa28b4c0e9afbf3defeb97d5c65d",
+  "soundness_violations": 0
+}

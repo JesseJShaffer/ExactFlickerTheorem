@@ -1,0 +1,40 @@
+{
+  "native_sources": [
+    {
+      "module": "FlickerWaveform.PrimeFlicker_Definitions",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/FlickerWaveform/PrimeFlicker_Definitions.lean",
+      "url": "https://drive.google.com/file/d/1V36RDWJhsvrsKb2Lid-JrwQDdub0rB8n/view",
+      "sha256": "b107feb002bd2d6e94993e70901fc182df33eb8ab02440514e3361912c4bb6b5",
+      "hash_matches_manifest": true
+    },
+    {
+      "module": "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+      "path": "/workspace/scratch/f9893c601305/reciprocal_work/native_kernel/PrimePulseGenerator/FactorialPrimorialGeneratorSource.lean",
+      "url": "https://drive.google.com/file/d/1aQI6UNESMlZze2o4Kmwe5rrtakdZPIUs/view",
+      "sha256": "2623c0c9720ba8f743121898f142fa5d9575aa5b0fb052a2d49a5926c5bc29d5",
+      "hash_matches_manifest": true
+    }
+  ],
+  "package_sources": {
+    "MURClosure/ProperCreditClock.lean": "cce014729df6ee0db0c95c5d330e49f8a1fe555659e041fe021a419c2a00cc58",
+    "MURClosure/JointPlacementCredit.lean": "d9049922a27f0b5d70ebbda36f737bcc2ce35c0ead68df07f9fe3dcc675c4951",
+    "MURClosure/AnchoredCosetBisection.lean": "d1af20a608f17cdcbeb2dfa115901db053aa707f8b178d81ffd3820fee646088",
+    "MURClosure/NativePvenCofactor.lean": "b99b78c1ef7704870482f404265955888c1f61041d4238ad6d5663acaaf4ab24"
+  },
+  "reused_native_rules": [
+    "FactorialPrimorialGeneratorSource.prime_dvd_primorialUpTo_iff",
+    "PrimeFlicker_Definitions.dvd_wave_iff_clock",
+    "PrimeFlicker_Definitions.clockPhaseNat_lt_period"
+  ],
+  "reused_carrier_rules": [
+    "ProperCreditClock.jointOwnedCofactors_eq_jointResidueWindow",
+    "ProperCreditClock.jointProperCredit_eq_empty_of_below_square",
+    "JointPlacementCredit.jointOwnedCofactors_subset_owned",
+    "NativePvenCofactor.mem_ownedPvenCofactors"
+  ],
+  "same_period": "properCreditJointPeriod p = lcm(primorialUpTo(p-1),12)",
+  "source_condition": "Prime ell with 5<=ell<p and prime p",
+  "pattern": "properCreditJointPattern E p filtered by r%ell = properCreditPhase E p ell",
+  "independent_density_formula_claimed": false,
+  "pattern_mass_simplification_status": "The quotient |R|/(ell-1) has not been proved in this module. The exact filtered-pattern cardinality is retained."
+}

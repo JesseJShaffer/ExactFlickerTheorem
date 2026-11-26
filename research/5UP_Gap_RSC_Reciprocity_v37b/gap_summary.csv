@@ -1,0 +1,4 @@
+case,targets,max_gap,max_cert_gap,original_holes,gap_sized_holes,min_original,min_gap_sized,original_span_gt_gap
+12fact,2161,84,120,0,0,63,1,2161
+7fact_binding,121,58,120,0,0,2,3,121
+7fact_promoted,121,58,120,0,0,41,3,121

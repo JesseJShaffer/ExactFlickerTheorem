@@ -2,3 +2,20 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Compiled native kernels, downloaded packages, local dependency caches & run logs in research/
+research/**/*.so
+research/**/*.o
+research/**/*.deb
+research/**/.deps/
+research/Codex_GapPlacement_Batch*/*.log
+
+# Large reproducible Codex batch data dumps (up to 846 MB; rebuildable via b*_batch.py)
+# Reports, arithmetic identities, scripts, SHA-256 receipts & audit manifests stay tracked!
+research/Codex_GapPlacement_Batch*/*.zlib
+research/Codex_GapPlacement_Batch*/*_prospective.json
+research/Codex_GapPlacement_Batch*/batch*_summary.csv
+research/Codex_GapPlacement_Batch*/b*_summary.csv
+
+# Duplicate top-level research zip archives (extracted directories are tracked)
+research/*.zip

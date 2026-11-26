@@ -1,0 +1,46 @@
+Goldbach B116 historical placements | 21 November 2026, Phoenix
+
+Lean 4.36.0. The three research modules are under Goldbach/Research/PairedContinuation.
+Builds used the project dependencies in an isolated object directory, one Lean job
+and warnings as errors. The repository reference for this work is 78e087f.
+
+Final source and kernel verification
+  All three final modules compiled and each compiled object passed standalone leanchecker replay.
+  All 17 public theorem declarations were checked with #print axioms.
+  Their combined axiom set is {propext, Classical.choice, Quot.sound}.
+  The final fixture build took 26.10 s with maximum RSS 4856320 KiB.
+  Module                          Public theorems    SHA-256 of final Lean source
+  HistoricalPlacementWeights      12                 f38562722068dc48b36fe09b7a9ac332bd8faf7f2fa9d1fd33c892706b55d7f5
+  HistoricalResidualSupport        3                 49cdf704367581fb344aa96e3959136c61285f5242d7370057bc712e3d9124b0
+  HistoricalFixtureCardinality     2                 5b3727d07d6f52d5cec4267d687218ca65314223cf5636527364542f1cda6bb3
+
+Mathematical checks
+  The complete unpaid support at E=56000002 is 6557, 6859, 7031.
+  The native species at those short addresses are P_B, C_A, P_B on every grid.
+  The exact weights are 93, 43, 14. The full physical projection has cardinal 135.
+  Each of the 1001 admissible multiplier rows is checked by prime factors and product.
+  eval% proposes factor lists. Their accuracy and the claimed cardinalities are verified by the kernel.
+  The aggregate uses the proved three-coordinate support and the 107 mixed plus 43 cubic weights.
+  Experimental direct reduction of the full concrete species sum exceeded a 6800 MiB build limit.
+  The complete historical external margin +379 also uses the archived parent terms.
+
+Python 3 replay
+  B116 archive SHA-256 11a1c84b7953f13183d9b91dcef8e34269a4ccbca41d7a924c9f3d0cd20ac4a9
+  7 historical cutoff fixtures, 3432 coordinate comparisons with the archived weight table.
+  6 further targets starting at 23# on the six even rails, one target per rail.
+  For every unpaid short candidate, progression rows agree with independent factoring of E-qr.
+  Second clean run reproduced both CSV files byte for byte.
+  Goldbach_B116_Physical_Rows_2026-11-21.csv    511567793b5de91331b4b57db4c936c3fe9f2b96bae25182da112a1c00d09c3b
+  Goldbach_B116_Weight_Replay_2026-11-21.csv   ce98ac54c8ef37113df9cfbfbc56555f9b1ed314922b8019bf5268e31caa5492
+
+Reproduce with the pinned toolchain and the project's prepared dependencies
+  lake build +Goldbach.Research.PairedContinuation.HistoricalFixtureCardinality
+  lake env leanchecker -v Goldbach.Research.PairedContinuation.HistoricalPlacementWeights
+  lake env leanchecker -v Goldbach.Research.PairedContinuation.HistoricalResidualSupport
+  lake env leanchecker -v Goldbach.Research.PairedContinuation.HistoricalFixtureCardinality
+  ~/VirtualFiles/venv/bin/python -B Tracking/Build_Audits/audit_goldbach_historical_placements.py ../PartialResearchData/MathReview/MR-PR-91_B116_Independent_Replay_2026-10-24_v1.zip /tmp
+
+Incoming research controls
+  v2.1 seven-check suite passed. Full replay matched all four wave_catalan_subfamily_v2_1 files.
+  v2.1a five-check suite passed. Both full same_rail_control_v2_1a outputs matched byte for byte.
+  v2.1a scan 2000000, at most 25 controls, minimum 5 matches, 6000 bootstrap replicates.

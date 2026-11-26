@@ -1,0 +1,34 @@
+'FiveUP.MUR.ReciprocalCofactor.firstSelectedCreditRows_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_eq_firstSelectedRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.card_jointCreditUnion_eq_sum_firstSelectedRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.firstSelectedCreditRow_card_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_card_ge_firstSourceFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditFirstSourceFloor_le_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.incorporatedWholeCreditFloor_sup_le_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.shortCreditCombinedFloor_le_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperShortCreditRowCap_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.murUpperShortCreditCap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.native_promotion_shortCredit_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiveUP.MUR.ReciprocalCofactor.square_horizon_shortCredit_budget_winner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

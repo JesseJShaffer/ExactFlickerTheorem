@@ -1219,7 +1219,8 @@ Per the research lineage (`PEX1`–`PEX8`, `TrackF_EX_BoundedDepthCoordinates`),
 
   /-- **Zero-Vacuity 5-State Odd-Core Species Overlay (`Primes Minus One Modulo` pp. 7–8, 42–43):**
       Eliminates the 6 dead cells `{6, 9, 18, 21, 30, 33}` of `Step165` by separating `Core_Unit` (`U = 1`, `E = 2^a`)
-      and crossing the 4 odd-core species (`U > 1` without artificial `3 ∤ S` exclusions) cleanly with all 6 `EvenRailMod12` lanes (`1 + 6 × 4 = 25` infinite families). -/
+      and crossing the 4 nonunit odd-core labels with the 6 `EvenRailMod12` lanes. The `1 + 6 × 4 = 25` count
+      groups the dyadic spine once. The `E_R6 × Core_Singleton` cell contains exactly the target 6. -/
   inductive OddCoreSpecies5 where
     | Core_Unit       -- U = 1 (pure dyadic spine E = 2^a, E % 12 ∈ {2, 4, 8})
     | Core_Singleton  -- k = 1, j0 = 0, ell = 0 (U = q odd prime)

@@ -1,0 +1,4 @@
+carrier,Delta,frames,actual_safe,coarse_safe,refined_safe,min_coarse,min_refined,min_actual,targets,actual_holes
+parent,120,18,3,2,3,0,0,0,1080,19
+child,60,18,18,16,18,0,1,1,540,0
+promoted,204,18,18,18,18,18,18,30,1836,0

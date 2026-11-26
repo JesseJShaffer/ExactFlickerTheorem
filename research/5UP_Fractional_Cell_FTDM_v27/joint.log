@@ -1,0 +1,3 @@
+pair records 112 positive 33 nonempty bank 107
+totals (incidences across records) {'joint_screened_donors': 1772, 'actual_double_fail': 209, 'raw_CRT_cap': 4315, 'certified_good_cells': 113, 'actual_good_cells': 1563}
+binding 1010 [(61, 949, [(13, 1), (73, 1)]), (67, 943, [(23, 1), (41, 1)])]

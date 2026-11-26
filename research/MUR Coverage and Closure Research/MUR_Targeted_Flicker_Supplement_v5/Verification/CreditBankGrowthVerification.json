@@ -1,0 +1,141 @@
+{
+  "module": "MURClosure.CreditBankGrowth",
+  "source_sha256": "be0171498277b17aac4fea4d2407998b5a51f3a7e9c44227b208774d0497c44f",
+  "public_theorem_count": 17,
+  "theorems": [
+    "jointCreditUnion_subset_joint",
+    "jointNovelCredit_disjoint_old",
+    "jointCreditUnion_insert_eq",
+    "jointCreditUnion_insert_card",
+    "jointNovelCredit_subset_uncredited",
+    "jointNovelCredit_eq_empty_of_mem",
+    "jointUncreditedCofactors_card",
+    "jointUncreditedCofactors_insert_eq",
+    "jointUncreditedCofactors_admission_balance",
+    "jointCreditAdmissionGain_row_balance",
+    "jointCreditAdmissionGain_le_novel",
+    "jointCreditAdmissionGain_pos_iff",
+    "promotionEarlierCreditCap_admission_balance",
+    "promotionEarlierCreditCap_insert_eq_sub_gain",
+    "promotionEarlierCreditCap_admission_path_balance",
+    "promotionCreditAdmissionTotal_le_initial_cap",
+    "native_promotion_winner_of_admission_gain"
+  ],
+  "warningAsError": true,
+  "verification": {
+    "compile": {
+      "exit_code": 0,
+      "log": "Verification/CreditBankGrowth_compile.log"
+    },
+    "axioms": {
+      "exit_code": 0,
+      "log": "Verification/CreditBankGrowth_axioms.log"
+    },
+    "kernel": {
+      "exit_code": 0,
+      "log": "Verification/CreditBankGrowth_kernel.log"
+    }
+  },
+  "audit_source": "Verification/CreditBankGrowthAudit.lean",
+  "axiom_audit": {
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_subset_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_disjoint_old": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_insert_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditUnion_insert_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_subset_uncredited": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointNovelCredit_eq_empty_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_insert_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointUncreditedCofactors_admission_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_row_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_le_novel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.jointCreditAdmissionGain_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_admission_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_insert_eq_sub_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionEarlierCreditCap_admission_path_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.promotionCreditAdmissionTotal_le_initial_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_admission_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_public_theorems_audited": true,
+  "new_source_forbidden_identifiers": [],
+  "resource_overrides": [],
+  "full_square_cutoff": true,
+  "cofactor_rank_restriction": false,
+  "positive_margin_asserted": false,
+  "native_sources_modified": false,
+  "scope": "Exact physical source novelty, residual conservation, inherited-minimum headroom, usable cap gain, and finite native earlier-cap admission telescoping.",
+  "remaining_quantitative_obligation": "A sufficiently strong quantitative admission total must be produced on the required residual tail cases. Exact source-bank growth and its usable gain recurrence do not themselves establish a positive prescribed-target margin."
+}
