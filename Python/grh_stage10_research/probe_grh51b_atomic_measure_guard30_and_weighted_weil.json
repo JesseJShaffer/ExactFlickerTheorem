@@ -1,0 +1,163 @@
+{
+  "guard30_atomic_measure_decay": [
+    {
+      "shape": "fejer",
+      "reg_s": 2,
+      "M": 8,
+      "J_killed": 4,
+      "tail_mass": 0.042027856511008016,
+      "rayleigh_ub": 1.6811142604403206
+    },
+    {
+      "shape": "fejer",
+      "reg_s": 2,
+      "M": 16,
+      "J_killed": 8,
+      "tail_mass": 0.020061895522343585,
+      "rayleigh_ub": 0.8024758208937434
+    },
+    {
+      "shape": "fejer",
+      "reg_s": 2,
+      "M": 32,
+      "J_killed": 16,
+      "tail_mass": 0.005462360979046488,
+      "rayleigh_ub": 0.21849443916185954
+    },
+    {
+      "shape": "fejer",
+      "reg_s": 2,
+      "M": 64,
+      "J_killed": 32,
+      "tail_mass": 0.0007175263806911344,
+      "rayleigh_ub": 0.028701055227645378
+    },
+    {
+      "shape": "hann",
+      "reg_s": 3,
+      "M": 8,
+      "J_killed": 4,
+      "tail_mass": 0.9584093317544673,
+      "rayleigh_ub": 38.33637327017869
+    },
+    {
+      "shape": "hann",
+      "reg_s": 3,
+      "M": 16,
+      "J_killed": 8,
+      "tail_mass": 0.04778273392140606,
+      "rayleigh_ub": 1.9113093568562425
+    },
+    {
+      "shape": "hann",
+      "reg_s": 3,
+      "M": 32,
+      "J_killed": 16,
+      "tail_mass": 0.00432824671106203,
+      "rayleigh_ub": 0.17312986844248118
+    },
+    {
+      "shape": "hann",
+      "reg_s": 3,
+      "M": 64,
+      "J_killed": 32,
+      "tail_mass": 0.0005121239733057627,
+      "rayleigh_ub": 0.020484958932230506
+    },
+    {
+      "shape": "bspline_c2",
+      "reg_s": 4,
+      "M": 8,
+      "J_killed": 4,
+      "tail_mass": 0.0026292341882440716,
+      "rayleigh_ub": 0.10516936752976286
+    },
+    {
+      "shape": "bspline_c2",
+      "reg_s": 4,
+      "M": 16,
+      "J_killed": 8,
+      "tail_mass": 0.00010148776122941133,
+      "rayleigh_ub": 0.0040595104491764535
+    },
+    {
+      "shape": "bspline_c2",
+      "reg_s": 4,
+      "M": 32,
+      "J_killed": 16,
+      "tail_mass": 1.185918472542334e-05,
+      "rayleigh_ub": 0.00047436738901693364
+    },
+    {
+      "shape": "bspline_c2",
+      "reg_s": 4,
+      "M": 64,
+      "J_killed": 32,
+      "tail_mass": 3.375522780608988e-07,
+      "rayleigh_ub": 1.3502091122435952e-05
+    }
+  ],
+  "monotone_decay_ok": true,
+  "symbol_sign_flip_witness_2x2": {
+    "a0": "1",
+    "a1": "3/4",
+    "eig_min": "1/4",
+    "eig_max": "7/4",
+    "symbol_at_pi": "-1/2"
+  },
+  "chiral_split_pven_catalan_shells": [
+    {
+      "interval": "(100,121)",
+      "N_plus": 5,
+      "N_minus": 5,
+      "pi_plus": 3,
+      "est_plus": 3.0701,
+      "pi_minus": 2,
+      "est_minus": 2.2201,
+      "est_total": 5.2903,
+      "true_total": 5,
+      "W_minus_odd_squares": 0,
+      "chiral_telescopes_exact": true
+    },
+    {
+      "interval": "(81,100]",
+      "N_plus": 4,
+      "N_minus": 5,
+      "pi_plus": 2,
+      "est_plus": 1.9116,
+      "pi_minus": 1,
+      "est_minus": 1.1881,
+      "est_total": 3.0998,
+      "true_total": 3,
+      "W_minus_odd_squares": 0,
+      "chiral_telescopes_exact": true
+    },
+    {
+      "interval": "(961,1024]",
+      "N_plus": 15,
+      "N_minus": 16,
+      "pi_plus": 5,
+      "est_plus": 4.8959,
+      "pi_minus": 5,
+      "est_minus": 5.0692,
+      "est_total": 9.9651,
+      "true_total": 10,
+      "W_minus_odd_squares": 0,
+      "chiral_telescopes_exact": true
+    },
+    {
+      "interval": "(2500,2601]",
+      "N_plus": 26,
+      "N_minus": 25,
+      "pi_plus": 4,
+      "est_plus": 3.987,
+      "pi_minus": 7,
+      "est_minus": 7.0154,
+      "est_total": 11.0025,
+      "true_total": 11,
+      "W_minus_odd_squares": 0,
+      "chiral_telescopes_exact": true
+    }
+  ],
+  "all_checks_ok": true
+}
