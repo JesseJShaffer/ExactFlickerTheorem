@@ -1,0 +1,77 @@
+{
+  "b15_s1e11_60060": {
+    "kappa_plus": "1",
+    "kappa_g": "27221/2",
+    "identity_holds": true
+  },
+  "b15_s1e9_band": {
+    "C_plus": 1156922,
+    "C_g": 6794905,
+    "Q": 1331951,
+    "L": 1722677,
+    "kappa_plus": 1.123392289041619,
+    "kappa_g": 6.597976252305982,
+    "decoupling_rel_err": 0.0
+  },
+  "cs_checks": [
+    {
+      "S": 1000000000,
+      "C_active": 1156922,
+      "C_geom": 6794905,
+      "active_h1_floor": -79786,
+      "geom_h1_floor": -2089368,
+      "active_ge_geom": true
+    },
+    {
+      "S": 100000000000,
+      "C_active": 2,
+      "C_geom": 27221,
+      "active_h1_floor": 0,
+      "geom_h1_floor": -231,
+      "active_ge_geom": true
+    }
+  ],
+  "small_shell_hyperbola_exact": [
+    {
+      "S": 50,
+      "lo": 2501,
+      "hi": 2600,
+      "C_plus": 145,
+      "Q": 270,
+      "L": 598,
+      "kappa_plus": 1.1894375857338821,
+      "kappa_geom_over_kappa_plus_est": 4.379310344827586
+    },
+    {
+      "S": 100,
+      "lo": 10001,
+      "hi": 10200,
+      "C_plus": 333,
+      "Q": 659,
+      "L": 1593,
+      "kappa_plus": 1.2214879306255626,
+      "kappa_geom_over_kappa_plus_est": 7.5825825825825826
+    },
+    {
+      "S": 200,
+      "lo": 40001,
+      "hi": 40400,
+      "C_plus": 761,
+      "Q": 1521,
+      "L": 3713,
+      "kappa_plus": 1.2213810509971943,
+      "kappa_geom_over_kappa_plus_est": 13.211563731931669
+    },
+    {
+      "S": 400,
+      "lo": 160001,
+      "hi": 160800,
+      "C_plus": 1704,
+      "Q": 3433,
+      "L": 8727,
+      "kappa_plus": 1.2617896465730019,
+      "kappa_geom_over_kappa_plus_est": 23.545774647887324
+    }
+  ],
+  "all_checks_ok": true
+}

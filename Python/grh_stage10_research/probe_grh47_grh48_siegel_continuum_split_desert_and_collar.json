@@ -1,0 +1,215 @@
+{
+  "all_checks_ok": true,
+  "cases": [
+    {
+      "D": 163,
+      "h": 1,
+      "L1": 0.24606852755296024,
+      "xD": 0.4921370551059205,
+      "P_split": 41,
+      "k_PX_classical_d1": 5,
+      "k_PX_splitDesert_d2": 2,
+      "k_Ord_d1": 5,
+      "k_Ord_d2": 3,
+      "split_desert_dirichlet_factor": 1.2195121951219512,
+      "split_desert_gain_vs_9": 7.38,
+      "ord_boundary_pts_j0_to_3": [
+        {
+          "k": 0,
+          "normalized_M_at_1": 0.03111058291305413,
+          "pos": true
+        },
+        {
+          "k": 2,
+          "normalized_M_at_1": 0.2235459808747196,
+          "pos": true
+        },
+        {
+          "k": 4,
+          "normalized_M_at_1": 0.24505423187545716,
+          "pos": true
+        },
+        {
+          "k": 6,
+          "normalized_M_at_1": 0.24604187174819445,
+          "pos": true
+        }
+      ]
+    },
+    {
+      "D": 10343,
+      "h": 43,
+      "L1": 1.328296615094421,
+      "xD": 0.06178123791136843,
+      "P_split": 2,
+      "k_PX_classical_d1": 4,
+      "k_PX_splitDesert_d2": 4,
+      "k_Ord_d1": 4,
+      "k_Ord_d2": 4,
+      "split_desert_dirichlet_factor": 5.5,
+      "split_desert_gain_vs_9": 1.6363636363636365,
+      "ord_boundary_pts_j0_to_3": [
+        {
+          "k": 0,
+          "normalized_M_at_1": 0.12313687335641865,
+          "pos": true
+        },
+        {
+          "k": 2,
+          "normalized_M_at_1": 1.0455396727066817,
+          "pos": true
+        },
+        {
+          "k": 4,
+          "normalized_M_at_1": 1.2959127654447329,
+          "pos": true
+        },
+        {
+          "k": 6,
+          "normalized_M_at_1": 1.3260441110737975,
+          "pos": true
+        }
+      ]
+    },
+    {
+      "D": 77683,
+      "h": 22,
+      "L1": 0.24797594787592267,
+      "xD": 0.022543267988720247,
+      "P_split": 47,
+      "k_PX_classical_d1": 8,
+      "k_PX_splitDesert_d2": 6,
+      "k_Ord_d1": 7,
+      "k_Ord_d2": 7,
+      "split_desert_dirichlet_factor": 1.1914893617021276,
+      "split_desert_gain_vs_9": 7.553571428571429,
+      "ord_boundary_pts_j0_to_3": [
+        {
+          "k": 0,
+          "normalized_M_at_1": 0.01707739542117176,
+          "pos": true
+        },
+        {
+          "k": 2,
+          "normalized_M_at_1": 0.10289785362590123,
+          "pos": true
+        },
+        {
+          "k": 4,
+          "normalized_M_at_1": 0.21239818897252738,
+          "pos": true
+        },
+        {
+          "k": 6,
+          "normalized_M_at_1": 0.24337845593897525,
+          "pos": true
+        }
+      ]
+    },
+    {
+      "D": 85507,
+      "h": 22,
+      "L1": 0.23635876862742472,
+      "xD": 0.02148716078431134,
+      "P_split": 61,
+      "k_PX_classical_d1": 8,
+      "k_PX_splitDesert_d2": 6,
+      "k_Ord_d1": 7,
+      "k_Ord_d2": 7,
+      "split_desert_dirichlet_factor": 1.1475409836065573,
+      "split_desert_gain_vs_9": 7.842857142857143,
+      "ord_boundary_pts_j0_to_3": [
+        {
+          "k": 0,
+          "normalized_M_at_1": 0.009252448568533855,
+          "pos": true
+        },
+        {
+          "k": 2,
+          "normalized_M_at_1": 0.08984752984126951,
+          "pos": true
+        },
+        {
+          "k": 4,
+          "normalized_M_at_1": 0.19973419907351708,
+          "pos": true
+        },
+        {
+          "k": 6,
+          "normalized_M_at_1": 0.23153970100782637,
+          "pos": true
+        }
+      ]
+    },
+    {
+      "D": 462883,
+      "h": 146,
+      "L1": 0.2124086,
+      "xD": 0.009235156359709748,
+      "P_split": 31,
+      "k_PX_classical_d1": 8,
+      "k_PX_splitDesert_d2": 7,
+      "k_Ord_d1": 8,
+      "k_Ord_d2": 8,
+      "split_desert_dirichlet_factor": 1.2903225806451613,
+      "split_desert_gain_vs_9": 6.9750000000000005,
+      "ord_boundary_pts_j0_to_3": null
+    }
+  ],
+  "collar_D163_sigma075": [
+    {
+      "k": 0,
+      "I_ord": 6.348091408647637,
+      "inv_zeta_2sigma_mul_I_ord": 2.430007392253916,
+      "collar": -0.9306234987179512,
+      "I_px": 3.360630890971867,
+      "abs_collar_over_I_px": 0.27691928358392925
+    },
+    {
+      "k": 1,
+      "I_ord": 14.88151283749765,
+      "inv_zeta_2sigma_mul_I_ord": 5.696544658096634,
+      "collar": -3.141991080363257,
+      "I_px": 8.83853573845989,
+      "abs_collar_over_I_px": 0.35548773839214537
+    },
+    {
+      "k": 2,
+      "I_ord": 31.041097233697865,
+      "inv_zeta_2sigma_mul_I_ord": 11.882326653142446,
+      "collar": -7.056235096445836,
+      "I_px": 18.93856174958828,
+      "abs_collar_over_I_px": 0.37258558436198236
+    },
+    {
+      "k": 3,
+      "I_ord": 62.683650688835456,
+      "inv_zeta_2sigma_mul_I_ord": 23.994886768617313,
+      "collar": -14.48063529454178,
+      "I_px": 38.47552206315909,
+      "abs_collar_over_I_px": 0.37635968319731294
+    },
+    {
+      "k": 4,
+      "I_ord": 125.60662532821675,
+      "inv_zeta_2sigma_mul_I_ord": 48.08138516213618,
+      "collar": -29.108663688527432,
+      "I_px": 77.19004885066362,
+      "abs_collar_over_I_px": 0.3771038381494324
+    }
+  ],
+  "native_eft_vs_classical_table": [
+    {
+      "metric": "Continuum Dirichlet Factor & Decay Rate",
+      "classical_baseline": "Batch 16: delta=1, tau(n) => C=9, contraction 2^{-k}",
+      "native_eft": "Split-Desert (GRH43a/44/45a): r_PX(2..P_split-1)=0, delta=2 => C=1+9/P_split, contraction 4^{-k}",
+      "gain_example": "D=85,507 (P_split=61): 7.84x factor drop (9 -> 1.148), k drops 8 -> 6"
+    },
+    {
+      "metric": "Ordinary vs PrimeEX Leading Coefficient",
+      "classical_baseline": "PrimeEX has 1/zeta(2) factor and requires RH-GUARD-28 half-line collar",
+      "native_eft": "Ordinary Epstein M_D^{(k+1)} eliminates zeta(2) penalty (1.645x stronger) & has ZERO Mellin collar",
+      "gain_example": "Universal finite-point Siegel reduction: k_ord<=k_PX + K+1 point checks M_D^{(2j+1)}(1)>0"
+    }
+  ]
+}

@@ -1,11 +1,13 @@
-import Operations.OMC.NegativePseudoPrimeParityBridge
-import RiemannHypothesis.Research.FiniteCutoffEvenDepthPsiFolding
-import RiemannHypothesis.Research.LegendreCosetShearAndPsiBridge
-import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
-import RiemannHypothesis.Research.HemisphereZeroDensityShellEngine
-import LegendreClosure.LegendreSingleSquareShellCapstone
-import LegendreClosure.LegendreWaveSumAndPvenFreeWindow
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import Operations.OMC.NegativePseudoPrimeParityBridge
+public import RiemannHypothesis.Research.FiniteCutoffEvenDepthPsiFolding
+public import RiemannHypothesis.Research.LegendreCosetShearAndPsiBridge
+public import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
+public import RiemannHypothesis.Research.HemisphereZeroDensityShellEngine
+public import LegendreClosure.LegendreSingleSquareShellCapstone
+public import LegendreClosure.LegendreWaveSumAndPvenFreeWindow
+public import Mathlib.NumberTheory.Chebyshev
 
 set_option autoImplicit false
 
@@ -21,9 +23,10 @@ open ExactFlickerTheorem.RiemannHypothesis.Research.FiniteCutoffEvenDepthPsiFold
 open ExactFlickerTheorem.RiemannHypothesis.Research.LegendreCosetShearAndPsiBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.HemisphereZeroDensityShellEngine
-open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CompressedAnchorsAndReciprocityArchiveImport
 open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone
 open ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow
+
+@[expose] public section
 
 export ExactFlickerTheorem.RiemannHypothesis.Research.HemisphereZeroDensityShellEngine
   (InSouthernHemisphere shellZeroIncrement finiteZeroShellSum
@@ -725,6 +728,8 @@ theorem legendreConjectureTarget_of_shortInterval_psi_or_zeroSum {S₀ : ℕ} (h
     fun {p} hp => nextPrime_gap_le_four_sqrt_add_two_of_legendre hLeg hp,
     fun {g} hg => firstIncidenceFloor_of_legendre hLeg hg,
     (legendre_iff_firstIncidenceFloor_twoN.2.1.mp hLeg)⟩
+
+end
 
 #print axioms oddDepthGeThree_shell_le_oddPowerCap
 #print axioms oddPowerCap_lt_two_mul_S

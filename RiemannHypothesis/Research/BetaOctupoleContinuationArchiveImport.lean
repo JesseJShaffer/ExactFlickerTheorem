@@ -1,4 +1,6 @@
-import RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation
+module
+
+public import RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation
 
 set_option autoImplicit false
 
@@ -9,6 +11,8 @@ open ExactFlickerTheorem.RiemannHypothesis.SingleSourceFlickerAndGaussBurau
   (lighthouseCoprimeSlots)
 open ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation
   (signedLighthouseWaveBlock)
+
+@[expose] public section
 
 /-!
 # Package 4A Archive Import (`GRH13`): Signed `β(s)` `p = 5` Octupole Continuation (`Re(s) > -2`)
@@ -617,6 +621,8 @@ theorem signedLighthouseWaveBlock_summable_of_neg_two_lt_re {A : ℕ}
   have hpos : (0 : ℝ) < ((j + 1 : ℕ) : ℝ) := by positivity
   rwa [Real.rpow_neg hpos.le] at h1
 
+
+end
 
 #print axioms beta_M0_and_M2_vanish_of_four_dvd
 #print axioms beta_M1_euler_lift_coprime

@@ -1,0 +1,73 @@
+{
+  "binding_offset": {
+    "E": 479001610,
+    "u0": 119750401,
+    "j_star": 419,
+    "first_winning_width": 840,
+    "korial_7_3": 840,
+    "w838_pairs": 0,
+    "F_720": 32,
+    "W_720": 0,
+    "F_840": 37,
+    "U_840": 36,
+    "W_840": 1
+  },
+  "bilateral_ladder": [
+    {
+      "M": 24,
+      "primes": [
+        5
+      ],
+      "single_arm_fraction": "1/4",
+      "exact_frac": "1/4",
+      "bilat_rep_E_mod_M": 2,
+      "bilat_sq_capable_count": 1,
+      "units_count": 4
+    },
+    {
+      "M": 120,
+      "primes": [
+        5
+      ],
+      "single_arm_fraction": "2/16",
+      "exact_frac": "1/8",
+      "bilat_rep_E_mod_M": 2,
+      "bilat_sq_capable_count": 1,
+      "units_count": 16
+    },
+    {
+      "M": 840,
+      "primes": [
+        5,
+        7
+      ],
+      "single_arm_fraction": "6/96",
+      "exact_frac": "1/16",
+      "bilat_rep_E_mod_M": 2,
+      "bilat_sq_capable_count": 1,
+      "units_count": 96
+    },
+    {
+      "M": 9240,
+      "primes": [
+        5,
+        7,
+        11
+      ],
+      "single_arm_fraction": "30/960",
+      "exact_frac": "1/32",
+      "bilat_rep_E_mod_M": 2,
+      "bilat_sq_capable_count": 3,
+      "units_count": 960
+    }
+  ],
+  "cubic_E2310_check": {
+    "F": 236,
+    "W": 167,
+    "U_semiprime": 66,
+    "U_primeSq": 3,
+    "exact_partition": true,
+    "two_sqf_eq": true
+  },
+  "all_checks_ok": true
+}

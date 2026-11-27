@@ -1,10 +1,12 @@
-import RiemannHypothesis.Research.ZeroCountingAndSmoothedLegendreDensity
-import RiemannHypothesis.Research.HemisphereZeroDensityToLegendreBridge
-import RiemannHypothesis.Research.LegendreCosetShearAndPsiBridge
-import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
-import LegendreClosure.LegendreSingleSquareShellCapstone
-import LegendreClosure.LegendreWaveSumAndPvenFreeWindow
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import RiemannHypothesis.Research.ZeroCountingAndSmoothedLegendreDensity
+public import RiemannHypothesis.Research.HemisphereZeroDensityToLegendreBridge
+public import RiemannHypothesis.Research.LegendreCosetShearAndPsiBridge
+public import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
+public import LegendreClosure.LegendreSingleSquareShellCapstone
+public import LegendreClosure.LegendreWaveSumAndPvenFreeWindow
+public import Mathlib.NumberTheory.Chebyshev
 
 set_option autoImplicit false
 
@@ -20,9 +22,10 @@ open ExactFlickerTheorem.RiemannHypothesis.Research.LegendreCosetShearAndPsiBrid
 open ExactFlickerTheorem.RiemannHypothesis.Research.HemisphereZeroDensityToLegendreBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.ZeroCountingAndSmoothedLegendreDensity
-open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CompressedAnchorsAndReciprocityArchiveImport
 open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone
 open ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow
+
+@[expose] public section
 
 export ExactFlickerTheorem.RiemannHypothesis.Research.ZeroCountingAndSmoothedLegendreDensity
   (backlundMainTerm backlundDyadicInc backlundDyadicInvSqClosedBound
@@ -393,6 +396,8 @@ theorem legendreConjectureTarget_of_smoothed_or_grh24_zeroSum {S₀ : ℕ} (hS�
     exact ⟨hLeg, fun {p} hp => nextPrime_gap_le_four_sqrt_add_two_of_legendre hLeg hp,
       fun {g} hg => firstIncidenceFloor_of_legendre hLeg hg, (legendre_iff_firstIncidenceFloor_twoN.2.1.mp hLeg)⟩
   · exact legendreConjectureTarget_of_shortInterval_psi_or_zeroSum hS₀ (Or.inr (Or.inr hSharpZ))
+
+end
 
 #print axioms oddPowerCap_lt_S_add_half
 #print axioms smoothedShellPsiSum_sub_theta_le_oddPowerCap

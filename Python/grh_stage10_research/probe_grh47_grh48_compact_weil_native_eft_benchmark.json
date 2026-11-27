@@ -1,0 +1,121 @@
+{
+  "all_checks_ok": true,
+  "anchors": [
+    {
+      "H": 30,
+      "L": 1.7005986908310777,
+      "pp_count": 16,
+      "grh8_counts": {
+        "d1": 10,
+        "even": 4,
+        "odd_ge3": 2,
+        "exact_partition": true
+      },
+      "kfree_recombination": {
+        "k=2_rel_err": 0.0,
+        "k=3_rel_err": 0.0
+      },
+      "infinite_prime_tail_C_H": 0.0,
+      "zeta_full_lambda_min": 0.010083188360490736,
+      "zeta_full_lambda_max": 0.18469177180712673,
+      "zeta_pole_killed_lambda_min": 0.04923323588367336,
+      "zeta_pole_killed_lambda_max": 0.16269824948138956,
+      "chi4_full_lambda_min": 0.033790025586519674,
+      "chi4_full_lambda_max": 1.4242777100733257,
+      "pole_killed_boost_factor": 4.88270516462684,
+      "label": "30=P3#"
+    },
+    {
+      "H": 210,
+      "L": 2.6735537653587342,
+      "pp_count": 60,
+      "grh8_counts": {
+        "d1": 46,
+        "even": 9,
+        "odd_ge3": 5,
+        "exact_partition": true
+      },
+      "kfree_recombination": {
+        "k=2_rel_err": 0.0,
+        "k=3_rel_err": 0.0
+      },
+      "infinite_prime_tail_C_H": 0.0,
+      "zeta_full_lambda_min": 0.0053455562827518606,
+      "zeta_full_lambda_max": 0.14496475017344446,
+      "zeta_pole_killed_lambda_min": 0.040523272169827824,
+      "zeta_pole_killed_lambda_max": 0.14200373225016497,
+      "chi4_full_lambda_min": 0.029414969139327698,
+      "chi4_full_lambda_max": 0.5671665476865373,
+      "pole_killed_boost_factor": 7.580739969118179,
+      "label": "210=P4#"
+    },
+    {
+      "H": 720,
+      "L": 3.2896256060050506,
+      "pp_count": 150,
+      "grh8_counts": {
+        "d1": 128,
+        "even": 14,
+        "odd_ge3": 8,
+        "exact_partition": true
+      },
+      "kfree_recombination": {
+        "k=2_rel_err": 0.0,
+        "k=3_rel_err": 0.0
+      },
+      "infinite_prime_tail_C_H": 0.0,
+      "zeta_full_lambda_min": 0.004225683233833254,
+      "zeta_full_lambda_max": 0.3420079472528247,
+      "zeta_pole_killed_lambda_min": 0.041613077966006384,
+      "zeta_pole_killed_lambda_max": 0.3285234656730868,
+      "chi4_full_lambda_min": 0.0398103897614954,
+      "chi4_full_lambda_max": 0.3151745716513005,
+      "pole_killed_boost_factor": 9.847656736981161,
+      "label": "720=6!"
+    },
+    {
+      "H": 900,
+      "L": 3.4011973816621555,
+      "pp_count": 178,
+      "grh8_counts": {
+        "d1": 154,
+        "even": 16,
+        "odd_ge3": 8,
+        "exact_partition": true
+      },
+      "kfree_recombination": {
+        "k=2_rel_err": 0.0,
+        "k=3_rel_err": 0.0
+      },
+      "infinite_prime_tail_C_H": 0.0,
+      "zeta_full_lambda_min": 0.005321356731709233,
+      "zeta_full_lambda_max": 0.3702779676661041,
+      "zeta_pole_killed_lambda_min": 0.05010721713922004,
+      "zeta_pole_killed_lambda_max": 0.3486163441472694,
+      "chi4_full_lambda_min": 0.05779720787328996,
+      "chi4_full_lambda_max": 0.3121277501987297,
+      "pole_killed_boost_factor": 9.416248461719926,
+      "label": "900=30^2"
+    }
+  ],
+  "native_eft_vs_classical_table": [
+    {
+      "metric": "Prime Tail Operator Bound C_H",
+      "classical_baseline": "Gabor Gaussian (GRH34): infinite tail C_H > 0, Nyquist collapse (RH-GUARD-25b) & t_0=0 fails",
+      "native_eft": "Compact-support [-L, L] Fejer/Box + ppFinset(H) (L = (1/2) log H): ZERO infinite prime tail (C_H = 0 identically)",
+      "gain_example": "Eliminates entire Chebyshev-Abel tail subtraction C_H on all anchors 30, 210, 720, 900"
+    },
+    {
+      "metric": "Pole Term Sensitivity & Rayleigh Margin",
+      "classical_baseline": "Full space lambda_min(zeta) hits small positive boundary (0.004226 at H=720, 0.005321 at H=900)",
+      "native_eft": "Codimension-2 pole-killed subspace {f_hat(+-i/2)=0} removes s=1 pole oscillation & boosts lambda_min ~10x",
+      "gain_example": "H=900 (Squarorial 30^2): 0.005321 -> 0.050107 (9.42x boost)"
+    },
+    {
+      "metric": "Prime-Power Structure & Recombination",
+      "classical_baseline": "Flat sum over n <= H without prime-depth or wheel structure",
+      "native_eft": "Exact GRH8 3-way depth split (chi_0 on ppEvenDepth) + exact k-free recombination invariance (k=2,3)",
+      "gain_example": "Exact partition across all 4 anchors & k=2,3 rel_err = 0.0"
+    }
+  ]
+}
