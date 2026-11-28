@@ -30,7 +30,8 @@ def interpolatory_weights(order):
         denom = (-1)**(degree-j) * math.factorial(j) * math.factorial(degree-j)
         weights.append(integral / denom)
     for k in range(order):
-        assert sum(w*F(j,degree)**k for j,w in enumerate(weights)) == F(1,k+1)
+        if sum(w*F(j,degree)**k for j,w in enumerate(weights)) != F(1,k+1):
+            raise ValueError(f"Quadrature weights failed their degree-{k} moment identity")
     return weights
 
 
@@ -60,19 +61,23 @@ def finite_kernels(u):
     return 2*half*sums[0],4*half**3*sums[1],4*half*sums[2]
 
 
-def coefficients():
+def coefficients(max_moment=MAX_MOMENT, panels=PANELS, scale=SCALE, source_bits=240):
+    # At u >= 4, 96*log(u) <= 34*u and exp(2*u)/8 >= 40*u+190.
+    if not 0 <= max_moment <= 48 or panels <= 16 or scale < 1 or not 1 <= source_bits <= 480:
+        raise ValueError("Invalid moment order, panel count, coefficient scale or source budget")
     iv.prec = 350
     ws = interpolatory_weights(ORDER)
     amplitude = sum(map(abs,ws))
-    moments = [[iv.mpf(0) for _ in range(MAX_MOMENT+1)] for _ in range(3)]
-    for t in range(PANELS*(ORDER-1)+1):
+    radius_ratio = F(16, panels)
+    moments = [[iv.mpf(0) for _ in range(max_moment+1)] for _ in range(3)]
+    for t in range(panels*(ORDER-1)+1):
         j = t%(ORDER-1)
-        w = ws[j] if j else ws[0] * (1 if t in (0,PANELS*(ORDER-1)) else 2)
-        u = interval(F(4*t,PANELS*(ORDER-1)))
+        w = ws[j] if j else ws[0] * (1 if t in (0,panels*(ORDER-1)) else 2)
+        u = interval(F(4*t,panels*(ORDER-1)))
         kers = finite_kernels(u)
-        weight = interval(4*w/PANELS)
+        weight = interval(4*w/panels)
         u2 = u*u
-        for k in range(MAX_MOMENT+1):
+        for k in range(max_moment+1):
             for acc, val in zip(moments,kers):
                 acc[k] += weight*val
             weight *= u2
@@ -80,15 +85,16 @@ def coefficients():
     for tag, seq in zip(('xi','chi4','chi12'),moments):
         bounds = []
         for k, value in enumerate(seq):
-            # Taylor remainder on radius 1/8, half-panel 1/128. Quadrature exact to order 63.
-            quad = F(4*2**30*5**(2*k), 16**ORDER) * F(16,15)*(1+amplitude)
-            error = quad + F(1,2**200) + F(4*4**(2*k),2**240)*(1+amplitude)
+            # Taylor remainder on radius 1/8, with quadrature exact through order 63.
+            quad = 4*2**30*5**(2*k)*radius_ratio**ORDER*(1+amplitude)/(1-radius_ratio)
+            error = quad + F(1,2**200) + F(4*4**(2*k),2**source_bits)*(1+amplitude)
             err = interval(error)
             factor = interval(F(math.factorial(k),math.factorial(2*k)))
-            a = factor*(value-err)*SCALE
-            b = factor*(value+err)*SCALE
+            a = factor*(value-err)*scale
+            b = factor*(value+err)*scale
             bounds.append([int(a.a)-1, int(b.b)+1])
-        assert all(0 < a <= b for a,b in bounds)
+        if any(a <= 0 or a > b for a,b in bounds):
+            raise ValueError(f"Unable to certify a positive moment enclosure for {tag}")
         out[tag] = bounds
     return out
 

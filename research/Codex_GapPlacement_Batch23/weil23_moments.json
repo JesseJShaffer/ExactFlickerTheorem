@@ -1,0 +1,110 @@
+{
+  "M": 256,
+  "character_census": [
+    [
+      5841911,
+      13,
+      13,
+      1557,
+      1557,
+      1,
+      1,
+      1522,
+      1522,
+      15,
+      15,
+      23493903,
+      23493903,
+      0,
+      0,
+      23491300,
+      23491300
+    ],
+    [
+      5841911,
+      13,
+      0,
+      1557,
+      1557,
+      1,
+      0,
+      1522,
+      -1522,
+      15,
+      0,
+      23493903,
+      23493903,
+      0,
+      0,
+      23491300,
+      -23491300
+    ],
+    [
+      16979549,
+      21,
+      1,
+      158891,
+      672,
+      1,
+      -1,
+      158629,
+      233,
+      7,
+      -1,
+      23336569,
+      5300,
+      0,
+      0,
+      23334193,
+      1559
+    ]
+  ],
+  "character_order": [
+    1,
+    -4,
+    -163
+  ],
+  "direct_prefix_intersections": 2048,
+  "exponent_class_count": [
+    46984748,
+    3354,
+    209
+  ],
+  "grid_order": [
+    "reflected_borrows",
+    "prefix_then_tail physical n mod 4 [0,1,2,3]: count,signed"
+  ],
+  "historical_d12_fields": "not measured; unused zero padding",
+  "interpolation_degree": 16,
+  "log_nonempty_interpolated": [
+    18956,
+    15009
+  ],
+  "mpfr_precision": 160,
+  "owner_count": [
+    29,
+    18,
+    12,
+    10,
+    8,
+    8,
+    46988226
+  ],
+  "owner_order": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    "remaining odd owners"
+  ],
+  "physical_cutoff_exclusive": 920106517,
+  "shape_order": [
+    "Fejer",
+    "Hann",
+    "B3",
+    "Sonine"
+  ],
+  "width": "2/25"
+}

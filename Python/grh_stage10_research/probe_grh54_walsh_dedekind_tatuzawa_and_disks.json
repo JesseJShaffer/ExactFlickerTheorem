@@ -1,0 +1,89 @@
+{
+  "walsh_conv_verified_deg": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "walsh_sturm_hyperbolic_verified_deg": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "primeEX_biquadratic_5_profiles": {
+    "split_split": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64
+    ],
+    "split_inert": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "inert_inert": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "split_ram": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "ram_inert": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ram_ram": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "prefixgoal_cex_d17_real_roots": 15,
+  "all_checks_ok": true
+}

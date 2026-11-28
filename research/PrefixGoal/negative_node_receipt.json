@@ -1,0 +1,93 @@
+{
+  "critical_span_controls": {
+    "chi12/13/0": {
+      "first_source": 125,
+      "order": 3,
+      "upper_squared_frequency": 2696
+    },
+    "chi12/16/31": {
+      "first_source": 125,
+      "order": 3,
+      "upper_squared_frequency": 9165
+    },
+    "chi12/32/0": {
+      "first_source": 125,
+      "order": 3,
+      "upper_squared_frequency": 29660
+    },
+    "chi12/48/0": {
+      "first_source": 125,
+      "order": 3,
+      "upper_squared_frequency": 87328
+    },
+    "chi4/13/0": {
+      "first_source": 27,
+      "order": 3,
+      "upper_squared_frequency": 4611
+    },
+    "chi4/16/31": {
+      "first_source": 81,
+      "order": 4,
+      "upper_squared_frequency": 14197
+    },
+    "chi4/32/0": {
+      "first_source": 27,
+      "order": 3,
+      "upper_squared_frequency": 47180
+    },
+    "chi4/48/0": {
+      "first_source": 27,
+      "order": 3,
+      "upper_squared_frequency": 135088
+    },
+    "xi/13/0": {
+      "first_source": 8,
+      "order": 3,
+      "upper_squared_frequency": 10794
+    },
+    "xi/16/31": {
+      "first_source": 32,
+      "order": 5,
+      "upper_squared_frequency": 27969
+    },
+    "xi/32/0": {
+      "first_source": 16,
+      "order": 4,
+      "upper_squared_frequency": 97346
+    },
+    "xi/48/0": {
+      "first_source": 16,
+      "order": 4,
+      "upper_squared_frequency": 265492
+    }
+  },
+  "degree": 1048576,
+  "derivative_majorant_integral": 45,
+  "direct_jensen_midpoints": {
+    "1": {
+      "first_source": 8,
+      "normalized_unsigned_integral_units_1e-6": [
+        94759,
+        103615
+      ],
+      "physical_sign": 1
+    },
+    "4": {
+      "first_source": 27,
+      "normalized_unsigned_integral_units_1e-6": [
+        95472,
+        104328
+      ],
+      "physical_sign": -1
+    },
+    "12": {
+      "first_source": 125,
+      "normalized_unsigned_integral_units_1e-6": [
+        95533,
+        104389
+      ],
+      "physical_sign": -1
+    }
+  },
+  "frequency_over_first_source_X": 6
+}

@@ -1,0 +1,155 @@
+{
+  "packet_checks": [
+    {
+      "D": 420128083,
+      "h": 1478,
+      "selected_order": 4,
+      "K": 2,
+      "endpoint_inequalities_pass": true,
+      "selected_comparison_pos": true,
+      "comparison_signs": [
+        "neg",
+        "pos",
+        "pos"
+      ]
+    },
+    {
+      "D": 100000197763,
+      "h": 25220,
+      "selected_order": 4,
+      "K": 2,
+      "endpoint_inequalities_pass": true,
+      "selected_comparison_pos": true,
+      "comparison_signs": [
+        "neg",
+        "pos",
+        "pos"
+      ]
+    },
+    {
+      "D": 2000000321587,
+      "h": 105129,
+      "selected_order": 6,
+      "K": 3,
+      "endpoint_inequalities_pass": true,
+      "selected_comparison_pos": true,
+      "comparison_signs": [
+        "neg",
+        "neg",
+        "pos"
+      ]
+    }
+  ],
+  "bracket_4_to_6": [
+    491962803360,
+    491973507857
+  ],
+  "bracket_6_to_8": [
+    1433093324571844,
+    1433141293946685
+  ],
+  "collar_series_identity_rel_err": 1.216377627582826e-21,
+  "batch20_erratum_repro": {
+    "int_mpfr_155": 2,
+    "floor_mpfr_155": 1,
+    "old_B20_1e9": [
+      328206581,
+      328366997
+    ],
+    "new_physical_1e12": [
+      324644987972,
+      324645490809
+    ]
+  },
+  "d1000003_k8_sigma075_collars": [
+    {
+      "D": 1000003,
+      "k": 8,
+      "op": "ordinary",
+      "physical": [
+        0,
+        0
+      ],
+      "pole": [
+        0,
+        0
+      ],
+      "prior_B21": [
+        0,
+        0
+      ],
+      "prior_intersects": true,
+      "sigma": "3/4",
+      "target": "1/8"
+    },
+    {
+      "D": 1000003,
+      "k": 8,
+      "op": "W30",
+      "physical": [
+        -1026438288380,
+        -1026437551037
+      ],
+      "pole": [
+        -1029091174722,
+        -1029091174721
+      ],
+      "prior_B21": [
+        -1046528125,
+        -994843778
+      ],
+      "prior_intersects": true,
+      "sigma": "3/4",
+      "target": "1/8"
+    },
+    {
+      "D": 1000003,
+      "k": 8,
+      "op": "W210",
+      "physical": [
+        -1128101237609,
+        -1128100500357
+      ],
+      "pole": [
+        -1130953197519,
+        -1130953197518
+      ],
+      "prior_B21": [
+        -1158386916,
+        -1085287764
+      ],
+      "prior_intersects": true,
+      "sigma": "3/4",
+      "target": "1/8"
+    },
+    {
+      "128b_h512": [
+        -1477996301302,
+        -1477984969552
+      ],
+      "192b_h2048": [
+        -1477992708361,
+        -1477991987750
+      ],
+      "D": 1000003,
+      "k": 8,
+      "op": "PX",
+      "physical": [
+        -1477992708399,
+        -1477991987660
+      ],
+      "pole": [
+        -1481320488381,
+        -1481320488380
+      ],
+      "prior_B21": [
+        -3078950518,
+        116309539
+      ],
+      "prior_intersects": true,
+      "sigma": "3/4",
+      "target": "1/8"
+    }
+  ],
+  "all_checks_ok": true
+}

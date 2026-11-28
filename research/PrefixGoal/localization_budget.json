@@ -1,0 +1,139 @@
+{
+  "growing_disks": {
+    "chi12": [
+      {
+        "R": 16,
+        "count_upper_4R": 26,
+        "exclusion_cost_bits": 364,
+        "last_required_source": 81,
+        "log2_sufficient_degree": 393,
+        "power_free_depth": 3,
+        "sufficient_eta_join_K": 106666
+      },
+      {
+        "R": 256,
+        "count_upper_4R": 125,
+        "exclusion_cost_bits": 2750,
+        "last_required_source": 214,
+        "log2_sufficient_degree": 2878,
+        "power_free_depth": 4,
+        "sufficient_eta_join_K": 5418800
+      },
+      {
+        "R": 1024,
+        "count_upper_4R": 281,
+        "exclusion_cost_bits": 7306,
+        "last_required_source": 347,
+        "log2_sufficient_degree": 7590,
+        "power_free_depth": 4,
+        "sufficient_eta_join_K": 37490000
+      },
+      {
+        "R": 4096,
+        "count_upper_4R": 652,
+        "exclusion_cost_bits": 19560,
+        "last_required_source": 566,
+        "log2_sufficient_degree": 20215,
+        "power_free_depth": 4,
+        "sufficient_eta_join_K": 265707530
+      }
+    ],
+    "chi4": [
+      {
+        "R": 16,
+        "count_upper_4R": 15,
+        "exclusion_cost_bits": 210,
+        "last_required_source": 36,
+        "log2_sufficient_degree": 228,
+        "power_free_depth": 4,
+        "sufficient_eta_join_K": 12481
+      },
+      {
+        "R": 256,
+        "count_upper_4R": 87,
+        "exclusion_cost_bits": 1914,
+        "last_required_source": 104,
+        "log2_sufficient_degree": 2004,
+        "power_free_depth": 5,
+        "sufficient_eta_join_K": 881791
+      },
+      {
+        "R": 1024,
+        "count_upper_4R": 214,
+        "exclusion_cost_bits": 5564,
+        "last_required_source": 175,
+        "log2_sufficient_degree": 5781,
+        "power_free_depth": 5,
+        "sufficient_eta_join_K": 7260590
+      },
+      {
+        "R": 4096,
+        "count_upper_4R": 506,
+        "exclusion_cost_bits": 15180,
+        "last_required_source": 288,
+        "log2_sufficient_degree": 15689,
+        "power_free_depth": 6,
+        "sufficient_eta_join_K": 53437121
+      }
+    ],
+    "xi": [
+      {
+        "R": 16,
+        "count_upper_4R": 7,
+        "exclusion_cost_bits": 98,
+        "last_required_source": 13,
+        "log2_sufficient_degree": 108,
+        "power_free_depth": 4
+      },
+      {
+        "R": 256,
+        "count_upper_4R": 49,
+        "exclusion_cost_bits": 1078,
+        "last_required_source": 39,
+        "log2_sufficient_degree": 1130,
+        "power_free_depth": 6
+      },
+      {
+        "R": 1024,
+        "count_upper_4R": 128,
+        "exclusion_cost_bits": 3328,
+        "last_required_source": 68,
+        "log2_sufficient_degree": 3459,
+        "power_free_depth": 7
+      },
+      {
+        "R": 4096,
+        "count_upper_4R": 336,
+        "exclusion_cost_bits": 10080,
+        "last_required_source": 118,
+        "log2_sufficient_degree": 10419,
+        "power_free_depth": 7
+      }
+    ]
+  },
+  "large_circle_recovery": {
+    "chi12": {
+      "radius": 600,
+      "simple_negative": 11,
+      "spare": "50267597821957044665/316912650057057350374175801344",
+      "starting_degree": 309485009821345068724781056,
+      "sufficient_eta_join_K": 3172,
+      "sufficient_smooth_source": 48
+    },
+    "chi4": {
+      "radius": 920,
+      "simple_negative": 10,
+      "spare": "478973838495901153/1267650600228229401496703205376",
+      "starting_degree": 309485009821345068724781056,
+      "sufficient_eta_join_K": 1224,
+      "sufficient_smooth_source": 28
+    },
+    "xi": {
+      "radius": 1550,
+      "simple_negative": 6,
+      "spare": "4160170084020534473/1267650600228229401496703205376",
+      "starting_degree": 309485009821345068724781056,
+      "sufficient_smooth_source": 13
+    }
+  }
+}
