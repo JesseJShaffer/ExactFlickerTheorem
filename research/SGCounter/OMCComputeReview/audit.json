@@ -1,0 +1,85 @@
+{
+  "dual_grid_endpoint_checks": {
+    "eisen": 1350,
+    "gauss": 1350
+  },
+  "existing_c4": {
+    "A_0_0": {
+      "norm_E_quad": 568,
+      "reim_E_quad": 240
+    },
+    "A_1_0": {
+      "norm_E_quad": 568,
+      "reim_E_quad": 504
+    },
+    "A_1_2": {
+      "norm_E_quad": 362,
+      "reim_E_quad": 264
+    },
+    "A_2_1": {
+      "norm_E_quad": 356,
+      "reim_E_quad": 266
+    }
+  },
+  "ideal_and_signed_checks": {
+    "ideal_arm_slot_comparisons": 25460,
+    "mirror_30_7_1": [
+      4,
+      1
+    ],
+    "signed_mirror_comparisons": 49245,
+    "valid_D23_ideals": 10
+  },
+  "ring_checks": {
+    "eisen": {
+      "depth_arm_slot_comparisons": 222432,
+      "pair_cells_PP_CP_PC_CC": [
+        1324,
+        785,
+        811,
+        3755
+      ],
+      "primality_bound": 1600,
+      "prime_self_arm_labels": 875,
+      "proper_above_square_cutoff_arm_labels": 2545,
+      "rows": 196,
+      "signed_slots": 9268,
+      "source_count": 13
+    },
+    "gauss": {
+      "depth_arm_slot_comparisons": 222432,
+      "pair_cells_PP_CP_PC_CC": [
+        942,
+        593,
+        620,
+        4764
+      ],
+      "primality_bound": 1600,
+      "prime_self_arm_labels": 618,
+      "proper_above_square_cutoff_arm_labels": 2542,
+      "rows": 196,
+      "signed_slots": 9268,
+      "source_count": 12
+    }
+  },
+  "species_phase_pairs": {
+    "eisen": {
+      "addresses": 4947,
+      "occupied_species_rotor_planes_per_arm": [
+        20,
+        20
+      ],
+      "ordered_species_pairs": 61,
+      "packed_payload_bytes": 24760
+    },
+    "gauss": {
+      "addresses": 4951,
+      "occupied_species_rotor_planes_per_arm": [
+        26,
+        26
+      ],
+      "ordered_species_pairs": 64,
+      "packed_payload_bytes": 32188
+    }
+  }
+}

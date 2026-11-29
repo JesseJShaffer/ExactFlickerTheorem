@@ -1,0 +1,42 @@
+{
+  "demodulation": {
+    "distinct_axis_signals": 3,
+    "distinct_signals_in_clip_x0_to1": 1,
+    "distinct_translated_signals": 4,
+    "possible_masks": 4
+  },
+  "disk": {
+    "exact_source_depth_labels": 17856,
+    "factor_profile_mismatches": 0,
+    "hemisphere_round_trips": 17856,
+    "maximum_sources_at_one_address": 5,
+    "multiple_distinct_sources": 6573,
+    "norm_limit": 10000,
+    "occupied_fine_species": 14,
+    "primary_addresses": 7854,
+    "source_count": 1232,
+    "source_power_clocks": 1280,
+    "species_mismatches": 0,
+    "threshold_strikes": 22873
+  },
+  "signed_scan": {
+    "native_pulse_comparisons": 178552,
+    "norm5_phases_on_row_one": [
+      [
+        3,
+        18,
+        68,
+        443,
+        1068
+      ],
+      [
+        2,
+        7,
+        57,
+        182,
+        2057
+      ]
+    ],
+    "source_depth_cases": 28
+  }
+}

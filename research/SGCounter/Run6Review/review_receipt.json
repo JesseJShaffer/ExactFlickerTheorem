@@ -1,0 +1,118 @@
+{
+  "algebra": {
+    "seeds": [
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "quadratic_self_inversive_defect": "123552/243049 - 40920*I/243049",
+    "single_generator_trace_at_17": "417/289 - 240*I/289",
+    "split_hecke_trace_at_17": "322/289"
+  },
+  "local_factor": {
+    "symbolic_generator_cases": 9,
+    "dimensions": [
+      2,
+      3,
+      4
+    ],
+    "trace_and_split_log_derivative_depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "pven": {
+    "changed_u2_letters_with_all_owners_replaced_by_one": 0,
+    "changed_u3_letters_with_all_owners_replaced_by_one": 1614,
+    "words": 112,
+    "steps": 2240,
+    "words_with_adjacent_cancellations": 112,
+    "fully_reduced_length_histogram": {
+      "0": 1,
+      "2": 1,
+      "4": 9,
+      "6": 20,
+      "8": 30,
+      "10": 26,
+      "12": 16,
+      "14": 7,
+      "16": 1,
+      "18": 1
+    }
+  },
+  "legendre": [
+    {
+      "S": 250,
+      "inclusive_last_shell": 500,
+      "fejer": {
+        "uniform_minimum_margin": 239.20817971231352,
+        "raw_half_open_ratio": 0.1852106065295083,
+        "inclusive_uniform_margin_ratio": 0.28120012021246765,
+        "normalized_one_sided_ratio": 0.02309290499705757
+      },
+      "hann": {
+        "uniform_minimum_margin": 239.20817971231352,
+        "raw_half_open_ratio": 0.26014037671423035,
+        "inclusive_uniform_margin_ratio": 0.3963684619121586,
+        "normalized_one_sided_ratio": 0.0319056787757351
+      }
+    },
+    {
+      "S": 500,
+      "inclusive_last_shell": 1000,
+      "fejer": {
+        "uniform_minimum_margin": 487.06437310383177,
+        "raw_half_open_ratio": 0.161190601850967,
+        "inclusive_uniform_margin_ratio": 0.17998097248092348,
+        "normalized_one_sided_ratio": 0.02247008445550086
+      },
+      "hann": {
+        "uniform_minimum_margin": 487.06437310383177,
+        "raw_half_open_ratio": 0.21933193669029338,
+        "inclusive_uniform_margin_ratio": 0.24481170424015888,
+        "normalized_one_sided_ratio": 0.030208621252650687
+      }
+    },
+    {
+      "S": 1000,
+      "inclusive_last_shell": 2000,
+      "fejer": {
+        "uniform_minimum_margin": 984.8412308796495,
+        "raw_half_open_ratio": 0.09943499819170094,
+        "inclusive_uniform_margin_ratio": 0.1059385883244114,
+        "normalized_one_sided_ratio": 0.010493141429895382
+      },
+      "hann": {
+        "uniform_minimum_margin": 984.8412308796495,
+        "raw_half_open_ratio": 0.13273613263520273,
+        "inclusive_uniform_margin_ratio": 0.14143916827383593,
+        "normalized_one_sided_ratio": 0.013763837844109214
+      }
+    },
+    {
+      "S": 1250,
+      "inclusive_last_shell": 2500,
+      "fejer": {
+        "uniform_minimum_margin": 1234.3359264471653,
+        "raw_half_open_ratio": 0.08089525355941148,
+        "inclusive_uniform_margin_ratio": 0.08521812530411153,
+        "normalized_one_sided_ratio": 0.008368272239155771
+      },
+      "hann": {
+        "uniform_minimum_margin": 1234.3359264471653,
+        "raw_half_open_ratio": 0.10387007102213983,
+        "inclusive_uniform_margin_ratio": 0.1094283948313179,
+        "normalized_one_sided_ratio": 0.01074617934416357
+      }
+    }
+  ]
+}

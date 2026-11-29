@@ -22,7 +22,7 @@ Predictive placement windows that span the length of the local Factorial.
 Universal continuance of the factorial windows
 A Coordinate grid system lie CRT but with the quotient as well
 A bridge from Natural Numbers to Interger Space (And I think I bridged Real space but idk It was rushed), and a bridge from interger space to complex numbers to handle the sign flips.
-A projected circle from 0! to Infinity! to prove the numberline is effectivly a loop. (I was thinking about attacking divide by zero later on idk.)
+A projected circle from !0 to Infinity! to prove the numberline is effectivly a loop. (I was thinking about attacking divide by zero later on idk.)
 
 
 I dont know a lot about RH but I guess its a prime FFT? So you should be able to extract it from the FTDM wave because it contains all of that information and more.
@@ -36,3 +36,14 @@ This Kernel is a rebuild of the EZ_Zeros Kernel which is a rebuild of the FiberS
 I was in the process of rebuilding when the news broke so I thought I would just make the Interger/complex bridge so we could map the solution on.
 
 - I did give it a go but its a pretty big shifting of the gears from Goldbach, so there should be some pre-work done there.
+
+--
+Ok so a few updates
+
+We made some more expansions into complex space. I figured out it wasnt well built and I still had a casus irriduciblis problem so
+-
+Now the complex waveform has been created, it is sort of a FPSK with the angle carrying numeric data. 
+-
+Also updated the Pvens. - Primes are not odd. Lets be accepting. We have evens and Pvens. That is how it is. 
+-
+Also build the Gamorial anchors and extended flicker into complex space with some reformulations. So far so good? i think.

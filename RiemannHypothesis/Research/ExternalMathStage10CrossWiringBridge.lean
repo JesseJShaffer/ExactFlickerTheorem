@@ -12,6 +12,9 @@ public import RiemannHypothesis.Research.ConstructiveHighShiftGORZBridge
 public import RiemannHypothesis.Research.MultiplicativeChebyshevRealBridge
 public import RiemannHypothesis.Research.DeterministicFTDMExactSpeciesRHBridge
 public import RiemannHypothesis.Research.Imaginary2DContinuanceAndGamorialHub
+public import RiemannHypothesis.Research.Run3ImaginaryOmegaFlatteningAndBurauHub
+public import RiemannHypothesis.Research.Run4FPSKAndPvenClosureHub
+public import RiemannHypothesis.Research.Run5Wall1AndHeckeClosureHub
 
 set_option autoImplicit false
 
@@ -721,6 +724,117 @@ theorem stage10_imaginary2D_continuance_and_gamorial_wiring :
   obtain ⟨_, _, ⟨h4300, _, _⟩, ⟨_, _, _, _, h2500⟩⟩ :=
     stage10_2dGrid_hyperbolaDual_realChar4300_siegel1100_wiring
   exact ⟨⟨fun A B hB => (h1qr A B hB).1, ⟨h6l, h6g⟩, h8s, h9w9, h9b1⟩, h4300, h2500⟩
+
+/-- **Stage-10 Run-3 Capstone Wiring (`#10`, `#12a`, `#12b`, `#11`):**
+Cascades Bilateral Primorial Burau-MUR, 2D `ℤ[i]`/`ℤ[ω]`/`ℚ(√-23)` Native-Omega Flattening,
+Complex Quarter-Turn Euler & Bias, and Low-Freq Gamorial Odd-Species alongside Run-2,
+`4300`-log-strip, and `xiUnitDiskH` `1/2500` subdisk positivity. -/
+theorem stage10_run3_imaginary_omega_flattening_and_burau_wiring :
+    ((∀ (q : ℕ) (strikeIndices : List ℕ) (ds : List ℤ),
+        (FTDM_Orthogonal_WaveModulator.BurauGapRepresentation.primorialBurauStage 1 q [] strikeIndices ds).sum =
+          (q : ℤ) * ds.sum ∧
+        FTDM_Orthogonal_WaveModulator.BurauGapRepresentation.listQuadraticEnergy
+            (FTDM_Orthogonal_WaveModulator.BurauGapRepresentation.primorialBurauStage 1 q [] strikeIndices ds) =
+          (q : ℤ) * FTDM_Orthogonal_WaveModulator.BurauGapRepresentation.listQuadraticEnergy ds +
+            FTDM_Orthogonal_WaveModulator.BurauGapRepresentation.coalesceScheduleEnergyGain strikeIndices
+              (FTDM_Orthogonal_WaveModulator.BurauGapRepresentation.repeatStepList q ds)) ∧
+      (BilateralBurauMUREnergyBridge.toroidalMUREnergy 50 BilateralBurauMUREnergyBridge.ps50 ⟨0, 0⟩
+          BilateralBurauMUREnergyBridge.tile50_reim = 240 ∧
+       BilateralBurauMUREnergyBridge.toroidalMUREnergy 50 BilateralBurauMUREnergyBridge.ps50 ⟨0, 0⟩
+          BilateralBurauMUREnergyBridge.tile50_norm = 568) ∧
+      (∀ α : GaussInt, ImaginaryModularSignatureAndSpeciesBridge.gaussInPrimaryQ1 α →
+        ImaginaryModularSignatureAndSpeciesBridge.gaussPrimaryUnit
+            (ImaginaryNativeOmegaAndFlatteningBridge.gaussFlatten α) =
+          ImaginaryNativeOmegaAndFlatteningBridge.gaussQuarterTurnRotor α ∧
+        ImaginaryModularSignatureAndSpeciesBridge.gaussPrimaryPart
+            (ImaginaryNativeOmegaAndFlatteningBridge.gaussFlatten α) = α) ∧
+      (∀ (zp : ℂ), ‖zp‖ < 1 →
+        (1 - Complex.I * zp)⁻¹ * (1 + Complex.I * zp)⁻¹ = (1 + zp * zp)⁻¹) ∧
+      (∀ {W : ℕ}, 1 < W → Squarefree W →
+        Tendsto (fun R : ℝ => GamorialLowFreqAndOddSpeciesBridge.oddSpeciesTrace W R / R) atTop
+          (𝓝 (GamorialLowFreqAndOddSpeciesBridge.oddSpeciesSlope W)))) ∧
+    ((∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}, χ ^ 2 = 1 → χ ≠ 1 → ∀ {s : ℂ},
+        s.im ≠ 0 → 1 - 1 / (4300 * Real.log ((N : ℝ) * (|s.im| + 3))) ≤ s.re →
+        DirichletCharacter.LFunction χ s ≠ 0) ∧
+      (∀ u ∈ Metric.ball (0 : ℂ) (1 / 2500), xiUnitDiskH u ≠ 0)) := by
+  obtain ⟨⟨h10p, _, _, h240, h568, _⟩, ⟨_, h12fn, _⟩, ⟨_, _, h12qp, _⟩, ⟨h11o, _⟩⟩ :=
+    Run3ImaginaryOmegaFlatteningAndBurauHub.run3_imaginary_omega_flattening_and_burau_master_hub
+  obtain ⟨_, h4300, h2500⟩ := stage10_imaginary2D_continuance_and_gamorial_wiring
+  exact ⟨⟨fun q si ds => ⟨(h10p q si ds).1, (h10p q si ds).2.1⟩, ⟨h240, h568⟩, h12fn, h12qp, h11o⟩,
+    h4300, h2500⟩
+
+/-- **Stage-10 Run-4 Capstone Wiring (`#13`, `#14a`, `#14b`, `#15`, `#16` Locked Option D2):**
+Cascades 2D Gaussian `FPSK` phase keying, Eisenstein/Gauss Pven well-order & gap collapse,
+clipped `ℚ` kernel-coverage transfer & cyclic Burau energy, 9-channel `H_reg` (`V4-GUARD-2`)
+& Hecke `ψ_k`, and `lcmAnchorNat` octupole/pincer lighthouse closure alongside Run-3,
+`4300`-log-strip, and `xiUnitDiskH` `1/2500` subdisk positivity. -/
+theorem stage10_run4_fpsk_pven_hecke_lighthouse_wiring :
+    ((∀ d : GaussInt, d ≠ 0 →
+        (GaussianFPSKPhaseKeyingBridge.mkFPSKRowClock d).period *
+          (GaussianFPSKPhaseKeyingBridge.mkFPSKRowClock d).row_step = (gaussNormSq d).toNat) ∧
+      (∀ lo hi : ℕ,
+        ImaginaryPvenWellOrderAndBurauGapBridge.pvenToRunLengthHom
+          (ImaginaryPvenWellOrderAndBurauGapBridge.oddPvenLabeledGapPolynomial lo hi) =
+        FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation.oddCompositeRunPolynomial lo hi) ∧
+      (∀ {W : ℕ}, Squarefree W → ∀ E : ℕ,
+        (FlickerWaveform.PrefixCoset_Definition.bilateralPrefixCoset W E).card =
+          ∏ p ∈ W.primeFactors, (p - if p ∣ E then 1 else 2)) ∧
+      (∀ s : ℂ, 1 / 2 < s.re → GaussianNineChannelFPSKAndHRegBridge.hRegEuler s ≠ 0) ∧
+      (∀ B : ℕ, 5 ≤ B → ∀ s : ℂ, -2 < s.re →
+        Summable (fun j : ℕ =>
+          ComplexBridge.LighthouseQuadrupoleContinuation.signedLighthouseWaveBlock
+            (FlickerWaveform.EuclideanAnchorBridge.lcmAnchorNat B) (j + 1)
+            BetaOctupoleContinuationArchiveImport.chi4Z s))) ∧
+    ((∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}, χ ^ 2 = 1 → χ ≠ 1 → ∀ {s : ℂ},
+        s.im ≠ 0 → 1 - 1 / (4300 * Real.log ((N : ℝ) * (|s.im| + 3))) ≤ s.re →
+        DirichletCharacter.LFunction χ s ≠ 0) ∧
+      (∀ u ∈ Metric.ball (0 : ℂ) (1 / 2500), xiUnitDiskH u ≠ 0)) := by
+  obtain ⟨⟨h13clk, _⟩, ⟨_, _, _, _, h14gap, _⟩, ⟨_, _, _, _, _, h14cos, _⟩, ⟨_, _, _, h15reg, _⟩,
+      ⟨_, _, _, _, _, h16oct, _⟩⟩ :=
+    Run4FPSKAndPvenClosureHub.run4_fpsk_pven_coverage_hecke_lighthouse_master_hub
+  obtain ⟨_, h4300, h2500⟩ := stage10_run3_imaginary_omega_flattening_and_burau_wiring
+  exact ⟨⟨fun d hd => (h13clk d hd).1, h14gap, fun hsq E => h14cos hsq E,
+      fun s hs => (h15reg s hs).2, h16oct⟩, h4300, h2500⟩
+
+/-- **Stage-10 Run-5 Capstone Wiring (`D1` Wall #1, `2A` Column-Lattice, `H1` All-`k` & Low-Weight):**
+Unconditionally discharges `ContourResidueShiftContract` for primitive `L(s, χ)` and `ζ(s)`,
+wires unified discrete `ColumnLatticeClock` & mirror borrow, universal all-`k` (`k ≥ 1`)
+de la Vallée Poussin zero-free strip, and `k = 1, 2` all-`n` degree-2 Turán hyperbolicity
+alongside the `4300`-log-strip and `xiUnitDiskH` `1/2500` subdisk positivity. -/
+theorem stage10_run5_wall1_and_hecke_closure_wiring :
+    ((∀ {N : ℕ} [NeZero N], 2 ≤ N → ∀ {χ : DirichletCharacter ℂ N}, χ.IsPrimitive →
+        ∀ (N_cut : ℕ) {α : ℝ}, 0 < α → ∀ (t₀ : ℝ) {σ : ℝ}, 1 < σ →
+          ∃ ρ : ℕ → ℂ, ∃ m : ℕ → ℕ,
+            GuinandWeilContourMellinExplicitBridge.ContourResidueShiftContract χ N_cut α t₀ σ
+              (GuinandWeilHorizontalCapDecayBridge.dirichletArchAndPoleSide χ N_cut α t₀ σ)
+              (fun f => ∑' k : ℕ, (m k : ℝ) *
+                (GuinandWeilExplicitFormulaBridge.primeLogGaussianWeilKernel N_cut α t₀ f (ρ k - (1 / 2 : ℂ))).re)) ∧
+      (∀ (N_cut : ℕ) {α : ℝ}, 0 < α → ∀ (t₀ : ℝ) {σ : ℝ}, 1 < σ →
+        ∃ ρ : ℕ → ℂ, ∃ m : ℕ → ℕ,
+          GuinandWeilContourMellinExplicitBridge.ContourResidueShiftContract
+            (1 : DirichletCharacter ℂ 1) N_cut α t₀ σ
+            (GuinandWeilHorizontalCapDecayBridge.zetaArchAndPoleSide N_cut α t₀ σ)
+            (fun f => ∑' k : ℕ, (m k : ℝ) *
+              (GuinandWeilExplicitFormulaBridge.primeLogGaussianWeilKernel N_cut α t₀ f (ρ k - (1 / 2 : ℂ))).re)) ∧
+      (∀ E x d : ℤ, 0 < d →
+        ((E - x) / d, (E - x) % d) =
+          (E / d - x / d - UnifiedColumnLatticeFPSKClockBridge.mirrorBorrow E x d,
+           E % d - x % d + d * UnifiedColumnLatticeFPSKClockBridge.mirrorBorrow E x d)) ∧
+      (∃ c : ℝ, 0 < c ∧ ∀ {k : ℕ}, 1 ≤ k → ∀ {s : ℂ},
+        1 - c / Real.log ((k : ℝ) + |s.im| + 3) ≤ s.re →
+        HeckeAllKGaussLatticeAndGrowthPrelims.heckeLFunction k s ≠ 0) ∧
+      (∀ k : ℕ, k = 1 ∨ k = 2 → ∀ n : ℕ,
+        let γ := HeckeLowWeightThetaKernelPrelims.heckePolyaJensenGamma k
+        0 < γ n ∧ γ n * γ (n + 2) ≤ γ (n + 1) ^ 2 ∧
+          IsHyperbolicRealPoly (jensenPoly γ 2 n))) ∧
+    ((∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}, χ ^ 2 = 1 → χ ≠ 1 → ∀ {s : ℂ},
+        s.im ≠ 0 → 1 - 1 / (4300 * Real.log ((N : ℝ) * (|s.im| + 3))) ≤ s.re →
+        DirichletCharacter.LFunction χ s ≠ 0) ∧
+      (∀ u ∈ Metric.ball (0 : ℂ) (1 / 2500), xiUnitDiskH u ≠ 0)) := by
+  obtain ⟨⟨hD1_chi, hD1_zeta⟩, _, ⟨_, _, _, _, hMir⟩, ⟨_, _, _, _, hZFS⟩, ⟨_, _, _, _, _, _, hTur, _⟩⟩ :=
+    Run5Wall1AndHeckeClosureHub.run5_wall1_and_hecke_closure_master_hub.{0}
+  obtain ⟨_, h4300, h2500⟩ := stage10_run4_fpsk_pven_hecke_lighthouse_wiring
+  exact ⟨⟨hD1_chi, hD1_zeta, hMir, hZFS, hTur⟩, h4300, h2500⟩
 
 end
 
