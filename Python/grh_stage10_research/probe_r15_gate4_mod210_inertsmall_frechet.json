@@ -1,0 +1,73 @@
+{
+  "adm210_count": 15,
+  "all_adm210_containment": true,
+  "all_conservation_exact": true,
+  "all_squarefree_invariant": true,
+  "records": [
+    {
+      "D": 163,
+      "q": 11,
+      "hi": 1328,
+      "split_primes_below_sqrt": 0,
+      "S_mm_card": 20,
+      "twins": 11,
+      "inert_lo": 6,
+      "inert_hi": 5,
+      "both_comp": 2,
+      "surviving_mod210_classes_of_15": 10,
+      "global_margin": 11
+    },
+    {
+      "D": 163,
+      "q": 13,
+      "hi": 2194,
+      "split_primes_below_sqrt": 2,
+      "S_mm_card": 26,
+      "twins": 15,
+      "inert_lo": 7,
+      "inert_hi": 6,
+      "both_comp": 2,
+      "surviving_mod210_classes_of_15": 0,
+      "global_margin": 15
+    },
+    {
+      "D": 10343,
+      "q": 11,
+      "hi": 1328,
+      "split_primes_below_sqrt": 0,
+      "S_mm_card": 10,
+      "twins": 6,
+      "inert_lo": 4,
+      "inert_hi": 1,
+      "both_comp": 1,
+      "surviving_mod210_classes_of_15": 6,
+      "global_margin": 6
+    },
+    {
+      "D": 10343,
+      "q": 13,
+      "hi": 2194,
+      "split_primes_below_sqrt": 0,
+      "S_mm_card": 19,
+      "twins": 11,
+      "inert_lo": 6,
+      "inert_hi": 3,
+      "both_comp": 1,
+      "surviving_mod210_classes_of_15": 8,
+      "global_margin": 11
+    },
+    {
+      "D": 10343,
+      "q": 17,
+      "hi": 4910,
+      "split_primes_below_sqrt": 2,
+      "S_mm_card": 49,
+      "twins": 27,
+      "inert_lo": 14,
+      "inert_hi": 13,
+      "both_comp": 6,
+      "surviving_mod210_classes_of_15": 0,
+      "global_margin": 28
+    }
+  ]
+}

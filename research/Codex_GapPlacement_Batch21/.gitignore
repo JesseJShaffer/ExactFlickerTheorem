@@ -1,0 +1,6 @@
+# Local products of the native arithmetic engines.
+*.so
+/weil_mp
+*.part
+__pycache__/
+

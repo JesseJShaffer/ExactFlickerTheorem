@@ -4,6 +4,7 @@ public import RiemannHypothesis.ComplexBridge.DualChannelSQABackbone
 public import RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge
 public import RiemannHypothesis.Research.GuinandWeilExplicitFormulaBridge
 public import RiemannHypothesis.Research.NativeOmegaV4WeilAndAnchorBridge
+public import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
 public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.Analysis.Matrix.PosDef
 
@@ -20,6 +21,7 @@ open ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpec
 open ExactFlickerTheorem.RiemannHypothesis.Research.UnitCircleLiLaguerreAndFlickerBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.GuinandWeilExplicitFormulaBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.NativeOmegaV4WeilAndAnchorBridge
+open ExactFlickerTheorem.RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
 
 @[expose] public section
 
@@ -364,6 +366,20 @@ noncomputable def weilTailChebyshevAbelBound (α A_norm : ℝ) (B : ℕ) : ℝ :
     (1 + 1 / (α * Real.log (B : ℝ) - 1 / 2)) * Real.sqrt (B : ℝ) *
     Real.exp (-(α / 2) * (Real.log (B : ℝ)) ^ 2)
 
+/-- Parametric two-sided Chebyshev-Abel tail bound for weights obeying `C_lo B ≤ F B` and `F n ≤ C_up n`. -/
+noncomputable def weilTailChebyshevAbelBoundWith (C_up C_lo α A_norm : ℝ) (B : ℕ) : ℝ :=
+  ((C_up - C_lo) + C_up / (α * Real.log (B : ℝ) - 1 / 2)) *
+    (2 * Real.sqrt (Real.pi / (2 * α)) * A_norm) * Real.sqrt (B : ℝ) *
+    Real.exp (-(α / 2) * (Real.log (B : ℝ)) ^ 2)
+
+/-- Kummer `#073` + `GRH8` Chebyshev-Abel tail bound (`C_up = log 4 + log B / √B`, `C_lo = 0`). -/
+noncomputable def weilTailNativeKummerGrh8Bound (α A_norm : ℝ) (B : ℕ) : ℝ :=
+  weilTailChebyshevAbelBoundWith (kummerGrh8PsiRatio B) 0 α A_norm B
+
+/-- Native 30-wheel two-sided Chebyshev-Abel tail bound (`C_up = wheel30PsiRatio B`, `C_lo = wheel30LowerRatio B`). -/
+noncomputable def weilTailNativeWheel30Bound (α A_norm : ℝ) (B : ℕ) : ℝ :=
+  weilTailChebyshevAbelBoundWith (wheel30PsiRatio B) (wheel30LowerRatio B) α A_norm B
+
 /-- **Theorem 2 (`GRH26.2` — Elementary Telescoping `rpow` Tail Bound):**
     For ALL `B ≥ 1` and `q > 1`, `∑' k, (k + B + 1)^(-q) ≤ B^(1 - q) / (q - 1)`. -/
 theorem rpow_tail_telescoping_bound {B : ℕ} (hB : 1 ≤ B) {q : ℝ} (hq : 1 < q) :
@@ -447,7 +463,7 @@ theorem psi_step_eq_vm {n : ℕ} (hn : 1 ≤ n) :
     ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; lia
   rw [hsplit, Finset.sum_insert (by simp only [Finset.mem_Icc]; lia)]; ring
 
-private theorem gauss_tan_rpow_le {α : ℝ} (hα : 0 < α) {B0 n : ℕ} (hB0 : 1 ≤ B0) (hn : B0 ≤ n) :
+theorem gauss_tan_rpow_le {α : ℝ} (hα : 0 < α) {B0 n : ℕ} (hB0 : 1 ≤ B0) (hn : B0 ≤ n) :
     (Real.sqrt (n : ℝ))⁻¹ * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) ≤
       (B0 : ℝ) ^ (α * Real.log (B0 : ℝ)) * Real.exp (-(α / 2) * (Real.log (B0 : ℝ)) ^ 2) *
         (n : ℝ) ^ (-(α * Real.log (B0 : ℝ) + 1 / 2)) := by
@@ -490,6 +506,103 @@ private theorem sum_range_shift_eq_Icc (f : ℕ → ℝ) (B M : ℕ) :
       have := Finset.mem_Icc.mp hn; lia⟩)
     (fun _ _ => rfl)
 
+/-- Shared Gaussian pointwise majorant on `‖primePowerWeilTerm χZ g n‖`. -/
+theorem primePowerWeilTerm_gauss_bound (α : ℝ) (χZ : ℕ → ℂ) (hχ : ∀ n : ℕ, ‖χZ n‖ ≤ 1)
+    (g : ℝ → ℂ) {K : ℝ} (hK : 0 ≤ K) (n : ℕ)
+    (hgb : ‖g (Real.log (n : ℝ))‖ ≤ K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) ∧
+      ‖g (-Real.log (n : ℝ))‖ ≤ K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) :
+    ‖primePowerWeilTerm χZ g n‖ ≤
+      2 * K * (ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
+        Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) := by
+  unfold primePowerWeilTerm; split_ifs with hss
+  · have hvm_nn : 0 ≤ singleSourceVonMangoldtR n := by
+      rw [singleSourceFlicker_vonMangoldt_jumps_and_logDeriv_bridge.1]; exact ArithmeticFunction.vonMangoldt_nonneg
+    rw [norm_mul, norm_div, norm_neg, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
+      Real.norm_eq_abs, abs_of_nonneg hvm_nn, abs_of_nonneg (Real.sqrt_nonneg _)]
+    have hsum_g : ‖χZ n * g (Real.log (n : ℝ)) + starRingEnd ℂ (χZ n) * g (-Real.log (n : ℝ))‖ ≤
+        2 * K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) := by
+      refine (norm_add_le _ _).trans ?_; rw [norm_mul, norm_mul, Complex.norm_conj]
+      have h1 := (mul_le_mul (hχ n) hgb.1 (norm_nonneg _) zero_le_one).trans (by rw [one_mul])
+      have h2 := (mul_le_mul (hχ n) hgb.2 (norm_nonneg _) zero_le_one).trans (by rw [one_mul]); linarith
+    rw [singleSourceFlicker_vonMangoldt_jumps_and_logDeriv_bridge.1]
+    calc ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
+          ‖χZ n * g (Real.log (n : ℝ)) + starRingEnd ℂ (χZ n) * g (-Real.log (n : ℝ))‖
+        ≤ ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
+            (2 * K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) :=
+          mul_le_mul_of_nonneg_left hsum_g (div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _))
+      _ = _ := by ring
+  · simp only [norm_zero]
+    exact mul_nonneg (by linarith) (mul_nonneg (div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)) (Real.exp_pos _).le)
+
+/-- **Parametric Two-Sided Chebyshev-Abel Tail Engine** for any nonnegative sequence `f : ℕ → ℝ`
+    with cumulative sums `F n = ∑ k ∈ Icc 1 n, f k` satisfying `C_lo B ≤ F B` and `F n ≤ C_up n` (`n ≥ B`). -/
+theorem nativeAbel_nonneg_seq_tail_bound
+    {α A_norm C_up C_lo : ℝ} (hα : 0 < α) (hA : 0 ≤ A_norm) (hClo : 0 ≤ C_lo) (hClo_up : C_lo ≤ C_up)
+    (f : ℕ → ℝ) (_hf_nn : ∀ n : ℕ, 0 ≤ f n) (T : ℕ → ℂ) {B : ℕ} (hB1 : 1 ≤ B) (hcond : 1 / 2 < α * Real.log (B : ℝ))
+    (hT : ∀ n : ℕ, B + 1 ≤ n → ‖T n‖ ≤ 2 * (Real.sqrt (Real.pi / (2 * α)) * A_norm) * (f n / Real.sqrt (n : ℝ) * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)))
+    (hF_up : ∀ n : ℕ, B ≤ n → ∑ k ∈ Finset.Icc 1 n, f k ≤ C_up * (n : ℝ)) (hF_lo : C_lo * (B : ℝ) ≤ ∑ k ∈ Finset.Icc 1 B, f k) :
+    Summable (fun k : ℕ => ‖T (k + (B + 1))‖) ∧ ∑' k : ℕ, ‖T (k + (B + 1))‖ ≤ weilTailChebyshevAbelBoundWith C_up C_lo α A_norm B ∧
+    ‖∑' k : ℕ, T (k + (B + 1))‖ ≤ weilTailChebyshevAbelBoundWith C_up C_lo α A_norm B := by
+  set C_u : ℝ := Real.sqrt (Real.pi / (2 * α)) * A_norm; have hC_u_nn : 0 ≤ C_u := mul_nonneg (Real.sqrt_nonneg _) hA
+  set uB : ℝ := Real.log (B : ℝ); have hB_pos : (0 : ℝ) < (B : ℝ) := by exact_mod_cast hB1
+  set qB : ℝ := α * uB + 1 / 2; have hqB : 1 < qB := by dsimp only [qB]; linarith
+  have hsub_nn : 0 ≤ C_up - C_lo := sub_nonneg.mpr hClo_up; have hCup_nn : 0 ≤ C_up := hClo.trans hClo_up
+  let F : ℕ → ℝ := fun n => ∑ k ∈ Finset.Icc 1 n, f k
+  have hF_step : ∀ n : ℕ, 1 ≤ n → F n - F (n - 1) = f n := fun n hn1 => by
+    have hs : Finset.Icc 1 n = insert n (Finset.Icc 1 (n - 1)) := by ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; lia
+    dsimp only [F]; rw [hs, Finset.sum_insert (by simp only [Finset.mem_Icc]; lia)]; ring
+  let w : ℕ → ℝ := fun n => (Real.sqrt (n : ℝ))⁻¹ * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)
+  have hw_nn : ∀ n : ℕ, 0 ≤ w n := fun n => mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (Real.exp_pos _).le
+  have hw_anti : ∀ {m n : ℕ}, 1 ≤ m → m ≤ n → w n ≤ w m := fun {m n} hm hmn => by
+    have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+    have hmnR : (m : ℝ) ≤ (n : ℝ) := by exact_mod_cast hmn
+    exact mul_le_mul (inv_anti₀ (Real.sqrt_pos.mpr hm_pos) (Real.sqrt_le_sqrt hmnR))
+      (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left (pow_le_pow_left₀ (Real.log_nonneg (by exact_mod_cast hm)) (Real.log_le_log hm_pos hmnR) 2) (by linarith)))
+      (Real.exp_pos _).le (inv_nonneg.mpr (Real.sqrt_nonneg _))
+  have htelB := rpow_tail_telescoping_bound hB1 hqB
+  have hpart_le : ∀ M : ℕ, ∑ k ∈ Finset.range M, ‖T (k + (B + 1))‖ ≤ weilTailChebyshevAbelBoundWith C_up C_lo α A_norm B := fun M => by
+    rcases eq_or_ne M 0 with rfl | hM0
+    · rw [Finset.sum_range_zero]; unfold weilTailChebyshevAbelBoundWith; have hden : 0 < α * Real.log (B : ℝ) - 1 / 2 := sub_pos.mpr hcond; positivity
+    · have hM1 : 1 ≤ M := Nat.pos_of_ne_zero hM0; rw [sum_range_shift_eq_Icc (fun n => ‖T n‖) B M]
+      have h1 : ∑ n ∈ Finset.Icc (B + 1) (B + M), ‖T n‖ ≤ 2 * C_u * ∑ n ∈ Finset.Icc (B + 1) (B + M), f n * w n := by
+        rw [Finset.mul_sum]; refine Finset.sum_le_sum fun n hn => ?_; simpa [w, div_eq_mul_inv, mul_assoc] using hT n (Finset.mem_Icc.mp hn).1
+      have h2 : ∑ n ∈ Finset.Icc (B + 1) (B + M), f n * w n ≤ (C_up - C_lo) * ((B : ℝ) * w (B + 1)) + C_up * ∑ n ∈ Finset.Icc (B + 1) (B + M), w n := by
+        have hid1 := abel_sum_Icc_identity F w B M hM1; have hid2 := abel_sum_Icc_identity (fun n => (n : ℝ)) w B M hM1
+        have hL1 : ∑ n ∈ Finset.Icc (B + 1) (B + M), f n * w n = ∑ n ∈ Finset.Icc (B + 1) (B + M), (F n - F (n - 1)) * w n :=
+          Finset.sum_congr rfl fun n hn => by rw [hF_step n (by have := (Finset.mem_Icc.mp hn).1; lia)]
+        have hL2 : ∑ n ∈ Finset.Icc (B + 1) (B + M), w n = ∑ n ∈ Finset.Icc (B + 1) (B + M), ((n : ℝ) - ((n - 1 : ℕ) : ℝ)) * w n := by
+          refine Finset.sum_congr rfl fun n hn => ?_
+          have hn1 : 1 ≤ n := by have := (Finset.mem_Icc.mp hn).1; lia
+          rw [Nat.cast_sub hn1, Nat.cast_one]; ring
+        have hterm_ab : ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), F n * (w n - w (n + 1)) ≤ C_up * ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), (n : ℝ) * (w n - w (n + 1)) := by
+          rw [Finset.mul_sum]; exact Finset.sum_le_sum fun n hn =>
+            (mul_le_mul_of_nonneg_right (hF_up n (by have := (Finset.mem_Icc.mp hn).1; lia)) (sub_nonneg.mpr (hw_anti (by have := (Finset.mem_Icc.mp hn).1; lia) (Nat.le_succ n)))).trans_eq (mul_assoc _ _ _)
+        have hlead : F (B + M) * w (B + M) ≤ C_up * (((B + M : ℕ) : ℝ) * w (B + M)) := (mul_le_mul_of_nonneg_right (hF_up (B + M) (by lia)) (hw_nn (B + M))).trans_eq (mul_assoc _ _ _)
+        have hsub_lo : C_lo * (B : ℝ) * w (B + 1) ≤ F B * w (B + 1) := mul_le_mul_of_nonneg_right hF_lo (hw_nn (B + 1))
+        calc ∑ n ∈ Finset.Icc (B + 1) (B + M), f n * w n = F (B + M) * w (B + M) - F B * w (B + 1) + ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), F n * (w n - w (n + 1)) := hL1.trans hid1
+          _ ≤ C_up * (((B + M : ℕ) : ℝ) * w (B + M)) - C_lo * (B : ℝ) * w (B + 1) + C_up * ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), (n : ℝ) * (w n - w (n + 1)) := by linarith
+          _ = (C_up - C_lo) * ((B : ℝ) * w (B + 1)) + C_up * (((B + M : ℕ) : ℝ) * w (B + M) - (B : ℝ) * w (B + 1) + ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), (n : ℝ) * (w n - w (n + 1))) := by ring
+          _ = (C_up - C_lo) * ((B : ℝ) * w (B + 1)) + C_up * ∑ n ∈ Finset.Icc (B + 1) (B + M), w n := by rw [← hid2, ← hL2]
+      have hBw : (B : ℝ) * w (B + 1) ≤ Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) := by
+        have hB_eq : (B : ℝ) * w B = Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) := by dsimp only [w, uB]; rw [← mul_assoc]; congr 1; rw [mul_inv_eq_iff_eq_mul₀ (Real.sqrt_pos.mpr hB_pos).ne', Real.mul_self_sqrt hB_pos.le]
+        exact (mul_le_mul_of_nonneg_left (hw_anti hB1 (Nat.le_succ B)) hB_pos.le).trans_eq hB_eq
+      have hwsum : ∑ n ∈ Finset.Icc (B + 1) (B + M), w n ≤ (1 / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) := by
+        rw [← sum_range_shift_eq_Icc w B M]
+        have hsum_r : ∑ k ∈ Finset.range M, w (k + (B + 1)) ≤ (B : ℝ) ^ (α * uB) * Real.exp (-(α / 2) * uB ^ 2) * ∑ k ∈ Finset.range M, ((k + (B + 1) : ℕ) : ℝ) ^ (-qB) := by
+          rw [Finset.mul_sum]; exact Finset.sum_le_sum fun k _ => gauss_tan_rpow_le hα hB1 (by lia)
+        have hts := hsum_r.trans (mul_le_mul_of_nonneg_left ((htelB.1.sum_le_tsum (Finset.range M) fun _ _ => Real.rpow_nonneg (Nat.cast_nonneg _) _).trans htelB.2) (by positivity))
+        have hpow_comb : (B : ℝ) ^ (α * uB) * ((B : ℝ) ^ (1 - qB) / (qB - 1)) = (1 / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) := by
+          calc (B : ℝ) ^ (α * uB) * ((B : ℝ) ^ (1 - qB) / (qB - 1)) = ((B : ℝ) ^ (α * uB) * (B : ℝ) ^ (1 - qB)) / (qB - 1) := by ring
+            _ = (B : ℝ) ^ (1 / 2 : ℝ) / (α * uB - 1 / 2) := by rw [← Real.rpow_add hB_pos]; congr 1 <;> [congr 1; skip] <;> [dsimp only [qB]; dsimp only [qB]] <;> ring
+            _ = (1 / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) := by rw [← Real.sqrt_eq_rpow]; ring
+        exact hts.trans_eq (by rw [mul_right_comm, hpow_comb])
+      have hcomb : ∑ n ∈ Finset.Icc (B + 1) (B + M), f n * w n ≤ ((C_up - C_lo) + C_up / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) :=
+        (h2.trans (add_le_add (mul_le_mul_of_nonneg_left hBw hsub_nn) (mul_le_mul_of_nonneg_left hwsum hCup_nn))).trans_eq (by ring)
+      exact (h1.trans (mul_le_mul_of_nonneg_left hcomb (by linarith))).trans_eq (by unfold weilTailChebyshevAbelBoundWith; dsimp only [C_u, uB]; ring)
+  have hsum_tail : Summable (fun k : ℕ => ‖T (k + (B + 1))‖) := summable_of_sum_range_le (fun _ => norm_nonneg _) hpart_le
+  have hts_norm : ∑' k : ℕ, ‖T (k + (B + 1))‖ ≤ weilTailChebyshevAbelBoundWith C_up C_lo α A_norm B := Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) hpart_le
+  exact ⟨hsum_tail, hts_norm, (norm_tsum_le_tsum_norm hsum_tail).trans hts_norm⟩
+
 /-- **Theorem 3 (`GRH26.3` — Elementary Tangent & Unconditional Mathlib Chebyshev-Abel Tail Bounds,
     and `RH-GUARD-16b` Bisection Scaling Law):** -/
 theorem primePowerWeilTail_elem_and_chebyshev_abel_bounds
@@ -521,27 +634,8 @@ theorem primePowerWeilTail_elem_and_chebyshev_abel_bounds
       (‖g (Real.log (n : ℝ))‖ ≤ K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) ∧
        ‖g (-Real.log (n : ℝ))‖ ≤ K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) →
       ‖primePowerWeilTerm χZ g n‖ ≤
-        2 * K * (ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
-          Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) := by
-    intro K hK n hn hgb; unfold primePowerWeilTerm; split_ifs with hss
-    · have hvm_nn : 0 ≤ singleSourceVonMangoldtR n := by
-        rw [singleSourceFlicker_vonMangoldt_jumps_and_logDeriv_bridge.1]; exact ArithmeticFunction.vonMangoldt_nonneg
-      rw [norm_mul, norm_div, norm_neg, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
-        Real.norm_eq_abs, abs_of_nonneg hvm_nn, abs_of_nonneg (Real.sqrt_nonneg _)]
-      have hsum_g : ‖χZ n * g (Real.log (n : ℝ)) + starRingEnd ℂ (χZ n) * g (-Real.log (n : ℝ))‖ ≤
-          2 * K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) := by
-        refine (norm_add_le _ _).trans ?_; rw [norm_mul, norm_mul, Complex.norm_conj]
-        have h1 := (mul_le_mul (hχ n) hgb.1 (norm_nonneg _) zero_le_one).trans (by rw [one_mul])
-        have h2 := (mul_le_mul (hχ n) hgb.2 (norm_nonneg _) zero_le_one).trans (by rw [one_mul]); linarith
-      rw [singleSourceFlicker_vonMangoldt_jumps_and_logDeriv_bridge.1]
-      calc ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
-            ‖χZ n * g (Real.log (n : ℝ)) + starRingEnd ℂ (χZ n) * g (-Real.log (n : ℝ))‖
-          ≤ ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
-              (2 * K * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) :=
-            mul_le_mul_of_nonneg_left hsum_g (div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _))
-        _ = _ := by ring
-    · simp only [norm_zero]
-      exact mul_nonneg (by linarith) (mul_nonneg (div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)) (Real.exp_pos _).le)
+        2 * K * (ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) :=
+    fun _ hK n _ hgb => primePowerWeilTerm_gauss_bound α χZ hχ g hK n hgb
   have helem : ∀ Cg : ℝ, 0 ≤ Cg →
       (∀ n : ℕ, B + 1 ≤ n → ‖g (Real.log (n : ℝ))‖ ≤ Cg * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) ∧
         ‖g (-Real.log (n : ℝ))‖ ≤ Cg * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)) →
@@ -647,115 +741,22 @@ theorem primePowerWeilTail_elem_and_chebyshev_abel_bounds
       1 / 2 < α * Real.log (B : ℝ) →
       Summable (fun n : ℕ => ‖primePowerWeilTerm χZ g n‖) ∧
       primePowerWeilSum χZ g = primePowerWeilPrefixAnchor (B + 1) χZ g + primePowerWeilTail B χZ g ∧
-      ‖primePowerWeilTail B χZ g‖ ≤ weilTailChebyshevAbelBound α A_norm B := by
-    intro A_norm hA hgb hcond
-    set C_u : ℝ := Real.sqrt (Real.pi / (2 * α)) * A_norm
-    have hC_u_nn : 0 ≤ C_u := mul_nonneg (Real.sqrt_nonneg _) hA
-    set uB : ℝ := Real.log (B : ℝ)
-    have hB_pos : (0 : ℝ) < (B : ℝ) := by linarith
-    set qB : ℝ := α * uB + 1 / 2
-    have hqB : 1 < qB := by dsimp only [qB]; linarith
-    let w : ℕ → ℝ := fun n => (Real.sqrt (n : ℝ))⁻¹ * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2)
-    have hw_nn : ∀ n : ℕ, 0 ≤ w n := fun n => mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (Real.exp_pos _).le
-    have hw_anti : ∀ {m n : ℕ}, 1 ≤ m → m ≤ n → w n ≤ w m := fun {m n} hm hmn => by
-      have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
-      have hmnR : (m : ℝ) ≤ (n : ℝ) := by exact_mod_cast hmn
-      have hs : (Real.sqrt (n : ℝ))⁻¹ ≤ (Real.sqrt (m : ℝ))⁻¹ :=
-        inv_anti₀ (Real.sqrt_pos.mpr hm_pos) (Real.sqrt_le_sqrt hmnR)
-      have hlm : 0 ≤ Real.log (m : ℝ) := Real.log_nonneg (by exact_mod_cast hm)
-      have hlog_le : Real.log (m : ℝ) ≤ Real.log (n : ℝ) := Real.log_le_log hm_pos hmnR
-      have hsq_le : Real.log (m : ℝ) ^ 2 ≤ Real.log (n : ℝ) ^ 2 :=
-        pow_le_pow_left₀ hlm hlog_le 2
-      have hexp : Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) ≤ Real.exp (-(α / 2) * (Real.log (m : ℝ)) ^ 2) :=
-        Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hsq_le (by linarith))
-      exact mul_le_mul hs hexp (Real.exp_pos _).le (inv_nonneg.mpr (Real.sqrt_nonneg _))
-    have htelB := rpow_tail_telescoping_bound (by lia : 1 ≤ B) hqB
-    have hpart_le : ∀ M : ℕ, ∑ k ∈ Finset.range M, ‖primePowerWeilTerm χZ g (k + (B + 1))‖ ≤
-        weilTailChebyshevAbelBound α A_norm B := by
-      intro M
-      rcases eq_or_ne M 0 with rfl | hM0
-      · rw [Finset.sum_range_zero]; unfold weilTailChebyshevAbelBound
-        have hpos1 : 0 ≤ Real.log 4 + 4 := by linarith [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4)]
-        have hpos2 : 0 ≤ 1 + 1 / (α * Real.log (B : ℝ) - 1 / 2) := by
-          have : 0 < α * Real.log (B : ℝ) - 1 / 2 := by linarith
-          positivity
-        positivity [Real.sqrt_nonneg (B : ℝ), Real.exp_pos (-(α / 2) * (Real.log (B : ℝ)) ^ 2)]
-      · have hM1 : 1 ≤ M := Nat.pos_of_ne_zero hM0
-        rw [sum_range_shift_eq_Icc (fun n => ‖primePowerWeilTerm χZ g n‖) B M]
-        have h1 : ∑ n ∈ Finset.Icc (B + 1) (B + M), ‖primePowerWeilTerm χZ g n‖ ≤
-            2 * C_u * ∑ n ∈ Finset.Icc (B + 1) (B + M), ArithmeticFunction.vonMangoldt n * w n := by
-          rw [Finset.mul_sum]; refine Finset.sum_le_sum fun n hn => ?_
-          have hlo := (Finset.mem_Icc.mp hn).1
-          simpa [w, div_eq_mul_inv, mul_assoc] using hterm_le C_u hC_u_nn n hlo (hgb n hlo)
-        have h2 : ∑ n ∈ Finset.Icc (B + 1) (B + M), ArithmeticFunction.vonMangoldt n * w n ≤
-            (Real.log 4 + 4) * ((B : ℝ) * w (B + 1) + ∑ n ∈ Finset.Icc (B + 1) (B + M), w n) := by
-          have hid1 := abel_sum_Icc_identity (fun n => Chebyshev.psi (n : ℝ)) w B M hM1
-          have hid2 := abel_sum_Icc_identity (fun n => (n : ℝ)) w B M hM1
-          have hL1 : ∑ n ∈ Finset.Icc (B + 1) (B + M), ArithmeticFunction.vonMangoldt n * w n =
-              ∑ n ∈ Finset.Icc (B + 1) (B + M), (Chebyshev.psi (n : ℝ) - Chebyshev.psi ((n - 1 : ℕ) : ℝ)) * w n :=
-            Finset.sum_congr rfl fun n hn => by rw [psi_step_eq_vm (by have := (Finset.mem_Icc.mp hn).1; lia)]
-          have hL2 : ∑ n ∈ Finset.Icc (B + 1) (B + M), w n =
-              ∑ n ∈ Finset.Icc (B + 1) (B + M), ((n : ℝ) - ((n - 1 : ℕ) : ℝ)) * w n :=
-            Finset.sum_congr rfl fun n hn => by
-              have hn1 : 1 ≤ n := by have := (Finset.mem_Icc.mp hn).1; lia
-              rw [Nat.cast_sub hn1, Nat.cast_one]; ring
-          rw [hL1, hid1, hL2, hid2]
-          set C_ψ : ℝ := Real.log 4 + 4
-          have hpsi_bd : ∀ n : ℕ, Chebyshev.psi (n : ℝ) ≤ C_ψ * (n : ℝ) := fun n =>
-            Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg n)
-          have hterm_ab : ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), Chebyshev.psi (n : ℝ) * (w n - w (n + 1)) ≤
-              C_ψ * ∑ n ∈ Finset.Icc (B + 1) (B + M - 1), (n : ℝ) * (w n - w (n + 1)) := by
-            rw [Finset.mul_sum]; refine Finset.sum_le_sum fun n hn => ?_
-            have hdiff_nn : 0 ≤ w n - w (n + 1) :=
-              sub_nonneg.mpr (hw_anti (by have := (Finset.mem_Icc.mp hn).1; lia) (Nat.le_succ n))
-            calc Chebyshev.psi (n : ℝ) * (w n - w (n + 1))
-                ≤ (C_ψ * (n : ℝ)) * (w n - w (n + 1)) := mul_le_mul_of_nonneg_right (hpsi_bd n) hdiff_nn
-              _ = C_ψ * ((n : ℝ) * (w n - w (n + 1))) := by ring
-          have hlead : Chebyshev.psi ((B + M : ℕ) : ℝ) * w (B + M) ≤ C_ψ * (((B + M : ℕ) : ℝ) * w (B + M)) :=
-            (mul_le_mul_of_nonneg_right (hpsi_bd (B + M)) (hw_nn (B + M))).trans_eq (mul_assoc _ _ _)
-          have hsub_nn : 0 ≤ Chebyshev.psi (B : ℝ) * w (B + 1) := mul_nonneg (Chebyshev.psi_nonneg _) (hw_nn _)
-          push_cast at hlead ⊢; linarith
-        have hBw : (B : ℝ) * w (B + 1) ≤ Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) := by
-          have hw_le : w (B + 1) ≤ w B := hw_anti (by lia) (Nat.le_succ B)
-          have hB_eq : (B : ℝ) * w B = Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) := by
-            dsimp only [w, uB]; rw [← mul_assoc]; congr 1
-            rw [mul_inv_eq_iff_eq_mul₀ (Real.sqrt_pos.mpr hB_pos).ne', Real.mul_self_sqrt hB_pos.le]
-          exact (mul_le_mul_of_nonneg_left hw_le hB_pos.le).trans_eq hB_eq
-        have hwsum : ∑ n ∈ Finset.Icc (B + 1) (B + M), w n ≤
-            (1 / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) * Real.exp (-(α / 2) * uB ^ 2) := by
-          rw [← sum_range_shift_eq_Icc w B M]
-          have hsum_r : ∑ k ∈ Finset.range M, w (k + (B + 1)) ≤
-              (B : ℝ) ^ (α * uB) * Real.exp (-(α / 2) * uB ^ 2) *
-                ∑ k ∈ Finset.range M, ((k + (B + 1) : ℕ) : ℝ) ^ (-qB) := by
-            rw [Finset.mul_sum]
-            exact Finset.sum_le_sum fun k _ => gauss_tan_rpow_le hα (by lia : 1 ≤ B) (by lia)
-          have hts := hsum_r.trans (mul_le_mul_of_nonneg_left
-            ((htelB.1.sum_le_tsum (Finset.range M) fun _ _ => Real.rpow_nonneg (Nat.cast_nonneg _) _).trans htelB.2)
-            (by positivity))
-          have hpow_comb : (B : ℝ) ^ (α * uB) * ((B : ℝ) ^ (1 - qB) / (qB - 1)) =
-              (1 / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) := by
-            calc (B : ℝ) ^ (α * uB) * ((B : ℝ) ^ (1 - qB) / (qB - 1))
-                = ((B : ℝ) ^ (α * uB) * (B : ℝ) ^ (1 - qB)) / (qB - 1) := by ring
-              _ = (B : ℝ) ^ (1 / 2 : ℝ) / (α * uB - 1 / 2) := by
-                  rw [← Real.rpow_add hB_pos]; congr 1
-                  · congr 1; dsimp only [qB]; ring
-                  · dsimp only [qB]; ring
-              _ = (1 / (α * uB - 1 / 2)) * Real.sqrt (B : ℝ) := by rw [← Real.sqrt_eq_rpow]; ring
-          refine hts.trans_eq ?_
-          rw [mul_right_comm, hpow_comb]
-        have hsum_comb := mul_le_mul_of_nonneg_left (add_le_add hBw hwsum)
-          (by linarith [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4)] : 0 ≤ Real.log 4 + 4)
-        have htot := h1.trans (mul_le_mul_of_nonneg_left (h2.trans hsum_comb) (by linarith))
-        refine htot.trans_eq ?_; unfold weilTailChebyshevAbelBound; dsimp only [C_u, uB]; ring
-    have hsum_tail_norm : Summable (fun k : ℕ => ‖primePowerWeilTerm χZ g (k + (B + 1))‖) :=
-      summable_of_sum_range_le (fun _ => norm_nonneg _) hpart_le
+      ‖primePowerWeilTail B χZ g‖ ≤ weilTailChebyshevAbelBound α A_norm B := fun A_norm hA hgb hcond => by
+    have hpsi_sum : ∀ m : ℕ, ∑ k ∈ Finset.Icc 1 m, ArithmeticFunction.vonMangoldt k = Chebyshev.psi (m : ℝ) :=
+      fun m => (log_lcmAnchor_eq_sum_vonMangoldt m).symm.trans (chebyshev_psi_eq_log_lcmAnchor m).symm
+    obtain ⟨hsum_tail_norm, _, hts⟩ := nativeAbel_nonneg_seq_tail_bound hα hA (le_refl (0 : ℝ))
+      (by linarith [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4)] : (0 : ℝ) ≤ Real.log 4 + 4)
+      ArithmeticFunction.vonMangoldt (fun _ => ArithmeticFunction.vonMangoldt_nonneg)
+      (primePowerWeilTerm χZ g) (by lia) hcond
+      (fun n hn => primePowerWeilTerm_gauss_bound α χZ hχ g (mul_nonneg (Real.sqrt_nonneg _) hA) n (hgb n hn))
+      (fun n _ => by rw [hpsi_sum n]; exact Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg n))
+      (by rw [zero_mul]; exact Finset.sum_nonneg fun _ _ => ArithmeticFunction.vonMangoldt_nonneg)
     have hsum_full_norm : Summable (fun n : ℕ => ‖primePowerWeilTerm χZ g n‖) :=
       (summable_nat_add_iff (B + 1)).mp hsum_tail_norm
     have hsplit : primePowerWeilSum χZ g = primePowerWeilPrefixAnchor (B + 1) χZ g + primePowerWeilTail B χZ g :=
       ((Summable.of_norm hsum_full_norm).sum_add_tsum_nat_add (B + 1)).symm
     have htail_bd : ‖primePowerWeilTail B χZ g‖ ≤ weilTailChebyshevAbelBound α A_norm B :=
-      (norm_tsum_le_tsum_norm hsum_tail_norm).trans
-        (Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) hpart_le)
+      hts.trans_eq (by unfold weilTailChebyshevAbelBoundWith weilTailChebyshevAbelBound; ring)
     exact ⟨hsum_full_norm, hsplit, htail_bd⟩
   refine ⟨helem, habel, ?_, ?_, ?_⟩
   · unfold lcmAnchorB; exact (Chebyshev.psi_eq_log_lcmUpto B).symm
@@ -781,10 +782,101 @@ theorem primePowerWeilTail_elem_and_chebyshev_abel_bounds
       _ ≤ Real.exp 0 := Real.exp_le_exp.mpr (mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith))
       _ = 1 := Real.exp_zero
 
+private theorem weilTailWith_lt_with_zeroLo
+    {C1_up C1_lo C2_up α A_norm : ℝ} {B : ℕ}
+    (hα : 0 < α) (hA : 0 < A_norm) (hB : 1 ≤ B) (hcond : 1 / 2 < α * Real.log (B : ℝ))
+    (hlo : 0 ≤ C1_lo) (hup : C1_up < C2_up) :
+    weilTailChebyshevAbelBoundWith C1_up C1_lo α A_norm B <
+      weilTailChebyshevAbelBoundWith C2_up 0 α A_norm B := by
+  have hd_pos : 0 < α * Real.log (B : ℝ) - 1 / 2 := sub_pos.mpr hcond
+  have hB_pos : (0 : ℝ) < (B : ℝ) := by exact_mod_cast hB
+  have hfac_pos : 0 < (2 * Real.sqrt (Real.pi / (2 * α)) * A_norm) * Real.sqrt (B : ℝ) *
+      Real.exp (-(α / 2) * (Real.log (B : ℝ)) ^ 2) := by positivity [Real.pi_pos]
+  have hcoeff : (C1_up - C1_lo) + C1_up / (α * Real.log (B : ℝ) - 1 / 2) <
+      (C2_up - 0) + C2_up / (α * Real.log (B : ℝ) - 1 / 2) := by
+    have hs := (sub_le_self C1_up hlo).trans_lt hup
+    have hd := div_lt_div_of_pos_right hup hd_pos
+    linarith
+  calc weilTailChebyshevAbelBoundWith C1_up C1_lo α A_norm B
+      = ((C1_up - C1_lo) + C1_up / (α * Real.log (B : ℝ) - 1 / 2)) *
+          ((2 * Real.sqrt (Real.pi / (2 * α)) * A_norm) * Real.sqrt (B : ℝ) *
+            Real.exp (-(α / 2) * (Real.log (B : ℝ)) ^ 2)) := by unfold weilTailChebyshevAbelBoundWith; ring
+    _ < ((C2_up - 0) + C2_up / (α * Real.log (B : ℝ) - 1 / 2)) *
+          ((2 * Real.sqrt (Real.pi / (2 * α)) * A_norm) * Real.sqrt (B : ℝ) *
+            Real.exp (-(α / 2) * (Real.log (B : ℝ)) ^ 2)) := mul_lt_mul_of_pos_right hcoeff hfac_pos
+    _ = weilTailChebyshevAbelBoundWith C2_up 0 α A_norm B := by unfold weilTailChebyshevAbelBoundWith; ring
+
+private lemma weilTailWith_zeroLo_eq_abel (α A_norm : ℝ) (B : ℕ) :
+    weilTailChebyshevAbelBoundWith (Real.log 4 + 4) 0 α A_norm B = weilTailChebyshevAbelBound α A_norm B := by
+  unfold weilTailChebyshevAbelBoundWith weilTailChebyshevAbelBound; ring
+
+/-- **`GRH36.3` (Native Kummer `#073` + `GRH8` & 30-Wheel Two-Sided Chebyshev-Abel Weil Tail Bounds):** -/
+theorem nativeChebyshev_kummer_and_wheel30_weil_tail_bounds
+    {α : ℝ} (hα : 0 < α) (χZ : ℕ → ℂ) (hχ : ∀ n : ℕ, ‖χZ n‖ ≤ 1) (g : ℝ → ℂ) {B : ℕ} (hB : 8 ≤ B) {A_norm : ℝ} (hA : 0 ≤ A_norm)
+    (hgb : ∀ n : ℕ, B + 1 ≤ n →
+      ‖g (Real.log (n : ℝ))‖ ≤ Real.sqrt (Real.pi / (2 * α)) * A_norm * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2) ∧
+      ‖g (-Real.log (n : ℝ))‖ ≤ Real.sqrt (Real.pi / (2 * α)) * A_norm * Real.exp (-(α / 2) * (Real.log (n : ℝ)) ^ 2))
+    (hcond : 1 / 2 < α * Real.log (B : ℝ)) :
+    Summable (fun n : ℕ => ‖primePowerWeilTerm χZ g n‖) ∧
+    primePowerWeilSum χZ g = primePowerWeilPrefixAnchor (B + 1) χZ g + primePowerWeilTail B χZ g ∧
+    ‖primePowerWeilTail B χZ g‖ ≤ weilTailNativeKummerGrh8Bound α A_norm B ∧
+    ‖primePowerWeilTail B χZ g‖ ≤ weilTailNativeWheel30Bound α A_norm B ∧
+    (0 < A_norm → weilTailNativeWheel30Bound α A_norm B < weilTailChebyshevAbelBound α A_norm B ∧
+      weilTailNativeKummerGrh8Bound α A_norm B < weilTailChebyshevAbelBound α A_norm B) := by
+  have hk_bd := log_lcmAnchor_kummer_grh8_upper_bound; have hw_bd := log_lcmAnchor_wheel30_factorial_bounds
+  have hk_nn : 0 ≤ kummerGrh8PsiRatio B :=
+    add_nonneg (Real.log_nonneg (by norm_num)) (div_nonneg (Real.log_nonneg (by exact_mod_cast (by lia : 1 ≤ B))) (Real.sqrt_nonneg _))
+  have hw_lo_nn : 0 ≤ wheel30LowerRatio B := le_max_left 0 _
+  have hw_pair := hw_bd.2.2.2.2.1 B B hB le_rfl
+  have hpt := fun n hn => primePowerWeilTerm_gauss_bound α χZ hχ g (mul_nonneg (Real.sqrt_nonneg _) hA) n (hgb n hn)
+  obtain ⟨hsum_tail_norm, _, hts_k⟩ := nativeAbel_nonneg_seq_tail_bound hα hA (le_refl (0 : ℝ)) hk_nn
+    ArithmeticFunction.vonMangoldt (fun _ => ArithmeticFunction.vonMangoldt_nonneg) (primePowerWeilTerm χZ g) (by lia) hcond hpt
+    (fun n hn => by rw [← log_lcmAnchor_eq_sum_vonMangoldt]; exact hk_bd.2.2.2 B n hB hn)
+    (by rw [zero_mul]; exact Finset.sum_nonneg fun _ _ => ArithmeticFunction.vonMangoldt_nonneg)
+  obtain ⟨_, _, hts_w⟩ := nativeAbel_nonneg_seq_tail_bound hα hA hw_lo_nn hw_pair.2.2.1
+    ArithmeticFunction.vonMangoldt (fun _ => ArithmeticFunction.vonMangoldt_nonneg) (primePowerWeilTerm χZ g) (by lia) hcond hpt
+    (fun n hn => by rw [← log_lcmAnchor_eq_sum_vonMangoldt]; exact (hw_bd.2.2.2.2.1 B n hB hn).1) (by rw [← log_lcmAnchor_eq_sum_vonMangoldt]; exact hw_pair.2.1)
+  have hsum_full_norm : Summable (fun n : ℕ => ‖primePowerWeilTerm χZ g n‖) := (summable_nat_add_iff (B + 1)).mp hsum_tail_norm
+  have hsplit : primePowerWeilSum χZ g = primePowerWeilPrefixAnchor (B + 1) χZ g + primePowerWeilTail B χZ g :=
+    ((Summable.of_norm hsum_full_norm).sum_add_tsum_nat_add (B + 1)).symm
+  refine ⟨hsum_full_norm, hsplit, hts_k, hts_w, fun hA_pos => ⟨?_, ?_⟩⟩
+  · exact (weilTailWith_lt_with_zeroLo hα hA_pos (by lia) hcond hw_lo_nn hw_pair.2.2.2).trans_eq
+      (weilTailWith_zeroLo_eq_abel α A_norm B)
+  · exact (weilTailWith_lt_with_zeroLo hα hA_pos (by lia) hcond le_rfl (hk_bd.2.2.1 B (by lia)).2.2).trans_eq
+      (weilTailWith_zeroLo_eq_abel α A_norm B)
+
+/-- Exact `B = 27720` anchor comparison: 30-wheel `<` Kummer-GRH8 `<` Mathlib `log 4 + 4`, cutting baseline tail by `> 4.8x`. -/
+theorem nativeChebyshev_27720_tail_improvement
+    {α A_norm : ℝ} (hα : 0 < α) (hA : 0 < A_norm) (hcond : 1 / 2 < α * Real.log (27720 : ℝ)) :
+    weilTailNativeWheel30Bound α A_norm 27720 < weilTailNativeKummerGrh8Bound α A_norm 27720 ∧
+    weilTailNativeKummerGrh8Bound α A_norm 27720 < weilTailChebyshevAbelBound α A_norm 27720 ∧
+    weilTailNativeWheel30Bound α A_norm 27720 < ((112 / 100 : ℝ) / (Real.log 4 + 4)) * weilTailChebyshevAbelBound α A_norm 27720 := by
+  have hw := log_lcmAnchor_wheel30_factorial_bounds.2.2.2.2.2; have hw_lo : 0 ≤ wheel30LowerRatio 27720 := le_max_left 0 _
+  have hcond' : 1 / 2 < α * Real.log ((27720 : ℕ) : ℝ) := by simpa using hcond
+  have hc_pos : 0 < Real.log 4 + 4 := by linarith [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4)]
+  refine ⟨weilTailWith_lt_with_zeroLo hα hA (by norm_num : 1 ≤ 27720) hcond' hw_lo hw.2.2.1,
+    (weilTailWith_lt_with_zeroLo hα hA (by norm_num : 1 ≤ 27720) hcond' le_rfl hw.2.2.2).trans_eq
+      (weilTailWith_zeroLo_eq_abel α A_norm 27720), ?_⟩
+  exact (weilTailWith_lt_with_zeroLo hα hA (by norm_num : 1 ≤ 27720) hcond' hw_lo
+      (hw.1.trans_eq (by norm_num : (1.12 : ℝ) = 112 / 100))).trans_eq (by
+    unfold weilTailChebyshevAbelBoundWith weilTailChebyshevAbelBound
+    rw [show (112 / 100 : ℝ) - 0 + (112 / 100 : ℝ) / (α * Real.log ((27720 : ℕ) : ℝ) - 1 / 2) =
+        (112 / 100 : ℝ) * (1 + 1 / (α * Real.log ((27720 : ℕ) : ℝ) - 1 / 2)) from by ring]
+    conv_lhs => rw [(div_mul_cancel₀ ((112 / 100 : ℝ)) hc_pos.ne').symm]
+    ring)
+
 end
 
+#print axioms weilKernel_factor
+#print axioms weilKernel_criticalLine_nonneg
 #print axioms multiFreqGaussian_fourier_conv_parseval_and_critical_psd
 #print axioms rpow_tail_telescoping_bound
+#print axioms psi_step_eq_vm
+#print axioms gauss_tan_rpow_le
+#print axioms primePowerWeilTerm_gauss_bound
+#print axioms nativeAbel_nonneg_seq_tail_bound
 #print axioms primePowerWeilTail_elem_and_chebyshev_abel_bounds
+#print axioms nativeChebyshev_kummer_and_wheel30_weil_tail_bounds
+#print axioms nativeChebyshev_27720_tail_improvement
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EFTGlobalWeilBasisAndTailEngine

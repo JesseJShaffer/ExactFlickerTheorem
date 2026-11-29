@@ -1,0 +1,8 @@
+.work/
+*.so
+*.o
+*.bin
+weil22_mp
+*.part
+__pycache__/
+*.log

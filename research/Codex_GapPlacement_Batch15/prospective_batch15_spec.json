@@ -1,0 +1,9 @@
+{
+  "batch": 15, "date": "2026-11-26", "freeze": "before numerical sweeps",
+  "t1": {"shell_indices":[10000000000,100000000000],"anchors":[2310,4620,30030,60060],"locations":["start","midpoint","end"],"local_odd_slots":2048,"depths":[1,2,3,4],"tile_odd_widths":[16,32,64,128],"control":"complete B14 shells at 1e8 and 1e9; report full-shell clock counts separately from local occupancy"},
+  "t2": {"windows":"all B14 T1b windows","beta_hundredths":[20,34],"gamma_hundredths":[40,45],"wheels":[210,2310],"D":[163,10343,77683,85507],"q":[11,13,17],"check_split_scope":true},
+  "t3": {"S":1000000000,"carrier":"complete open square shell; terminal dense dyadic cofactor bank and all H1 identity terms","index_bits":32,"exact_support":true,"pincer":"active composite second moment by distinct contributors and transverse depth"},
+  "t4": {"A":6227020800,"full_lag_interval":[0,259459200],"lag_to_E":"A+2j","upper_bank":"full anchored [A-A/12+1,A-1], guaranteed coverage by nested aligned apertures if wide correlations exceed runtime budget; distinguish exact measured carrier","apertures":[720,840,2310,4620,30030],"charts":["W0-W0","W0-W1","Extremis"],"rungs":[10,11,12,13],"seams":"interior first uncovered, last covered, first beyond stage, next rung separately","fixtures":[100,210,420,720,1000,2310],"runtime_max_share_exclusive":0.25},
+  "t5": {"D_max":500000,"domain":"negative odd fundamental -D, positive D","digits":65,"threshold":"0.24732","pxt":"pi^2*0.24732/6","comparison_v":"8*pi/sqrt(D)","matrix_B":[5,7,11],"matrix_dimension":[2,4],"alpha":"0.5","delta_t":"2","k":[2,3],"compare":"complete matrix and recombined split; filtered companion labeled separately"},
+  "custody":"hash canonical JSON bytes for each independent complete run and compare, time CPU and wall for each track; fail on invariant discrepancy; preserve all boundary witnesses"
+}

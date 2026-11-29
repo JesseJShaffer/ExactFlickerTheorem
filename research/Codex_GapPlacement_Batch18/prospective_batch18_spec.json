@@ -1,0 +1,78 @@
+{
+  "batch": 18,
+  "order": [
+    "t3",
+    "t1",
+    "t2",
+    "t4"
+  ],
+  "custody": "only this folder; verified source and payload digests; separate interpreter for each run; do not rebuild Lean",
+  "benchmarks": [
+    "tau vs actual positive Euler factors and GRH47a desert (first non-inert incl ramified)",
+    "ordinary vs PrimeEX prefactor and inert squares; signed or k-free weights require exact reconstruction",
+    "same-span compact full arithmetic versus tail norm and diagonal or Rayleigh bounds; width change is a different experiment",
+    "LPF ownership and exact physical clips versus full period and unrestricted cap"
+  ],
+  "t3": {
+    "range": 10000000,
+    "selection": "enumerate all negative fundamental discriminants and reduced-form class numbers; top 32 small L1 and 32 longest wholly inert prefixes above 485347 (break ties by L1), add high-end and global and named controls; ensure at least 50 distinct new champions",
+    "boundary": "direct interval positive ordinary coefficient sum at v=1 up through GRH48a K; compare classical, split-desert and exact local Euler bounds; independent Abel signed period with IBP and native unit support; isolate true negatives",
+    "weil": "same 39 legacy fixtures sharpened, distinguish signed full form from feasibility of old prefix margin; 4 compact shapes including cubic B-spline, M=2,4,8,16,32, horizons 30,210,720,900,27720,360360,720720,12252240; include zeta, -4,+12,-163,-462883 and high-period extremes. Shared parameters w=h; test separated translates and generator scales; certify eigen enclosures and signed 3-way split."
+  },
+  "t1": {
+    "range": [
+      10000000,
+      100000000000
+    ],
+    "extrapolation": 200000000000,
+    "targets": [
+      8,
+      16,
+      32
+    ],
+    "charts": "actual physical anchor stages where available; same clipped-shell symbolic recurrence and certified dominance/coarser full-shell comparison at large S; explicit onset envelope and countertests"
+  },
+  "t2": {
+    "alpha": [
+      "5/8",
+      "13/20",
+      "27/40"
+    ],
+    "X": [
+      1000000,
+      10000000,
+      100000000,
+      1000000000,
+      10000000000
+    ],
+    "q": [
+      31,
+      37,
+      41,
+      43,
+      47
+    ],
+    "origin": "proper divisor subperiods; include synchronized physical unions, exact common factor alignment; no new alpha=.60 runs"
+  },
+  "t4": {
+    "factorials": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "shifts": [
+      2,
+      24,
+      5040,
+      2310,
+      39916800
+    ],
+    "caps": "old winners on common donors only, raw clipped progression then disjoint head and quotient-stratified tail with separate evaluation after prediction; retain 6 rails, both width calibrations"
+  },
+  "budget": "T3 >=65% accepted CPU, active wall and primary implementation; T4 <15% each measured time; record weak alternatives and unresolved scope, no global theorem inferred from table"
+}

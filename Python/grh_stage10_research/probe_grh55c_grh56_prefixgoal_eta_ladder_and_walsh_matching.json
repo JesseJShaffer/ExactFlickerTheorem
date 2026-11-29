@@ -1,0 +1,97 @@
+{
+  "quadratic_sharpness_Gm": [
+    {
+      "m": 8,
+      "d": 32,
+      "rel_err": 1.0862841265056102,
+      "exceeds_one": true
+    },
+    {
+      "m": 16,
+      "d": 128,
+      "rel_err": 1.3286285469007257,
+      "exceeds_one": true
+    },
+    {
+      "m": 32,
+      "d": 512,
+      "rel_err": 1.4974410546104302,
+      "exceeds_one": true
+    },
+    {
+      "m": 64,
+      "d": 2048,
+      "rel_err": 1.5999518649607352,
+      "exceeds_one": true
+    }
+  ],
+  "euler_pentagonal_cube_eq_jacobi_through_q44": true,
+  "walsh_matched_factor_checks": [
+    {
+      "d": 100,
+      "Bstar": 9.0,
+      "L": 1.0,
+      "suff_lhs": 0.15463917525773196,
+      "f_at_neg_h": -0.284789644012945,
+      "f_at_pos_h": 0.3230240549828179,
+      "signs_ok": true
+    },
+    {
+      "d": 1000,
+      "Bstar": 100.0,
+      "L": 0.98,
+      "suff_lhs": 0.3252937538651826,
+      "f_at_neg_h": -0.06771064861588198,
+      "f_at_pos_h": 0.11232735518449806,
+      "signs_ok": true
+    },
+    {
+      "d": 10000,
+      "Bstar": 400.0,
+      "L": 1.02,
+      "suff_lhs": 0.43624503909780377,
+      "f_at_neg_h": -0.06741223435481979,
+      "f_at_pos_h": 0.028588549648316225,
+      "signs_ok": true
+    }
+  ],
+  "eta_even_join_ladder": [
+    {
+      "p": 1,
+      "K": 0,
+      "min_neg_d4_log_B_on_0_2": 4.188790232711659,
+      "cos_sign_changes_t0_20": 10
+    },
+    {
+      "p": 1,
+      "K": 1,
+      "min_neg_d4_log_B_on_0_2": 0.42058520240880815,
+      "cos_sign_changes_t0_20": 3
+    },
+    {
+      "p": 1,
+      "K": 2,
+      "min_neg_d4_log_B_on_0_2": 0.9817710817862404,
+      "cos_sign_changes_t0_20": 5
+    },
+    {
+      "p": 3,
+      "K": 0,
+      "min_neg_d4_log_B_on_0_2": 12.566370698134977,
+      "cos_sign_changes_t0_20": 7
+    },
+    {
+      "p": 3,
+      "K": 1,
+      "min_neg_d4_log_B_on_0_2": 1.2617556072264244,
+      "cos_sign_changes_t0_20": 1
+    },
+    {
+      "p": 3,
+      "K": 2,
+      "min_neg_d4_log_B_on_0_2": 2.945313245358721,
+      "cos_sign_changes_t0_20": 3
+    }
+  ],
+  "all_checks_ok": true
+}

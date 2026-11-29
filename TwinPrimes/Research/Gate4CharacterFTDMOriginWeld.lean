@@ -310,6 +310,36 @@ theorem single_prime_periodic_fluctuation_bound_and_all_even_moments
 --            KORIAL-3 INERT-CHAMPION TWIN-PRIME SURVIVAL BRIDGE (`R13.5`–`R13.6`)
 -- ============================================================================
 
+private theorem charFTDMLiveChannels_card_eq {D step b₁ b₂ : ℕ} {χ : ℕ → ℤ}
+    (Q_sel : Finset ℕ) (hχ : IsPrimeQuadChar D χ) (hD7 : 7 ≤ D) (hD34 : χ (D - 1) = -1)
+    (hb : b₁ ≤ b₂) (hcop_sD : Nat.Coprime step D) (hgap_D : ¬ (D ∣ (b₂ - b₁))) (hD_sel : D ∉ Q_sel)
+    (hQsel : ∀ q ∈ Q_sel, Nat.Prime q ∧ 5 ≤ q ∧ Nat.Coprime step q ∧ ¬ (q ∣ (b₂ - b₁))) :
+    4 * ((charFTDMLiveChannels D χ Q_sel step b₁ b₂).card : ℤ) =
+      ((D : ℤ) - 3) * ((∏ q ∈ Q_sel, (q - 2) : ℕ) : ℤ) := by
+  set P_sel := ∏ q ∈ Q_sel, q
+  have hD_pos : 0 < D := by linarith
+  have hPsel_pos : 0 < P_sel := Finset.prod_pos fun q hq => by have := (hQsel q hq).2.1; linarith
+  have hcop : Nat.Coprime D P_sel := Nat.Coprime.prod_right fun q hq => (hχ.hprime.coprime_iff_not_dvd).mpr
+    fun hd => hD_sel (((Nat.prime_dvd_prime_iff_eq hχ.hprime (hQsel q hq).1).mp hd) ▸ hq)
+  let g1 : ℕ → ℕ := fun r => if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 then 1 else 0
+  have hchi : ∀ b r, χ (step * (r % D) + b) = χ (step * r + b) := fun b r => by
+    rw [← hχ.hper, Nat.add_mod, Nat.mul_mod step (r % D), Nat.mod_mod, ← Nat.mul_mod, ← Nat.add_mod, hχ.hper]
+  have hS : (charFTDMLiveChannels D χ Q_sel step b₁ b₂).card =
+      ∑ r ∈ Finset.range (D * P_sel), g1 (r % D) * harmonicBothOpenInd Q_sel step b₁ b₂ (r % P_sel) := by
+    have htm : ∀ r, g1 (r % D) * harmonicBothOpenInd Q_sel step b₁ b₂ (r % P_sel) =
+        if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 ∧ harmonicBothOpenInd Q_sel step b₁ b₂ r = 1 then 1 else 0 := fun r => by
+      have hg : g1 (r % D) = g1 r := by dsimp only [g1]; rw [hchi b₁ r, hchi b₂ r]
+      rw [hg, harmonicBothOpenInd_per_r13b]; dsimp only [g1]; unfold harmonicBothOpenInd; split_ifs <;> simp_all
+    rw [Finset.sum_congr rfl fun r _ => htm r, Finset.sum_boole, Nat.cast_id]; rfl
+  rw [hS, sum_range_mul_crt_r13b hcop hD_pos hPsel_pos (fun a₁ a₂ => g1 a₁ * harmonicBothOpenInd Q_sel step b₁ b₂ a₂)]
+  simp only [← Finset.mul_sum, ← Finset.sum_mul]
+  have h1 : (∑ a₁ ∈ Finset.range D, g1 a₁) = (charChannelResidues D step b₁ b₂ χ (-1) (-1)).card := by
+    dsimp only [g1]; rw [Finset.sum_boole, Nat.cast_id]; rfl
+  have h2 : (∑ a₂ ∈ Finset.range P_sel, harmonicBothOpenInd Q_sel step b₁ b₂ a₂) = ∏ q ∈ Q_sel, (q - 2) := by
+    have hcrt := (harmonic_crt_exact_counts_and_periodic_non_extinction Q_sel step b₁ b₂ hQsel hb).1
+    unfold harmonicBothOpenInd; rw [Finset.sum_boole, Nat.cast_id]; simpa only [harmonicBothOpen] using hcrt
+  rw [h1, h2, Nat.cast_mul, ← mul_assoc, (jacobsthal_prime_quad_char_sum_and_four_channel_card hχ hb hcop_sD hgap_D).2.2.2.1 hD34]
+
 /-- **`R13.5`:** Gate 3B × Gate 4 Coupled Character-Channel FTDM Bank `2^t`-th Moment Origin Weld:
     For ANY odd prime `D ≥ 7` with `D ≡ 3 (mod 4)` (`IsPrimeQuadChar D χ`, `χ(D - 1) = -1`),
     ANY disjoint prime sets `Q_sel, Q_rem` (`D ∉ Q_sel`, `D ∉ Q_rem`, `q ≥ 5`), ANY `m : ℕ`,
@@ -385,54 +415,8 @@ theorem gate4_character_ftdm_channel_bank_higher_moment_origin_weld
         Finset.disjoint_left.mp hdisj hp (((Nat.prime_dvd_prime_iff_eq (hQsel p hp).1 (hQrem q hq).1).mp hd) ▸ hq))
   have hcop_tot_rem : Nat.Coprime P_tot_sel P_rem := Nat.Coprime.mul_left hcop_D_rem hcop_sel_rem
   -- Part 1: Exact coupled channel cardinality `4 * |S_live| = (D - 3) * Tw_sel`
-  have hcard : 4 * (S_live.card : ℤ) = ((D : ℤ) - 3) * (Tw_sel : ℤ) := by
-    let g1 : ℕ → ℕ := fun r => if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 then 1 else 0
-    let g2 : ℕ → ℕ := fun r => harmonicBothOpenInd Q_sel step b₁ b₂ r
-    have hg1_per : ∀ r, g1 (r % D) = g1 r := by
-      intro r; dsimp only [g1]
-      have h1 : χ (step * (r % D) + b₁) = χ (step * r + b₁) := by
-        rw [← hχ.hper, Nat.add_mod, Nat.mul_mod step (r % D), Nat.mod_mod, ← Nat.mul_mod, ← Nat.add_mod, hχ.hper]
-      have h2 : χ (step * (r % D) + b₂) = χ (step * r + b₂) := by
-        rw [← hχ.hper, Nat.add_mod, Nat.mul_mod step (r % D), Nat.mod_mod, ← Nat.mul_mod, ← Nat.add_mod, hχ.hper]
-      rw [h1, h2]
-    have hS_sum : S_live.card = ∑ r ∈ Finset.range (D * P_sel), g1 (r % D) * g2 (r % P_sel) := by
-      have hterm : ∀ r, g1 (r % D) * g2 (r % P_sel) =
-          if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 ∧
-            harmonicBothOpenInd Q_sel step b₁ b₂ r = 1 then 1 else 0 := by
-        intro r
-        rw [hg1_per r]
-        dsimp only [g1, g2]; rw [harmonicBothOpenInd_per_r13b]
-        by_cases h1 : χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1
-        · by_cases h2 : harmonicBothOpenInd Q_sel step b₁ b₂ r = 1
-          · have ht : χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 ∧
-                harmonicBothOpenInd Q_sel step b₁ b₂ r = 1 := ⟨h1.1, h1.2, h2⟩
-            simp only [eq_true h1, eq_true ht, ↓reduceIte]
-            rw [h2, mul_one]
-          · have h0 : harmonicBothOpenInd Q_sel step b₁ b₂ r = 0 := by
-              unfold harmonicBothOpenInd at h2 ⊢; split_ifs at h2 ⊢ <;> simp_all
-            have hfalse : ¬ (χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 ∧
-                harmonicBothOpenInd Q_sel step b₁ b₂ r = 1) := fun h => h2 h.2.2
-            simp only [eq_true h1, eq_false hfalse, ↓reduceIte]
-            rw [h0, mul_zero]
-        · have hfalse : ¬ (χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 ∧
-              harmonicBothOpenInd Q_sel step b₁ b₂ r = 1) := fun h => h1 ⟨h.1, h.2.1⟩
-          simp only [eq_false h1, eq_false hfalse, ↓reduceIte, zero_mul]
-      rw [Finset.sum_congr rfl fun r _ => hterm r, Finset.sum_boole, Nat.cast_id]
-      rfl
-    have hS_prod : S_live.card =
-        (charChannelResidues D step b₁ b₂ χ (-1) (-1)).card * Tw_sel := by
-      rw [hS_sum, sum_range_mul_crt_r13b hcop_D_sel hD_pos hPsel_pos (fun a₁ a₂ => g1 a₁ * g2 a₂)]
-      simp only [← Finset.mul_sum, ← Finset.sum_mul]
-      have h1 : (∑ a₁ ∈ Finset.range D, g1 a₁) = (charChannelResidues D step b₁ b₂ χ (-1) (-1)).card := by
-        dsimp only [g1]; rw [Finset.sum_boole, Nat.cast_id]; rfl
-      have h2 : (∑ a₂ ∈ Finset.range P_sel, g2 a₂) = Tw_sel := by
-        have hcrt := (harmonic_crt_exact_counts_and_periodic_non_extinction Q_sel step b₁ b₂ hQsel hb).1
-        dsimp only [g2]; unfold harmonicBothOpenInd
-        rw [Finset.sum_boole, Nat.cast_id]
-        simpa only [harmonicBothOpen] using hcrt
-      rw [h1, h2]
-    have hjac := (jacobsthal_prime_quad_char_sum_and_four_channel_card hχ hb hcop_sD hgap_D).2.2.2.1 hD34
-    rw [hS_prod, Nat.cast_mul, ← mul_assoc, hjac]
+  have hcard : 4 * (S_live.card : ℤ) = ((D : ℤ) - 3) * (Tw_sel : ℤ) :=
+    charFTDMLiveChannels_card_eq Q_sel hχ hD7 hD34 hb hcop_sD hgap_D hD_sel hQsel
   -- Part 2: Exact parallel channel-bank decomposition
   have hdecomp : ∀ a : ℕ, slidingWindowCount (P_tot_sel * P_rem) (m * P_tot_sel) f_all a =
       ∑ r ∈ S_live, slidingWindowCount P_rem m f_ch (shift a r) := by
@@ -831,10 +815,76 @@ theorem gate3b_gate4_korial3_origin_pinned_twin_survival_bridge
     rw [hcons.2.1, hdual.2.2.2.2, hPsplit_empty, Finset.sum_empty, zero_add]
   refine ⟨hTm, hTp, fun hlt => hsurv (by rw [hTm, hTp]; exact hlt)⟩
 
+/-- **`R13a → R13b` Unconditional Gate 4 Character-FTDM Exponential Chernoff Contraction Weld:**
+    Wires Gate 4's character-selected FTDM live bank (`P₁ = D · P_sel`, `4 · |S_live| = (D - 3) · Tw_sel`)
+    directly into `R13a`'s `single_hit_pure_nat_chernoff_contraction_and_zero_desert_bound` across `Q₂`,
+    yielding the frame-locked (`L = m · D · P_sel`) uniform exponential zero-desert ceiling
+    `P₂^{m · |S_live|} · |S_zero| ≤ (D · P_sel) · P₂ · (P₂ - Tw₂)^{m · |S_live|}`! -/
+theorem gate4_character_ftdm_exponential_chernoff_origin_weld
+    {D step b₁ b₂ L m : ℕ} {χ : ℕ → ℤ} (Q_sel Q₂ : Finset ℕ)
+    (hχ : IsPrimeQuadChar D χ) (hD7 : 7 ≤ D) (hD34 : χ (D - 1) = -1)
+    (hb : b₁ ≤ b₂) (hcop_sD : Nat.Coprime step D) (hgap_D : ¬ (D ∣ (b₂ - b₁)))
+    (hdisj : Disjoint Q_sel Q₂) (hD_sel : D ∉ Q_sel) (hD_Q₂ : D ∉ Q₂)
+    (hQsel : ∀ q ∈ Q_sel, Nat.Prime q ∧ 5 ≤ q ∧ Nat.Coprime step q ∧ ¬ (q ∣ (b₂ - b₁)))
+    (hQ₂ : ∀ q ∈ Q₂, Nat.Prime q ∧ 5 ≤ q ∧ Nat.Coprime step q ∧ ¬ (q ∣ (b₂ - b₁)) ∧
+      ∀ d ∈ Finset.Ico 1 L, twinAutocorrForbiddenCount step (b₂ - b₁) q d = 4) :
+    let P₁ := D * ∏ q ∈ Q_sel, q; let P₂ := ∏ q ∈ Q₂, q; let Tw₂ := ∏ q ∈ Q₂, (q - 2)
+    let S_live := charFTDMLiveChannels D χ Q_sel step b₁ b₂
+    let f₁ : ℕ → ℕ := fun r => (if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 then 1 else 0) *
+      harmonicBothOpenInd Q_sel step b₁ b₂ r
+    let S_zero := (Finset.range (P₁ * P₂)).filter
+      (fun a => slidingWindowCount (P₁ * P₂) L (fun j => f₁ j * harmonicBothOpenInd Q₂ step b₁ b₂ j) a = 0)
+    4 * (S_live.card : ℤ) = ((D : ℤ) - 3) * ((∏ q ∈ Q_sel, (q - 2) : ℕ) : ℤ) ∧
+    (P₂ ^ L * S_zero.card ≤ P₂ * singleHitZeroDesertChernoffNum P₁ L P₂ Tw₂ f₁) ∧
+    (∀ N_min : ℕ, (∀ a₁ ∈ Finset.range P₁, N_min ≤ slidingWindowCount P₁ L f₁ a₁) →
+      P₂ ^ N_min * S_zero.card ≤ P₁ * P₂ * (P₂ - Tw₂) ^ N_min) ∧
+    (L = m * P₁ → P₂ ^ (m * S_live.card) * S_zero.card ≤ P₁ * P₂ * (P₂ - Tw₂) ^ (m * S_live.card)) := by
+  dsimp only
+  set P_sel := ∏ q ∈ Q_sel, q; set P₁ := D * P_sel
+  set S_live := charFTDMLiveChannels D χ Q_sel step b₁ b₂
+  set f₁ : ℕ → ℕ := fun r => (if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 then 1 else 0) *
+    harmonicBothOpenInd Q_sel step b₁ b₂ r
+  have hP₁ : 0 < P₁ := Nat.mul_pos (by linarith) (Finset.prod_pos fun q hq => by have := (hQsel q hq).2.1; linarith)
+  have hf₁_01 : ∀ x, f₁ x = 0 ∨ f₁ x = 1 := fun x => by dsimp only [f₁]; unfold harmonicBothOpenInd; split_ifs <;> simp
+  have hf₁_per : ∀ x, f₁ (x % P₁) = f₁ x := fun x => by
+    have hchi : ∀ b, χ (step * (x % P₁) + b) = χ (step * x + b) := fun b => by
+      rw [← hχ.hper, Nat.add_mod, Nat.mul_mod step (x % P₁), Nat.mod_mod_of_dvd x (dvd_mul_right D P_sel),
+        ← Nat.mul_mod, ← Nat.add_mod, hχ.hper]
+    have h3 : harmonicBothOpenInd Q_sel step b₁ b₂ (x % P₁) = harmonicBothOpenInd Q_sel step b₁ b₂ x := by
+      rw [← harmonicBothOpenInd_per_r13b, Nat.mod_mod_of_dvd x (dvd_mul_left P_sel D), harmonicBothOpenInd_per_r13b]
+    dsimp only [f₁]; rw [hchi b₁, hchi b₂, h3]
+  have hQ₂_full : ∀ q ∈ Q₂, Nat.Prime q ∧ 5 ≤ q ∧ Nat.Coprime P₁ q ∧ Nat.Coprime step q ∧
+      ¬ (q ∣ (b₂ - b₁)) ∧ ∀ d ∈ Finset.Ico 1 L, twinAutocorrForbiddenCount step (b₂ - b₁) q d = 4 := fun q hq => by
+    rcases hQ₂ q hq with ⟨hq_pr, hq5, hcop_s, hgap_q, htw⟩
+    exact ⟨hq_pr, hq5, Nat.Coprime.mul_left ((hχ.hprime.coprime_iff_not_dvd).mpr fun hd =>
+      hD_Q₂ (((Nat.prime_dvd_prime_iff_eq hχ.hprime hq_pr).mp hd) ▸ hq))
+      (Nat.Coprime.prod_left fun p hp => ((hQsel p hp).1.coprime_iff_not_dvd).mpr fun hd =>
+        Finset.disjoint_left.mp hdisj hp (((Nat.prime_dvd_prime_iff_eq (hQsel p hp).1 hq_pr).mp hd) ▸ hq)), hcop_s, hgap_q, htw⟩
+  have hch := single_hit_pure_nat_chernoff_contraction_and_zero_desert_bound Q₂ hP₁ hf₁_01 hf₁_per hb hQ₂_full
+  refine ⟨charFTDMLiveChannels_card_eq Q_sel hχ hD7 hD34 hb hcop_sD hgap_D hD_sel hQsel, hch.2.2.1, hch.2.2.2, fun hLm => ?_⟩
+  refine hch.2.2.2 (m * S_live.card) fun a₁ _ => ?_
+  rw [hLm]
+  have hper : ∀ k, slidingWindowCount P₁ (k * P₁) f₁ a₁ = k * S_live.card := fun k => by
+    induction k with
+    | zero => simp [slidingWindowCount]
+    | succ k ih =>
+      rw [show (k + 1) * P₁ = k * P₁ + P₁ by ring]; unfold slidingWindowCount; rw [Finset.sum_range_add]
+      have htl : (∑ x ∈ Finset.range P₁, f₁ ((a₁ + (k * P₁ + x)) % P₁)) = S_live.card := by
+        have hs : ∀ x, f₁ ((a₁ + (k * P₁ + x)) % P₁) = f₁ ((x + a₁) % P₁) := fun x => by
+          rw [show a₁ + (k * P₁ + x) = (x + a₁) + k * P₁ by ring, Nat.add_mul_mod_self_right]
+        rw [Finset.sum_congr rfl fun x _ => hs x, sum_range_cyclic_shift hP₁ a₁ f₁]
+        have hfx : ∀ r, f₁ r = if χ (step * r + b₁) = -1 ∧ χ (step * r + b₂) = -1 ∧
+            harmonicBothOpenInd Q_sel step b₁ b₂ r = 1 then 1 else 0 := fun r => by
+          dsimp only [f₁]; unfold harmonicBothOpenInd; split_ifs <;> simp_all
+        rw [Finset.sum_congr rfl fun r _ => hfx r, Finset.sum_boole, Nat.cast_id]; rfl
+      rw [show (∑ x ∈ Finset.range (k * P₁), f₁ ((a₁ + x) % P₁)) = k * S_live.card from ih, htl, add_mul, one_mul]
+  exact (hper m).ge
+
 end
 
 #print axioms single_prime_periodic_fluctuation_bound_and_all_even_moments
 #print axioms gate4_character_ftdm_channel_bank_higher_moment_origin_weld
 #print axioms gate3b_gate4_korial3_origin_pinned_twin_survival_bridge
+#print axioms gate4_character_ftdm_exponential_chernoff_origin_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate4CharacterFTDMOriginWeld

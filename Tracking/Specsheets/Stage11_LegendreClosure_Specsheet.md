@@ -1,11 +1,11 @@
-# Stage 11 Specsheet — `LegendreClosure/` (`5` Modules: `#124`–`#128`, `v1.10.0`, `5/5` Pure Discrete $\mathbb{N} / \mathbb{Z} / \mathbb{Q}$)
+# Stage 11 Specsheet — `LegendreClosure/` (`6` Modules: `#124`–`#128` [`v1.10.0`], `#143` [`v1.13.1`], `6/6` Pure Discrete $\mathbb{N} / \mathbb{Z} / \mathbb{Q}$)
 
-- **Status:** **VERIFIED GREEN (`Phase 2 Complete`)** — all `5` pure-discrete modules (`#124`–`#128`, `3,555` lines, `82` public theorems, `84/84` `#print axioms` clean) compiled under `lake build LegendreClosure --wfail` (`4,294` jobs, `0` errors, `0` warnings, `0` transitive $\mathbb{R}/\mathbb{C}$ leaks across `1,704` Mathlib files); receipt logged at [Stage11_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage11_Build_And_Axioms.md) (`defaultTargets` untouched).
+- **Status:** **VERIFIED GREEN (`v1.13.1+`)** — all `6` pure-discrete modules (`#124`–`#128` specified below + `#143` `LegendreWaveSumAndPvenFreeWindow` [`140` lines, `4` pub thms, `4/4` clean] specified in [Stage12_SignedIntegerExtension_Specsheet.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/Stage12_SignedIntegerExtension_Specsheet.md)) compiled clean with `0` errors, `0` warnings, and `0` transitive $\mathbb{R}/\mathbb{C}$ leaks across `1,704` Mathlib files; receipt logged at [Stage11_Build_And_Axioms.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/Stage11_Build_And_Axioms.md) (`defaultTargets` untouched).
 - **Folder Architecture:**
-  - **Pure Discrete Capstone (`5` modules, `quarantined_rc: false`):** `LegendreClosure/` (`#124`–`#128`) — **100% pure $\mathbb{N} / \mathbb{Z} / \mathbb{Q}$, `0` $\mathbb{R}$ / $\mathbb{C}$ imports**, registered as an opt-in discrete library `LegendreClosure` in [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml).
+  - **Pure Discrete Capstone (`6` modules, `quarantined_rc: false`):** `LegendreClosure/` (`#124`–`#128`, `#143`) — **100% pure $\mathbb{N} / \mathbb{Z} / \mathbb{Q}$, `0` $\mathbb{R}$ / $\mathbb{C}$ imports**, registered as an opt-in discrete library `LegendreClosure` in [lakefile.toml](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/lakefile.toml).
   - **Zero Complex Bridge Contamination:** Strictly `0` imports from `Topologies.Domains.RealNumbers` (`#004`), `Topologies.ComplexExtensionTopology` (`#015`), `Operations.ReciprocityRules.ComplexReciprocalRules` (`#085`), or `RiemannHypothesis.ComplexBridge.*` (`#120`–`#123`). Allowed one-way discrete imports include Stage 9 `TwinPrimes/` (`#115`, `#117`, `#118`) and Stage 10's pure-discrete core `RiemannHypothesis.SingleSourceFlickerAndGaussBurau` (`#119`).
-- **Stage Role:** Clean-room formalization of the **Legendre Single-Square-Shell Closure, Universal $k$-Root Reciprocal Tower, K-orial FTDM Filter Bank, Gate-1 $W$-Phase Templates, Twin-Lane Blockage, Coordinate-Disjoint Dual Fibonacci Gears, First-Incidence Prime-Gap Reduction, and Subset-Exact Owner-Budget Goldbach Transfer**.
-- **Quarantine Summary:** `5 / 5` Discrete $\mathbb{N} / \mathbb{Z} / \mathbb{Q}$ (`quarantined_rc: false`). **`0` Main Backbone modules (`#001`–`#114`), `0` Stage 9 `TwinPrimes/` modules (`#115`–`#118`), and `0` Stage 10 `RiemannHypothesis/` modules (`#119`–`#123`) may EVER import any Stage 11 module.**
+- **Stage Role:** Clean-room formalization of the **Legendre Single-Square-Shell Closure, Universal $k$-Root Reciprocal Tower, K-orial FTDM Filter Bank, Gate-1 $W$-Phase Templates, Twin-Lane Blockage, Coordinate-Disjoint Dual Fibonacci Gears, First-Incidence Prime-Gap Reduction, Pven Free Window (`#143`), and Subset-Exact Owner-Budget Goldbach Transfer**.
+- **Quarantine Summary:** `6 / 6` Discrete $\mathbb{N} / \mathbb{Z} / \mathbb{Q}$ (`quarantined_rc: false`). **`0` Main Backbone modules (`#001`–`#114`), `0` Stage 9 `TwinPrimes/` modules (`#115`–`#118`), and `0` Stage 10 `RiemannHypothesis/` modules (`#119`–`#123`) may EVER import any Stage 11 module.**
 - **Toolchain Contract:** `leanprover/lean4:v4.36.0` + pinned Mathlib `v4.36.0`, `module`, explicit `public import` lines, `set_option autoImplicit false`, `@[expose] public section`, $< 900$ lines/file ($< 1{,}200$ hard cap), **`0` executable forbidden tokens or custom axioms** (`axioms` $\subseteq$ `{propext, Classical.choice, Quot.sound}`).
 
 ---
@@ -20,15 +20,16 @@
                                                            │  (strictly ONE-WAY discrete imports;
                                                            │   0 imports from #004/#015/#085/#120–#123)
                                                            ▼
-  ┌───────────────────────────────────────────────────────────────────────────────────┐
-  │ STAGE 11 — LEGENDRE CLOSURE (5/5 Pure Discrete ℕ / ℤ / ℚ, quarantined_rc: false) │
-  │ Opt-in Lake lib: [[lean_lib]] name = "LegendreClosure"                            │
-  │   #124  LegendreClosure.Gate1WPhaseTemplates                                      │
-  │   #125  LegendreClosure.KorialFTDMFilterBank                                      │
-  │   #126  LegendreClosure.KRootReciprocalTower                                      │
-  │   #127  LegendreClosure.TwinLaneBlockageAndDualGears                              │
-  │   #128  LegendreClosure.LegendreSingleSquareShellCapstone                         │
-  └───────────────────────────────────────────────────────────────────────────────────┘
+  ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ STAGE 11 — LEGENDRE CLOSURE (6/6 Pure Discrete ℕ / ℤ / ℚ, quarantined_rc: false)               │
+  │ Opt-in Lake lib: [[lean_lib]] name = "LegendreClosure"                                          │
+  │   #124  LegendreClosure.Gate1WPhaseTemplates                                                    │
+  │   #125  LegendreClosure.KorialFTDMFilterBank                                                    │
+  │   #126  LegendreClosure.KRootReciprocalTower                                                    │
+  │   #127  LegendreClosure.TwinLaneBlockageAndDualGears                                            │
+  │   #128  LegendreClosure.LegendreSingleSquareShellCapstone                                       │
+  │   #143  LegendreClosure.LegendreWaveSumAndPvenFreeWindow (full decl spec in Stage 12 Specsheet) │
+  └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | Guard ID | Falsified / Fragile Pattern Barred | Enforced Clean-Room Rule in Stage 11 |

@@ -1,0 +1,191 @@
+{
+  "refinement": {
+    "all_ok": true,
+    "checks": [
+      {
+        "coarse": 6,
+        "fine": 13,
+        "fine_ge_coarse": true
+      },
+      {
+        "coarse": 88,
+        "fine": 111,
+        "fine_ge_coarse": true
+      }
+    ]
+  },
+  "gate4_rows": [
+    {
+      "D": 163,
+      "is_prime_D": true,
+      "q": 11,
+      "S_mm_card": 20,
+      "pa_pa_card": 11,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 163,
+      "is_prime_D": true,
+      "q": 13,
+      "S_mm_card": 26,
+      "pa_pa_card": 15,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 163,
+      "is_prime_D": true,
+      "q": 17,
+      "S_mm_card": 51,
+      "pa_pa_card": 29,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 8
+    },
+    {
+      "D": 10343,
+      "is_prime_D": true,
+      "q": 11,
+      "S_mm_card": 10,
+      "pa_pa_card": 6,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 10343,
+      "is_prime_D": true,
+      "q": 13,
+      "S_mm_card": 19,
+      "pa_pa_card": 11,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 10343,
+      "is_prime_D": true,
+      "q": 17,
+      "S_mm_card": 49,
+      "pa_pa_card": 27,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 1
+    },
+    {
+      "D": 77683,
+      "is_prime_D": false,
+      "q": 11,
+      "S_mm_card": 14,
+      "pa_pa_card": 8,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 77683,
+      "is_prime_D": false,
+      "q": 13,
+      "S_mm_card": 19,
+      "pa_pa_card": 12,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 77683,
+      "is_prime_D": false,
+      "q": 17,
+      "S_mm_card": 37,
+      "pa_pa_card": 20,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 5
+    },
+    {
+      "D": 85507,
+      "is_prime_D": false,
+      "q": 11,
+      "S_mm_card": 11,
+      "pa_pa_card": 8,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 85507,
+      "is_prime_D": false,
+      "q": 13,
+      "S_mm_card": 18,
+      "pa_pa_card": 11,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 85507,
+      "is_prime_D": false,
+      "q": 17,
+      "S_mm_card": 44,
+      "pa_pa_card": 20,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 0
+    },
+    {
+      "D": 12077,
+      "is_prime_D": false,
+      "q": 11,
+      "S_mm_card": 20,
+      "pa_pa_card": 10,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 5
+    },
+    {
+      "D": 12077,
+      "is_prime_D": false,
+      "q": 13,
+      "S_mm_card": 31,
+      "pa_pa_card": 13,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 7
+    },
+    {
+      "D": 12077,
+      "is_prime_D": false,
+      "q": 17,
+      "S_mm_card": 56,
+      "pa_pa_card": 24,
+      "all_sqf": true,
+      "all_mod210": true,
+      "ramified_owners": 0,
+      "split_owner_count": 12
+    }
+  ],
+  "composite_cert_lt_one": true,
+  "composite_cert_val": 0.4999871273363895,
+  "all_sqf_all": true,
+  "all_mod210_all": true,
+  "zero_ramified_all": true,
+  "zero_split_owner_rows": 9,
+  "all_checks_ok": true
+}

@@ -1,7 +1,9 @@
-import RiemannHypothesis.Research.GuinandWeilExplicitFormulaBridge
-import RiemannHypothesis.Research.NativeOmegaV4WeilAndAnchorBridge
-import RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport
-import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
+module
+
+public import RiemannHypothesis.Research.GuinandWeilExplicitFormulaBridge
+public import RiemannHypothesis.Research.NativeOmegaV4WeilAndAnchorBridge
+public import RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport
+public import RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
 
 set_option autoImplicit false
 
@@ -18,7 +20,8 @@ open ExactFlickerTheorem.RiemannHypothesis.Research.NativeOmegaV4WeilAndAnchorBr
 open ExactFlickerTheorem.RiemannHypothesis.Research.FiniteCutoffEvenDepthPsiFolding
 open ExactFlickerTheorem.RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport
 open ExactFlickerTheorem.RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge
-open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CompressedAnchorsAndReciprocityArchiveImport
+
+@[expose] public section
 
 /-!
 # `GRH19a` (Option D): EFT-Native Guinand–Weil, `lcmAnchor` Abel Transform & Multipole Continuation Bridge
@@ -868,6 +871,8 @@ theorem grh19a_primePowerWeilSum_grh8_depth_split_and_even_square_reindex
         have hm_eq : m = p ^ k := hinj (by dsimp only; rw [hEq, ← pow_mul, mul_comm])
         exact hss ((isSingleSourceFlicker_iff_primePow (Nat.pos_of_ne_zero hm0)).mpr ⟨p, k, hp, hk, hm_eq⟩)
       simp [hfalse, hnev]
+
+end
 
 #print axioms grh19a_even_odd_multipole_parity_vanishing
 #print axioms grh19a_leading_moment_euler_lift_and_sharp_barrier

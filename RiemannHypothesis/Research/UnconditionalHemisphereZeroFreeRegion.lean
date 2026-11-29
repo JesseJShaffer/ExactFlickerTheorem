@@ -540,11 +540,68 @@ theorem offline_countercase_refutation_and_honest_grh24_closure :
     refine ⟨(generalCharUnitDiskH_real_hemisphere_off_real_and_siegel_disk hN2 hprim hχ2 hχ).1,
       (dirichletL_real_siegel_zero_at_most_one_simple hχ2 hχ).2⟩
 
+/-- **Tightened `#085` Hemisphere Crescent + South-Pole Ball (`1 / 3698`, `1 / 5200`, `GRH38`):**
+    Combines `riemannZeta_deLaValleePoussin_zero_free_tight_3698` with the `1 / 5200` South-Pole ball
+    (`|s.im| < 1 / 1000`, `3698 * (11 / 10) = 4067.8 < 5200`) and full `1 / 5200 ≤ ‖u‖ < 1` collar. -/
+theorem xiUnitDiskH_hemisphere_crescent_zero_free_tight_3698 :
+    (∀ u : ℂ, ‖u‖ < 1 →
+      Complex.normSq (u - 1 / 2) - 1 / 4 ≤
+        Complex.normSq (1 - u) / (3698 * Real.log (|(1 / (1 - u)).im| + 3)) →
+      xiUnitDiskH u ≠ 0) ∧
+    (∀ u ∈ Metric.ball (0 : ℂ) (1 / 5200), xiUnitDiskH u ≠ 0) ∧
+    (∀ u : ℂ, 1 / 5200 ≤ ‖u‖ → ‖u‖ < 1 →
+      Complex.normSq (u - 1 / 2) - 1 / 4 ≤
+        Complex.normSq (1 - u) / (3698 * Real.log (|(1 / (1 - u)).im| + 3)) →
+      xiUnitDiskH u ≠ 0) := by
+  have hcresc_fn : ∀ u : ℂ, ‖u‖ < 1 →
+      Complex.normSq (u - 1 / 2) - 1 / 4 ≤
+        Complex.normSq (1 - u) / (3698 * Real.log (|(1 / (1 - u)).im| + 3)) →
+      xiUnitDiskH u ≠ 0 := by
+    intro u hu hcresc
+    by_cases hu0 : u = 0
+    · rw [hu0, xiUnitDiskH_origin_and_circle_ray.1]; norm_num
+    · have hu1 : u ≠ 1 := fun h => by rw [h, norm_one] at hu; exact lt_irrefl 1 hu
+      obtain ⟨⟨h1u_ne, _, _⟩, hcr, _, _, _⟩ := mobius_crescent_exact hu1
+      have hns_pos : 0 < Complex.normSq (1 - u) := Complex.normSq_pos.mpr h1u_ne
+      set s : ℂ := 1 / (1 - u)
+      have hre_bound : 1 - 1 / (3698 * Real.log (|s.im| + 3)) ≤ s.re := by
+        have hle1 : (1 - s.re) * Complex.normSq (1 - u) ≤
+            (1 / (3698 * Real.log (|s.im| + 3))) * Complex.normSq (1 - u) := by
+          rw [← hcr]; simpa [div_eq_inv_mul, mul_comm] using hcresc
+        have h1ms := le_of_mul_le_mul_right hle1 hns_pos
+        linarith only [h1ms]
+      exact xiUnitDiskH_ne_zero_of_zeta_ne_zero hu hu0
+        (riemannZeta_deLaValleePoussin_zero_free_tight_3698 hre_bound)
+  refine ⟨hcresc_fn, ?_, fun u _ hu1 hc => hcresc_fn u hu1 hc⟩
+  · intro u hu
+    by_cases hu0 : u = 0
+    · rw [hu0, xiUnitDiskH_origin_and_circle_ray.1]; norm_num
+    · have hu_norm : ‖u‖ < 1 / 5200 := by simpa [Metric.mem_ball, dist_zero_right] using hu
+      have hu_lt1 : ‖u‖ < 1 := hu_norm.trans (by norm_num)
+      obtain ⟨_, hre_strict, _, him_small⟩ := mobius_south_pole_re_im_bounds hu_lt1
+      set s : ℂ := 1 / (1 - u)
+      have him_lt : |s.im| < 1 / 1000 := him_small (by linarith)
+      have hlog_lt : Real.log (|s.im| + 3) < 11 / 10 := by
+        have hlt : |s.im| + 3 < 3001 / 1000 := by linarith
+        exact (Real.log_lt_log (by positivity) hlt).trans log_three_point_zero_zero_one_lt
+      have hlog_pos : 0 < Real.log (|s.im| + 3) :=
+        zero_lt_one.trans (lt_of_lt_of_le one_lt_log_three
+          (Real.log_le_log (by norm_num) (by linarith [abs_nonneg s.im])))
+      have hden_lt : 3698 * Real.log (|s.im| + 3) < 5200 := by linarith only [hlog_lt]
+      have h1m_lt : 1 - s.re < 1 / (3698 * Real.log (|s.im| + 3)) := by
+        calc 1 - s.re < ‖u‖ := hre_strict hu0
+          _ < 1 / 5200 := hu_norm
+          _ < 1 / (3698 * Real.log (|s.im| + 3)) :=
+              div_lt_div_of_pos_left one_pos (by positivity) hden_lt
+      exact xiUnitDiskH_ne_zero_of_zeta_ne_zero hu_lt1 hu0
+        (riemannZeta_deLaValleePoussin_zero_free_tight_3698 (by linarith only [h1m_lt]))
+
 end
 
 #print axioms mobius_crescent_exact
 #print axioms mobius_south_pole_re_im_bounds
 #print axioms xiUnitDiskH_hemisphere_crescent_zero_free
+#print axioms xiUnitDiskH_hemisphere_crescent_zero_free_tight_3698
 #print axioms generalCharUnitDiskH_nonreal_hemisphere_zero_free
 #print axioms chi5Order4_hemisphere_south_pole_disk_zero_free
 #print axioms generalCharUnitDiskH_real_hemisphere_off_real_and_siegel_disk

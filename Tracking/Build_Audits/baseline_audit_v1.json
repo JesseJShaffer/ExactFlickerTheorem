@@ -2,7 +2,7 @@
   "version": "1.15.2",
   "date": "2026-11-24",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
-  "passed": false,
+  "passed": true,
   "total_crosswalk_modules": 152,
   "main_backbone_modules": 130,
   "parked_twin_primes_modules": 6,
@@ -68,11 +68,7 @@
     "RiemannHypothesis": 10,
     "LegendreClosure": 6
   },
-  "errors": [
-    "Baseline file missing: InitialIntendedStructureNotes.txt",
-    "Baseline file missing: InitialIntendedStructureNotes2.txt",
-    "Unpinned root file in ExactFlickerTheorem/: Four-Rail Prime Transition Infographic.png"
-  ],
+  "errors": [],
   "warnings": [],
   "baseline_sha256_checks": {
     "lakefile.toml": {
@@ -87,6 +83,11 @@
     "lean-toolchain": {
       "expected": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
       "actual": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
+      "match": true
+    },
+    "Four-Rail Prime Transition Infographic.png": {
+      "expected": "ecc7aad3fe5de707578027fabe72e8aeb33a7302e2b9100108366d03f21ddc60",
+      "actual": "ecc7aad3fe5de707578027fabe72e8aeb33a7302e2b9100108366d03f21ddc60",
       "match": true
     },
     "ExactSpecies/PrimeEvenSubfamilies.MD": {

@@ -1,4 +1,6 @@
-import RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport
+module
+
+public import RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport
 
 set_option autoImplicit false
 
@@ -7,6 +9,8 @@ namespace ExactFlickerTheorem.RiemannHypothesis.Research.Chi4CofactorShellsAndAb
 open scoped BigOperators
 open ExactFlickerTheorem.RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport
   (chi4Z chi4Z_mul)
+
+@[expose] public section
 
 /-!
 # Package 4B Archive Import (`GRH13`): `F0227` Parity-of-Power, `G1.1` Mirror Identity, `CR-RAT-11` Cofactor Shells, `F0198` Asymmetric Abel, `B05 D7G` & First-Owner Window
@@ -330,6 +334,8 @@ theorem first_owner_window_zero_cross_cohort {P_m r₁ n q : ℕ}
     have : r₁ * (P_m + 1) ≤ q * (n / q) := Nat.mul_le_mul hqr hge
     nlinarith
   exact ⟨hle, fun p _ hp_dvd => le_trans (Nat.le_of_dvd hnq_pos hp_dvd) hle⟩
+
+end
 
 #print axioms f0227_parity_of_power_chi4
 #print axioms g11_generalized_truncated_beta_mirror
