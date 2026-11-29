@@ -5,7 +5,7 @@ public import Goldbach.CayleyTrianglesPyelotomy
 public import Goldbach.ExactFlickerGeneralizedGoldbachBinary
 public import FlickerWaveform.NumberLine_ObstructionDensity_Bisection
 public import PrimePulseGenerator.PrimePulseGeneratorSource
-public import Mathlib.NumberTheory.Bertrand
+public import Goldbach.Research.Support.PureNatBertrand
 
 set_option autoImplicit false
 
@@ -696,7 +696,8 @@ theorem exists_apexRelay_stage_covering_all_midpoints
     obtain ⟨hq0_le_qp, hqp_lt_q⟩ := Finset.mem_Ico.mp hqp_ico
     have hqp_ge3 : 3 ≤ q_prev := le_trans (by norm_num : 3 ≤ 11) (le_trans hq0_ge hq0_le_qp)
     obtain ⟨p_bert, hpb_pr, hqp_lt_pb, hpb_le_2qp⟩ :=
-      Nat.exists_prime_lt_and_le_two_mul q_prev (by linarith)
+      Goldbach.Research.Support.PureNatBertrand.exists_prime_lt_and_le_two_mul_pureNat
+        q_prev (by linarith)
     have hq_le_pb : q ≤ p_bert := by
       by_contra hlt
       have hpb_in_S : p_bert ∈ S := Finset.mem_filter.mpr
@@ -823,15 +824,5 @@ end ApexRelayBand
 
 end
 
-#print axioms secantJ_identities_and_dvd_iff
-#print axioms ptolemy_secant_sum_diff_product_laws
-#print axioms universal_odd_prime_unified_nat_decoder_iff
-#print axioms pythagorean_dual_cayley_decoder_iff
-#print axioms g03_simultaneous_multiprime_decoder_iff
-#print axioms eisenstein_dual_cayley_decoder_iff
-#print axioms cubeFloor_secantWing_zero_obstruction
-#print axioms apexRelay_bertrand_overlap
-#print axioms exists_apexRelay_stage_covering_all_midpoints
-#print axioms binary_goldbach_above_prefix_of_twoSidedJacobsthalApexContract
 
 end ExactFlickerTheorem.Goldbach.Research.SecantCubeFloorPtolemyDecoder

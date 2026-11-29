@@ -251,14 +251,5 @@ end
 
 end
 
-#print axioms jensen_degree_filter
-#print axioms jensen_hyperbolic_of_larger_degree
-#print axioms Family.triangle_from_degree
-#print axioms Family.prefix_from_one_degree
-#print axioms Family.all_iff_cofinal
-#print axioms Family.all_iff_finite_prefixes
-#print axioms squared_zero_sector_bound
-#print axioms prefixGoal_xi_sector_cutoff_witness
-#print axioms jensen_exhausting_disks_hurwitz_iff_all_compact_real
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.JensenDegreeDescentAndExhaustingDisksEngine

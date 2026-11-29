@@ -687,13 +687,5 @@ theorem rowN_deg3_hyperbolic_of_scaled_moment_brackets {γ M S : ℕ → ℝ} {n
 
 end
 
-#print axioms loPow36_le
-#print axioms hiPow36_ge
-#print axioms expPos36_small_sound
-#print axioms expPos36_any_sound
-#print axioms expNeg36_bracket_sound
-#print axioms composite_simpsonAB_error_bound
-#print axioms compositeSimpsonAB_bracket36
-#print axioms rowN_deg3_hyperbolic_of_scaled_moment_brackets
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.FixedPoint36SimpsonEngine

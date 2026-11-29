@@ -10,29 +10,13 @@ set_option autoImplicit false
 namespace ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.SquareSourceReturns
 
 open Goldbach.Research.ProofPathChecks.TranslatedRowCover
-  (phaseRows translated_subset_phase phase_iff_arbitrarily_late)
+  (phaseRows translated_subset_phase)
 open Goldbach.Research.ProofPathChecks.RailCellMoments (placedRows mem_placed)
 open Goldbach.Research.ProofPathChecks.ProgressionTargetMoments (mem_primeWindow)
 
 /-- B bounds the first prime in every reduced class of every positive modulus at most X. -/
 def CoversReduced (X B : ℕ) : Prop := ∀ m, 0<m → m≤X → ∀ r, r<m → r.Coprime m →
   ∃ q : ℕ, q≤B ∧ q.Prime ∧ q ≡ r [MOD m]
-
-private noncomputable def firstInClass (m r : ℕ) : ℕ :=
-  if h : 0<m ∧ r.Coprime m then Nat.find (Nat.forall_exists_prime_gt_and_modEq 0 h.1.ne' h.2)
-  else 0
-
-noncomputable def firstPrimeCeiling (X : ℕ) : ℕ :=
-  ((Finset.range (X+1)) ×ˢ (Finset.range (X+1))).sup fun v => firstInClass v.1 v.2
-
-theorem firstPrimeCeiling_spec (X : ℕ) : CoversReduced X (firstPrimeCeiling X) := by
-  intro m hm hmX r hr hunit
-  refine ⟨firstInClass m r,?_,?_⟩
-  · exact Finset.le_sup (s := (Finset.range (X+1)) ×ˢ (Finset.range (X+1)))
-      (f := fun v => firstInClass v.1 v.2) (b := (m,r))
-      (Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by lia),Finset.mem_range.mpr (by lia)⟩)
-  · rw [firstInClass,dite_eq_left ⟨hm,hunit⟩]
-    exact (Nat.find_spec (Nat.forall_exists_prime_gt_and_modEq 0 hm.ne' hunit)).2
 
 /-- For every even physical stride Q up to X, lifting to a modulus at most 4X
 forces the next prime receipt beyond X while preserving the physical Q-residue. -/

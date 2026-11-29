@@ -722,9 +722,5 @@ theorem q3PersistGamma_growth_zeros_and_upper :
 
 end
 
-#print axioms q3PersistGamma_pos
-#print axioms recipJensenPoly_mul_linear
-#print axioms conjProd_jensen_nonrealRootCount_le
-#print axioms q3PersistGamma_growth_zeros_and_upper
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Q3PersistentPairWitnessPrelims

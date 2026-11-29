@@ -1,6 +1,10 @@
 import Goldbach.Research.MirroredMUR.MovingDonorWindow
 import Goldbach.Research.PairedContinuation.PrimorialWaveStage19
 import Mathlib.Tactic.Primality
+import Mathlib.NumberTheory.Divisors
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.Data.Nat.Squarefree
 
 /-! Two distinct physical donor rows for every even boundary offset through
 420 at 23#. The lower signal is tested only below 29². Distinct residues
@@ -22,12 +26,12 @@ def stage23DonorDistances : List ℕ :=
 
 private theorem wavelength : primorialUpTo 23=223092870 := by rfl
 
-private theorem nextSource : IsNextPrimeAboveCutoff 23 29 := by
+theorem nextSource : IsNextPrimeAboveCutoff 23 29 := by
   refine ⟨by norm_num,by norm_num,?_⟩
   intro p lo hi prime
   interval_cases p <;> norm_num at prime
 
-private def lowerClear (c d : ℕ) : Prop :=
+def lowerClear (c d : ℕ) : Prop :=
   2≤c+d ∧ c+d<29^2 ∧ (c+d).Coprime 223092870
 
 private instance (c d : ℕ) : Decidable (lowerClear c d) := by unfold lowerClear; infer_instance
@@ -100,7 +104,7 @@ private theorem distance_limits_full {d : ℕ} (member : d∈stage23DonorDistanc
   simp only [Bool.and_eq_true, Nat.ble_eq, beq_iff_eq] at h
   exact ⟨h.1.1, h.1.2, h.2⟩
 
-private theorem distance_limits {d : ℕ} (member : d∈stage23DonorDistances) :
+theorem distance_limits {d : ℕ} (member : d∈stage23DonorDistances) :
     d≤509 ∧ d.Coprime 223092870 :=
   (distance_limits_full member).2
 
@@ -159,11 +163,11 @@ private theorem old_prime {d : ℕ} (member : d∈stage23DonorDistances) : (2230
       .lucas {root := 11, primeFactors := [2,3,5,17,29,419]},
       .lucas {root := 2, primeFactors := [2,11,19]}])
 
-private theorem lower_prime {c d : ℕ} (h : lowerClear c d) : (c+d).Prime := by
+theorem lower_prime {c d : ℕ} (h : lowerClear c d) : (c+d).Prime := by
   obtain ⟨two,small,unit⟩ := h
   exact (companion_before_next_square nextSource two small).mpr (Or.inr (wavelength ▸ unit))
 
-private theorem two_distances {c : ℕ} (even : c%2=0) (hi : c≤420) :
+theorem two_distances {c : ℕ} (even : c%2=0) (hi : c≤420) :
     ∃ d∈stage23DonorDistances, ∃ e∈stage23DonorDistances,
       (c+d).Prime ∧ (c+e).Prime ∧ d%29≠e%29 := by
   have hdiv := Nat.div_add_mod c 2
@@ -188,23 +192,7 @@ theorem stage23_two_winners {A c : ℕ} (hA : 0<A) (even : c%2=0) (hi : c≤420)
   apply Finset.one_lt_card.mpr
   exact ⟨c+d,win _ hd pd,c+e,win _ he pe,fun eq => diff (by rw [Nat.add_left_cancel eq])⟩
 
-/-- Each prescribed offset recurs with a member of the original donor bank,
-at arbitrarily large boundary copies of every incoming multiplier class. -/
-theorem stage23_each_incoming_phase {c : ℕ} (even : c%2=0) (hi : c≤420) (j limit : ℕ) :
-    ∃ k>limit, k%29=j%29 ∧ ∃ t∈stage23DonorDistances, t≤223092870*k ∧ (223092870*k-t).Prime ∧
-      ∀ A, 0<A → min (223092870*k-t) (c+t)∈frameWinners A (223092870*k+c) := by
-  obtain ⟨d,hd,e,he,pd,pe,diff⟩ := two_distances even hi
-  obtain ⟨dl,ud⟩ := distance_limits hd
-  obtain ⟨el,ue⟩ := distance_limits he
-  obtain ⟨k,big,index,t,mem,phys,prime,hit⟩ := two_distance_continuance (by norm_num)
-    nextSource.1 (by lia) (by lia) ud ue pd pe diff j limit
-  refine ⟨k,big,index,t,?_,phys,prime,hit⟩
-  simp only [Finset.mem_insert,Finset.mem_singleton] at mem
-  rcases mem with rfl | rfl
-  · exact hd
-  · exact he
-
-private def supportedIndices (d : ℕ) : Finset ℕ :=
+def supportedIndices (d : ℕ) : Finset ℕ :=
   (Finset.range 211).filter (fun i => lowerClear (2*i) d)
 
 private def countTree (d : ℕ) : ℕ → ℕ → ℕ
@@ -271,37 +259,12 @@ private theorem cnt61_1 : countTree 61 6 64 = 23 := rfl
 private theorem cnt61_2 : countTree 61 6 128 = 21 := rfl
 private theorem cnt61_3 : countTree 61 6 192 = 6 := rfl
 
-private theorem shared_counts : (supportedIndices 43).card=77 ∧ (supportedIndices 61).card=75 := by
+theorem shared_counts : (supportedIndices 43).card=77 ∧ (supportedIndices 61).card=75 := by
   rw [supportedIndices_card_eq_countTree 43, supportedIndices_card_eq_countTree 61]
   have hfold (d : ℕ) :
       countTree d 8 0 = (countTree d 6 0 + countTree d 6 64) + (countTree d 6 128 + countTree d 6 192) := rfl
   rw [hfold 43, hfold 61, cnt43_0, cnt43_1, cnt43_2, cnt43_3, cnt61_0, cnt61_1, cnt61_2, cnt61_3]
   exact ⟨rfl, rfl⟩
-
-/-- A single new physical copy and a single donor serve at least 75 offsets
-simultaneously, arbitrarily far out on any specified multiplier phase. -/
-theorem stage23_simultaneous_offsets (j limit : ℕ) :
-    ∃ k>limit, k%29=j%29 ∧ ∃ d∈({43,61} : Finset ℕ), (223092870*k-d).Prime ∧
-      ∃ S ⊆ Finset.range 211, 75≤S.card ∧ ∀ i∈S, ∀ A, 0<A →
-        min (223092870*k-d) (2*i+d)∈frameWinners A (223092870*k+2*i) := by
-  let base := 223092870*(j+29)
-  have atLeast : 223092870≤base := by dsimp [base]; lia
-  have live : ∃ d∈({43,61} : Finset ℕ), ¬29∣base-d := by
-    by_cases strike : 29∣base-43
-    · refine ⟨61,by simp,fun other => ?_⟩
-      have clash := ((Nat.modEq_iff_dvd' (by lia : 43≤base)).mpr strike).trans
-        ((Nat.modEq_iff_dvd' (by lia : 61≤base)).mpr other).symm
-      have different : ¬Nat.ModEq 29 43 61 := by change 43%29≠61%29; norm_num
-      exact different clash
-    · exact ⟨43,by simp,strike⟩
-  obtain ⟨d,member,clear⟩ := live
-  have options : d=43 ∨ d=61 := by simpa only [Finset.mem_insert,Finset.mem_singleton] using member
-  have bank : d∈stage23DonorDistances := by rcases options with rfl | rfl <;> simp [stage23DonorDistances]
-  have size : 75≤(supportedIndices d).card := by rcases options with rfl | rfl <;> have := shared_counts <;> lia
-  obtain ⟨dl,unit⟩ := distance_limits bank
-  obtain ⟨k,big,index,_,upper,hits⟩ := donor_recurrence (by norm_num) nextSource.1 (by lia) unit clear limit
-  exact ⟨k,big,index,d,member,upper,supportedIndices d,Finset.filter_subset ..,size,
-    fun i hi A pos => hits A pos (2*i) (lower_prime (Finset.mem_filter.mp hi).2)⟩
 
 /-- Every multiplier class also has unbounded copies where all sixteen old
 distances have a proper divisor at once, regardless of the lower offset. -/

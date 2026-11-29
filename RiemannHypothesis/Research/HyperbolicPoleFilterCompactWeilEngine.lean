@@ -353,9 +353,5 @@ theorem hyperbolicPoleFilter_zeroTail_weil_grh47b_grh48b_bridge
 
 end
 
-#print axioms hyperbolicPoleFilter_exact_bilateral_annihilation
-#print axioms hyperbolicPoleFilter_support_and_fourier_symbol_nonneg
-#print axioms fejer_hann_sonine_filtered_bochner_posSemidef_and_decay
-#print axioms hyperbolicPoleFilter_zeroTail_weil_grh47b_grh48b_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HyperbolicPoleFilterCompactWeilEngine

@@ -1,5 +1,4 @@
 import Goldbach.Research.ProofPathChecks.ProgressionTargetMoments
-import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 /-! The thirty even targets above a multiple of 60 form six rails of five.
 The five physical complements of a shared prime differ successively by twelve. -/
@@ -84,49 +83,14 @@ def seedBase (i : Fin 6) : ℕ := ![7,19,5,5,7,17] i
 def seedSlots (i : Fin 6) : Finset (Fin 5) :=
   Finset.univ.filter fun j => (seedBase i+12*j.val).Prime
 
-private def phase (i : Fin 6) := (60+2*i.val-seedBase i)%60
+def phase (i : Fin 6) := (60+2*i.val-seedBase i)%60
 
-private theorem seed_table : ∀ i : Fin 6, (phase i).Coprime 60 ∧ seedBase i≤19 ∧
+theorem seed_table : ∀ i : Fin 6, (phase i).Coprime 60 ∧ seedBase i≤19 ∧
     (phase i+seedBase i)%60=2*i.val ∧
     (seedSlots i).card = (if i.val=2 ∨ i.val=3 then 5 else 4) := by decide +kernel
 
-private theorem lower_seed_wins {A p g E : ℕ} (hA : 0<A) (hp : p.Prime) (hg : g.Prime)
+theorem lower_seed_wins {A p g E : ℕ} (hA : 0<A) (hp : p.Prime) (hg : g.Prime)
     (hpg : p≤g) (hs : p+g=E) : p ∈ frameWinners A E := by
   exact (mem_frameWinners hA).mpr ⟨⟨hp.two_le,by omega⟩,hp,by simpa only [show E-p=g by omega] using hg⟩
-
-/-- Every rail has arbitrarily large cells with four or five specified simultaneous FTDM hits. -/
-theorem unbounded_shared_seed_cells {A : ℕ} (hA : 0<A) (i : Fin 6) (H : ℕ) :
-    ∃ k g, H<k ∧ g.Prime ∧
-      (seedSlots i).card = (if i.val=2 ∨ i.val=3 then 5 else 4) ∧
-      ∀ j ∈ seedSlots i, seedBase i+12*j.val ∈ frameWinners A (cellTarget k i j) ∧
-        seedBase i+12*j.val+g=cellTarget k i j := by
-  obtain ⟨hc,hb,hr,hcount⟩ := seed_table i
-  obtain ⟨g,hbig,hg,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (60*H+100) (by decide : 60≠0) hc
-  let k := (g+seedBase i)/60
-  have hres := hmod.add_right (seedBase i)
-  change (g+seedBase i)%60=(phase i+seedBase i)%60 at hres
-  have he : 60*k+2*i.val=g+seedBase i := by dsimp [k]; omega
-  refine ⟨k,g,by dsimp [k]; omega,hg,hcount,?_⟩
-  intro j hj
-  have hp := (Finset.mem_filter.mp hj).2
-  have := j.isLt
-  have hs : seedBase i+12*j.val+g=cellTarget k i j := by dsimp [cellTarget]; omega
-  exact ⟨lower_seed_wins hA hp hg (by omega) hs,hs⟩
-
-/-- On the existing rail-8 progression the same prime supplies the target and three neighbors. -/
-theorem unbounded_four_on_residual_family {A : ℕ} (hA : 0<A) (H : ℕ) :
-    ∃ t g, H<t ∧ g.Prime ∧ 31+g=familyTarget t ∧
-      ∀ j : Fin 4, 7+12*j.val ∈ frameWinners A (7268+37777740*t+12*j.val) ∧
-        7+12*j.val+g=7268+37777740*t+12*j.val := by
-  obtain ⟨g,hbig,hg,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (37777740*(H+1))
-    (by decide : 37777740 ≠ 0) (by decide : Nat.Coprime 7261 37777740)
-  change g%37777740=7261%37777740 at hmod
-  let t := g/37777740
-  have he : g=7261+37777740*t := by dsimp [t]; omega
-  have primes : ∀ j : Fin 4, Nat.Prime (7+12*j.val) := by decide +kernel
-  refine ⟨t,g,by dsimp [t]; omega,hg,by unfold familyTarget; omega,?_⟩
-  intro j
-  have := j.isLt
-  exact ⟨lower_seed_wins hA (primes j) hg (by omega) (by omega),by omega⟩
 
 end ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.PrimorialRailCells

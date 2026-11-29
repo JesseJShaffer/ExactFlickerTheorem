@@ -761,13 +761,5 @@ theorem upperWaveHitCount_eq_waveClockHitCountNat {A p e E r tMin J : ℕ}
 
 end
 
-#print axioms hasGoldbachPair_iff_goldbachPrimePair
-#print axioms hasGoldbachPair_of_ftdm_modulated_carrier
-#print axioms mod12_three_tier_square_immunity_wired_to_140
-#print axioms mod12_E4_E10_exact_eight_of_eight_square_extinction
-#print axioms mkReflectedWaveAddress
-#print axioms upperWavePhase_eq_lower_add_targetShift
-#print axioms waveClockHitCountNat_eq_card_filter
-#print axioms upperWaveHitCount_eq_waveClockHitCountNat
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareImmunityAndF37

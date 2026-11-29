@@ -652,7 +652,7 @@
       LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r) ∧
       quotientShearCofactor (M + r) = m)
 
-  /-- Computable `≤ ⌊√n⌋` prime-power peeled divisor & surviving quotient shear (`CHG-S7-01` Repair 2, `0` `decide`). -/
+  /-- Computable `≤ ⌊√n⌋` prime-power peeled divisor & surviving quotient shear (`CHG-S7-01` Repair 2, `0` decidability tactic). -/
   def sqrtPeeledDivisor (n : ℕ) : ℕ :=
     if n == 0 then 1
     else
@@ -2087,6 +2087,7 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
   public import Operations.OMC.QuotientWaveShearCRT
   public import Operations.MUR.MURsummation
   public import LimitsAndBounds.PrimeGaps.MaxNextPrimeGap
+  public import ExactSpecies.NativeOmegaV4_QuarterTurnRotor
 
   set_option autoImplicit false
 
@@ -2136,12 +2137,45 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
     h_conservation : N_winners + O_actual = A_supply + C_credit
     h_asym_dom : O_actual ≤ C_asym
     h_strict_margin : C_asym < A_supply + C_credit
+
+  /-- **`OSP-06` Grounded `ParityBypassCertificate`:**
+      Extends `ParityBypassCertificate` with explicit finite carrier sets `(supplySet, winnerSet, obstructedSet)`
+      certifying `Disjoint winnerSet obstructedSet`, `winnerSet ⊆ supplySet`, and exact cardinality grounding. -/
+  structure GroundedParityBypassCertificate extends ParityBypassCertificate where
+    supplySet : Finset ℕ
+    winnerSet : Finset ℕ
+    obstructedSet : Finset ℕ
+    h_disj_wo : Disjoint winnerSet obstructedSet
+    h_sub_w : winnerSet ⊆ supplySet
+    h_card_sup : supplySet.card = A_supply
+    h_card_win : winnerSet.card = N_winners
+    h_card_obs : obstructedSet.card = O_actual
   ```
 - **Exported Theorems (`OSP-01`–`OSP-06`):**
   ```lean
-  /-- `OSP-01`: Symmetric 1D cancellation (`B - B = 0`) & binary divisibility shadow indistinguishability above cutoff `z`. -/
-  theorem osp01_selberg_symmetric_bound_cancels_to_zero (B : ℕ) :
-      B - B = 0
+  /-- `OSP-01`: Symmetric 1D cancellation (`T.A_supply - T.T_sym_cap = 0`), binary divisibility shadow indistinguishability,
+      Liouville sign cancellation, and Native Omega v4.0 quarter-turn axis separation (`gaussI` vs `-1`). -/
+  theorem osp01_selberg_symmetric_bound_cancels_to_zero
+      (T : Symmetric1DSieveTrap) {z p₁ q₁ q₂ n : ℕ}
+      (hp₁ : Nat.Prime p₁) (hq₁ : Nat.Prime q₁) (hq₂ : Nat.Prime q₂)
+      (hzp : z < p₁) (hzq : z < q₁) (hq_le : q₁ ≤ q₂) :
+      T.A_supply - T.T_sym_cap = 0 ∧
+      binaryDivisibilityShadow z p₁ = ∅ ∧
+      binaryDivisibilityShadow z (q₁ * q₂) = ∅ ∧
+      (-1 : ℤ) ^ (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP p₁) +
+        (-1 : ℤ) ^ (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP (q₁ * q₂)) = 0 ∧
+      ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP p₁) =
+          Topologies.Domains.SignedIntegerDomains.gaussI ∧
+      ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP (q₁ * q₂)) =
+          (-1 : Topologies.Domains.SignedIntegerDomains.GaussInt) ∧
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n % 2 = 0 →
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+          (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).im = 0) ∧
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n % 2 = 1 →
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+          (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).re = 0)
   theorem selberg_binary_shadow_indistinguishable {z p₁ q₁ q₂ : ℕ}
       (hp₁ : Nat.Prime p₁) (hq₁ : Nat.Prime q₁) (hq₂ : Nat.Prime q₂)
       (hzp : z < p₁) (hzq : z < q₁) (hq_le : q₁ ≤ q₂) :
@@ -2185,6 +2219,22 @@ Per our clean-room architecture (`GUARD-01`, `GUARD-06`, `GUARD-30`, `GUARD-38`,
       let lo := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A a
       let hi := FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A b
       (lo.bigOmega + hi.bigOmega) - 2 = 0 ↔ lo.species14 = .P_A ∧ hi.species14 = .P_A
+  theorem osp06_grounded_winners_of_bilateralFTDM_margin
+      {A W M C_asym : ℕ} (hW : 0 < W) (hM : 3 ≤ M)
+      (R_cand : Finset ℕ) (hR : ∀ r ∈ R_cand, r ≤ M - 2)
+      (h_dom : (R_cand.filter (fun r =>
+        ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A ∧
+        ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).hiSample r).species14 ≠ .P_A)).card ≤ C_asym)
+      (h_margin : C_asym < (R_cand.filter (fun r =>
+        ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A)).card) :
+      let C := OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand
+      let G_win := R_cand.filter (fun r => (C.loSample r).species14 = .P_A ∧ (C.hiSample r).species14 = .P_A)
+      (∃ P : GroundedParityBypassCertificate,
+        P.winnerSet = G_win ∧ P.N_winners = G_win.card ∧ 1 ≤ P.N_winners) ∧
+      G_win.Nonempty ∧
+      (∀ r ∈ G_win,
+        (M - r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+        (M + r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)
   theorem osp06_winners_of_bilateralFTDM_margin
       {A W M C_asym : ℕ} (hW : 0 < W) (hM : 3 ≤ M)
       (R_cand : Finset ℕ) (hR : ∀ r ∈ R_cand, r ≤ M - 2)

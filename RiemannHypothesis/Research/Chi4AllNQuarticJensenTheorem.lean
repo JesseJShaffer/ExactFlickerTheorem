@@ -51,6 +51,5 @@ theorem chi4_all_n_deg4_jensen_hyperbolic (n : ℕ) :
 
 end
 
-#print axioms chi4_all_n_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4AllNQuarticJensenTheorem

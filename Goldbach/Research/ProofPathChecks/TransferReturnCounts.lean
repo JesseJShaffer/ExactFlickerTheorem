@@ -148,7 +148,11 @@ private theorem lift_inter (s : Step) (D F S T : Finset ℕ)
   ext n
   simp only [Finset.mem_inter,mem_lift s D S hs,mem_lift s F T ht,
     mem_lift s (D∪F) (S∩T) (Finset.inter_subset_left.trans hs),mem_kids,Finset.mem_union]
-  grind
+  constructor
+  · rintro ⟨⟨hS, hp, hD⟩, ⟨hT, _, hF⟩⟩
+    exact ⟨⟨hS, hT⟩, hp, fun d hd => hd.elim (hD d) (hF d)⟩
+  · rintro ⟨⟨hS, hT⟩, hp, hDF⟩
+    exact ⟨⟨hS, hp, fun d hd => hDF d (Or.inl hd)⟩, ⟨hT, hp, fun d hd => hDF d (Or.inr hd)⟩⟩
 
 theorem sweep_inter {W : ℕ} (D F S T : Finset ℕ) (ss : List Step) (chain : Chain W ss)
     (hs : S⊆Finset.range W) (ht : T⊆Finset.range W) :
@@ -211,7 +215,11 @@ theorem physical_sweep {W : ℕ} (D S : Finset ℕ) (ss : List Step) (chain : Ch
     change n%(endWidth (s.W_n*s.p_next) ss)∈sweep D (lift s D S) ss ↔ _
     rw [ih _ hc (lift_bound s D S hs),physical_lift s D S hs]
     simp only [List.mem_cons]
-    grind
+    constructor
+    · rintro ⟨⟨hS, hs⟩, hss⟩
+      exact ⟨hS, fun s' hs' => hs'.elim (fun h => h ▸ hs) (hss s')⟩
+    · rintro ⟨hS, hall⟩
+      exact ⟨⟨hS, hall s (Or.inl rfl)⟩, fun s' hs' => hall s' (Or.inr hs')⟩
 
 private theorem sweep_bound {W : ℕ} (D S : Finset ℕ) (ss : List Step) (chain : Chain W ss)
     (hs : S⊆Finset.range W) : sweep D S ss ⊆ Finset.range (endWidth W ss) := by
@@ -290,7 +298,12 @@ theorem proper_two_branch_return {W : ℕ} (D F S T : Finset ℕ) (ss : List Ste
   have inter : properReturn W D S ss ∩ properReturn W F T ss=properReturn W (D∪F) (S∩T) ss := by
     ext n
     simp only [Finset.mem_inter,mem_proper,Finset.mem_union]
-    grind
+    constructor
+    · rintro ⟨⟨hb, hS, hD⟩, ⟨_, hT, hF⟩⟩
+      exact ⟨hb, ⟨hS, hT⟩, fun s hs d hd => hd.elim (hD s hs d) (hF s hs d)⟩
+    · rintro ⟨hb, ⟨hS, hT⟩, hDF⟩
+      exact ⟨⟨hb, hS, fun s hs d hd => hDF s hs d (Or.inl hd)⟩,
+        ⟨hb, hT, fun s hs d hd => hDF s hs d (Or.inr hd)⟩⟩
   rw [← proper_return_count D S ss chain hs,← proper_return_count F T ss chain ht,
     ← proper_return_count (D∪F) (S∩T) ss chain (Finset.inter_subset_left.trans hs),← inter]
   exact Finset.card_union_add_card_inter ..

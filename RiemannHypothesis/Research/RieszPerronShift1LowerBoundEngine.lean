@@ -259,9 +259,5 @@ end
 
 end
 
-#print axioms mellin_tail_poly_bd
-#print axioms dslope_LFunction_diff
-#print axioms riesz4_euler_prod_diff
-#print axioms shift1_fStar_residue_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronShift1LowerBoundEngine

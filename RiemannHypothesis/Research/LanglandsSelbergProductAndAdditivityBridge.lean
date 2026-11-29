@@ -562,10 +562,5 @@ theorem dedekindQuad_polya_bridge_and_jensen_rh_grh {D : ℕ} [NeZero D] (hD2 : 
 
 end
 
-#print axioms langlands_product_li_additivity_and_disk_iff
-#print axioms char_inv_eq_conj
-#print axioms langlands_directSum_weil_sum_additivity
-#print axioms jensenLimitFn_binomConv_mul
-#print axioms dedekindQuad_polya_bridge_and_jensen_rh_grh
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LanglandsSelbergProductAndAdditivityBridge

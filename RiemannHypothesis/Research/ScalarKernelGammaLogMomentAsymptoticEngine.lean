@@ -697,6 +697,5 @@ theorem scalarKernelF_gammaLogMoment_and_tilted_tendsto :
 
 end
 
-#print axioms scalarKernelF_gammaLogMoment_and_tilted_tendsto
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ScalarKernelGammaLogMomentAsymptoticEngine

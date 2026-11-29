@@ -507,10 +507,6 @@ public lemma dirichlet_peeled_near_and_error {N : ℕ} [NeZero N] (hN2 : 2 ≤ N
             have h19nn : 0 ≤ (1 / 9 : ℝ) ^ k := by positivity
             nlinarith [mul_nonneg hδ_pos.le hL_pos.le]
 
-#print axioms real_one_sub_pow_le
-#print axioms nat_succ_le_ten_pow
-#print axioms turan_lhs_exp_lower_bound
-#print axioms dirichlet_peeled_near_and_error
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.DeuringHeilbronnMarginEngine

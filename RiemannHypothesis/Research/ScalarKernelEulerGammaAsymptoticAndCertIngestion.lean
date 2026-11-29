@@ -550,8 +550,5 @@ theorem grh50a_rationalRectCert_sound_and_new_certified_discriminants :
 
 end
 
-#print axioms scalarKernelF_gammaLogMoment_and_eulerGamma_crossing_asymptotic
-#print axioms rh_guard29_allInert_squareDebit_vs_primeEx_annihilation
-#print axioms grh50a_rationalRectCert_sound_and_new_certified_discriminants
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ScalarKernelEulerGammaAsymptoticAndCertIngestion

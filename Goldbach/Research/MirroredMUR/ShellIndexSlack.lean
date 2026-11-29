@@ -8,7 +8,6 @@ set_option autoImplicit false
 
 namespace ExactFlickerTheorem.Goldbach.Research.MirroredMUR
 
-open Filter Topology
 open LegendreClosure.LegendreSingleSquareShellCapstone
 
 /-- Last physical integer strictly below the next square. -/
@@ -139,30 +138,6 @@ theorem shell_slack_twentieth_power {S : ℕ} (pos : 1 ≤ S)
     _ ≤ (shellTop S-floorPrime (shellTop S))^40 := Nat.pow_le_pow_left cost 40
     _ ≤ (shellTop S)^21 := gap
   exact (lt_irrefl _) strict
-
-/-- Each prescribed positive fraction of the shell index eventually
-bounds the integer displacement, unconditionally by the native weak PNT. -/
-theorem eventual_shell_slack_proportion {ε : ℝ} (positive : 0 < ε) :
-    ∃ N : ℕ, ∀ S ≥ N, (backwardShellSlack S : ℝ) < ε*S := by
-  obtain ⟨N, small⟩ := eventually_atTop.mp
-    (relative_predecessor_gap.eventually (gt_mem_nhds positive))
-  refine ⟨max N 1, ?_⟩
-  intro S big
-  have pos : 1 ≤ S := (le_max_right _ _).trans big
-  have growth : S ≤ shellTop S := Nat.le_mul_of_pos_right S (by omega : 0 < S+2)
-  have sample := small (shellTop S) ((le_max_left _ _).trans (big.trans growth))
-  change ((shellTop S-floorPrime (shellTop S) : ℕ) : ℝ) / (shellTop S : ℝ) < ε at sample
-  have realTop : (0 : ℝ) < shellTop S := by exact_mod_cast (lt_of_lt_of_le (by omega : 0 < S) growth)
-  have cap := (div_lt_iff₀ realTop).mp sample
-  have cost : backwardShellSlack S * (S+2) ≤ shellTop S - floorPrime (shellTop S) :=
-    (Nat.mul_le_mul_left _ (by omega)).trans (shell_slack_cost pos)
-  have factor : (0 : ℝ) < (S : ℝ)+2 := by positivity
-  apply (mul_lt_mul_iff_of_pos_right factor).mp
-  calc
-    (backwardShellSlack S : ℝ) * ((S : ℝ)+2) ≤ ((shellTop S-floorPrime (shellTop S) : ℕ) : ℝ) := by
-      exact_mod_cast cost
-    _ < ε * (shellTop S : ℝ) := cap
-    _ = (ε*S) * ((S : ℝ)+2) := by simp [shellTop, mul_assoc]
 
 /-- A prime returned by the displacement has FTDM amplitude one in its
 own open shell for every compatible head wheel and cube cutoff. -/

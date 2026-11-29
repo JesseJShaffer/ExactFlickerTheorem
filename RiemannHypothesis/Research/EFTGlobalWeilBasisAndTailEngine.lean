@@ -867,16 +867,5 @@ theorem nativeChebyshev_27720_tail_improvement
 
 end
 
-#print axioms weilKernel_factor
-#print axioms weilKernel_criticalLine_nonneg
-#print axioms multiFreqGaussian_fourier_conv_parseval_and_critical_psd
-#print axioms rpow_tail_telescoping_bound
-#print axioms psi_step_eq_vm
-#print axioms gauss_tan_rpow_le
-#print axioms primePowerWeilTerm_gauss_bound
-#print axioms nativeAbel_nonneg_seq_tail_bound
-#print axioms primePowerWeilTail_elem_and_chebyshev_abel_bounds
-#print axioms nativeChebyshev_kummer_and_wheel30_weil_tail_bounds
-#print axioms nativeChebyshev_27720_tail_improvement
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EFTGlobalWeilBasisAndTailEngine

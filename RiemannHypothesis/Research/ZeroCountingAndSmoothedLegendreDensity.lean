@@ -830,17 +830,5 @@ theorem rh_guard19c_grh24_edge_obstruction {x θ κ : ℝ} (hx : 4 ≤ x) (_hθ0
 
 end
 
-#print axioms backlundMainTerm_nonneg_and_strictMono
-#print axioms backlundMainTerm_dyadic_diff_and_bounds
-#print axioms backlund_dyadic_inv_sq_summable_and_bound
-#print axioms fejerShellWeight_bounds_and_support
-#print axioms smoothedShellPrimeCountSum_le_primeCounting
-#print axioms fejerMellinTransform_exact_and_quadratic_decay
-#print axioms smoothed_ibp_eliminates_endpoint_jump
-#print axioms rh_guard19a_fejer_low_zero_barrier
-#print axioms grh24_crescent_zero_exclusion_and_damping
-#print axioms smoothed_allZero_layered_truncation_and_tail_convergence
-#print axioms zeroDensity_crossovers_and_rh_guard19b
-#print axioms rh_guard19c_grh24_edge_obstruction
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ZeroCountingAndSmoothedLegendreDensity

@@ -862,12 +862,5 @@ theorem composite_simpson_error_bound
 
 end
 
-#print axioms jensenPoly_deg3_hyperbolic_iff_turan_deficit_jump
-#print axioms compact_interval_brascampLieb_uSq
-#print axioms Ioi_brascampLieb_uSq
-#print axioms moment_cramerRao_lower_bound
-#print axioms brascampLieb_quadratic_bootstrap
-#print axioms simpson_panel_error_bound
-#print axioms composite_simpson_error_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CubicTuranBrascampLiebEngine

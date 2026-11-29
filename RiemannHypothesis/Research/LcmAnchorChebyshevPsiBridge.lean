@@ -861,24 +861,5 @@ theorem log_lcmAnchor_wheel30_factorial_bounds :
 
 end
 
-#print axioms lcmAnchor_succ
-#print axioms lcmAnchor_pos
-#print axioms dvd_lcmAnchor_of_le
-#print axioms f0351_simultaneous_signature_and_quotient_ray
-#print axioms f0342_lcmAnchor_no_jump_of_coprime_split
-#print axioms f0342_lcmAnchor_prime_power_jump
-#print axioms log_lcmAnchor_eq_sum_vonMangoldt
-#print axioms log_lcmAnchor_eq_psiChi_principal
-#print axioms log_primorialAnchor_eq_thetaChi_principal
-#print axioms log_oddGeThreePowAnchor_eq_oddDepthGeThree_principal
-#print axioms lcmAnchor_exact_grh8_multiplicative_folding
-#print axioms lcmAnchor_div_primorial_eq_sqrt_mul_oddPow
-#print axioms lcmAnchor_legendre_shell_even_cancellation_and_jump
-#print axioms j1_compressed_anchor_ray_and_grh8_psi_unification
-#print axioms chebyshev_psi_eq_log_lcmAnchor
-#print axioms primorialAnchor_le_four_pow
-#print axioms native_kummer_grh8_pureNat_lcmAnchor_bounds
-#print axioms log_lcmAnchor_kummer_grh8_upper_bound
-#print axioms log_lcmAnchor_wheel30_factorial_bounds
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LcmAnchorChebyshevPsiBridge

@@ -47,7 +47,7 @@ theorem returned_shell_count {A E wheel z s l h : ℕ} {C X : Finset ℕ}
       obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hn
       obtain ⟨hX,hwin⟩ := Finset.mem_filter.mp hx
       exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hX,(mem_frameWinners hA).mp hwin |>.2.2⟩
-  have hpart := subset_single_square_shell_exact_partition shell cube rough
+  have hpart := subset_single_square_shell_exact_partition shell rough
   rwa [Finset.card_image_of_injOn inject, primes, Finset.card_image_of_injOn restricted,
     subset_bp2_card_eq_sum_owner_fibers shell cube rough] at hpart
 

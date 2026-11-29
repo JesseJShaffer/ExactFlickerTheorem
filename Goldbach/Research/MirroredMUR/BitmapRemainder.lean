@@ -1,6 +1,6 @@
 import Goldbach.Research.MirroredMUR.RailStrikeCrossing
 import Goldbach.Research.TernaryContinuance.PeanoOffset
-import Mathlib.NumberTheory.Bertrand
+import Goldbach.Research.Support.PureNatBertrand
 
 /-! The least even remainder at a prescribed target. The last occupied shift
 is read from its incoming prime bitmap. On each earlier prime donor, one
@@ -145,7 +145,8 @@ theorem anchor_remainder_bound {P Q s : ℕ} (hp : P.Prime) (h3 : 3≤P)
   have hc : c=3+2*s := rfl
   have h := (donor_remainder_bound hp h3 next stop hp h3 (le_refl P)).2.2.2.2
   rw [donorRemainder, show P+3+2*s-P=c by omega] at h
-  obtain ⟨q,prime,lo,hi⟩ := Nat.exists_prime_lt_and_le_two_mul (c/2) (by omega)
+  obtain ⟨q,prime,lo,hi⟩ :=
+    Goldbach.Research.Support.PureNatBertrand.exists_prime_lt_and_le_two_mul_pureNat (c/2) (by omega)
   have inside := (floorPrime_spec (by omega : 3≤c)).2.2.2 q prime (by omega)
   exact ⟨h,by omega⟩
 
@@ -222,7 +223,8 @@ strictly less than a quarter of the target at every legal step. -/
 theorem bitmap_gap_and_target_bounds {P Q s : ℕ} (hp : P.Prime) (h3 : 3≤P)
     (next : IsNextPrimeAboveCutoff P Q) (stop : P+3+2*s≤Q+1) :
     2*bitmapRemainder P s≤Q-P ∧ 4*bitmapRemainder P s<P+3+2*s := by
-  obtain ⟨r,pr,above,top⟩ := Nat.exists_prime_lt_and_le_two_mul P (by omega)
+  obtain ⟨r,pr,above,top⟩ :=
+    Goldbach.Research.Support.PureNatBertrand.exists_prime_lt_and_le_two_mul_pureNat P (by omega)
   have qr : Q≤r := by
     by_contra! earlier
     exact next.2.2 _ above earlier pr

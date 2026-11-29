@@ -757,7 +757,5 @@ theorem gBoxIv5_sound {j a xloN xhiN enLoL enHiL enLoR enHiR : ℕ} {res : ℤ �
 
 end
 
-#print axioms expNegPt5_sound
-#print axioms gBoxIv5_sound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletCharTuranTailAndMono

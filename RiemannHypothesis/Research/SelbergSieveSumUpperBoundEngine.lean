@@ -434,13 +434,5 @@ end
 
 end
 
-#print axioms real_char_im_zero
-#print axioms sum_fStar_div_le_selbergS_all
-#print axioms LSeriesSummable_fStar
-#print axioms abscissa_fStar_le_one
-#print axioms LSeries_fStar_eq
-#print axioms LSeriesSummable_selbergH
-#print axioms abscissa_selbergH_le_one
-#print axioms abscissa_selbergH_twist_le_one
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SelbergSieveSumUpperBoundEngine

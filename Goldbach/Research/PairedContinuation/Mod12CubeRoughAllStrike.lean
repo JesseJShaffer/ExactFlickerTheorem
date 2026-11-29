@@ -521,10 +521,5 @@ theorem goldbach_of_cubeRoughVzAllStrikeCert {E z : ℕ} (cert : CubeRoughVzAllS
 
 end
 
-#print axioms resonant_merged_allStrike_conservation
-#print axioms goldbach_of_phaseInvertedAllStrikeCert
-#print axioms subcubic_proper_zRough_unique_sq_divisor
-#print axioms cubeRoughVz_exact_allStrike_conservation
-#print axioms goldbach_of_cubeRoughVzAllStrikeCert
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12CubeRoughAllStrike

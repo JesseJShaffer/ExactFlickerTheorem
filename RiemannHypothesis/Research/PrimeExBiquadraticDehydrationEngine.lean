@@ -503,8 +503,5 @@ public theorem primeEx_cauchy_envelope_shrinkage {q₁ q₂ : ℕ} (h : 550 ≤ 
 
 end
 
-#print axioms estermann_biquadratic_lower_bound
-#print axioms estermann_primeEx_biquadratic_lower_bound
-#print axioms primeEx_cauchy_envelope_shrinkage
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PrimeExBiquadraticDehydrationEngine

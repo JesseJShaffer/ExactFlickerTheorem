@@ -144,7 +144,5 @@ theorem twin_bracket_asymmetric_sqa_ledger (L : DualBandpassPvenLedger) :
 
 end
 
-#print axioms lower_twin_rail_composite_strictly_distinct_factor_pven
-#print axioms twin_bracket_asymmetric_sqa_ledger
 
 end ExactFlickerTheorem.TwinPrimes.TwinLowerRailSquareImmunityWeld

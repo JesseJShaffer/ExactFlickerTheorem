@@ -508,19 +508,5 @@ theorem f0203_zero_carry_above_sqrt_witness :
     (26 % 6) / (26 / 6) = 0 ∧ 26 < 6 ^ 2 := by
   norm_num
 
-#print axioms lcmAnchor_minimal
-#print axioms f0351_simultaneous_signature_and_quotient_ray
-#print axioms f0342_lcmAnchor_no_jump_of_coprime_split
-#print axioms f0342_lcmAnchor_prime_power_jump
-#print axioms f0292_three_level_divisibility_and_coprimality
-#print axioms f0292_mixed_radix_digits
-#print axioms f0318_f0330_cross_modulus_rebase_and_borrow
-#print axioms f0330_canonical_borrow_subtraction
-#print axioms lib009_fixed_slot_gcd_eq_gcd_step
-#print axioms lib009_fixed_slot_pairwise_coprime
-#print axioms lib009_fixed_slot_deterministic_prime_floor
-#print axioms eq120_universal_quotient_reciprocity
-#print axioms eq121_eq122_fiber_carry_and_sqrt_sufficiency
-#print axioms f0203_zero_carry_above_sqrt_witness
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CompressedAnchorsAndReciprocityArchiveImport

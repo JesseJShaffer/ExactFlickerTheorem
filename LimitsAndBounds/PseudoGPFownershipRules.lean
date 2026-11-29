@@ -26,7 +26,7 @@ def jointOwnerShellFinset (r g H : ℕ) : Finset ℕ :=
   (Finset.Icc 2 H).filter (fun n =>
     LPFownershipRules.lpfOf n = r ∧ GPFownershipRules.gpfOf n = g)
 
-/-- Structural 2-argument integer partition recurrence `partAux n k` = partitions of `n` into parts `≤ k` (`0` `decide`). -/
+/-- Structural 2-argument integer partition recurrence `partAux n k` = partitions of `n` into parts `≤ k` (`0` decidability tactic). -/
 def partAux : ℕ → ℕ → ℕ
   | 0, _ => 1
   | _ + 1, 0 => 0

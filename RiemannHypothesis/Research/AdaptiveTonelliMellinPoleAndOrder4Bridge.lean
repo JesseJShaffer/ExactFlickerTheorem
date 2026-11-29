@@ -180,8 +180,5 @@ end
 
 end
 
-#print axioms adaptiveDepth_tonelliTail_commonOrder_and_pvenConstants
-#print axioms mellinPole_eulerRatio_crossing_and_rhGuard28
-#print axioms batch21_orderFourRemainder_exactLaw_and_118Packets
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AdaptiveTonelliMellinPoleAndOrder4Bridge

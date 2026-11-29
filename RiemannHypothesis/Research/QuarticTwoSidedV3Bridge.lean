@@ -578,11 +578,5 @@ theorem twelve_fifths_sqrt_le_cube {M X : ℝ} (hM : 0 < M) (hX : 0 < X) :
 
 end
 
-#print axioms V3_ge_V2_sub_V2_prev
-#print axioms jensenPoly_deg4_hyperbolic_of_two_sided_V3
-#print axioms h_n_ge_of_u0_gen
-#print axioms curvature_ge_of_tangent_pair_gen
-#print axioms exp_two_s_ge_8_sq
-#print axioms twelve_fifths_sqrt_le_cube
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.QuarticTwoSidedV3Bridge

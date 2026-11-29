@@ -382,18 +382,5 @@ end OldBounds
 
 end
 
-#print axioms Old00.verified
-#print axioms Old01.verified
-#print axioms Old02.verified
-#print axioms Old03.verified
-#print axioms OldBounds.grid0
-#print axioms OldBounds.grid1
-#print axioms OldBounds.grid2
-#print axioms OldBounds.grid3
-#print axioms OldBounds.grid4
-#print axioms OldBounds.grid5
-#print axioms OldBounds.grid7
-#print axioms OldBounds.grid11
-#print axioms OldBounds.grid12
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiDegree13OldGridPanels

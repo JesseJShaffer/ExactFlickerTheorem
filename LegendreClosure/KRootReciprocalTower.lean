@@ -862,23 +862,5 @@ theorem kRoot_quotient_scale_parity_separation {k N : ℕ} (hK : IsKLike k N) :
 
 end
 
-#print axioms isExactKRoot_unique
-#print axioms peelCofactor_step_exact
-#print axioms peelCofactor_bigOmega_sub
-#print axioms peelPrime_monotone
-#print axioms kRoot_peel_step_bounds
-#print axioms peelTower_terminal_top_prime_and_le_kRoot
-#print axioms dualReciprocal_order_and_kMinusOneLike
-#print axioms dualReciprocal_prod_eq_pow
-#print axioms distinctSupport_dualReciprocal_gcd
-#print axioms subsetReciprocal_involution_and_sphenic_triangle
-#print axioms post_kRoot_omega_lt
-#print axioms singleKPowerShell_no_kth_powers
-#print axioms singleKPowerShell_band_hit_cap_and_top_prime
-#print axioms shortCellFiber_pMid_injective_and_pTop_antitone
-#print axioms legendre_bp_r_prefix_exceeds_half_width
-#print axioms legendre_universal_bp_r_cascade_injective_and_antitone
-#print axioms kRoot_peel_liouville_flip
-#print axioms kRoot_quotient_scale_parity_separation
 
 end ExactFlickerTheorem.LegendreClosure.KRootReciprocalTower

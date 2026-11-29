@@ -548,6 +548,5 @@ theorem dedekindQuadKernel_even_eq_bessel_and_cont {D : ℕ} [NeZero D] (hD2 : 2
 
 end
 
-#print axioms dedekindQuadKernel_even_eq_bessel_and_cont
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealQuadDedekindBesselKernelBridge

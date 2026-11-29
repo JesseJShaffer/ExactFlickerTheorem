@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.15.1`)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v1.16.0`)
 
-- **Version:** `v1.15.1`
-- **Date:** `2026-11-23`
+- **Version:** `v1.16.0`
+- **Date:** `2026-11-28`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -233,3 +233,10 @@ structure CanonicalNamespaceStructure where
 | `#150` | 1 | `Topologies` | `—` | `EuclideanFractionSignatures` | `Topologies.EuclideanFractionSignatures` | `ExactFlickerTheorem.Topologies.EuclideanFractionSignatures` | `false` |
 | `#151` | 4 | `FlickerWaveform` | `—` | `EuclideanAnchorBridge` | `FlickerWaveform.EuclideanAnchorBridge` | `ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge` | `false` |
 | `#152` | 10 | `RiemannHypothesis` | `ComplexBridge` | `DirichletMellinAbsorberBridge` | `RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge` | **QUAR** |
+| `#153` | 4 | `FlickerWaveform` | `—` | `SignedExactFlicker` | `FlickerWaveform.SignedExactFlicker` | `ExactFlickerTheorem.FlickerWaveform.SignedExactFlicker` | `false` |
+| `#154` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `SignedFullFTDMAndPseudoWaveformBridge` | `FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge` | `false` |
+| `#155` | 6 | `LimitsAndBounds` | `—` | `PrimorialLittleOmegaAndLPFGPFHistoryBounds` | `LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds` | `ExactFlickerTheorem.LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds` | `false` |
+| `#156` | 5 | `FTDM_Orthogonal_WaveModulator` | `—` | `NewtonShadowBombEnergyAndFibGearBridge` | `FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge` | `ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge` | `false` |
+| `#157` | 10 | `RiemannHypothesis` | `ComplexBridge` | `ComplexExactFlickerAndSmoothBridge` | `RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge` | **QUAR** |
+| `#158` | 10 | `RiemannHypothesis` | `ComplexBridge` | `ComplexFullFTDMAndAllPseudoSpeciesBridge` | `RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge` | **QUAR** |
+| `#159` | 10 | `RiemannHypothesis` | `ComplexBridge` | `FullCarrierWaveShearGRHBridge` | `RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge` | **QUAR** |

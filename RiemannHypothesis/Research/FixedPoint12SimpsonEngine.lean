@@ -642,11 +642,5 @@ theorem row0_deg3_hyperbolic_of_moment_brackets {γ M : ℕ → ℝ}
 
 end
 
-#print axioms loPow12_le
-#print axioms hiPow12_ge
-#print axioms expPos12_small_sound
-#print axioms expNeg12_bracket_sound
-#print axioms compositeSimpson_bracket12
-#print axioms row0_deg3_hyperbolic_of_moment_brackets
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.FixedPoint12SimpsonEngine

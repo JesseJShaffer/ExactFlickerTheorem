@@ -813,9 +813,5 @@ theorem ftdm_channel_selection_pigeonhole_and_cauchy_schwarz_origin_bounds
 
 end
 
-#print axioms centeredPairWave_eq_neg_ftdm_depthBand_and_wOrth_frame
-#print axioms ftdm_multiStrand_parseval_and_frame_lock_mode_vanishing
-#print axioms ftdm_channel_bank_exact_decomposition_and_distinct_shifts
-#print axioms ftdm_channel_selection_pigeonhole_and_cauchy_schwarz_origin_bounds
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate3FTDMChannelBankSelection

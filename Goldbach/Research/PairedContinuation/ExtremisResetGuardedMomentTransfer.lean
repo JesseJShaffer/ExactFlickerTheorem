@@ -329,13 +329,5 @@ theorem extremis_reset_block_goldbach_of_family_cover {H W_ext Î” z c B_max : â„
   exact extremis_family_goldbach_of_moment_floor D F hW_le_H hW_lo hB hz_le hc_le hz4 hD
     (hFams_bd F hFF) hS_pos hmom E hEF
 
-#print axioms guardedBipIndicator_le_primeIndicator
-#print axioms guardedBipIndicator_eq_primeIndicator_wideBand
-#print axioms extremis_reset_clip_and_guarded_bipartite_bridge
-#print axioms hasGoldbachPair_of_extremisWitnessCount_pos
-#print axioms extremis_family_goldbach_of_moment_floor
-#print axioms constant_projection_signed_residual_transfer
-#print axioms signed_projection_fourth_moment_transfer
-#print axioms extremis_reset_block_goldbach_of_family_cover
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExtremisResetGuardedMomentTransfer

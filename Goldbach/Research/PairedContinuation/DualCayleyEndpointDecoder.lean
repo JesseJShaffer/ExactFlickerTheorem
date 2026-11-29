@@ -580,19 +580,5 @@ theorem binary_goldbach_of_bilateral_radius_mask_above_fact6_sq
   binary_goldbach_of_factorial_coset_stepping_above_fact6_sq
     (factorialCosetStepping_of_bilateralRadiusMask (by norm_num) hB)
 
-#print axioms dual_triangle_areas_parabola_and_ptolemy
-#print axioms dual_triangle_quotient_cells
-#print axioms cayley_circle_constant_power
-#print axioms cayley_rational_slope_and_sector_lock
-#print axioms cayley_reduced_denominators_recover_endpoints
-#print axioms opposite_leg_identities
-#print axioms unconditional_channel5_endpoint_decoder
-#print axioms generalMixedNorm_gcd_scaling
-#print axioms triangle_nonresonance_iff_lower_strike
-#print axioms channel5_proper_hits_iff_proper_dvd
-#print axioms bilateral_boolean_radius_ledger_and_goldbach
-#print axioms factorialCosetStepping_of_bilateralRadiusMask
-#print axioms binary_goldbach_of_bilateral_radius_mask_above_fact7_sq
-#print axioms binary_goldbach_of_bilateral_radius_mask_above_fact6_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.DualCayleyEndpointDecoder

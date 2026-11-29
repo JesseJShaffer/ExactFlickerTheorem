@@ -640,22 +640,5 @@ theorem ps10_two_channel_continuance_floor {R W_next T_PP : Finset ℕ}
   have hsum_le : ∑ r ∈ R, L_r r ≤ ∑ r ∈ R, ((Gain r).card : ℤ) := Finset.sum_le_sum hLr
   linarith
 
-#print axioms g04_no_two_square_activated_divisors
-#print axioms g04_activated_events_pairwise_disjoint
-#print axioms g05_at_most_three_prime_divisors_below_abcd
-#print axioms f0253_pointwise_bonferroni_exact
-#print axioms weightedBonferroniTrunc_eq_covered_sum
-#print axioms g05_depth3_universal_and_exact
-#print axioms f0353_t4_t5_sandwich_and_stage_ceiling
-#print axioms k09_002_pascal_nested_triple_cancellation
-#print axioms isAcyclicEdgeSet_star
-#print axioms isAcyclicEdgeSet_of_unique_smaller_parent
-#print axioms f0196_forest_cap_exact_slack
-#print axioms f0196_acyclic_forest_cap_ge_covered
-#print axioms f0232_f0237_hybrid_portfolios
-#print axioms f0265_two_slack_conservation
-#print axioms ps08_forced_star_zero_defect
-#print axioms ps09_empty_diagonal_temporal_transition
-#print axioms ps10_two_channel_continuance_floor
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OverlapFrontiersAndForestCapsArchiveImport

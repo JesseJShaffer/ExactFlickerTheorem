@@ -1,6 +1,6 @@
 import Goldbach.Research.PairedContinuation.WitnessCommonPivots
 import Goldbach.Research.PairedContinuation.SemiprimeWitnessPacking
-import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-! Square strata on jointly returned FTDM addresses. -/
 
@@ -20,11 +20,21 @@ theorem inert_divisor_of_prime_square_pair {p r q T : ℕ} (hp : p.Prime) (hr : 
     p=q ∧ r=q := by
   have same : p=r := by
     by_contra h
-    have cop : p.Coprime r := (Nat.coprime_primes hp hr).mpr h
-    have hn : T ≠ 0 := by have := hp.pos; nlinarith
-    exact (Nat.mod_four_ne_three_of_mem_primeFactors_of_isSquare_neg_one
-      (Nat.mem_primeFactors.mpr ⟨hq,hd,hn⟩)
-      (ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_coprime squares cop)) inert
+    have : Fact q.Prime := ⟨hq⟩
+    have hy : (r : ZMod q) ≠ 0 := by
+      intro hz
+      have hqr : q ∣ r := (ZMod.natCast_eq_zero_iff r q).mp hz
+      have hqp2 : q ∣ p ^ 2 := (Nat.dvd_add_left (dvd_pow hqr (by norm_num : 2 ≠ 0))).mp (squares ▸ hd)
+      have hqp : q ∣ p := hq.dvd_of_dvd_pow hqp2
+      have eq1 : p = q := ((Nat.prime_dvd_prime_iff_eq hq hp).mp hqp).symm
+      have eq2 : r = q := ((Nat.prime_dvd_prime_iff_eq hq hr).mp hqr).symm
+      exact h (eq1.trans eq2.symm)
+    have hsumZ : ((p : ZMod q) ^ 2 + (r : ZMod q) ^ 2) = 0 := by
+      have h0 : ((T : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff T q).mpr hd
+      rw [squares] at h0
+      push_cast at h0
+      exact h0
+    exact ZMod.mod_four_ne_three_of_sq_eq_neg_sq' hy (eq_neg_of_add_eq_zero_left hsumZ) inert
   subst r
   rw [squares,← two_mul] at hd
   rcases hq.dvd_mul.mp hd with h₂ | hsq

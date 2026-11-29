@@ -492,6 +492,5 @@ theorem chi4_all_n_ge_120_deg4_jensen_hyperbolic (n : ℕ) (hn : 120 ≤ n) :
 
 end
 
-#print axioms chi4_all_n_ge_120_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4AllNGe120QuarticTailTheorem

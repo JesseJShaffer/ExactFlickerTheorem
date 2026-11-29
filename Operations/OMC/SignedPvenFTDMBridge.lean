@@ -132,10 +132,5 @@ theorem unitCircleRotor_quarterTurn_supplies_neg_rsc_S_cofactor {R S C : ℕ}
 
 end
 
-#print axioms base_pven_div_iff_omc_defect_div
-#print axioms mod30_slot_bangZero_defect_invariant
-#print axioms signed_omc_sync_iff_dvd_target
-#print axioms unitCircleRotor_halfTurn_switches_pven_rays
-#print axioms unitCircleRotor_quarterTurn_supplies_neg_rsc_S_cofactor
 
 end ExactFlickerTheorem.Operations.OMC.SignedPvenFTDMBridge

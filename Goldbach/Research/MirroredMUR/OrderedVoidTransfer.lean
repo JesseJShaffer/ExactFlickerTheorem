@@ -96,7 +96,7 @@ theorem void_margin_le_primes {ws z S A B : ℕ} {T : Finset ℕ} (resolved : Fi
     intro n hn
     obtain ⟨hv,div⟩ := Finset.mem_filter.mp hn
     exact (Finset.mem_filter.mp hv).2 q was div
-  have part := subset_single_square_shell_exact_partition shell cube (sub.trans rough)
+  have part := subset_single_square_shell_exact_partition shell (sub.trans rough)
   rw [subset_bp2_card_eq_sum_owner_fibers shell cube (sub.trans rough)] at part
   change V.card=(primesOnSubset V).card+∑ q∈Q, count q at part
   rw [← removed] at part

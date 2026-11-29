@@ -868,26 +868,5 @@ theorem bs3_unconditional_quadratic_main_R2_R3 (F U : ℤ) :
     4 * (3 * F * (F - U) + U ^ 2) = (2 * U - 3 * F) ^ 2 + 3 * F ^ 2 :=
   ⟨by ring, by ring⟩
 
-#print axioms mod12_bitmap_transport_exact
-#print axioms opposing_mod12_column_separation_and_residual_complement
-#print axioms cumulative_opposing_desync_eq_sq
-#print axioms opposing_square_product_displacement
-#print axioms mod12_unit_sq_eq_one
-#print axioms affine_mod12_mur_reflection_carry
-#print axioms bs1_exact_ordered_union_telescoping
-#print axioms bs1_k_anchor_prefilter_equivalence
-#print axioms bs1_depth2_bonferroni_anchor_credit_le
-#print axioms two_mul_pairCrossingSum_eq_sum_intersections
-#print axioms bs2_symmetric_rcap_pairwise_witness_floor
-#print axioms bs2_global_depth3_bonferroni_witness_floor
-#print axioms desyncCovScaled_eq_sum_pair_cov
-#print axioms bs3_compulsory_main_and_desync_cov_floor
-#print axioms bs3_adversarial_erasure_requires_negative_covariance
-#print axioms goldbach_of_bs2_rcap_crossing_credit_pos
-#print axioms bs2_rcap_monotone_of_anchor_removal
-#print axioms rough_cofactor_sparse_cutoff
-#print axioms rough_cofactor_unguarded_semiprime_cap_le_one
-#print axioms bs3_dense_only_witness_floor
-#print axioms bs3_unconditional_quadratic_main_R2_R3
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit

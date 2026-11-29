@@ -687,11 +687,5 @@ theorem homotopy_tail_cert_of_norm_bound {D : ℕ} (P : ℝ → ℂ[X]) (Q : ℂ
 
 end
 
-#print axioms norm_polyRecip_unitCircle
-#print axioms schurCohn_step_lt
-#print axioms schurCohn_step_gt
-#print axioms schurCohnCountList_sound
-#print axioms homotopy_ball_zeroCount_const
-#print axioms homotopy_tail_cert_of_norm_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SchurCohnUnitDiskPrelims

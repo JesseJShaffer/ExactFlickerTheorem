@@ -420,14 +420,5 @@ theorem nonrealRootCount_le_of_coeff_tendsto {D : ℕ} {P_seq : ℕ → ℝ[X]} 
 
 end
 
-#print axioms nonrealRootCount_add_real_card
-#print axioms nonrealRootCount_eq_zero_iff
-#print axioms nonrealRootCount_C_mul
-#print axioms nonrealRootCount_reverse
-#print axioms recipJensenPoly_eq_reverse_jensenPoly
-#print axioms nonrealRootCount_recipJensen_eq_jensen
-#print axioms multiset_filter_sum_le_of_disjoint
-#print axioms nonrealRootCount_eq_two_mul_pos
-#print axioms nonrealRootCount_le_of_coeff_tendsto
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UnitDiskRoucheAndConjugateRootsPrelims

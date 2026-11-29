@@ -483,7 +483,5 @@ theorem complex_char_polya_jensen_implies_grh {q : ℕ} [NeZero q] (hq2 : 2 ≤ 
 
 end
 
-#print axioms generalCharAbsorber_mul_inv_eq_selfDual_polya_and_gamma
-#print axioms complex_char_polya_jensen_implies_grh
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ComplexCharPolyaGRHBridge

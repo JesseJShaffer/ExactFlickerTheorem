@@ -833,13 +833,5 @@ theorem hermitePoulainStep_and_heatFlowStep_preserve_simpleRealRoots :
 
 end
 
-#print axioms eulerTheta_coeff
-#print axioms eulerShiftPos_preserves_hyperbolic
-#print axioms eulerShiftNeg_preserves_hyperbolic
-#print axioms eulerQuadStep_preserves_hyperbolic
-#print axioms eulerQuadStep_iterate_preserves_hyperbolic
-#print axioms gaussianMultiplier_preserves_hyperbolic
-#print axioms hasSimpleRealRoots_implies_hyperbolic
-#print axioms hermitePoulainStep_and_heatFlowStep_preserve_simpleRealRoots
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EulerLaguerreDifferentialMultipliers

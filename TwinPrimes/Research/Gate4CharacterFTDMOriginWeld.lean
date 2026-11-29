@@ -882,9 +882,5 @@ theorem gate4_character_ftdm_exponential_chernoff_origin_weld
 
 end
 
-#print axioms single_prime_periodic_fluctuation_bound_and_all_even_moments
-#print axioms gate4_character_ftdm_channel_bank_higher_moment_origin_weld
-#print axioms gate3b_gate4_korial3_origin_pinned_twin_survival_bridge
-#print axioms gate4_character_ftdm_exponential_chernoff_origin_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate4CharacterFTDMOriginWeld

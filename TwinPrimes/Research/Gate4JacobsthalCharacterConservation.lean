@@ -865,8 +865,5 @@ theorem gate3_gate4_crt_character_channel_supply_and_nonzero_lag_deficit
 
 end
 
-#print axioms jacobsthal_prime_quad_char_sum_and_four_channel_card
-#print axioms korial3_gate4_exact_split_prime_conservation_and_quadratic_cov
-#print axioms gate3_gate4_crt_character_channel_supply_and_nonzero_lag_deficit
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate4JacobsthalCharacterConservation

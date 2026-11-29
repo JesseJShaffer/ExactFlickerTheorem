@@ -787,6 +787,5 @@ theorem chi4_all_n_ge_75_deg3_jensen_hyperbolic (n : ℕ) (hn : 75 ≤ n) :
 
 end
 
-#print axioms chi4_all_n_ge_75_deg3_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4AllNGe75CubicTailTheorem

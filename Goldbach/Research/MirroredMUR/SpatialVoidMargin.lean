@@ -106,7 +106,7 @@ theorem rough_clip_margin_exact {ws z S A B : ℕ} {T : Finset ℕ}
   have exactCap := fun q hq => rough_cofactor_card_eq_owner shell cube rough hq (fits q hq)
   induction resolved using Finset.induction_on with
   | empty =>
-    have counts := subset_single_square_shell_exact_partition shell cube rough
+    have counts := subset_single_square_shell_exact_partition shell rough
     rw [subset_bp2_card_eq_sum_owner_fibers shell cube rough] at counts
     have total := Finset.sum_congr (s₁ := bp2Primes z S) rfl exactCap
     simp only [cellVoidMargin, prospectiveVoidMargin, remainingVoids, Finset.notMem_empty,

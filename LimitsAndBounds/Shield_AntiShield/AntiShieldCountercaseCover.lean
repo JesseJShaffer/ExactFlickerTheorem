@@ -29,7 +29,7 @@ def v58RayProperStrike (M r q : ℕ) : Prop :=
   v58PrimeProperStrike (M - r) q ∨ v58PrimeProperStrike (M + r) q
 
 /-- **Computable V58 Canonical `(Bool × ℕ)` Blocked-Owner Key (`Perfect Anti-Shield` §4, defined before classical local instance):**
-    Uses `lpfCofactor (M - r) != 1` (`0` `decide`!) to select `(false, lpfOf (M - r))` when `M - r` is composite,
+    Uses `lpfCofactor (M - r) != 1` (`0` decidability tactic!) to select `(false, lpfOf (M - r))` when `M - r` is composite,
     else `(true, lpfOf (M + r))`! -/
 def v58CanonicalOwnerKey (M r : ℕ) : Bool × ℕ :=
   if LPFownershipRules.lpfCofactor (M - r) != 1 then

@@ -487,6 +487,5 @@ theorem xi_band_all_rows_deg4_hyperbolic_wide
 
 end
 
-#print axioms xi_band_all_rows_deg4_hyperbolic_wide
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiP36WideM4Engine

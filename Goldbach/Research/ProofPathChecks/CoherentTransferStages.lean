@@ -31,7 +31,11 @@ theorem live_union (E q r : ℕ) (P Q : Finset ℕ) :
     live E q r (P∪Q) = live E q r P ∩ live E q r Q := by
   ext x
   simp only [mem_live,Finset.mem_inter,Finset.mem_union]
-  grind
+  constructor
+  · rintro ⟨hx, hPQ⟩
+    exact ⟨⟨hx, fun p hp => hPQ p (Or.inl hp)⟩, ⟨hx, fun p hp => hPQ p (Or.inr hp)⟩⟩
+  · rintro ⟨⟨hx, hP⟩, ⟨_, hQ⟩⟩
+    exact ⟨hx, fun p hp => hp.elim (hP p) (hQ p)⟩
 
 theorem live_stages (E q r x : ℕ) (stages : List (Finset ℕ)) :
     x∈live E q r (stages.foldr (· ∪ ·) ∅) ↔
@@ -40,7 +44,11 @@ theorem live_stages (E q r x : ℕ) (stages : List (Finset ℕ)) :
   | nil => simp [mem_live]
   | cons P rest ih =>
     simp only [List.foldr_cons,live_union,Finset.mem_inter,ih,List.mem_cons]
-    grind
+    constructor
+    · rintro ⟨hP, hx, hrest⟩
+      exact ⟨hx, fun Q hQ => hQ.elim (fun h => h ▸ hP) (hrest Q)⟩
+    · rintro ⟨hx, hall⟩
+      exact ⟨hall P (Or.inl rfl), hx, fun Q hQ => hall Q (Or.inr hQ)⟩
 
 /-- The receiver can read each source at its own width and absolute address. -/
 theorem strike_iff_received {n p : ℕ} (hp : p.Prime) (W : ℕ) :

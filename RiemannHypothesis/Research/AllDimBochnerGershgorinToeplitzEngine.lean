@@ -812,11 +812,5 @@ public theorem allDim_separatedGrid_gershgorin_and_uniform_schur
 
 end
 
-#print axioms gaussOverlapMatrix_eq_gaborOverlapMatrix
-#print axioms real_symm_complexLift_quadForm_and_positivity
-#print axioms allDim_bochner_cosSum_and_cosIntegral_posSemidef
-#print axioms allDim_gaborOverlap_bochner_posDef_and_rayleigh_floor
-#print axioms allDim_gershgorin_diagDom_posDef
-#print axioms allDim_separatedGrid_gershgorin_and_uniform_schur
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllDimBochnerGershgorinToeplitzEngine

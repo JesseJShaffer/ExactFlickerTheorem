@@ -429,11 +429,5 @@ theorem discrete_siegel_zero_dichotomy_twin_capstone
 
 end
 
-#print axioms polignac_squareHorizon_zero_obstruction_and_iff
-#print axioms polignac_squareHorizon_supply_and_twoResidue_jacobsthal_bridge
-#print axioms short_window_linear_congruence_at_most_one_hit
-#print axioms twin_subwindow_single_hit_injectivity_and_budget
-#print axioms step151_threeven_w6_opposite_chirality_twin_weld
-#print axioms discrete_siegel_zero_dichotomy_twin_capstone
 
 end ExactFlickerTheorem.TwinPrimes.Research.TwinSquareHorizonAndSingleHitBridge

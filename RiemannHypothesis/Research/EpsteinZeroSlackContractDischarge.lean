@@ -869,9 +869,6 @@ theorem exactFlicker_unconditional_siegel_zero_gate {D : ℕ} [NeZero D] (hD2 : 
 
 end
 
-#print axioms exactFlickerMD_eq_Ioi_integral_and_bound
-#print axioms epsteinThetaZeroSlackContract_unconditional_discharge
-#print axioms exactFlicker_unconditional_siegel_zero_gate
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EpsteinZeroSlackContractDischarge
 

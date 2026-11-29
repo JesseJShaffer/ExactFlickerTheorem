@@ -787,13 +787,14 @@
 ## `#059` — `FTDM_Orthogonal_WaveModulator.FTDMWaveform`
 - **Live Module:** [FTDMWaveform.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/FTDMWaveform.lean)
 - **Quarantine Status:** `Main Discrete Backbone (quarantined_rc: false)`
-- **Allowed Source Provenance:** Clean-room master FTDM waveform welding `ExactFTDMWaveform` and `PseudoFTDMWaveform` (`Step141` Stage 4 Dual-Band 4-Way Spectral Balance + `IdeasConvoContinued.pdf` pp. 29–33 4-Stage Phase-Ray & `q_shear` Exact Closure + **`Step253a` Progressive 3-Regime Lighthouse + OFM Species Bridge** from [ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 5–7, 73–74).
+- **Allowed Source Provenance:** Clean-room master FTDM waveform welding `ExactFTDMWaveform`, `PseudoFTDMWaveform`, and `#146` `NativeOmegaV4_QuarterTurnRotor` (`Step141` Stage 4 Dual-Band 4-Way Spectral Balance + `IdeasConvoContinued.pdf` pp. 29–33 4-Stage Phase-Ray & `q_shear` Exact Closure + **`Step253a` Progressive 3-Regime Lighthouse + OFM Species Bridge** from [ResearchConvoBisections.pdf](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/_a_NOTES/Conversations/ResearchConvoBisections.pdf) pp. 5–7, 73–74).
 - **Exact Module Header:**
   ```lean
   module
 
   public import FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform
   public import FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform
+  public import ExactSpecies.NativeOmegaV4_QuarterTurnRotor
 
   set_option autoImplicit false
 
@@ -821,21 +822,40 @@
 
   /-- **Master FTDMDeconstruction (`M_E` / Window Spectral-Species Ledger):**
       Separates any localized window `W : Finset ℕ` into Exact `P_A` primes, Chain-2 `PS_SQ` PseudoSquares,
-      Chain-3 `C` absorbers, and LPF-disjoint composite `chiLPF` channels. -/
+      Chain-3 `C` (`ell ≥ 1`) absorbers, LPF-residual (`ell = 0`) composites, and LPF-disjoint `lpfChannelFiber` channels. -/
   structure FTDMWindowDeconstruction (W : Finset ℕ) where
     primesPA : Finset ℕ
     chain2PseudoSq : Finset ℕ
+    chain3CubeAbsorbers : Finset ℕ
+    lpfResidualComposites : Finset ℕ
     otherComposites : Finset ℕ
     units : Finset ℕ
-
-  def buildFTDMWindowDeconstruction (W : Finset ℕ) : FTDMWindowDeconstruction W :=
-    { units := W.filter (· ≤ 1)
-      primesPA := W.filter (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A)
-      chain2PseudoSq := W.filter (fun n => 2 ≤ n ∧ ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ)
-      otherComposites := W.filter (fun n =>
+    lpfChannelFiber : ℕ → Finset ℕ
+    h_units : units = W.filter (· ≤ 1)
+    h_primesPA : primesPA =
+      W.filter (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A)
+    h_chain2PseudoSq : chain2PseudoSq =
+      W.filter (fun n => 2 ≤ n ∧ ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ)
+    h_chain3Cube : chain3CubeAbsorbers =
+      W.filter (fun n =>
         2 ≤ n ∧
         ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
-        ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ) }
+        ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ ∧
+        1 ≤ (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell)
+    h_lpfResidual : lpfResidualComposites =
+      W.filter (fun n =>
+        2 ≤ n ∧
+        ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
+        ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ ∧
+        (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell = 0)
+    h_other_eq : otherComposites = chain3CubeAbsorbers ∪ lpfResidualComposites
+    h_disj_chain3_res : Disjoint chain3CubeAbsorbers lpfResidualComposites
+    h_lpfFiber : ∀ q, lpfChannelFiber q =
+      (chain2PseudoSq ∪ otherComposites).filter (fun n => n.minFac = q)
+    h_union : units ∪ ((primesPA ∪ chain2PseudoSq) ∪ otherComposites) = W
+    h_card : units.card + primesPA.card + chain2PseudoSq.card + otherComposites.card = W.card
+
+  def buildFTDMWindowDeconstruction (W : Finset ℕ) : FTDMWindowDeconstruction W
   ```
 - **Exported Theorems:**
   ```lean
@@ -866,6 +886,29 @@
         Nat.Coprime (X / p) W_s ∧
         (X / p = 1 ↔ ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf X = .P_A) ∧
         X / p < p)
+  theorem ftdmWindowDeconstruction_lpfFiber_disjoint_and_sum
+      {W : Finset ℕ} (D : FTDMWindowDeconstruction W) :
+      (∀ q₁ q₂ : ℕ, q₁ ≠ q₂ → Disjoint (D.lpfChannelFiber q₁) (D.lpfChannelFiber q₂)) ∧
+      (W.filter (fun n => 2 ≤ n ∧ ¬ Nat.Prime n)).card =
+        D.chain2PseudoSq.card + D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card ∧
+      ∑ q ∈ (D.chain2PseudoSq ∪ D.otherComposites).image Nat.minFac,
+        (D.lpfChannelFiber q).card =
+          D.chain2PseudoSq.card + D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card
+  theorem ftdmWindowDeconstruction_nativeOmegaV4_rotor_compat
+      {W : Finset ℕ} (D : FTDMWindowDeconstruction W) {n : ℕ} :
+      (n ∈ D.primesPA →
+        let I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n
+        ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+            (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n) =
+          Topologies.Domains.SignedIntegerDomains.gaussI ∧
+        ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+            (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n) =
+          ExactSpecies.NativeOmegaV4_QuarterTurnRotor.triadicIndexedRotor I.k I.B I.ell ∧
+        ExactSpecies.NativeOmegaV4_QuarterTurnRotor.triadicIndexedRotor I.k I.B I.ell =
+          Topologies.Domains.SignedIntegerDomains.gaussI) ∧
+      (n ∈ D.chain2PseudoSq →
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+          (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).im = 0)
   ```
 
 ---
@@ -1138,10 +1181,24 @@
     primeRailFiber : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail → Finset ℕ
     deconstruction : FTDMWaveform.FTDMWindowDeconstruction (Finset.Icc lo hi)
     sampleAt : ℕ → FTDMCodedSample A
+    h_carrier : carrier = Finset.Icc lo hi
+    h_pos : ∀ n ∈ carrier, 2 ≤ n
     h_disj : Disjoint primeSet compositeSet
     h_union : primeSet ∪ compositeSet = Finset.Icc lo hi
+    h_prime : primeSet = carrier.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+    h_comp : compositeSet = carrier.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
+    h_act : ∀ n ∈ compositeSet, Topologies.Domains.PvenDomains.unitYV4 n ∈ activeChannels
+    h_lpf : ∀ q, lpfFiber q = compositeSet.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
+    h_gpf : ∀ g, gpfFiber g = compositeSet.filter (fun n => FlickerWaveform.ExactFlicker.gpfMaxPrime n = g)
+    h_species : ∀ sp, speciesFiber sp = carrier.filter
+      (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
+    h_pseudo9 : ∀ ps, pseudo9Fiber ps = carrier.filter
+      (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = ps)
+    h_primeRail : ∀ rail, primeRailFiber rail = primeSet.filter
+      (fun n => ExactSpecies.FourRailPrimeSpecies.mod12PrimeRailOf n = some rail)
+    h_sample : sampleAt = decodeFTDMSample A
 
-  def buildFTDMLocalWindowSet (A lo hi : ℕ) (_hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi
+  def buildFTDMLocalWindowSet (A lo hi : ℕ) (hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi
 
   /-- **Composable Structure-Preserving Sub-Carrier (`ScopedFTDMCarrier`, `v1.5.5`):** -/
   structure ScopedFTDMCarrier (A : ℕ) where
@@ -1172,7 +1229,7 @@
     h_sample : sampleAt = decodeFTDMSample A
 
   def FTDMLocalWindowSet.toScopedCarrier {A lo hi : ℕ}
-      (_L : FTDMLocalWindowSet A lo hi) (hlo : 2 ≤ lo) : ScopedFTDMCarrier A
+      (L : FTDMLocalWindowSet A lo hi) (hlo : 2 ≤ lo) : ScopedFTDMCarrier A
 
   def ScopedFTDMCarrier.filterBy {A : ℕ} (S : ScopedFTDMCarrier A)
       (pred : FTDMCodedSample A → Bool) : ScopedFTDMCarrier A

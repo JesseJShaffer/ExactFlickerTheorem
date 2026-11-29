@@ -359,10 +359,5 @@ theorem gate4_korial3_square_immunity_modelB_and_chernoff_mod210_weld
     Q_sel Q₂ hχP hD7 hD34 hb hcop_sD hgap_D hdisj hD_sel hD_Q₂ hQsel hQ₂
   exact ⟨hzero, hmb, hpig, ⟨hfr.1, hfr.2.1, mod210TwinAdmissible_card_eq_15⟩, hw.2⟩
 
-#print axioms mod210TwinAdmissible_card_eq_15
-#print axioms mem_mod210TwinAdmissible_of_rough11
-#print axioms gate4_korial3_mod210_fifteen_class_inertSmall_partition_and_pigeonhole
-#print axioms korial3_rough_carrier_squarefree
-#print axioms gate4_korial3_square_immunity_modelB_and_chernoff_mod210_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate4Mod210InertSmallFrechetBridge

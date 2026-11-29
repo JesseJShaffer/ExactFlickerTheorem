@@ -123,9 +123,5 @@ theorem grh_bilateral_zero_excluded_of_strict_spine_margin
 
 end
 
-#print axioms grh_absorber_three_regime_classification
-#print axioms siegel_candidate_maps_to_open_quarter_interval
-#print axioms siegel_positive_absorber_mellin_term_pos
-#print axioms grh_bilateral_zero_excluded_of_strict_spine_margin
 
 end ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GRHSiegelZeroAndQuadrupoleBridge

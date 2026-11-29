@@ -529,11 +529,5 @@ theorem effective_hecke_real_zero_and_bracket {q₁ : ℕ} [NeZero q₁]
 
 end
 
-#print axioms estermann_taylor_lower_bound_of_LSeries_nonneg
-#print axioms estermann_taylor_half_lower_bound
-#print axioms estermann_one_char_lower_bound
-#print axioms two_sevenths_lt_log_four_thirds
-#print axioms exp_three_quarters_lt_five_halves
-#print axioms effective_hecke_real_zero_and_bracket
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EstermannTaylorAndHeckeEngine

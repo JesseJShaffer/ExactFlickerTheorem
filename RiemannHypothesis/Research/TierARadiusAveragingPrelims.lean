@@ -749,11 +749,5 @@ theorem tierA_subproduct_lower_bound {Y c₀ : ℝ} (hY : 0 < Y) (hc₀ : 0 < c�
 
 end
 
-#print axioms thirty_two_mul_exp_lt_88
-#print axioms tierA_exp_threshold_lt
-#print axioms tierA_fallingWeight_poly_diff_le
-#print axioms tierA_radius_averaging_integral
-#print axioms tierA_exists_good_radius
-#print axioms tierA_subproduct_lower_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TierARadiusAveragingPrelims

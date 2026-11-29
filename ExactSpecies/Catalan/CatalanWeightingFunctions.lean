@@ -42,7 +42,7 @@ noncomputable def markedCatalanPowerSeriesTrunc (N : ℕ) :
       (Polynomial.X : Polynomial (MvPolynomial (Fin 6) ℚ)) ^ n
 
 /-- Finite odd-prime Catalan Euler product `G_q = ∏_{3 ≤ p ≤ q prime} (1 - χ_4(p) / p^2)^{-1} ∈ ℚ` (`ExactExtract.md` Part 4 §4),
-    paired with `List.foldl` evaluator `catalanEulerProductExec` so `G_3 = 9/10, G_5 = 15/16, G_7 = 147/160` reduce constructively (`0` `decide`). -/
+    paired with `List.foldl` evaluator `catalanEulerProductExec` so `G_3 = 9/10, G_5 = 15/16, G_7 = 147/160` reduce constructively (`0` decidability tactic). -/
 def catalanEulerProductUpTo (q : ℕ) : ℚ :=
   ∏ p ∈ (Finset.Icc 3 q).filter (fun r => Topologies.Domains.PvenDomains.detectionZeroSupport r == ∅),
     (1 - catalanWeightQ p)⁻¹

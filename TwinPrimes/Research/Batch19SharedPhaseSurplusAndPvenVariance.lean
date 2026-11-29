@@ -94,7 +94,5 @@ theorem allQ_asymptotic_variance_envelope_and_pven_chiral_weld :
 
 end
 
-#print axioms sharedPhase_integer_surplus_iff_and_permutation_invariance
-#print axioms allQ_asymptotic_variance_envelope_and_pven_chiral_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch19SharedPhaseSurplusAndPvenVariance

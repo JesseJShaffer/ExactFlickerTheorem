@@ -241,11 +241,5 @@ theorem signed_odd_three_pow_bigOmega_extinction {x : ℤ} {k : ℕ}
 
 end
 
-#print axioms signedRSCCarrier_rehydrate_exact
-#print axioms signedRSCCarrier_neg_species_invariant
-#print axioms powerStrikeInterval_card_eq_floor_diff
-#print axioms exactValuationInterval_card_eq_floor_difference
-#print axioms signed_sqrt_active_owner_valuation_le_one
-#print axioms signed_odd_three_pow_bigOmega_extinction
 
 end ExactFlickerTheorem.ExactSpecies.SignedRSC_CarrierBridge

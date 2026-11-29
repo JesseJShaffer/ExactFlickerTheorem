@@ -566,8 +566,5 @@ theorem iterErfcR_twoPow_geometric_decay_and_adaptive_depth_gate :
 
 end
 
-#print axioms completePrimeExMDTower_oneSided_mellin_collar_identity
-#print axioms twoSided_moebius_mellin_collar_cancellation
-#print axioms iterErfcR_twoPow_geometric_decay_and_adaptive_depth_gate
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompletePrimeExIteratedCollarAndAdaptiveDepthEngine

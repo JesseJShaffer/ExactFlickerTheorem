@@ -770,12 +770,6 @@ theorem allK_circleSwitch_and_deuringHeilbronn_hemisphere_bridge
 
 end
 
-#print axioms allK_powerAbsorber_unique_factorization
-#print axioms eft_allK_logFree_euler_reconstitution
-#print axioms allK_powerAbsorber_euler_decoupling_on_re_gt_one
-#print axioms ppFinset_lcmAnchor_and_grh8_partition
-#print axioms rationalFlickerCharRatio_ppFinset_lcmAnchor_law
-#print axioms allK_circleSwitch_and_deuringHeilbronn_hemisphere_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllKPowerAbsorberEulerAndLogFreeRatioBridge
 

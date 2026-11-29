@@ -1,9 +1,9 @@
 {
-  "version": "1.15.2",
-  "date": "2026-11-24",
+  "version": "1.16.0",
+  "date": "2026-11-28",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 152,
+  "total_modules": 159,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1835,6 +1835,90 @@
       "importPath": "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
       "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge",
       "relDiskPath": "RiemannHypothesis/ComplexBridge/DirichletMellinAbsorberBridge.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 153,
+      "stageNumber": 4,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "FlickerWaveform",
+      "subpackage": null,
+      "moduleStem": "SignedExactFlicker",
+      "importPath": "FlickerWaveform.SignedExactFlicker",
+      "canonicalNamespace": "ExactFlickerTheorem.FlickerWaveform.SignedExactFlicker",
+      "relDiskPath": "FlickerWaveform/SignedExactFlicker.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 154,
+      "stageNumber": 5,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "FTDM_Orthogonal_WaveModulator",
+      "subpackage": null,
+      "moduleStem": "SignedFullFTDMAndPseudoWaveformBridge",
+      "importPath": "FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge",
+      "relDiskPath": "FTDM_Orthogonal_WaveModulator/SignedFullFTDMAndPseudoWaveformBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 155,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": null,
+      "moduleStem": "PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+      "importPath": "LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+      "relDiskPath": "LimitsAndBounds/PrimorialLittleOmegaAndLPFGPFHistoryBounds.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 156,
+      "stageNumber": 5,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "FTDM_Orthogonal_WaveModulator",
+      "subpackage": null,
+      "moduleStem": "NewtonShadowBombEnergyAndFibGearBridge",
+      "importPath": "FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge",
+      "relDiskPath": "FTDM_Orthogonal_WaveModulator/NewtonShadowBombEnergyAndFibGearBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 157,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "ComplexExactFlickerAndSmoothBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/ComplexExactFlickerAndSmoothBridge.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 158,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "ComplexFullFTDMAndAllPseudoSpeciesBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/ComplexFullFTDMAndAllPseudoSpeciesBridge.lean",
+      "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 159,
+      "stageNumber": 10,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "RiemannHypothesis",
+      "subpackage": "ComplexBridge",
+      "moduleStem": "FullCarrierWaveShearGRHBridge",
+      "importPath": "RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge",
+      "relDiskPath": "RiemannHypothesis/ComplexBridge/FullCarrierWaveShearGRHBridge.lean",
       "quarantinedRC": true
     }
   ]

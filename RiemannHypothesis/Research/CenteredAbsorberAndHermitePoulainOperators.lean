@@ -581,10 +581,5 @@ theorem heatFlow_radialLogSlope_t_invariant :
 
 end
 
-#print axioms xiZ_realSymm_and_critical_eq
-#print axioms charZ_realSymm_and_critical_eq
-#print axioms hermitePoulainStep_preserves_hyperbolic
-#print axioms heatFlowStep_preserves_hyperbolic
-#print axioms heatFlow_radialLogSlope_t_invariant
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CenteredAbsorberAndHermitePoulainOperators

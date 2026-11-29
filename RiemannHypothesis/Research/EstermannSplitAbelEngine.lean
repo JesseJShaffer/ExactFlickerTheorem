@@ -397,17 +397,5 @@ theorem LFunction_deriv_norm_le_log_sq_on_strip {q : ℕ} [NeZero q]
 
 end
 
-#print axioms three_le_of_char_ne_one
-#print axioms LFunction_im_eq_zero_of_real
-#print axioms riemannZeta_neg_on_Ioo_zero_one
-#print axioms LFunction_apply_one_re_pos
-#print axioms LFunction_norm_le_of_re_pos_split
-#print axioms LFunction_norm_le_log_at_one
-#print axioms LFunction_norm_le_rpow_of_re_pos
-#print axioms LFunction_norm_le_four_sqrt_of_half_le_re
-#print axioms LFunction_norm_le_64_div_15_rpow_of_five_eighths_le_re
-#print axioms LFunction_norm_le_72_div_5_rpow_of_ball_two_11_8
-#print axioms exp_three_halves_lt_nine_halves
-#print axioms LFunction_deriv_norm_le_log_sq_on_strip
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EstermannSplitAbelEngine

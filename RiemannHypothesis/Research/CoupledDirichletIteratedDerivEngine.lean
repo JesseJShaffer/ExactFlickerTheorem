@@ -542,12 +542,6 @@ public theorem zeta_neg_logDeriv_peeled_iteratedDeriv_bound {δ : ℝ} (hδ_pos 
           rw [div_eq_mul_one_div, ← mul_assoc, h18]
     _ ≤ (k + 1 : ℝ) * 8 * (18 : ℝ) ^ (k + 1) := by gcongr; linarith
 
-#print axioms coupled_char_osc_weight_nonneg
-#print axioms mul_ne_one_of_real_primitive_and_distinct_primitive
-#print axioms coupled_same_char_collapse_eq
-#print axioms dirichlet_neg_logDeriv_eq_LSeries_twist
-#print axioms dirichlet_coupled_iteratedDeriv_nonneg
-#print axioms zeta_neg_logDeriv_peeled_iteratedDeriv_bound
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.CoupledDirichletIteratedDerivEngine

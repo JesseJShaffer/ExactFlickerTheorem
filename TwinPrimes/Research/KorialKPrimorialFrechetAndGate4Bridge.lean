@@ -539,10 +539,5 @@ theorem korialK_primorial_mod210_to_gate4_origin_weld
     hb hcop_sD hgap_D hdisj hD_sel hD_Q₂ hQsel hQ₂
   exact ⟨h13_6, ⟨h13_c.1, h13_c.2.2.2⟩⟩
 
-#print axioms bigOmega_eq_factorization_sum
-#print axioms korialK_rough_wing_exact_omega_and_bigOmega_partition
-#print axioms twin_corridor_mod30_sqa_immunity_and_modelB_cancellation
-#print axioms twin_mod210_frechet_cell_partition_and_admissible_counts
-#print axioms korialK_primorial_mod210_to_gate4_origin_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.KorialKPrimorialFrechetAndGate4Bridge

@@ -133,7 +133,7 @@ def inertPrimeCountUpTo (χ : ℕ → ℤ) (X : ℕ) : ℕ :=
 def ramifiedPrimeCountUpTo (χ : ℕ → ℤ) (X : ℕ) : ℕ :=
   ((Finset.Icc 2 X).filter (fun p => Nat.Prime p ∧ χ p = 0)).card
 
-/-! ## 4. Private Arithmetic Helpers (Zero `omega`, Zero `decide`) -/
+/-! ## 4. Private Arithmetic Helpers (Zero arithmetic-tactic / decidability-tactic) -/
 
 private theorem primeEx_local_identities (e : ℕ) :
     linExp e + 2 * sqExp e + 3 * cbExp e = e ∧

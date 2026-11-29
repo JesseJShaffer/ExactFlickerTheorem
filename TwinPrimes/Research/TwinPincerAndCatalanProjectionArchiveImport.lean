@@ -338,14 +338,5 @@ theorem twin_flicker_cofactor_split_and_t2_recurrence
       (q - 2) * (Q_old * S_before - L * A_old) + Q_old * (2 * S_before - q * removed)) := by
   constructor <;> ring
 
-#print axioms mce_pin_01_twin_cube_free_corollary
-#print axioms chi4Int_add_two_of_odd
-#print axioms cf08_twin_catalan_kernels
-#print axioms twin_pair_iff_goldbach_radius_one
-#print axioms card_admissibleResiduesMod
-#print axioms f0323_general_admissible_ktuple_crt_capacity
-#print axioms g22_secant_step_and_second_difference
-#print axioms g22_product_moment_conservation
-#print axioms twin_flicker_cofactor_split_and_t2_recurrence
 
 end ExactFlickerTheorem.TwinPrimes.Research.TwinPincerAndCatalanProjectionArchiveImport

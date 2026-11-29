@@ -732,15 +732,5 @@ theorem clipped_cyclic_phase_arc_residual_pincer (W : ℕ → ℚ) {p h e k s : 
 
 -- ============================================================================
 
-#print axioms abel_sum_le_of_boundary_atom_upper_Q
-#print axioms cubic_R2_resonant_self_header_cap
-#print axioms cubic_R2_goldbach_of_boundary_atom_abel_envelope
-#print axioms reserve_second_moment_zero_avoidance_escape
-#print axioms fixed_center_energy_floor_and_coupled_late_split
-#print axioms integer_balanced_second_moment_floor
-#print axioms physical_bisection_centered_variance_split
-#print axioms discrete_newton_derivative_energy_bound
-#print axioms fixed_arm_newton_energy_witness_deviation_bound
-#print axioms clipped_cyclic_phase_arc_residual_pincer
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BoundaryAtomAbelAndReserveEnergy

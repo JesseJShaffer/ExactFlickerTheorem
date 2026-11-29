@@ -447,10 +447,5 @@ theorem rouche_analytic_ball_zeroCount_eq {f g : ℂ → ℂ} {c : ℂ} {R R' : 
 
 end
 
-#print axioms poly_logDeriv_circleIntegral
-#print axioms rouche_circleIntegral_logDeriv_eq
-#print axioms rouche_poly_ball_zeroCount_eq
-#print axioms analytic_logDeriv_circleIntegral
-#print axioms rouche_analytic_ball_zeroCount_eq
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UnitDiskRouchePrelims

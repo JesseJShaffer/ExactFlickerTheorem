@@ -321,9 +321,4 @@ theorem signed_cofactor_overlap_credit {A M H z : ℕ} (hA : 0 < A) (hM : 6 ≤ 
   have filterC : V.filter (· ∈ C) = C := by ext k; simp [and_iff_right_of_imp (fun h => hCV h)]
   simpa only [weight, Finset.sum_boole, Nat.cast_id, filterC] using total
 
-#print axioms signed_owner3_rows
-#print axioms residual_signed_owner3_partition
-#print axioms signed_cofactor_floor_le_owner_rows
-#print axioms signed_cofactor_weighted_credit
-#print axioms signed_cofactor_overlap_credit
 end ExactFlickerTheorem.Goldbach.Research.ProofPathChecks.OwnerThreeDirections

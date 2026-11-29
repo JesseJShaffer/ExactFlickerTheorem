@@ -739,8 +739,5 @@ theorem universal_siegel_zero_finite_point_reduction_all_D {D : ℕ} [NeZero D] 
 
 end
 
-#print axioms exactFlickerMDTower_eq_exact_series
-#print axioms exactFlickerMDTower_uniform_continuum_positivity
-#print axioms universal_siegel_zero_finite_point_reduction_all_D
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.OrdinaryTowerContinuumDepthAndFinitePointSiegelReduction

@@ -247,16 +247,5 @@ theorem discrete_neg_square_absorber (n : ℕ) :
 
 end
 
-#print axioms signedNatPoint_reconstruct
-#print axioms signedNatPoint_mag_eq_natAbs
-#print axioms signedNatPoint_neg_involutive
-#print axioms chi4Int_neg
-#print axioms chi4_weighted_root_even_under_q1_flip
-#print axioms root_sq_absorbs_q1Sign
-#print axioms gaussI_sq
-#print axioms gaussI_pow_four
-#print axioms gaussConj_mul
-#print axioms gaussNormSq_mul
-#print axioms discrete_neg_square_absorber
 
 end ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains

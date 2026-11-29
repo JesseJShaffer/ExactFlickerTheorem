@@ -80,6 +80,12 @@ name = "TwinPrimesResearch"
 roots = ["TwinPrimes.Research"]
 globs = ["TwinPrimes.Research.+"]
 
+# Opt-in Quarantined Legacy Goldbach Analytic Files (0 defaultTargets exposure):
+[[lean_lib]]
+name = "GoldbachAnalyticLegacy"
+roots = ["Goldbach.AnalyticLegacy"]
+globs = ["Goldbach.AnalyticLegacy.+"]
+
 # Opt-in Stage 10 Discrete Core (#119 — pure ℕ/ℤ, 0 ℝ/ℂ imports; never in defaultTargets):
 [[lean_lib]]
 name = "RiemannHypothesisDiscrete"

@@ -748,11 +748,5 @@ theorem q2_obs_cayley_u1_tangential_pinch {q c t : ℝ} (hq : 1 ≤ q) (hc : 0 <
 
 end
 
-#print axioms riemannZeta_stechkin_k4_zero_free_1820
-#print axioms xiUnitDiskH_hemisphere_crescent_zero_free_tight_1820
-#print axioms dirichletL_nonreal_stechkin_k4_zero_free
-#print axioms dirichletL_real_stechkin_zero_free_off_real_15000
-#print axioms q2_obs_trigPoly_logarithmic_pinch
-#print axioms q2_obs_cayley_u1_tangential_pinch
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.StechkinHigherCosineStripWideningEngine

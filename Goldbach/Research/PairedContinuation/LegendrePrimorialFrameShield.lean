@@ -392,7 +392,7 @@ theorem frame_shield_exact_partition {A s z l h wheel B : ℕ} {P T : Finset ℕ
     T.card = (primesOnSubset T).card + ∑ q ∈ (bp2Primes z s).filter
       (fun q => 2*q*(B+1) ≤ (s-q)^2+2*s), (T ∩ earlierOwnerPositions A s q).card := by
   classical
-  rw [subset_single_square_shell_exact_partition shell cube rough,
+  rw [subset_single_square_shell_exact_partition shell rough,
     subset_bp2_card_eq_sum_owner_fibers shell cube rough, Finset.sum_filter]
   congr 1
   apply Finset.sum_congr rfl

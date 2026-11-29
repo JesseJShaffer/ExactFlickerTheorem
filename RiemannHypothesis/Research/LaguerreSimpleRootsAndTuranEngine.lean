@@ -830,12 +830,5 @@ theorem linearOp_preserves_simpleRealRoots_and_laguerreL1
 
 end
 
-#print axioms laguerreL1_strict_pos_of_simpleRealRoots
-#print axioms hasSimpleRealRoots_reverse
-#print axioms simpleRealRoots_turan_hankel2_necessity
-#print axioms heatFlowStep_hermiteH2_lift
-#print axioms hasSimpleRealRoots_add_sub_C_small
-#print axioms hasSimpleRealRoots_of_add_sub_C_hyperbolic
-#print axioms linearOp_preserves_simpleRealRoots_and_laguerreL1
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LaguerreSimpleRootsAndTuranEngine

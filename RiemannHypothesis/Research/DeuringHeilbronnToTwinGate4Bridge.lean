@@ -139,8 +139,5 @@ theorem certified_28_discriminants_g3guard_and_rh_guard_08_16a_bridge :
 
 end
 
-#print axioms page_1_div_385_and_tight_hemisphere_3698_bundle
-#print axioms deuringHeilbronn_twin_gate4_siegel_character_dichotomy
-#print axioms certified_28_discriminants_g3guard_and_rh_guard_08_16a_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DeuringHeilbronnToTwinGate4Bridge

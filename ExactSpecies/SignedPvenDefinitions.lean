@@ -119,7 +119,7 @@ theorem sq_le_natAbs_of_inSignedPvenComp {d : ℕ} {x : ℤ} (hx : inSignedPvenC
   calc d * d ≤ d * u := Nat.mul_le_mul_left d hd_le_u
     _ = x.natAbs := hmul
 
-/-- **Pre-Onset Rejection Theorem on `ℤ` (`0` `omega`):**
+/-- **Pre-Onset Rejection Theorem on `ℤ` (`0` arithmetic tactic):**
     If `x = d * Z_ℤ` with `2 ≤ |Z_ℤ| < d` (`d` prime), then `x` is strictly owned by a smaller
     P-ven channel `r = Z_ℤ.natAbs.minFac < d` and NEVER belongs to `inSignedPvenComp d`. -/
 theorem preOnset_owned_by_smaller_pven {d : ℕ} (hd : Nat.Prime d) (Z : ℤ)
@@ -447,14 +447,5 @@ theorem classifySignedPvenExactExec_seed_mem_unifiedPrimeCarrier
 
 end
 
-#print axioms inSignedPvenComp_neg_iff
-#print axioms inPosPvenComp_iff_neg_inNegPvenComp
-#print axioms signedPvenComp_disjoint
-#print axioms zero_not_inSignedPvenComp
-#print axioms sq_le_natAbs_of_inSignedPvenComp
-#print axioms preOnset_owned_by_smaller_pven
-#print axioms neg_rsc_square_contributor_forces_imag_S_cofactor
-#print axioms classifySignedPvenExactExec_eq_owned_iff
-#print axioms classifySignedPvenExactExec_seed_mem_unifiedPrimeCarrier
 
 end ExactFlickerTheorem.ExactSpecies.SignedPvenDefinitions

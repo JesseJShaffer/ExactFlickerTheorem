@@ -156,8 +156,5 @@ theorem asymptotic_subperiod_variance_envelope_gate4_weld :
 
 end
 
-#print axioms sharedPhase_multiConductor_crt_period_and_bitwise_union
-#print axioms exact_integer_cauchySchwarz_variance_surplus_iff
-#print axioms asymptotic_subperiod_variance_envelope_gate4_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch18SharedPhaseUnionAndVarianceGate4

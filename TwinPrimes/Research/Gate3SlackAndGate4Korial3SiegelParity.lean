@@ -399,11 +399,5 @@ theorem unbounded_twin_primes_of_gate24_korial3_siegel_dichotomy
 
 end
 
-#print axioms sub_poisson_slack_exact_one_prime_recurrence
-#print axioms autocorr_full_period_sum_and_strict_nonzero_lag_deficit
-#print axioms prime_local_autocorr_divisor_bound
-#print axioms completely_multiplicative_char_semiprime_unique_split_factor
-#print axioms korial3_discrete_heath_brown_polignac_parity_breaking
-#print axioms unbounded_twin_primes_of_gate24_korial3_siegel_dichotomy
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate3SlackAndGate4Korial3SiegelParity

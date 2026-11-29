@@ -717,19 +717,5 @@ theorem wide_band_guarded_dense_sparse_edge_split {T : Finset ℕ} {z c B_max W_
   rw [hsplit] at hexact
   exact ⟨by linarith, by linarith⟩
 
-#print axioms mem_activeSquareDivisors_iff
-#print axioms gpf_peel_active_square_support_exact
-#print axioms composite_gpf_active_support_eq
-#print axioms cubic_rough_active_support_singleton_and_cofactor_prime
-#print axioms cubic_R2_exact_zero_overlap_and_witness_eq_sub
-#print axioms cubic_R2_goldbach_of_eta_margin
-#print axioms cubic_R2_goldbach_of_abel_upper_envelope
-#print axioms multiplicity_defect_exact_Z
-#print axioms half_credit_step_iff_singleton_le_excess
-#print axioms rational_bin_saturation_identity
-#print axioms single_hit_qbin_extinction_guard
-#print axioms factorial_rung_step_bounds
-#print axioms factorial_rung_cover_fixed_anchor
-#print axioms wide_band_guarded_dense_sparse_edge_split
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CubicStrikeGPFPeelAndRungCover

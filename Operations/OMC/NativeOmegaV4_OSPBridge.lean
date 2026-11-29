@@ -269,12 +269,5 @@ theorem localAnchorFreqExact_primorial_factorial_squarorial (A d : Nat) :
 
 end
 
-#print axioms rotor_im_eq_zero_of_even_bigOmega_and_re_zero_of_odd
-#print axioms rotor_p2_and_sqa_eq_neg_one_real_vs_depth4
-#print axioms screened_cube_frontier_prime_iff_rotor_im_one
-#print axioms rough_lower_bound_pow_bigOmega
-#print axioms signedPvenExactExec_owned_iff_inSignedPvenComp_v4
-#print axioms omc_wheel_three_tier_sq_immunity_and_e66_note
-#print axioms localAnchorFreqExact_primorial_factorial_squarorial
 
 end ExactFlickerTheorem.Operations.OMC.NativeOmegaV4_OSPBridge

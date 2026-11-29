@@ -1,6 +1,7 @@
 import Topologies.EuclideanFractionSignatures
 import Goldbach.Research.PairedContinuation.BitmapShearCompulsoryCrossingCredit
 import Goldbach.Research.PairedContinuation.CompressedAnchorsAndReciprocityArchiveImport
+import Mathlib.Algebra.BigOperators.Field
 
 set_option autoImplicit false
 
@@ -841,29 +842,5 @@ theorem lcmAnchor_chebyshev_abel_envelope (lam w : ℕ → ℚ) (n : ℕ)
       hw_anti hwn_nn (fun k hk => (hcheb k hk).2)
     rwa [hconst_abel c_hi] at hhi
 
-#print axioms sum_range_fwdDiff_Z
-#print axioms sum_Ico_fwdDiff_Q
-#print axioms abel_summation_by_parts_Z
-#print axioms abel_summation_by_parts_Q
-#print axioms abel_sum_ge_of_partialSum_lower_Q
-#print axioms abel_sum_le_of_partialSum_upper_Q
-#print axioms discrete_convexity_Q
-#print axioms discrete_trapezoidal_and_curvature_Q
-#print axioms pincerWidthQ_eq_sub
-#print axioms pincerAdd_mem
-#print axioms pincerSub_mem
-#print axioms pincerMul_mem
-#print axioms pincerInvPos_mem
-#print axioms pincerDivPos_mem
-#print axioms pincerNonnegSq_mem
-#print axioms pincerRebracket_sound_and_width
-#print axioms monotone_of_nonneg_slopePincer
-#print axioms hasSlopePincer_enclose_right
-#print axioms hasSlopePincer_sq
-#print axioms ln2ArtanhPartial_mem_and_r027_margin
-#print axioms expUnitPartial_mem_eulerTailPincer
-#print axioms sqrtNewtonStep_quadratic_contraction
-#print axioms bs3_abel_weighted_witness_floor
-#print axioms lcmAnchor_chebyshev_abel_envelope
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.DiscreteAbelAndPincerCalculus

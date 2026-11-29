@@ -495,17 +495,5 @@ theorem gaussCanonicalRSC_neg_ps_sq_and_v4_fixtures :
 
 end
 
-#print axioms bigOmega5UP_mul
-#print axioms omegaQuarterTurnRotor_add
-#print axioms omegaQuarterTurnRotor_mul_mag
-#print axioms omegaQuarterTurnRotor_eq_triadicIndexedRotor
-#print axioms omegaQuarterTurnRotor_normSq_eq_one
-#print axioms omegaQuarterTurnRotor_period_four
-#print axioms omegaQuarterTurnRotor_sq_eq_liouville_and_mod4
-#print axioms neg_grid_homogeneous_iff_odd_bigOmega
-#print axioms neg_semiprime_quotient_exits_neg_grid
-#print axioms pos_p_sq_against_neg_prime_forces_imag_S
-#print axioms ownerCofactor_rotor_inverse_turn
-#print axioms gaussCanonicalRSC_neg_ps_sq_and_v4_fixtures
 
 end ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor

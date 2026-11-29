@@ -890,7 +890,5 @@ theorem dirichlet_chi4_all_n_turan_and_deg2_jensen_hyperbolic (n : ℕ) :
 
 end
 
-#print axioms logChi4Phi_deriv4_nonpos
-#print axioms dirichlet_chi4_all_n_turan_and_deg2_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletChi4TuranJensenTheorem

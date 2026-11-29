@@ -317,10 +317,5 @@ theorem omc_smooth_catalan_j1_and_gateA4_transfer :
    binary_goldbach_of_gateA4_above_fact7_sq,
    fun hZ => binary_goldbach_of_gateA4_above_fact7_sq (gateA4_of_zeroMomentExceeds320 (by norm_num) hZ)⟩
 
-#print axioms mem_allFourteenSpeciesFinset
-#print axioms omc_six_card_lpf_gpf_species_and_primorial_partition
-#print axioms omc_mirrored_modelB_neg_one_and_square_immunity
-#print axioms omc_catalan_chiral_abel_rationalPincer_bracket
-#print axioms omc_smooth_catalan_j1_and_gateA4_transfer
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachOMCCatalanSmoothFlickerPincerBridge

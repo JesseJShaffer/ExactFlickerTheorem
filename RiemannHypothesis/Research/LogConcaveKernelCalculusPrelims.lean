@@ -620,8 +620,5 @@ theorem logConcave_kernel_cov_and_mode {Φ : ℝ → ℝ} {c_lo C_1 : ℝ}
 
 end
 
-#print axioms gronwall_logDeriv_exp_upper
-#print axioms exp_taylor_rem_abs_le
-#print axioms logConcave_kernel_cov_and_mode
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LogConcaveKernelCalculusPrelims

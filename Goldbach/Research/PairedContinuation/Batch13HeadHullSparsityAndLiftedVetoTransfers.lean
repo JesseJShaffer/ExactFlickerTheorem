@@ -734,19 +734,5 @@ theorem bilateral_frechet_partition_and_jSmall_twin_survival {T : Finset ℕ} {z
     (disjoint_pair_partition_groupedVeto_and_twin_floor hz_le hc_le hz4 hTL hTU P_crt K_cls
       S_cls B_cls V_cls hBsub hKsub hdisj_crt hJboth L_fr hLfr_le).2⟩
 
-#print axioms ordinal_block_physical_hull_le
-#print axioms ap_residue_hits_in_interval_le
-#print axioms uniform_period_sum_block_survival_and_threshold
-#print axioms lastCutGroupedCap_le_cut
-#print axioms lastCutGroupedCap_le_chain
-#print axioms dimensionless_spend_factorization_and_decay
-#print axioms batch13_balanced_stagewise_survival_transfer
-#print axioms active_support_kappa_factorization_and_equality
-#print axioms peeled_kappa_invariance_and_hybrid_transfer
-#print axioms coordFiberComplement_comm
-#print axioms exact_divisor_inclusion_exclusion_and_fiber_step
-#print axioms rough_bank_donor_self_and_coupled_refinement
-#print axioms two_level_grouped_occupancy_bounds
-#print axioms bilateral_frechet_partition_and_jSmall_twin_survival
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch13HeadHullSparsityAndLiftedVetoTransfers

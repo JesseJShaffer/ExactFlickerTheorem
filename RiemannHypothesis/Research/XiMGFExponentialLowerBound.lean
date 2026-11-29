@@ -541,9 +541,5 @@ theorem xi_y_mono_and_ge_128 {n : ℕ} (hn : 50 ≤ n) :
 
 end
 
-#print axioms xi_curvature_ge_12sqrt
-#print axioms xi_curvature_ge_192
-#print axioms xi_pi_y_exp_ge_mgf
-#print axioms xi_y_mono_and_ge_128
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiMGFExponentialLowerBound

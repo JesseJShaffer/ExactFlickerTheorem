@@ -396,22 +396,5 @@ theorem signedHilbert90GridSwitch_bangZero_axes_and_inv (t r : ℤ) :
 
 end
 
-#print axioms conj_complexGridEmbed_normSq
-#print axioms mobiusUnitInversion_inv_and_reflection
-#print axioms mobiusUnitDiskU_neg_and_absorber_eq
-#print axioms mobiusUnitInversion_kRoot_normSq_sub
-#print axioms mobiusUnitInversion_kRoot_circle_iff_and_hilbert90
-#print axioms mobiusUnitInversion_criticalLine_iff_unitCircle
-#print axioms mobiusUnitInversion_criticalStrip_crescent
-#print axioms hilbert90GridUnit_normSq_and_secant_re_im
-#print axioms kRootTowerGridLift_maps_to_evenRoot_line
-#print axioms bangZeroCircleSwitch_zero
-#print axioms bangZeroCircleSwitch_involutive
-#print axioms bangZeroCircleSwitch_swaps_lpf_and_neg_gpf
-#print axioms bangZeroCircleSwitch_pven_owner_to_neg_cofactor
-#print axioms bangZeroCircleSwitch_fixed_iff_neg_sq_absorber
-#print axioms bangZeroCircleSwitch_unit_poles
-#print axioms signedHilbert90GridSwitch_compat_nat
-#print axioms signedHilbert90GridSwitch_bangZero_axes_and_inv
 
 end ExactFlickerTheorem.Operations.ReciprocityRules.ComplexReciprocalRules

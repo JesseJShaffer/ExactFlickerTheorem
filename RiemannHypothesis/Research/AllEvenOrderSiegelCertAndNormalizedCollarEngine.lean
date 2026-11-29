@@ -478,7 +478,5 @@ theorem normalized_oneSided_collar_series_and_clipped_moebius_identity :
 
 end
 
-#print axioms allEvenOrder_rectCert_sound_and_batch22_order6_bridge
-#print axioms normalized_oneSided_collar_series_and_clipped_moebius_identity
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllEvenOrderSiegelCertAndNormalizedCollarEngine

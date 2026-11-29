@@ -323,21 +323,5 @@ theorem fallingJensenPoly_ne_zero {G : ℝ[X]} (hG0 : G.coeff 0 ≠ 0) {d : ℕ}
 
 end
 
-#print axioms linFactor_coeff_zero
-#print axioms linFactor_coeff_nonneg
-#print axioms linFactor_eval_complex
-#print axioms linFactor_roots_complex
-#print axioms quadFactor_coeff_zero
-#print axioms quadFactor_coeff_nonneg
-#print axioms quadFactor_eval_complex
-#print axioms quadFactor_roots_complex
-#print axioms coeff_nonneg_mul
-#print axioms list_prod_coeff_nonneg
-#print axioms list_prod_coeff_zero
-#print axioms eval_ge_one_of_coeff_nonneg
-#print axioms eval_mono_of_coeff_nonneg
-#print axioms fallingJensenPoly_eval_complex
-#print axioms fallingJensenPoly_eval_real
-#print axioms fallingJensenPoly_ne_zero
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TierAGrowingDiskFactorsPrelims

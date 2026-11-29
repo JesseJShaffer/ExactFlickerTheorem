@@ -145,7 +145,14 @@ private theorem primes_split {L m U : ℕ} (h₁ : L ≤ m) (h₂ : m ≤ U) :
   congr 1
   ext n
   simp only [primesBetween, Finset.mem_union, Finset.mem_filter, Finset.mem_Ico]
-  grind
+  constructor
+  · rintro (⟨⟨hL, hm⟩, hp⟩ | ⟨⟨hm, hU⟩, hp⟩)
+    · exact ⟨⟨hL, hm.trans_le h₂⟩, hp⟩
+    · exact ⟨⟨h₁.trans hm, hU⟩, hp⟩
+  · rintro ⟨⟨hL, hU⟩, hp⟩
+    rcases lt_or_ge n m with hlt | hge
+    · exact Or.inl ⟨⟨hL, hlt⟩, hp⟩
+    · exact Or.inr ⟨⟨hge, hU⟩, hp⟩
 
 private theorem boundary_primes {B : ℕ} (hB : 12 ≤ B) (h6 : 6 ∣ B) :
     (primesBetween (B-3) B).card = if (B-1).Prime then 1 else 0 := by

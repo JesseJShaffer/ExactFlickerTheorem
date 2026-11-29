@@ -455,16 +455,5 @@ end
 
 end
 
-#print axioms riesz4Mellin_eq_div_self
-#print axioms riesz4Mellin₀_denom_ne_zero
-#print axioms differentiableOn_riesz4Mellin₀
-#print axioms riesz4Mellin_tail_bound
-#print axioms euler_prod_norm_le_self
-#print axioms selbergPoly_strip_uniform_bound
-#print axioms differentiable_selbergPoly_general
-#print axioms riesz4Mellin_self_pole_norm_le
-#print axioms riesz4Mellin_real_pole_lower_bound
-#print axioms vertical_integral_riesz4_bound
-#print axioms riesz4_simple_pole_shift_and_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronSelbergSieveSumEngine

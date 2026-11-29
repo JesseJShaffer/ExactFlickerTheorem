@@ -1,0 +1,50 @@
+{
+  "check_A_term_support_and_v1": {
+    "ok": true,
+    "primes_support_verified": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "v0_term_count": 2,
+    "v1_term_count": 2,
+    "vm1_term_count": 3,
+    "v1_two_term_trace_checks": 16,
+    "max_v1_two_term_trace_err": 3.552713678800501e-15
+  },
+  "check_B_weighted_pair_and_mixed_clip": {
+    "ok": true,
+    "pair_identity_checks": 250,
+    "max_pair_identity_err": 5.471871528874493e-15,
+    "opposite_mode_zero_checks_split_1p2i": 25,
+    "clip_norm_4": {
+      "norm_limit": 4,
+      "active_slots": 13,
+      "complete_pairs": 0,
+      "unmatched_slots": 13,
+      "unmatched_even": 9,
+      "unmatched_odd": 4,
+      "total_checkerboard_sum": 5
+    },
+    "clip_norm_9": {
+      "norm_limit": 9,
+      "active_slots": 29,
+      "complete_pairs": 4,
+      "unmatched_slots": 21,
+      "unmatched_even": 9,
+      "unmatched_odd": 12,
+      "total_checkerboard_sum": -3
+    },
+    "ramified_1pi_checkerboard_sum": 25
+  },
+  "check_C_gam_guard_3_prefix_scope": {
+    "ok": true,
+    "discrete_local_order_checks": 948,
+    "analytic_z_samples": 2,
+    "asym_same_prefix_min_residual": 2.8783684957181417,
+    "asym_dual_prefix_max_residual": 0.0,
+    "closed_coset_same_prefix_max_residual": 0.0
+  },
+  "all_checks_ok": true
+}

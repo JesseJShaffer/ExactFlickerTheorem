@@ -799,11 +799,5 @@ theorem certified_unconditional_noSiegelZero_twentyTwo_fundamental_discriminants
 
 end
 
-#print axioms tierA_abel_partialSum_positivity
-#print axioms cert_of_tierA_abel
-#print axioms even_theta_neg_at_one_of_fp_cert
-#print axioms certified_extra_tierA_eight_fundamental_discriminants
-#print axioms certified_tierA_abel_four_and_even_guard10b_53
-#print axioms certified_unconditional_noSiegelZero_twentyTwo_fundamental_discriminants
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedExtraNoSiegelZeroDiscriminants

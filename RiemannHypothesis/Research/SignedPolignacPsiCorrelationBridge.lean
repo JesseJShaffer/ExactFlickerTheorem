@@ -523,10 +523,5 @@ theorem twinSurvivor_exists_of_shiftedCorr_margin {lo hi : ℕ} (h_lt : lo < hi)
 
 end
 
-#print axioms shiftedVonMangoldtCorr_split_and_signedOMCPair_bridge
-#print axioms twin_lowerRail_evenDepth_vanishes_and_wheel_immunity
-#print axioms psiAP_charOrthogonality_and_evenDepth_folding
-#print axioms mod6_twinRails_exact_evenDepth_cancellation_and_chebyshev_asymmetry
-#print axioms twinSurvivor_exists_of_shiftedCorr_margin
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SignedPolignacPsiCorrelationBridge

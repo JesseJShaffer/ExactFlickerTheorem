@@ -193,18 +193,4 @@ theorem twoWaveCriterion (M : ℕ) :
   rw [← centeredWindowWinners (M := M) (primorialUpTo_pos z) z 2, ← Finset.card_pos,
       Finset.card_sdiff_of_subset sub, Nat.sub_pos_iff_lt]
 
-/-- Every fixed centered radius bound eventually misses on the 420k track,
-even at targets that have a prime pair. The multiplier exceeds any chosen K. -/
-theorem fixedWindowMissesOn420 (R K : ℕ) :
-    ∃ k, K < k ∧ (frameWinners 210 (420*k)).Nonempty ∧
-      ∀ a ∈ frameWinners 210 (420*k), R < 210*k-a := by
-  obtain ⟨M,hm,hphase,_,win,far⟩ :=
-    ProofPathChecks.SixRailWaveSync.interior_winners_on_each_phase (W := 210)
-      (by omega) (show 6 ∣ 210 from ⟨35,rfl⟩) 0 R (210*K)
-  have hc : M%420 = 0 := hphase
-  obtain ⟨k,hk⟩ : 210 ∣ M := (show 210 ∣ 420 from ⟨2,rfl⟩).trans (Nat.dvd_of_mod_eq_zero hc)
-  have he : 2*M = 420*k := by omega
-  rw [he] at win far
-  exact ⟨k,by omega,win,fun a ha => hk ▸ (far a ha).2⟩
-
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CayleyShieldWaveWindow

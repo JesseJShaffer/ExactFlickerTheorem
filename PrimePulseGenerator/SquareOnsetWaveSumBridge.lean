@@ -105,12 +105,5 @@ theorem nextPrime_sq_onset_certified_gap_zeros
 
 end
 
-#print axioms intervalSum_eq_sumFromTo
-#print axioms diff_sq_eq_two_mul_endpointSumFromTo_sub
-#print axioms diff_sq_eq_endpoints_add_two_mul_interiorGapSum_step
-#print axioms nextPrimeGapNat_pos
-#print axioms lt_nextPrimeNat
-#print axioms nextPrime_sq_onset_eq_endpoints_add_interiorGapZeros
-#print axioms nextPrime_sq_onset_certified_gap_zeros
 
 end ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge

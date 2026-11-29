@@ -882,9 +882,5 @@ theorem complexCharSelfDualKernel_eq_conv_and_even {q : ℕ} [NeZero q] (hq2 : 2
 
 end
 
-#print axioms complexCharDivisorCoeff_props
-#print axioms single_exp_besselK0_conv
-#print axioms complexCharLogTheta_feq_and_bound
-#print axioms complexCharSelfDualKernel_eq_conv_and_even
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ComplexCharSelfDualAutocorrelationKernel

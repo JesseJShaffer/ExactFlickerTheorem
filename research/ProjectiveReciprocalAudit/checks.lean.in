@@ -1,0 +1,87 @@
+import RiemannHypothesis.Research.ProjectiveCircleLemniscateAndCatalanBridge
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ProjRatCayleyEscapeBridge
+open ExactFlickerTheorem.RiemannHypothesis.Research.ProjRatHemisphereBridge
+open ExactFlickerTheorem.RiemannHypothesis.Research.ProjectiveCircleLemniscateAndCatalanBridge
+open ExactFlickerTheorem.Operations.ReciprocityRules.ComplexReciprocalRules
+
+example : ProjRat.zeroP.inv = ProjRat.infP ∧ ProjRat.infP.inv = ProjRat.zeroP :=
+  ⟨rfl, rfl⟩
+
+example (u : ProjRat) : u.inv.inv = u := rfl
+
+example (u : ProjRat) : 0 < u.projNorm ∧ ‖projRatToCircle u‖ = 1 :=
+  ⟨projNorm_pos u, projRatToCircle_norm_eq_one u⟩
+
+example (u v : ProjRat) (h : u.Equiv v) : projRatToCircle u = projRatToCircle v :=
+  projRatToCircle_eq_of_equiv h
+
+example : projRatToCircle ProjRat.zeroP = 1 ∧
+    projRatToCircle ProjRat.infP = -1 ∧
+    projRatToCircle ProjRat.oneP = Complex.I ∧
+    projRatToCircle ProjRat.negOneP = -Complex.I := by
+  obtain ⟨h0, hi, hp, hm⟩ := cayleyCone_poles_and_pivots
+  unfold projRatToCircle
+  rw [h0, hi, hp, hm]
+  norm_num
+  ring
+
+example (u : ProjRat) (hq : u.q ≠ 0) :
+    cayleyProjCircle ((u.p : ℝ) / (u.q : ℝ)) = projRatToCircle u :=
+  cayleyProjCircle_rat_eq_projRat u hq
+
+example (u : ProjRat) (hq : u.q = 0) : projRatToCircle u = projRatToCircle ProjRat.infP := by
+  apply projRatToCircle_eq_of_equiv
+  simp [ProjRat.Equiv, ProjRat.infP, hq]
+
+example (R : ℝ) : (1 : ℂ) / 0 = 0 ∧ bangZeroCircleSwitch R 0 = 0 :=
+  ⟨div_zero _, bangZeroCircleSwitch_zero R⟩
+
+-- In the real chart t=q/p the two normalized coordinates are smooth at t=0 (infinity).
+example (k : ℕ) : ContDiff ℝ k (fun t : ℝ =>
+    ((t^2 - 1) / (t^2 + 1), 2*t / (t^2 + 1))) := by
+  have hd : ∀ t : ℝ, t^2 + 1 ≠ 0 := fun t => by positivity
+  fun_prop (disch := assumption)
+
+example : (((0 : ℝ)^2 - 1) / (0^2 + 1), (2 * 0 : ℝ) / (0^2 + 1)) = (-1, 0) := by
+  norm_num
+
+example (x : ℝ) (hx : x ≠ 0) :
+    (((1/x)^2 - 1) / ((1/x)^2 + 1), 2*(1/x) / ((1/x)^2 + 1)) =
+    ((1 - x^2) / (1 + x^2), 2*x / (1 + x^2)) := by
+  have hd : 1 + x^2 ≠ 0 := by positivity
+  have hi : (1/x)^2 + 1 ≠ 0 := by positivity
+  apply Prod.ext
+  · dsimp only
+    field_simp [hx, hd, hi]
+  · dsimp only
+    field_simp [hx, hd, hi]
+
+-- The sphere numerators for complex coordinates (a+bi,c+di) obey the unit-sphere equation.
+example (a b c d : ℝ) :
+    (c^2 + d^2 - (a^2 + b^2))^2 + (2*(a*c+b*d))^2 + (2*(b*c-a*d))^2 =
+      (a^2 + b^2 + c^2 + d^2)^2 := by ring
+
+-- Away from the pole the inverse sphere chart uses [y+iz : 1+x].
+example (x y z : ℝ) (hs : x^2 + y^2 + z^2 = 1) (hx : x ≠ -1) :
+    1+x ≠ 0 ∧
+    (1+x)^2 - (y^2 + z^2) = x*((1+x)^2 + y^2 + z^2) ∧
+    2*y*(1+x) = y*((1+x)^2 + y^2 + z^2) ∧
+    2*z*(1+x) = z*((1+x)^2 + y^2 + z^2) := by
+  refine ⟨fun h => hx (by linarith), ?_, ?_, ?_⟩
+  · linear_combination -(1+x)*hs
+  · linear_combination -y*hs
+  · linear_combination -z*hs
+
+example (y z : ℝ) (hs : (-1 : ℝ)^2 + y^2 + z^2 = 1) : y = 0 ∧ z = 0 := by
+  constructor <;> nlinarith [sq_nonneg y, sq_nonneg z]
+
+-- A nonsingular homogeneous matrix cannot send a valid point to [0:0].
+example {K : Type*} [CommRing K] [IsDomain K] (a b c d p q : K)
+    (hdet : a*d - b*c ≠ 0) (hvalid : ¬ (p = 0 ∧ q = 0)) :
+    ¬ (a*p + b*q = 0 ∧ c*p + d*q = 0) := by
+  rintro ⟨h1, h2⟩
+  have hp : (a*d - b*c)*p = 0 := by linear_combination d * h1 - b * h2
+  have hq : (a*d - b*c)*q = 0 := by linear_combination a * h2 - c * h1
+  exact hvalid ⟨(mul_eq_zero.mp hp).resolve_left hdet, (mul_eq_zero.mp hq).resolve_left hdet⟩

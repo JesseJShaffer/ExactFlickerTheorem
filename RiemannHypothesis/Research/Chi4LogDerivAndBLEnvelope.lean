@@ -600,9 +600,5 @@ theorem integral_Ioi_eq_zero_of_hasDerivAt {F F' : ℝ → ℝ}
 
 end
 
-#print axioms chi4_logDeriv2_sandwich
-#print axioms chi4BLFunction_deriv2_le
-#print axioms chi4BLFunction_quad_upper
-#print axioms integral_Ioi_eq_zero_of_hasDerivAt
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4LogDerivAndBLEnvelope

@@ -731,11 +731,5 @@ theorem legendreConjectureTarget_of_shortInterval_psi_or_zeroSum {S₀ : ℕ} (h
 
 end
 
-#print axioms oddDepthGeThree_shell_le_oddPowerCap
-#print axioms oddPowerCap_lt_two_mul_S
-#print axioms chebyshev_psi_theta_grh8_grh14_shell_identity
-#print axioms legendre_prime_free_countercase_forces_neg_twoS_spike
-#print axioms legendre_shell_prime_and_lcmAnchor_jump_of_psi_error
-#print axioms legendreConjectureTarget_of_shortInterval_psi_or_zeroSum
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HemisphereZeroDensityToLegendreBridge

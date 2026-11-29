@@ -16,7 +16,7 @@ open LaguerreIBPCriticalAddressPrelims
 @[expose] public section
 
 /-!
-# Offset-Aware Associated-Laguerre IBP Split & `RH-GUARD-40` Bridge (`GRH61b`)
+# Offset-Aware Associated-Laguerre IBP Split & `RH-GUARD-40` Bridge (`GRH61d`)
 
 Decomposes `assocLaguerreQ_critical_point_ibp` around a baseline slope `R₀` into an offset
 channel `(R₀ - 1 / (4 * s)) * ∫ u^{2n+2} Φ(u) Q(u^2/(4s)) du` and an excess channel
@@ -247,9 +247,5 @@ theorem rh_guard_40_offset_excess_cancellation_and_witness :
   · rw [← hsplit, hI_off, hI_exc]; norm_num
 
 end
-
-#print axioms assocLaguerreQ_critical_point_ibp_offset_excess_split
-#print axioms noCrossingBlock_slope_factor_pos
-#print axioms rh_guard_40_offset_excess_cancellation_and_witness
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.OffsetAwareLaguerreIBPAndGuard40Bridge

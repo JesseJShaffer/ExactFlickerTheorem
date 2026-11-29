@@ -293,7 +293,7 @@ theorem omc_fundamental_obstruction_conservation_and_adapterA
   · linarith [hPU_part, hR_part, hR_zero_eq, hR_pos_eq]
 
 -- ============================================================================
--- Algebraic CRT Classifier for `isCubePincerEvenMod420` (48 vs. 162, 0 decide)
+-- Algebraic CRT Classifier for `isCubePincerEvenMod420` (48 vs. 162, 0 decidability tactic)
 -- ============================================================================
 
 private theorem stagePrimeList_4_eq : stagePrimeList 4 = [2, 3, 5, 7] := rfl

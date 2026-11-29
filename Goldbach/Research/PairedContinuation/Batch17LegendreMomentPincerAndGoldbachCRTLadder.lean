@@ -290,9 +290,5 @@ theorem goldbach_mod4WN_bilateral_crt_square_immunity_count :
 
 end
 
-#print axioms legendre_support_size_moment_pincer_and_prime_floor
-#print axioms wholeShell_anchor_dp_recurrence_and_switching_criterion
-#print axioms goldbach_factorial_shift_divisor_block_extinction_and_balance
-#print axioms goldbach_mod4WN_bilateral_crt_square_immunity_count
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch17LegendreMomentPincerAndGoldbachCRTLadder

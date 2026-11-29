@@ -435,27 +435,6 @@ theorem row0_of_approximating_nodes {γ : ℕ → ℝ} {d : ℕ} (hd : γ d ≠ 
 
 end
 
-#print axioms jensen_derivative
-#print axioms shifted_of_diagonal
-#print axioms node_bounds
-#print axioms NodeCertificate.sound
-#print axioms eval_topCut
-#print axioms hyperbolic_of_topCuts
-#print axioms Family.positive
-#print axioms Family.normalize
-#print axioms Family.eval_as_integral
-#print axioms Family.eval_split
-#print axioms Family.base
-#print axioms Family.base_triangle
-#print axioms Family.tail
-#print axioms Family.cutoff_spec
-#print axioms Family.from_prefix
-#print axioms Family.prefix_from_nodes
-#print axioms Family.global_from_high_rows
-#print axioms Family.all_from_split_margins
-#print axioms Family.all_from_moment_placement
-#print axioms Family.global_from_nodes
-#print axioms row0_of_approximating_nodes
 
 -- ============================================================================
 -- SECTION: RECIPROCAL JENSEN CRITICAL-POINT & ASSOCIATED-LAGUERRE KERNEL BRIDGE (`GRH52c`)
@@ -650,9 +629,6 @@ theorem jensen_associatedLaguerre_signedKernel_split_bridge :
 
 end
 
-#print axioms reciprocal_criticalPoint_and_nodeThreshold_hyperbolicity_iff
-#print axioms jensen_associatedLaguerre_signedKernel_split_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllDegreeLaguerreKernelSplitAndReciprocalJensenBridge
-
 

@@ -2,6 +2,7 @@ module
 
 public import RiemannHypothesis.Research.UnconditionalDeuringHeilbronnDischargeEngine
 public import RiemannHypothesis.Research.Q1UnconditionalDownstreamWiringBridge
+public import RiemannHypothesis.Research.GeneralComplexCharAbsorber
 
 set_option autoImplicit false
 
@@ -9,7 +10,9 @@ namespace ExactFlickerTheorem.RiemannHypothesis.Research.DistinctCharDeuringHeil
 
 open Complex Filter Set Topology Metric
 open scoped Classical BigOperators
+open ExactFlickerTheorem.Operations.ReciprocityRules.ComplexReciprocalRules
 open ExactFlickerTheorem.RiemannHypothesis.Research.AbelSummationGrowthEngine
+open ExactFlickerTheorem.RiemannHypothesis.Research.GeneralComplexCharAbsorber
 open ExactFlickerTheorem.RiemannHypothesis.Research.UniversalPageTheoremAndDeuringHeilbronnHemisphere
 open ExactFlickerTheorem.RiemannHypothesis.Research.SelbergQuadraticSieveWeightsEngine
 open ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronContourShiftEngine
@@ -18,6 +21,12 @@ open ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronSelbergSieveSumEn
 open ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronDeuringHeilbronnShiftsEngine
 open ExactFlickerTheorem.RiemannHypothesis.Research.UnconditionalDeuringHeilbronnCoreEngine
 open ExactFlickerTheorem.RiemannHypothesis.Research.UnconditionalDeuringHeilbronnDischargeEngine
+open ExactFlickerTheorem.RiemannHypothesis.Research.DeuringHeilbronnToTwinGate4Bridge
+open ExactFlickerTheorem.RiemannHypothesis.Research.AllKPowerAbsorberEulerAndLogFreeRatioBridge
+open ExactFlickerTheorem.TwinPrimes.Research.Korial3SemiprimeBijectionAndWindowVariance
+open ExactFlickerTheorem.TwinPrimes.Research.Gate4JacobsthalCharacterConservation
+open ExactFlickerTheorem.TwinPrimes.Research.Gate4CharacterFTDMOriginWeld
+open ExactFlickerTheorem.TwinPrimes.Research.Gate3FTDMChannelBankSelection
 
 @[expose] public section
 
@@ -171,7 +180,7 @@ public theorem unconditional_dh_distinct_tight_core {N₁ N₂ : ℕ} [NeZero N�
   have hZ_pos : 0 < Z := by linarith
   set Z_nat : ℕ := ⌊Z⌋₊
   have hZ_nat_ge10 : 10 ≤ Z_nat := Nat.le_floor (by norm_num at hZ_gt ⊢; linarith)
-  have hZ_nat_ge1 : 1 ≤ Z_nat := by lia
+  have hZ_nat_ge1 : 1 ≤ Z_nat := Nat.le_trans (by norm_num) hZ_nat_ge10
   have hZ_nat_le : (Z_nat : ℝ) ≤ Z := Nat.floor_le hZ_pos.le
   set X : ℝ := (32000 * Real.exp (2 * L) * Z ^ 2 / ε_eff) ^ (2 : ℕ)
   have h1_exp2L : 1 ≤ Real.exp (2 * L) := Real.one_le_exp (by linarith)
@@ -368,7 +377,9 @@ private theorem distinct_chars_tight_42 {N₁ N₂ : ℕ} [NeZero N₁] [NeZero 
   intro L
   have hN1_3 : 3 ≤ N₁ := three_le_of_primitive_two_le hN₁ h₁p
   have hN2R : (2 : ℝ) ≤ (N₂ : ℝ) := by exact_mod_cast hN₂
-  have hL_gt : 2 < L := by rw [show L = Real.log ((N₁ : ℝ) * ((N₂ : ℝ) * (|ρ₂.im| + 3))) by dsimp only [L]; ring]; exact log_two_le_gt_two hN1_3 (by nlinarith [abs_nonneg ρ₂.im])
+  have hL_gt : 2 < L := by
+    rw [show L = Real.log ((N₁ : ℝ) * ((N₂ : ℝ) * (|ρ₂.im| + 3))) by dsimp only [L]; congr 1; ring]
+    exact log_two_le_gt_two hN1_3 (by nlinarith [abs_nonneg ρ₂.im])
   have hN1_exp : (N₁ : ℝ) ≤ Real.exp L := by
     rw [Real.exp_log (by positivity)]
     have h2 : (1 : ℝ) ≤ (N₂ : ℝ) * (|ρ₂.im| + 3) := by nlinarith [abs_nonneg ρ₂.im]
@@ -402,9 +413,35 @@ public noncomputable def dhContractDistinct : DeuringHeilbronnStripContract wher
 
 public theorem dhContractDistinct_beats_unconditional :
     dhContractUnconditional.c₁ < dhContractDistinct.c₁ ∧
+    dhContractDistinct.c₂ = (25 * 10 ^ 12 : ℝ) * dhContractUnconditional.c₂ ∧
     dhContractUnconditional.c₂ < dhContractDistinct.c₂ ∧
-    dhContractUnconditional.δ_abs < dhContractDistinct.δ_abs := by
-  unfold dhContractUnconditional dhContractDistinct; norm_num
+    dhContractUnconditional.δ_abs < dhContractDistinct.δ_abs ∧
+    (∀ Q : ℕ, 2 ≤ Q → ∀ ε : ℝ, 0 < ε → ε < dhContractDistinct.c₂ →
+      dhWidth dhContractUnconditional ε Q ≤ dhWidth dhContractDistinct ε Q) := by
+  refine ⟨by unfold dhContractUnconditional dhContractDistinct; norm_num,
+    by unfold dhContractUnconditional dhContractDistinct; norm_num,
+    by unfold dhContractUnconditional dhContractDistinct; norm_num,
+    by unfold dhContractUnconditional dhContractDistinct; norm_num,
+    fun Q hQ ε hε_pos hε_lt => ?_⟩
+  have hQR : (2 : ℝ) ≤ (Q : ℝ) := by exact_mod_cast hQ
+  have hlog4Q_pos : 0 < Real.log (4 * (Q : ℝ)) := Real.log_pos (by linarith)
+  have hlog_new_pos : 0 < Real.log (dhContractDistinct.c₂ / ε) :=
+    Real.log_pos ((one_lt_div hε_pos).mpr hε_lt)
+  have hlog_le : Real.log (dhContractUnconditional.c₂ / ε) ≤ Real.log (dhContractDistinct.c₂ / ε) :=
+    Real.log_le_log (div_pos dhContractUnconditional.hc₂_pos hε_pos)
+      (div_le_div_of_nonneg_right (by unfold dhContractUnconditional dhContractDistinct; norm_num) hε_pos.le)
+  have hdiv_le : (dhContractUnconditional.c₁ * Real.log (dhContractUnconditional.c₂ / ε)) /
+        Real.log (4 * (Q : ℝ)) ≤
+      (dhContractDistinct.c₁ * Real.log (dhContractDistinct.c₂ / ε)) /
+        Real.log (4 * (Q : ℝ)) := by
+    refine div_le_div_of_nonneg_right ?_ hlog4Q_pos.le
+    by_cases hneg : Real.log (dhContractUnconditional.c₂ / ε) ≤ 0
+    · exact (mul_nonpos_of_nonneg_of_nonpos dhContractUnconditional.hc₁_pos.le hneg).trans
+        (mul_nonneg dhContractDistinct.hc₁_pos.le hlog_new_pos.le)
+    · exact mul_le_mul (by unfold dhContractUnconditional dhContractDistinct; norm_num)
+        hlog_le (not_le.mp hneg).le dhContractDistinct.hc₁_pos.le
+  unfold dhWidth
+  exact min_le_min (by unfold dhContractUnconditional dhContractDistinct; norm_num) hdiv_le
 
 public theorem dhContractDistinct_strip_hypothesis_distinct_chars {Q N₁ : ℕ} [NeZero N₁]
     (hQ : 2 ≤ Q) (hN₁ : 2 ≤ N₁) (hN₁Q : N₁ ≤ Q) {χ₁ : DirichletCharacter ℂ N₁}
@@ -416,7 +453,9 @@ public theorem dhContractDistinct_strip_hypothesis_distinct_chars {Q N₁ : ℕ}
   have hQR : (2 : ℝ) ≤ (Q : ℝ) := by exact_mod_cast hQ
   have hN2R : (2 : ℝ) ≤ (N₂ : ℝ) := by exact_mod_cast hN₂
   have hLQ_pos : 0 < LQ := Real.log_pos (by linarith)
-  have hL_gt2 : 2 < L := by rw [show L = Real.log ((N₁ : ℝ) * ((N₂ : ℝ) * (|s.im| + 3))) by dsimp only [L]; ring]; exact log_two_le_gt_two (three_le_of_primitive_two_le hN₁ h₁p) (by nlinarith [abs_nonneg s.im])
+  have hL_gt2 : 2 < L := by
+    rw [show L = Real.log ((N₁ : ℝ) * ((N₂ : ℝ) * (|s.im| + 3))) by dsimp only [L]; congr 1; ring]
+    exact log_two_le_gt_two (three_le_of_primitive_two_le hN₁ h₁p) (by nlinarith [abs_nonneg s.im])
   have hL_lt : L < 2 * LQ := by
     have h1 : (N₁ * N₂ : ℝ) * (|s.im| + 3) < (4 * (Q : ℝ)) ^ 2 := by
       have hq1 : (N₁ : ℝ) ≤ (Q : ℝ) := by exact_mod_cast hN₁Q
@@ -469,15 +508,69 @@ public theorem dhContractDistinct_coupled_siegel_pocket_exclusion :
       by unfold dhWidth; exact lt_min dhContractDistinct.hδ_pos (div_pos (mul_pos dhContractDistinct.hc₁_pos hlog_dist) hLQ_pos)⟩
   exact ⟨hmain, hmain (1 / 10000 : ℝ) (by norm_num) (by norm_num)⟩
 
-end
+/-- Unconditional `#085` Hemisphere Widening for `dhContractDistinct`. -/
+public theorem dhContractDistinct_window_hemisphere_widening
+    {Q N₁ : ℕ} [NeZero N₁] (hQ : 2 ≤ Q) (hN₁ : 2 ≤ N₁) (hN₁Q : N₁ ≤ Q)
+    {χ₁ : DirichletCharacter ℂ N₁} (h₁p : χ₁.IsPrimitive) (h₁2 : χ₁ ^ 2 = 1)
+    {β₁ : ℝ} (hβ₁_lt : β₁ < 1) (hβ₁_zero : DirichletCharacter.LFunction χ₁ (β₁ : ℂ) = 0)
+    (hβ₁_page : 1 - (1 / 383 : ℝ) / Real.log ((Q : ℝ) ^ 2) ≤ β₁) :
+    let ε : ℝ := (1 - β₁) * Real.log (4 * (Q : ℝ))
+    let r_Page : ℝ := 1 / (18732 * Real.log (4 * (Q : ℝ)))
+    let r_DH : ℝ := max r_Page (dhWidth dhContractDistinct ε Q)
+    (∀ (N : ℕ) [NeZero N], 2 ≤ N → N ≤ Q → ∀ (χ : DirichletCharacter ℂ N),
+      χ.IsPrimitive → (N = N₁ → ¬ HEq χ χ₁) →
+      ∀ u ∈ Metric.ball (0 : ℂ) r_DH, generalCharUnitDiskH N χ u ≠ 0) ∧
+    (ε < dhContractDistinct.c₂ * Real.exp (-(1 / 18732 : ℝ) / dhContractDistinct.c₁) →
+      r_Page < dhContractDistinct.δ_abs → r_Page < r_DH) :=
+  deuring_heilbronn_window_hemisphere_widening dhContractDistinct hQ hN₁ hN₁Q h₁p h₁2 hβ₁_lt
+    hβ₁_zero hβ₁_page
+    (dhContractDistinct_strip_hypothesis_distinct_chars hQ hN₁ hN₁Q h₁p h₁2 hβ₁_lt hβ₁_zero)
+
+/-- **Tight Distinct-Char Downstream Wiring into `GRH38` Twin Gate 4 + `GRH43b` Circle Switch:** -/
+public theorem dhContractDistinct_twin_gate4_and_circleSwitch_upgrade
+    {Q N₁ : ℕ} [NeZero N₁] (hQ : 2 ≤ Q) (hN₁ : 2 ≤ N₁) (hN₁Q : N₁ ≤ Q)
+    {χ₁ : DirichletCharacter ℂ N₁} (h₁p : χ₁.IsPrimitive) (h₁2 : χ₁ ^ 2 = 1)
+    {β₁ : ℝ} (hβ₁_lt : β₁ < 1) (hβ₁_zero : DirichletCharacter.LFunction χ₁ (β₁ : ℂ) = 0)
+    (hβ₁_page : 1 - (1 / 383 : ℝ) / Real.log ((Q : ℝ) ^ 2) ≤ β₁)
+    {D step b₁ b₂ L m : ℕ} {χT : ℕ → ℤ} (Q_sel Q₂ : Finset ℕ)
+    (hχT : IsPrimeQuadChar D χT) (hD7 : 7 ≤ D) (hD34 : χT (D - 1) = -1)
+    (hb : b₁ ≤ b₂) (hcop_sD : Nat.Coprime step D) (hgap_D : ¬ (D ∣ (b₂ - b₁)))
+    (hdisj : Disjoint Q_sel Q₂) (hD_sel : D ∉ Q_sel) (hD_Q₂ : D ∉ Q₂)
+    (hQsel : ∀ q ∈ Q_sel, Nat.Prime q ∧ 5 ≤ q ∧ Nat.Coprime step q ∧ ¬ (q ∣ (b₂ - b₁)))
+    (hQ₂ : ∀ q ∈ Q₂, Nat.Prime q ∧ 5 ≤ q ∧ Nat.Coprime step q ∧ ¬ (q ∣ (b₂ - b₁)) ∧
+      ∀ d ∈ Finset.Ico 1 L, twinAutocorrForbiddenCount step (b₂ - b₁) q d = 4) :
+    let ε : ℝ := (1 - β₁) * Real.log (4 * (Q : ℝ))
+    let r_Page : ℝ := 1 / (18732 * Real.log (4 * (Q : ℝ)))
+    let r_DH : ℝ := max r_Page (dhWidth dhContractDistinct ε Q)
+    let P₁ := D * ∏ q ∈ Q_sel, q
+    let P₂ := ∏ q ∈ Q₂, q
+    let Tw₂ := ∏ q ∈ Q₂, (q - 2)
+    let S_live := charFTDMLiveChannels D χT Q_sel step b₁ b₂
+    let f₁ : ℕ → ℕ := fun r =>
+      (if χT (step * r + b₁) = -1 ∧ χT (step * r + b₂) = -1 then 1 else 0) *
+        harmonicBothOpenInd Q_sel step b₁ b₂ r
+    let S_zero := (Finset.range (P₁ * P₂)).filter (fun a =>
+      slidingWindowCount (P₁ * P₂) L (fun j => f₁ j * harmonicBothOpenInd Q₂ step b₁ b₂ j) a = 0)
+    (((∀ (N : ℕ) [NeZero N], 2 ≤ N → N ≤ Q → ∀ (χ : DirichletCharacter ℂ N),
+        χ.IsPrimitive → (N = N₁ → ¬ HEq χ χ₁) →
+        ∀ u ∈ Metric.ball (0 : ℂ) r_DH, generalCharUnitDiskH N χ u ≠ 0) ∧
+      (ε < dhContractDistinct.c₂ * Real.exp (-(1 / 18732 : ℝ) / dhContractDistinct.c₁) →
+        r_Page < dhContractDistinct.δ_abs → r_Page < r_DH)) ∧
+      (4 * (S_live.card : ℤ) = ((D : ℤ) - 3) * ((∏ q ∈ Q_sel, (q - 2) : ℕ) : ℤ) ∧
+        (L = m * P₁ → P₂ ^ (m * S_live.card) * S_zero.card ≤ P₁ * P₂ * (P₂ - Tw₂) ^ (m * S_live.card)))) ∧
+    ((∀ {k t_wave r_slot : ℕ}, 1 ≤ k → 1 ≤ t_wave →
+        Complex.normSq (kRootTowerGridLift k t_wave r_slot - ((k : ℂ) - 1)) = (k : ℝ) ^ 2 ∧
+        mobiusUnitInversionInv (kRootTowerGridLift k t_wave r_slot) =
+          (1 / (2 * (k : ℂ))) + Complex.I * ((r_slot : ℂ) / (2 * (k : ℂ) * (t_wave : ℂ)))) ∧
+      (∀ {t_wave r_slot : ℕ}, 1 ≤ t_wave →
+        (mobiusUnitInversionInv (kRootTowerGridLift 1 t_wave r_slot)).re = 1 / 2)) := by
+  have hdh := dhContractDistinct_strip_hypothesis_distinct_chars hQ hN₁ hN₁Q h₁p h₁2 hβ₁_lt hβ₁_zero
+  exact ⟨deuringHeilbronn_twin_gate4_siegel_character_dichotomy dhContractDistinct hQ hN₁ hN₁Q h₁p h₁2 hβ₁_lt hβ₁_zero hβ₁_page hdh Q_sel Q₂ hχT hD7 hD34 hb hcop_sD hgap_D hdisj hD_sel hD_Q₂ hQsel hQ₂,
+    (allK_circleSwitch_and_deuringHeilbronn_hemisphere_bridge dhContractDistinct hQ hN₁ hN₁Q h₁p h₁2 hβ₁_lt hβ₁_zero hβ₁_page hdh).1,
+    (allK_circleSwitch_and_deuringHeilbronn_hemisphere_bridge dhContractDistinct hQ hN₁ hN₁Q h₁p h₁2 hβ₁_lt hβ₁_zero hβ₁_page hdh).2.1⟩
 
 end
 
-#print axioms unconditional_dh_distinct_tight_core
-#print axioms unconditional_deuring_heilbronn_distinct_chars_tight
-#print axioms dhContractDistinct
-#print axioms dhContractDistinct_beats_unconditional
-#print axioms dhContractDistinct_strip_hypothesis_distinct_chars
-#print axioms dhContractDistinct_coupled_siegel_pocket_exclusion
+end
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DistinctCharDeuringHeilbronnTightEngine

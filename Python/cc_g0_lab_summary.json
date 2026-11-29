@@ -1,0 +1,237 @@
+{
+  "lab": "CC-G0 Python-First Countercase Falsification & Empirical Bisection Lab",
+  "python_version": "3.12.3",
+  "pure_stdlib_only": true,
+  "all_probes_ok": true,
+  "wall_elapsed_sec": 45.462,
+  "max_single_probe_rss_mb": 228.61,
+  "sum_parallel_probes_rss_mb": 317.98,
+  "runner_rss_mb": 23.71,
+  "under_1gb_total_ram": true,
+  "hygiene_checks": [
+    {
+      "file": "run_cc_g0_lab.py",
+      "lines": 325,
+      "banned_calls_ast": [],
+      "non_stdlib_imports": [],
+      "hygiene_ok": true
+    },
+    {
+      "file": "probe_cc1_dynamic_weil_schur.py",
+      "lines": 1413,
+      "banned_calls_ast": [],
+      "non_stdlib_imports": [],
+      "hygiene_ok": true
+    },
+    {
+      "file": "probe_cc2_jensen_wedge_credits.py",
+      "lines": 1195,
+      "banned_calls_ast": [],
+      "non_stdlib_imports": [],
+      "hygiene_ok": true
+    },
+    {
+      "file": "probe_cc3_siegel_parity_and_md_tower.py",
+      "lines": 750,
+      "banned_calls_ast": [],
+      "non_stdlib_imports": [],
+      "hygiene_ok": true
+    },
+    {
+      "file": "probe_cc4_fib_gear_newton_ntt_crest.py",
+      "lines": 1334,
+      "banned_calls_ast": [],
+      "non_stdlib_imports": [],
+      "hygiene_ok": true
+    }
+  ],
+  "probe_runs": [
+    {
+      "label": "CC-1",
+      "script": "probe_cc1_dynamic_weil_schur.py",
+      "json": "probe_cc1_dynamic_weil_schur.json",
+      "returncode": 0,
+      "elapsed_sec": 38.182,
+      "max_rss_mb": 38.7,
+      "all_self_tests_ok": true
+    },
+    {
+      "label": "CC-2",
+      "script": "probe_cc2_jensen_wedge_credits.py",
+      "json": "probe_cc2_jensen_wedge_credits.json",
+      "returncode": 0,
+      "elapsed_sec": 37.971,
+      "max_rss_mb": 16.86,
+      "all_self_tests_ok": true
+    },
+    {
+      "label": "CC-3",
+      "script": "probe_cc3_siegel_parity_and_md_tower.py",
+      "json": "probe_cc3_siegel_parity_and_md_tower.json",
+      "returncode": 0,
+      "elapsed_sec": 30.348,
+      "max_rss_mb": 33.81,
+      "all_self_tests_ok": true
+    },
+    {
+      "label": "CC-4",
+      "script": "probe_cc4_fib_gear_newton_ntt_crest.py",
+      "json": "probe_cc4_fib_gear_newton_ntt_crest.json",
+      "returncode": 0,
+      "elapsed_sec": 45.374,
+      "max_rss_mb": 228.61,
+      "all_self_tests_ok": true
+    }
+  ],
+  "decision_table": [
+    {
+      "probe": "CC-1",
+      "lane": "C1 (#085 Unit-Disk Li / Dynamic Schur-Weil)",
+      "decision": "GUARDRAIL + SELECTIVE GO",
+      "key_metrics": {
+        "lambda_1_to_6_self_test_err": 1.1999956583963467e-11,
+        "fixed_27720_zeta_pk_kappa_exp": 3.30853,
+        "dynamic_w012_zeta_pk_kappa_exp": 2.79157,
+        "dynamic_w012_G_min_at_96": 3.280485907498412e-06,
+        "schur_true_xi_max_norm_delta025": 0.9998710482729889,
+        "schur_offline_quartet_breach_k": 2,
+        "schur_offline_gamma2_delta025_beta040": 1.2099054099
+      },
+      "ready_for_lean": [
+        "Symbolic RH-GUARD-42 (polynomial kappa(M_N) ~ N^{2.65..3.34} and lambda_min(M_N) ~ N^{-2.11..-2.42} persist under dynamic W_B ~ sqrt(X_N), constant-step w_0, and inverse-Sobolev D_N on the true arithmetic Weil operator).",
+        "Explicit-moment #085 Schur-contraction quartet-breach threshold (beta_off > delta forces |gamma_2| > 1)."
+      ],
+      "guardrail": "RH-GUARD-42"
+    },
+    {
+      "probe": "CC-2",
+      "lane": "C2 (Polya-Jensen 0 <= n < N_*(d) Wedge)",
+      "decision": "SELECTIVE GO + GUARDRAIL",
+      "key_metrics": {
+        "moments_cross_check_max_rel_err": 8.195428379177546e-53,
+        "total_scanned_pairs": 2000,
+        "all_zero_nonreal_roots": true,
+        "d64_kimLeeShiftCutoff": 296,
+        "d64_n_radius_exact_mu": 15,
+        "d64_n_disc_lean4_exact_mu": 211,
+        "tightest_xi_std_gap": {
+          "d": 64,
+          "n": 0,
+          "value": 0.02751931433382944
+        },
+        "chasse_T1_d_max_chi4": 36,
+        "chasse_T1_d_max_chi12": 14,
+        "d64_chi4_T1_covered": false
+      },
+      "ready_for_lean": [
+        "Sharp constructive mu_n-driven kimLeeRadius cutoff compression (n_radius(d=64) = 15 vs. coarse sqrt(d)*log(d) bound = 296, bringing d + n_radius(64) = 79 inside H = 220's 90-zero triangle).",
+        "Exact derivative-interlacing bisection invariants for J^{d,n} on (0 <= n < n_radius)."
+      ],
+      "guardrail": "RH-GUARD-43 (Chasse T_1 ceiling d_max(chi12) = 14, d_max(chi4) = 36, and fixed-H=220 annular pair-margin collapse at T in (212, 216])"
+    },
+    {
+      "probe": "CC-3",
+      "lane": "C3 (Non-Principal chi_{-D}, +D Parity & M_D^{PX,(k)})",
+      "decision": "GO",
+      "key_metrics": {
+        "record_champions": [
+          {
+            "D": 3,
+            "p_split": 7
+          },
+          {
+            "D": 43,
+            "p_split": 11
+          },
+          {
+            "D": 67,
+            "p_split": 17
+          },
+          {
+            "D": 163,
+            "p_split": 41
+          },
+          {
+            "D": 77683,
+            "p_split": 47
+          },
+          {
+            "D": 85507,
+            "p_split": 61
+          }
+        ],
+        "num_evaluated_champions": 22,
+        "shift_collision_exceptions": 0,
+        "grh8_log_ratio_max_err": 4.973799150320701e-14,
+        "first_dipping_champion_D": 77683,
+        "first_dip_M_raw_min": -1.031227005096806,
+        "first_dip_M_px4_min": 22.697098577386793,
+        "dipping_champions_count": 9,
+        "all_dipping_cleared_by_M_px4": true,
+        "L1_crit_px_k1_to_k4": [
+          {
+            "order": 1,
+            "k_iter": 0,
+            "peak_y": 0.532,
+            "peak_lam": 3.5333,
+            "L1_crit_raw": 0.2130272294207521,
+            "L1_crit_px": 0.35041574684048793
+          },
+          {
+            "order": 2,
+            "k_iter": 1,
+            "peak_y": 0.23,
+            "peak_lam": 18.9036,
+            "L1_crit_raw": 0.1520460245956308,
+            "L1_crit_px": 0.25010568558619645
+          },
+          {
+            "order": 3,
+            "k_iter": 2,
+            "peak_y": 0.09,
+            "peak_lam": 123.4568,
+            "L1_crit_raw": 0.1222197623291118,
+            "L1_crit_px": 0.20104345069724955
+          },
+          {
+            "order": 4,
+            "k_iter": 3,
+            "peak_y": 0.034,
+            "peak_lam": 865.0519,
+            "L1_crit_raw": 0.10458554098045969,
+            "L1_crit_px": 0.1720363192585094
+          }
+        ],
+        "record_corr_flip_vs_L1": 0.8152546757208857
+      },
+      "ready_for_lean": [
+        "+D Shift Omega-Parity Collision Identity (pure discrete LAW-4: gcd(n, D) = 1 and lambda(n)*lambda(n+D) = -1 forces a split prime p_s | n(n+D) with chi_{-D}(p_s) = +1).",
+        "Explicit depth-4 PrimeEX clearance criterion & calibrated L_{1,crit}^{PX}(k) thresholds clearing all dipping champions up to D = 200,000."
+      ],
+      "guardrail": "First interior dip in M_D occurs at D = 77,683 (M_raw_min = -1.031, M_px_2_min = -0.443) before M_D^{PX,(4)} clearance (+22.697)."
+    },
+    {
+      "probe": "CC-4",
+      "lane": "Additive Fib Gears + PseudoLucas + NTT & Log Crest",
+      "decision": "GO + GUARDRAIL",
+      "key_metrics": {
+        "ps_sq_cap_violations": 0,
+        "f32_violations": 0,
+        "burau_mismatches": 0,
+        "ntt_roundtrip_and_parseval_ok": true,
+        "fib_mean_abs_delta_M_over_sqrtW": 0.21345288616252986,
+        "dyadic_mean_abs_delta_M_over_sqrtW": 0.4014567406872968,
+        "ntt_k15_N262144_centered_crest": 5.586727842070072,
+        "fft_N65536_mu_crest": 3.4740728735348725,
+        "log_axis_mu_alpha": 0.01885312605056618,
+        "log_axis_lambda_alpha": 0.020366932705513055,
+        "log_axis_peak_t_at_N65536": 14.139999999999999
+      },
+      "ready_for_lean": [
+        "Unifying PseudoLucasLimiters PS_SQ characterization & F32 caps directly with Batch 10 Burau excess energy & Fibonacci/Cassini gear shells (LAW-4 pure discrete).",
+        "Exact NTT / Parseval integer ring identities + log-axis vs additive FFT separation receipt."
+      ],
+      "guardrail": "RH-GUARD-44 (P_k#-rough indicators carry O(sqrt(N)) additive FFT Nyquist spike & exact primorial autocorrelation locks at 2, 6, 30, 210, 2310, whereas mu/lambda destroy the additive comb and exhibit sub-logarithmic O(N^{0.02}) log-axis crest pinned at gamma_1 ~ 14.135)."
+    }
+  ]
+}

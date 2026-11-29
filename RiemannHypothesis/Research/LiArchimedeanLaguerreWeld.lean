@@ -490,7 +490,5 @@ theorem grh_and_rh_iff_6fact_bisected_prime_laguerre_limsup :
 
 end
 
-#print axioms primeLaguerre_joint_summable_fubini_and_6fact_bisection
-#print axioms grh_and_rh_iff_6fact_bisected_prime_laguerre_limsup
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LiArchimedeanLaguerreWeld

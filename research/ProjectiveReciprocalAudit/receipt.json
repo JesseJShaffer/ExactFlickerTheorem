@@ -1,0 +1,20 @@
+{
+  "circle": {
+    "valid_integer_pairs": 4224,
+    "affine_chart_checks": 4160,
+    "infinity_representatives": 64
+  },
+  "sphere": {
+    "gaussian_pairs": 624,
+    "distinct_projective_points": 102,
+    "scaled_representative_checks": 1872,
+    "invalid_pair_rejected": true
+  },
+  "mobius": {
+    "small_matrices": 625,
+    "nonsingular_poles_checked": 480,
+    "singular_matrices_with_invalid_image": 145,
+    "round_trips": 3120,
+    "finite_pole_hits_in_round_trips": 72
+  }
+}

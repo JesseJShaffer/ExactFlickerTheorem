@@ -222,12 +222,5 @@ theorem xi_1125_440v_anchor_ceiling (c : ℕ → ℝ) (hP1_ne : homotopyFallingP
 
 end
 
-#print axioms schurCohn_synthetic_witness
-#print axioms homotopy_rational_chart_cert
-#print axioms tierA_effective_growingDisk_theorem
-#print axioms homotopyFallingPoly_natDegree_le
-#print axioms homotopyFallingPoly_at_one_weight
-#print axioms q3Obs_fixedAnchor_degree_ceiling
-#print axioms xi_1125_440v_anchor_ceiling
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SchurCohnAndTierAGrowingDiskEngine

@@ -1,5 +1,4 @@
 import Goldbach.Research.TwinGoldbachTransfer
-import Goldbach.Research.CosetContinuation
 import LimitsAndBounds.Shield_AntiShield.BilateralShieldCoalescence
 
 /-! Six even rails on the transmitted complementary addresses, including the proper head,
@@ -219,26 +218,6 @@ theorem paired_successor_bands (s : PnPlusOneEvolutionStep) {E a : ℕ}
   · exact (transmitted_bandAt (by rw [Nat.div_add_mod]; omega) s.hp_next 0).trans
       (Goldbach.Research.FlickerFTDMTransmission.next_coset_band s _ _)
 
-/-- Every synchronized midpoint phase has arbitrarily large witnessed targets with
-all FTDM winners in the interior, beyond any two fixed Extremis and midpoint windows. -/
-theorem interior_winners_on_each_phase {W : ℕ} (hW : 0 < W) (h6 : 6 ∣ W) (phase R H : ℕ) :
-    ∃ M, H < M ∧ M % (2*W) = phase % (2*W) ∧ (2*M)%12 = (2*phase)%12 ∧
-      (frameWinners W (2*M)).Nonempty ∧
-      ∀ a ∈ frameWinners W (2*M), R < a ∧ R < M-a := by
-  obtain ⟨M, hm, hc, ⟨G,_⟩, hext, hmid⟩ :=
-    Goldbach.Research.CosetContinuation.prime_pair_outside_both_windows
-      (W := 2*W) (by omega) phase R H
-  have hm6 : M%6 = phase%6 := hc.of_dvd (dvd_trans h6 (dvd_mul_left W 2))
-  refine ⟨M, hm, hc, by omega,
-    (Goldbach.Research.FlickerFTDMTransmission.frameWinners_nonempty_iff_goldbach hW _).mpr ⟨G⟩, ?_⟩
-  intro a h
-  obtain ⟨⟨_, ha⟩, hl, hu⟩ := (mem_frameWinners hW).mp h
-  constructor
-  · exact lt_of_not_ge (fun h => hext a h hu)
-  · by_contra hn
-    have hh := (hmid (M-a) (by omega)).1
-    exact hh (by simpa only [show M-(M-a) = a by omega] using hl)
-
 open Topologies.Domains.ExactExponentDomains_PrimeEx (eDepthExec eDepthExec_spec mem_primeDivisorSupport_iff)
 open ExactSpecies.PrimeEX.PrimeExDefinitions (linExp sqInd)
 open ExactSpecies.PrimeEX.DehydratingPrimeEx (primeSupportFinset)
@@ -309,14 +288,6 @@ theorem step165_mixed_rail_winners {W p d : ℕ} (hW : 0 < W) (hp : p.Prime)
   obtain ⟨hle,he,h9,h27,h5,h25,hr⟩ := hf
   refine ⟨(mem_frameWinners hW).mpr ⟨⟨hprime.two_le, by omega⟩,hprime, by simpa using hp⟩,
     mixed_core_of_depths (by omega) he h9 h27 h5 h25, hr⟩
-
-theorem step165_unbounded_ftdm_examples {W : ℕ} (hW : 0 < W) (H : ℕ) :
-    ∃ p, H < p ∧ p.Prime ∧ ∀ d ∈ step165Offsets,
-      d ∈ frameWinners W (p+d) ∧ oddCoreSpecies5Of (p+d) = .Core_Mixed ∧
-      (p+d)%12 = (if d = 89 ∨ d = 1709 then 6 else 0) := by
-  obtain ⟨p, hsize, hp, hphase⟩ :=
-    Nat.forall_exists_prime_gt_and_modEq (H+11159) (by decide : 151200 ≠ 0) (by decide : Nat.Coprime 1 151200)
-  exact ⟨p, by omega, hp, fun _ hd => step165_mixed_rail_winners hW hp (by omega) hphase hd⟩
 
 /-- A cut on a whole physical block, valid with either orientation on all six rails. -/
 def alignedQuarter (W E : ℕ) : ℕ := W*((E-5)/(4*W))

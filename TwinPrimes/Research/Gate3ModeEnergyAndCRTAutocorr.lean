@@ -681,10 +681,5 @@ theorem single_prime_parseval_mode_energy_universal_bound
 
 end
 
-#print axioms sum_sq_window_int_eq_autocorr_sum
-#print axioms centeredWaveAutocorr_exact_values
-#print axioms crt_mode_lag_sum_factorization
-#print axioms mode_energy_crt_factorization
-#print axioms single_prime_parseval_mode_energy_universal_bound
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate3ModeEnergyAndCRTAutocorr

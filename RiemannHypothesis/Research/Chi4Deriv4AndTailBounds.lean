@@ -675,7 +675,5 @@ theorem chi4_inner_series_split {u : ℝ} (hu : 0 ≤ u) :
 
 end
 
-#print axioms chi4_simpson_error_and_tail_bounds
-#print axioms chi4_inner_series_split
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4Deriv4AndTailBounds

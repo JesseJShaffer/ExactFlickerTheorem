@@ -661,19 +661,5 @@ theorem squareGroup_E02_E08_goldbach_of_ladder_gate_above_fact6_sq
       linarith
     exact (jesse_three_way_survival_equivalence hE6 hsub).2.2 hne
 
-#print axioms three_pair_mod12_split
-#print axioms ladder_four_unconditional_invariants
-#print axioms progressive_MN_even_power_extinction
-#print axioms progressive_MN_bilateral_square_extinction
-#print axioms mod24_unit1mod6_square_iff
-#print axioms odd_prime_qr_card_exact
-#print axioms progressive_MN_exponential_decay_exact
-#print axioms sqGroup_forward_plus6_sum_and_reset
-#print axioms sqGroup_reverse_minus6_transpose_sum
-#print axioms sqGroup_six_cardinality_and_chiral_conservation
-#print axioms sqGroup_F37_plus6_phase_tick
-#print axioms sqGroup_bitwise_carry_gain_split
-#print axioms squareGroup_E02_E08_goldbach_of_ladder_gate_above_fact7_sq
-#print axioms squareGroup_E02_E08_goldbach_of_ladder_gate_above_fact6_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12SquareGroupExtremisCert

@@ -394,8 +394,5 @@ theorem grh20_concrete_breakthrough_corollaries :
 
 end
 
-#print axioms universal_real_dirichlet_all_deg_gorz
-#print axioms all_odd_prime_legendre_char_all_deg_gorz
-#print axioms grh20_concrete_breakthrough_corollaries
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UniversalDirichletAllDegGORZTheorems

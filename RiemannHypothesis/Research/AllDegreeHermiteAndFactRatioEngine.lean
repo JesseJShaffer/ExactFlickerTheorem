@@ -876,12 +876,5 @@ theorem factRatio_hPoly_expansion (d : ℕ) :
 
 end
 
-#print axioms hermiteProbPoly_monic_and_natDegree
-#print axioms hermiteProbPoly_coeff_eq
-#print axioms hermiteProbPoly_exists_strict_sign_alternation
-#print axioms finDiff_poly_eval
-#print axioms shifted_choose_pow_sum
-#print axioms gamma_ratio_eq_factRatio_mul_momentRatio
-#print axioms factRatio_hPoly_expansion
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllDegreeHermiteAndFactRatioEngine

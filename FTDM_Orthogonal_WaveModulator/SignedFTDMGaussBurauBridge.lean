@@ -265,18 +265,5 @@ theorem gaussMirror_even_real_and_odd_imag_neg_sq (z : GaussInt) :
 
 end
 
-#print axioms orthCombWeightInt_nat_compat
-#print axioms orthCombWeightInt_neg_refl
-#print axioms burauStep_iter_two
-#print axioms burauStep_iter_four_eq_id_of_absorber_poly
-#print axioms burau4_yang_baxter
-#print axioms chi4BurauParam_sq_eq_chi4
-#print axioms chi4BurauParam_iter_four_eq_id
-#print axioms burauStep_gaussConj_comm
-#print axioms inert_prime_step_two_middle_neg
-#print axioms gaussFTDMWeight_holomorphic_vs_hermitian_energy
-#print axioms gaussFTDMWeight_neg_refl
-#print axioms gaussBurau_i_energy_absorption
-#print axioms gaussMirror_even_real_and_odd_imag_neg_sq
 
 end ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge

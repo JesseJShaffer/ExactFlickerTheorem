@@ -393,9 +393,29 @@ theorem full_double_count {E x W q h : Nat} (qp : 0<q) (hp : 0<h)
       exact (Finset.mem_erase.mp (Finset.mem_product.mp hr).1).1
         (Finset.mem_singleton.mp (Finset.mem_product.mp hl).1)
     have eqn : G = left.disjUnion right dis := by
-      ext1 t
-      cases t with
-      | mk i j => simp [G,doubleHit,left,right,dz,ez]; grind
+      ext ⟨i, j⟩
+      constructor
+      · intro hG
+        have h1 := Finset.mem_filter.mp hG
+        have hp := Finset.mem_product.mp h1.1
+        have hd : i = 0 ∨ j = 0 := by simpa [doubleHit, dz, ez] using h1.2
+        rcases hd with rfl | hj0
+        · exact Finset.mem_disjUnion.mpr (Or.inl (Finset.mem_product.mpr ⟨Finset.mem_singleton.mpr rfl, hp.2⟩))
+        · by_cases hi0 : i = 0
+          · exact Finset.mem_disjUnion.mpr (Or.inl (Finset.mem_product.mpr ⟨Finset.mem_singleton.mpr hi0, hp.2⟩))
+          · exact Finset.mem_disjUnion.mpr (Or.inr (Finset.mem_product.mpr
+              ⟨Finset.mem_erase.mpr ⟨hi0, hp.1⟩, Finset.mem_singleton.mpr hj0⟩))
+      · intro hU
+        rcases Finset.mem_disjUnion.mp hU with hL | hR
+        · have hp := Finset.mem_product.mp hL
+          have hi0 := Finset.mem_singleton.mp hp.1
+          exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hi0 ▸ zx, hp.2⟩,
+            ⟨Or.inl hi0, by rw [dz]; exact Or.inl hi0⟩⟩
+        · have hp := Finset.mem_product.mp hR
+          have hi := Finset.mem_erase.mp hp.1
+          have hj0 := Finset.mem_singleton.mp hp.2
+          exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hi.2, hj0 ▸ zy⟩,
+            ⟨Or.inr hj0, by rw [ez]; exact Or.inr hj0⟩⟩
     rw [eqn,Finset.card_disjUnion]
     have lc : left.card = ({0} : Finset Nat).card*Y.card := Finset.card_product _ _
     have rc : right.card = (X.erase 0).card*({0} : Finset Nat).card := Finset.card_product _ _
@@ -404,25 +424,75 @@ theorem full_double_count {E x W q h : Nat} (qp : 0<q) (hp : 0<h)
   . have dz := Nat.mod_eq_zero_of_dvd l
     have nz : Ne (E%h) 0 := fun eqn => r (Nat.dvd_of_mod_eq_zero eqn)
     have eqn : G = ({0} : Finset Nat).product Y := by
-      ext1 t
-      cases t with
-      | mk i j => simp [G,doubleHit,dz]; grind
+      ext ⟨i, j⟩
+      constructor
+      · intro hG
+        have h1 := Finset.mem_filter.mp hG
+        have hp := Finset.mem_product.mp h1.1
+        have hd := h1.2
+        dsimp only [doubleHit] at hd
+        rw [dz] at hd
+        have hi0 : i = 0 := by
+          rcases hd.1 with h0 | hj0
+          · exact h0
+          · rcases hd.2 with h0 | hjE
+            · exact h0
+            · exact absurd (hjE.symm.trans hj0) nz
+        exact Finset.mem_product.mpr ⟨Finset.mem_singleton.mpr hi0, hp.2⟩
+      · intro hP
+        have hp := Finset.mem_product.mp hP
+        have hi0 := Finset.mem_singleton.mp hp.1
+        exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hi0 ▸ zx, hp.2⟩,
+          ⟨Or.inl hi0, by rw [dz]; exact Or.inl hi0⟩⟩
     rw [eqn]
     simp [doubleCount,l,r,Y]
   . have ez := Nat.mod_eq_zero_of_dvd r
     have nz : Ne (E%q) 0 := fun eqn => l (Nat.dvd_of_mod_eq_zero eqn)
     have eqn : G = X.product {0} := by
-      ext1 t
-      cases t with
-      | mk i j => simp [G,doubleHit,ez]; grind
+      ext ⟨i, j⟩
+      constructor
+      · intro hG
+        have h1 := Finset.mem_filter.mp hG
+        have hp := Finset.mem_product.mp h1.1
+        have hd := h1.2
+        dsimp only [doubleHit] at hd
+        rw [ez] at hd
+        have hj0 : j = 0 := by
+          rcases hd.1 with hi0 | h0
+          · rcases hd.2 with hiE | h0
+            · exact absurd (hiE.symm.trans hi0) nz
+            · exact h0
+          · exact h0
+        exact Finset.mem_product.mpr ⟨hp.1, Finset.mem_singleton.mpr hj0⟩
+      · intro hP
+        have hp := Finset.mem_product.mp hP
+        have hj0 := Finset.mem_singleton.mp hp.2
+        exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hp.1, hj0 ▸ zy⟩,
+          ⟨Or.inr hj0, by rw [ez]; exact Or.inr hj0⟩⟩
     rw [eqn]
     simp [doubleCount,l,r,X]
   . have nq : Ne (E%q) 0 := fun eqn => l (Nat.dvd_of_mod_eq_zero eqn)
     have nh : Ne (E%h) 0 := fun eqn => r (Nat.dvd_of_mod_eq_zero eqn)
     have eqn : G = {(0,E%h),(E%q,0)} := by
-      ext1 t
-      cases t with
-      | mk i j => simp [G,doubleHit]; grind
+      ext ⟨i, j⟩
+      constructor
+      · intro hG
+        have h1 := Finset.mem_filter.mp hG
+        have hd := h1.2
+        dsimp only [doubleHit] at hd
+        rcases hd.1 with rfl | rfl
+        · rcases hd.2 with h0 | rfl
+          · exact absurd h0.symm nq
+          · exact Finset.mem_insert.mpr (Or.inl rfl)
+        · rcases hd.2 with rfl | h0
+          · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr rfl))
+          · exact absurd h0.symm nh
+      · intro hP
+        rcases Finset.mem_insert.mp hP with heq | hmem
+        · obtain ⟨rfl, rfl⟩ := Prod.mk.inj heq
+          exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨zx, ey⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+        · obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Finset.mem_singleton.mp hmem)
+          exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨ex, zy⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
     rw [eqn,Finset.card_pair (fun same => nq (congrArg Prod.fst same).symm)]
     simp [doubleCount,l,r]
 

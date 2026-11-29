@@ -257,6 +257,5 @@ theorem polyaKernelPhi_heatFlow_all_t_deg2_turan (t : ℝ) (n : ℕ) :
 
 end
 
-#print axioms polyaKernelPhi_heatFlow_all_t_deg2_turan
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HeatFlowDeg2TuranBridge

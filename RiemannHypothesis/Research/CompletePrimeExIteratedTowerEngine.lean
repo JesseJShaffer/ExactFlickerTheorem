@@ -707,8 +707,5 @@ theorem completePrimeExMDTower_split_desert_collapse (k : ℕ) {D P_split : ℕ}
 
 end
 
-#print axioms iterErfcR_nonneg_cont_exp_bound_and_logStep
-#print axioms completePrimeExMDTower_eq_exact_series
-#print axioms completePrimeExMDTower_split_desert_collapse
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompletePrimeExIteratedTowerEngine

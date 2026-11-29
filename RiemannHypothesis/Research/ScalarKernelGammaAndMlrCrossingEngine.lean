@@ -840,6 +840,5 @@ theorem scalarKernelF_gammaIntegral_mlr_ratioAntitone_and_uniqueCrossing :
       mul_div_cancel_right₀ _ (scalarKernelF_pos hy_pos).ne'] at hrat
     linarith
 
-#print axioms scalarKernelF_gammaIntegral_mlr_ratioAntitone_and_uniqueCrossing
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ScalarKernelGammaAndMlrCrossingEngine

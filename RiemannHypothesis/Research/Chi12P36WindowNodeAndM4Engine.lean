@@ -699,9 +699,5 @@ theorem chi12_scaled_M4_simpson_err_sound {k N aN bN hN cNum cDen u0N utN e2Lo e
 
 end
 
-#print axioms pi_div_twelve_bracket36
-#print axioms chi12PhiNode36Win_sound
-#print axioms chi12_band_packed_simpson_bracket36
-#print axioms chi12_scaled_M4_simpson_err_sound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12P36WindowNodeAndM4Engine

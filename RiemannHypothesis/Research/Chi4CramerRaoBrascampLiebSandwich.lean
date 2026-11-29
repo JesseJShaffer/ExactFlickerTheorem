@@ -564,6 +564,5 @@ theorem chi4_all_n_cramerRao_and_brascampLieb_turan_sandwich (n : ℕ) :
 
 end
 
-#print axioms chi4_all_n_cramerRao_and_brascampLieb_turan_sandwich
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4CramerRaoBrascampLiebSandwich

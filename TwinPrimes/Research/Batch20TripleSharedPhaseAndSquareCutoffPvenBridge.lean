@@ -316,7 +316,5 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
 
 end
 
-#print axioms multiConductor_sharedPhase_lcmStride_and_strictSquaredSurplus_iff
-#print axioms twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch20TripleSharedPhaseAndSquareCutoffPvenBridge

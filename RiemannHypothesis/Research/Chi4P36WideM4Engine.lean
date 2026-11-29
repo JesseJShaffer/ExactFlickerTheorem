@@ -551,7 +551,5 @@ theorem chi4_band_all_rows_deg4_hyperbolic_wide
 
 end
 
-#print axioms chi4CheckQuarticRow36_sound_scaled
-#print axioms chi4_band_all_rows_deg4_hyperbolic_wide
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4P36WideM4Engine

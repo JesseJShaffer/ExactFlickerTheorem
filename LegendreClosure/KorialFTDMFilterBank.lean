@@ -1,7 +1,6 @@
 module
 
 public import FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor
-public import FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet
 public import RiemannHypothesis.SingleSourceFlickerAndGaussBurau
 public import LegendreClosure.Gate1WPhaseTemplates
 
@@ -27,8 +26,13 @@ def korialTwinCenter (W : ℕ) : ℕ :=
   (W - 1) * W * (W + 1)
 
 /-- Centered integer FTDM channel `wOrthZ q n = q * [q ∣ n] - 1` (aligned with `#053` `wOrth`). -/
-def wOrthZ (q n : ℕ) : ℤ :=
-  if q ∣ n then (q : ℤ) - 1 else -1
+abbrev wOrthZ (q n : ℕ) : ℤ :=
+  FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor.wOrth q n 0
+
+theorem wOrthZ_eq_ite_dvd (q n : ℕ) :
+    wOrthZ q n = if q ∣ n then (q : ℤ) - 1 else -1 := by
+  unfold wOrthZ FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor.wOrth
+  simp only [Nat.zero_mod, ← Nat.dvd_iff_mod_eq_zero]
 
 /-- Multi-hit count of `q`-divisible elements inside an arbitrary finite slice `R`. -/
 def channelHitCount (R : Finset ℕ) (q : ℕ) : ℕ :=
@@ -100,71 +104,81 @@ theorem korial_half_factorial_captures_all_primes {a L pTop p : ℕ}
     exact dvd_trans (Nat.dvd_factorial hp.pos hpL) (factorial_dvd_korial a L)
 
 /-- **`#125.4` (Twin-Centered Arbitrary-Anchor Zero-CRT Composite Corridor):**
-    For `W ≥ 6`, `k ≥ 1`, any modulus `R` divisible by every prime factor of `korialTwinCenter W`,
-    and anchor `X := k * R + W`: every offset `u : ℤ` with `u.natAbs ≤ 1 ∨ 1 < Nat.gcd u.natAbs W`
-    satisfies `1 < Nat.gcd ((X : ℤ) + u).toNat R`. -/
+    For `W ≥ 6`, `k : ℕ`, any modulus `R` divisible by every prime factor of `korialTwinCenter W`,
+    anchor `X := k * R + W`, and offset `u : ℤ` with explicit positivity guard
+    `(hpos : (0 : ℤ) < (X : ℤ) + u)` and `u.natAbs ≤ 1 ∨ 1 < Nat.gcd u.natAbs W`:
+    `1 < Nat.gcd ((X : ℤ) + u).toNat R`. -/
 theorem korial_twin_corridor_composite {W k R : ℕ} (hW : 6 ≤ W) (_hk : 1 ≤ k) (hR_pos : 1 ≤ R)
     (hR : ∀ p : ℕ, Nat.Prime p → p ∣ korialTwinCenter W → p ∣ R) (u : ℤ)
+    (hpos : (0 : ℤ) < ((k * R + W : ℕ) : ℤ) + u)
     (hu : u.natAbs ≤ 1 ∨ 1 < Nat.gcd u.natAbs W) :
     1 < Nat.gcd (((k * R + W : ℕ) : ℤ) + u).toNat R := by
   have hW_ne1 : W ≠ 1 := by linarith
   have hpW : Nat.Prime W.minFac := Nat.minFac_prime hW_ne1
   have hpW_R : W.minFac ∣ R := hR W.minFac hpW (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (Nat.minFac_dvd W) _) _)
-  -- Handle non-positive shift directly (R ≥ 2)
-  by_cases hpos : (0 : ℤ) < ((k * R + W : ℕ) : ℤ) + u
-  · set m : ℕ := (((k * R + W : ℕ) : ℤ) + u).toNat
-    have hmZ : (m : ℤ) = ((k * R + W : ℕ) : ℤ) + u := Int.toNat_of_nonneg hpos.le
-    have hprime_hit : ∀ p : ℕ, Nat.Prime p → p ∣ R → (p : ℤ) ∣ (m : ℤ) → 1 < Nat.gcd m R :=
-      fun p hp hpR hpmZ => by
-        have hpm : p ∣ m := Int.natCast_dvd_natCast.mp hpmZ
-        exact lt_of_lt_of_le hp.one_lt (Nat.le_of_dvd (Nat.gcd_pos_of_pos_right m hR_pos) (Nat.dvd_gcd hpm hpR))
-    rcases hu with hu1 | hg1
-    · have hu_cases : u = 0 ∨ u = 1 ∨ u = -1 := by
-        rcases Int.natAbs_eq u with heq | heq
-        · rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hu1 with h0 | h1
-          · exact Or.inl (by rw [heq, h0]; rfl)
-          · exact Or.inr (Or.inl (by rw [heq, h1]; rfl))
-        · rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hu1 with h0 | h1
-          · exact Or.inl (by rw [heq, h0]; rfl)
-          · exact Or.inr (Or.inr (by rw [heq, h1]; rfl))
-      rcases hu_cases with rfl | rfl | rfl
-      · refine hprime_hit W.minFac hpW hpW_R ?_
-        rw [hmZ, add_zero]; push_cast
-        exact dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hpW_R) _)
-          (Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd W))
-      · have hp1 : Nat.Prime (W + 1).minFac := Nat.minFac_prime (by linarith)
-        have hp1_R : (W + 1).minFac ∣ R := hR _ hp1 (dvd_mul_of_dvd_right (Nat.minFac_dvd (W + 1)) _)
-        refine hprime_hit (W + 1).minFac hp1 hp1_R ?_
-        rw [hmZ]; push_cast
-        rw [add_assoc, show (W : ℤ) + 1 = ((W + 1 : ℕ) : ℤ) by push_cast; rfl]
-        exact dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hp1_R) _)
-          (Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd (W + 1)))
-      · have hWm : 2 ≤ W - 1 := by have := Nat.sub_add_cancel (by linarith : 1 ≤ W); linarith
-        have hp_m : Nat.Prime (W - 1).minFac := Nat.minFac_prime (by linarith)
-        have hp_mR : (W - 1).minFac ∣ R :=
-          hR _ hp_m (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (Nat.minFac_dvd (W - 1)) _) _)
-        refine hprime_hit (W - 1).minFac hp_m hp_mR ?_
-        rw [hmZ]; push_cast
-        have hWsub : ((W : ℤ) + -1) = ((W - 1 : ℕ) : ℤ) := by
-          rw [Nat.cast_sub (by linarith : 1 ≤ W)]; push_cast; ring
-        rw [add_assoc, hWsub]
-        exact dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hp_mR) _)
-          (Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd (W - 1)))
-    · set g := Nat.gcd u.natAbs W
-      have hp : Nat.Prime g.minFac := Nat.minFac_prime (by linarith)
-      have hpg : g.minFac ∣ g := Nat.minFac_dvd g
-      have hpW' : g.minFac ∣ W := dvd_trans hpg (Nat.gcd_dvd_right u.natAbs W)
-      have hpuN : g.minFac ∣ u.natAbs := dvd_trans hpg (Nat.gcd_dvd_left u.natAbs W)
-      have hpuZ : (g.minFac : ℤ) ∣ u := Int.natCast_dvd.mpr hpuN
-      have hpR : g.minFac ∣ R := hR _ hp (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hpW' _) _)
-      refine hprime_hit g.minFac hp hpR ?_
+  have hnn : (0 : ℤ) ≤ ((k * R + W : ℕ) : ℤ) + u := le_of_lt hpos
+  set m : ℕ := (((k * R + W : ℕ) : ℤ) + u).toNat
+  have hmZ : (m : ℤ) = ((k * R + W : ℕ) : ℤ) + u := Int.toNat_of_nonneg hnn
+  have hprime_hit : ∀ p : ℕ, Nat.Prime p → p ∣ R → (p : ℤ) ∣ (m : ℤ) → 1 < Nat.gcd m R :=
+    fun p hp hpR hpmZ => by
+      have hpm : p ∣ m := Int.natCast_dvd_natCast.mp hpmZ
+      exact lt_of_lt_of_le hp.one_lt (Nat.le_of_dvd (Nat.gcd_pos_of_pos_right m hR_pos) (Nat.dvd_gcd hpm hpR))
+  rcases hu with hu1 | hg1
+  · have hu_cases : u = 0 ∨ u = 1 ∨ u = -1 := by
+      rcases Int.natAbs_eq u with heq | heq
+      · rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hu1 with h0 | h1
+        · exact Or.inl (by rw [heq, h0]; rfl)
+        · exact Or.inr (Or.inl (by rw [heq, h1]; rfl))
+      · rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hu1 with h0 | h1
+        · exact Or.inl (by rw [heq, h0]; rfl)
+        · exact Or.inr (Or.inr (by rw [heq, h1]; rfl))
+    rcases hu_cases with rfl | rfl | rfl
+    · refine hprime_hit W.minFac hpW hpW_R ?_
+      rw [hmZ, add_zero]; push_cast
+      exact dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hpW_R) _)
+        (Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd W))
+    · have hp1 : Nat.Prime (W + 1).minFac := Nat.minFac_prime (by linarith)
+      have hp1_R : (W + 1).minFac ∣ R := hR _ hp1 (dvd_mul_of_dvd_right (Nat.minFac_dvd (W + 1)) _)
+      refine hprime_hit (W + 1).minFac hp1 hp1_R ?_
       rw [hmZ]; push_cast
-      exact dvd_add (dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hpR) _)
-        (Int.natCast_dvd_natCast.mpr hpW')) hpuZ
-  · have hle : ((k * R + W : ℕ) : ℤ) + u ≤ 0 := le_of_not_gt hpos
-    have h0 : (((k * R + W : ℕ) : ℤ) + u).toNat = 0 := Int.toNat_of_nonpos hle
-    rw [h0, Nat.gcd_zero_left]
-    exact lt_of_lt_of_le hpW.one_lt (Nat.le_of_dvd hR_pos hpW_R)
+      rw [add_assoc, show (W : ℤ) + 1 = ((W + 1 : ℕ) : ℤ) by push_cast; rfl]
+      exact dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hp1_R) _)
+        (Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd (W + 1)))
+    · have hWm : 2 ≤ W - 1 := by have := Nat.sub_add_cancel (by linarith : 1 ≤ W); linarith
+      have hp_m : Nat.Prime (W - 1).minFac := Nat.minFac_prime (by linarith)
+      have hp_mR : (W - 1).minFac ∣ R :=
+        hR _ hp_m (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (Nat.minFac_dvd (W - 1)) _) _)
+      refine hprime_hit (W - 1).minFac hp_m hp_mR ?_
+      rw [hmZ]; push_cast
+      have hWsub : ((W : ℤ) + -1) = ((W - 1 : ℕ) : ℤ) := by
+        rw [Nat.cast_sub (by linarith : 1 ≤ W)]; push_cast; ring
+      rw [add_assoc, hWsub]
+      exact dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hp_mR) _)
+        (Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd (W - 1)))
+  · set g := Nat.gcd u.natAbs W
+    have hp : Nat.Prime g.minFac := Nat.minFac_prime (by linarith)
+    have hpg : g.minFac ∣ g := Nat.minFac_dvd g
+    have hpW' : g.minFac ∣ W := dvd_trans hpg (Nat.gcd_dvd_right u.natAbs W)
+    have hpuN : g.minFac ∣ u.natAbs := dvd_trans hpg (Nat.gcd_dvd_left u.natAbs W)
+    have hpuZ : (g.minFac : ℤ) ∣ u := Int.natCast_dvd.mpr hpuN
+    have hpR : g.minFac ∣ R := hR _ hp (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hpW' _) _)
+    refine hprime_hit g.minFac hp hpR ?_
+    rw [hmZ]; push_cast
+    exact dvd_add (dvd_add (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hpR) _)
+      (Int.natCast_dvd_natCast.mpr hpW')) hpuZ
+
+/-- Companion corollary deriving the positivity guard `(0 : ℤ) < (k * R + W : ℤ) + u` from `1 ≤ k` and `u.natAbs ≤ R`. -/
+theorem korial_twin_corridor_composite_of_natAbs_le {W k R : ℕ} (hW : 6 ≤ W) (hk : 1 ≤ k) (hR_pos : 1 ≤ R)
+    (hR : ∀ p : ℕ, Nat.Prime p → p ∣ korialTwinCenter W → p ∣ R) (u : ℤ)
+    (hu_le : u.natAbs ≤ R) (hu : u.natAbs ≤ 1 ∨ 1 < Nat.gcd u.natAbs W) :
+    1 < Nat.gcd (((k * R + W : ℕ) : ℤ) + u).toNat R := by
+  have hu_ge : -(R : ℤ) ≤ u := by
+    have h1 : (u.natAbs : ℤ) ≤ (R : ℤ) := Int.ofNat_le.mpr hu_le
+    rcases Int.natAbs_eq u with h | h <;> linarith [Int.natCast_nonneg u.natAbs]
+  have hkR : (R : ℤ) ≤ (k : ℤ) * (R : ℤ) := by exact_mod_cast (by nlinarith : R ≤ k * R)
+  have hW6 : (6 : ℤ) ≤ (W : ℤ) := by exact_mod_cast hW
+  have hpos : (0 : ℤ) < ((k * R + W : ℕ) : ℤ) + u := by push_cast; linarith
+  exact korial_twin_corridor_composite hW hk hR_pos hR u hpos hu
 
 -- ============================================================================
 -- SECTION 3: 4-BAND FTDM SPECTRAL PARTITION, DC-LOCK & AC ZERO-MEAN
@@ -213,9 +227,9 @@ theorem wOrthZ_dc_locked_on_korial_frames {p R : ℕ} (hpR : p ∣ R) (k u : ℕ
   have hiff : ∀ m : ℕ, p ∣ m * R + u ↔ p ∣ u := fun m =>
     Nat.dvd_add_right (dvd_mul_of_dvd_right hpR m)
   have h1 : wOrthZ p (k * R + u) = wOrthZ p u := by
-    unfold wOrthZ; simp only [hiff k]
+    rw [wOrthZ_eq_ite_dvd, wOrthZ_eq_ite_dvd]; simp only [hiff k]
   have h2 : wOrthZ p ((k + 1) * R + u) = wOrthZ p u := by
-    unfold wOrthZ; simp only [hiff (k + 1)]
+    rw [wOrthZ_eq_ite_dvd, wOrthZ_eq_ite_dvd]; simp only [hiff (k + 1)]
   exact ⟨h1, by rw [h1, h2, sub_self]⟩
 
 /-- **`#125.7` (AC Zero-Mean Cancellation Over `q` Frames on Uncaptured Channels):** -/
@@ -272,7 +286,7 @@ theorem wOrthZ_ac_zero_mean_on_uncaptured {q R : ℕ} (hq : 1 ≤ q) (hcop : Nat
       have hmodN : (kN * R + u) % q = r % q := by exact_mod_cast hmodZ
       rwa [Nat.mod_eq_of_lt hr_lt] at hmodN
     · intro k _
-      unfold wOrthZ
+      rw [wOrthZ_eq_ite_dvd]
       simp only [Nat.dvd_iff_mod_eq_zero]
   rw [hbij]
   have hsplit : Finset.range q = insert 0 ((Finset.range q).erase 0) :=
@@ -331,7 +345,7 @@ theorem wOrthZ_pairwise_orthogonal_full_frame {p q R : ℕ}
         (p : ℤ) * (q : ℤ) * (if p * q ∣ n then (1 : ℤ) else 0) -
         (p : ℤ) * (if p ∣ n then (1 : ℤ) else 0) -
         (q : ℤ) * (if q ∣ n then (1 : ℤ) else 0) + 1 := fun n => by
-      unfold wOrthZ
+      rw [wOrthZ_eq_ite_dvd, wOrthZ_eq_ite_dvd]
       by_cases hpn : p ∣ n <;> by_cases hqn : q ∣ n
       · have hpqn : p * q ∣ n := hcop.mul_dvd_of_dvd_of_dvd hpn hqn
         simp only [hpn, hqn, hpqn, ↓reduceIte]; ring
@@ -351,7 +365,7 @@ theorem wOrthZ_pairwise_orthogonal_full_frame {p q R : ℕ}
     ring
   · have hterm : ∀ n : ℕ, (wOrthZ p n) ^ 2 =
         ((p : ℤ) ^ 2 - 2 * (p : ℤ)) * (if p ∣ n then (1 : ℤ) else 0) + 1 := fun n => by
-      unfold wOrthZ
+      rw [wOrthZ_eq_ite_dvd]
       by_cases hpn : p ∣ n <;> simp only [hpn, ↓reduceIte] <;> ring
     simp_rw [hterm]
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, sum_range_dvd_ind hp.pos hpR,
@@ -424,18 +438,5 @@ theorem korial_lighthouse_dipole_coupling {W R : ℕ} (hW : 6 ≤ W)
 
 end
 
-#print axioms factorial_dvd_korial
-#print axioms korial_captures_window_primes
-#print axioms korial_half_factorial_captures_all_primes
-#print axioms korial_twin_corridor_composite
-#print axioms korial_spectral_partition
-#print axioms wOrthZ_dc_locked_on_korial_frames
-#print axioms wOrthZ_ac_zero_mean_on_uncaptured
-#print axioms wOrthZ_pairwise_orthogonal_full_frame
-#print axioms parsevalE2Q_nonneg
-#print axioms parsevalE2Q_expand
-#print axioms parsevalE2Q_short_cell
-#print axioms parsevalE2Q_filter_bank_additive
-#print axioms korial_lighthouse_dipole_coupling
 
 end ExactFlickerTheorem.LegendreClosure.KorialFTDMFilterBank

@@ -503,10 +503,5 @@ theorem exp_div_quad_antitone {θ s_lo s_hi s : ℝ}
 
 end
 
-#print axioms compact_interval_brascampLieb_sq_sub
-#print axioms Ioi_brascampLieb_sq_sub
-#print axioms u_exp_two_u_ge_tangent
-#print axioms h_n_ge_of_u0
-#print axioms exp_div_quad_antitone
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BrascampLiebFourthMomentEngine

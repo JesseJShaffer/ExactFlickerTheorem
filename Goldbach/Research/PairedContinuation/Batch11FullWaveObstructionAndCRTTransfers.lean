@@ -670,14 +670,6 @@ theorem mur_full_wave_blockage_need_not_be_primal :
     rw [hblk] at h7
     exact Finset.notMem_empty 7 h7
 
-#print axioms fullWaveFitsOpenGap_iff
-#print axioms odd_reflection_aligned_iff_dvd
-#print axioms nested_width_tile_partition_and_transfer
-#print axioms exists_first_primalBlockedWaveFrom
-#print axioms crt_aligned_fullWave_obstruction_arbitrarily_far
-#print axioms crt_both_aligned_middle_obstruction
-#print axioms native_first_length_gap_not_full_wave
-#print axioms mur_full_wave_blockage_need_not_be_primal
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch11FullWaveObstructionAndCRTTransfers
 

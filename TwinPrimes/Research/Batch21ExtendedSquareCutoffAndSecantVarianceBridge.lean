@@ -177,7 +177,5 @@ theorem twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange :
 
 end
 
-#print axioms twin_consecutiveScale_secantCriterion_and_nonmonotoneCompatibility
-#print axioms twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch21ExtendedSquareCutoffAndSecantVarianceBridge

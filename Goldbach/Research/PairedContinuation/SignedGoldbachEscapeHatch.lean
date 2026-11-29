@@ -267,13 +267,5 @@ theorem signed_goldbach_of_unclipped_survival_above_fact6_sq
     · obtain ⟨M, p, hp⟩ := h_gate E hge hEven
       exact ⟨p, (Finset.mem_filter.mp hp).2⟩
 
-#print axioms signedGoldbachTarget_iff_classical_or_postBangZero
-#print axioms hasGoldbachPair_of_preBangZero_signed_witness
-#print axioms signedGoldbachTarget_two
-#print axioms unclipped_complete_wave_residue_balance
-#print axioms unclipped_factorial_waves_fit_postBangZero
-#print axioms escape_hatch_E02_E08_postBangZero_eight_of_eight_sq_immune
-#print axioms signed_goldbach_of_unclipped_survival_above_fact7_sq
-#print axioms signed_goldbach_of_unclipped_survival_above_fact6_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedGoldbachEscapeHatch

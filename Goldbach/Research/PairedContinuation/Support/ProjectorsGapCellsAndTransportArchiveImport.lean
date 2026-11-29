@@ -1,4 +1,5 @@
 import Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 set_option autoImplicit false
 
@@ -305,14 +306,5 @@ theorem s14_slack_adjusted_signed_transport_telescope
     rw [hadd]; linarith
 
 
-#print axioms bigOmega_eq_one_iff_prime
-#print axioms f0208_quadratic_omega_projector
-#print axioms f0325_liouville_four_sector_balance
-#print axioms f0296_f0320_square_divisor_signature
-#print axioms f0324_square_gated_cell_card
-#print axioms f0324_gap_union_cover_iff
-#print axioms brocard_open_shell_prime_iff_coprime
-#print axioms grimm_large_owner_unique_slot
-#print axioms s14_slack_adjusted_signed_transport_telescope
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Support.ProjectorsGapCellsAndTransportArchiveImport

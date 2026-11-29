@@ -682,13 +682,5 @@ theorem unconditional_noSiegelZero_of_realTheta_cert {D : ℕ} [NeZero D] (hD2 :
 
 end
 
-#print axioms isRealCharLift_props
-#print axioms summable_nat_pow_exp_neg_sq
-#print axioms weighted_gaussian_tail_bound
-#print axioms realParityTheta_continuousOn_and_exp_bound
-#print axioms realParityTheta_bridge_and_oddThetaAntideriv_ftc
-#print axioms oddPrimeQuadCharC_primitive_and_lift
-#print axioms char4_char8_primitive_and_lifts
-#print axioms unconditional_noSiegelZero_of_realTheta_cert
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealThetaKernelAndAntiderivFTC

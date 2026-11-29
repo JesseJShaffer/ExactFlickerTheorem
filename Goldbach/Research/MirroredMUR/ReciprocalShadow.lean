@@ -40,7 +40,7 @@ theorem cofactor_head_iff_reciprocal_clear {ws z S A B q w r : ℕ} {D : Finset 
       (small.trans (reciprocal_sqrt_le_head cube late)) (dvd_mul_of_dvd_right divides q)
   · intro clear
     have two : 2 ≤ r := by have := primeQ.two_le; lia
-    have primeR := gate1_inactive_above_sqrt two top clear
+    have primeR := gate1_inactive_above_sqrt two top fun p hp hle _ => clear p hp hle
     have free (p : ℕ) (prime : p.Prime) (small : p ≤ z) : ¬p ∣ q*r := by
       intro hit
       rcases prime.dvd_mul.mp hit with h | h

@@ -822,16 +822,5 @@ theorem mirrored_ramanujan_and_local_survival {A E p r tMin : ℕ}
 
 end
 
-#print axioms mod12_E00_R5R7_zero_pure_squares
-#print axioms mod12_E06_R7R11_zero_pure_squares
-#print axioms mod12_E08_R7_zero_pure_squares
-#print axioms resonant_absorption_laws
-#print axioms exact_four_part_overlap_split
-#print axioms coprime_carrier_four_part_split
-#print axioms cubeRoughVz_parity_split_identities
-#print axioms bilateralWaveCountNat_eq_card_filter
-#print axioms mirrored_depthBand_gram_bilinear_identity
-#print axioms mirrored_gram_complete_period_orthogonality
-#print axioms mirrored_ramanujan_and_local_survival
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12BilateralWaveAndGram

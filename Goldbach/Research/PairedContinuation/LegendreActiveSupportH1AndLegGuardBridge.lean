@@ -206,8 +206,5 @@ theorem hyperbola_clipped_cofactor_cap_and_gateG6_transfer
   · exact (legendre_t1_t3_primorial_cauchy_schwarz_to_gateG6 ({1}) ({1}) ∅
       T Q_act (fun _ => 1) m_cap (by simp) (by simp) (by simp) hQ hT2 hPrime_iff hCard_le hLPF).2.2.2
 
-#print axioms active_support_kappa_decoupling_and_leg_guard_03_04
-#print axioms active_support_h1_prime_floors_immune_to_empty_slots
-#print axioms hyperbola_clipped_cofactor_cap_and_gateG6_transfer
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreActiveSupportH1AndLegGuardBridge

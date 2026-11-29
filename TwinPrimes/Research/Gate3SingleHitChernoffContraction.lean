@@ -981,8 +981,5 @@ theorem single_hit_pure_nat_chernoff_contraction_and_zero_desert_bound
 
 end
 
-#print axioms single_hit_prime_exact_distribution_master_identity
-#print axioms single_hit_all_order_falling_factorial_and_k_sub_poisson_inheritance
-#print axioms single_hit_pure_nat_chernoff_contraction_and_zero_desert_bound
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate3SingleHitChernoffContraction

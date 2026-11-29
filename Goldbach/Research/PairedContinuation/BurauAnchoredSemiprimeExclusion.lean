@@ -535,19 +535,5 @@ theorem binary_goldbach_of_burau_gap_or_energy_above_fact6_sq
   binary_goldbach_of_factorial_coset_stepping_above_fact6_sq
     (factorialCosetStepping_of_burauGapOrEnergy (by norm_num) hB)
 
-#print axioms burauScreened_lower_prime_and_upper_semiprime
-#print axioms burauScreened_sdiff_yields_goldbach
-#print axioms maxStep_sq_le_quadEnergy
-#print axioms anchored_maxGap_exclusion_general
-#print axioms burau_anchored_maxGap_exclusion
-#print axioms burau_quadratic_energy_exclusion
-#print axioms burauLocal3_crossing_energy_drop_and_coalescence
-#print axioms same_owner_semiprime_radius_stride
-#print axioms square_vs_mixed_semiprime_exact_vp1
-#print axioms different_valuation_gap_exact_depth
-#print axioms class420k_semiprime_activation_and_collision
-#print axioms factorialCosetStepping_of_burauGapOrEnergy
-#print axioms binary_goldbach_of_burau_gap_or_energy_above_fact7_sq
-#print axioms binary_goldbach_of_burau_gap_or_energy_above_fact6_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BurauAnchoredSemiprimeExclusion

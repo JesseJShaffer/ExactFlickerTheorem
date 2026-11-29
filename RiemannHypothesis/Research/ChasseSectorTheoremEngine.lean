@@ -714,10 +714,5 @@ theorem chasse_entire_limit_sector_all_shifts {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1
 
 end
 
-#print axioms convex_closedLeftSector_and_gaussLucas_invariant
-#print axioms chasse_quadratic_discriminant_iff
-#print axioms chasse_polynomial_sector_all_shifts
-#print axioms exists_sector_polynomial_limit
-#print axioms chasse_entire_limit_sector_all_shifts
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ChasseSectorTheoremEngine

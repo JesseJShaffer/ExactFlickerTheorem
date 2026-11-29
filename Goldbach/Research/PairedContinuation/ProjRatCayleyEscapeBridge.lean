@@ -362,26 +362,5 @@ theorem projRat_endpoint_strike_pole_lock (q : ℤ) (M : ℕ) (hM : 0 < M) (r : 
 
 end
 
-#print axioms ProjRat.ext
-#print axioms projNorm_pos
-#print axioms cayleyCone_pythagoras
-#print axioms cayleyCone_equiv_scale
-#print axioms cayleyCone_poles_and_pivots
-#print axioms cayleyCone_neg
-#print axioms cayleyCone_inv
-#print axioms plucker_ptolemy_identity
-#print axioms projRat_insertion_drop_identity
-#print axioms projRat_ofFrame_insertion_drop
-#print axioms projRat_ofFrame_secant_parabola
-#print axioms MobiusZ2.ext
-#print axioms reflM_involutive
-#print axioms reflM_comp_eq_transM
-#print axioms reflM_fix_inf
-#print axioms reflM_fix_midpoint
-#print axioms projRat_jEsc_semicircle_trichotomy
-#print axioms projRat_signedOMCTargetPair_semicircle_and_wheel_immunity
-#print axioms projRat_gaussInt_sq_eq_cayleyCone
-#print axioms projNorm_mod_ne_zero_of_mod4_eq_three
-#print axioms projRat_endpoint_strike_pole_lock
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ProjRatCayleyEscapeBridge

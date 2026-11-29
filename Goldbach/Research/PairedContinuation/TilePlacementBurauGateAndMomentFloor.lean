@@ -726,17 +726,5 @@ theorem binary_goldbach_of_unified_five_channel_tile_gate_above_fact6_sq
   binary_goldbach_of_factorial_coset_stepping_above_fact6_sq
     (factorialCosetStepping_of_unifiedFiveChannelTileGate (by norm_num) hG)
 
-#print axioms listPairSum_sort_anti_of_subset
-#print axioms tile_chord_energy_witness_floor
-#print axioms chordKernel_identities
-#print axioms all_four_chordKernels_subadditive
-#print axioms tile_maxGap_exclusion
-#print axioms tile_five_channel_goldbach_exclusion
-#print axioms tile_chord_multi_witness_floor
-#print axioms goldbach_pair_harmonic_reciprocal_signature
-#print axioms witnessCountPincer_width
-#print axioms factorialCosetStepping_of_unifiedFiveChannelTileGate
-#print axioms binary_goldbach_of_unified_five_channel_tile_gate_above_fact7_sq
-#print axioms binary_goldbach_of_unified_five_channel_tile_gate_above_fact6_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TilePlacementBurauGateAndMomentFloor

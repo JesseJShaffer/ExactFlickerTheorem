@@ -306,7 +306,5 @@ theorem turan_and_deg2_jensen_hyperbolic_of_radial_logSlope_monotone
 
 end
 
-#print axioms xiPolyaJensenGamma_pos_and_raw_moments_logConvex
-#print axioms turan_and_deg2_jensen_hyperbolic_of_radial_logSlope_monotone
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PolyaChebyshevMomentEngine

@@ -890,7 +890,5 @@ theorem csordas_norfolk_varga_xi_turan_and_deg2_jensen_hyperbolic (n : ℕ) :
 
 end
 
-#print axioms polyaKernelPhi_radial_logSlope_monotone
-#print axioms csordas_norfolk_varga_xi_turan_and_deg2_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CsordasNorfolkVargaTuranTheorem

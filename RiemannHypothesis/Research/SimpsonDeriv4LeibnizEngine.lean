@@ -247,8 +247,5 @@ theorem pow_mul_exp_neg_half_fact (d : ℕ) {x : ℝ} (hx : 0 ≤ x) :
 
 end
 
-#print axioms pow_mul_exp_neg_le_max
-#print axioms uPow_simpson_error_of_deriv4
-#print axioms integral_Ioi_split_at
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SimpsonDeriv4LeibnizEngine

@@ -607,15 +607,5 @@ end NewBounds
 
 end
 
-#print axioms New20.verified
-#print axioms New21.verified
-#print axioms New22.verified
-#print axioms New23.verified
-#print axioms New24.verified
-#print axioms NewBounds.grid6
-#print axioms NewBounds.grid8
-#print axioms NewBounds.grid9
-#print axioms NewBounds.grid10
-#print axioms NewBounds.grid13
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiDegree13NewGridPanelsE

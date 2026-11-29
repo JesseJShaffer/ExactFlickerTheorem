@@ -880,8 +880,4 @@ theorem g3_guard_02_and_03_formal_witnesses : let _ := fact_prime7; let _ := fac
   · rw [iteratedDeriv_succ, ((hasDerivAt_log_charPolyaKernel_chain (by norm_num) hc28.1 hc28.2.1 hc28.2.2.1 hl28 (Or.inl ⟨rfl, hpar28⟩) (by rw [show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl, chi28Z_of_nat le_rfl (by norm_num)]; rfl) h1R28).1 0 (by norm_num)).2.2.2.2.2.2.deriv]; exact ptL4Pos_of_chk (by norm_num) hl28 (Or.inr ⟨rfl, rfl⟩) d28P_z0_vals 2 2 3 67 2520 (by rfl) (nat_lt_of_intLeB rfl) (prefixMatch_hvals (fun n h1 hn => chi28Z_of_nat h1 (by simpa using hn)) (nat_le_of_intLeB rfl) rfl) (by simpa only [Nat.cast_zero, zero_div, Int.cast_natCast, Nat.cast_ofNat, Int.cast_ofNat] using t28_0.1) (by simpa only [Nat.cast_zero, zero_div, Int.cast_natCast, Nat.cast_ofNat, Int.cast_ofNat] using t28_0.2.1) (by simpa only [Nat.cast_zero, zero_div, Int.cast_natCast, Nat.cast_ofNat, Int.cast_ofNat] using t28_0.2.2.1) (by simpa only [Nat.cast_zero, zero_div, Int.cast_natCast, Nat.cast_ofNat, Int.cast_ofNat] using t28_0.2.2.2.1) (by simpa only [Nat.cast_zero, zero_div, Int.cast_natCast, Nat.cast_ofNat, Int.cast_ofNat] using t28_0.2.2.2.2)
 
 end
-#print axioms d29_undamped_all_n_turan_and_deg2_hyperbolic
-#print axioms g3_guard_four_damped_all_n_turan_families
-#print axioms biquadratic_sqrt_neg7_i_walkup_damped_turan
-#print axioms g3_guard_02_and_03_formal_witnesses
 end ExactFlickerTheorem.RiemannHypothesis.Research.G3GuardDiscriminantsAllNTuran

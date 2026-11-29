@@ -356,7 +356,5 @@ end
 
 end
 
-#print axioms stechkin_invSqrt5_functionalSymmetry_and_hemisphere_collar
-#print axioms allDim_grenander_szego_toeplitz_rayleigh_and_coscaled_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.StechkinHemisphereCollarAndGrenanderSzegoEngine

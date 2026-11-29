@@ -270,7 +270,7 @@ theorem legendre_waveShear_collision_and_sqrt_peel {N A q t₁ t₂ : ℕ}
         nlinarith
     · intro h1
       rw [h1, one_mul] at hprod
-      refine gate1_inactive_above_sqrt (B := n) hn2 le_rfl fun p hp hp_le hp_dvd => ?_
+      refine gate1_inactive_above_sqrt (B := n) hn2 le_rfl fun p hp hp_le _hp_lt hp_dvd => ?_
       have hcl := hclear.2.2 p hp (by rw [Topologies.Domains.NaturalNumbers.isqrtExec_eq_sqrt]; exact hp_le)
       rw [hclear.2.1, hprod] at hcl
       exact hcl hp_dvd
@@ -778,15 +778,5 @@ theorem legendre_grh8_evenDepth_extinction_and_oddPower_cap {q : ℕ}
 
 end
 
-#print axioms legendre_iff_firstIncidenceFloor_twoN
-#print axioms legendre_squarorial_N_channel_dual_lock
-#print axioms coprime_card_Ico_mul_periods
-#print axioms legendre_N_channel_exact_two_totient_survivors
-#print axioms legendre_sqStep_shell_translation_and_qr_phase_lock
-#print axioms legendre_waveShear_collision_and_sqrt_peel
-#print axioms legendreShellOdd_card
-#print axioms legendre_unsigned_catalan_conservation_and_even_cancellation
-#print axioms legendre_three_band_catalan_mertens_and_parseval
-#print axioms legendre_grh8_evenDepth_extinction_and_oddPower_cap
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LegendreCosetShearAndPsiBridge

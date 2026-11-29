@@ -653,19 +653,5 @@ theorem riemannZeta_stechkin_k4_zero_free_ge_one_1700 {s : ℂ} (ht : 1 ≤ |s.i
 
 end
 
-#print axioms k4Coeff
-#print axioms k4_sos_cosine_identity
-#print axioms k4_re_unit_nonneg
-#print axioms trigPoly_zeta_logDeriv_nonneg
-#print axioms trigPoly_dirichlet_logDeriv_nonneg
-#print axioms stechkin_invSqrt5_k4_pairing
-#print axioms inv_delta_add_one_sub_ge
-#print axioms mem_closedBall_strip
-#print axioms zeta_re_neg_logDeriv_R45
-#print axioms zeta1_re_neg_logDeriv_box_R910'
-#print axioms dirichletL_re_neg_logDeriv_R45
-#print axioms log_gt_29_div_25'
-#print axioms zeta1_box_M_bound_R910'
-#print axioms riemannZeta_stechkin_k4_zero_free_ge_one_1700
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.StechkinHigherCosineStripPrelims

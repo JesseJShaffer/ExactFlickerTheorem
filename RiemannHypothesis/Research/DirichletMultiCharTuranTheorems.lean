@@ -848,12 +848,5 @@ theorem rh_guard13_chiNeg8_not_logConcave_at_zero :
 
 end
 
-#print axioms char12EvenC_primitive_and_lift
-#print axioms certified_noSiegelZero_d12
-#print axioms dirichlet_chi12_all_n_turan_and_deg2_jensen_hyperbolic
-#print axioms dirichlet_chiNeg3_all_n_turan_and_deg2_jensen_hyperbolic
-#print axioms dirichlet_chiPos5_all_n_turan_and_deg2_jensen_hyperbolic
-#print axioms dirichlet_chiPos8_all_n_turan_and_deg2_jensen_hyperbolic
-#print axioms rh_guard13_chiNeg8_not_logConcave_at_zero
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletMultiCharTuranTheorems

@@ -646,7 +646,5 @@ theorem xi_inner_series_split {u : ℝ} (hu : 0 ≤ u) :
 
 end
 
-#print axioms xi_simpson_error_and_tail_bounds
-#print axioms xi_inner_series_split
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiDeriv4AndTailBounds

@@ -659,21 +659,5 @@ theorem jesseRatchet_bijective_and_zero_persistence :
     have hq2 : q ∣ 2 := hsub ▸ Nat.dvd_sub hd1 hd2
     have : q ≤ 2 := Nat.le_of_dvd (by norm_num) hq2; lia
 
-#print axioms box_first_moment_sum_exchange
-#print axioms box_second_moment_sum_exchange
-#print axioms nonnegative_convolution_coeff_le_packing_bound
-#print axioms gramDiag_add
-#print axioms gramDiag_multi_conductor_expansion
-#print axioms card_mul_gramDiag_eq_sum_centered_sq
-#print axioms gramDiag_nonneg
-#print axioms gramBilin_sq_le_mul_gramDiag
-#print axioms gram_int_floor_forall_of_sq_margin
-#print axioms nat_sqrt_floor_implies_exact_gram_sq_margin
-#print axioms extremis_phase_partition_gram_floor_certifies_goldbach
-#print axioms lt_succ_natFourthRoot_pow4
-#print axioms m4_int_floor_forall_of_fourth_margin
-#print axioms nat_fourthRoot_floor_implies_exact_m4_margin
-#print axioms signed_phase_partition_ls2_or_m4_floor
-#print axioms jesseRatchet_bijective_and_zero_persistence
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedClippedGramPhaseReset

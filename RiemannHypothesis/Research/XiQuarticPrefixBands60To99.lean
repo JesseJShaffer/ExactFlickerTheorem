@@ -642,6 +642,5 @@ theorem xi_prefix_60_to_99_deg4_jensen_hyperbolic (n : ℕ) (hlo : 60 ≤ n) (hh
 
 end
 
-#print axioms xi_prefix_60_to_99_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiQuarticPrefixBands60To99

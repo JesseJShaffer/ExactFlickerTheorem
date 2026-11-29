@@ -40,15 +40,15 @@ theorem shell_amplitude_at {ws z S A B n : ℕ} (shell : SingleSquareShell S A B
     shellPrimeAmplitude z S n = if n.Prime then 1 else 0 := by
   classical
   have rough : {n} ⊆ bp1RoughSurvivors ws z A B := Finset.singleton_subset_iff.mpr live
-  have partition := subset_single_square_shell_exact_partition shell cube rough
+  have partition := subset_single_square_shell_exact_partition shell rough
   rw [subset_bp2_card_eq_sum_owner_fibers shell cube rough] at partition
   have decode (q : ℕ) (hq : q ∈ bp2Primes z S) :
       (wOrthZ q n + 1) / (q : ℤ) = ((bp2OwnerFiberOnSubset {n} q).card : ℤ) := by
     have prime := (Finset.mem_filter.mp hq).2
     have nz : (q : ℤ) ≠ 0 := by exact_mod_cast prime.ne_zero
     by_cases hit : q ∣ n
-    · simp [wOrthZ, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit, Int.ediv_self nz]
-    · simp [wOrthZ, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit]
+    · simp [wOrthZ_eq_ite_dvd, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit, Int.ediv_self nz]
+    · simp [wOrthZ_eq_ite_dvd, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit]
   rw [shellPrimeAmplitude, Finset.sum_congr rfl decode, ← Nat.cast_sum]
   have singleton : (primesOnSubset {n}).card = if n.Prime then 1 else 0 := by
     by_cases prime : n.Prime <;> simp [primesOnSubset, Finset.filter_singleton, prime]

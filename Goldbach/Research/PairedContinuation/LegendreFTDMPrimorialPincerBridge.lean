@@ -304,10 +304,5 @@ theorem legendre_t1_t3_primorial_cauchy_schwarz_to_gateG6
     fun hSh hCube hSub hMargin => prime_in_subset_of_owner_budget_lt hSh hCube hSub hMargin,
     fun hS₀ hM => legendre_conjecture_of_threeBandMargin hS₀ hM⟩
 
-#print axioms legendre_shell_euclidean_active_support_bracket
-#print axioms legendre_shell_fine14_primorial_and_lpf_gpf_partition
-#print axioms pincerOfRatioBounds_mem_and_width
-#print axioms legendre_t1_clipped_block_ftdm_and_pincer
-#print axioms legendre_t1_t3_primorial_cauchy_schwarz_to_gateG6
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreFTDMPrimorialPincerBridge

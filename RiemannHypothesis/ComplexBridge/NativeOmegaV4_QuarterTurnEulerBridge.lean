@@ -168,10 +168,5 @@ theorem native_omega_v4_grh_bilateral_bridge
 
 end
 
-#print axioms gaussIntToComplex_omegaQuarterTurnRotor
-#print axioms complex_quarter_turn_completely_multiplicative
-#print axioms quarter_turn_euler_factor_identity
-#print axioms bisected_anchor_dft_orthogonality
-#print axioms native_omega_v4_grh_bilateral_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge

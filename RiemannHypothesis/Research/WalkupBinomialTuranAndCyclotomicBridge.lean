@@ -855,13 +855,5 @@ theorem cyclotomic12_all_n_turan_and_deg2_jensen_and_disk_bridge :
 
 end
 
-#print axioms walkup_binomConv_all_n_turan_and_deg2_hyperbolic
-#print axioms walkup4_all_n_turan_and_deg2_hyperbolic
-#print axioms biquadratic_polya_bridge_and_jensen_rh_grh
-#print axioms six_quadratic_dedekind_all_n_turan_and_deg2_hyperbolic
-#print axioms dirichletChar8_exhaustive
-#print axioms dirichletChar12_exhaustive
-#print axioms cyclotomic8_all_n_turan_and_deg2_jensen_and_disk_bridge
-#print axioms cyclotomic12_all_n_turan_and_deg2_jensen_and_disk_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.WalkupBinomialTuranAndCyclotomicBridge

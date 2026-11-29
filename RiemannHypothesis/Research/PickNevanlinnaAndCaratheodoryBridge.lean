@@ -561,8 +561,5 @@ theorem pick_pole_and_diagonal_refute_psd :
 
 end
 
-#print axioms caratheodoryPick_iff_nonneg_realPart
-#print axioms schurPick_iff_mapsTo_unitBall
-#print axioms pick_pole_and_diagonal_refute_psd
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PickNevanlinnaAndCaratheodoryBridge

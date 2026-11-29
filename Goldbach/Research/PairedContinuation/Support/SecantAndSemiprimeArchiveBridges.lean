@@ -559,17 +559,5 @@ theorem pisano_mod420_period_240 (n : ℕ) :
   simp only [fibMatApplyMod, one_mul, zero_mul, add_zero, zero_add, Nat.mod_mod] at h1
   exact (congrArg Prod.fst h1).symm
 
-#print axioms secant_parabola_roots_and_discriminant
-#print axioms secant_chord_hypotenuse_and_advance_identities
-#print axioms intra_ray_cofactor_secant_chord
-#print axioms dilated_fixed_source_open_gap
-#print axioms semiprime_sum_map_well_defined
-#print axioms gpf_semiprime_shell_card
-#print axioms rough_semiprime_obstruction_witnesses_smaller_even
-#print axioms cube_pincer_even_mod420_exclusion
-#print axioms deterministic_first_pair_extractor
-#print axioms cassini_radius_lock
-#print axioms fibonacci_centered_coordinates_cover
-#print axioms pisano_mod420_period_240
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Support.SecantAndSemiprimeArchiveBridges

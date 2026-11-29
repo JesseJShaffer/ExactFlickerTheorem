@@ -554,10 +554,5 @@ theorem chi12_all_deg_le_12_jensen_hyperbolic_row0 :
 
 end
 
-#print axioms chi12_deg9_jensen_hyperbolic_row0
-#print axioms chi12_deg10_jensen_hyperbolic_row0
-#print axioms chi12_deg11_jensen_hyperbolic_row0
-#print axioms chi12_deg12_jensen_hyperbolic_row0
-#print axioms chi12_all_deg_le_12_jensen_hyperbolic_row0
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12Row0Deg9To12JensenTheorem

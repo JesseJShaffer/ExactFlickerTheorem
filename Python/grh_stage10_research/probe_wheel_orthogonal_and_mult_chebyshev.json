@@ -1,0 +1,78 @@
+{
+  "all_checks_ok": true,
+  "wheel_orthogonal": {
+    "nu_prime_pow_checks": 667,
+    "crt_checks": 541,
+    "split_checks": 768,
+    "mul_checks": 84
+  },
+  "mult_chebyshev": {
+    "species_checks": 201,
+    "rough_checks": 1809,
+    "invariance_checks": 201,
+    "pincer_checks": 20,
+    "mul_transport_checks": 3,
+    "checkpoints": {
+      "10": {
+        "Q_m": 12,
+        "species": [
+          6,
+          2,
+          1,
+          1,
+          1
+        ],
+        "depth10_bracket": [
+          7,
+          8
+        ],
+        "psi_float": 7.832014
+      },
+      "30": {
+        "Q_m": 360,
+        "species": [
+          30,
+          6,
+          2,
+          1,
+          1
+        ],
+        "depth10_bracket": [
+          28,
+          29
+        ],
+        "psi_float": 28.476499
+      },
+      "100": {
+        "Q_m": 30240,
+        "species": [
+          210,
+          6,
+          12,
+          2,
+          1
+        ],
+        "depth10_bracket": [
+          94,
+          95
+        ],
+        "psi_float": 94.045311
+      },
+      "120": {
+        "Q_m": 30240,
+        "species": [
+          210,
+          6,
+          12,
+          2,
+          1
+        ],
+        "depth10_bracket": [
+          117,
+          118
+        ],
+        "psi_float": 117.386725
+      }
+    }
+  }
+}

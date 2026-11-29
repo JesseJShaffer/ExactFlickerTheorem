@@ -390,9 +390,5 @@ theorem pvenWheelSquareBackbone_nonzero_and_zero_isolation :
 
 end
 
-#print axioms jointGrid_chiNegD_waveTransport_and_anchoredBisection
-#print axioms waveZero_pven_walk_and_dipole_exact_decomposition
-#print axioms pureSplit_quadraticTrack_and_mod8_dyadic_law
-#print axioms pvenWheelSquareBackbone_nonzero_and_zero_isolation
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.WaveZeroPvenDipoleAndWheelBackboneEngine

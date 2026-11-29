@@ -81,8 +81,5 @@ theorem spectralAbsorberA_critical_line_isomorphism (z : Complex) :
 
 end
 
-#print axioms gaussIntToComplex_mkNegPseudoPrimeRSC
-#print axioms spectral_absorber_neg_real_iff_pure_imag_root
-#print axioms spectralAbsorberA_critical_line_isomorphism
 
 end ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge

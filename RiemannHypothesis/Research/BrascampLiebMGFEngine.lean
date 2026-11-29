@@ -426,8 +426,5 @@ theorem Ioi_brascampLieb_mgf_bound
 
 end
 
-#print axioms compact_interval_brascampLieb_id
-#print axioms Ioi_brascampLieb_id_const
-#print axioms Ioi_brascampLieb_mgf_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BrascampLiebMGFEngine

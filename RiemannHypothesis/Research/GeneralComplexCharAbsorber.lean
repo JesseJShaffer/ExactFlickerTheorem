@@ -880,9 +880,5 @@ theorem generalizedRiemannHypothesisTarget_iff_all_primitive_unitDisk_nonzero :
 
 end
 
-#print axioms complexParityThetaKernel_feq_and_rootNumber_norm
-#print axioms generalCharAbsorber_eq_completedLFunction
-#print axioms generalCharAbsorber_differentiable_and_unitDisk_analytic
-#print axioms generalizedRiemannHypothesisTarget_iff_all_primitive_unitDisk_nonzero
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.GeneralComplexCharAbsorber

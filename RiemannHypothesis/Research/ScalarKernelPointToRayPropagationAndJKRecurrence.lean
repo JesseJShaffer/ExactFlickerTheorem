@@ -647,8 +647,5 @@ theorem primeEx_firstNonInert_ramified_inclusion_and_mirrored_abel_identity :
       integral_sub hint (hIoi1_int.const_mul α), integral_const_mul, hIoi1_eval]
     ring
 
-#print axioms scalarKernelF_pointToRay_step_and_allEvenOrder_siegel_weld
-#print axioms collarKernelJ_closedForm_recurrence_and_mass_decay
-#print axioms primeEx_firstNonInert_ramified_inclusion_and_mirrored_abel_identity
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ScalarKernelPointToRayPropagationAndJKRecurrence

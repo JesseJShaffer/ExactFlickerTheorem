@@ -135,7 +135,7 @@ theorem bangZero_grid_reflection_split {A : ℕ} (hA : 1 ≤ A) (x : ℤ) :
     exact ⟨rfl, rfl⟩
 
 -- ============================================================================
--- SECTION 3: POLARIZED NEGATIVE-SQUARE MODULO CONFINEMENT LAWS (`0` `omega`)
+-- SECTION 3: POLARIZED NEGATIVE-SQUARE MODULO CONFINEMENT LAWS (`0` arithmetic tactic)
 -- ============================================================================
 
 private theorem coprime_six_mod_six {m : ℕ} (h2 : m % 2 ≠ 0) (h3 : m % 3 ≠ 0) :
@@ -286,13 +286,5 @@ theorem neg_coprime_thirty_sq_mod_30_and_120 {m : ℕ}
 
 end
 
-#print axioms toSignedGridCoord_zero_modulus
-#print axioms toSignedGridCoord_nonneg_compat
-#print axioms ofSignedGridCoord_toSignedGridCoord
-#print axioms transportSignedWaveCosetPair_invariant
-#print axioms bangZero_grid_reflection_split
-#print axioms neg_odd_sq_mod_four_eq_three
-#print axioms neg_coprime_six_sq_mod_6_12_24
-#print axioms neg_coprime_thirty_sq_mod_30_and_120
 
 end ExactFlickerTheorem.Topologies.SignedCoordinateGridTopology

@@ -579,7 +579,5 @@ theorem certified_unconditional_noSiegelZero_ten_fundamental_discriminants :
 
 end
 
-#print axioms certified_tierA_seven_fundamental_discriminants
-#print axioms certified_unconditional_noSiegelZero_ten_fundamental_discriminants
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedNoSiegelZeroDiscriminants

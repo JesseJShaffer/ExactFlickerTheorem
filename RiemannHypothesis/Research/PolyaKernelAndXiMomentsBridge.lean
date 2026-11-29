@@ -880,8 +880,5 @@ theorem completedXiAbsorber_eq_polyaIntegral_and_gamma_series (z : ℂ) :
 
 end
 
-#print axioms polyaKernelPhi_pos_even_and_zero_derivs
-#print axioms polyaKernelPhi_integrable_and_tendsto
-#print axioms completedXiAbsorber_eq_polyaIntegral_and_gamma_series
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PolyaKernelAndXiMomentsBridge

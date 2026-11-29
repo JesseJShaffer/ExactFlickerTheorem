@@ -878,7 +878,5 @@ theorem logConcave_expCurvature_kernel_gorz {Φ : ℝ → ℝ} {c_lo C_1 C_hi : 
 
 end
 
-#print axioms logConcave_expCurvature_kernel_gorz_data
-#print axioms logConcave_expCurvature_kernel_gorz
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LogConcaveKernelConcentrationEngine

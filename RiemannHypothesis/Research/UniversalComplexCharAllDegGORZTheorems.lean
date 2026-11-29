@@ -787,10 +787,5 @@ theorem chi5Order4_all_deg_gorz_and_polya_grh :
 
 end
 
-#print axioms jensenPoly_hyperbolic_of_geom_scale
-#print axioms half_scale_even_moment_eq
-#print axioms universal_all_complex_primitive_dirichlet_all_deg_gorz
-#print axioms chi5Order4_isPrimitive_and_nonreal
-#print axioms chi5Order4_all_deg_gorz_and_polya_grh
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UniversalComplexCharAllDegGORZTheorems

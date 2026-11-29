@@ -411,7 +411,5 @@ theorem waveZero_mod8_dipole_signInversion_and_zeroCancellation_equivalence :
 
 end
 
-#print axioms batch20_orderFourRectCert_sound_and_integerBridge
-#print axioms waveZero_mod8_dipole_signInversion_and_zeroCancellation_equivalence
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.OrderFourRectCertAndMod8DipoleEngine

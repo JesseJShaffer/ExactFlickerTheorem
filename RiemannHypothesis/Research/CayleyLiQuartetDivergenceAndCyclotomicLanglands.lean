@@ -812,15 +812,5 @@ theorem cyclotomic_langlands_product_li_weil_and_pair_cancellation (m : ℕ) [Ne
 
 end
 
-#print axioms mobiusUnitDiskU_reciprocity_and_hemisphere_split
-#print axioms zeta_and_char_offline_zero_forces_exterior_cayley_partner
-#print axioms quartetLiTerm_polar_and_guard20a_oscillation
-#print axioms pigeonhole_cos_ge_half_witness
-#print axioms quartetLiTerm_pigeonhole_divergence_and_limsup
-#print axioms quartetCayleyFactor_li_coeff_and_countercase_perturbation
-#print axioms universal_finite_langlands_product_li_additivity
-#print axioms universal_finite_weil_sum_additivity
-#print axioms cyclotomic_primitive_vs_imprimitive_primePow_weight
-#print axioms cyclotomic_langlands_product_li_weil_and_pair_cancellation
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CayleyLiQuartetDivergenceAndCyclotomicLanglands

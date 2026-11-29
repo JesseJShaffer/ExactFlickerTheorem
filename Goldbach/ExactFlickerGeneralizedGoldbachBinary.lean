@@ -29,13 +29,27 @@ def buildGoldbachModulatedCarrier (A W M : ℕ) (hW : 0 < W) : GoldbachModulated
     pairSampleAt := fun r => (B.loSample r, B.hiSample r) }
 
 noncomputable def GoldbachModulatedCarrier.flickerPoly {A W M : ℕ}
-    (_C : GoldbachModulatedCarrier A W M) : Polynomial (MvPolynomial (Fin 5) ℤ) :=
-  FlickerWaveform.ExactSpeciesBridge.mirroredGoldbachFlickerPoly A M
+    (C : GoldbachModulatedCarrier A W M) : Polynomial (MvPolynomial (Fin 5) ℤ) :=
+  ∑ p ∈ (Finset.Icc 3 M).filter Nat.Prime,
+    let I := (C.pairSampleAt (M - p)).2.rsc5
+    Polynomial.monomial p
+      ((MvPolynomial.X 0) ^ I.k * (MvPolynomial.X 1) ^ I.j0 *
+       (MvPolynomial.X 2) ^ I.ell * (MvPolynomial.X 3) ^ I.s * (MvPolynomial.X 4) ^ I.B)
 
-attribute [local instance 10] Classical.propDecidable
+local instance instDecidablePredInStageCoset (s : ℕ) :
+    DecidablePred (FlickerWaveform.NumberLine_ObstructionDensity_Bisection.inStageCoset s) :=
+  fun n => decidable_of_iff
+    ((n ≤ FlickerWaveform.NumberLine_ObstructionDensity_Bisection.stageMaxPrime s ∧ Nat.Prime n) ∨
+     (FlickerWaveform.NumberLine_ObstructionDensity_Bisection.stageMaxPrime s < n ∧
+      Nat.Coprime n (FlickerWaveform.NumberLine_ObstructionDensity_Bisection.stagePrimorial s)))
+    Iff.rfl
+
+local instance instDecidablePredUnifiedPrimeCarrier :
+    DecidablePred (· ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier) :=
+  fun p => decidable_of_iff (Nat.Prime p) Iff.rfl
 
 /-- **Asymptotic Fubini–Flicker Margin Family (`M > M_prefix`, `v1.7.0` Repair 3c Subset-Generalized):**
-    Explicit zero-axiom producer interface packaging a cell-selected `S_sel ⊆ subHalfLowerPrimeRadii M`
+    Explicit zero-postulate producer interface packaging a cell-selected `S_sel ⊆ subHalfLowerPrimeRadii M`
     and its Fubini cell-transpose `ParityBypassCertificate` above the constructive prefix cutoff `M_prefix`. -/
 def FubiniFlickerMarginAbove (M_prefix : ℕ) : Prop :=
   ∀ M : ℕ, M_prefix < M →
@@ -72,11 +86,14 @@ def FiveTermMURMarginAbove (M_prefix : ℕ) : Prop :=
       L.I_div < L.A_ge7 + L.P_self + L.R_intra + L.R_bilateral
 
 /-- **4th Direct FTDM / `M_E` Selector Deconstruction Margin Family (`v1.5.5` Carrier Continuity Lock):** -/
-def FTDMFlickerSelectorMarginAbove (_A M_prefix : ℕ) : Prop :=
+def FTDMFlickerSelectorMarginAbove (A M_prefix : ℕ) : Prop :=
   ∀ M : ℕ, M_prefix < M →
     LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.ResidualMidpoint M →
     let S_comp := Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A
-    (∑ sp ∈ S_comp, (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M).card) <
+    let C := buildGoldbachModulatedCarrier A 1 M Nat.one_pos
+    (∑ sp ∈ S_comp,
+      (((Finset.Icc 3 M).filter Nat.Prime).filter
+        (fun p => (C.pairSampleAt (M - p)).2.species14 = sp)).card) <
       ((Finset.Icc 3 M).filter Nat.Prime).card
 
 /-- **5th Direct `#098 → #113` Midpoint Wave-Activation Producer Family (`v1.7.0` Repair 5a):** -/
@@ -127,6 +144,44 @@ theorem goldbachPrimePair_of_ftdm_modulated_carrier {A W M r : ℕ}
   have hp_lo : Nat.Prime (M - r) := hs_lo.mp h_pa.1
   have hp_hi : Nat.Prime (M + r) := hs_hi.mp h_pa.2
   exact limits.PrimeToPrimeComplementRelationships.goldbachPrimePair_of_mur_radius hr_lt hp_lo hp_hi
+
+theorem buildGoldbachModulatedCarrier_flickerPoly_eq {A W M : ℕ} (hA : 1 ≤ A) (hW : 1 ≤ W) :
+    (buildGoldbachModulatedCarrier A W M hW).flickerPoly =
+      FlickerWaveform.ExactSpeciesBridge.mirroredGoldbachFlickerPoly A M := by
+  unfold GoldbachModulatedCarrier.flickerPoly
+    FlickerWaveform.ExactSpeciesBridge.mirroredGoldbachFlickerPoly
+  refine Finset.sum_congr rfl fun p hp => ?_
+  obtain ⟨hp_icc, _⟩ := Finset.mem_filter.mp hp
+  obtain ⟨hp3, hpM⟩ := Finset.mem_Icc.mp hp_icc
+  have hMir_eq : M + (M - p) = 2 * M - p :=
+    (Nat.sub_eq_of_eq_add (by linarith [Nat.sub_add_cancel hpM])).symm
+  have h2_le : 2 ≤ 2 * M - p := by linarith [Nat.sub_add_cancel (by linarith : p ≤ 2 * M)]
+  have hrsc := (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample_reconstruct_and_rsc_sound
+    (A := A) hA h2_le).2.2.2.2.2.2.1
+  dsimp only [buildGoldbachModulatedCarrier,
+    Operations.OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier,
+    FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.buildFTDMLocalWindowSet,
+    FlickerWaveform.ExactSpeciesBridge.wavesetFlicker5MarkerPoly]
+  rw [hMir_eq, hrsc, Nat.div_add_mod (2 * M - p) A]
+
+private theorem reflectedBucket_eq_modulated_carrier_bucket {A W M : ℕ}
+    (hA : 1 ≤ A) (hW : 0 < W)
+    (sp : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14) :
+    let C := buildGoldbachModulatedCarrier A W M hW
+    ((Finset.Icc 3 M).filter Nat.Prime).filter (fun p => (C.pairSampleAt (M - p)).2.species14 = sp) =
+      FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M := by
+  dsimp only
+  unfold FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket
+  refine Finset.filter_congr fun p hp => ?_
+  obtain ⟨hp3, hpM⟩ := Finset.mem_Icc.mp (Finset.mem_filter.mp hp).1
+  have hMir_eq : M + (M - p) = 2 * M - p :=
+    (Nat.sub_eq_of_eq_add (by linarith [Nat.sub_add_cancel hpM])).symm
+  have h2_le : 2 ≤ 2 * M - p := by linarith [Nat.sub_add_cancel (by linarith : p ≤ 2 * M)]
+  have hsp := (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample_reconstruct_and_rsc_sound
+    (A := A) hA h2_le).2.2.2.2.2.2.2.2.2.1.2.1
+  change (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.decodeFTDMSample A (M + (M - p))).species14 = sp ↔
+    ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf (2 * M - p) = sp
+  rw [hMir_eq, hsp]
 
 theorem binary_goldbach_from_prefix_and_fubini_flicker
     {M_prefix : ℕ}
@@ -253,9 +308,13 @@ theorem binary_goldbach_from_lowerPrefix_and_fiveTerm_mur_recovery
         · obtain ⟨⟨L, hA, hG, _, _, h5⟩, _⟩ :=
             Operations.MUR.MURsummation.fiveTerm_and_twoTier_mur_ledger_conservation
               (by linarith) (Operations.MUR.MURsummation.mkFiveTermMURLedger M)
-          have hlt := h_mur5 M hgt hres L hA hG h5
+          have hG' : L.G_ge7 = ((Operations.MUR.MURsummation.murAdmissibleRadiiGe7 M).filter (fun r =>
+              (M - r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+              (M + r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier)).card := by
+            rw [hG]; congr 1; ext r; simp only [Finset.mem_filter]
+          have hlt := h_mur5 M hgt hres L hA hG' h5
           have hpos : 0 < L.G_ge7 := by linarith
-          rw [hG] at hpos
+          rw [hG'] at hpos
           obtain ⟨r, hr_mem⟩ := Finset.card_pos.mp hpos
           obtain ⟨hr_adm, hp_lo, hp_hi⟩ := Finset.mem_filter.mp hr_mem
           have hr_lt6 : r < M - 6 := Finset.mem_range.mp (Finset.mem_filter.mp hr_adm).1
@@ -295,6 +354,15 @@ theorem binary_goldbach_from_ftdm_flicker_selector_deconstruction
   rw [← nonUnit13_erase_PA_eq_comp_list] at hquota
   have hlt := h_sel M hgt hres
   dsimp only at hlt
+  have hsum_eq :
+      (∑ sp ∈ Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A,
+        (((Finset.Icc 3 M).filter Nat.Prime).filter
+          (fun p => ((buildGoldbachModulatedCarrier A 1 M Nat.one_pos).pairSampleAt (M - p)).2.species14 = sp)).card) =
+      ∑ sp ∈ Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A,
+        (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M).card :=
+    Finset.sum_congr rfl fun sp _ => by
+      rw [reflectedBucket_eq_modulated_carrier_bucket hA Nat.one_pos sp]
+  rw [hsum_eq] at hlt
   obtain ⟨p, hp_mem⟩ := Finset.card_pos.mp (show 0 < (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket .P_A M).card by linarith)
   unfold FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket at hp_mem
   obtain ⟨hp_filt, hsp_mir⟩ := Finset.mem_filter.mp hp_mem
@@ -324,7 +392,7 @@ theorem binary_goldbach_from_ftdm_flicker_selector_deconstruction
 
 /-- **`v1.7.0` Repair 5a: Wave-Activation Witness Directly Certifies Positive `M_E` `.P_A` Coefficient, Strict Composite Quota Margin & `GoldbachPrimePair`:** -/
 theorem ftdm_selector_margin_of_midpointWaveActivation
-    {A W M : ℕ} (_hA : 1 ≤ A) (hW : 0 < W) (hM : 3 ≤ M)
+    {A W M : ℕ} (hA : 1 ≤ A) (hW : 0 < W) (hM : 3 ≤ M)
     (act : limits.EvenToMidpointRelationships.MidpointWaveActivationWitness M) :
     let S_comp := Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A
     let C := buildGoldbachModulatedCarrier A W M hW
@@ -350,8 +418,7 @@ theorem ftdm_selector_margin_of_midpointWaveActivation
   refine ⟨?_, by linarith, ⟨{
     p₁ := p, p₂ := act.q_next, hp₁ := hp_pr, hp₂ := hq_pr,
     h_le := le_trans hpM hMq, h_sum := hsum }⟩⟩
-  unfold GoldbachModulatedCarrier.flickerPoly
-  rw [hpoly]
+  rw [buildGoldbachModulatedCarrier_flickerPoly_eq hA hW, hpoly]
   exact_mod_cast hcard_pos
 
 /-- **`v1.7.0` Repair 5a: Binary Goldbach Capstone from Prefix + `MidpointWaveActivationAbove` via FTDM Selector Bridge:** -/
@@ -365,8 +432,19 @@ theorem binary_goldbach_from_wave_activation_and_ftdm_selector
   have hsel : FTDMFlickerSelectorMarginAbove A M_prefix := by
     intro M hgt hres
     obtain ⟨act⟩ := h_act M hgt hres
-    exact (ftdm_selector_margin_of_midpointWaveActivation hA hW
+    have h_mag := (ftdm_selector_margin_of_midpointWaveActivation hA hW
       (le_trans (by norm_num : 3 ≤ 4) hres.1) act).2.1
+    dsimp only at h_mag ⊢
+    have hsum_eq :
+        (∑ sp ∈ Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A,
+          (((Finset.Icc 3 M).filter Nat.Prime).filter
+            (fun p => ((buildGoldbachModulatedCarrier A 1 M Nat.one_pos).pairSampleAt (M - p)).2.species14 = sp)).card) =
+        ∑ sp ∈ Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A,
+          (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M).card :=
+      Finset.sum_congr rfl fun sp _ => by
+        rw [reflectedBucket_eq_modulated_carrier_bucket hA Nat.one_pos sp]
+    rw [hsum_eq]
+    exact h_mag
   intro E h4 hEven
   obtain ⟨p₁, p₂, hp1, hp2, hle, hsum⟩ :=
     binary_goldbach_from_ftdm_flicker_selector_deconstruction hA hW h_prefix hsel E h4 hEven

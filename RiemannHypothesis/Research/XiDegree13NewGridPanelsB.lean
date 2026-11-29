@@ -368,10 +368,5 @@ end New09
 
 end
 
-#print axioms New05.verified
-#print axioms New06.verified
-#print axioms New07.verified
-#print axioms New08.verified
-#print axioms New09.verified
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiDegree13NewGridPanelsB

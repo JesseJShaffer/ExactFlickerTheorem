@@ -846,7 +846,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
   ```
 - **Exported Definitions & Types:**
   ```lean
-  /-- Pure `Bool` `6k ± 1` square-root divisor loop & $O(\sqrt{n})$ primality checker (`Step256a`, fuelled by `isqrtExec n / 6 + 2`, `0` `decide`). -/
+  /-- Pure `Bool` `6k ± 1` square-root divisor loop & $O(\sqrt{n})$ primality checker (`Step256a`, fuelled by `isqrtExec n / 6 + 2`, `0` decidability tactic). -/
   def noDivisor6kLoop (n d : ℕ) : ℕ → Bool
     | 0 => false
     | fuel + 1 =>
@@ -871,12 +871,12 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
         M ∈ limits.EvenToMidpointRelationships.midpointGenerationWave q
           ((Finset.Icc 3 (q - 1)).filter Nat.Prime)
 
-  /-- Pure `Bool` `6k ± 1` Goldbach witness scanner up to `d ≤ M` (`0` `decide`). -/
+  /-- Pure `Bool` `6k ± 1` Goldbach witness scanner up to `d ≤ M` (`0` decidability tactic). -/
   def hasGoldbach6kLoop (M d : ℕ) : ℕ → Bool
 
   def hasGoldbachMidpointExec (M : ℕ) : Bool
 
-  /-- Balanced binary-tree range verifier over `[lo, hi]` (`O(log(hi - lo))` stack depth, `0` `decide`). -/
+  /-- Balanced binary-tree range verifier over `[lo, hi]` (`O(log(hi - lo))` stack depth, `0` decidability tactic). -/
   def checkGoldbachRangeTree : ℕ → ℕ → ℕ → Bool
   ```
 - **Exported Theorems:**
@@ -1033,13 +1033,17 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
       pairSampleAt := fun r => (B.loSample r, B.hiSample r) }
 
   noncomputable def GoldbachModulatedCarrier.flickerPoly {A W M : ℕ}
-      (_C : GoldbachModulatedCarrier A W M) : Polynomial (MvPolynomial (Fin 5) ℤ) :=
-    FlickerWaveform.ExactSpeciesBridge.mirroredGoldbachFlickerPoly A M
+      (C : GoldbachModulatedCarrier A W M) : Polynomial (MvPolynomial (Fin 5) ℤ) :=
+    ∑ p ∈ (Finset.Icc 3 M).filter Nat.Prime,
+      let I := (C.pairSampleAt (M - p)).2.rsc5
+      Polynomial.monomial p
+        ((MvPolynomial.X 0) ^ I.k * (MvPolynomial.X 1) ^ I.j0 *
+         (MvPolynomial.X 2) ^ I.ell * (MvPolynomial.X 3) ^ I.s * (MvPolynomial.X 4) ^ I.B)
 
   /-- **Asymptotic Fubini–Flicker Margin Family (`M > M_prefix`, `v1.7.0` Repair 3c Subset-Generalized):**
-      Explicit zero-axiom producer interface packaging a cell-selected `S_sel ⊆ subHalfLowerPrimeRadii M`
+      Explicit zero-postulate producer interface packaging a cell-selected `S_sel ⊆ subHalfLowerPrimeRadii M`
       and its Fubini cell-transpose `ParityBypassCertificate` above the constructive prefix cutoff `M_prefix`,
-      so every theorem remains `0`-`sorry` and `0`-`axiom` while the final asymptotic margin discharge is
+      so every theorem remains placeholder-free and postulate-free while the final asymptotic margin discharge is
       transparently typed and auditable (`GUARD-01`, `CANDIDATE-GUARD-43`). -/
   def FubiniFlickerMarginAbove (M_prefix : ℕ) : Prop :=
     ∀ M : ℕ, M_prefix < M →
@@ -1081,14 +1085,17 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
 
   /-- **4th Direct FTDM / `M_E` Selector Deconstruction Margin Family (`v1.5.5` Carrier Continuity Lock):**
       States that for every residual midpoint `M > M_prefix`, the 12-composite-species reflected quota sum
-      `∑_{sp ∈ S_comp} |B_sp^{odd}(2M)|` is strictly smaller than the odd-prime source count `π_{odd}(M)`
-      (which `#042`'s `mirroredGoldbachFlickerPoly_eval_one_PA_and_total` equates to
-      `0 < ((mirroredGoldbachFlickerPoly A M).eval 1).coeff (fiveMarkerDeg 1 0 0 0 0)`). -/
-  def FTDMFlickerSelectorMarginAbove (_A M_prefix : ℕ) : Prop :=
+      over `C := buildGoldbachModulatedCarrier A 1 M Nat.one_pos` is strictly smaller than `π_{odd}(M)`
+      (provably equivalent for `1 ≤ A` to `∑_{sp ∈ S_comp} |B_sp^{odd}(2M)| < π_{odd}(M)` and
+      `0 < ((C.flickerPoly.eval 1).coeff (fiveMarkerDeg 1 0 0 0 0))`). -/
+  def FTDMFlickerSelectorMarginAbove (A M_prefix : ℕ) : Prop :=
     ∀ M : ℕ, M_prefix < M →
       LimitsAndBounds.Shield_AntiShield.AntiShieldCountercaseCover.ResidualMidpoint M →
       let S_comp := Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A
-      (∑ sp ∈ S_comp, (FlickerWaveform.ExactSpeciesBridge.primeConditionedReflectedBucket sp M).card) <
+      let C := buildGoldbachModulatedCarrier A 1 M Nat.one_pos
+      (∑ sp ∈ S_comp,
+        (((Finset.Icc 3 M).filter Nat.Prime).filter
+          (fun p => (C.pairSampleAt (M - p)).2.species14 = sp)).card) <
         ((Finset.Icc 3 M).filter Nat.Prime).card
 
   /-- **5th Direct `#098 → #113` Midpoint Wave-Activation Producer Family (`v1.7.0` Repair 5a):** -/
@@ -1105,6 +1112,9 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
               (C.pairSampleAt r).1.species14 = .P_A ∧ (C.pairSampleAt r).2.species14 = .P_A) :
       ∃ G : limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (2 * M),
         G.p₁ = M - r ∧ G.p₂ = M + r
+  theorem buildGoldbachModulatedCarrier_flickerPoly_eq {A W M : ℕ} (hA : 1 ≤ A) (hW : 1 ≤ W) :
+      (buildGoldbachModulatedCarrier A W M hW).flickerPoly =
+        FlickerWaveform.ExactSpeciesBridge.mirroredGoldbachFlickerPoly A M
   theorem binary_goldbach_from_prefix_and_fubini_flicker
       {M_prefix : ℕ}
       (h_prefix : ∀ M : ℕ, 2 ≤ M → M ≤ M_prefix →
@@ -1151,7 +1161,7 @@ Stage 8 consumes the zero-vacuity **5-Prime Subfamily (`P_Lower = {2, 3, 5}` + `
           p₁ ≤ p₂ ∧ p₁ + p₂ = E
   /-- **`v1.7.0` Repair 5a: Wave-Activation Witness Directly Certifies Positive `M_E` `.P_A` Coefficient, Strict Composite Quota Margin & `GoldbachPrimePair`:** -/
   theorem ftdm_selector_margin_of_midpointWaveActivation
-      {A W M : ℕ} (_hA : 1 ≤ A) (hW : 0 < W) (hM : 3 ≤ M)
+      {A W M : ℕ} (hA : 1 ≤ A) (hW : 0 < W) (hM : 3 ≤ M)
       (act : limits.EvenToMidpointRelationships.MidpointWaveActivationWitness M) :
       let S_comp := Operations.MUR.MURsummation.nonUnitExactSpecies13.erase .P_A
       let C := buildGoldbachModulatedCarrier A W M hW

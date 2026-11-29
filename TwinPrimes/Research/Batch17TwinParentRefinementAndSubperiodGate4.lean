@@ -177,8 +177,5 @@ theorem proper_subperiod_gate4_surplus_and_shared_factor_crt_weld :
 
 end
 
-#print axioms selective_parent_refinement_credit_exact_and_subset_sum
-#print axioms subperiod_cauchy_schwarz_min_floor_int
-#print axioms proper_subperiod_gate4_surplus_and_shared_factor_crt_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch17TwinParentRefinementAndSubperiodGate4

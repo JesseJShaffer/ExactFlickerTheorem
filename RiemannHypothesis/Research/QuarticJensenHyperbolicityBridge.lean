@@ -563,10 +563,5 @@ theorem poly4_lt_zero_of_tail {c0 c1 c2 c3 c4 t0 t : ℝ}
 
 end
 
-#print axioms isHyperbolicRealPoly_quartic_of_three_points
-#print axioms jensenPoly_deg4_eval_linear_decomp
-#print axioms jensenPoly_deg4_hyperbolic_of_moment_bounds
-#print axioms poly4_lt_zero_of_interval
-#print axioms poly4_lt_zero_of_tail
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.QuarticJensenHyperbolicityBridge

@@ -124,7 +124,11 @@ theorem nonsimultaneous_miss (s : PnPlusOneEvolutionStep) {a q r : ℕ} (hq : 0<
   have hn := mt (coincident_clocks (a := a) s hq hqr).2.2.mp hd
   ext j
   simp only [branchMiss,Finset.mem_union,Finset.mem_inter,Finset.mem_singleton]
-  grind
+  constructor
+  · rintro (rfl | ⟨h1, h2⟩)
+    · rfl
+    · exact False.elim (hn (h2.symm.trans h1))
+  · exact Or.inl
 
 theorem branch_loss_count (s : PnPlusOneEvolutionStep) {a q r : ℕ} (hq : 0<q) (hqr : q≤r) :
     (branchMiss s a q r).card =
@@ -149,7 +153,9 @@ theorem two_rows_cover_children (s : PnPlusOneEvolutionStep) {a b q r u v : ℕ}
   have hn := mt (root_offset s a (b-a)).mp hab
   rw [Nat.add_sub_of_le ha] at hn
   simp only [nonsimultaneous_miss s hq hqr hd,nonsimultaneous_miss s hu huv ht,Finset.mem_singleton]
-  grind
+  by_cases h : j % s.p_next = root s a
+  · exact Or.inr (fun hb => hn (h.symm.trans hb))
+  · exact Or.inl h
 
 open PrimePulseGenerator.FactorialPrimorialGeneratorSource
   (primorialUpTo primorialUpTo_pos prime_dvd_primorialUpTo_iff)

@@ -253,8 +253,8 @@ theorem free_source_moments {p : ℚ} (hp : 1<p) :
 
 /-- A block whose count is at most half the reference contributes at least a quarter
 of the squared reference to the total squared deviation. -/
-theorem sparse_low_count (K : Finset ℕ) (f : ℕ → ℝ) {m : ℝ} (hm : 0≤m) :
-    (((K.filter fun k => 2*f k≤m).card : ℝ)*m^2) ≤ 4*∑ k ∈ K, (f k-m)^2 := by
+theorem sparse_low_count (K : Finset ℕ) (f : ℕ → ℚ) {m : ℚ} (hm : 0≤m) :
+    (((K.filter fun k => 2*f k≤m).card : ℚ)*m^2) ≤ 4*∑ k ∈ K, (f k-m)^2 := by
   let S := K.filter (fun k => 2*f k≤m)
   have hsingle (k : ℕ) (hk : k ∈ S) : m^2 ≤ 4*(f k-m)^2 := by
     have hh := (Finset.mem_filter.mp hk).2

@@ -10,7 +10,7 @@ set_option autoImplicit false
 namespace ExactFlickerTheorem.Goldbach.Research.MirroredMUR
 
 open LegendreClosure.LegendreSingleSquareShellCapstone (bp2Primes)
-open LegendreClosure.KorialFTDMFilterBank (wOrthZ)
+open LegendreClosure.KorialFTDMFilterBank (wOrthZ wOrthZ_eq_ite_dvd)
 open ExactSpecies.NativeOmegaV4_QuarterTurnRotor (bigOmega5UP bigOmega5UP_mul)
 open LimitsAndBounds.GPFownershipRules (bigOmega_prime_eq_one bigOmega_eq_one_imp_prime)
 open FlickerWaveform.Evolution.PnPlusOneFlickerEvolution
@@ -37,7 +37,7 @@ theorem onsetPulse_eq {p : ℕ} (positive : 0 < p) (n : ℕ) :
     onsetPulse p n = if p*p ≤ n ∧ p ∣ n then 1 else 0 := by
   have nz : (p : ℤ) ≠ 0 := by exact_mod_cast positive.ne'
   by_cases onset : p*p ≤ n <;> by_cases hit : p ∣ n <;>
-    simp [onsetPulse, wOrthZ, onset, hit, Int.ediv_self nz]
+    simp [onsetPulse, wOrthZ_eq_ite_dvd, onset, hit, Int.ediv_self nz]
 
 /-- Before any late source enters, every head-clear row has forecast -1. -/
 def parityAfter (sources : Finset ℕ) (n : ℕ) : ℤ :=

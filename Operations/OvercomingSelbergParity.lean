@@ -3,14 +3,13 @@ module
 public import Operations.OMC.QuotientWaveShearCRT
 public import Operations.MUR.MURsummation
 public import LimitsAndBounds.PrimeGaps.MaxNextPrimeGap
+public import ExactSpecies.NativeOmegaV4_QuarterTurnRotor
 
 set_option autoImplicit false
 
 namespace ExactFlickerTheorem.Operations.OvercomingSelbergParity
 
 @[expose] public section
-
-attribute [local instance 10] Classical.propDecidable
 
 /-- **`OSP-01` (Binary Divisibility Shadow & Symmetric 1D Parity Cancellation Trap — `CANDIDATE-GUARD-43`):** -/
 def binaryDivisibilityShadow (z n : ℕ) : Finset ℕ :=
@@ -47,8 +46,18 @@ structure ParityBypassCertificate where
   h_asym_dom : O_actual ≤ C_asym
   h_strict_margin : C_asym < A_supply + C_credit
 
-theorem osp01_selberg_symmetric_bound_cancels_to_zero (B : ℕ) :
-    B - B = 0 := Nat.sub_self B
+/-- **`OSP-06` Grounded `ParityBypassCertificate`:**
+    Extends `ParityBypassCertificate` with explicit finite carrier sets `(supplySet, winnerSet, obstructedSet)`
+    certifying `Disjoint winnerSet obstructedSet`, `winnerSet ⊆ supplySet`, and exact cardinality grounding. -/
+structure GroundedParityBypassCertificate extends ParityBypassCertificate where
+  supplySet : Finset ℕ
+  winnerSet : Finset ℕ
+  obstructedSet : Finset ℕ
+  h_disj_wo : Disjoint winnerSet obstructedSet
+  h_sub_w : winnerSet ⊆ supplySet
+  h_card_sup : supplySet.card = A_supply
+  h_card_win : winnerSet.card = N_winners
+  h_card_obs : obstructedSet.card = O_actual
 
 private theorem bigOmega_prime_eq_one {p : ℕ} (hp : Nat.Prime p) :
     Topologies.Domains.ExactExponentDomains_PrimeEx.bigOmega p = 1 := by
@@ -199,6 +208,40 @@ theorem selberg_binary_shadow_indistinguishable {z p₁ q₁ q₂ : ℕ}
       rw [(he0 hq₂ hq₁ (ne_of_gt hlt_q)).1, (he0 hq₁ hq₂ (ne_of_lt hlt_q)).2,
         (he0 hq₁ hq₂ (ne_of_lt hlt_q)).1, (he0 hq₂ hq₁ (ne_of_gt hlt_q)).2]
   exact ⟨hs_p1, hs_q12, bigOmega_prime_eq_one hp₁, hbo_q12⟩
+
+theorem osp01_selberg_symmetric_bound_cancels_to_zero
+    (T : Symmetric1DSieveTrap) {z p₁ q₁ q₂ n : ℕ}
+    (hp₁ : Nat.Prime p₁) (hq₁ : Nat.Prime q₁) (hq₂ : Nat.Prime q₂)
+    (hzp : z < p₁) (hzq : z < q₁) (hq_le : q₁ ≤ q₂) :
+    T.A_supply - T.T_sym_cap = 0 ∧
+    binaryDivisibilityShadow z p₁ = ∅ ∧
+    binaryDivisibilityShadow z (q₁ * q₂) = ∅ ∧
+    (-1 : ℤ) ^ (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP p₁) +
+      (-1 : ℤ) ^ (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP (q₁ * q₂)) = 0 ∧
+    ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP p₁) =
+        Topologies.Domains.SignedIntegerDomains.gaussI ∧
+    ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP (q₁ * q₂)) =
+        (-1 : Topologies.Domains.SignedIntegerDomains.GaussInt) ∧
+    (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n % 2 = 0 →
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).im = 0) ∧
+    (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n % 2 = 1 →
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).re = 0) := by
+  obtain ⟨hs_p1, hs_q12, hbo_p1, hbo_q12⟩ :=
+    selberg_binary_shadow_indistinguishable hp₁ hq₁ hq₂ hzp hzq hq_le
+  have hbo1 : ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP p₁ = 1 := hbo_p1
+  have hbo2 : ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP (q₁ * q₂) = 2 := hbo_q12
+  have hmod1 := ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor_sq_eq_liouville_and_mod4 1
+  have hmod2 := ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor_sq_eq_liouville_and_mod4 2
+  have hmodn := ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor_sq_eq_liouville_and_mod4
+    (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)
+  refine ⟨Nat.sub_eq_zero_of_le T.h_blind, hs_p1, hs_q12, ?_, ?_, ?_, hmodn.2.2.2.2.2.1, hmodn.2.2.2.2.2.2⟩
+  · rw [hbo1, hbo2]; norm_num
+  · rw [hbo1, hmod1.2.2.1 rfl]; rfl
+  · rw [hbo2, hmod2.2.2.2.1 rfl]; ext <;> simp
 
 theorem osp02_preclipped_cell_transpose_cap
     {d x y : ℕ} (hd_odd : d % 2 = 1) (hx_odd : x % 2 = 1) (hy_odd : y % 2 = 1)
@@ -359,7 +402,7 @@ theorem osp05_ftdm_pair_omegaExcess_eq_zero_iff_PA_PA {A a b : ℕ}
     FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hb2]
   rfl
 
-theorem osp06_winners_of_bilateralFTDM_margin
+theorem osp06_grounded_winners_of_bilateralFTDM_margin
     {A W M C_asym : ℕ} (hW : 0 < W) (hM : 3 ≤ M)
     (R_cand : Finset ℕ) (hR : ∀ r ∈ R_cand, r ≤ M - 2)
     (h_dom : (R_cand.filter (fun r =>
@@ -369,7 +412,8 @@ theorem osp06_winners_of_bilateralFTDM_margin
       ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A)).card) :
     let C := OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand
     let G_win := R_cand.filter (fun r => (C.loSample r).species14 = .P_A ∧ (C.hiSample r).species14 = .P_A)
-    (∃ P : ParityBypassCertificate, P.N_winners = G_win.card ∧ 1 ≤ P.N_winners) ∧
+    (∃ P : GroundedParityBypassCertificate,
+      P.winnerSet = G_win ∧ P.N_winners = G_win.card ∧ 1 ≤ P.N_winners) ∧
     G_win.Nonempty ∧
     (∀ r ∈ G_win,
       (M - r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
@@ -384,11 +428,11 @@ theorem osp06_winners_of_bilateralFTDM_margin
   have hunion : G_win ∪ B_bad = L_sup := by
     ext r; simp only [G_win, B_bad, L_sup, Finset.mem_union, Finset.mem_filter]
     exact ⟨fun h => h.elim (fun ⟨hr, h1, _⟩ => ⟨hr, h1⟩) (fun ⟨hr, h1, _⟩ => ⟨hr, h1⟩),
-      fun ⟨hr, h1⟩ => (em ((C.hiSample r).species14 = .P_A)).elim
-        (fun h2 => Or.inl ⟨hr, h1, h2⟩) (fun hn2 => Or.inr ⟨hr, h1, hn2⟩)⟩
+      fun ⟨hr, h1⟩ => if h2 : (C.hiSample r).species14 = .P_A then Or.inl ⟨hr, h1, h2⟩
+        else Or.inr ⟨hr, h1, h2⟩⟩
   have hcons : G_win.card + B_bad.card = L_sup.card + 0 := by
     rw [add_zero, ← Finset.card_union_of_disjoint hdisj, hunion]
-  let P_cert : ParityBypassCertificate :=
+  let P_cert : GroundedParityBypassCertificate :=
     { mechanism := .M2_TopDownQuotientShearSeparation
       A_supply := L_sup.card
       C_credit := 0
@@ -397,9 +441,17 @@ theorem osp06_winners_of_bilateralFTDM_margin
       N_winners := G_win.card
       h_conservation := hcons
       h_asym_dom := h_dom
-      h_strict_margin := by rw [add_zero]; exact h_margin }
-  have hpos := osp06_winners_pos_of_parity_bypass P_cert
-  refine ⟨⟨P_cert, rfl, hpos⟩, Finset.card_pos.mp hpos, ?_⟩
+      h_strict_margin := by rw [add_zero]; exact h_margin
+      supplySet := L_sup
+      winnerSet := G_win
+      obstructedSet := B_bad
+      h_disj_wo := hdisj
+      h_sub_w := fun r hr => let ⟨h1, h2, _⟩ := Finset.mem_filter.mp hr; Finset.mem_filter.mpr ⟨h1, h2⟩
+      h_card_sup := rfl
+      h_card_win := rfl
+      h_card_obs := rfl }
+  have hpos := osp06_winners_pos_of_parity_bypass P_cert.toParityBypassCertificate
+  refine ⟨⟨P_cert, rfl, rfl, hpos⟩, Finset.card_pos.mp hpos, ?_⟩
   intro r hr
   obtain ⟨hr_cand, hlo_pa, hhi_pa⟩ := Finset.mem_filter.mp hr
   have hr_le := hR r hr_cand
@@ -417,6 +469,25 @@ theorem osp06_winners_of_bilateralFTDM_margin
   rw [hr_hi] at hhi_pa
   exact ⟨(FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hlo2).mp hlo_pa,
     (FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hhi2).mp hhi_pa⟩
+
+theorem osp06_winners_of_bilateralFTDM_margin
+    {A W M C_asym : ℕ} (hW : 0 < W) (hM : 3 ≤ M)
+    (R_cand : Finset ℕ) (hR : ∀ r ∈ R_cand, r ≤ M - 2)
+    (h_dom : (R_cand.filter (fun r =>
+      ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A ∧
+      ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).hiSample r).species14 ≠ .P_A)).card ≤ C_asym)
+    (h_margin : C_asym < (R_cand.filter (fun r =>
+      ((OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand).loSample r).species14 = .P_A)).card) :
+    let C := OMC.QuotientWaveShearCRT.buildBilateralFTDMPairCarrier A W M hW R_cand
+    let G_win := R_cand.filter (fun r => (C.loSample r).species14 = .P_A ∧ (C.hiSample r).species14 = .P_A)
+    (∃ P : ParityBypassCertificate, P.N_winners = G_win.card ∧ 1 ≤ P.N_winners) ∧
+    G_win.Nonempty ∧
+    (∀ r ∈ G_win,
+      (M - r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier ∧
+      (M + r) ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier) := by
+  obtain ⟨⟨P, _, hN, hpos⟩, hne, hall⟩ :=
+    osp06_grounded_winners_of_bilateralFTDM_margin hW hM R_cand hR h_dom h_margin
+  exact ⟨⟨P.toParityBypassCertificate, hN, hpos⟩, hne, hall⟩
 
 end
 

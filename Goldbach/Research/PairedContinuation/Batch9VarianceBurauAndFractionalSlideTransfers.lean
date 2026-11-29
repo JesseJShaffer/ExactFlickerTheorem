@@ -504,13 +504,5 @@ theorem newton_step_three_term_allocation_Z (I : Finset ℕ) (D K N : ℕ → �
       (N (i + h) - N i) * (W (i + h) - W i) := fun i _ => by dsimp only [W]; ring
   rw [Finset.sum_congr rfl hpt, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
 
-#print axioms centered_two_colour_cofactor_variance_ineq
-#print axioms legendre_h1_variance_cofactor_band_floor
-#print axioms burauExcessEnergy_identities_and_coalesce_jump
-#print axioms twin_burau_zero_coalescence_redundant_and_jboth_absorption
-#print axioms twin_and_legendre_burau_H2_exclusion_receivers
-#print axioms fractional_window_zero_reset_one_arm_slide
-#print axioms squarefree_crt_pair_weight_expansion_Q
-#print axioms newton_step_three_term_allocation_Z
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch9VarianceBurauAndFractionalSlideTransfers

@@ -540,7 +540,5 @@ theorem xi_all_n_cramerRao_and_brascampLieb_turan_sandwich (n : ℕ) :
 
 end
 
-#print axioms xi_pow_exp_dom_all
-#print axioms xi_all_n_cramerRao_and_brascampLieb_turan_sandwich
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiCramerRaoBrascampLiebSandwich

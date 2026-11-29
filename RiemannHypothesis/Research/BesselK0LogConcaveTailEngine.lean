@@ -622,10 +622,5 @@ theorem besselMainProfile_log_derivs_and_bounds {c α : ℝ} (hc : 0 < c) :
 
 end
 
-#print axioms besselK0_cosh_pow_integrableOn
-#print axioms besselK0_pos_and_derivs
-#print axioms besselK0_exact_ode_and_ratio_sandwich
-#print axioms besselK0_scale_ratio_bounds
-#print axioms besselMainProfile_log_derivs_and_bounds
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BesselK0LogConcaveTailEngine

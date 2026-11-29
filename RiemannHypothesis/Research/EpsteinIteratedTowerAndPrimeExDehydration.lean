@@ -847,12 +847,5 @@ theorem primeExDehydratedMD_exact_series_and_euler_pos {D : ℕ} [NeZero D] (hD2
 
 end
 
-#print axioms epstein_MD_even_tower_zero_slack_identity
-#print axioms exactFlicker_MD2_and_even_tower_siegel_zero_gate
-#print axioms primeExSquareDehydratedEpsteinSum_insert
-#print axioms primeExSquareDehydratedEpsteinSum_mul_of_coprime
-#print axioms primeExSquareDehydratedEpsteinSum_primePow
-#print axioms primeExSquareDehydratedEpsteinSum_nonneg_and_inert_annihilation
-#print axioms primeExDehydratedMD_exact_series_and_euler_pos
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EpsteinIteratedTowerAndPrimeExDehydration

@@ -238,9 +238,5 @@ theorem composite_gate4_finite_shift_exponential_certificate_and_mod210_weld
   refine ⟨hcert, fun n hn => ⟨?_, (hsf n hn).1, (hsf n hn).2⟩, hmb, h15.2.2.2.2.2.2.2⟩
   exact mem_mod210TwinAdmissible_of_rough11 hq11 (hS n hn).2.2.2.2
 
-#print axioms frechet_partition_refinement_monotone_finset
-#print axioms frechet_quotient_divisor_refinement_monotone
-#print axioms composite_conductor_korial3_squarefree_and_active_split_owner_isolation
-#print axioms composite_gate4_finite_shift_exponential_certificate_and_mod210_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.TwinRefinementAndCompositeGate4Bridge

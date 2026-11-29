@@ -386,17 +386,5 @@ theorem fibonacci_midpoint_lock_disjoint_persistence {q k : ℕ} (hq : q.Prime) 
   have hcop := fib_consecutive_coprime k
   exact hq.not_dvd_one (hcop.gcd_eq_one ▸ Nat.dvd_gcd h0 h1)
 
-#print axioms fixedLeg_no_shared_large_prime_owner
-#print axioms fixedLeg_prime_complement_lower_bound
-#print axioms r1_r10_four_slack_identity
-#print axioms same_owner_wave_return_dvd
-#print axioms square_frontier_integer_envelope
-#print axioms periodic_prefix_discrepancy_cancels_full_periods
-#print axioms cyclic_max_gap_forces_survivor
-#print axioms vertical_shield_prime_power_period
-#print axioms square_multiplier_valuation_parity
-#print axioms midpoint_saturation_coverage_identity
-#print axioms fib_consecutive_coprime
-#print axioms fibonacci_midpoint_lock_disjoint_persistence
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Support.MURAndShieldArchiveBridges

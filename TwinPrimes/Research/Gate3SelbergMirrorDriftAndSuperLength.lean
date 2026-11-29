@@ -663,9 +663,5 @@ theorem var_nonneg_autocorr_lower_bound_and_super_length_criterion
 
 end
 
-#print axioms step_kernel_zero_mean_mod_M_and_mirror_periodicity
-#print axioms step_kernel_diagonal_period_moments
-#print axioms step_kernel_diagonal_negative_linear_drift
-#print axioms var_nonneg_autocorr_lower_bound_and_super_length_criterion
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate3SelbergMirrorDriftAndSuperLength

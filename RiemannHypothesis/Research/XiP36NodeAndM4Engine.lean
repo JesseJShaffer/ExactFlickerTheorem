@@ -607,8 +607,5 @@ theorem xi_M4_simpson_err_sound {k N bN hN u0N e2Lo e2Hi e2tLo e2tHi : ℕ} {B :
 
 end
 
-#print axioms xiPhiNode36_sound
-#print axioms xi_row0_packed_simpson_bracket36
-#print axioms xi_M4_simpson_err_sound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiP36NodeAndM4Engine

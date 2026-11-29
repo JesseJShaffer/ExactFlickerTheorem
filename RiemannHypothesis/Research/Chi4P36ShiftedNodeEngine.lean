@@ -881,9 +881,5 @@ theorem chi4_scaled_M4_simpson_err_sound_wide {S0 k N aN bN hN cNum cDen u0N utN
 
 end
 
-#print axioms chi4_inner_series_split36_rel
-#print axioms chi4PhiNode36Shift_sound
-#print axioms chi4_band_packed_simpson_bracket36_shift
-#print axioms chi4_scaled_M4_simpson_err_sound_wide
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4P36ShiftedNodeEngine

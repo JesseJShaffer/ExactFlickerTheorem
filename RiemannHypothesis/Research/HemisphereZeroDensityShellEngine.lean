@@ -596,14 +596,5 @@ theorem rh_guard17_bare_rh_schoenfeld_exceeds_two_S {S : ℕ} (hS : 13 ≤ S) :
 
 end
 
-#print axioms southernHemisphere_iff_mobius_and_spectralAbsorber
-#print axioms grh6_third_degree_flattening_and_dft_bridge
-#print axioms shellZeroIncrement_eq_integral_cpow
-#print axioms norm_shellZeroIncrement_bounds
-#print axioms rh_guard18a_endpoint_monotonicity_counterexample
-#print axioms norm_shellZeroIncrement_legendre_hemisphere
-#print axioms finiteZeroShellSum_norm_le_min_envelope
-#print axioms zeroDensity_layered_shell_envelope_and_bisection
-#print axioms rh_guard17_bare_rh_schoenfeld_exceeds_two_S
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HemisphereZeroDensityShellEngine

@@ -593,23 +593,5 @@ theorem all_jensen_of_annular_credits (f : Family)
 
 end
 
-#print axioms finite_annular_exclusion
-#print axioms finite_annular_support
-#print axioms all_jensen_of_transverse_credits
-#print axioms finite_annular_angular_exclusion
-#print axioms all_jensen_of_annular_angular_credits
-#print axioms all_jensen_of_annular_credits
-#print axioms family_envelope
-#print axioms family_integral_and_summability
-#print axioms family_small_exponential_type
-#print axioms all_jensen_iff_real_zeros
-#print axioms all_jensen_of_arithmetic_zero_theorems
-#print axioms finite_radial_exclusion
-#print axioms finite_height_exclusion
-#print axioms all_jensen_iff_radial_credit
-#print axioms all_jensen_of_unbounded_log_saving
-#print axioms finite_angular_exclusion
-#print axioms cluster_radial_credit
-#print axioms all_jensen_of_angular_savings
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PhysicalThetaJensenEquivalenceBridge

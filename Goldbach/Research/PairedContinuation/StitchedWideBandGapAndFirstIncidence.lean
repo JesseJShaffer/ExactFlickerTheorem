@@ -473,19 +473,5 @@ theorem minimal_common_span_iff_and_attainment {Shifts : Finset ℕ} (hNe : Shif
   obtain ⟨j, hj, hmax⟩ := Finset.exists_max_image Shifts d hNe
   refine ⟨j, hj, le_antisymm (Finset.le_sup hj) (Finset.sup_le fun i hi => hmax i hi)⟩
 
-#print axioms stitchTwo_clipSummaryOfList
-#print axioms stitchList_map_clipSummaryOfList
-#print axioms stitchTwo_empty_carry_forward
-#print axioms sub_le_listLocalMax_of_isAdjacentPair
-#print axioms exists_isAdjacentPair_eq_listLocalMax
-#print axioms sort_unionFinsetBlocks_eq_flatten
-#print axioms stitch_orderedFinsetBlocks_exact
-#print axioms full_window_boundary_tick_stitch
-#print axioms full_window_empty_or_nonempty_gap_cap
-#print axioms two_endpoint_and_interior_fi_elimination_iff
-#print axioms isFirstIncidenceRailGap_of_guarded_candidate_cover
-#print axioms h5_clip_prime_count_eq_h1_wideBand
-#print axioms clipDistList_take_comm_of_sorted
-#print axioms minimal_common_span_iff_and_attainment
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.StitchedWideBandGapAndFirstIncidence

@@ -814,6 +814,5 @@ theorem xi_all_n_ge_50_deg3_jensen_hyperbolic (n : ℕ) (hn : 50 ≤ n) :
 
 end
 
-#print axioms xi_all_n_ge_50_deg3_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiAllNGe50CubicTailTheorem

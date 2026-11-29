@@ -800,8 +800,5 @@ theorem certified_unconditional_noSiegelZero_twentyEight_fundamental_discriminan
 
 end
 
-#print axioms certified_all_nine_heegner_discriminants
-#print axioms certified_six_hard_discriminants_29_53_59_79_83_163
-#print axioms certified_unconditional_noSiegelZero_twentyEight_fundamental_discriminants
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedHeegner163AndHardDiscriminants

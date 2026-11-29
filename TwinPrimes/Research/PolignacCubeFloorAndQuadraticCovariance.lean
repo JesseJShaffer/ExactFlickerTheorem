@@ -1,7 +1,6 @@
 module
 
 public import TwinPrimes.TwinSegmentRelayAndBisection
-public import Mathlib.NumberTheory.Bertrand
 
 set_option autoImplicit false
 
@@ -530,15 +529,5 @@ end BilateralCovariance
 
 end
 
-#print axioms shiftJ_identities_and_dvd_iff
-#print axioms polignac_cubeFloor_zero_obstruction
-#print axioms polignac_cubeFloor_iff_prime_pair
-#print axioms twin_6k_cubeFloor_zero_obstruction_and_iff
-#print axioms bilateral_m64_conservation_and_quadratic_covariance
-#print axioms buildConcreteBilateralTwinBisectionLedger
-#print axioms unbounded_twin_primes_of_bilateral_covariance_family
-#print axioms polignac_cubeFloor_wing_supply_lower_bound
-#print axioms unbounded_polignac_primes_of_cubeFloor_contract
-#print axioms unbounded_twin_primes_of_cubeFloor_contract
 
 end ExactFlickerTheorem.TwinPrimes.Research.PolignacCubeFloorAndQuadraticCovariance

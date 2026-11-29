@@ -694,11 +694,5 @@ theorem primeLaguerre_z4_split_and_squarorial_grh_equivalence :
 
 end
 
-#print axioms quarterTurn_bilateral_euler_and_logDeriv_identities
-#print axioms quarterTurn_criticalStrip_remainder_summable
-#print axioms z4_quarterTurn_dft_indicator_and_unitary_toeplitz_psd
-#print axioms anchor_hierarchy_primorial_factorial_squarorial_zero_leakage
-#print axioms primePowerWeilSum_z4_split_and_anchor_bisection
-#print axioms primeLaguerre_z4_split_and_squarorial_grh_equivalence
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.NativeOmegaV4WeilAndAnchorBridge

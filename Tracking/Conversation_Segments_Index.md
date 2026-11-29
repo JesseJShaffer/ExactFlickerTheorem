@@ -1,7 +1,19 @@
 # Conversation Segments Index (`_a_NOTES/Conversations/`)
 
-**Generated:** `2026-11-23` · **Total Files Indexed:** `97` (`~91 MB`)  
-**Purpose:** Single compact map of all conversation exports in `_a_NOTES/Conversations/` so agents never drop formulas or re-scan 91 MB of raw PDFs. All active Goldbach/FTDM formulas are distilled verbatim into [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) (`Appendix A.1–A.9`) and enforced on every turn via [GEMINI.md](../../GEMINI.md).
+**Generated:** `2026-11-23` · **Updated:** `2026-11-28` · **Total Files Indexed:** `102` (`~93 MB`)  
+**Purpose:** Single compact map of all conversation exports in `_a_NOTES/Conversations/` so agents never drop formulas or re-scan 93 MB of raw PDFs. All active Goldbach/FTDM formulas are distilled verbatim into [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) (`Appendix A.1–A.15`), enforced on every turn via [GEMINI.md](../../GEMINI.md), and reconciled against [RH_GRH_Countercase_Attack_Plan.md](RH_GRH_Countercase_Attack_Plan.md) & [Closures.MD](Closures.MD).
+
+---
+
+## 0. Active Nov 28 Hardening, Variance Stabilization, Euler-Tail & Casus Irreducibilis Segments (5 New Files — 100% Audited)
+
+| Timestamp | File | Pages | Size | Tracker / Kernel Sync & Audit Verdict |
+|---|---|---:|---:|---|
+| `2026-11-28 06:00` | [Cauchy and Negative Numbers.pdf](../_a_NOTES/Conversations/Cauchy%20and%20Negative%20Numbers.pdf) | 13 | 499K | **Two-part audit:** (1) pp. 1–9 Cauchy `1821` / Cardano–Bombelli cubic / Viète triple-angle `4p^3 ≥ 27q^2` & Wantzel–Hölder *casus irreducibilis* — matches `GRH7c` cubic criterion & `#150` `RationalPincer`, does not overturn Wantzel–Hölder or discharge analytic RH; (2) pp. 9–13 caught **`RH-GUARD-41`** vacuousness in raw `ζ_{>B}(s) → 1` (`GRH62a` disproof), proposed non-principal `GRH62b` (landed in [DirichletEulerTailGRHBridge.lean](../RiemannHypothesis/Research/DirichletEulerTailGRHBridge.lean)) & optional Akatsuka (`2017`) pole-corrected `exp(li(B^{1-s})) ζ_{>B}(s)` (`Probe CC-3b` in [RH_GRH_Countercase_Attack_Plan.md](RH_GRH_Countercase_Attack_Plan.md)), plus **`GB-GUARD-22`** minor-arc floor (`~1.965%` in `[50k, 100k]`). |
+| `2026-11-28 05:18` | [Goldbach-Stablization.pdf](../_a_NOTES/Conversations/Goldbach-Stablization.pdf) | 6 | 180K | `P_{n+1}` / factorial continuance & `G2.67` `GoldbachVarianceStabilization` spec — **100% landed** in [GoldbachVarianceStabilization.lean](../Goldbach/Research/PairedContinuation/GoldbachVarianceStabilization.lean) (`548`L, `LAW-4` pure discrete) with `(hW₂ : 1 ≤ W₂)` guard + `GB-GUARD-22` (`Gate G0` `2,490` checks). |
+| `2026-11-28 05:12` | [RH-Equivelance.pdf](../_a_NOTES/Conversations/RH-Equivelance.pdf) | 6 | 175K | Standalone excerpt of pp. 26–31 of `Branch • Branch • Branch • Goldbach Closure Path.pdf` (`1/(p-1)^3` modular variance table + raw `GRH62a` spec) — **superseded/upgraded** by formal `RH-GUARD-41` disproof in `GRH62a` + non-principal entire `GRH62b`. |
+| `2026-11-28 05:11` | [Branch • Branch • Branch • Goldbach Closure Path.pdf](../_a_NOTES/Conversations/Branch%20•%20Branch%20•%20Branch%20•%20Goldbach%20Closure%20Path.pdf) | 31 | 1254K | Consolidated Nov 28 design thread: `ProjRatCayley` (`G2.64`/`GRH61c`), `P-A` Exact Species Prime Zeta $P(\sigma)$, log-free multiplicative Chebyshev `lcmAnchor` (`G2.66`/`GRH62`), wheel orthogonal split (`G2.65`) & variance stabilization (`G2.67`), Stage `H0` duplicate ID audit, and raw `GRH62a` spec — **100% reconciled & landed**. |
+| `2026-11-28 02:43` | [Hardening.pdf](../_a_NOTES/Conversations/Hardening.pdf) | 6 | 140K | `v1.15.3` canonical & research hardening spec (`#043`/`#059`/`#064`/`#097`/`#111`/`#113`/`#125`/`#128`, unused `_X` carrier audit, `LAW-4` `GoldbachAnalyticLegacy` quarantine) — **100% landed** in Stages `H0`–`H5`. |
 
 ---
 

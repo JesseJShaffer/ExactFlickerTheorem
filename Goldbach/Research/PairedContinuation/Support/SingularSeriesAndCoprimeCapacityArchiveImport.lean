@@ -612,14 +612,5 @@ theorem one_sided_sqrt_pivot_no_self_prime {E p : ℕ} (hE : 6 ≤ E) (hp : p.Pr
   exact ⟨hlt, fun q _ hq => by lia⟩
 
 
-#print axioms k09_007_ordered_inverse_density_telescope
-#print axioms k09_007_local_factor_identity
-#print axioms k09_007_singular_series_ge_131_100
-#print axioms k09_007_surplus_ratio_13_10
-#print axioms primitive_goldbach_radius_coprime
-#print axioms primitiveOddRadii_card_even
-#print axioms primitiveOddRadii_card_odd
-#print axioms mod210_crt_matched_parity_pairs
-#print axioms one_sided_sqrt_pivot_no_self_prime
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Support.SingularSeriesAndCoprimeCapacityArchiveImport

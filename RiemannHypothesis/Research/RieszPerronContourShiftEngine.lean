@@ -760,16 +760,5 @@ end
 
 end
 
-#print axioms hasMellin_riesz4
-#print axioms mellin_riesz4_eq
-#print axioms riesz4Mellin_verticalIntegrable
-#print axioms riesz4_mellinInv_eq
-#print axioms riesz4Mellin_norm_mul_sq_le
-#print axioms riesz4Mellin_vertical_integral_bound
-#print axioms riesz4_LSeries_perron_eq_vertical_integral
-#print axioms riesz4_contour_shift_holomorphic
-#print axioms poleKernel_vertical_integral
-#print axioms riesz4_contour_shift_simple_pole
-#print axioms riesz4_contour_shift_simple_pole_of_reg
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronContourShiftEngine

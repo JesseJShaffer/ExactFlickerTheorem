@@ -337,11 +337,5 @@ theorem first_owner_window_zero_cross_cohort {P_m r₁ n q : ℕ}
 
 end
 
-#print axioms f0227_parity_of_power_chi4
-#print axioms g11_generalized_truncated_beta_mirror
-#print axioms cr_rat_11_cofactor_shell_identity
-#print axioms f0198_asymmetric_abel_envelope
-#print axioms b05_d7g_three_channel_decomposition
-#print axioms first_owner_window_zero_cross_cohort
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4CofactorShellsAndAbelArchiveImport

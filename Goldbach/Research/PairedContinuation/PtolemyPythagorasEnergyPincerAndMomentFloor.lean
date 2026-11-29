@@ -604,17 +604,5 @@ theorem all_pos_of_fourth_moment_lt_sum_pow4 {ι : Type*} [DecidableEq ι] (s : 
   have hf_pos : 0 < f t := pos_of_mul_pos_right hLf_pos (le_of_lt hL_pos)
   lia
 
-#print axioms qm_and_f3_insertion_drop_ge
-#print axioms cm_ptolemy_insertion_drop_eq_and_nonneg
-#print axioms ptolemy_modular_gaussian_poles_and_inert_denom
-#print axioms rat_sq_sum_le_card_mul_sum_sq
-#print axioms diminishing_capacity_drop_le_3d
-#print axioms diminishing_capacity_cardinality_witness
-#print axioms terminating_newton_energy_evolution
-#print axioms dual_gear_four_step_anchor_or_lucas
-#print axioms dual_gear_tandem_four_point_exclusion
-#print axioms laguerre_samuelson_second_moment_int
-#print axioms laguerre_samuelson_all_pos_of_second_moment
-#print axioms all_pos_of_fourth_moment_lt_sum_pow4
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PtolemyPythagorasEnergyPincerAndMomentFloor

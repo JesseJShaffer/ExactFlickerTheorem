@@ -962,13 +962,5 @@ theorem closed_form_crt_twin_autocorrelation
 
 end
 
-#print axioms rough_semiprime_unique_ordered_factors
-#print axioms korial3_exact_semiprime_rail_bijection_and_conservation
-#print axioms mem_foldT5Survivors_iff
-#print axioms korial3_t5_master_equation_and_gate2_survival
-#print axioms sum_range_cyclic_shift
-#print axioms sliding_window_mean_variance_and_autocorr_identity
-#print axioms discrete_paley_zygmund_and_chebyshev_window_bounds
-#print axioms closed_form_crt_twin_autocorrelation
 
 end ExactFlickerTheorem.TwinPrimes.Research.Korial3SemiprimeBijectionAndWindowVariance
