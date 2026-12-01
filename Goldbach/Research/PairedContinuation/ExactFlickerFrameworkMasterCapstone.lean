@@ -1,0 +1,267 @@
+module
+
+public import Goldbach.Research.PairedContinuation.ExactFlickerInfinitePnPlusOneClosure
+public import Goldbach.Research.PairedContinuation.ZeroOracleShadowWeaveAndKorialCalculusBridge
+public import Goldbach.Research.PairedContinuation.ComplexOMCAndRational3DInversionBridge
+public import Goldbach.Research.PairedContinuation.OppermannTwoShellM4AndBilinearCovarianceBridge
+public import Goldbach.Research.PairedContinuation.OMCPureRatchetCore
+public import Goldbach.Research.PairedContinuation.OperationalWaveSumCommRingAndWalkBridge
+public import Goldbach.Research.PairedContinuation.OddChannelInvarianceMod12AndSquierConeBridge
+
+set_option autoImplicit false
+
+namespace ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkMasterCapstone
+
+@[expose] public section
+
+open scoped BigOperators
+open ExactFlickerTheorem.ExactSpecies.ExactSpecies_canonicalDefinitions (exactSpeciesOf)
+open ExactFlickerTheorem.Topologies.CoordinateGridTopology (waveGridFinset)
+open ExactFlickerTheorem.FlickerWaveform.WaveSegmentDefinition (waveSurvivorSegment)
+open ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse (factorialLighthouse primorialLighthouse)
+open ExactFlickerTheorem.Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard (WaveShearQuotientWitness)
+open ExactFlickerTheorem.PrimePulseGenerator.SquareOnsetWaveSumBridge (endpointSumFromTo)
+open ExactFlickerTheorem.LegendreClosure.KorialFTDMFilterBank (parsevalE2Q)
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreFourthRootShadowFloorAndRegime3 (fourthRootCarrier)
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.NativeOSPFtdmParsevalTypeIBridge (qLoBand)
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerInfinitePnPlusOneClosure
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ZeroOracleShadowWeaveAndKorialCalculusBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ComplexOMCAndRational3DInversionBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OppermannTwoShellM4AndBilinearCovarianceBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OMCPureRatchetCore
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OperationalWaveSumCommRingAndWalkBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OddChannelInvarianceMod12AndSquierConeBridge
+
+/-!
+# ExactFlickerFramework Master Capstone (`L5`, Run 12A)
+
+Single pure-discrete (`LAW-4` / `LAW-5`) front-door capstone uniting the unconditional
+`ExactSpecies / ExactFlickerTheorem` pillars across `ℕ`, `ℤ`, `ℚ`, and `ℤ[i]`:
+1. `#016` division-difference pulse (`b_pulse_z` / `bPulseℤ`) & `#013` Wave-Shear conservation.
+2. `#067` Disjoint LPF first-ownership & OMC 6-cardinality conservation.
+3. `ExactSpecies14` + `M1` WaveSum + K-orial discrete calculus + Mod-12 4-rail non-obstruction.
+4. Unconditional `ExactFlicker → ∞`, 3-tier causal wave-horizon, & Zero-Oracle Wave-0 builder.
+5. 2D Complex OMC on `ℤ[i]` (`IG-LPF-GUARD-1` + `COMPLEX-OMC-GUARD-1`), Cayley `X^k`, & `Route 3D-C`.
+6. Legendre 2-shell Oppermann `#097 M4` turnover & exact `Q_lo` `parsevalE2Q` (`denom = q`).
+-/
+
+/-- Pillar 1: Exact `#016` division-difference pulse and `#013` Wave-Shear conservation. -/
+abbrev Pillar1PulseAndWaveShear : Prop :=
+  (∀ x q : ℕ, b_pulse_z x q = bPulseℤ (q : ℤ) (x : ℤ)) ∧
+  (∀ {x q : ℕ}, 1 ≤ x → 1 ≤ q → (b_pulse_z x q = 1 ↔ q ∣ x)) ∧
+  (∀ {x q : ℕ}, 1 ≤ x → 1 ≤ q → (b_pulse_z x q = 0 ↔ ¬ q ∣ x)) ∧
+  (∀ {clk : ColumnLatticeClock}, 0 < clk.row_step → ∀ x y : ℤ,
+    inColumnLattice clk x y ↔ columnLatticeRowScan clk x y) ∧
+  (∀ W : WaveShearQuotientWitness,
+    (W.isZeroFiberHit → W.d ≤ W.u_cof → W.d % 2 = W.u_cof % 2 →
+      W.cardinal =
+        2 * endpointSumFromTo ((W.u_cof - W.d) / 2) ((W.u_cof + W.d) / 2) - W.u_cof) ∧
+    (4 * ((W.cardinal : ℤ) - (W.rem : ℤ)) =
+      sHat ((W.u_cof : ℤ) - W.d) ((W.u_cof : ℤ) + W.d) - 2 * W.u_cof) ∧
+    (W.isZeroFiberHit →
+      4 * (W.cardinal : ℤ) = sHat ((W.u_cof : ℤ) - W.d) ((W.u_cof : ℤ) + W.d) - 2 * W.u_cof) ∧
+    (W.cardinal * W.cardinal - W.rem * W.rem =
+      2 * endpointSumFromTo W.rem (W.d * W.u_cof + W.rem) - (W.rem + (W.d * W.u_cof + W.rem))))
+
+/-- Pillar 2: Exact `#067` Disjoint LPF first-ownership & OMC 6-cardinality conservation. -/
+abbrev Pillar2DisjointLPFAndOMC : Prop :=
+  (∀ (E : ℕ) (W_win : Finset ℕ),
+    (omcLowerPrimes W_win).card = (omcWitnessPA E W_win).card + (omcMissSet E W_win).card ∧
+    (omcWitnessPA E W_win).card + W_win.card =
+      (omcLowerPrimes W_win).card + (omcUpperPrimes E W_win).card + (omcCCSet E W_win).card) ∧
+  (∀ {E : ℕ} {W_win : Finset ℕ}, (∀ a ∈ W_win, a + 2 ≤ E) →
+    let Q := (Finset.Icc 2 (Nat.sqrt E)).filter Nat.Prime
+    (Q : Set ℕ).PairwiseDisjoint (lpfOwnerSlice E W_win) ∧
+    (∑ q ∈ Q, (lpfOwnerSlice E W_win q).card) = (omcMissSet E W_win).card ∧
+    (omcWitnessPA E W_win).card + (∑ q ∈ Q, (lpfOwnerSlice E W_win q).card) =
+      (omcLowerPrimes W_win).card) ∧
+  (∀ {E W : ℕ} {W_win : Finset ℕ},
+    (∀ a ∈ W_win, 2 ≤ E - a ∧ 4 * (E - a) < W * W) → ∀ {q : ℕ}, W / 2 < q →
+      lpfOwnerSlice E W_win q = ∅ ∧ (lpfOwnerSlice E W_win q).card = 0)
+
+/-- Pillar 3: `ExactSpecies14`, `M1` WaveSum, K-orial discrete calculus & Mod-12 4-rail immunity. -/
+abbrev Pillar3WaveSumKorialMod12 : Prop :=
+  (∀ (k : ℕ) (a b : ℕ → ℕ), (∀ i < k, a i ≤ b i) →
+    (∏ i ∈ Finset.range k, b i) - (∏ i ∈ Finset.range k, a i) =
+      ∑ j ∈ Finset.range k,
+        (b j - a j) * (∏ i ∈ Finset.range j, b i) * (∏ i ∈ Finset.Ico (j + 1) k, a i)) ∧
+  (∀ (X : ℕ) {k : ℕ}, 2 ≤ k →
+    X ^ k = 2 * endpointSumFromTo ((X ^ (k - 1) - X) / 2) ((X ^ (k - 1) + X) / 2) - X ^ (k - 1) ∧
+    X ^ (k - 1) ≤ 2 * endpointSumFromTo ((X ^ (k - 1) - X) / 2) ((X ^ (k - 1) + X) / 2)) ∧
+  (∀ R_A S_A C_A R_B S_B C_B : ℕ,
+    let tR : ℤ := ((R_B : ℤ) - R_A) * (S_A : ℤ) ^ 2 * (C_A : ℤ) ^ 3
+    let tS : ℤ := diffSqOp S_A S_B * (R_B : ℤ) * (C_A : ℤ) ^ 3
+    let tC : ℤ := ((C_B : ℤ) - C_A) * (sumSqOp C_A C_B + (C_A : ℤ) * C_B) * (R_B : ℤ) * (S_B : ℤ) ^ 2
+    (R_B : ℤ) * (S_B : ℤ) ^ 2 * (C_B : ℤ) ^ 3 - (R_A : ℤ) * (S_A : ℤ) ^ 2 * (C_A : ℤ) ^ 3 =
+      tR + tS + tC) ∧
+  (∀ (R : QuadBiquadRing) (n : ℕ),
+    let I := liftedRSC5Of R n
+    I.s ≤ I.j ∧ I.s ≤ I.ell ∧ I.k + 2 * I.B + 3 * I.ell = liftedBigOmega R n) ∧
+  (∀ {a : ℕ}, 1 ≤ a → ∀ L : ℕ, korial a L = Nat.factorial L * Nat.choose (a + L - 1) L) ∧
+  (∀ {a L : ℕ}, 1 ≤ L → korial (a + 1) L = korial a L + L * korial (a + 1) (L - 1)) ∧
+  (∀ {a b : ℕ}, a ≤ b → ∀ L : ℕ,
+    korial b L - korial a L =
+      (b - a) * ∑ m ∈ Finset.range L, korial b m * korial (a + m + 1) (L - 1 - m)) ∧
+  (∀ {a L j : ℕ}, j < L →
+    (a + j) ∣ korial a L ∧ (a + j) ∣ (korial a L + (a + j)) ∧
+    (a + j ≤ korial a L → (a + j) ∣ (korial a L - (a + j)))) ∧
+  (∀ n : ℕ, n * n % 12 ≠ 5 ∧ n * n % 12 ≠ 7 ∧ n * n % 12 ≠ 11 ∧
+    n * n % 12 ∉ ({5, 7, 11} : Finset ℕ)) ∧
+  (∀ Q : Finset ℕ, (∀ p ∈ Q, Nat.Prime p ∧ 5 ≤ p) →
+    1 ≤ (∏ p ∈ Q, (p - 2)) ∧
+    (∏ p ∈ Q, (p - 2)) ≤ (mod12PairOpenClasses 5 7 Q).card ∧
+    (∏ p ∈ Q, (p - 2)) ≤ (mod12PairOpenClasses 11 13 Q).card ∧
+    (∀ m n : ℕ, 12 * m + 5 ≠ n * n ∧ 12 * m + 7 ≠ n * n ∧ 12 * m + 11 ≠ n * n))
+
+/-- Pillar 4: Unconditional `ExactFlicker → ∞`, 3-tier causal horizon, & Wave-0 pulse builder. -/
+abbrev Pillar4ExactFlickerInfinity : Prop :=
+  (∀ {N : ℕ}, 2 ≤ N →
+    let W := primorialLighthouse N
+    let A := factorialLighthouse N
+    W ∣ A ∧ 2 ≤ W ∧ Nat.Coprime (W + 1) W ∧ 1 ∈ zeroShearPrefix W ∧
+    ∃ q : ℕ, q ∈ Finset.Ioc 1 (W + 1) ∧ Nat.Coprime q W ∧
+      (∀ r ∈ Finset.Ioc 1 (W + 1), Nat.Coprime r W → q ≤ r) ∧
+      N < q ∧ (∀ p : ℕ, Nat.Prime p → p ≤ N → p < q) ∧ Nat.Prime q ∧
+      (6 ≤ W → q ∈ zeroShearPrefix W)) ∧
+  (∀ {W t x m : ℕ}, 2 ≤ W → 1 ≤ t → x ∈ waveGridFinset W t → 2 ≤ m →
+    m * t ≤ (m * x) / W ∧ 2 * t ≤ (m * x) / W ∧
+    ∃ w : WaveShearQuotientWitness,
+      w.A = W ∧ w.d = m ∧ w.cardinal = m * x ∧ w.isZeroFiberHit ∧ 2 * t ≤ w.t_wave) ∧
+  (∀ {W t x p_next : ℕ}, 2 ≤ W → 1 ≤ t → x ∈ waveGridFinset W t → Nat.Coprime x W →
+    Nat.Prime p_next → Nat.Coprime p_next W →
+    x ∈ waveSurvivorSegment W t ∧ Nat.Coprime (p_next * x) W ∧ p_next * t ≤ (p_next * x) / W ∧
+    ∃ w : WaveShearQuotientWitness,
+      w.A = W ∧ w.d = p_next ∧ w.cardinal = p_next * x ∧ w.isZeroFiberHit ∧
+      p_next * t ≤ w.t_wave) ∧
+  (∀ {W t x y : ℕ}, 2 ≤ W → 1 ≤ t → x ∈ waveGridFinset W t → 2 ≤ y → ¬ Nat.Prime y →
+    y.minFac = x → t * t * (W * W) ≤ y ∧ t * t * W ≤ y / W ∧ t ^ 2 * W ≤ y / W) ∧
+  (∀ {x : ℕ}, 2 ≤ x → ∃ N : ℕ, 2 ≤ N ∧
+    let W := factorialLighthouse N
+    x ∈ Finset.Ico 2 (W * W) ∧ (exactSpeciesOf x = .P_A ↔ Nat.Prime x) ∧
+    (Nat.Prime x ↔ ∀ q : ℕ, Nat.Prime q → q < W → q < x → ¬ (q ∣ x))) ∧
+  (∀ W : ℕ,
+    wave0ZeroOraclePulsePrimes W = (Finset.Ico 2 (W * W)).filter Nat.Prime ∧
+    wave0PrimeOwnerPulseFilter W = (Finset.Ico 2 (W * W)).filter Nat.Prime ∧
+    wave0ZeroOraclePulsePrimes W =
+      (Finset.Ico 2 (W * W)).filter (fun x => exactSpeciesOf x = .P_A)) ∧
+  (∀ {x : ℕ}, 2 ≤ x → ∃ N : ℕ, 2 ≤ N ∧
+    let W := factorialLighthouse N
+    x ∈ Finset.Ico 2 (W * W) ∧ (x ∈ wave0ZeroOraclePulsePrimes W ↔ Nat.Prime x) ∧
+    (x ∈ wave0ZeroOraclePulsePrimes W ↔ exactSpeciesOf x = .P_A))
+
+/-- Pillar 5: 2D Complex OMC on `ℤ[i]`, Cayley `X^k`-absorber harmonics, & `Route 3D-C` inversion. -/
+abbrev Pillar5ComplexOMCCayley3DC : Prop :=
+  (∀ (E : ℤ × ℤ) (W_win : Finset (ℤ × ℤ)),
+    (omcLowerPrimes2D W_win).card = (omcWitnessPA2D E W_win).card + (omcMissSet2D E W_win).card ∧
+    (omcWitnessPA2D E W_win).card + W_win.card =
+      (omcLowerPrimes2D W_win).card + (omcUpperPrimes2D E W_win).card + (omcCCSet2D E W_win).card) ∧
+  (∀ {E : ℤ × ℤ} {W_win : Finset (ℤ × ℤ)} {M : ℕ},
+    (∀ α ∈ W_win, 2 ≤ normSq2D (E.1 - α.1, E.2 - α.2) ∧ normSq2D (E.1 - α.1, E.2 - α.2) ≤ M) →
+    let P_bank := gaussPrimeBank2D M
+    (P_bank : Set (ℤ × ℤ)).PairwiseDisjoint (lpfSlice2D E W_win) ∧
+    (∑ π ∈ P_bank, (lpfSlice2D E W_win π).card) = (omcMissSet2D E W_win).card ∧
+    (omcWitnessPA2D E W_win).card + (∑ π ∈ P_bank, (lpfSlice2D E W_win π).card) =
+      (omcLowerPrimes2D W_win).card) ∧
+  (normSq2D (1, 2) = 5 ∧ normSq2D (2, 1) = 5 ∧ IsGaussPrime2D (1, 2) ∧ IsGaussPrime2D (2, 1) ∧
+    inQ1 (1, 2) ∧ inQ1 (2, 1) ∧ gaussLexLT2D (1, 2) (2, 1) ∧
+    toGauss (1, 2) ∣ toGauss (5, 0) ∧ toGauss (2, 1) ∣ toGauss (5, 0) ∧
+    IsGaussLPF2D (1, 2) (5, 0)) ∧
+  (∀ (k : ℕ), 1 ≤ k → ∀ a b : ℤ, 2 ≤ a → 2 ≤ b → a + b = 4 * (k : ℤ) →
+    ¬ (IsGaussPrime2D (a, 0) ∧ IsGaussPrime2D (b, 0))) ∧
+  (∀ (k : ℕ), 1 ≤ k → ∀ W_win : Finset (ℤ × ℤ),
+    (∀ α ∈ W_win, α.2 = 0 ∧ 2 ≤ α.1 ∧ 2 ≤ 4 * (k : ℤ) - α.1) →
+    omcWitnessPA2D (4 * (k : ℤ), 0) W_win = ∅ ∧ (omcWitnessPA2D (4 * (k : ℤ), 0) W_win).card = 0) ∧
+  (((10 + 10, 3 + (-3)) : ℤ × ℤ) = (20, 0) ∧ normSq2D (10, 3) = 109 ∧ normSq2D (10, -3) = 109 ∧
+    Nat.Prime 109 ∧ IsGaussPrime2D (10, 3) ∧ IsGaussPrime2D (10, -3) ∧
+    (10, 3) ∈ omcWitnessPA2D (20, 0) {(10, 3)} ∧ 0 < (omcWitnessPA2D (20, 0) {(10, 3)}).card) ∧
+  (∀ a b : ℤ, (a : ℚ) ^ 2 + (b : ℚ) ^ 2 ≠ 0 → ∀ k : ℕ,
+    cayleyU (gaussPow (a, b) k).1 (gaussPow (a, b) k).2 = qComplexPow (cayleyU a b) k ∧
+    (cayleyU (gaussPow (a, b) k).1 (gaussPow (a, b) k).2).1 = chebyshevT k (cayleyU a b).1) ∧
+  (∀ Rsq : ℚ, Rsq ≠ 0 → ∀ v : ℚ × ℚ × ℚ, v ≠ (0, 0, 0) → inv3D Rsq (inv3D Rsq v) = v) ∧
+  (∀ Rsq r₀ : ℚ, r₀ ≠ 0 → ∀ x y z : ℚ, x ^ 2 + y ^ 2 = r₀ ^ 2 →
+    let (X, Y, Z) := inv3D Rsq (x, y, z)
+    (X ^ 2 + Y ^ 2 + Z ^ 2) ^ 2 = (Rsq ^ 2 / r₀ ^ 2) * (X ^ 2 + Y ^ 2)) ∧
+  (∀ Rsq r₁ r₂ x₁ y₁ z₁ x₂ y₂ z₂ : ℚ, Rsq ≠ 0 → 0 < r₁ → 0 < r₂ → r₁ ≠ r₂ →
+    x₁ ^ 2 + y₁ ^ 2 = r₁ ^ 2 → x₂ ^ 2 + y₂ ^ 2 = r₂ ^ 2 →
+    inv3D Rsq (x₁, y₁, z₁) ≠ inv3D Rsq (x₂, y₂, z₂)) ∧
+  (∀ Rsq N x y : ℚ, N ≠ 0 → x * y = N →
+    let (X, Y, _) := inv3D Rsq (x, y, 0)
+    (X ^ 2 + Y ^ 2) ^ 2 = (Rsq ^ 2 / N) * X * Y)
+
+/-- Pillar 6: Legendre 2-shell Oppermann `#097 M4` turnover & exact `Q_lo` `parsevalE2Q`. -/
+abbrev Pillar6OppermannM4Parseval : Prop :=
+  (∀ S : ℕ, Disjoint (fourthRootCarrier S) (fourthRootCarrier (S + 1))) ∧
+  (∀ {S p q a b : ℕ}, Nat.Prime p → Nat.Prime q → p ≠ q → 4 * S + 4 < p * q →
+    a ∈ fourthRootCarrier S → b ∈ fourthRootCarrier (S + 1) →
+    p ∣ a → q ∣ a → p ∣ b → q ∣ b → False) ∧
+  (∀ S : ℕ, parsevalE2Q (twoShellCarrier S) (qLoBand S) =
+    parsevalE2Q (fourthRootCarrier S) (qLoBand S) +
+    parsevalE2Q (fourthRootCarrier (S + 1)) (qLoBand S) +
+    2 * crossParsevalQ (fourthRootCarrier S) (fourthRootCarrier (S + 1)) (qLoBand S)) ∧
+  (∀ {T₀ T₁ : Finset ℕ}, Disjoint T₀ T₁ → ∀ Q : Finset ℕ,
+    crossParsevalQ T₀ T₁ Q < 0 ↔
+      parsevalE2Q (T₀ ∪ T₁) Q < parsevalE2Q T₀ Q + parsevalE2Q T₁ Q) ∧
+  (∀ {Q : Finset ℕ} {h₁ h₂ : ℕ → ℚ}, weightedCrossQ Q h₁ h₂ < 0 →
+    ∀ {s s₁ s₂ : ℚ}, 0 ≤ s → 0 ≤ s₁ → 0 ≤ s₂ →
+      s ^ 2 = weightedEnergyQ Q (fun q => h₁ q + h₂ q) →
+      weightedEnergyQ Q h₁ ≤ s₁ ^ 2 → weightedEnergyQ Q h₂ ≤ s₂ ^ 2 →
+      weightedEnergyQ Q (fun q => h₁ q + h₂ q) < weightedEnergyQ Q h₁ + weightedEnergyQ Q h₂ ∧
+      s ^ 2 < s₁ ^ 2 + s₂ ^ 2 ∧ s₁ ^ 2 + s₂ ^ 2 ≤ (s₁ + s₂) ^ 2 ∧ s < s₁ + s₂) ∧
+  (weightedCrossQ r11GuardL1WitnessQ r11GuardL1WitnessH1 r11GuardL1WitnessH2 = (-49 / 1250 : ℚ) ∧
+    weightedCrossQ r11GuardL1WitnessQ r11GuardL1WitnessH1 r11GuardL1WitnessH2 < 0 ∧
+    weightedEnergyQ r11GuardL1WitnessQ r11GuardL1WitnessH1 = (21 / 100 : ℚ) ^ 2 ∧
+    weightedEnergyQ r11GuardL1WitnessQ r11GuardL1WitnessH2 = (28 / 100 : ℚ) ^ 2 ∧
+    weightedEnergyQ r11GuardL1WitnessQ
+      (fun q => r11GuardL1WitnessH1 q + r11GuardL1WitnessH2 q) = (21 / 100 : ℚ) ^ 2 ∧
+    (21 / 100 : ℚ) < (21 / 100 : ℚ) + (28 / 100 : ℚ))
+
+theorem pillar1_pulse_and_waveShear_conservation : Pillar1PulseAndWaveShear :=
+  ⟨fun _ _ => rfl, b_pulse_z_eq_one_iff_dvd, b_pulse_z_eq_zero_iff_not_dvd,
+   inColumnLattice_iff_rowScan, waveShear_bridges⟩
+
+theorem pillar2_disjoint_lpf_and_omc_conservation : Pillar2DisjointLPFAndOMC :=
+  ⟨omc_six_cardinality_conservation, disjoint_lpf_owner_partition,
+   singleArm_quarterSq_lpfOwnerSlice_empty⟩
+
+theorem pillar3_waveSum_korial_and_mod12_nonobstruction : Pillar3WaveSumKorialMod12 :=
+  ⟨multilinear_corner_swap_nat, pow_eq_waveSum, rsc_three_channel_operational_telescope,
+   liftedRSC5_omega_conservation, korial_eq_factorial_mul_choose, korial_newtonian_diff,
+   korial_corner_swap, korial_shifted_zero_block, sq_mod12_immune_R5_R7_R11,
+   mod12_4rail_finite_harmonic_nonobstruction⟩
+
+theorem pillar4_exactFlicker_infinite_and_zeroOracle_builder : Pillar4ExactFlickerInfinity :=
+  ⟨exists_nextPrime_from_zeroShearPrefix, wave_causal_raw_mul_horizon,
+   wave_causal_conditionalBitmap_horizon, wave_causal_exactFlicker_lpf_horizon,
+   exactFlicker_closed_to_infinity, wave0ZeroOraclePulsePrimes_eq_filter_prime,
+   zeroOraclePulseBuilder_closed_to_infinity⟩
+
+theorem pillar5_complexOMC_cayley_and_rational3D_inversion : Pillar5ComplexOMCCayley3DC :=
+  ⟨omc_six_cardinality_conservation_2d, disjoint_lpf_owner_partition_2d, ig_lpf_guard1_2d,
+   complex_omc_guard1_real_axis_collapse, complex_omc_guard1_real_axis_window_zero,
+   complex_omc_e20_midpoint_witness,
+   fun a b h k => ⟨cayleyU_gaussPow a b h k, cayleyU_gaussPow_re_eq_chebyshevT a b h k⟩,
+   inv3D_involutive, inv3D_cylinder_to_hornTorus, inv3D_cylinder_nested_flog_disjoint,
+   inv3D_divisorHyperbola_to_lemniscate⟩
+
+theorem pillar6_oppermann_twoShell_m4_and_qLo_parseval : Pillar6OppermannM4Parseval :=
+  let w := r11_guard_l1_negative_covariance_triangle_inflation_witness
+  ⟨fourthRootCarrier_consecutive_disjoint, twoShellCarrier_m4_no_shared_pq_gt_4S_add_4,
+   twoShellCarrier_qLoBand_parsevalE2Q_decomp, crossParsevalQ_lt_zero_iff_parsevalE2Q_subadditive,
+   weightedEnergyQ_triangle_inflation_of_neg_cross,
+   ⟨w.2.1, w.2.2.1, w.2.2.2.1, w.2.2.2.2.1, w.2.2.2.2.2.1, w.2.2.2.2.2.2.2⟩⟩
+
+/-- **Front-Door Master Capstone (`exactFlickerTheorem_unconditional_master_capstone`):**
+    Unconditional pure-discrete synthesis uniting all 6 pillars of the `ExactSpecies` /
+    `ExactFlickerTheorem` framework (`#016`/`#013` pulse & Wave-Shear, `#067` LPF & OMC,
+    `M1` WaveSum + K-orial + Mod-12, `ExactFlicker → ∞` + Wave-0 builder,
+    2D Complex OMC + Cayley `X^k` + `Route 3D-C`, and Oppermann `#097 M4` + `Q_lo` Parseval). -/
+theorem exactFlickerTheorem_unconditional_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval⟩
+
+end
+
+end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkMasterCapstone
