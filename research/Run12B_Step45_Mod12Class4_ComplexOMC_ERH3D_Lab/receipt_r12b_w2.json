@@ -1,0 +1,5968 @@
+{
+  "run_id": "Run12B-Step45-Mod12Class4-ComplexOMC-ERH3D-Lab-W2",
+  "worker": "W2",
+  "elapsed_seconds": 8.9503,
+  "timings_seconds": {
+    "part_a_2d_complex_omc": 0.6144,
+    "part_b_cayley_xk_and_shadow_bomb": 4.1457,
+    "part_c_omega_depth_squarefull_decay": 4.1636
+  },
+  "native_operator_receipts": {
+    "division_difference_pulses": 38123736,
+    "gaussian_norm_pulses": 232471,
+    "eisenstein_norm_pulses": 150563,
+    "wave_shear_witness_checks": 122997,
+    "complex_omc_target_checks": 42,
+    "complex_lpf_owner_checks": 38491,
+    "cayley_fraction_harmonic_checks": 640,
+    "newton_shadow_bomb_checks": 1086,
+    "flog_omega_factorizations": 518399
+  },
+  "self_audit_nff_law_2c": {
+    "audited_py_files": [
+      "probe_r12b_w2_complex_omc_zi_zw_cayley_xk_flog_decay.py"
+    ],
+    "csv_files_count": 0,
+    "total_forbidden_hits": 0,
+    "audit_passed": true
+  },
+  "audit_passed": true,
+  "total_forbidden_hits": 0,
+  "all_checks_ok": true,
+  "results_sha256": "85fbd149e1e0d55e77eef53f01b2a3152966d0f9cd60d6357a0ddb4d58b24a07",
+  "results": {
+    "anchor_bridge": "ComplexOMCAndRational3DInversionBridge.lean (12A L2)",
+    "part_a_2d_complex_omc_zi_and_zw": {
+      "ig_lpf_guard1_verified": {
+        "norm5_tie": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "lex_lt_12_21": true,
+        "lpf_of_5_0": [
+          1,
+          2
+        ],
+        "omega_of_5_0": 2
+      },
+      "pven_guard_e1_verified": {
+        "witness_4_2_product": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "norm_4_2": 12,
+        "norm_2_0_sq": 16,
+        "lpf_of_4_2": [
+          2,
+          1
+        ],
+        "even_norm_composites_S6_N_le_10000": 1509,
+        "stolen_by_2_1_count": 506,
+        "stolen_share": 0.335321
+      },
+      "complex_omc_guard1_zi_real_axis": {
+        "targets_checked": 15,
+        "all_W_zero": true,
+        "e20_2d_midpoint_witness": {
+          "E": [
+            20,
+            0
+          ],
+          "alpha": [
+            10,
+            3
+          ],
+          "beta": [
+            10,
+            -3
+          ],
+          "norm": 109
+        },
+        "samples": [
+          {
+            "E_real": 4,
+            "window_len": 1,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 8,
+            "window_len": 5,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 12,
+            "window_len": 9,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 16,
+            "window_len": 13,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 20,
+            "window_len": 17,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 24,
+            "window_len": 21,
+            "W_real_axis": 0
+          }
+        ]
+      },
+      "complex_omc_guard1_zw_real_axis_analogue": {
+        "targets_checked": 30,
+        "mod3_ne_1_count": 20,
+        "mod3_ne_1_all_W_zero": true,
+        "mod3_eq_1_max_W": 7,
+        "samples": [
+          {
+            "E_real": 4,
+            "mod3": 1,
+            "window_len": 1,
+            "W_real_axis": 1
+          },
+          {
+            "E_real": 6,
+            "mod3": 0,
+            "window_len": 3,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 8,
+            "mod3": 2,
+            "window_len": 5,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 10,
+            "mod3": 1,
+            "window_len": 7,
+            "W_real_axis": 1
+          },
+          {
+            "E_real": 12,
+            "mod3": 0,
+            "window_len": 9,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 14,
+            "mod3": 2,
+            "window_len": 11,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 16,
+            "mod3": 1,
+            "window_len": 13,
+            "W_real_axis": 2
+          },
+          {
+            "E_real": 18,
+            "mod3": 0,
+            "window_len": 15,
+            "W_real_axis": 0
+          },
+          {
+            "E_real": 20,
+            "mod3": 2,
+            "window_len": 17,
+            "W_real_axis": 0
+          }
+        ]
+      },
+      "gaussian_2d_omc": {
+        "ring": "Z[i]",
+        "target_count": 24,
+        "window_radius_R": 12,
+        "all_conservation_law1_ok": true,
+        "all_conservation_law2_ok": true,
+        "all_disjoint_lpf_ok": true,
+        "min_W": 13,
+        "max_W": 120,
+        "total_W_witnesses": 1146,
+        "squier_cone_C_summary": {
+          "winner_alpha_in_C": 631,
+          "winner_beta_in_C": 622,
+          "winner_both_in_C": 437,
+          "alpha_in_C_ratio": 0.550611,
+          "beta_in_C_ratio": 0.542757,
+          "both_in_C_ratio": 0.381326
+        },
+        "aggregate_amiss_omega_hist": {
+          "2": 1096,
+          "3": 366,
+          "4": 52,
+          "5": 7,
+          "8": 1
+        },
+        "aggregate_cc_low_omega_hist": {
+          "2": 3568,
+          "3": 3445,
+          "4": 1944,
+          "5": 964,
+          "6": 483,
+          "7": 228,
+          "8": 90,
+          "9": 26,
+          "10": 17,
+          "11": 4,
+          "12": 4,
+          "13": 1
+        },
+        "aggregate_cc_up_omega_hist": {
+          "2": 3563,
+          "3": 3446,
+          "4": 1939,
+          "5": 965,
+          "6": 491,
+          "7": 230,
+          "8": 88,
+          "9": 26,
+          "10": 17,
+          "11": 4,
+          "12": 4,
+          "13": 1
+        },
+        "targets": [
+          {
+            "family": "4k",
+            "E": [
+              20,
+              0
+            ],
+            "norm_E": 400,
+            "W_win": 615,
+            "P_low": 157,
+            "P_up": 157,
+            "W": 112,
+            "A_miss": 45,
+            "CC": 413,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 15
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 4
+              },
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 41,
+              "3": 4
+            },
+            "cc_low_omega_hist": {
+              "2": 165,
+              "3": 138,
+              "4": 61,
+              "5": 29,
+              "6": 15,
+              "7": 4,
+              "8": 1
+            },
+            "winner_alpha_cone_C": 66,
+            "winner_beta_cone_C": 66,
+            "winner_both_cone_C": 48,
+            "winner_alpha_cone_C_ratio": 0.589286,
+            "winner_both_cone_C_ratio": 0.428571
+          },
+          {
+            "family": "4k",
+            "E": [
+              48,
+              0
+            ],
+            "norm_E": 2304,
+            "W_win": 625,
+            "P_low": 123,
+            "P_up": 123,
+            "W": 52,
+            "A_miss": 71,
+            "CC": 431,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 28
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 21
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 52,
+              "3": 18,
+              "4": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 149,
+              "3": 127,
+              "4": 81,
+              "5": 37,
+              "6": 24,
+              "7": 9,
+              "8": 3,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 36,
+            "winner_beta_cone_C": 36,
+            "winner_both_cone_C": 24,
+            "winner_alpha_cone_C_ratio": 0.692308,
+            "winner_both_cone_C_ratio": 0.461538
+          },
+          {
+            "family": "4k",
+            "E": [
+              84,
+              0
+            ],
+            "norm_E": 7056,
+            "W_win": 625,
+            "P_low": 99,
+            "P_up": 99,
+            "W": 30,
+            "A_miss": 69,
+            "CC": 457,
+            "distinct_lpf_owners": 12,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 23
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 19
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 47,
+              "3": 18,
+              "4": 4
+            },
+            "cc_low_omega_hist": {
+              "2": 144,
+              "3": 149,
+              "4": 85,
+              "5": 39,
+              "6": 23,
+              "7": 12,
+              "8": 3,
+              "9": 1,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 30,
+            "winner_beta_cone_C": 30,
+            "winner_both_cone_C": 30,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k",
+            "E": [
+              120,
+              0
+            ],
+            "norm_E": 14400,
+            "W_win": 625,
+            "P_low": 91,
+            "P_up": 91,
+            "W": 48,
+            "A_miss": 43,
+            "CC": 491,
+            "distinct_lpf_owners": 14,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 5
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 5
+              },
+              {
+                "owner": [
+                  7,
+                  0
+                ],
+                "norm": 49,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 41,
+              "3": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 138,
+              "3": 182,
+              "4": 73,
+              "5": 50,
+              "6": 25,
+              "7": 14,
+              "8": 5,
+              "9": 3,
+              "12": 1
+            },
+            "winner_alpha_cone_C": 48,
+            "winner_beta_cone_C": 48,
+            "winner_both_cone_C": 48,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k",
+            "E": [
+              144,
+              0
+            ],
+            "norm_E": 20736,
+            "W_win": 625,
+            "P_low": 86,
+            "P_up": 86,
+            "W": 28,
+            "A_miss": 58,
+            "CC": 481,
+            "distinct_lpf_owners": 14,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 19
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 14
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 4
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 4
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 41,
+              "3": 16,
+              "4": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 139,
+              "3": 156,
+              "4": 88,
+              "5": 48,
+              "6": 26,
+              "7": 15,
+              "8": 7,
+              "10": 1,
+              "12": 1
+            },
+            "winner_alpha_cone_C": 28,
+            "winner_beta_cone_C": 28,
+            "winner_both_cone_C": 28,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k",
+            "E": [
+              156,
+              0
+            ],
+            "norm_E": 24336,
+            "W_win": 625,
+            "P_low": 92,
+            "P_up": 92,
+            "W": 30,
+            "A_miss": 62,
+            "CC": 471,
+            "distinct_lpf_owners": 16,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 22
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 17
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 5
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  8
+                ],
+                "norm": 73,
+                "count": 2
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 39,
+              "3": 20,
+              "4": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 131,
+              "3": 150,
+              "4": 98,
+              "5": 40,
+              "6": 31,
+              "7": 13,
+              "8": 7,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 30,
+            "winner_beta_cone_C": 30,
+            "winner_both_cone_C": 30,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k+2",
+            "E": [
+              22,
+              0
+            ],
+            "norm_E": 484,
+            "W_win": 615,
+            "P_low": 156,
+            "P_up": 156,
+            "W": 63,
+            "A_miss": 93,
+            "CC": 366,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 37
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 28
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 8
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 68,
+              "3": 25
+            },
+            "cc_low_omega_hist": {
+              "2": 145,
+              "3": 112,
+              "4": 59,
+              "5": 29,
+              "6": 16,
+              "7": 4,
+              "8": 1
+            },
+            "winner_alpha_cone_C": 37,
+            "winner_beta_cone_C": 37,
+            "winner_both_cone_C": 25,
+            "winner_alpha_cone_C_ratio": 0.587302,
+            "winner_both_cone_C_ratio": 0.396825
+          },
+          {
+            "family": "4k+2",
+            "E": [
+              50,
+              0
+            ],
+            "norm_E": 2500,
+            "W_win": 625,
+            "P_low": 125,
+            "P_up": 125,
+            "W": 76,
+            "A_miss": 49,
+            "CC": 451,
+            "distinct_lpf_owners": 7,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 15
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 9
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 9
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 6
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 6
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 46,
+              "3": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 158,
+              "3": 144,
+              "4": 82,
+              "5": 34,
+              "6": 20,
+              "7": 9,
+              "8": 3,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 62,
+            "winner_beta_cone_C": 62,
+            "winner_both_cone_C": 50,
+            "winner_alpha_cone_C_ratio": 0.815789,
+            "winner_both_cone_C_ratio": 0.657895
+          },
+          {
+            "family": "4k+2",
+            "E": [
+              86,
+              0
+            ],
+            "norm_E": 7396,
+            "W_win": 625,
+            "P_low": 105,
+            "P_up": 105,
+            "W": 27,
+            "A_miss": 78,
+            "CC": 442,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 29
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 22
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 5
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 4
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 46,
+              "3": 24,
+              "4": 6,
+              "5": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 141,
+              "3": 146,
+              "4": 81,
+              "5": 36,
+              "6": 21,
+              "7": 12,
+              "8": 3,
+              "9": 1,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 27,
+            "winner_beta_cone_C": 27,
+            "winner_both_cone_C": 27,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k+2",
+            "E": [
+              118,
+              0
+            ],
+            "norm_E": 13924,
+            "W_win": 625,
+            "P_low": 94,
+            "P_up": 94,
+            "W": 15,
+            "A_miss": 79,
+            "CC": 452,
+            "distinct_lpf_owners": 15,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 26
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 20
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 11
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 4
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 46,
+              "3": 31,
+              "4": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 139,
+              "3": 153,
+              "4": 71,
+              "5": 48,
+              "6": 23,
+              "7": 12,
+              "8": 2,
+              "9": 3,
+              "12": 1
+            },
+            "winner_alpha_cone_C": 15,
+            "winner_beta_cone_C": 15,
+            "winner_both_cone_C": 15,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k+2",
+            "E": [
+              142,
+              0
+            ],
+            "norm_E": 20164,
+            "W_win": 625,
+            "P_low": 87,
+            "P_up": 87,
+            "W": 13,
+            "A_miss": 74,
+            "CC": 464,
+            "distinct_lpf_owners": 16,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 22
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 17
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 7
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 4
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 42,
+              "3": 27,
+              "4": 4,
+              "5": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 146,
+              "3": 145,
+              "4": 83,
+              "5": 47,
+              "6": 23,
+              "7": 13,
+              "8": 5,
+              "10": 1,
+              "12": 1
+            },
+            "winner_alpha_cone_C": 13,
+            "winner_beta_cone_C": 13,
+            "winner_both_cone_C": 13,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "4k+2",
+            "E": [
+              158,
+              0
+            ],
+            "norm_E": 24964,
+            "W_win": 625,
+            "P_low": 94,
+            "P_up": 94,
+            "W": 25,
+            "A_miss": 69,
+            "CC": 462,
+            "distinct_lpf_owners": 18,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 22
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 19
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 3
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 3
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 36,
+              "3": 24,
+              "4": 6,
+              "5": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 136,
+              "3": 151,
+              "4": 94,
+              "5": 31,
+              "6": 29,
+              "7": 13,
+              "8": 7,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 25,
+            "winner_beta_cone_C": 25,
+            "winner_both_cone_C": 25,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "diag",
+            "E": [
+              10,
+              10
+            ],
+            "norm_E": 200,
+            "W_win": 615,
+            "P_low": 166,
+            "P_up": 166,
+            "W": 120,
+            "A_miss": 46,
+            "CC": 403,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 16
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 8
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 4
+              },
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 43,
+              "3": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 186,
+              "3": 126,
+              "4": 56,
+              "5": 20,
+              "6": 9,
+              "7": 3,
+              "8": 2,
+              "9": 1
+            },
+            "winner_alpha_cone_C": 60,
+            "winner_beta_cone_C": 60,
+            "winner_both_cone_C": 24,
+            "winner_alpha_cone_C_ratio": 0.5,
+            "winner_both_cone_C_ratio": 0.2
+          },
+          {
+            "family": "diag",
+            "E": [
+              25,
+              25
+            ],
+            "norm_E": 1250,
+            "W_win": 622,
+            "P_low": 137,
+            "P_up": 139,
+            "W": 86,
+            "A_miss": 51,
+            "CC": 432,
+            "distinct_lpf_owners": 10,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 16
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 9
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 9
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 6
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 6
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 48,
+              "3": 2,
+              "8": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 155,
+              "3": 142,
+              "4": 72,
+              "5": 35,
+              "6": 15,
+              "7": 8,
+              "8": 4,
+              "9": 1
+            },
+            "winner_alpha_cone_C": 44,
+            "winner_beta_cone_C": 40,
+            "winner_both_cone_C": 26,
+            "winner_alpha_cone_C_ratio": 0.511628,
+            "winner_both_cone_C_ratio": 0.302326
+          },
+          {
+            "family": "diag",
+            "E": [
+              50,
+              50
+            ],
+            "norm_E": 5000,
+            "W_win": 625,
+            "P_low": 110,
+            "P_up": 110,
+            "W": 64,
+            "A_miss": 46,
+            "CC": 469,
+            "distinct_lpf_owners": 11,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 6
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 6
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 6
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 44,
+              "3": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 163,
+              "3": 154,
+              "4": 85,
+              "5": 38,
+              "6": 16,
+              "7": 6,
+              "8": 3,
+              "9": 3,
+              "11": 1
+            },
+            "winner_alpha_cone_C": 2,
+            "winner_beta_cone_C": 2,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.03125,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "diag",
+            "E": [
+              75,
+              75
+            ],
+            "norm_E": 11250,
+            "W_win": 625,
+            "P_low": 102,
+            "P_up": 100,
+            "W": 46,
+            "A_miss": 56,
+            "CC": 469,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 8
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 7
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 7
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  6,
+                  1
+                ],
+                "norm": 37,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 52,
+              "3": 4
+            },
+            "cc_low_omega_hist": {
+              "2": 141,
+              "3": 163,
+              "4": 85,
+              "5": 47,
+              "6": 17,
+              "7": 11,
+              "9": 3,
+              "10": 1,
+              "11": 1
+            },
+            "winner_alpha_cone_C": 0,
+            "winner_beta_cone_C": 0,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.0,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "diag",
+            "E": [
+              100,
+              100
+            ],
+            "norm_E": 20000,
+            "W_win": 625,
+            "P_low": 96,
+            "P_up": 96,
+            "W": 52,
+            "A_miss": 44,
+            "CC": 485,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 8
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 6
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 6
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 38,
+              "3": 6
+            },
+            "cc_low_omega_hist": {
+              "2": 137,
+              "3": 163,
+              "4": 90,
+              "5": 59,
+              "6": 20,
+              "7": 8,
+              "8": 6,
+              "9": 1,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 0,
+            "winner_beta_cone_C": 0,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.0,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "diag",
+            "E": [
+              111,
+              111
+            ],
+            "norm_E": 24642,
+            "W_win": 625,
+            "P_low": 88,
+            "P_up": 90,
+            "W": 28,
+            "A_miss": 60,
+            "CC": 475,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 21
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 17
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 3
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 3
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 34,
+              "3": 20,
+              "4": 6
+            },
+            "cc_low_omega_hist": {
+              "2": 156,
+              "3": 150,
+              "4": 81,
+              "5": 48,
+              "6": 24,
+              "7": 8,
+              "8": 4,
+              "10": 3,
+              "13": 1
+            },
+            "winner_alpha_cone_C": 0,
+            "winner_beta_cone_C": 0,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.0,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              24,
+              10
+            ],
+            "norm_E": 676,
+            "W_win": 617,
+            "P_low": 149,
+            "P_up": 149,
+            "W": 62,
+            "A_miss": 87,
+            "CC": 381,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 37
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 29
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 9
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 65,
+              "3": 19,
+              "4": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 151,
+              "3": 117,
+              "4": 62,
+              "5": 29,
+              "6": 13,
+              "7": 5,
+              "8": 3,
+              "9": 1
+            },
+            "winner_alpha_cone_C": 31,
+            "winner_beta_cone_C": 31,
+            "winner_both_cone_C": 12,
+            "winner_alpha_cone_C_ratio": 0.5,
+            "winner_both_cone_C_ratio": 0.193548
+          },
+          {
+            "family": "skew",
+            "E": [
+              45,
+              21
+            ],
+            "norm_E": 2466,
+            "W_win": 625,
+            "P_low": 124,
+            "P_up": 121,
+            "W": 40,
+            "A_miss": 84,
+            "CC": 420,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 30
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 25
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 8
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 59,
+              "3": 23,
+              "4": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 140,
+              "3": 131,
+              "4": 83,
+              "5": 40,
+              "6": 15,
+              "7": 6,
+              "8": 2,
+              "9": 2,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 19,
+            "winner_beta_cone_C": 15,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.475,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              72,
+              34
+            ],
+            "norm_E": 6340,
+            "W_win": 625,
+            "P_low": 108,
+            "P_up": 108,
+            "W": 46,
+            "A_miss": 62,
+            "CC": 455,
+            "distinct_lpf_owners": 11,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 27
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 10
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 44,
+              "3": 17,
+              "4": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 154,
+              "3": 135,
+              "4": 88,
+              "5": 42,
+              "6": 18,
+              "7": 10,
+              "8": 6,
+              "9": 1,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 18,
+            "winner_beta_cone_C": 18,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.391304,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              100,
+              48
+            ],
+            "norm_E": 12304,
+            "W_win": 625,
+            "P_low": 97,
+            "P_up": 97,
+            "W": 28,
+            "A_miss": 69,
+            "CC": 459,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 24
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 16
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 17,
+                "count": 4
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 36,
+              "3": 27,
+              "4": 6
+            },
+            "cc_low_omega_hist": {
+              "2": 154,
+              "3": 132,
+              "4": 83,
+              "5": 48,
+              "6": 24,
+              "7": 10,
+              "8": 6,
+              "9": 1,
+              "10": 1
+            },
+            "winner_alpha_cone_C": 10,
+            "winner_beta_cone_C": 10,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.357143,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              125,
+              59
+            ],
+            "norm_E": 19106,
+            "W_win": 625,
+            "P_low": 94,
+            "P_up": 90,
+            "W": 23,
+            "A_miss": 71,
+            "CC": 464,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  1,
+                  2
+                ],
+                "norm": 5,
+                "count": 25
+              },
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 5,
+                "count": 14
+              },
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 8
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 41,
+              "3": 22,
+              "4": 7,
+              "5": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 156,
+              "3": 127,
+              "4": 102,
+              "5": 41,
+              "6": 20,
+              "7": 10,
+              "8": 6,
+              "9": 1,
+              "11": 1
+            },
+            "winner_alpha_cone_C": 8,
+            "winner_beta_cone_C": 7,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.347826,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              150,
+              50
+            ],
+            "norm_E": 25000,
+            "W_win": 625,
+            "P_low": 88,
+            "P_up": 88,
+            "W": 32,
+            "A_miss": 56,
+            "CC": 481,
+            "distinct_lpf_owners": 18,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  0
+                ],
+                "norm": 9,
+                "count": 11
+              },
+              {
+                "owner": [
+                  1,
+                  4
+                ],
+                "norm": 17,
+                "count": 7
+              },
+              {
+                "owner": [
+                  2,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  5,
+                  2
+                ],
+                "norm": 29,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 47,
+              "3": 9
+            },
+            "cc_low_omega_hist": {
+              "2": 144,
+              "3": 152,
+              "4": 101,
+              "5": 49,
+              "6": 16,
+              "7": 13,
+              "8": 1,
+              "9": 3,
+              "10": 1,
+              "11": 1
+            },
+            "winner_alpha_cone_C": 22,
+            "winner_beta_cone_C": 22,
+            "winner_both_cone_C": 12,
+            "winner_alpha_cone_C_ratio": 0.6875,
+            "winner_both_cone_C_ratio": 0.375
+          }
+        ]
+      },
+      "eisenstein_2d_omc": {
+        "ring": "Z[omega]",
+        "target_count": 18,
+        "window_radius_R": 12,
+        "all_conservation_law1_ok": true,
+        "all_conservation_law2_ok": true,
+        "all_disjoint_lpf_ok": true,
+        "min_W": 18,
+        "max_W": 114,
+        "total_W_witnesses": 1003,
+        "squier_cone_C_summary": {
+          "winner_alpha_in_C": 603,
+          "winner_beta_in_C": 603,
+          "winner_both_in_C": 378,
+          "alpha_in_C_ratio": 0.601196,
+          "beta_in_C_ratio": 0.601196,
+          "both_in_C_ratio": 0.376869
+        },
+        "aggregate_amiss_omega_hist": {
+          "2": 1120,
+          "3": 425,
+          "4": 82,
+          "5": 24,
+          "6": 5,
+          "8": 1
+        },
+        "aggregate_cc_low_omega_hist": {
+          "2": 3147,
+          "3": 2271,
+          "4": 1040,
+          "5": 331,
+          "6": 77,
+          "7": 12,
+          "8": 3
+        },
+        "aggregate_cc_up_omega_hist": {
+          "2": 3141,
+          "3": 2271,
+          "4": 1044,
+          "5": 333,
+          "6": 77,
+          "7": 12,
+          "8": 3
+        },
+        "targets": [
+          {
+            "family": "real_6k",
+            "E": [
+              24,
+              0
+            ],
+            "norm_E": 576,
+            "W_win": 615,
+            "P_low": 198,
+            "P_up": 198,
+            "W": 114,
+            "A_miss": 84,
+            "CC": 333,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 28
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 25
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 10
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 9
+              },
+              {
+                "owner": [
+                  2,
+                  0
+                ],
+                "norm": 4,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 73,
+              "3": 11
+            },
+            "cc_low_omega_hist": {
+              "2": 167,
+              "3": 117,
+              "4": 41,
+              "5": 8
+            },
+            "winner_alpha_cone_C": 65,
+            "winner_beta_cone_C": 65,
+            "winner_both_cone_C": 44,
+            "winner_alpha_cone_C_ratio": 0.570175,
+            "winner_both_cone_C_ratio": 0.385965
+          },
+          {
+            "family": "real_6k",
+            "E": [
+              84,
+              0
+            ],
+            "norm_E": 7056,
+            "W_win": 625,
+            "P_low": 129,
+            "P_up": 129,
+            "W": 76,
+            "A_miss": 53,
+            "CC": 443,
+            "distinct_lpf_owners": 10,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  5,
+                  3
+                ],
+                "norm": 19,
+                "count": 10
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 10
+              },
+              {
+                "owner": [
+                  5,
+                  2
+                ],
+                "norm": 19,
+                "count": 8
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  5,
+                  0
+                ],
+                "norm": 25,
+                "count": 7
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 52,
+              "3": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 185,
+              "3": 160,
+              "4": 67,
+              "5": 25,
+              "6": 5,
+              "7": 1
+            },
+            "winner_alpha_cone_C": 76,
+            "winner_beta_cone_C": 76,
+            "winner_both_cone_C": 76,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "real_6k",
+            "E": [
+              156,
+              0
+            ],
+            "norm_E": 24336,
+            "W_win": 625,
+            "P_low": 108,
+            "P_up": 108,
+            "W": 40,
+            "A_miss": 68,
+            "CC": 449,
+            "distinct_lpf_owners": 15,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 22
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 17
+              },
+              {
+                "owner": [
+                  5,
+                  2
+                ],
+                "norm": 19,
+                "count": 4
+              },
+              {
+                "owner": [
+                  5,
+                  3
+                ],
+                "norm": 19,
+                "count": 4
+              },
+              {
+                "owner": [
+                  5,
+                  0
+                ],
+                "norm": 25,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 50,
+              "3": 15,
+              "4": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 187,
+              "3": 139,
+              "4": 79,
+              "5": 33,
+              "6": 9,
+              "7": 1,
+              "8": 1
+            },
+            "winner_alpha_cone_C": 40,
+            "winner_beta_cone_C": 40,
+            "winner_both_cone_C": 40,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "real_6k+2",
+            "E": [
+              20,
+              0
+            ],
+            "norm_E": 400,
+            "W_win": 611,
+            "P_low": 210,
+            "P_up": 210,
+            "W": 64,
+            "A_miss": 146,
+            "CC": 255,
+            "distinct_lpf_owners": 6,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 101
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 17
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 14
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 92,
+              "3": 41,
+              "4": 9,
+              "5": 4
+            },
+            "cc_low_omega_hist": {
+              "2": 149,
+              "3": 79,
+              "4": 26,
+              "5": 1
+            },
+            "winner_alpha_cone_C": 39,
+            "winner_beta_cone_C": 39,
+            "winner_both_cone_C": 24,
+            "winner_alpha_cone_C_ratio": 0.609375,
+            "winner_both_cone_C_ratio": 0.375
+          },
+          {
+            "family": "real_6k+2",
+            "E": [
+              80,
+              0
+            ],
+            "norm_E": 6400,
+            "W_win": 625,
+            "P_low": 133,
+            "P_up": 133,
+            "W": 36,
+            "A_miss": 97,
+            "CC": 395,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 66
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 9
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 6
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 39,
+              "3": 44,
+              "4": 9,
+              "5": 3,
+              "6": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 196,
+              "3": 120,
+              "4": 58,
+              "5": 18,
+              "6": 3
+            },
+            "winner_alpha_cone_C": 36,
+            "winner_beta_cone_C": 36,
+            "winner_both_cone_C": 36,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "real_6k+2",
+            "E": [
+              152,
+              0
+            ],
+            "norm_E": 23104,
+            "W_win": 625,
+            "P_low": 107,
+            "P_up": 107,
+            "W": 18,
+            "A_miss": 89,
+            "CC": 429,
+            "distinct_lpf_owners": 14,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 54
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 10
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 9
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 3
+              },
+              {
+                "owner": [
+                  7,
+                  6
+                ],
+                "norm": 43,
+                "count": 2
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 51,
+              "3": 24,
+              "4": 10,
+              "5": 2,
+              "6": 1,
+              "8": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 186,
+              "3": 136,
+              "4": 69,
+              "5": 31,
+              "6": 6,
+              "7": 1
+            },
+            "winner_alpha_cone_C": 18,
+            "winner_beta_cone_C": 18,
+            "winner_both_cone_C": 18,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "real_6k+4",
+            "E": [
+              22,
+              0
+            ],
+            "norm_E": 484,
+            "W_win": 611,
+            "P_low": 207,
+            "P_up": 207,
+            "W": 61,
+            "A_miss": 146,
+            "CC": 258,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 100
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 16
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 16
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 4
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 90,
+              "3": 45,
+              "4": 10,
+              "5": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 153,
+              "3": 76,
+              "4": 25,
+              "5": 4
+            },
+            "winner_alpha_cone_C": 40,
+            "winner_beta_cone_C": 40,
+            "winner_both_cone_C": 29,
+            "winner_alpha_cone_C_ratio": 0.655738,
+            "winner_both_cone_C_ratio": 0.47541
+          },
+          {
+            "family": "real_6k+4",
+            "E": [
+              82,
+              0
+            ],
+            "norm_E": 6724,
+            "W_win": 625,
+            "P_low": 134,
+            "P_up": 134,
+            "W": 27,
+            "A_miss": 107,
+            "CC": 384,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 67
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 11
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 11
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 49,
+              "3": 42,
+              "4": 9,
+              "5": 5,
+              "6": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 191,
+              "3": 120,
+              "4": 54,
+              "5": 16,
+              "6": 3
+            },
+            "winner_alpha_cone_C": 27,
+            "winner_beta_cone_C": 27,
+            "winner_both_cone_C": 27,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "real_6k+4",
+            "E": [
+              154,
+              0
+            ],
+            "norm_E": 23716,
+            "W_win": 625,
+            "P_low": 110,
+            "P_up": 110,
+            "W": 26,
+            "A_miss": 84,
+            "CC": 431,
+            "distinct_lpf_owners": 14,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 54
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  5,
+                  0
+                ],
+                "norm": 25,
+                "count": 3
+              },
+              {
+                "owner": [
+                  5,
+                  2
+                ],
+                "norm": 19,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 48,
+              "3": 26,
+              "4": 4,
+              "5": 6
+            },
+            "cc_low_omega_hist": {
+              "2": 195,
+              "3": 130,
+              "4": 73,
+              "5": 25,
+              "6": 6,
+              "7": 1,
+              "8": 1
+            },
+            "winner_alpha_cone_C": 26,
+            "winner_beta_cone_C": 26,
+            "winner_both_cone_C": 26,
+            "winner_alpha_cone_C_ratio": 1.0,
+            "winner_both_cone_C_ratio": 1.0
+          },
+          {
+            "family": "diag",
+            "E": [
+              24,
+              24
+            ],
+            "norm_E": 576,
+            "W_win": 617,
+            "P_low": 192,
+            "P_up": 192,
+            "W": 112,
+            "A_miss": 80,
+            "CC": 345,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 29
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 24
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 11
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 8
+              },
+              {
+                "owner": [
+                  2,
+                  0
+                ],
+                "norm": 4,
+                "count": 3
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 70,
+              "3": 10
+            },
+            "cc_low_omega_hist": {
+              "2": 167,
+              "3": 121,
+              "4": 48,
+              "5": 9
+            },
+            "winner_alpha_cone_C": 63,
+            "winner_beta_cone_C": 63,
+            "winner_both_cone_C": 34,
+            "winner_alpha_cone_C_ratio": 0.5625,
+            "winner_both_cone_C_ratio": 0.303571
+          },
+          {
+            "family": "diag",
+            "E": [
+              90,
+              90
+            ],
+            "norm_E": 8100,
+            "W_win": 625,
+            "P_low": 133,
+            "P_up": 133,
+            "W": 60,
+            "A_miss": 73,
+            "CC": 419,
+            "distinct_lpf_owners": 10,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 22
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 15
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 8
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 8
+              },
+              {
+                "owner": [
+                  5,
+                  2
+                ],
+                "norm": 19,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 58,
+              "3": 12,
+              "4": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 177,
+              "3": 144,
+              "4": 70,
+              "5": 21,
+              "6": 6,
+              "7": 1
+            },
+            "winner_alpha_cone_C": 14,
+            "winner_beta_cone_C": 14,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.233333,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "diag",
+            "E": [
+              150,
+              150
+            ],
+            "norm_E": 22500,
+            "W_win": 625,
+            "P_low": 118,
+            "P_up": 118,
+            "W": 48,
+            "A_miss": 70,
+            "CC": 437,
+            "distinct_lpf_owners": 17,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 19
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 17
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  5,
+                  2
+                ],
+                "norm": 19,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 52,
+              "3": 18
+            },
+            "cc_low_omega_hist": {
+              "2": 177,
+              "3": 147,
+              "4": 74,
+              "5": 28,
+              "6": 9,
+              "7": 1,
+              "8": 1
+            },
+            "winner_alpha_cone_C": 11,
+            "winner_beta_cone_C": 11,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.229167,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              24,
+              10
+            ],
+            "norm_E": 436,
+            "W_win": 615,
+            "P_low": 206,
+            "P_up": 206,
+            "W": 67,
+            "A_miss": 139,
+            "CC": 270,
+            "distinct_lpf_owners": 8,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  1
+                ],
+                "norm": 3,
+                "count": 99
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 15
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 13
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 4
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 86,
+              "3": 39,
+              "4": 12,
+              "5": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 161,
+              "3": 81,
+              "4": 25,
+              "5": 3
+            },
+            "winner_alpha_cone_C": 37,
+            "winner_beta_cone_C": 37,
+            "winner_both_cone_C": 22,
+            "winner_alpha_cone_C_ratio": 0.552239,
+            "winner_both_cone_C_ratio": 0.328358
+          },
+          {
+            "family": "skew",
+            "E": [
+              50,
+              22
+            ],
+            "norm_E": 1884,
+            "W_win": 625,
+            "P_low": 166,
+            "P_up": 166,
+            "W": 84,
+            "A_miss": 82,
+            "CC": 377,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 26
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 18
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 12
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 9
+              },
+              {
+                "owner": [
+                  5,
+                  3
+                ],
+                "norm": 19,
+                "count": 7
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 71,
+              "3": 11
+            },
+            "cc_low_omega_hist": {
+              "2": 179,
+              "3": 134,
+              "4": 49,
+              "5": 12,
+              "6": 3
+            },
+            "winner_alpha_cone_C": 39,
+            "winner_beta_cone_C": 39,
+            "winner_both_cone_C": 2,
+            "winner_alpha_cone_C_ratio": 0.464286,
+            "winner_both_cone_C_ratio": 0.02381
+          },
+          {
+            "family": "skew",
+            "E": [
+              88,
+              35
+            ],
+            "norm_E": 5889,
+            "W_win": 625,
+            "P_low": 141,
+            "P_up": 137,
+            "W": 40,
+            "A_miss": 101,
+            "CC": 387,
+            "distinct_lpf_owners": 9,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  2,
+                  0
+                ],
+                "norm": 4,
+                "count": 51
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 17
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 11
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  5,
+                  0
+                ],
+                "norm": 25,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 60,
+              "3": 34,
+              "4": 6,
+              "5": 1
+            },
+            "cc_low_omega_hist": {
+              "2": 175,
+              "3": 129,
+              "4": 60,
+              "5": 18,
+              "6": 4,
+              "7": 1
+            },
+            "winner_alpha_cone_C": 19,
+            "winner_beta_cone_C": 19,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.475,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              120,
+              48
+            ],
+            "norm_E": 10944,
+            "W_win": 625,
+            "P_low": 128,
+            "P_up": 128,
+            "W": 50,
+            "A_miss": 78,
+            "CC": 419,
+            "distinct_lpf_owners": 13,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 25
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 17
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  6,
+                  5
+                ],
+                "norm": 31,
+                "count": 5
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 5
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 55,
+              "3": 21,
+              "4": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 167,
+              "3": 142,
+              "4": 74,
+              "5": 25,
+              "6": 9,
+              "7": 2
+            },
+            "winner_alpha_cone_C": 21,
+            "winner_beta_cone_C": 21,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.42,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              144,
+              60
+            ],
+            "norm_E": 15696,
+            "W_win": 625,
+            "P_low": 122,
+            "P_up": 122,
+            "W": 40,
+            "A_miss": 82,
+            "CC": 421,
+            "distinct_lpf_owners": 15,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 23
+              },
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 16
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 7
+              },
+              {
+                "owner": [
+                  5,
+                  3
+                ],
+                "norm": 19,
+                "count": 7
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 7
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 61,
+              "3": 19,
+              "4": 2
+            },
+            "cc_low_omega_hist": {
+              "2": 162,
+              "3": 141,
+              "4": 81,
+              "5": 28,
+              "6": 7,
+              "7": 2
+            },
+            "winner_alpha_cone_C": 16,
+            "winner_beta_cone_C": 16,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.4,
+            "winner_both_cone_C_ratio": 0.0
+          },
+          {
+            "family": "skew",
+            "E": [
+              170,
+              70
+            ],
+            "norm_E": 21900,
+            "W_win": 625,
+            "P_low": 118,
+            "P_up": 118,
+            "W": 40,
+            "A_miss": 78,
+            "CC": 429,
+            "distinct_lpf_owners": 17,
+            "top_lpf_owners": [
+              {
+                "owner": [
+                  3,
+                  2
+                ],
+                "norm": 7,
+                "count": 20
+              },
+              {
+                "owner": [
+                  3,
+                  1
+                ],
+                "norm": 7,
+                "count": 15
+              },
+              {
+                "owner": [
+                  4,
+                  1
+                ],
+                "norm": 13,
+                "count": 6
+              },
+              {
+                "owner": [
+                  4,
+                  3
+                ],
+                "norm": 13,
+                "count": 5
+              },
+              {
+                "owner": [
+                  5,
+                  3
+                ],
+                "norm": 19,
+                "count": 4
+              }
+            ],
+            "amiss_omega_hist": {
+              "2": 63,
+              "3": 12,
+              "4": 3
+            },
+            "cc_low_omega_hist": {
+              "2": 173,
+              "3": 155,
+              "4": 67,
+              "5": 26,
+              "6": 7,
+              "7": 1
+            },
+            "winner_alpha_cone_C": 16,
+            "winner_beta_cone_C": 16,
+            "winner_both_cone_C": 0,
+            "winner_alpha_cone_C_ratio": 0.4,
+            "winner_both_cone_C_ratio": 0.0
+          }
+        ]
+      }
+    },
+    "part_b_cayley_xk_harmonics_and_shadow_bomb": {
+      "split_primes_le_1000_count": 80,
+      "k_range": [
+        1,
+        8
+      ],
+      "exact_cayley_chebyshev_identity_checks": 640,
+      "all_cayley_chebyshev_exact": true,
+      "chebyshev_notching_k234": {
+        "t2_gt_0_count": 39,
+        "t2_gt_0_share": 0.4875,
+        "t2_gt_0_matches_squier_C_100pct": true,
+        "t3_gt_0_count": 55,
+        "t3_gt_0_share": 0.6875,
+        "t4_gt_0_count": 38,
+        "t4_gt_0_share": 0.475,
+        "mean_T2": -0.033645,
+        "mean_T3": 0.271196,
+        "mean_T4": -0.051924,
+        "mean_T2_sq": 0.474038,
+        "mean_T3_sq": 0.489848,
+        "mean_T4_sq": 0.454972,
+        "cross_mean_T2_T3": -0.367257,
+        "cross_mean_T2_T4": -0.026975,
+        "cross_mean_T3_T4": -0.237554,
+        "mean_notch_weight_1_minus_Tk_sq": {
+          "k2": 0.525962,
+          "k3": 0.510152,
+          "k4": 0.545028
+        }
+      },
+      "sample_split_prime_harmonics": [
+        {
+          "p": 5,
+          "pi_q1": [
+            1,
+            2
+          ],
+          "x_cayley": "-3/5",
+          "T2": "-7/25",
+          "T3": "117/125",
+          "T4": "-527/625",
+          "squier_in_C": false,
+          "pi_pow_4": [
+            -7,
+            -24
+          ]
+        },
+        {
+          "p": 13,
+          "pi_q1": [
+            2,
+            3
+          ],
+          "x_cayley": "-5/13",
+          "T2": "-119/169",
+          "T3": "2035/2197",
+          "T4": "-239/28561",
+          "squier_in_C": false,
+          "pi_pow_4": [
+            -119,
+            -120
+          ]
+        },
+        {
+          "p": 17,
+          "pi_q1": [
+            1,
+            4
+          ],
+          "x_cayley": "-15/17",
+          "T2": "161/289",
+          "T3": "-495/4913",
+          "T4": "-31679/83521",
+          "squier_in_C": true,
+          "pi_pow_4": [
+            161,
+            -240
+          ]
+        },
+        {
+          "p": 29,
+          "pi_q1": [
+            2,
+            5
+          ],
+          "x_cayley": "-21/29",
+          "T2": "41/841",
+          "T3": "15939/24389",
+          "T4": "-703919/707281",
+          "squier_in_C": true,
+          "pi_pow_4": [
+            41,
+            -840
+          ]
+        },
+        {
+          "p": 37,
+          "pi_q1": [
+            1,
+            6
+          ],
+          "x_cayley": "-35/37",
+          "T2": "1081/1369",
+          "T3": "-27755/50653",
+          "T4": "462961/1874161",
+          "squier_in_C": true,
+          "pi_pow_4": [
+            1081,
+            -840
+          ]
+        },
+        {
+          "p": 41,
+          "pi_q1": [
+            4,
+            5
+          ],
+          "x_cayley": "-9/41",
+          "T2": "-1519/1681",
+          "T3": "42471/68921",
+          "T4": "1788961/2825761",
+          "squier_in_C": false,
+          "pi_pow_4": [
+            -1519,
+            -720
+          ]
+        },
+        {
+          "p": 97,
+          "pi_q1": [
+            4,
+            9
+          ],
+          "x_cayley": "-65/97",
+          "T2": "-959/9409",
+          "T3": "736255/912673",
+          "T4": "-86689919/88529281",
+          "squier_in_C": false,
+          "pi_pow_4": [
+            -959,
+            -9360
+          ]
+        },
+        {
+          "p": 401,
+          "pi_q1": [
+            1,
+            20
+          ],
+          "x_cayley": "-399/401",
+          "T2": "157601/160801",
+          "T3": "-61605999/64481201",
+          "T4": "23819188801/25856961601",
+          "squier_in_C": true,
+          "pi_pow_4": [
+            157601,
+            -31920
+          ]
+        },
+        {
+          "p": 997,
+          "pi_q1": [
+            6,
+            31
+          ],
+          "x_cayley": "-925/997",
+          "T2": "717241/994009",
+          "T3": "-407437525/991026973",
+          "T4": "40815412081/988053892081",
+          "squier_in_C": true,
+          "pi_pow_4": [
+            717241,
+            -688200
+          ]
+        }
+      ],
+      "shear_ray_periods_sample": [
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 2,
+          "k": 1,
+          "v_p_A": 4,
+          "gcd_A_pk": 2,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 2,
+          "k": 2,
+          "v_p_A": 4,
+          "gcd_A_pk": 4,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 2,
+          "k": 3,
+          "v_p_A": 4,
+          "gcd_A_pk": 8,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 2,
+          "k": 4,
+          "v_p_A": 4,
+          "gcd_A_pk": 16,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 3,
+          "k": 1,
+          "v_p_A": 2,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 3,
+          "k": 2,
+          "v_p_A": 2,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 3,
+          "k": 3,
+          "v_p_A": 2,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 3
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 3,
+          "k": 4,
+          "v_p_A": 2,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 9
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 5,
+          "k": 1,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 5,
+          "k": 2,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 5
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 5,
+          "k": 3,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 25
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 5,
+          "k": 4,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 125
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 7,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 7
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 7,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 49
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 7,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 343
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 7,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 2401
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 11,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 11
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 11,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 121
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 11,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 1331
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 11,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 14641
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 13,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 13
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 13,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 169
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 13,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 2197
+        },
+        {
+          "anchor": "6!",
+          "A": 720,
+          "p": 13,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 28561
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 2,
+          "k": 1,
+          "v_p_A": 3,
+          "gcd_A_pk": 2,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 2,
+          "k": 2,
+          "v_p_A": 3,
+          "gcd_A_pk": 4,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 2,
+          "k": 3,
+          "v_p_A": 3,
+          "gcd_A_pk": 8,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 2,
+          "k": 4,
+          "v_p_A": 3,
+          "gcd_A_pk": 8,
+          "period_pk_over_gcd": 2
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 3,
+          "k": 1,
+          "v_p_A": 1,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 3,
+          "k": 2,
+          "v_p_A": 1,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 3
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 3,
+          "k": 3,
+          "v_p_A": 1,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 9
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 3,
+          "k": 4,
+          "v_p_A": 1,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 27
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 5,
+          "k": 1,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 5,
+          "k": 2,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 5
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 5,
+          "k": 3,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 25
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 5,
+          "k": 4,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 125
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 7,
+          "k": 1,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 7,
+          "k": 2,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 7
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 7,
+          "k": 3,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 49
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 7,
+          "k": 4,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 343
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 11,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 11
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 11,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 121
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 11,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 1331
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 11,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 14641
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 13,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 13
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 13,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 169
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 13,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 2197
+        },
+        {
+          "anchor": "K(4,4)",
+          "A": 840,
+          "p": 13,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 28561
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 2,
+          "k": 1,
+          "v_p_A": 4,
+          "gcd_A_pk": 2,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 2,
+          "k": 2,
+          "v_p_A": 4,
+          "gcd_A_pk": 4,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 2,
+          "k": 3,
+          "v_p_A": 4,
+          "gcd_A_pk": 8,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 2,
+          "k": 4,
+          "v_p_A": 4,
+          "gcd_A_pk": 16,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 3,
+          "k": 1,
+          "v_p_A": 2,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 3,
+          "k": 2,
+          "v_p_A": 2,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 3,
+          "k": 3,
+          "v_p_A": 2,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 3
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 3,
+          "k": 4,
+          "v_p_A": 2,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 9
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 5,
+          "k": 1,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 5,
+          "k": 2,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 5
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 5,
+          "k": 3,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 25
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 5,
+          "k": 4,
+          "v_p_A": 1,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 125
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 7,
+          "k": 1,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 7,
+          "k": 2,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 7
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 7,
+          "k": 3,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 49
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 7,
+          "k": 4,
+          "v_p_A": 1,
+          "gcd_A_pk": 7,
+          "period_pk_over_gcd": 343
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 11,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 11
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 11,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 121
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 11,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 1331
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 11,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 14641
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 13,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 13
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 13,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 169
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 13,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 2197
+        },
+        {
+          "anchor": "7!",
+          "A": 5040,
+          "p": 13,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 28561
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 2,
+          "k": 1,
+          "v_p_A": 8,
+          "gcd_A_pk": 2,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 2,
+          "k": 2,
+          "v_p_A": 8,
+          "gcd_A_pk": 4,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 2,
+          "k": 3,
+          "v_p_A": 8,
+          "gcd_A_pk": 8,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 2,
+          "k": 4,
+          "v_p_A": 8,
+          "gcd_A_pk": 16,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 3,
+          "k": 1,
+          "v_p_A": 4,
+          "gcd_A_pk": 3,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 3,
+          "k": 2,
+          "v_p_A": 4,
+          "gcd_A_pk": 9,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 3,
+          "k": 3,
+          "v_p_A": 4,
+          "gcd_A_pk": 27,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 3,
+          "k": 4,
+          "v_p_A": 4,
+          "gcd_A_pk": 81,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 5,
+          "k": 1,
+          "v_p_A": 2,
+          "gcd_A_pk": 5,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 5,
+          "k": 2,
+          "v_p_A": 2,
+          "gcd_A_pk": 25,
+          "period_pk_over_gcd": 1
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 5,
+          "k": 3,
+          "v_p_A": 2,
+          "gcd_A_pk": 25,
+          "period_pk_over_gcd": 5
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 5,
+          "k": 4,
+          "v_p_A": 2,
+          "gcd_A_pk": 25,
+          "period_pk_over_gcd": 25
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 7,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 7
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 7,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 49
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 7,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 343
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 7,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 2401
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 11,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 11
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 11,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 121
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 11,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 1331
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 11,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 14641
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 13,
+          "k": 1,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 13
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 13,
+          "k": 2,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 169
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 13,
+          "k": 3,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 2197
+        },
+        {
+          "anchor": "(6!)^2",
+          "A": 518400,
+          "p": 13,
+          "k": 4,
+          "v_p_A": 0,
+          "gcd_A_pk": 1,
+          "period_pk_over_gcd": 28561
+        }
+      ],
+      "newton_shadow_bomb": {
+        "delta3_zero_families_verified": 45,
+        "squared_gear_orbits": [
+          {
+            "p": 5,
+            "E": 720,
+            "q": 13,
+            "orbit_period": 2,
+            "half_q_minus_1": 6,
+            "divides_half_q_minus_1": true
+          },
+          {
+            "p": 7,
+            "E": 720,
+            "q": 17,
+            "orbit_period": 8,
+            "half_q_minus_1": 8,
+            "divides_half_q_minus_1": true
+          },
+          {
+            "p": 11,
+            "E": 5040,
+            "q": 29,
+            "orbit_period": 14,
+            "half_q_minus_1": 14,
+            "divides_half_q_minus_1": true
+          },
+          {
+            "p": 13,
+            "E": 5040,
+            "q": 31,
+            "orbit_period": 15,
+            "half_q_minus_1": 15,
+            "divides_half_q_minus_1": true
+          }
+        ],
+        "wave_anchored_bomb_census": [
+          {
+            "frame": "4!=24",
+            "interval": [
+              24,
+              576
+            ],
+            "total_integers": 552,
+            "primes_PA": 96,
+            "squarefree_composites": 239,
+            "pure_square_bombs_D1_Tgt1": 19,
+            "mixed_shadow_bombs_Dgt1_Tgt1": 198,
+            "total_shadow_bombs_Tgt1": 217,
+            "shadow_bomb_share": 0.393116,
+            "max_rho_A": 5,
+            "max_rho_B": 5
+          },
+          {
+            "frame": "5!=120",
+            "interval": [
+              120,
+              14400
+            ],
+            "total_integers": 14280,
+            "primes_PA": 1656,
+            "squarefree_composites": 7021,
+            "pure_square_bombs_D1_Tgt1": 109,
+            "mixed_shadow_bombs_Dgt1_Tgt1": 5494,
+            "total_shadow_bombs_Tgt1": 5603,
+            "shadow_bomb_share": 0.392367,
+            "max_rho_A": 7,
+            "max_rho_B": 6
+          },
+          {
+            "frame": "6!=720",
+            "interval": [
+              720,
+              518400
+            ],
+            "total_integers": 517680,
+            "primes_PA": 42810,
+            "squarefree_composites": 271895,
+            "pure_square_bombs_D1_Tgt1": 693,
+            "mixed_shadow_bombs_Dgt1_Tgt1": 202282,
+            "total_shadow_bombs_Tgt1": 202975,
+            "shadow_bomb_share": 0.392086,
+            "max_rho_A": 10,
+            "max_rho_B": 7
+          }
+        ]
+      }
+    },
+    "part_c_omega_depth_squarefull_smooth_decay": {
+      "max_N": 518400,
+      "pi_518400_via_pulses": 42938,
+      "prefix_frames": [
+        {
+          "frame": "5!=120",
+          "kind": "Factorial",
+          "N": 120,
+          "N_anchor": 5,
+          "omega_1_to_7_and_8plus": {
+            "1": 30,
+            "2": 39,
+            "3": 28,
+            "4": 13,
+            "5": 7,
+            "6": 2,
+            "7": 0,
+            "8+": 0
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 30,
+              "share": 0.252101,
+              "poisson_pred": 25.065,
+              "sathe_selberg_pred": 25.065,
+              "obs_over_poisson": 1.1969,
+              "obs_over_sathe": 1.1969,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 39,
+              "share": 0.327731,
+              "poisson_pred": 39.252,
+              "sathe_selberg_pred": 39.937,
+              "obs_over_poisson": 0.9936,
+              "obs_over_sathe": 0.9765,
+              "z_ratio": 0.638567,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 28,
+              "share": 0.235294,
+              "poisson_pred": 30.735,
+              "sathe_selberg_pred": 32.272,
+              "obs_over_poisson": 0.911,
+              "obs_over_sathe": 0.8676,
+              "z_ratio": 1.277134,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 13,
+              "share": 0.109244,
+              "poisson_pred": 16.044,
+              "sathe_selberg_pred": 77.252,
+              "obs_over_poisson": 0.8103,
+              "obs_over_sathe": 0.1683,
+              "z_ratio": 1.915701,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 7,
+              "share": 0.058824,
+              "poisson_pred": 6.281,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.1145,
+              "obs_over_sathe": null,
+              "z_ratio": 2.554268,
+              "pole_blocked_z_ge_2": true
+            },
+            "6": {
+              "observed": 2,
+              "share": 0.016807,
+              "poisson_pred": 1.967,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.0168,
+              "obs_over_sathe": null,
+              "z_ratio": 3.192835,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 0,
+              "share": 0.0,
+              "poisson_pred": 0.513,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 0.0,
+              "obs_over_sathe": null,
+              "z_ratio": 3.831401,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 2,
+            "share_all": 0.016807,
+            "coprime_carrier_count": 31,
+            "coprime_ext_sqfull_count": 1,
+            "coprime_ext_sqfull_share": 0.032258,
+            "total_sqfull_count": 45
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 5,
+            "Psi_N_y": 35,
+            "smooth_share_obs": 0.29166667,
+            "Psi_7_smooth": 49,
+            "Psi_11_smooth": 59,
+            "dickman_u": 2.974636,
+            "dickman_rho_u": 0.05113083,
+            "inv_N_factorial": 0.008333333,
+            "inv_2N_factorial": 2.755732e-07
+          }
+        },
+        {
+          "frame": "7#=210",
+          "kind": "Primorial",
+          "N": 210,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 46,
+            "2": 68,
+            "3": 49,
+            "4": 27,
+            "5": 13,
+            "6": 4,
+            "7": 2,
+            "8+": 0
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 46,
+              "share": 0.220096,
+              "poisson_pred": 39.274,
+              "sathe_selberg_pred": 39.274,
+              "obs_over_poisson": 1.1713,
+              "obs_over_sathe": 1.1713,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 68,
+              "share": 0.325359,
+              "poisson_pred": 65.844,
+              "sathe_selberg_pred": 67.235,
+              "obs_over_poisson": 1.0327,
+              "obs_over_sathe": 1.0114,
+              "z_ratio": 0.596461,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 49,
+              "share": 0.23445,
+              "poisson_pred": 55.196,
+              "sathe_selberg_pred": 56.52,
+              "obs_over_poisson": 0.8877,
+              "obs_over_sathe": 0.8669,
+              "z_ratio": 1.192922,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 27,
+              "share": 0.129187,
+              "poisson_pred": 30.846,
+              "sathe_selberg_pred": 66.678,
+              "obs_over_poisson": 0.8753,
+              "obs_over_sathe": 0.4049,
+              "z_ratio": 1.789383,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 13,
+              "share": 0.062201,
+              "poisson_pred": 12.929,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.0055,
+              "obs_over_sathe": null,
+              "z_ratio": 2.385844,
+              "pole_blocked_z_ge_2": true
+            },
+            "6": {
+              "observed": 4,
+              "share": 0.019139,
+              "poisson_pred": 4.335,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 0.9227,
+              "obs_over_sathe": null,
+              "z_ratio": 2.982305,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 2,
+              "share": 0.009569,
+              "poisson_pred": 1.211,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.6515,
+              "obs_over_sathe": null,
+              "z_ratio": 3.578766,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 2,
+            "share_all": 0.009569,
+            "coprime_carrier_count": 47,
+            "coprime_ext_sqfull_count": 2,
+            "coprime_ext_sqfull_share": 0.042553,
+            "total_sqfull_count": 81
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 7,
+            "Psi_N_y": 67,
+            "smooth_share_obs": 0.31904762,
+            "Psi_7_smooth": 67,
+            "Psi_11_smooth": 83,
+            "dickman_u": 2.74787,
+            "dickman_rho_u": 0.0810764,
+            "inv_N_factorial": 0.0001984127,
+            "inv_2N_factorial": 1.147075e-11
+          }
+        },
+        {
+          "frame": "6!=720",
+          "kind": "Factorial",
+          "N": 720,
+          "N_anchor": 6,
+          "omega_1_to_7_and_8plus": {
+            "1": 128,
+            "2": 218,
+            "3": 178,
+            "4": 103,
+            "5": 54,
+            "6": 22,
+            "7": 11,
+            "8+": 5
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 128,
+              "share": 0.178025,
+              "poisson_pred": 109.435,
+              "sathe_selberg_pred": 109.435,
+              "obs_over_poisson": 1.1696,
+              "obs_over_sathe": 1.1696,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 218,
+              "share": 0.303199,
+              "poisson_pred": 206.167,
+              "sathe_selberg_pred": 211.639,
+              "obs_over_poisson": 1.0574,
+              "obs_over_sathe": 1.0301,
+              "z_ratio": 0.530808,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 178,
+              "share": 0.247566,
+              "poisson_pred": 194.201,
+              "sathe_selberg_pred": 194.896,
+              "obs_over_poisson": 0.9166,
+              "obs_over_sathe": 0.9133,
+              "z_ratio": 1.061616,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 103,
+              "share": 0.143255,
+              "poisson_pred": 121.953,
+              "sathe_selberg_pred": 164.989,
+              "obs_over_poisson": 0.8446,
+              "obs_over_sathe": 0.6243,
+              "z_ratio": 1.592424,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 54,
+              "share": 0.075104,
+              "poisson_pred": 57.437,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 0.9402,
+              "obs_over_sathe": null,
+              "z_ratio": 2.123231,
+              "pole_blocked_z_ge_2": true
+            },
+            "6": {
+              "observed": 22,
+              "share": 0.030598,
+              "poisson_pred": 21.642,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.0165,
+              "obs_over_sathe": null,
+              "z_ratio": 2.654039,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 11,
+              "share": 0.015299,
+              "poisson_pred": 6.795,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.6188,
+              "obs_over_sathe": null,
+              "z_ratio": 3.184847,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 27,
+            "share_all": 0.037552,
+            "coprime_carrier_count": 191,
+            "coprime_ext_sqfull_count": 9,
+            "coprime_ext_sqfull_share": 0.04712,
+            "total_sqfull_count": 279
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 5,
+            "Psi_N_y": 75,
+            "smooth_share_obs": 0.10416667,
+            "Psi_7_smooth": 121,
+            "Psi_11_smooth": 162,
+            "dickman_u": 4.087919,
+            "dickman_rho_u": 0.003917587,
+            "inv_N_factorial": 0.001388889,
+            "inv_2N_factorial": 2.087676e-09
+          }
+        },
+        {
+          "frame": "K(4,4)=840",
+          "kind": "K-orial",
+          "N": 840,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 146,
+            "2": 252,
+            "3": 207,
+            "4": 124,
+            "5": 61,
+            "6": 30,
+            "7": 13,
+            "8+": 6
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 146,
+              "share": 0.174017,
+              "poisson_pred": 124.751,
+              "sathe_selberg_pred": 124.751,
+              "obs_over_poisson": 1.1703,
+              "obs_over_sathe": 1.1703,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 252,
+              "share": 0.300358,
+              "poisson_pred": 237.911,
+              "sathe_selberg_pred": 244.344,
+              "obs_over_poisson": 1.0592,
+              "obs_over_sathe": 1.0313,
+              "z_ratio": 0.524362,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 207,
+              "share": 0.246722,
+              "poisson_pred": 226.857,
+              "sathe_selberg_pred": 227.439,
+              "obs_over_poisson": 0.9125,
+              "obs_over_sathe": 0.9101,
+              "z_ratio": 1.048723,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 124,
+              "share": 0.147795,
+              "poisson_pred": 144.212,
+              "sathe_selberg_pred": 189.903,
+              "obs_over_poisson": 0.8598,
+              "obs_over_sathe": 0.653,
+              "z_ratio": 1.573085,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 61,
+              "share": 0.072706,
+              "poisson_pred": 68.756,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 0.8872,
+              "obs_over_sathe": null,
+              "z_ratio": 2.097447,
+              "pole_blocked_z_ge_2": true
+            },
+            "6": {
+              "observed": 30,
+              "share": 0.035757,
+              "poisson_pred": 26.225,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.1439,
+              "obs_over_sathe": null,
+              "z_ratio": 2.621809,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 13,
+              "share": 0.015495,
+              "poisson_pred": 8.335,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.5597,
+              "obs_over_sathe": null,
+              "z_ratio": 3.14617,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 15,
+            "share_all": 0.017878,
+            "coprime_carrier_count": 191,
+            "coprime_ext_sqfull_count": 5,
+            "coprime_ext_sqfull_share": 0.026178,
+            "total_sqfull_count": 327
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 7,
+            "Psi_N_y": 130,
+            "smooth_share_obs": 0.1547619,
+            "Psi_7_smooth": 130,
+            "Psi_11_smooth": 175,
+            "dickman_u": 3.460284,
+            "dickman_rho_u": 0.01758898,
+            "inv_N_factorial": 0.0001984127,
+            "inv_2N_factorial": 1.147075e-11
+          }
+        },
+        {
+          "frame": "11#=2310",
+          "kind": "Primorial",
+          "N": 2310,
+          "N_anchor": 11,
+          "omega_1_to_7_and_8plus": {
+            "1": 343,
+            "2": 658,
+            "3": 583,
+            "4": 368,
+            "5": 190,
+            "6": 96,
+            "7": 41,
+            "8+": 30
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 343,
+              "share": 0.148549,
+              "poisson_pred": 298.257,
+              "sathe_selberg_pred": 298.257,
+              "obs_over_poisson": 1.15,
+              "obs_over_sathe": 1.15,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 658,
+              "share": 0.284972,
+              "poisson_pred": 610.546,
+              "sathe_selberg_pred": 628.658,
+              "obs_over_poisson": 1.0777,
+              "obs_over_sathe": 1.0467,
+              "z_ratio": 0.488508,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 583,
+              "share": 0.25249,
+              "poisson_pred": 624.908,
+              "sathe_selberg_pred": 624.541,
+              "obs_over_poisson": 0.9329,
+              "obs_over_sathe": 0.9335,
+              "z_ratio": 0.977017,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 368,
+              "share": 0.159376,
+              "poisson_pred": 426.406,
+              "sathe_selberg_pred": 499.943,
+              "obs_over_poisson": 0.863,
+              "obs_over_sathe": 0.7361,
+              "z_ratio": 1.465525,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 190,
+              "share": 0.082287,
+              "poisson_pred": 218.218,
+              "sathe_selberg_pred": 1864.417,
+              "obs_over_poisson": 0.8707,
+              "obs_over_sathe": 0.1019,
+              "z_ratio": 1.954033,
+              "pole_blocked_z_ge_2": false
+            },
+            "6": {
+              "observed": 96,
+              "share": 0.041576,
+              "poisson_pred": 89.341,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.0745,
+              "obs_over_sathe": null,
+              "z_ratio": 2.442542,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 41,
+              "share": 0.017757,
+              "poisson_pred": 30.481,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.3451,
+              "obs_over_sathe": null,
+              "z_ratio": 2.93105,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 38,
+            "share_all": 0.016457,
+            "coprime_carrier_count": 479,
+            "coprime_ext_sqfull_count": 11,
+            "coprime_ext_sqfull_share": 0.022965,
+            "total_sqfull_count": 905
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 11,
+            "Psi_N_y": 282,
+            "smooth_share_obs": 0.12207792,
+            "Psi_7_smooth": 198,
+            "Psi_11_smooth": 282,
+            "dickman_u": 3.229917,
+            "dickman_rho_u": 0.02963042,
+            "inv_N_factorial": 2.505211e-08,
+            "inv_2N_factorial": 8.896791e-22
+          }
+        },
+        {
+          "frame": "7!=5040",
+          "kind": "Factorial",
+          "N": 5040,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 675,
+            "2": 1372,
+            "3": 1286,
+            "4": 839,
+            "5": 455,
+            "6": 227,
+            "7": 104,
+            "8+": 81
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 675,
+              "share": 0.133955,
+              "poisson_pred": 591.191,
+              "sathe_selberg_pred": 591.191,
+              "obs_over_poisson": 1.1418,
+              "obs_over_sathe": 1.1418,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 1372,
+              "share": 0.272276,
+              "poisson_pred": 1266.936,
+              "sathe_selberg_pred": 1306.357,
+              "obs_over_poisson": 1.0829,
+              "obs_over_sathe": 1.0502,
+              "z_ratio": 0.466631,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 1286,
+              "share": 0.255209,
+              "poisson_pred": 1357.535,
+              "sathe_selberg_pred": 1356.506,
+              "obs_over_poisson": 0.9473,
+              "obs_over_sathe": 0.948,
+              "z_ratio": 0.933262,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 839,
+              "share": 0.166501,
+              "poisson_pred": 969.743,
+              "sathe_selberg_pred": 1082.525,
+              "obs_over_poisson": 0.8652,
+              "obs_over_sathe": 0.775,
+              "z_ratio": 1.399892,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 455,
+              "share": 0.090296,
+              "poisson_pred": 519.545,
+              "sathe_selberg_pred": 1650.522,
+              "obs_over_poisson": 0.8758,
+              "obs_over_sathe": 0.2757,
+              "z_ratio": 1.866523,
+              "pole_blocked_z_ge_2": false
+            },
+            "6": {
+              "observed": 227,
+              "share": 0.045049,
+              "poisson_pred": 222.679,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.0194,
+              "obs_over_sathe": null,
+              "z_ratio": 2.333154,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 104,
+              "share": 0.020639,
+              "poisson_pred": 79.534,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.3076,
+              "obs_over_sathe": null,
+              "z_ratio": 2.799785,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 132,
+            "share_all": 0.026196,
+            "coprime_carrier_count": 1151,
+            "coprime_ext_sqfull_count": 35,
+            "coprime_ext_sqfull_share": 0.030408,
+            "total_sqfull_count": 1972
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 7,
+            "Psi_N_y": 265,
+            "smooth_share_obs": 0.05257937,
+            "Psi_7_smooth": 265,
+            "Psi_11_smooth": 394,
+            "dickman_u": 4.381066,
+            "dickman_rho_u": 0.001848064,
+            "inv_N_factorial": 0.0001984127,
+            "inv_2N_factorial": 1.147075e-11
+          }
+        },
+        {
+          "frame": "K(20,3)=9240",
+          "kind": "K-orial",
+          "N": 9240,
+          "N_anchor": 11,
+          "omega_1_to_7_and_8plus": {
+            "1": 1145,
+            "2": 2441,
+            "3": 2365,
+            "4": 1582,
+            "5": 884,
+            "6": 444,
+            "7": 208,
+            "8+": 170
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 1145,
+              "share": 0.123931,
+              "poisson_pred": 1011.904,
+              "sathe_selberg_pred": 1011.904,
+              "obs_over_poisson": 1.1315,
+              "obs_over_sathe": 1.1315,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 2441,
+              "share": 0.264206,
+              "poisson_pred": 2238.037,
+              "sathe_selberg_pred": 2309.659,
+              "obs_over_poisson": 1.0907,
+              "obs_over_sathe": 1.0569,
+              "z_ratio": 0.452139,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 2365,
+              "share": 0.25598,
+              "poisson_pred": 2474.942,
+              "sathe_selberg_pred": 2474.278,
+              "obs_over_poisson": 0.9556,
+              "obs_over_sathe": 0.9558,
+              "z_ratio": 0.904279,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 1582,
+              "share": 0.171231,
+              "poisson_pred": 1824.616,
+              "sathe_selberg_pred": 1985.202,
+              "obs_over_poisson": 0.867,
+              "obs_over_sathe": 0.7969,
+              "z_ratio": 1.356418,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 884,
+              "share": 0.095681,
+              "poisson_pred": 1008.879,
+              "sathe_selberg_pred": 2356.614,
+              "obs_over_poisson": 0.8762,
+              "obs_over_sathe": 0.3751,
+              "z_ratio": 1.808557,
+              "pole_blocked_z_ge_2": false
+            },
+            "6": {
+              "observed": 444,
+              "share": 0.048057,
+              "poisson_pred": 446.269,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 0.9949,
+              "obs_over_sathe": null,
+              "z_ratio": 2.260697,
+              "pole_blocked_z_ge_2": true
+            },
+            "7": {
+              "observed": 208,
+              "share": 0.022513,
+              "poisson_pred": 164.503,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.2644,
+              "obs_over_sathe": null,
+              "z_ratio": 2.712836,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 179,
+            "share_all": 0.019374,
+            "coprime_carrier_count": 1919,
+            "coprime_ext_sqfull_count": 42,
+            "coprime_ext_sqfull_share": 0.021886,
+            "total_sqfull_count": 3616
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 11,
+            "Psi_N_y": 504,
+            "smooth_share_obs": 0.05454545,
+            "Psi_7_smooth": 328,
+            "Psi_11_smooth": 504,
+            "dickman_u": 3.808047,
+            "dickman_rho_u": 0.007801635,
+            "inv_N_factorial": 2.505211e-08,
+            "inv_2N_factorial": 8.896791e-22
+          }
+        },
+        {
+          "frame": "(6!)^2=518400",
+          "kind": "Squarorial",
+          "N": 518400,
+          "N_anchor": 6,
+          "omega_1_to_7_and_8plus": {
+            "1": 42938,
+            "2": 112102,
+            "3": 130929,
+            "4": 101285,
+            "5": 62778,
+            "6": 34415,
+            "7": 17583,
+            "8+": 16369
+          },
+          "sathe_selberg_comparison": {
+            "1": {
+              "observed": 42938,
+              "share": 0.082828,
+              "poisson_pred": 39396.58,
+              "sathe_selberg_pred": 39396.58,
+              "obs_over_poisson": 1.0899,
+              "obs_over_sathe": 1.0899,
+              "z_ratio": 0.0,
+              "pole_blocked_z_ge_2": false
+            },
+            "2": {
+              "observed": 112102,
+              "share": 0.216247,
+              "poisson_pred": 101527.672,
+              "sathe_selberg_pred": 105088.78,
+              "obs_over_poisson": 1.1042,
+              "obs_over_sathe": 1.0667,
+              "z_ratio": 0.388038,
+              "pole_blocked_z_ge_2": false
+            },
+            "3": {
+              "observed": 130929,
+              "share": 0.252564,
+              "poisson_pred": 130821.863,
+              "sathe_selberg_pred": 131631.476,
+              "obs_over_poisson": 1.0008,
+              "obs_over_sathe": 0.9947,
+              "z_ratio": 0.776076,
+              "pole_blocked_z_ge_2": false
+            },
+            "4": {
+              "observed": 101285,
+              "share": 0.19538,
+              "poisson_pred": 112378.951,
+              "sathe_selberg_pred": 114367.555,
+              "obs_over_poisson": 0.9013,
+              "obs_over_sathe": 0.8856,
+              "z_ratio": 1.164114,
+              "pole_blocked_z_ge_2": false
+            },
+            "5": {
+              "observed": 62778,
+              "share": 0.1211,
+              "poisson_pred": 72402.053,
+              "sathe_selberg_pred": 92814.61,
+              "obs_over_poisson": 0.8671,
+              "obs_over_sathe": 0.6764,
+              "z_ratio": 1.552151,
+              "pole_blocked_z_ge_2": false
+            },
+            "6": {
+              "observed": 34415,
+              "share": 0.066387,
+              "poisson_pred": 37317.005,
+              "sathe_selberg_pred": 247942.531,
+              "obs_over_poisson": 0.9222,
+              "obs_over_sathe": 0.1388,
+              "z_ratio": 1.940189,
+              "pole_blocked_z_ge_2": false
+            },
+            "7": {
+              "observed": 17583,
+              "share": 0.033918,
+              "poisson_pred": 16028.077,
+              "sathe_selberg_pred": null,
+              "obs_over_poisson": 1.097,
+              "obs_over_sathe": null,
+              "z_ratio": 2.328227,
+              "pole_blocked_z_ge_2": true
+            }
+          },
+          "external_squarefull_gt_Nanchor": {
+            "count_all": 25932,
+            "share_all": 0.050023,
+            "coprime_carrier_count": 138239,
+            "coprime_ext_sqfull_count": 6932,
+            "coprime_ext_sqfull_share": 0.050145,
+            "total_sqfull_count": 203254
+          },
+          "smooth_tail_vs_dickman_and_factorial": {
+            "y_smooth": 5,
+            "Psi_N_y": 444,
+            "smooth_share_obs": 0.00085648,
+            "Psi_7_smooth": 1080,
+            "Psi_11_smooth": 2005,
+            "dickman_u": 8.175837,
+            "dickman_rho_u": 1.746231e-08,
+            "inv_N_factorial": 0.001388889,
+            "inv_2N_factorial": 2.087676e-09
+          }
+        }
+      ],
+      "wave1_and_7fac_aligned_slices": [
+        {
+          "slice": "Wave1_5!_[121,240]",
+          "kind": "Wave1_Factorial",
+          "interval": [
+            121,
+            240
+          ],
+          "width": 120,
+          "N_anchor": 5,
+          "omega_1_to_7_and_8plus": {
+            "1": 22,
+            "2": 39,
+            "3": 27,
+            "4": 19,
+            "5": 6,
+            "6": 5,
+            "7": 2,
+            "8+": 0
+          },
+          "omega_shares": {
+            "1": 0.183333,
+            "2": 0.325,
+            "3": 0.225,
+            "4": 0.158333,
+            "5": 0.05,
+            "6": 0.041667,
+            "7": 0.016667,
+            "8+": 0.0
+          },
+          "ext_sqfull_count": 4,
+          "ext_sqfull_share": 0.033333,
+          "coprime_carrier_count": 32,
+          "coprime_ext_sqfull_count": 2,
+          "coprime_ext_sqfull_share": 0.0625,
+          "smooth_anchor_count": 13,
+          "smooth_anchor_share": 0.108333,
+          "smooth_7_count": 22,
+          "smooth_11_count": 30
+        },
+        {
+          "slice": "Wave1_7#_[211,420]",
+          "kind": "Wave1_Primorial",
+          "interval": [
+            211,
+            420
+          ],
+          "width": 210,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 35,
+            "2": 64,
+            "3": 52,
+            "4": 30,
+            "5": 16,
+            "6": 9,
+            "7": 2,
+            "8+": 2
+          },
+          "omega_shares": {
+            "1": 0.166667,
+            "2": 0.304762,
+            "3": 0.247619,
+            "4": 0.142857,
+            "5": 0.07619,
+            "6": 0.042857,
+            "7": 0.009524,
+            "8+": 0.009524
+          },
+          "ext_sqfull_count": 5,
+          "ext_sqfull_share": 0.02381,
+          "coprime_carrier_count": 48,
+          "coprime_ext_sqfull_count": 2,
+          "coprime_ext_sqfull_share": 0.041667,
+          "smooth_anchor_count": 28,
+          "smooth_anchor_share": 0.133333,
+          "smooth_7_count": 28,
+          "smooth_11_count": 40
+        },
+        {
+          "slice": "Wave1_6!_[721,1440]",
+          "kind": "Wave1_Factorial",
+          "interval": [
+            721,
+            1440
+          ],
+          "width": 720,
+          "N_anchor": 6,
+          "omega_1_to_7_and_8plus": {
+            "1": 100,
+            "2": 206,
+            "3": 179,
+            "4": 120,
+            "5": 59,
+            "6": 34,
+            "7": 11,
+            "8+": 11
+          },
+          "omega_shares": {
+            "1": 0.138889,
+            "2": 0.286111,
+            "3": 0.248611,
+            "4": 0.166667,
+            "5": 0.081944,
+            "6": 0.047222,
+            "7": 0.015278,
+            "8+": 0.015278
+          },
+          "ext_sqfull_count": 33,
+          "ext_sqfull_share": 0.045833,
+          "coprime_carrier_count": 192,
+          "coprime_ext_sqfull_count": 10,
+          "coprime_ext_sqfull_share": 0.052083,
+          "smooth_anchor_count": 21,
+          "smooth_anchor_share": 0.029167,
+          "smooth_7_count": 42,
+          "smooth_11_count": 65
+        },
+        {
+          "slice": "Wave1_K(4,4)_[841,1680]",
+          "kind": "Wave1_Korial",
+          "interval": [
+            841,
+            1680
+          ],
+          "width": 840,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 117,
+            "2": 231,
+            "3": 218,
+            "4": 135,
+            "5": 76,
+            "6": 33,
+            "7": 17,
+            "8+": 13
+          },
+          "omega_shares": {
+            "1": 0.139286,
+            "2": 0.275,
+            "3": 0.259524,
+            "4": 0.160714,
+            "5": 0.090476,
+            "6": 0.039286,
+            "7": 0.020238,
+            "8+": 0.015476
+          },
+          "ext_sqfull_count": 22,
+          "ext_sqfull_share": 0.02619,
+          "coprime_carrier_count": 192,
+          "coprime_ext_sqfull_count": 5,
+          "coprime_ext_sqfull_share": 0.026042,
+          "smooth_anchor_count": 43,
+          "smooth_anchor_share": 0.05119,
+          "smooth_7_count": 43,
+          "smooth_11_count": 68
+        },
+        {
+          "slice": "Wave1_11#_[2311,4620]",
+          "kind": "Wave1_Primorial",
+          "interval": [
+            2311,
+            4620
+          ],
+          "width": 2310,
+          "N_anchor": 11,
+          "omega_1_to_7_and_8plus": {
+            "1": 280,
+            "2": 610,
+            "3": 594,
+            "4": 395,
+            "5": 227,
+            "6": 106,
+            "7": 57,
+            "8+": 41
+          },
+          "omega_shares": {
+            "1": 0.121212,
+            "2": 0.264069,
+            "3": 0.257143,
+            "4": 0.170996,
+            "5": 0.098268,
+            "6": 0.045887,
+            "7": 0.024675,
+            "8+": 0.017749
+          },
+          "ext_sqfull_count": 46,
+          "ext_sqfull_share": 0.019913,
+          "coprime_carrier_count": 480,
+          "coprime_ext_sqfull_count": 8,
+          "coprime_ext_sqfull_share": 0.016667,
+          "smooth_anchor_count": 99,
+          "smooth_anchor_share": 0.042857,
+          "smooth_7_count": 59,
+          "smooth_11_count": 99
+        },
+        {
+          "slice": "Wave1_7!_[5041,10080]",
+          "kind": "7!_aligned_t1",
+          "interval": [
+            5041,
+            10080
+          ],
+          "width": 5040,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 562,
+            "2": 1275,
+            "3": 1299,
+            "4": 892,
+            "5": 516,
+            "6": 261,
+            "7": 130,
+            "8+": 105
+          },
+          "omega_shares": {
+            "1": 0.111508,
+            "2": 0.252976,
+            "3": 0.257738,
+            "4": 0.176984,
+            "5": 0.102381,
+            "6": 0.051786,
+            "7": 0.025794,
+            "8+": 0.020833
+          },
+          "ext_sqfull_count": 147,
+          "ext_sqfull_share": 0.029167,
+          "coprime_carrier_count": 1152,
+          "coprime_ext_sqfull_count": 35,
+          "coprime_ext_sqfull_share": 0.030382,
+          "smooth_anchor_count": 73,
+          "smooth_anchor_share": 0.014484,
+          "smooth_7_count": 73,
+          "smooth_11_count": 128
+        },
+        {
+          "slice": "Wave1_K(20,3)_[9241,18480]",
+          "kind": "Wave1_Korial",
+          "interval": [
+            9241,
+            18480
+          ],
+          "width": 9240,
+          "N_anchor": 11,
+          "omega_1_to_7_and_8plus": {
+            "1": 971,
+            "2": 2257,
+            "3": 2378,
+            "4": 1689,
+            "5": 968,
+            "6": 513,
+            "7": 252,
+            "8+": 212
+          },
+          "omega_shares": {
+            "1": 0.105087,
+            "2": 0.244264,
+            "3": 0.257359,
+            "4": 0.182792,
+            "5": 0.104762,
+            "6": 0.055519,
+            "7": 0.027273,
+            "8+": 0.022944
+          },
+          "ext_sqfull_count": 197,
+          "ext_sqfull_share": 0.02132,
+          "coprime_carrier_count": 1920,
+          "coprime_ext_sqfull_count": 45,
+          "coprime_ext_sqfull_share": 0.023438,
+          "smooth_anchor_count": 155,
+          "smooth_anchor_share": 0.016775,
+          "smooth_7_count": 87,
+          "smooth_11_count": 155
+        },
+        {
+          "slice": "7!_t10_[50401,55440]",
+          "kind": "7!_aligned_t10",
+          "interval": [
+            50401,
+            55440
+          ],
+          "width": 5040,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 456,
+            "2": 1165,
+            "3": 1285,
+            "4": 954,
+            "5": 582,
+            "6": 301,
+            "7": 160,
+            "8+": 137
+          },
+          "omega_shares": {
+            "1": 0.090476,
+            "2": 0.231151,
+            "3": 0.25496,
+            "4": 0.189286,
+            "5": 0.115476,
+            "6": 0.059722,
+            "7": 0.031746,
+            "8+": 0.027183
+          },
+          "ext_sqfull_count": 151,
+          "ext_sqfull_share": 0.02996,
+          "coprime_carrier_count": 1152,
+          "coprime_ext_sqfull_count": 37,
+          "coprime_ext_sqfull_share": 0.032118,
+          "smooth_anchor_count": 16,
+          "smooth_anchor_share": 0.003175,
+          "smooth_7_count": 16,
+          "smooth_11_count": 31
+        },
+        {
+          "slice": "7!_t50_[252001,257040]",
+          "kind": "7!_aligned_t50",
+          "interval": [
+            252001,
+            257040
+          ],
+          "width": 5040,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 396,
+            "2": 1083,
+            "3": 1283,
+            "4": 968,
+            "5": 635,
+            "6": 338,
+            "7": 169,
+            "8+": 168
+          },
+          "omega_shares": {
+            "1": 0.078571,
+            "2": 0.214881,
+            "3": 0.254563,
+            "4": 0.192063,
+            "5": 0.125992,
+            "6": 0.067063,
+            "7": 0.033532,
+            "8+": 0.033333
+          },
+          "ext_sqfull_count": 152,
+          "ext_sqfull_share": 0.030159,
+          "coprime_carrier_count": 1152,
+          "coprime_ext_sqfull_count": 35,
+          "coprime_ext_sqfull_share": 0.030382,
+          "smooth_anchor_count": 5,
+          "smooth_anchor_share": 0.000992,
+          "smooth_7_count": 5,
+          "smooth_11_count": 9
+        },
+        {
+          "slice": "7!_t101_[509041,514080]",
+          "kind": "7!_aligned_t101",
+          "interval": [
+            509041,
+            514080
+          ],
+          "width": 5040,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 383,
+            "2": 1043,
+            "3": 1262,
+            "4": 1002,
+            "5": 637,
+            "6": 353,
+            "7": 186,
+            "8+": 174
+          },
+          "omega_shares": {
+            "1": 0.075992,
+            "2": 0.206944,
+            "3": 0.250397,
+            "4": 0.19881,
+            "5": 0.126389,
+            "6": 0.07004,
+            "7": 0.036905,
+            "8+": 0.034524
+          },
+          "ext_sqfull_count": 149,
+          "ext_sqfull_share": 0.029563,
+          "coprime_carrier_count": 1152,
+          "coprime_ext_sqfull_count": 34,
+          "coprime_ext_sqfull_share": 0.029514,
+          "smooth_anchor_count": 2,
+          "smooth_anchor_share": 0.000397,
+          "smooth_7_count": 2,
+          "smooth_11_count": 6
+        },
+        {
+          "slice": "6!_t719_top_[517681,518400]",
+          "kind": "6!_aligned_top",
+          "interval": [
+            517681,
+            518400
+          ],
+          "width": 720,
+          "N_anchor": 6,
+          "omega_1_to_7_and_8plus": {
+            "1": 53,
+            "2": 149,
+            "3": 194,
+            "4": 124,
+            "5": 100,
+            "6": 50,
+            "7": 26,
+            "8+": 24
+          },
+          "omega_shares": {
+            "1": 0.073611,
+            "2": 0.206944,
+            "3": 0.269444,
+            "4": 0.172222,
+            "5": 0.138889,
+            "6": 0.069444,
+            "7": 0.036111,
+            "8+": 0.033333
+          },
+          "ext_sqfull_count": 35,
+          "ext_sqfull_share": 0.048611,
+          "coprime_carrier_count": 192,
+          "coprime_ext_sqfull_count": 11,
+          "coprime_ext_sqfull_share": 0.057292,
+          "smooth_anchor_count": 1,
+          "smooth_anchor_share": 0.001389,
+          "smooth_7_count": 1,
+          "smooth_11_count": 1
+        },
+        {
+          "slice": "7!_tail_[513361,518400]",
+          "kind": "7!_top_cap_518400",
+          "interval": [
+            513361,
+            518400
+          ],
+          "width": 5040,
+          "N_anchor": 7,
+          "omega_1_to_7_and_8plus": {
+            "1": 391,
+            "2": 1009,
+            "3": 1315,
+            "4": 964,
+            "5": 649,
+            "6": 344,
+            "7": 200,
+            "8+": 168
+          },
+          "omega_shares": {
+            "1": 0.077579,
+            "2": 0.200198,
+            "3": 0.260913,
+            "4": 0.19127,
+            "5": 0.12877,
+            "6": 0.068254,
+            "7": 0.039683,
+            "8+": 0.033333
+          },
+          "ext_sqfull_count": 159,
+          "ext_sqfull_share": 0.031548,
+          "coprime_carrier_count": 1152,
+          "coprime_ext_sqfull_count": 40,
+          "coprime_ext_sqfull_share": 0.034722,
+          "smooth_anchor_count": 3,
+          "smooth_anchor_share": 0.000595,
+          "smooth_7_count": 3,
+          "smooth_11_count": 5
+        }
+      ],
+      "squarorial_720_horizon_ext_sqfull_gt_720": 0
+    },
+    "guardrails_and_positive_findings": {
+      "R12-POS-OMC1": "2D midpoint-centered Complex OMC around M = E/2 preserves both exact 6-cardinality conservation laws and disjoint LPF owner partitions across all 24 Gaussian targets (min W = 13) and 18 Eisenstein targets (min W = 18) up to N(E) <= 25,000, rescuing all 1D real-axis collapsed targets (W = 0 on Z[i] 4k and Z[omega] E_0 != 1 mod 3).",
+      "R12-POS-CAY1": "Exact Fraction Cayley-Angle X^k identity cayleyU(pi^k) == (cayleyU(pi))^k and Re == chebyshevT(k, (a^2 - b^2)/p) hold across 100% of split primes p <= 1,000 (80 primes, k = 1..8, 640 checks); moreover T_2((a^2-b^2)/p) > 0 is algebraically identical to Squier H_3 Cone membership b^4 + a^4 > 6 a^2 b^2.",
+      "R12-POS-FLOG1": "Exact #016/#013 factorization up to (6!)^2 = 518,400 confirms external squarefull shares q^2 (q > N_anchor) stay bounded (~5.01% coprime / 5.00% all for N_anchor=6, ~2.95%-3.47% coprime / ~2.62%-3.15% all for N_anchor=7 across 7!-aligned slices, ~2.19%-2.34% coprime / ~1.65%-1.99% all for N_anchor=11) and smooth-tail densities Psi(X, y)/X decay rapidly (29.1667% at 5!=120 down to 0.0856% at (6!)^2=518,400 for 5-smooth) while Omega-depth shares stabilize across 7!-aligned waves.",
+      "R12-GUARD-ZW1": "Eisenstein Z[omega] exhibits an exact 2/3-density real-axis 1D collapse analogue of COMPLEX-OMC-GUARD-1: since real-axis Eisenstein primes require p == 2 (mod 3), 1D sums (a,0)+(b,0) satisfy E_0 == 1 (mod 3), forcing W = 0 identically on every even real target E_0 == 0 or 2 (mod 3) unless lifted to 2D midpoint-centered OMC.",
+      "R12-GUARD-SATHE1": "For Omega(n) = k (with multiplicity) at finite Factorial/Squarorial scales <= 518,400, the Sathe-Selberg G((k-1)/log log X) factor encounters the classical p = 2 pole (z >= 2) once k >= 1 + 2 log log X (k >= 7 at X = 518,400, with z = 1.940 already inflating G(z) at k = 6 to 247,942.5 vs. 34,415 observed), so high-depth Omega >= 6 tails are governed by 2-adic / small-prime power clustering rather than naive G(z)."
+    }
+  }
+}
