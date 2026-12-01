@@ -19,23 +19,41 @@ open ExactFlickerTheorem.PrimePulseGenerator.PrimePulseGeneratorSource ExactFlic
 -- SECTION 1: DUAL-CHANNEL ZERO-`mod`/`gcd`/`abs` DIVISIBILITY PULSE
 def bPulseℤ (v m : ℤ) : ℤ := (m / v) - ((m - 1) / v)
 private lemma bPulseℤ_zero_of_not_dvd {v m : ℤ} (hv : 0 < v) (hd : ¬ (v ∣ m)) : bPulseℤ v m = 0 := by
-  have hv_ne := ne_of_gt hv; have hdm := Int.mul_ediv_add_emod m v; have hr0 := Int.emod_nonneg m hv_ne; have hrv := Int.emod_lt_of_pos m hv
-  have hr1 : 1 ≤ m % v := Int.add_one_le_of_lt (lt_of_le_of_ne hr0 (Ne.symm fun h0 => hd (Int.dvd_of_emod_eq_zero h0)))
-  have hrem : (m % v - 1) / v = 0 := Int.ediv_eq_zero_of_lt (by linarith) (by linarith)
-  unfold bPulseℤ; rw [show m - 1 = (m % v - 1) + (m / v) * v by linarith, Int.add_mul_ediv_right _ _ hv_ne, hrem, zero_add, sub_self]
+  have hv_ne : v ≠ 0 := Int.ne_of_gt hv; have hdm := Int.mul_ediv_add_emod m v; have hr0 := Int.emod_nonneg m hv_ne; have hrv := Int.emod_lt_of_pos m hv
+  have hr1 : 1 ≤ m % v := Int.add_one_le_of_lt ((Int.lt_or_eq_of_le hr0).resolve_right (fun h0 => hd (Int.dvd_of_emod_eq_zero h0.symm)))
+  have hr1_nn : 0 ≤ m % v - 1 := by
+    have h := Int.add_le_add_right hr1 (-1)
+    rwa [show (1 : ℤ) + -1 = 0 by rfl, show m % v + -1 = m % v - 1 by ring] at h
+  have hr1_lt : m % v - 1 < v :=
+    Int.lt_trans (Int.lt_iff_add_one_le.mpr (by rw [show m % v - 1 + 1 = m % v by ring])) hrv
+  have hrem : (m % v - 1) / v = 0 := Int.ediv_eq_zero_of_lt hr1_nn hr1_lt
+  unfold bPulseℤ
+  rw [show m - 1 = (m % v - 1) + (m / v) * v by (conv_lhs => rw [← hdm]); ring, Int.add_mul_ediv_right _ _ hv_ne, hrem, Int.zero_add, Int.sub_self]
 theorem bPulseℤ_eq_one_iff_dvd {v m : ℤ} (hv : 0 < v) : bPulseℤ v m = 1 ↔ v ∣ m := by
-  have hv_ne := ne_of_gt hv; by_cases hd : v ∣ m
+  have hv_ne : v ≠ 0 := Int.ne_of_gt hv; by_cases hd : v ∣ m
   · rcases hd with ⟨k, rfl⟩; unfold bPulseℤ
-    have hrem : ((v - 1) + (k - 1) * v) / v = k - 1 := by rw [Int.add_mul_ediv_right _ _ hv_ne, Int.ediv_eq_zero_of_lt (by linarith) (by linarith), zero_add]
-    rw [show (v * k) / v = k by rw [mul_comm, Int.mul_ediv_cancel _ hv_ne], show v * k - 1 = (v - 1) + (k - 1) * v by ring, hrem]; exact ⟨fun _ => ⟨k, rfl⟩, fun _ => by ring⟩
-  · rw [bPulseℤ_zero_of_not_dvd hv hd]; exact ⟨fun h => absurd h (by norm_num), fun h => absurd h hd⟩
+    have hv1_nn : 0 ≤ v - 1 := by
+      have h := Int.add_le_add_right (Int.add_one_le_of_lt hv) (-1)
+      rwa [show (0 : ℤ) + 1 + -1 = 0 by rfl, show v + -1 = v - 1 by ring] at h
+    have hv1_lt : v - 1 < v := Int.lt_iff_add_one_le.mpr (by rw [show v - 1 + 1 = v by ring])
+    have hrem : ((v - 1) + (k - 1) * v) / v = k - 1 := by
+      rw [Int.add_mul_ediv_right _ _ hv_ne, Int.ediv_eq_zero_of_lt hv1_nn hv1_lt, Int.zero_add]
+    rw [show (v * k) / v = k by rw [Int.mul_comm, Int.mul_ediv_cancel _ hv_ne], show v * k - 1 = (v - 1) + (k - 1) * v by ring, hrem]
+    exact ⟨fun _ => ⟨k, rfl⟩, fun _ => by ring⟩
+  · rw [bPulseℤ_zero_of_not_dvd hv hd]; exact ⟨(fun h => by cases h), fun h => absurd h hd⟩
 theorem bPulseℤ_eq_zero_or_one {v m : ℤ} (hv : 0 < v) : bPulseℤ v m = 0 ∨ bPulseℤ v m = 1 :=
-  by_cases (fun hd : v ∣ m => Or.inr ((bPulseℤ_eq_one_iff_dvd hv).mpr hd)) (fun hd => Or.inl (bPulseℤ_zero_of_not_dvd hv hd))
+  if hd : v ∣ m then Or.inr ((bPulseℤ_eq_one_iff_dvd hv).mpr hd) else Or.inl (bPulseℤ_zero_of_not_dvd hv hd)
 theorem bPulseℤ_eq_zero_iff_not_dvd {v m : ℤ} (hv : 0 < v) : bPulseℤ v m = 0 ↔ ¬ (v ∣ m) := by
-  rw [← bPulseℤ_eq_one_iff_dvd hv]; rcases bPulseℤ_eq_zero_or_one hv (m := m) with h | h <;> simp [h]
+  rw [← bPulseℤ_eq_one_iff_dvd hv]; rcases bPulseℤ_eq_zero_or_one hv (m := m) with h | h <;> rw [h]
+  · exact ⟨(fun _ h1 => by cases h1), fun _ => rfl⟩
+  · exact ⟨(fun h1 => by cases h1), fun h1 => absurd rfl h1⟩
 private lemma bPulseℤ_mul_eq_one_iff {n a b : ℤ} (hn : 0 < n) : bPulseℤ n a * bPulseℤ n b = 1 ↔ n ∣ a ∧ n ∣ b := by
   rw [← bPulseℤ_eq_one_iff_dvd hn, ← bPulseℤ_eq_one_iff_dvd hn]
-  rcases bPulseℤ_eq_zero_or_one hn (m := a) with ha | ha <;> rcases bPulseℤ_eq_zero_or_one hn (m := b) with hb | hb <;> simp [ha, hb]
+  rcases bPulseℤ_eq_zero_or_one hn (m := a) with ha | ha <;> rcases bPulseℤ_eq_zero_or_one hn (m := b) with hb | hb <;> rw [ha, hb]
+  · exact ⟨(fun h => by cases h), fun h => by cases h.1⟩
+  · exact ⟨(fun h => by cases h), fun h => by cases h.1⟩
+  · exact ⟨(fun h => by cases h), fun h => by cases h.2⟩
+  · exact ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩
 def bPulseGauss (π α : GaussInt) : ℤ := let n := gaussNormSq π; let p := α * gaussConj π; bPulseℤ n p.re * bPulseℤ n p.im
 private lemma gauss_mul_conj_eq (π : GaussInt) : π * gaussConj π = ⟨gaussNormSq π, 0⟩ := by ext <;> [ (simp [gaussConj, gaussNormSq]); (simp [gaussConj]; ring) ]
 theorem bPulseGauss_eq_one_iff_dvd {π α : GaussInt} (hπ : π ≠ 0) : bPulseGauss π α = 1 ↔ π ∣ α := by
@@ -43,75 +61,206 @@ theorem bPulseGauss_eq_one_iff_dvd {π α : GaussInt} (hπ : π ≠ 0) : bPulseG
   · rintro ⟨⟨u, hu⟩, ⟨v, hv⟩⟩
     have hc_ne : gaussConj π ≠ 0 := fun hc => hπ (by have := congrArg gaussConj hc; rw [gaussConj_involutive] at this; exact this.trans (by ext <;> simp [gaussConj]))
     have hsub : α * gaussConj π = (π * ⟨u, v⟩) * gaussConj π := by rw [mul_assoc, mul_comm ⟨u, v⟩ (gaussConj π), ← mul_assoc, gauss_mul_conj_eq]; ext <;> simp [hu, hv]
-    exact ⟨⟨u, v⟩, sub_eq_zero.mp ((eq_zero_or_eq_zero_of_mul_eq_zero (by rw [sub_mul, hsub, sub_self])).resolve_right hc_ne)⟩
+    have hns : gaussNormSq (α - π * ⟨u, v⟩) * gaussNormSq (gaussConj π) = 0 := by
+      rw [← gaussNormSq_mul, sub_mul, hsub, sub_self, (gaussNormSq_eq_zero_iff 0).mpr rfl]
+    have hdiff0 := (gaussNormSq_eq_zero_iff _).mp ((Int.mul_eq_zero.mp hns).resolve_right (Int.ne_of_gt ((gaussNormSq_pos_iff _).mpr hc_ne)))
+    exact ⟨⟨u, v⟩, by ext <;> [exact Int.sub_eq_zero.mp (congrArg GaussInt.re hdiff0); exact Int.sub_eq_zero.mp (congrArg GaussInt.im hdiff0)]⟩
   · rintro ⟨q, rfl⟩; rw [show π * q * gaussConj π = q * ⟨gaussNormSq π, 0⟩ by rw [mul_comm π q, mul_assoc, gauss_mul_conj_eq]]; exact ⟨⟨q.re, by simp; ring⟩, ⟨q.im, by simp; ring⟩⟩
+instance instDecidableDvdGaussInt : DecidableRel (α := GaussInt) (· ∣ ·) := fun π α =>
+  if hπ : π = 0 then
+    decidable_of_iff (α = 0) (by rw [hπ]; exact (zero_dvd_iff (a := α)).symm)
+  else
+    decidable_of_iff (bPulseGauss π α = 1) (bPulseGauss_eq_one_iff_dvd hπ)
+instance instDecidableGaussInPrimaryQ1 : DecidablePred gaussInPrimaryQ1 := fun z =>
+  decidable_of_iff (0 < z.re ∧ 0 ≤ z.im) Iff.rfl
 theorem bPulseGauss_eq_zero_or_one {π α : GaussInt} (hπ : π ≠ 0) : bPulseGauss π α = 0 ∨ bPulseGauss π α = 1 := by
   have hn := (gaussNormSq_pos_iff π).mpr hπ
   rcases bPulseℤ_eq_zero_or_one hn (m := (α * gaussConj π).re) with ha | ha <;> rcases bPulseℤ_eq_zero_or_one hn (m := (α * gaussConj π).im) with hb | hb <;>
-    [left; left; left; right] <;> (unfold bPulseGauss; dsimp only; rw [ha, hb]; norm_num)
+    [left; left; left; right] <;> (unfold bPulseGauss; dsimp only; rw [ha, hb]; rfl)
 theorem bPulseGauss_eq_zero_iff_not_dvd {π α : GaussInt} (hπ : π ≠ 0) : bPulseGauss π α = 0 ↔ ¬ (π ∣ α) := by
-  rw [← bPulseGauss_eq_one_iff_dvd hπ]; rcases bPulseGauss_eq_zero_or_one hπ (α := α) with h | h <;> simp [h]
+  rw [← bPulseGauss_eq_one_iff_dvd hπ]; rcases bPulseGauss_eq_zero_or_one hπ (α := α) with h | h <;> rw [h]
+  · exact ⟨(fun _ h1 => by cases h1), fun _ => rfl⟩
+  · exact ⟨(fun h1 => by cases h1), fun h1 => absurd rfl h1⟩
 def bPulseEisen (π α : EisenInt) : ℤ := let n := eisenNormSq π; let p := α * eisenConj π; bPulseℤ n p.re * bPulseℤ n p.om
 private lemma eisen_mul_conj_eq (π : EisenInt) : π * eisenConj π = ⟨eisenNormSq π, 0⟩ := by ext <;> [ (simp [eisenConj, eisenNormSq]; ring); (simp [eisenConj]; ring) ]
 theorem bPulseEisen_eq_one_iff_dvd {π α : EisenInt} (hπ : π ≠ 0) : bPulseEisen π α = 1 ↔ π ∣ α := by
   unfold bPulseEisen; rw [bPulseℤ_mul_eq_one_iff ((eisenNormSq_pos_iff π).mpr hπ)]; constructor
   · rintro ⟨⟨u, hu⟩, ⟨v, hv⟩⟩
-    have hc_ne : eisenConj π ≠ 0 := fun hc => hπ (by have hre := congrArg EisenInt.re hc; have hom := congrArg EisenInt.om hc; simp only [eisenConj, eisen_zero_re, eisen_zero_om] at hre hom; ext <;> simp only [eisen_zero_re, eisen_zero_om] <;> linarith)
+    have hc_ne : eisenConj π ≠ 0 := fun hc => hπ (by
+      have hre := congrArg EisenInt.re hc; have hom := congrArg EisenInt.om hc
+      simp only [eisenConj, eisen_zero_re, eisen_zero_om] at hre hom
+      have hom0 : π.om = 0 := Int.neg_eq_zero.mp hom
+      rw [hom0, Int.sub_zero] at hre
+      ext <;> simp only [eisen_zero_re, eisen_zero_om] <;> assumption)
     have hsub : α * eisenConj π = (π * ⟨u, v⟩) * eisenConj π := by rw [mul_assoc, mul_comm ⟨u, v⟩ (eisenConj π), ← mul_assoc, eisen_mul_conj_eq]; ext <;> simp [hu, hv]
     have hns : eisenNormSq (α - π * ⟨u, v⟩) * eisenNormSq (eisenConj π) = 0 := by rw [← eisenNormSq_mul, sub_mul, hsub, sub_self, (eisenNormSq_eq_zero_iff 0).mpr rfl]
-    exact ⟨⟨u, v⟩, sub_eq_zero.mp ((eisenNormSq_eq_zero_iff _).mp ((mul_eq_zero.mp hns).resolve_right ((eisenNormSq_pos_iff _).mpr hc_ne).ne'))⟩
+    exact ⟨⟨u, v⟩, sub_eq_zero.mp ((eisenNormSq_eq_zero_iff _).mp ((Int.mul_eq_zero.mp hns).resolve_right (Int.ne_of_gt ((eisenNormSq_pos_iff _).mpr hc_ne))))⟩
   · rintro ⟨q, rfl⟩; rw [show π * q * eisenConj π = q * ⟨eisenNormSq π, 0⟩ by rw [mul_comm π q, mul_assoc, eisen_mul_conj_eq]]; exact ⟨⟨q.re, by simp; ring⟩, ⟨q.om, by simp; ring⟩⟩
+instance instDecidableDvdEisenInt : DecidableRel (α := EisenInt) (· ∣ ·) := fun π α =>
+  if hπ : π = 0 then
+    decidable_of_iff (α = 0) (by rw [hπ]; exact (zero_dvd_iff (a := α)).symm)
+  else
+    decidable_of_iff (bPulseEisen π α = 1) (bPulseEisen_eq_one_iff_dvd hπ)
 private lemma gauss_bezout_aux : ∀ (n : ℕ) (x y : GaussInt), (gaussNormSq y).toNat = n → ∃ g u v : GaussInt, g ∣ x ∧ g ∣ y ∧ g = u * x + v * y := by
   intro n; induction n using Nat.strong_induction_on with | ind n ih =>
     intro x y hn; by_cases hy : y = 0; · subst hy; exact ⟨x, 1, 0, dvd_refl x, dvd_zero x, by ring⟩
     set sig := gaussQRSignature x y; have hrec := gaussQRSignature_reconstruct hy (α := x); have hbd := gaussQRSignature_normSq_bound x y
     have hy_pos := (gaussNormSq_pos_iff y).mpr hy; have hr_nn := gaussNormSq_nonneg sig.remainder
-    have hlt : (gaussNormSq sig.remainder).toNat < n := by rw [← hn, ← Int.ofNat_lt, Int.toNat_of_nonneg hr_nn, Int.toNat_of_nonneg hy_pos.le]; linarith
+    have hlt : (gaussNormSq sig.remainder).toNat < n := by
+      rw [← hn, ← Int.ofNat_lt, Int.toNat_of_nonneg hr_nn, Int.toNat_of_nonneg (Int.le_of_lt hy_pos)]
+      rcases Int.lt_or_eq_of_le hr_nn with hr_pos | hr0
+      · have h2r : gaussNormSq sig.remainder + 1 ≤ 2 * gaussNormSq sig.remainder := by
+          have h := Int.add_le_add_left (Int.add_one_le_of_lt hr_pos) (gaussNormSq sig.remainder)
+          rwa [show (0 : ℤ) + 1 = 1 by rfl, show gaussNormSq sig.remainder + gaussNormSq sig.remainder = 2 * gaussNormSq sig.remainder by ring] at h
+        exact Int.lt_iff_add_one_le.mpr (Int.le_trans h2r hbd)
+      · rw [← hr0]; exact hy_pos
     obtain ⟨g, u', v', hgy, hgr, hlin⟩ := ih _ hlt y sig.remainder rfl
-    exact ⟨g, v', u' - v' * sig.quotient, hrec ▸ dvd_add (dvd_mul_of_dvd_right hgy _) hgr, hgy, by rw [hlin, show sig.remainder = x - sig.quotient * y by dsimp only [sig]; linear_combination hrec]; ring⟩
+    exact ⟨g, v', u' - v' * sig.quotient, hrec ▸ dvd_add (dvd_mul_of_dvd_right hgy _) hgr, hgy, by rw [hlin, ← hrec]; ring⟩
 private lemma gauss_bezout_coprime_of_not_dvd {π W : GaussInt} (hπ : isGaussPrimaryPrime π) (hnd : ¬ (π ∣ W)) : ∃ u v : GaussInt, u * π + v * W = 1 := by
   obtain ⟨g, u, v, hgπ, hgW, hlin⟩ := gauss_bezout_aux (gaussNormSq W).toNat π W rfl
-  have hg_ne : g ≠ 0 := fun h0 => (gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]) (by rw [h0, zero_dvd_iff] at hgπ; exact hgπ)
+  have hπ_pos : 0 < gaussNormSq π := Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.succ_pos 1)) hπ.2.1
+  have hg_ne : g ≠ 0 := fun h0 => (gaussNormSq_pos_iff π).mp hπ_pos (by rw [h0, zero_dvd_iff] at hgπ; exact hgπ)
   have hdec := gaussPrimaryDecompose hg_ne; set g₁ := gaussPrimaryPart g; have hg₁_g : g₁ ∣ g := ⟨gaussPrimaryUnit g, by rw [mul_comm]; exact hdec.2.2.symm⟩
   have hg₁_ns : gaussNormSq g₁ = gaussNormSq g := by have := congrArg gaussNormSq hdec.2.2; rw [gaussNormSq_mul, hdec.1, one_mul] at this; exact this
   have hg1 : gaussNormSq g = 1 := by
-    by_contra hne; have hg2 : 2 ≤ gaussNormSq g₁ := by rw [hg₁_ns]; exact Int.add_one_le_of_lt (lt_of_le_of_ne ((gaussNormSq_pos_iff g).mpr hg_ne) (Ne.symm hne))
-    exact hnd (dvd_trans ((hπ.2.2 g₁ hdec.2.1 hg2 (dvd_trans hg₁_g hgπ)) ▸ hg₁_g) hgW)
+    rcases Int.lt_or_eq_of_le ((gaussNormSq_pos_iff g).mpr hg_ne) with hg2lt | hg1eq
+    · have hg2 : 2 ≤ gaussNormSq g₁ := by
+        rw [hg₁_ns]; have h := Int.add_one_le_of_lt hg2lt; rwa [show (0 : ℤ) + 1 + 1 = 2 by rfl] at h
+      exact False.elim (hnd (dvd_trans ((hπ.2.2 g₁ hdec.2.1 hg2 (dvd_trans hg₁_g hgπ)) ▸ hg₁_g) hgW))
+    · exact hg1eq.symm
   exact ⟨u * gaussConj g, v * gaussConj g, by rw [show (u * gaussConj g) * π + (v * gaussConj g) * W = (u * π + v * W) * gaussConj g by ring, ← hlin, gauss_mul_conj_eq, hg1]; ext <;> rfl⟩
 theorem gaussPrimaryPrime_dvd_mul {π a b : GaussInt} (hπ : isGaussPrimaryPrime π) (hdvd : π ∣ a * b) : π ∣ a ∨ π ∣ b := by
   by_cases ha : π ∣ a; · exact Or.inl ha
-  right; obtain ⟨u, v, huv⟩ := gauss_bezout_coprime_of_not_dvd hπ ha; rcases hdvd with ⟨k, hk⟩; exact ⟨u * b + v * k, by linear_combination -b * huv + v * hk⟩
+  right; obtain ⟨u, v, huv⟩ := gauss_bezout_coprime_of_not_dvd hπ ha; rcases hdvd with ⟨k, hk⟩
+  exact ⟨u * b + v * k, by rw [mul_add, ← mul_assoc, ← mul_assoc, show π * u * b = b * (u * π) by ring, show π * v * k = v * (π * k) by ring, ← hk, show b * (u * π) + v * (a * b) = b * (u * π + v * a) by ring, huv, mul_one]⟩
 -- SECTION 2: 5-WAY `LAW-1` SINGLE-CARRIER LOCK (`S1 = S2 = S3 = S4 = S5`)
 private lemma int_le_one_cases {x : ℤ} (h1 : -1 ≤ x) (h2 : x ≤ 1) : x = -1 ∨ x = 0 ∨ x = 1 := by
-  rcases lt_or_eq_of_le h1 with hgt | heq
-  · rcases lt_or_eq_of_le h2 with hlt | heq2; · exact Or.inr (Or.inl (by linarith [Int.add_one_le_of_lt hgt, Int.add_one_le_of_lt hlt]))
-    exact Or.inr (Or.inr heq2)
+  rcases Int.lt_or_eq_of_le h1 with hgt | heq
+  · rcases Int.lt_or_eq_of_le h2 with hlt | heq2
+    · have h0a : 0 ≤ x := by have h := Int.add_one_le_of_lt hgt; rwa [show (-1 : ℤ) + 1 = 0 by rfl] at h
+      have h0b : x ≤ 0 := by have h := Int.add_le_add_right (Int.add_one_le_of_lt hlt) (-1); rwa [show x + 1 + -1 = x by ring, show (1 : ℤ) + -1 = 0 by rfl] at h
+      exact Or.inr (Or.inl (Int.le_antisymm h0b h0a))
+    · exact Or.inr (Or.inr heq2)
   · exact Or.inl heq.symm
 
 theorem gaussNormSq_eq_one_iff (u : GaussInt) : gaussNormSq u = 1 ↔ u = 1 ∨ u = -1 ∨ u = gaussI ∨ u = -gaussI := by
+  have hsq_nn : ∀ x : ℤ, 0 ≤ x * x := fun x => by
+    rcases Int.le_total x 0 with hx | hx
+    · exact Int.neg_mul_neg x x ▸ Int.mul_nonneg (Int.neg_nonneg_of_nonpos hx) (Int.neg_nonneg_of_nonpos hx)
+    · exact Int.mul_nonneg hx hx
+  have hle1_of_sq : ∀ x : ℤ, x * x ≤ 1 → -1 ≤ x ∧ x ≤ 1 := fun x hx => by
+    have hz2 : (0 : ℤ) ≤ 2 := (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2)
+    have h4 : ∀ y : ℤ, 2 ≤ y → 4 ≤ y * y := fun y hy => Int.mul_le_mul hy hy hz2 (Int.le_trans hz2 hy)
+    constructor
+    · rcases Int.le_total (-1) x with h | h
+      · exact h
+      · rcases Int.lt_or_eq_of_le h with hlt | heq
+        · have hle2 : 2 ≤ -x := by
+            have ha := Int.neg_le_neg (Int.add_le_add_right (Int.add_one_le_of_lt hlt) (-1))
+            rw [show -(x + 1 + -1) = -x by ring, show -((-1 : ℤ) + -1) = 2 by rfl] at ha
+            exact ha
+          have h4x := Int.le_trans (Int.neg_mul_neg x x ▸ h4 (-x) hle2) hx
+          cases h4x
+        · rw [heq]
+    · rcases Int.le_total x 1 with h | h
+      · exact h
+      · rcases Int.lt_or_eq_of_le h with hlt | heq
+        · have h2x := Int.le_trans (h4 x (by have ha := Int.add_one_le_of_lt hlt; rwa [show (1 : ℤ) + 1 = 2 by rfl] at ha)) hx
+          cases h2x
+        · rw [heq]
   constructor
   · intro hns; unfold gaussNormSq at hns
-    have hre := int_le_one_cases (by nlinarith [sq_nonneg u.im] : -1 ≤ u.re) (by nlinarith [sq_nonneg u.im])
-    have him := int_le_one_cases (by nlinarith [sq_nonneg u.re] : -1 ≤ u.im) (by nlinarith [sq_nonneg u.re])
+    have hre_sq : u.re * u.re ≤ 1 := by
+      have ha := Int.add_le_add_left (hsq_nn u.im) (u.re * u.re)
+      rwa [Int.add_zero, hns] at ha
+    have him_sq : u.im * u.im ≤ 1 := by
+      have ha := Int.add_le_add_right (hsq_nn u.re) (u.im * u.im)
+      rwa [Int.zero_add, hns] at ha
+    have hre := int_le_one_cases (hle1_of_sq u.re hre_sq).1 (hle1_of_sq u.re hre_sq).2
+    have him := int_le_one_cases (hle1_of_sq u.im him_sq).1 (hle1_of_sq u.im him_sq).2
     rcases hre with h1 | h1 | h1 <;> rcases him with h2 | h2 | h2 <;>
-      first | (rw [h1, h2] at hns; exfalso; norm_num at hns; done) |
+      first | (rw [h1, h2] at hns; first | cases (show (0 : ℤ) = 1 from hns) | cases (show (2 : ℤ) = 1 from hns)) |
         (left; ext <;> [ (rw [h1]; rfl); (rw [h2]; rfl) ]) | (right; left; ext <;> [ (rw [h1]; rfl); (rw [h2]; rfl) ]) |
         (right; right; left; ext <;> [ (rw [h1]; rfl); (rw [h2]; rfl) ]) | (right; right; right; ext <;> [ (rw [h1]; rfl); (rw [h2]; rfl) ])
   · rintro (rfl | rfl | rfl | rfl) <;> simp [gaussNormSq, gaussI]
 private lemma gauss_dvd_same_normSq_q1 {δ α : GaussInt} (hδQ : gaussInPrimaryQ1 δ) (hαQ : gaussInPrimaryQ1 α) (hdvd : δ ∣ α) (hle : gaussNormSq α ≤ gaussNormSq δ) : δ = α := by
-  rcases hdvd with ⟨γ, rfl⟩; have hγ_ne : γ ≠ 0 := fun h0 => by have h0r := congrArg GaussInt.re (show δ * γ = 0 by rw [h0, mul_zero]); simp only [gauss_zero_re] at h0r; linarith [hαQ.1]
-  have hδ_pos : 0 < gaussNormSq δ := by unfold gaussNormSq; nlinarith [hδQ.1]
+  rcases hdvd with ⟨γ, rfl⟩; have hγ_ne : γ ≠ 0 := fun h0 => by have h0r := congrArg GaussInt.re (show δ * γ = 0 by rw [h0, mul_zero]); simp only [gauss_zero_re] at h0r; exact Int.lt_irrefl 0 (h0r ▸ hαQ.1)
+  have hδ_pos : 0 < gaussNormSq δ := by
+    unfold gaussNormSq
+    have him_nn : 0 ≤ δ.im * δ.im := Int.mul_nonneg hδQ.2 hδQ.2
+    have hre_pos : 0 < δ.re * δ.re := Int.mul_pos hδQ.1 hδQ.1
+    have ha := Int.add_lt_add_of_lt_of_le hre_pos him_nn
+    rwa [Int.add_zero] at ha
   have hγ_pos := (gaussNormSq_pos_iff γ).mpr hγ_ne; rw [gaussNormSq_mul] at hle
   rcases (gaussNormSq_eq_one_iff γ).mp (by nlinarith) with rfl | rfl | rfl | rfl; · ring
   · exfalso; have hre := hαQ.1; simp only [mul_neg, mul_one, gauss_neg_re] at hre; linarith [hδQ.1]
   · exfalso; have hre := hαQ.1; change 0 < (δ * gaussI).re at hre; rw [gauss_mul_re] at hre; simp only [gaussI, mul_zero, mul_one, zero_sub] at hre; linarith [hδQ.2]
   · exfalso; have him := hαQ.2; rw [show δ * -gaussI = ⟨δ.im, -δ.re⟩ by ext <;> simp [gaussI]] at him; simp only at him; linarith [hδQ.1]
+def gaussPrimaryPrimeCutoffBox (α : GaussInt) : Finset GaussInt :=
+  let r : ℤ := (isqrtExec (isqrtExec (gaussNormSq α).toNat) : ℤ)
+  (Finset.Icc (1 : ℤ) r ×ˢ Finset.Icc (0 : ℤ) r).image (fun p => (⟨p.1, p.2⟩ : GaussInt))
+
+theorem isGaussPrimaryPrime_iff_box (α : GaussInt) :
+    isGaussPrimaryPrime α ↔
+      gaussInPrimaryQ1 α ∧ 2 ≤ gaussNormSq α ∧
+      ∀ δ ∈ gaussPrimaryPrimeCutoffBox α,
+        gaussInPrimaryQ1 δ → 2 ≤ gaussNormSq δ → gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq α → ¬ (δ ∣ α) := by
+  constructor
+  · intro hpr
+    exact ⟨hpr.1, hpr.2.1, fun δ _ hδQ hδ2 hsq => (gaussPrime_iff_squareCutoff hpr.1 hpr.2.1).mp hpr δ hδQ hδ2 hsq⟩
+  · rintro ⟨hαQ, hα2, hbox⟩
+    rw [gaussPrime_iff_squareCutoff hαQ hα2]
+    intro δ hδQ hδ2 hsq hdvd
+    have hmem : δ ∈ gaussPrimaryPrimeCutoffBox α := by
+      set n : ℕ := (gaussNormSq α).toNat
+      set m : ℕ := isqrtExec n
+      set r : ℕ := isqrtExec m
+      have hn_eq : (n : ℤ) = gaussNormSq α := Int.toNat_of_nonneg (by linarith)
+      have hm_lt : (n : ℤ) < ((m : ℤ) + 1) * ((m : ℤ) + 1) := by
+        exact_mod_cast (isqrtExec_spec n).2
+      have hr_lt : (m : ℤ) < ((r : ℤ) + 1) * ((r : ℤ) + 1) := by
+        exact_mod_cast (isqrtExec_spec m).2
+      have hδ_le_m : gaussNormSq δ ≤ (m : ℤ) := by
+        by_contra hgt
+        have hm1 : (m : ℤ) + 1 ≤ gaussNormSq δ := Int.add_one_le_of_lt (lt_of_not_ge hgt)
+        nlinarith
+      have hre_le : δ.re ≤ (r : ℤ) := by
+        by_contra hgt
+        have hr1 : (r : ℤ) + 1 ≤ δ.re := Int.add_one_le_of_lt (lt_of_not_ge hgt)
+        unfold gaussNormSq at hδ_le_m
+        nlinarith [mul_self_nonneg δ.im]
+      have him_le : δ.im ≤ (r : ℤ) := by
+        by_contra hgt
+        have hr1 : (r : ℤ) + 1 ≤ δ.im := Int.add_one_le_of_lt (lt_of_not_ge hgt)
+        unfold gaussNormSq at hδ_le_m
+        nlinarith [mul_self_nonneg δ.re]
+      exact Finset.mem_image.mpr ⟨(δ.re, δ.im),
+        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨Int.add_one_le_of_lt hδQ.1, hre_le⟩,
+          Finset.mem_Icc.mpr ⟨hδQ.2, him_le⟩⟩, by ext <;> rfl⟩
+    exact hbox δ hmem hδQ hδ2 hsq hdvd
+
+instance instDecidableIsGaussPrimaryPrime : DecidablePred isGaussPrimaryPrime := fun α =>
+  decidable_of_iff _ (isGaussPrimaryPrime_iff_box α).symm
+
+private lemma exists_squareCutoff_divisor_of_not_prime {α : GaussInt}
+    (hQ : gaussInPrimaryQ1 α) (h2 : 2 ≤ gaussNormSq α) (hnp : ¬ isGaussPrimaryPrime α) :
+    ∃ δ : GaussInt, gaussInPrimaryQ1 δ ∧ 2 ≤ gaussNormSq δ ∧ gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq α ∧ δ ∣ α := by
+  let S := (gaussPrimaryPrimeCutoffBox α).filter (fun δ =>
+    gaussInPrimaryQ1 δ ∧ 2 ≤ gaussNormSq δ ∧ gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq α ∧ δ ∣ α)
+  have hne : S.Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]; intro hemp; apply hnp
+    rw [isGaussPrimaryPrime_iff_box]; refine ⟨hQ, h2, fun δ hδm hδQ hδ2 hsq hdvd => ?_⟩
+    have hmem : δ ∈ S := Finset.mem_filter.mpr ⟨hδm, hδQ, hδ2, hsq, hdvd⟩
+    rw [hemp] at hmem; simp at hmem
+  obtain ⟨δ, hδ⟩ := hne
+  exact ⟨δ, (Finset.mem_filter.mp hδ).2⟩
+
 private lemma exists_gaussPrimaryPrime_dvd_aux : ∀ (n : ℕ) (z : GaussInt), (gaussNormSq z).toNat = n →
     gaussInPrimaryQ1 z → 2 ≤ gaussNormSq z → ∃ π : GaussInt, isGaussPrimaryPrime π ∧ π ∣ z ∧ gaussNormSq π ≤ gaussNormSq z := by
   intro n; induction n using Nat.strong_induction_on with | ind n ih =>
     intro z hn hzQ hz2; by_cases hpr : isGaussPrimaryPrime z; · exact ⟨z, hpr, dvd_refl z, le_rfl⟩
-    have hnot : ¬ ∀ δ, gaussInPrimaryQ1 δ → 2 ≤ gaussNormSq δ → gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq z → ¬ (δ ∣ z) := fun hall => hpr ((gaussPrime_iff_squareCutoff hzQ hz2).mpr hall)
-    push Not at hnot; obtain ⟨δ, hδQ, hδ2, _, hdvd⟩ := hnot; have hδ_lt : gaussNormSq δ < gaussNormSq z := by nlinarith
+    obtain ⟨δ, hδQ, hδ2, _, hdvd⟩ := exists_squareCutoff_divisor_of_not_prime hzQ hz2 hpr
+    have hδ_lt : gaussNormSq δ < gaussNormSq z := by nlinarith
     obtain ⟨π, hπ, hπδ, hπ_le⟩ := ih _ (by rw [← hn, ← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (by linarith)]; exact hδ_lt) δ rfl hδQ hδ2
     exact ⟨π, hπ, dvd_trans hπδ hdvd, hπ_le.trans hδ_lt.le⟩
 theorem exists_gaussPrimaryPrime_dvd {z : GaussInt} (hz2 : 2 ≤ gaussNormSq z) : ∃ π : GaussInt, isGaussPrimaryPrime π ∧ π ∣ z ∧ gaussNormSq π ≤ gaussNormSq z := by
@@ -147,9 +296,8 @@ theorem fermat_two_squares_of_prime_mod4_eq1 {p : ℕ} (hp : Nat.Prime p) (hp4 :
     rcases gaussPrimaryPrime_dvd_mul hpr hdvd_g with ⟨q, hq⟩ | ⟨q, hq⟩
     · have him := congrArg GaussInt.im hq; simp at him; have h1 : (p : ℤ) ∣ 1 := ⟨q.im, him⟩; linarith [Int.le_of_dvd (by norm_num) h1]
     · have him := congrArg GaussInt.im hq; simp at him; have h1 : (p : ℤ) ∣ 1 := ⟨-q.im, by linarith⟩; linarith [Int.le_of_dvd (by norm_num) h1]
-  have hnot : ¬ ∀ δ, gaussInPrimaryQ1 δ → 2 ≤ gaussNormSq δ → gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq ⟨(p : ℤ), 0⟩ → ¬ (δ ∣ ⟨(p : ℤ), 0⟩) :=
-    fun hall => hnot_pr ((gaussPrime_iff_squareCutoff ⟨Int.natCast_pos.mpr hp.pos, le_rfl⟩ (by unfold gaussNormSq; nlinarith [hp.two_le])).mpr hall)
-  push Not at hnot; obtain ⟨π, hπQ, hπ2, hπ_sq, hdvd⟩ := hnot; have hns_eq := dvd_prime_sq_eq_prime hp hπ2 (by unfold gaussNormSq at hπ_sq ⊢; simpa using hπ_sq) hdvd
+  obtain ⟨π, hπQ, hπ2, hπ_sq, hdvd⟩ := exists_squareCutoff_divisor_of_not_prime ⟨Int.natCast_pos.mpr hp.pos, le_rfl⟩ (by unfold gaussNormSq; nlinarith [hp.two_le]) hnot_pr
+  have hns_eq := dvd_prime_sq_eq_prime hp hπ2 (by unfold gaussNormSq at hπ_sq ⊢; simpa using hπ_sq) hdvd
   exact ⟨π, gaussPrimaryPrime_of_normSq_prime hπQ hp hns_eq, hns_eq⟩
 
 def GaussArithPulsePrimeSet : Set GaussInt := {α | gaussInPrimaryQ1 α ∧ 2 ≤ gaussNormSq α ∧ ∀ π, gaussInPrimaryQ1 π → 2 ≤ gaussNormSq π → gaussNormSq π * gaussNormSq π ≤ gaussNormSq α → bPulseGauss π α = 0}
@@ -191,8 +339,8 @@ theorem gauss_five_way_law1_single_carrier_lock :
       fun hpr => ⟨hpr.1, hpr.2.1, dvd_refl α, fun δ hδQ hδ2 hdvd => by rw [hpr.2.2 δ hδQ hδ2 hdvd]; exact Or.inr ⟨rfl, Or.inr ⟨rfl, le_rfl⟩⟩⟩⟩
   · ext α; constructor
     · rintro ⟨hQ, h2, hwheel, hcut⟩; by_contra hnp
-      have hnot : ¬ ∀ δ, gaussInPrimaryQ1 δ → 2 ≤ gaussNormSq δ → gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq α → ¬ (δ ∣ α) := fun hall => hnp ((gaussPrime_iff_squareCutoff hQ h2).mpr hall)
-      push Not at hnot; obtain ⟨δ, _, hδ2, _, hδα⟩ := hnot; obtain ⟨π, hπ, hπδ, _⟩ := exists_gaussPrimaryPrime_dvd hδ2
+      obtain ⟨δ, _, hδ2, _, hδα⟩ := exists_squareCutoff_divisor_of_not_prime hQ h2 hnp
+      obtain ⟨π, hπ, hπδ, _⟩ := exists_gaussPrimaryPrime_dvd hδ2
       have hπα := dvd_trans hπδ hδα; have hπ_sq : gaussNormSq π * gaussNormSq π ≤ gaussNormSq α := by nlinarith [hπ.2.1, gaussNormSq_nonneg π]
       have hπ_ne := (gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]); by_cases hmem : π ∈ gaussWheelPrimes
       · rcases hwheel with hα_w | hrem_0; · exact hnp (gaussWheelPrimes_spec α hα_w).1
@@ -246,6 +394,54 @@ theorem conjugate_normSq_boundary_nonstrike_witness : gaussNormSq ⟨1, 2⟩ ^ 2
 
 -- SECTION 3: DUAL 2D PRIMORIALS, PREFIX-ONLY SELECTOR & EUCLID HORIZON
 def GaussCoprime (α β : GaussInt) : Prop := ∀ δ : GaussInt, δ ∣ α → δ ∣ β → gaussNormSq δ = 1
+def gaussPrimaryDivisorBox (β : GaussInt) : Finset GaussInt :=
+  let B : ℤ := gaussNormSq β
+  (Finset.Icc (1 : ℤ) B ×ˢ Finset.Icc (0 : ℤ) B).image (fun p => (⟨p.1, p.2⟩ : GaussInt))
+theorem gaussCoprime_iff_box {α β : GaussInt} (hβ : β ≠ 0) :
+    GaussCoprime α β ↔
+      ∀ π ∈ gaussPrimaryDivisorBox β, isGaussPrimaryPrime π → ¬ (π ∣ α ∧ π ∣ β) := by
+  constructor
+  · intro hcop π _ hπ ⟨hπα, hπβ⟩
+    have h1 := hcop π hπα hπβ
+    linarith [hπ.2.1]
+  · intro hall δ hδα hδβ
+    have hδ_ne : δ ≠ 0 := fun h0 => hβ (by rw [h0, zero_dvd_iff] at hδβ; exact hδβ)
+    have hδ_pos := (gaussNormSq_pos_iff δ).mpr hδ_ne
+    by_contra hne
+    have hδ2 : 2 ≤ gaussNormSq δ := Int.add_one_le_of_lt (lt_of_le_of_ne hδ_pos (Ne.symm hne))
+    obtain ⟨π, hπ, hπδ, _⟩ := exists_gaussPrimaryPrime_dvd hδ2
+    have hπα := dvd_trans hπδ hδα
+    have hπβ := dvd_trans hπδ hδβ
+    have hmem : π ∈ gaussPrimaryDivisorBox β := by
+      rcases hπβ with ⟨k, hk⟩
+      have hk_ne : k ≠ 0 := fun h0 => hβ (by rw [hk, h0, mul_zero])
+      have hk1 : 1 ≤ gaussNormSq k := (gaussNormSq_pos_iff k).mpr hk_ne
+      have hle : gaussNormSq π ≤ gaussNormSq β := by
+        rw [hk, gaussNormSq_mul]; nlinarith [hπ.2.1]
+      have hr1 : 1 ≤ π.re := Int.add_one_le_of_lt hπ.1.1
+      have hre_le : π.re ≤ gaussNormSq β := by
+        have hsq : π.re ≤ π.re * π.re := by nlinarith
+        unfold gaussNormSq at hle ⊢; linarith [mul_self_nonneg π.im]
+      have him_le : π.im ≤ gaussNormSq β := by
+        have hsq : π.im ≤ π.im * π.im := (eq_or_lt_of_le hπ.1.2).elim (fun h0 => by rw [← h0]; norm_num) (fun hp => by have := Int.add_one_le_of_lt hp; nlinarith)
+        unfold gaussNormSq at hle ⊢; linarith [mul_self_nonneg π.re]
+      exact Finset.mem_image.mpr ⟨(π.re, π.im),
+        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨hr1, hre_le⟩,
+          Finset.mem_Icc.mpr ⟨hπ.1.2, him_le⟩⟩, by ext <;> rfl⟩
+    exact hall π hmem hπ ⟨hπα, hπβ⟩
+instance instDecidableGaussCoprime : DecidableRel GaussCoprime := fun α β =>
+  if hβ : β = 0 then
+    decidable_of_iff (gaussNormSq α = 1) (by
+      subst hβ; constructor
+      · intro h1 δ hδα _; rcases hδα with ⟨k, hk⟩
+        have hns : gaussNormSq δ * gaussNormSq k = 1 := by rw [← gaussNormSq_mul, ← hk, h1]
+        have hδ0 : δ ≠ 0 := fun h0 => by rw [h0, (gaussNormSq_eq_zero_iff 0).mpr rfl, zero_mul] at hns; norm_num at hns
+        have hk0 : k ≠ 0 := fun h0 => by rw [h0, (gaussNormSq_eq_zero_iff 0).mpr rfl, mul_zero] at hns; norm_num at hns
+        have h1d := (gaussNormSq_pos_iff δ).mpr hδ0; have h1k := (gaussNormSq_pos_iff k).mpr hk0
+        nlinarith
+      · intro hcop; exact hcop α (dvd_refl α) (dvd_zero α))
+  else
+    decidable_of_iff _ (gaussCoprime_iff_box hβ).symm
 def gaussNormPrimorial (ps : List GaussInt) (M : ℕ) : GaussInt := (ps.map (fun π => if gaussNormSq π ≤ (M : ℤ) then π else 1)).prod
 def gaussFacPrimorial (ps : List GaussInt) (M : ℕ) : GaussInt := let F_M : GaussInt := ⟨(factorialExec M : ℤ), 0⟩; (ps.map (fun π => if bPulseGauss π F_M = 1 then π else 1)).prod
 private lemma prime_dvd_ite_prod_iff (P : GaussInt → Prop) [DecidablePred P] {π : GaussInt} (hπ : isGaussPrimaryPrime π) :
@@ -276,9 +472,15 @@ theorem gaussNormPrimorial_dvd_factorial {ps : List GaussInt} {M : ℕ} (hpw : p
     · rw [ite_eq_right hle, one_mul]; exact hrest
 private lemma not_gaussCoprime_iff {α β : GaussInt} (hβ : β ≠ 0) : ¬ GaussCoprime α β ↔ ∃ π : GaussInt, isGaussPrimaryPrime π ∧ π ∣ α ∧ π ∣ β := by
   constructor
-  · intro hnc; unfold GaussCoprime at hnc; push Not at hnc; obtain ⟨δ, hδα, hδβ, hns⟩ := hnc
-    have hδ_pos := (gaussNormSq_pos_iff δ).mpr (fun h0 => hβ (by rw [h0, zero_dvd_iff] at hδβ; exact hδβ))
-    obtain ⟨π, hπ, hπδ, _⟩ := exists_gaussPrimaryPrime_dvd (by by_contra hlt; exact hns (by linarith)); exact ⟨π, hπ, dvd_trans hπδ hδα, dvd_trans hπδ hδβ⟩
+  · intro hnc
+    let S := (gaussPrimaryDivisorBox β).filter (fun π => isGaussPrimaryPrime π ∧ π ∣ α ∧ π ∣ β)
+    have hne : S.Nonempty := by
+      rw [Finset.nonempty_iff_ne_empty]; intro hemp; apply hnc
+      rw [gaussCoprime_iff_box hβ]; intro π hπm hπ hπαβ
+      have hmem : π ∈ S := Finset.mem_filter.mpr ⟨hπm, hπ, hπαβ⟩
+      rw [hemp] at hmem; simp at hmem
+    obtain ⟨π, hπ⟩ := hne
+    exact ⟨π, (Finset.mem_filter.mp hπ).2⟩
   · rintro ⟨π, hπ, hπα, hπβ⟩ hcop; linarith [hcop π hπα hπβ, hπ.2.1]
 theorem gaussCoprime_factorial_iff_facPrimorial {ps : List GaussInt} {M : ℕ} (hpr : ∀ π ∈ ps, isGaussPrimaryPrime π)
     (hcov : ∀ π : GaussInt, isGaussPrimaryPrime π → π ∣ ⟨(factorialExec M : ℤ), 0⟩ → π ∈ ps) (α : GaussInt) :
@@ -289,7 +491,7 @@ theorem gaussCoprime_factorial_iff_facPrimorial {ps : List GaussInt} {M : ℕ} (
       simp only [List.map_cons, List.prod_cons]; refine mul_ne_zero ?_ (ih (fun x hx => hl x (List.mem_cons_of_mem q hx)))
       by_cases hbp : bPulseGauss q F_M = 1; · rw [ite_eq_left hbp]; exact (gaussNormSq_pos_iff q).mp (by linarith [(hl q List.mem_cons_self).2.1])
       · rw [ite_eq_right hbp]; intro h0; have := congrArg GaussInt.re h0; simp at this
-  rw [← not_iff_not, not_gaussCoprime_iff hF0, not_gaussCoprime_iff (by unfold gaussFacPrimorial; exact hne ps hpr)]; constructor
+  rw [← Decidable.not_iff_not, not_gaussCoprime_iff hF0, not_gaussCoprime_iff (by unfold gaussFacPrimorial; exact hne ps hpr)]; constructor
   · rintro ⟨π, hπ, hπα, hπF⟩; exact ⟨π, hπ, hπα, (prime_dvd_ite_prod_iff (fun r => bPulseGauss r F_M = 1) hπ ps hpr).mpr ⟨hcov π hπ hπF, (bPulseGauss_eq_one_iff_dvd ((gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]))).mpr hπF⟩⟩
   · rintro ⟨π, hπ, hπα, hπW⟩; exact ⟨π, hπ, hπα, (bPulseGauss_eq_one_iff_dvd ((gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]))).mp ((prime_dvd_ite_prod_iff (fun r => bPulseGauss r F_M = 1) hπ ps hpr).mp hπW).2⟩
 theorem gaussPrimorial_m3_nonequiv_witness : GaussCoprime ⟨3, 0⟩ ⟨1, 1⟩ ∧ ¬ GaussCoprime ⟨3, 0⟩ ⟨6, 0⟩ := by
@@ -351,7 +553,7 @@ private lemma eq_of_nat_lt_dvd_sub {a b : ℕ} {D : ℤ} (ha : (a : ℤ) < D) (h
   exact_mod_cast (by linarith [hk0 ▸ hk] : (a : ℤ) = (b : ℤ))
 
 theorem voronoiTileFinset_card {W : GaussInt} (hW : W ≠ 0) : (voronoiTileFinset W).card = (gaussNormSq W).toNat := by
-  let g := Int.gcd W.re W.im; have hg_pos : 0 < g := Int.gcd_pos_iff.mpr (by by_contra hnot; simp only [not_or, not_not] at hnot; exact hW (by ext <;> [exact hnot.1; exact hnot.2]))
+  let g := Int.gcd W.re W.im; have hg_pos : 0 < g := Int.gcd_pos_iff.mpr (if hre : W.re = 0 then if him : W.im = 0 then False.elim (hW (by ext <;> assumption)) else Or.inr him else Or.inl hre)
   let gZ : ℤ := (g : ℤ); have hgZ_pos : 0 < gZ := Int.natCast_pos.mpr hg_pos; rcases Int.gcd_dvd_left W.re W.im with ⟨a', ha'⟩; rcases Int.gcd_dvd_right W.re W.im with ⟨b', hb'⟩
   let u := Int.gcdA W.re W.im; let v := Int.gcdB W.re W.im; have ha'_eq : W.re = gZ * a' := ha'; have hb'_eq : W.im = gZ * b' := hb'
   have hcop : a' * u + b' * v = 1 := mul_left_cancel₀ (ne_of_gt hgZ_pos) (by calc gZ * (a' * u + b' * v) = (gZ * a') * u + (gZ * b') * v := by ring
@@ -384,8 +586,8 @@ theorem voronoiTileFinset_card {W : GaussInt} (hW : W ≠ 0) : (voronoiTileFinse
         change z.im - ry = _; rw [← h2, ha'_eq, hb'_eq]; linear_combination -(qy * gZ) * hcop
   rw [hbij, hnfQuotientTile_card, idealNorm]; dsimp only [I]; rw [← Int.ofNat_inj, Nat.cast_mul, hc_cast, Int.toNat_of_nonneg hD_pos.le, hD_eq]; ring
 
-open Classical in noncomputable def voronoiUnitFinset (W : GaussInt) : Finset GaussInt := (voronoiTileFinset W).filter (fun r => GaussCoprime r W)
-open Classical in noncomputable def gaussTotient (W : GaussInt) : ℕ := (voronoiUnitFinset W).card
+def voronoiUnitFinset (W : GaussInt) : Finset GaussInt := (voronoiTileFinset W).filter (fun r => GaussCoprime r W)
+def gaussTotient (W : GaussInt) : ℕ := (voronoiUnitFinset W).card
 
 theorem gaussWaveCarry_transport {W' : GaussInt} (hW' : W' ≠ 0) (W a t h : GaussInt) :
     (toGaussGridCoord W' (W' * h + (a + W * t))).t_wave = h + (toGaussGridCoord W' (a + W * t)).t_wave ∧
@@ -412,13 +614,64 @@ theorem gauss_unique_struck_tile {π W : GaussInt} (hπ : isGaussPrimaryPrime π
   have heq := (voronoiResidue_eq_iff_dvd_sub hπ_ne).mpr ((gaussPrimaryPrime_dvd_mul hπ hsub).resolve_left hnd)
   rwa [voronoiResidue_eq_self_of_mem hπ_ne ht'_mem, voronoiResidue_eq_self_of_mem hπ_ne (voronoiResidue_mem_voronoiTileFinset hπ_ne t₀)] at heq
 
+private lemma voronoiCoprime_product_equiv {W π : GaussInt} (hW : W ≠ 0) (hπ : isGaussPrimaryPrime π) :
+    ∀ a t : GaussInt, GaussCoprime (voronoiResidue (W * π) (a + W * t)) (W * π) ↔ (GaussCoprime a W ∧ ¬ (π ∣ a + W * t)) := fun a t => by
+  have hπ_ne := (gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]); have hWπ := mul_ne_zero hW hπ_ne
+  set x := voronoiResidue (W * π) (a + W * t); have hdiff := (voronoiResidue_eq_iff_dvd_sub hWπ).mp (voronoiResidue_self (α := a + W * t) hWπ)
+  have hW_diff : W ∣ x - a := by rcases hdiff with ⟨k, hk⟩; exact ⟨π * k + t, by linear_combination hk⟩
+  have hπ_diff : π ∣ x - (a + W * t) := dvd_trans (dvd_mul_left π W) hdiff
+  have hxW : GaussCoprime x W ↔ GaussCoprime a W := by
+    rw [← Decidable.not_iff_not, not_gaussCoprime_iff hW, not_gaussCoprime_iff hW]; refine exists_congr fun q => and_congr_right fun _ => and_congr_left fun hqW => ?_
+    rcases dvd_trans hqW hW_diff with ⟨c, hc⟩; exact ⟨fun ⟨k, hk⟩ => ⟨k - c, by linear_combination hk - hc⟩, fun ⟨k, hk⟩ => ⟨k + c, by linear_combination hk + hc⟩⟩
+  have hxπ : GaussCoprime x π ↔ ¬ (π ∣ a + W * t) := by
+    constructor
+    · intro hcop hπa; rcases hπa with ⟨k1, hk1⟩; rcases hπ_diff with ⟨k2, hk2⟩
+      have h1 := hcop π ⟨k1 + k2, by linear_combination hk1 + hk2⟩ (dvd_refl π)
+      linarith [hπ.2.1]
+    · intro hnd; by_contra hnc; rw [not_gaussCoprime_iff hπ_ne] at hnc
+      rcases hnc with ⟨q, hq, hqx, hqπ⟩; rw [hπ.2.2 q hq.1 hq.2.1 hqπ] at hqx
+      rcases hqx with ⟨k1, hk1⟩; rcases hπ_diff with ⟨k2, hk2⟩
+      exact hnd ⟨k1 - k2, by linear_combination hk1 - hk2⟩
+  exact ⟨fun hcop => ⟨hxW.mp fun δ h1 h2 => hcop δ h1 (dvd_mul_of_dvd_left h2 π), hxπ.mp fun δ h1 h2 => hcop δ h1 (dvd_mul_of_dvd_right h2 W)⟩, fun ⟨hWc, hπnd⟩ => by
+    by_contra hnc; rw [not_gaussCoprime_iff hWπ] at hnc; rcases hnc with ⟨q, hq, hqx, hqWπ⟩
+    exact (gaussPrimaryPrime_dvd_mul hq hqWπ).elim (fun hqW => (not_gaussCoprime_iff hW).mpr ⟨q, hq, hqx, hqW⟩ (hxW.mpr hWc)) (fun hqπ => (not_gaussCoprime_iff hπ_ne).mpr ⟨q, hq, hqx, hqπ⟩ (hxπ.mpr hπnd))⟩
+
+theorem gaussTotient_mul_prime {W π : GaussInt} (hW : W ≠ 0) (hπ : isGaussPrimaryPrime π) (hnd : ¬ (π ∣ W)) :
+    gaussTotient (W * π) = (gaussNormSq π - 1).toNat * gaussTotient W := by
+  have hπ_ne := (gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]); have hWπ := mul_ne_zero hW hπ_ne
+  have hcop_iff := voronoiCoprime_product_equiv hW hπ
+  set S_prod := (voronoiUnitFinset W ×ˢ voronoiTileFinset π).filter (fun p => ¬ (π ∣ p.1 + W * p.2))
+  have hi : ∀ p ∈ S_prod, voronoiResidue (W * π) (p.1 + W * p.2) ∈ voronoiUnitFinset (W * π) := fun ⟨a, t⟩ hp => by
+    simp only [S_prod, Finset.mem_filter, Finset.mem_product, voronoiUnitFinset] at hp ⊢; exact ⟨voronoiResidue_mem_voronoiTileFinset hWπ _, (hcop_iff a t).mpr ⟨hp.1.1.2, hp.2⟩⟩
+  have hinj : ∀ p1 ∈ S_prod, ∀ p2 ∈ S_prod, voronoiResidue (W * π) (p1.1 + W * p1.2) = voronoiResidue (W * π) (p2.1 + W * p2.2) → p1 = p2 := by
+    rintro ⟨a1, t1⟩ hp1 ⟨a2, t2⟩ hp2 heq; simp only [S_prod, Finset.mem_filter, Finset.mem_product, voronoiUnitFinset] at hp1 hp2; dsimp only at heq
+    rcases (voronoiResidue_eq_iff_dvd_sub hWπ).mp heq with ⟨q, hq⟩
+    have ha_eq : a1 = a2 := by have := (voronoiResidue_eq_iff_dvd_sub (α := a1) (β := a2) hW).mpr ⟨π * q - (t1 - t2), by linear_combination hq⟩; rwa [voronoiResidue_eq_self_of_mem hW hp1.1.1.1, voronoiResidue_eq_self_of_mem hW hp2.1.1.1] at this
+    subst ha_eq; rcases (⟨q, by linear_combination hq⟩ : W * π ∣ W * (t1 - t2)) with ⟨k, hk⟩
+    have ht_eq := (voronoiResidue_eq_iff_dvd_sub (α := t1) (β := t2) hπ_ne).mpr ⟨k, mul_left_cancel₀ hW (by linear_combination hk)⟩
+    rw [voronoiResidue_eq_self_of_mem hπ_ne hp1.1.2, voronoiResidue_eq_self_of_mem hπ_ne hp2.1.2] at ht_eq; exact Prod.ext rfl ht_eq
+  have hsurj : ∀ y ∈ voronoiUnitFinset (W * π), ∃ p, ∃ (_ : p ∈ S_prod), voronoiResidue (W * π) (p.1 + W * p.2) = y := fun y hy => by
+    simp only [voronoiUnitFinset, Finset.mem_filter] at hy; set a := voronoiResidue W y; set q := (gaussQRSignature y W).quotient; set t := voronoiResidue π q; set q' := (gaussQRSignature q π).quotient
+    have h1' : q * W + a = y := gaussQRSignature_reconstruct hW (α := y); have h2' : q' * π + t = q := gaussQRSignature_reconstruct hπ_ne (α := q)
+    have hres_eq : voronoiResidue (W * π) (a + W * t) = y := by rw [← voronoiResidue_eq_self_of_mem hWπ hy.1]; exact (voronoiResidue_eq_iff_dvd_sub hWπ).mpr ⟨-q', by linear_combination h1' + W * h2'⟩
+    have hmem_at := (hcop_iff a t).mp (hres_eq.symm ▸ hy.2)
+    exact ⟨(a, t), by simp only [S_prod, Finset.mem_filter, Finset.mem_product, voronoiUnitFinset]; exact ⟨⟨⟨voronoiResidue_mem_voronoiTileFinset hW y, hmem_at.1⟩, voronoiResidue_mem_voronoiTileFinset hπ_ne q⟩, hmem_at.2⟩, hres_eq⟩
+  unfold gaussTotient; have hcb : S_prod.card = (voronoiUnitFinset (W * π)).card := Finset.card_bij (fun p _ => voronoiResidue (W * π) (p.1 + W * p.2)) hi hinj hsurj; rw [← hcb]
+  have hcard_S : S_prod.card = ∑ _a ∈ voronoiUnitFinset W, ((voronoiTileFinset π).card - 1) := by
+    rw [show S_prod.card = ∑ a ∈ voronoiUnitFinset W, ((voronoiTileFinset π).filter (fun t => ¬ (π ∣ a + W * t))).card by unfold S_prod; rw [Finset.card_filter, Finset.sum_product]; simp only [Finset.card_filter]]
+    refine Finset.sum_congr rfl fun a _ => ?_; obtain ⟨t0, ⟨ht0_m, ht0_d⟩, ht0_u⟩ := gauss_unique_struck_tile hπ hnd a
+    have hfilt : (voronoiTileFinset π).filter (fun t => π ∣ a + W * t) = {t0} := by ext t; simp only [Finset.mem_filter, Finset.mem_singleton]; exact ⟨ht0_u t, fun h => h ▸ ⟨ht0_m, ht0_d⟩⟩
+    have hsp := Finset.card_filter_add_card_filter_not (s := voronoiTileFinset π) (fun t => π ∣ a + W * t); rw [hfilt, Finset.card_singleton] at hsp; convert Nat.eq_sub_of_add_eq' hsp
+  rw [hcard_S, Finset.sum_const, smul_eq_mul, voronoiTileFinset_card hπ_ne, mul_comm]; congr 1
+  have h1 : ((gaussNormSq π).toNat : ℤ) = gaussNormSq π := Int.toNat_of_nonneg (by linarith [hπ.2.1])
+  exact_mod_cast (by rw [Int.toNat_of_nonneg (by linarith [hπ.2.1]), Int.ofNat_sub (by linarith [hπ.2.1]), h1]; simp : (((gaussNormSq π).toNat - 1 : ℕ) : ℤ) = (((gaussNormSq π - 1).toNat : ℕ) : ℤ))
+
 noncomputable def reduceVoronoiPoly (M : GaussInt) (P : GaussInt →₀ ℤ) : GaussInt →₀ ℤ := P.mapDomain (voronoiResidue M)
 noncomputable def voronoiPolyMul (P Q : GaussInt →₀ ℤ) : GaussInt →₀ ℤ := P.sum fun a ca => Q.sum fun b cb => Finsupp.single (a + b) (ca * cb)
-open Classical in noncomputable def voronoiUnitPoly (W : GaussInt) : GaussInt →₀ ℤ := ∑ a ∈ voronoiUnitFinset W, Finsupp.single a 1
+noncomputable def voronoiUnitPoly (W : GaussInt) : GaussInt →₀ ℤ := ∑ a ∈ voronoiUnitFinset W, Finsupp.single a 1
 noncomputable def voronoiLiftPoly (W π : GaussInt) : GaussInt →₀ ℤ := ∑ t ∈ voronoiTileFinset π, Finsupp.single (W * t) 1
-open Classical in noncomputable def voronoiStrikePoly (W π : GaussInt) : GaussInt →₀ ℤ := ∑ a ∈ voronoiUnitFinset W, ∑ t ∈ (voronoiTileFinset π).filter (fun t => π ∣ a + W * t), Finsupp.single (a + W * t) 1
+noncomputable def voronoiStrikePoly (W π : GaussInt) : GaussInt →₀ ℤ := ∑ a ∈ voronoiUnitFinset W, ∑ t ∈ (voronoiTileFinset π).filter (fun t => π ∣ a + W * t), Finsupp.single (a + W * t) 1
 
-open Classical in
 theorem voronoiPrefixWave_poly_and_totient {W π : GaussInt} (hW : W ≠ 0) (hπ : isGaussPrimaryPrime π) (hnd : ¬ (π ∣ W)) :
     reduceVoronoiPoly (W * π) (voronoiPolyMul (voronoiUnitPoly W) (voronoiLiftPoly W π) - voronoiStrikePoly W π) = voronoiUnitPoly (W * π) ∧
     gaussTotient (W * π) = (gaussNormSq π - 1).toNat * gaussTotient W := by
@@ -446,20 +699,7 @@ theorem voronoiPrefixWave_poly_and_totient {W π : GaussInt} (hW : W ≠ 0) (hπ
     rw [hmul]; unfold voronoiStrikePoly; rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun a _ => sub_eq_of_eq_add ?_
     have hp := Finset.sum_filter_add_sum_filter_not (voronoiTileFinset π) (fun t => π ∣ a + W * t) (fun t => Finsupp.single (a + W * t) (1 : ℤ))
     rw [add_comm] at hp; exact hp.symm
-  have hcop_iff : ∀ a t : GaussInt, GaussCoprime (voronoiResidue (W * π) (a + W * t)) (W * π) ↔ (GaussCoprime a W ∧ ¬ (π ∣ a + W * t)) := fun a t => by
-    set x := voronoiResidue (W * π) (a + W * t); have hdiff := (voronoiResidue_eq_iff_dvd_sub hWπ).mp (voronoiResidue_self (α := a + W * t) hWπ)
-    have hW_diff : W ∣ x - a := by rcases hdiff with ⟨k, hk⟩; exact ⟨π * k + t, by linear_combination hk⟩
-    have hπ_diff : π ∣ x - (a + W * t) := dvd_trans (dvd_mul_left π W) hdiff
-    have hxW : GaussCoprime x W ↔ GaussCoprime a W := by
-      rw [← not_iff_not, not_gaussCoprime_iff hW, not_gaussCoprime_iff hW]; refine exists_congr fun q => and_congr_right fun _ => and_congr_left fun hqW => ?_
-      rcases dvd_trans hqW hW_diff with ⟨c, hc⟩; exact ⟨fun ⟨k, hk⟩ => ⟨k - c, by linear_combination hk - hc⟩, fun ⟨k, hk⟩ => ⟨k + c, by linear_combination hk + hc⟩⟩
-    have hxπ : GaussCoprime x π ↔ ¬ (π ∣ a + W * t) := by
-      rw [← not_iff_not, not_not, not_gaussCoprime_iff hπ_ne]; constructor
-      · rintro ⟨q, hq, hqx, hqπ⟩; rw [hπ.2.2 q hq.1 hq.2.1 hqπ] at hqx; rcases hqx with ⟨k1, hk1⟩; rcases hπ_diff with ⟨k2, hk2⟩; exact ⟨k1 - k2, by linear_combination hk1 - hk2⟩
-      · intro hπa; rcases hπa with ⟨k1, hk1⟩; rcases hπ_diff with ⟨k2, hk2⟩; exact ⟨π, hπ, ⟨k1 + k2, by linear_combination hk1 + hk2⟩, dvd_refl π⟩
-    exact ⟨fun hcop => ⟨hxW.mp fun δ h1 h2 => hcop δ h1 (dvd_mul_of_dvd_left h2 π), hxπ.mp fun δ h1 h2 => hcop δ h1 (dvd_mul_of_dvd_right h2 W)⟩, fun ⟨hWc, hπnd⟩ => by
-      by_contra hnc; rw [not_gaussCoprime_iff hWπ] at hnc; rcases hnc with ⟨q, hq, hqx, hqWπ⟩
-      exact (gaussPrimaryPrime_dvd_mul hq hqWπ).elim (fun hqW => (not_gaussCoprime_iff hW).mpr ⟨q, hq, hqx, hqW⟩ (hxW.mpr hWc)) (fun hqπ => (not_gaussCoprime_iff hπ_ne).mpr ⟨q, hq, hqx, hqπ⟩ (hxπ.mpr hπnd))⟩
+  have hcop_iff := voronoiCoprime_product_equiv hW hπ
   set S_prod := (voronoiUnitFinset W ×ˢ voronoiTileFinset π).filter (fun p => ¬ (π ∣ p.1 + W * p.2))
   have hi : ∀ p ∈ S_prod, voronoiResidue (W * π) (p.1 + W * p.2) ∈ voronoiUnitFinset (W * π) := fun ⟨a, t⟩ hp => by
     simp only [S_prod, Finset.mem_filter, Finset.mem_product, voronoiUnitFinset] at hp ⊢; exact ⟨voronoiResidue_mem_voronoiTileFinset hWπ _, (hcop_iff a t).mpr ⟨hp.1.1.2, hp.2⟩⟩
@@ -478,30 +718,21 @@ theorem voronoiPrefixWave_poly_and_totient {W π : GaussInt} (hW : W ≠ 0) (hπ
     exact ⟨(a, t), by simp only [S_prod, Finset.mem_filter, Finset.mem_product, voronoiUnitFinset]; exact ⟨⟨⟨voronoiResidue_mem_voronoiTileFinset hW y, hmem_at.1⟩, voronoiResidue_mem_voronoiTileFinset hπ_ne q⟩, hmem_at.2⟩, hres_eq⟩
   have hmap_sum : ∀ (s : Finset GaussInt) (g : GaussInt → GaussInt →₀ ℤ), (∑ x ∈ s, g x).mapDomain (voronoiResidue (W * π)) = ∑ x ∈ s, (g x).mapDomain (voronoiResidue (W * π)) := fun s g => by
     induction s using Finset.induction_on with | empty => simp [Finsupp.mapDomain_zero] | insert x s' hxs ih => rw [Finset.sum_insert hxs, Finset.sum_insert hxs, Finsupp.mapDomain_add, ih]
-  constructor
-  · rw [hsub_eq]; unfold reduceVoronoiPoly voronoiUnitPoly; rw [hmap_sum]; simp_rw [hmap_sum, Finsupp.mapDomain_single]
-    have hflat : ∑ a ∈ voronoiUnitFinset W, ∑ t ∈ (voronoiTileFinset π).filter (fun t => ¬ (π ∣ a + W * t)), Finsupp.single (voronoiResidue (W * π) (a + W * t)) (1 : ℤ) =
-        ∑ p ∈ S_prod, Finsupp.single (voronoiResidue (W * π) (p.1 + W * p.2)) (1 : ℤ) := by
-      simp_rw [Finset.sum_filter (s := voronoiTileFinset π)]; rw [← Finset.sum_product']
-      exact (Finset.sum_filter (fun p : GaussInt × GaussInt => ¬ (π ∣ p.1 + W * p.2)) (fun p => Finsupp.single (voronoiResidue (W * π) (p.1 + W * p.2)) (1 : ℤ))).symm
-    have hcoe : ∀ {α : Type} (s : Finset α) (g : α → GaussInt →₀ ℤ) (y : GaussInt), (∑ x ∈ s, g x) y = ∑ x ∈ s, g x y := fun s g y => by
-      induction s using Finset.induction_on with | empty => simp | insert x s' hx _ => simp [Finset.sum_insert hx]
-    rw [hflat]; refine Finsupp.ext fun y => ?_; rw [hcoe, hcoe]; simp only [Finsupp.single_apply]
-    by_cases hy : y ∈ voronoiUnitFinset (W * π)
-    · obtain ⟨p0, hp0, rfl⟩ := hsurj y hy
-      rw [Finset.sum_eq_single p0 (fun p hp hne => ite_eq_right fun heq => hne (hinj p hp p0 hp0 heq)) (fun h => absurd hp0 h),
-        Finset.sum_eq_single (voronoiResidue (W * π) (p0.1 + W * p0.2)) (fun a _ hne => ite_eq_right fun heq => hne heq) (fun h => absurd hy h)]
-    · rw [Finset.sum_eq_zero (fun p hp => by split_ifs with heq <;> [exact absurd (heq ▸ hi p hp) hy; rfl]),
-        Finset.sum_eq_zero (fun a ha => by split_ifs with heq <;> [exact absurd (heq ▸ ha) hy; rfl])]
-  · unfold gaussTotient; have hcb : S_prod.card = (voronoiUnitFinset (W * π)).card := Finset.card_bij (fun p _ => voronoiResidue (W * π) (p.1 + W * p.2)) hi hinj hsurj; rw [← hcb]
-    have hcard_S : S_prod.card = ∑ _a ∈ voronoiUnitFinset W, ((voronoiTileFinset π).card - 1) := by
-      rw [show S_prod.card = ∑ a ∈ voronoiUnitFinset W, ((voronoiTileFinset π).filter (fun t => ¬ (π ∣ a + W * t))).card by unfold S_prod; rw [Finset.card_filter, Finset.sum_product]; simp only [Finset.card_filter]]
-      refine Finset.sum_congr rfl fun a _ => ?_; obtain ⟨t0, ⟨ht0_m, ht0_d⟩, ht0_u⟩ := gauss_unique_struck_tile hπ hnd a
-      have hfilt : (voronoiTileFinset π).filter (fun t => π ∣ a + W * t) = {t0} := by ext t; simp only [Finset.mem_filter, Finset.mem_singleton]; exact ⟨ht0_u t, fun h => h ▸ ⟨ht0_m, ht0_d⟩⟩
-      have hsp := Finset.card_filter_add_card_filter_not (s := voronoiTileFinset π) (fun t => π ∣ a + W * t); rw [hfilt, Finset.card_singleton] at hsp; convert Nat.eq_sub_of_add_eq' hsp
-    rw [hcard_S, Finset.sum_const, smul_eq_mul, voronoiTileFinset_card hπ_ne, mul_comm]; congr 1
-    have h1 : ((gaussNormSq π).toNat : ℤ) = gaussNormSq π := Int.toNat_of_nonneg (by linarith [hπ.2.1])
-    exact_mod_cast (by rw [Int.toNat_of_nonneg (by linarith [hπ.2.1]), Int.ofNat_sub (by linarith [hπ.2.1]), h1]; simp : (((gaussNormSq π).toNat - 1 : ℕ) : ℤ) = (((gaussNormSq π - 1).toNat : ℕ) : ℤ))
+  refine ⟨?_, gaussTotient_mul_prime hW hπ hnd⟩
+  rw [hsub_eq]; unfold reduceVoronoiPoly voronoiUnitPoly; rw [hmap_sum]; simp_rw [hmap_sum, Finsupp.mapDomain_single]
+  have hflat : ∑ a ∈ voronoiUnitFinset W, ∑ t ∈ (voronoiTileFinset π).filter (fun t => ¬ (π ∣ a + W * t)), Finsupp.single (voronoiResidue (W * π) (a + W * t)) (1 : ℤ) =
+      ∑ p ∈ S_prod, Finsupp.single (voronoiResidue (W * π) (p.1 + W * p.2)) (1 : ℤ) := by
+    simp_rw [Finset.sum_filter (s := voronoiTileFinset π)]; rw [← Finset.sum_product']
+    exact (Finset.sum_filter (fun p : GaussInt × GaussInt => ¬ (π ∣ p.1 + W * p.2)) (fun p => Finsupp.single (voronoiResidue (W * π) (p.1 + W * p.2)) (1 : ℤ))).symm
+  have hcoe : ∀ {α : Type} [DecidableEq α] (s : Finset α) (g : α → GaussInt →₀ ℤ) (y : GaussInt), (∑ x ∈ s, g x) y = ∑ x ∈ s, g x y := fun s g y => by
+    induction s using Finset.induction_on with | empty => simp | insert x s' hx _ => simp [Finset.sum_insert hx]
+  rw [hflat]; refine Finsupp.ext fun y => ?_; rw [hcoe, hcoe]; simp only [Finsupp.single_apply]
+  by_cases hy : y ∈ voronoiUnitFinset (W * π)
+  · obtain ⟨p0, hp0, rfl⟩ := hsurj y hy
+    rw [Finset.sum_eq_single p0 (fun p hp hne => ite_eq_right fun heq => hne (hinj p hp p0 hp0 heq)) (fun h => absurd hp0 h),
+      Finset.sum_eq_single (voronoiResidue (W * π) (p0.1 + W * p0.2)) (fun a _ hne => ite_eq_right fun heq => hne heq) (fun h => absurd hy h)]
+  · rw [Finset.sum_eq_zero (fun p hp => by split_ifs with heq <;> [exact absurd (heq ▸ hi p hp) hy; rfl]),
+      Finset.sum_eq_zero (fun a ha => by split_ifs with heq <;> [exact absurd (heq ▸ ha) hy; rfl])]
 theorem ig_gen_guard_1_overhang_witness : (⟨0, -1⟩ : GaussInt) ∈ voronoiTileFinset ⟨1, 1⟩ ∧ (⟨-1, 0⟩ : GaussInt) ∈ voronoiTileFinset ⟨1, 2⟩ ∧ (gaussQRSignature ((⟨0, -1⟩ : GaussInt) + ⟨1, 1⟩ * ⟨-1, 0⟩) ⟨-1, 3⟩).quotient ≠ 0 := by
   have hr1 : voronoiResidue ⟨1, 1⟩ ⟨0, -1⟩ = ⟨0, -1⟩ := by rfl
   have hr2 : voronoiResidue ⟨1, 2⟩ ⟨-1, 0⟩ = ⟨-1, 0⟩ := by rfl
@@ -520,7 +751,7 @@ def gaussLocalOrderSum (v : ℤ) (ps : List GaussInt) (α : GaussInt) : ℤ :=
 private lemma foldl_weighted_add_init (f : GaussInt → ℤ) (l : List (GaussInt × ℤ)) (init : ℤ) :
     l.foldl (fun acc p => acc + p.2 * f p.1) init = init + l.foldl (fun acc p => acc + p.2 * f p.1) 0 := by
   induction l generalizing init with
-  | nil => simp
+  | nil => dsimp only [List.foldl_nil]; ring
   | cons dw rest ih => simp only [List.foldl_cons, zero_add]; rw [ih (init + dw.2 * f dw.1), ih (dw.2 * f dw.1)]; ring
 
 private lemma gaussStepList_coprime_props (v : ℤ) : ∀ rest : List GaussInt, (∀ q ∈ rest, isGaussPrimaryPrime q) →
@@ -528,12 +759,15 @@ private lemma gaussStepList_coprime_props (v : ℤ) : ∀ rest : List GaussInt, 
   intro rest hrest dw hdw; induction rest generalizing dw with
   | nil =>
     simp only [gaussStepList, List.mem_singleton] at hdw; subst hdw
-    refine ⟨fun h0 => by have := congrArg GaussInt.re h0; norm_num at this, fun π hπ _ ⟨k, hk⟩ => ?_⟩
-    have h1 := congrArg gaussNormSq hk; rw [gaussNormSq_mul, show gaussNormSq 1 = 1 by unfold gaussNormSq; norm_num] at h1
-    linarith [hπ.2.1, Int.le_of_dvd (by norm_num) ⟨gaussNormSq k, h1⟩]
+    refine ⟨(fun h0 => by cases (congrArg GaussInt.re h0)), fun π hπ _ ⟨k, hk⟩ => ?_⟩
+    have h1 := congrArg gaussNormSq hk; rw [gaussNormSq_mul, show gaussNormSq 1 = 1 by rfl] at h1
+    have hdvd := Int.le_of_dvd (Int.ofNat_lt.mpr (Nat.succ_pos 0)) ⟨gaussNormSq k, h1⟩
+    have h2 : (2 : ℤ) ≤ 1 := Int.le_trans hπ.2.1 hdvd
+    cases h2
   | cons q rest' ih =>
     simp only [gaussStepList, List.mem_flatMap, List.mem_cons, List.not_mem_nil, or_false] at hdw
-    rcases hdw with ⟨dw', hdw', h_eq⟩; have hq := hrest q List.mem_cons_self; have hq_ne := (gaussNormSq_pos_iff q).mp (by linarith [hq.2.1])
+    rcases hdw with ⟨dw', hdw', h_eq⟩; have hq := hrest q List.mem_cons_self
+    have hq_ne := (gaussNormSq_pos_iff q).mp (Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.succ_pos 1)) hq.2.1)
     obtain ⟨hd'0, hd'cop⟩ := ih (fun r hr => hrest r (List.mem_cons_of_mem q hr)) dw' hdw'; rcases h_eq with h1 | h1 | h1
     · rw [h1]; exact ⟨hd'0, fun π hπ hnm => hd'cop π hπ (fun h => hnm (List.mem_cons_of_mem q h))⟩
     · rw [h1]; exact ⟨mul_ne_zero hd'0 hq_ne, fun π hπ hnm hdvd => (gaussPrimaryPrime_dvd_mul hπ hdvd).elim (hd'cop π hπ (fun h => hnm (List.mem_cons_of_mem q h))) (fun h => hnm ((hq.2.2 π hπ.1 hπ.2.1 h) ▸ List.mem_cons_self))⟩
@@ -541,9 +775,15 @@ private lemma gaussStepList_coprime_props (v : ℤ) : ∀ rest : List GaussInt, 
       rcases gaussPrimaryPrime_dvd_mul hπ hdvd with h1 | h2; · exact hd'cop π hπ (fun h => hnm (List.mem_cons_of_mem q h)) h1
       rcases gaussPrimaryPrime_dvd_mul hπ h2 with h3 | h3 <;> exact hnm ((hq.2.2 π hπ.1 hπ.2.1 h3) ▸ List.mem_cons_self)
 
+private lemma gauss_mul_left_cancel {a b c : GaussInt} (ha : a ≠ 0) (h : a * b = a * c) : b = c := by
+  have hns : gaussNormSq a * gaussNormSq (b - c) = 0 := by
+    rw [← gaussNormSq_mul, mul_sub, h, sub_self, (gaussNormSq_eq_zero_iff 0).mpr rfl]
+  have hbc0 := (gaussNormSq_eq_zero_iff _).mp ((Int.mul_eq_zero.mp hns).resolve_left (Int.ne_of_gt ((gaussNormSq_pos_iff _).mpr ha)))
+  ext <;> [exact Int.sub_eq_zero.mp (congrArg GaussInt.re hbc0); exact Int.sub_eq_zero.mp (congrArg GaussInt.im hbc0)]
+
 private lemma bPulseGauss_mul_prime_of_not_dvd {d π α : GaussInt} (hd : d ≠ 0) (hπ : isGaussPrimaryPrime π) (hnd : ¬ (π ∣ d)) :
     bPulseGauss (d * π) α = bPulseGauss d α * bPulseGauss π α ∧ bPulseGauss (d * (π * π)) α = bPulseGauss d α * bPulseGauss (π * π) α := by
-  have hπ_ne := (gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1])
+  have hπ_ne := (gaussNormSq_pos_iff π).mp (Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.succ_pos 1)) hπ.2.1)
   have hmul : ∀ u : GaussInt, u ≠ 0 → (d * u ∣ α ↔ d ∣ α ∧ u ∣ α) → bPulseGauss (d * u) α = bPulseGauss d α * bPulseGauss u α := fun u hu hiff => by
     have hdu := mul_ne_zero hd hu
     rcases bPulseGauss_eq_zero_or_one hd (α := α) with hd0 | hd1 <;> rcases bPulseGauss_eq_zero_or_one hu (α := α) with hu0 | hu1
@@ -555,21 +795,26 @@ private lemma bPulseGauss_mul_prime_of_not_dvd {d π α : GaussInt} (hd : d ≠ 
     fun ⟨⟨q1, hq1⟩, hπα⟩ => by rcases (gaussPrimaryPrime_dvd_mul hπ (hq1 ▸ hπα)).resolve_left hnd with ⟨q2, hq2⟩; exact ⟨q2, by rw [hq1, hq2]; ring⟩⟩,
     hmul (π * π) (mul_ne_zero hπ_ne hπ_ne) ⟨fun h => ⟨dvd_trans (dvd_mul_right d _) h, dvd_trans (dvd_mul_left _ d) h⟩, fun ⟨⟨q1, hq1⟩, ⟨q2, hq2⟩⟩ => by
       rcases (gaussPrimaryPrime_dvd_mul hπ ⟨π * q2, by rw [← hq1, hq2]; ring⟩).resolve_left hnd with ⟨r1, hr1⟩
-      have hπα2 : π ∣ d * r1 := ⟨q2, mul_left_cancel₀ hπ_ne (by rw [mul_left_comm, ← hr1, ← hq1, hq2]; ring)⟩
+      have hπα2 : π ∣ d * r1 := ⟨q2, gauss_mul_left_cancel hπ_ne (by rw [mul_left_comm, ← hr1, ← hq1, hq2]; ring)⟩
       rcases (gaussPrimaryPrime_dvd_mul hπ hπα2).resolve_left hnd with ⟨r2, hr2⟩; exact ⟨r2, by rw [hq1, hr1, hr2]; ring⟩⟩⟩
 
-open Classical in
 theorem gaussLocalOrderSum_eq_spec (v : ℤ) {ps : List GaussInt} (hpw : ps.Pairwise (· ≠ ·)) (hpr : ∀ π ∈ ps, isGaussPrimaryPrime π) (α : GaussInt) :
     gaussLocalOrderSum v ps α = if ∃ π ∈ ps, π * π ∣ α then 0 else v ^ (ps.map (fun π => if bPulseGauss π α = 1 then 1 else 0)).sum := by
   have hflat : ∀ π (l : List (GaussInt × ℤ)), (∀ dw ∈ l, bPulseGauss (dw.1 * π) α = bPulseGauss dw.1 α * bPulseGauss π α ∧ bPulseGauss (dw.1 * (π * π)) α = bPulseGauss dw.1 α * bPulseGauss (π * π) α) →
       (l.flatMap (fun (d, w) => [(d, w), (d * π, w * (v - 1)), (d * (π * π), w * (-v))])).foldl (fun acc p => acc + p.2 * bPulseGauss p.1 α) 0 =
         (1 + (v - 1) * bPulseGauss π α + (-v) * bPulseGauss (π * π) α) * l.foldl (fun acc p => acc + p.2 * bPulseGauss p.1 α) 0 := fun π l hfac => by
-    induction l with | nil => simp | cons dw rest ih =>
+    induction l with | nil => rw [List.flatMap_nil, List.foldl_nil]; ring | cons dw rest ih =>
       have hdw := hfac dw List.mem_cons_self; have ihr := ih (fun x hx => hfac x (List.mem_cons_of_mem dw hx))
       rw [List.flatMap_cons, List.foldl_append, foldl_weighted_add_init (fun d => bPulseGauss d α), ihr]
       simp only [List.foldl_cons, List.foldl_nil, zero_add]; rw [foldl_weighted_add_init (fun d => bPulseGauss d α) rest (dw.2 * bPulseGauss dw.1 α), hdw.1, hdw.2]; ring
-  induction ps with | nil => unfold gaussLocalOrderSum gaussStepList; simp [bPulseGauss, bPulseℤ, gaussNormSq, gaussConj] | cons π rest ih =>
-    rw [List.pairwise_cons] at hpw; have hπ := hpr π List.mem_cons_self; have hπ_ne := (gaussNormSq_pos_iff π).mp (by linarith [hπ.2.1]); have hrest_pr := fun q hq => hpr q (List.mem_cons_of_mem π hq)
+  induction ps with
+  | nil =>
+    unfold gaussLocalOrderSum gaussStepList
+    rw [List.foldl_cons, List.foldl_nil, zero_add, one_mul,
+      (bPulseGauss_eq_one_iff_dvd (fun h => by cases (congrArg GaussInt.re h))).mpr ⟨α, (one_mul α).symm⟩,
+      ite_eq_right (fun ⟨_, h, _⟩ => by cases h), List.map_nil, List.sum_nil, pow_zero]
+  | cons π rest ih =>
+    rw [List.pairwise_cons] at hpw; have hπ := hpr π List.mem_cons_self; have hπ_ne := (gaussNormSq_pos_iff π).mp (Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.succ_pos 1)) hπ.2.1); have hrest_pr := fun q hq => hpr q (List.mem_cons_of_mem π hq)
     rw [show gaussLocalOrderSum v (π :: rest) α = (1 + (v - 1) * bPulseGauss π α + (-v) * bPulseGauss (π * π) α) * gaussLocalOrderSum v rest α from
       hflat π (gaussStepList v rest) fun dw hdw => by obtain ⟨hd0, hcop⟩ := gaussStepList_coprime_props v rest hrest_pr dw hdw; exact bPulseGauss_mul_prime_of_not_dvd hd0 hπ (hcop π hπ (fun hm => hpw.1 π hm rfl)), ih hpw.2 hrest_pr]
     by_cases hsq : π * π ∣ α
@@ -581,14 +826,13 @@ theorem gaussLocalOrderSum_eq_spec (v : ℤ) {ps : List GaussInt} (hpw : ps.Pair
         rw [ite_eq_right hex_rest, ite_eq_right hex_not]; simp only [List.map_cons, List.sum_cons]
         by_cases hdvd : π ∣ α
         · rw [(bPulseGauss_eq_one_iff_dvd hπ_ne).mpr hdvd, ite_eq_left rfl, hbp2, pow_add, pow_one]; ring
-        · rw [(bPulseGauss_eq_zero_iff_not_dvd hπ_ne).mpr hdvd, ite_eq_right (by norm_num), hbp2, zero_add]; ring
+        · rw [(bPulseGauss_eq_zero_iff_not_dvd hπ_ne).mpr hdvd, ite_eq_right (fun h => by cases h), hbp2, zero_add]; ring
 def gaussSquarefreeStepList : List GaussInt → List (GaussInt × ℤ)
   | [] => [(1, 1)]
   | π :: rest => (gaussSquarefreeStepList rest).flatMap (fun (d, w) => [(d, w), (d * π, -w)])
 def gaussSquareOnlyStepList : List GaussInt → List (GaussInt × ℤ)
   | [] => [(1, 1)]
   | π :: rest => (gaussSquareOnlyStepList rest).flatMap (fun (d, w) => [(d, w), (d * (π * π), -w)])
-open Classical in
 theorem gaussLocalOrder_special_values (ps : List GaussInt) (hpw : ps.Pairwise (· ≠ ·)) (hpr : ∀ π ∈ ps, isGaussPrimaryPrime π) (α : GaussInt) :
     (gaussLocalOrderSum 0 ps α = if ∀ π ∈ ps, ¬ (π ∣ α) then 1 else 0) ∧ (gaussLocalOrderSum 1 ps α = if ∃ π ∈ ps, π * π ∣ α then 0 else 1) ∧
     (gaussLocalOrderSum (-1) ps α = if ∃ π ∈ ps, π * π ∣ α then 0 else (-1 : ℤ) ^ (ps.map (fun π => if bPulseGauss π α = 1 then 1 else 0)).sum) ∧
@@ -597,7 +841,7 @@ theorem gaussLocalOrder_special_values (ps : List GaussInt) (hpw : ps.Pairwise (
   have hfl : ∀ (g : (GaussInt × ℤ) → List (GaussInt × ℤ)) (F f : GaussInt → ℤ) (l : List (GaussInt × ℤ)),
       (∀ dw, (g dw).foldl (fun acc p => acc + p.2 * f p.1) 0 = dw.2 * F dw.1) →
       (l.flatMap g).foldl (fun acc p => acc + p.2 * f p.1) 0 = l.foldl (fun acc p => acc + p.2 * F p.1) 0 := fun g F f l hg => by
-    induction l with | nil => simp | cons dw rest ihr =>
+    induction l with | nil => rfl | cons dw rest ihr =>
       rw [List.flatMap_cons, List.foldl_append, foldl_weighted_add_init f, ihr, hg dw]; simp only [List.foldl_cons, zero_add]; rw [foldl_weighted_add_init F rest (dw.2 * F dw.1)]
   have hcol : ∀ (g1 g2 : (GaussInt × ℤ) → List (GaussInt × ℤ)) (l1 l2 : List (GaussInt × ℤ)) (F f : GaussInt → ℤ),
       (∀ dw, (g1 dw).foldl (fun acc p => acc + p.2 * f p.1) 0 = dw.2 * F dw.1) → (∀ dw, (g2 dw).foldl (fun acc p => acc + p.2 * f p.1) 0 = dw.2 * F dw.1) →
@@ -605,23 +849,25 @@ theorem gaussLocalOrder_special_values (ps : List GaussInt) (hpw : ps.Pairwise (
       (l1.flatMap g1).foldl (fun acc p => acc + p.2 * f p.1) 0 = (l2.flatMap g2).foldl (fun acc p => acc + p.2 * f p.1) 0 :=
     fun g1 g2 l1 l2 F f hg1 hg2 hl => by rw [hfl g1 F f l1 hg1, hfl g2 F f l2 hg2, hl]
   have h0_eq : ∀ (l : List GaussInt) (f : GaussInt → ℤ), (gaussStepList 0 l).foldl (fun acc p => acc + p.2 * f p.1) 0 = (gaussSquarefreeStepList l).foldl (fun acc p => acc + p.2 * f p.1) 0 := fun l => by
-    induction l with | nil => intro f; simp [gaussStepList, gaussSquarefreeStepList] | cons π rest ih => intro f; exact hcol _ _ _ _ (fun d => f d - f (d * π)) f (fun dw => by simp; ring) (fun dw => by simp; ring) (ih (fun d => f d - f (d * π)))
+    induction l with | nil => intro f; rfl | cons π rest ih => intro f; exact hcol _ _ _ _ (fun d => f d - f (d * π)) f (fun dw => by simp only [List.foldl_cons, List.foldl_nil, zero_add]; ring) (fun dw => by simp only [List.foldl_cons, List.foldl_nil, zero_add]; ring) (ih (fun d => f d - f (d * π)))
   have h1_eq : ∀ (l : List GaussInt) (f : GaussInt → ℤ), (gaussStepList 1 l).foldl (fun acc p => acc + p.2 * f p.1) 0 = (gaussSquareOnlyStepList l).foldl (fun acc p => acc + p.2 * f p.1) 0 := fun l => by
-    induction l with | nil => intro f; simp [gaussStepList, gaussSquareOnlyStepList] | cons π rest ih => intro f; exact hcol _ _ _ _ (fun d => f d - f (d * (π * π))) f (fun dw => by simp; ring) (fun dw => by simp; ring) (ih (fun d => f d - f (d * (π * π))))
+    induction l with | nil => intro f; rfl | cons π rest ih => intro f; exact hcol _ _ _ _ (fun d => f d - f (d * (π * π))) f (fun dw => by simp only [List.foldl_cons, List.foldl_nil, zero_add]; ring) (fun dw => by simp only [List.foldl_cons, List.foldl_nil, zero_add]; ring) (ih (fun d => f d - f (d * (π * π))))
   refine ⟨?_, ?_, gaussLocalOrderSum_eq_spec (-1) hpw hpr α, h0_eq ps (fun d => bPulseGauss d α), h1_eq ps (fun d => bPulseGauss d α)⟩
   · rw [gaussLocalOrderSum_eq_spec 0 hpw hpr α]; by_cases hsf : ∃ π ∈ ps, π * π ∣ α
     · rcases hsf with ⟨π, hπ, hsq⟩; rw [ite_eq_left ⟨π, hπ, hsq⟩, ite_eq_right fun h => h π hπ (dvd_trans (dvd_mul_left π π) hsq)]
     · rw [ite_eq_right hsf]; by_cases hall : ∀ π ∈ ps, ¬ (π ∣ α)
       · rw [ite_eq_left hall]; have hsum0 : (ps.map (fun π => if bPulseGauss π α = 1 then 1 else 0)).sum = 0 := by
-          rw [List.sum_eq_zero_iff]; intro k hk; rcases List.mem_map.mp hk with ⟨π, hπ, rfl⟩; rw [ite_eq_right fun h1 => hall π hπ ((bPulseGauss_eq_one_iff_dvd ((gaussNormSq_pos_iff π).mp (by linarith [(hpr π hπ).2.1]))).mp h1)]
+          rw [List.sum_eq_zero_iff]; intro k hk; rcases List.mem_map.mp hk with ⟨π, hπ, rfl⟩; rw [ite_eq_right fun h1 => hall π hπ ((bPulseGauss_eq_one_iff_dvd ((gaussNormSq_pos_iff π).mp (Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.succ_pos 1)) (hpr π hπ).2.1))).mp h1)]
         rw [hsum0, pow_zero]
-      · rw [ite_eq_right hall]; push Not at hall; rcases hall with ⟨π, hπ, hdvd⟩
-        have hmem : 1 ∈ ps.map (fun q => if bPulseGauss q α = 1 then 1 else 0) := List.mem_map.mpr ⟨π, hπ, ite_eq_left ((bPulseGauss_eq_one_iff_dvd ((gaussNormSq_pos_iff π).mp (by linarith [(hpr π hπ).2.1]))).mpr hdvd)⟩
-        exact zero_pow (Nat.ne_of_gt (Nat.pos_of_ne_zero fun h0 => by have := List.sum_eq_zero_iff.mp h0 1 hmem; norm_num at this))
-  · rw [gaussLocalOrderSum_eq_spec 1 hpw hpr α]; split_ifs <;> simp
+      · rw [ite_eq_right hall]
+        have hex : ∃ π ∈ ps, π ∣ α := if h : ∃ π ∈ ps, π ∣ α then h else False.elim (hall fun π hπ hd => h ⟨π, hπ, hd⟩)
+        rcases hex with ⟨π, hπ, hdvd⟩
+        have hmem : 1 ∈ ps.map (fun q => if bPulseGauss q α = 1 then 1 else 0) := List.mem_map.mpr ⟨π, hπ, ite_eq_left ((bPulseGauss_eq_one_iff_dvd ((gaussNormSq_pos_iff π).mp (Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.succ_pos 1)) (hpr π hπ).2.1))).mpr hdvd)⟩
+        exact zero_pow (Nat.ne_of_gt (Nat.pos_of_ne_zero fun h0 => by have := List.sum_eq_zero_iff.mp h0 1 hmem; cases this))
+  · rw [gaussLocalOrderSum_eq_spec 1 hpw hpr α]; split_ifs <;> [rfl; exact one_pow _]
 theorem gaussLocalOrder_1p2i_vs_2pi_witness :
-    gaussLocalOrderSum 0 [⟨1, 2⟩] ⟨1, 2⟩ = 0 ∧ gaussLocalOrderSum 0 [⟨1, 2⟩] ⟨2, 1⟩ = 1 ∧ gaussLocalOrderSum (-1) [⟨1, 2⟩] ⟨1, 2⟩ = -1 ∧ gaussLocalOrderSum (-1) [⟨1, 2⟩] ⟨2, 1⟩ = 1 := by
-  simp only [gaussLocalOrderSum, gaussStepList, bPulseGauss, bPulseℤ, gaussNormSq, gaussConj, List.flatMap_cons, List.flatMap_nil, List.nil_append, List.cons_append, List.foldl_cons, List.foldl_nil]; norm_num
+    gaussLocalOrderSum 0 [⟨1, 2⟩] ⟨1, 2⟩ = 0 ∧ gaussLocalOrderSum 0 [⟨1, 2⟩] ⟨2, 1⟩ = 1 ∧ gaussLocalOrderSum (-1) [⟨1, 2⟩] ⟨1, 2⟩ = -1 ∧ gaussLocalOrderSum (-1) [⟨1, 2⟩] ⟨2, 1⟩ = 1 :=
+  ⟨rfl, rfl, rfl, rfl⟩
 theorem bPulseGauss_conj_symm (π α : GaussInt) : bPulseGauss (gaussConj π) (gaussConj α) = bPulseGauss π α := by
   have hns : gaussNormSq (gaussConj π) = gaussNormSq π := by unfold gaussNormSq gaussConj; ring
   have hmul : gaussConj α * gaussConj (gaussConj π) = gaussConj (α * gaussConj π) := by rw [gaussConj_involutive, gaussConj_mul, gaussConj_involutive]

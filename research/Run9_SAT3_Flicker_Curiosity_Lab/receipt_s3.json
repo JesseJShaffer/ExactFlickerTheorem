@@ -1,0 +1,942 @@
+{
+  "run_id": "Run9-Part2A-SAT3-Flicker-Curiosity-Lab-S3",
+  "elapsed_seconds": 15.5566,
+  "timings_seconds": {
+    "part1_eisenstein_mod12_sat3": 0.1316,
+    "part2_3_canonical_gadgets": 1.6716,
+    "part2_er_c_sweep": 13.7533
+  },
+  "native_operator_receipts": {
+    "eisenstein_z_omega_edge_checks": 5872,
+    "mod12_4rail_galois_carrier_checks": 36,
+    "sat3_to_3col_equivalence_checks": 30,
+    "gadget_spectral_reciprocity_checks": 4264,
+    "xk_absorber_pc_pivot_checks": 663446,
+    "er_sweep_solver_and_prop_checks": 200
+  },
+  "part1_eisenstein_mod12_and_sat3_reduction": {
+    "eisenstein_edge_matrix_exact": true,
+    "mod12_galois_orientation_map": {
+      "R1": "identity_omega",
+      "R5": "conjugate_omega2",
+      "R7": "identity_omega",
+      "R11": "conjugate_omega2"
+    },
+    "mod12_cubic_splitting": {
+      "R7_p7_roots": [
+        2,
+        4
+      ],
+      "R1_p13_roots": [
+        3,
+        9
+      ],
+      "R5_p5_roots": []
+    },
+    "sat3_to_3col_instances_tested": 30,
+    "sat_instances": 19,
+    "unsat_instances": 11,
+    "all_equivalences_exact": true,
+    "max_vertex_blowup_V_over_n": 37.571,
+    "max_edge_blowup_E_over_m": 14.25,
+    "sample_reductions": [
+      {
+        "n_vars": 4,
+        "m_clauses": 12,
+        "ratio": 3.0,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 83,
+        "reduced_E": 171,
+        "avg_deg_reduced": 4.12,
+        "dpll_nodes": 3,
+        "dsatur_nodes": 22
+      },
+      {
+        "n_vars": 4,
+        "m_clauses": 17,
+        "ratio": 4.25,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 113,
+        "reduced_E": 236,
+        "avg_deg_reduced": 4.177,
+        "dpll_nodes": 7,
+        "dsatur_nodes": 9
+      },
+      {
+        "n_vars": 4,
+        "m_clauses": 23,
+        "ratio": 5.75,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 149,
+        "reduced_E": 314,
+        "avg_deg_reduced": 4.215,
+        "dpll_nodes": 7,
+        "dsatur_nodes": 57
+      },
+      {
+        "n_vars": 5,
+        "m_clauses": 15,
+        "ratio": 3.0,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 103,
+        "reduced_E": 213,
+        "avg_deg_reduced": 4.136,
+        "dpll_nodes": 5,
+        "dsatur_nodes": 26
+      },
+      {
+        "n_vars": 5,
+        "m_clauses": 21,
+        "ratio": 4.2,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 139,
+        "reduced_E": 291,
+        "avg_deg_reduced": 4.187,
+        "dpll_nodes": 6,
+        "dsatur_nodes": 46
+      },
+      {
+        "n_vars": 5,
+        "m_clauses": 29,
+        "ratio": 5.8,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 187,
+        "reduced_E": 395,
+        "avg_deg_reduced": 4.225,
+        "dpll_nodes": 7,
+        "dsatur_nodes": 7
+      },
+      {
+        "n_vars": 6,
+        "m_clauses": 18,
+        "ratio": 3.0,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 123,
+        "reduced_E": 255,
+        "avg_deg_reduced": 4.146,
+        "dpll_nodes": 4,
+        "dsatur_nodes": 36
+      },
+      {
+        "n_vars": 6,
+        "m_clauses": 26,
+        "ratio": 4.333,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 171,
+        "reduced_E": 359,
+        "avg_deg_reduced": 4.199,
+        "dpll_nodes": 5,
+        "dsatur_nodes": 50
+      },
+      {
+        "n_vars": 6,
+        "m_clauses": 35,
+        "ratio": 5.833,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 225,
+        "reduced_E": 476,
+        "avg_deg_reduced": 4.231,
+        "dpll_nodes": 9,
+        "dsatur_nodes": 9
+      },
+      {
+        "n_vars": 7,
+        "m_clauses": 21,
+        "ratio": 3.0,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 143,
+        "reduced_E": 297,
+        "avg_deg_reduced": 4.154,
+        "dpll_nodes": 3,
+        "dsatur_nodes": 37
+      },
+      {
+        "n_vars": 7,
+        "m_clauses": 30,
+        "ratio": 4.286,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 197,
+        "reduced_E": 414,
+        "avg_deg_reduced": 4.203,
+        "dpll_nodes": 13,
+        "dsatur_nodes": 11
+      },
+      {
+        "n_vars": 7,
+        "m_clauses": 41,
+        "ratio": 5.857,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 263,
+        "reduced_E": 557,
+        "avg_deg_reduced": 4.236,
+        "dpll_nodes": 7,
+        "dsatur_nodes": 7
+      },
+      {
+        "n_vars": 8,
+        "m_clauses": 24,
+        "ratio": 3.0,
+        "sat_dpll": true,
+        "col_3col": true,
+        "equivalence_verified": true,
+        "reduced_V": 163,
+        "reduced_E": 339,
+        "avg_deg_reduced": 4.16,
+        "dpll_nodes": 6,
+        "dsatur_nodes": 47
+      },
+      {
+        "n_vars": 8,
+        "m_clauses": 34,
+        "ratio": 4.25,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 223,
+        "reduced_E": 469,
+        "avg_deg_reduced": 4.206,
+        "dpll_nodes": 11,
+        "dsatur_nodes": 17
+      },
+      {
+        "n_vars": 8,
+        "m_clauses": 46,
+        "ratio": 5.75,
+        "sat_dpll": false,
+        "col_3col": false,
+        "equivalence_verified": true,
+        "reduced_V": 295,
+        "reduced_E": 625,
+        "avg_deg_reduced": 4.237,
+        "dpll_nodes": 9,
+        "dsatur_nodes": 11
+      }
+    ]
+  },
+  "part2_canonical_gadgets": [
+    {
+      "name": "K4",
+      "description": "Complete 4-clique (4v, 6e, 4 triangles)",
+      "n": 4,
+      "m": 6,
+      "exact_3col": false,
+      "dsatur_nodes": 3,
+      "dsatur_backtracks": 3,
+      "propagation_and_local": {
+        "triangle_count": 4,
+        "has_k4_subgraph": true,
+        "pin_ac3_bipartite_refuted": true
+      },
+      "spectral_and_085_reciprocity": {
+        "l_min": -1.0,
+        "l_max": 3.0,
+        "eisenstein_rayleigh_threshold": -1.5,
+        "eisenstein_rayleigh_refutes": true,
+        "hoffman_bound": 4.0,
+        "norm_hoffman_bound": 4.0,
+        "hoffman_refutes": true,
+        "mobius_im_sum_w": 2.07568,
+        "mobius_max_unit_circle_err": 4.440892098500626e-16,
+        "mobius_detects_non_bipartite_odd_cycle": true,
+        "trace_A3": 24.0,
+        "trace_A5": 240.0,
+        "bang_zero_R": 1.73205,
+        "bang_zero_swap_err": 4.440892098500626e-16
+      },
+      "xk_absorber_pc": {
+        "k2_unpinned_F7": {
+          "refuted": false,
+          "pivots": 6,
+          "iters": 1,
+          "mod_p": 7
+        },
+        "k3_unpinned_F7": {
+          "refuted": false,
+          "pivots": 22,
+          "iters": 2,
+          "mod_p": 7
+        },
+        "k3_pinned_F7": {
+          "refuted": true,
+          "pivots": 31,
+          "iters": 3,
+          "mod_p": 7
+        },
+        "k3_pinned_F13": {
+          "refuted": true,
+          "pivots": 31,
+          "iters": 3,
+          "mod_p": 13
+        },
+        "k4_pinned_F7": null
+      }
+    },
+    {
+      "name": "Moser_Spindle",
+      "description": "K4-free 4-chromatic spindle (7v, 11e, 4 triangles)",
+      "n": 7,
+      "m": 11,
+      "exact_3col": false,
+      "dsatur_nodes": 7,
+      "dsatur_backtracks": 7,
+      "propagation_and_local": {
+        "triangle_count": 4,
+        "has_k4_subgraph": false,
+        "pin_ac3_bipartite_refuted": false
+      },
+      "spectral_and_085_reciprocity": {
+        "l_min": -1.85577,
+        "l_max": 3.17741,
+        "eisenstein_rayleigh_threshold": -1.57143,
+        "eisenstein_rayleigh_refutes": false,
+        "hoffman_bound": 2.71218,
+        "norm_hoffman_bound": 2.73205,
+        "hoffman_refutes": false,
+        "mobius_im_sum_w": 0.84007,
+        "mobius_max_unit_circle_err": 2.220446049250313e-16,
+        "mobius_detects_non_bipartite_odd_cycle": true,
+        "trace_A3": 24.0,
+        "trace_A5": 300.0,
+        "bang_zero_R": 2.42828,
+        "bang_zero_swap_err": 4.440892098500626e-16
+      },
+      "xk_absorber_pc": {
+        "k2_unpinned_F7": {
+          "refuted": false,
+          "pivots": 11,
+          "iters": 1,
+          "mod_p": 7
+        },
+        "k3_unpinned_F7": {
+          "refuted": false,
+          "pivots": 75,
+          "iters": 2,
+          "mod_p": 7
+        },
+        "k3_pinned_F7": {
+          "refuted": true,
+          "pivots": 109,
+          "iters": 3,
+          "mod_p": 7
+        },
+        "k3_pinned_F13": {
+          "refuted": true,
+          "pivots": 109,
+          "iters": 3,
+          "mod_p": 13
+        },
+        "k4_pinned_F7": null
+      }
+    },
+    {
+      "name": "OddWheel_W5",
+      "description": "Hub + C5 rim (6v, 10e, 5 triangles)",
+      "n": 6,
+      "m": 10,
+      "exact_3col": false,
+      "dsatur_nodes": 3,
+      "dsatur_backtracks": 3,
+      "propagation_and_local": {
+        "triangle_count": 5,
+        "has_k4_subgraph": false,
+        "pin_ac3_bipartite_refuted": true
+      },
+      "spectral_and_085_reciprocity": {
+        "l_min": -1.61803,
+        "l_max": 3.44949,
+        "eisenstein_rayleigh_threshold": -1.66667,
+        "eisenstein_rayleigh_refutes": true,
+        "hoffman_bound": 3.1319,
+        "norm_hoffman_bound": 2.8541,
+        "hoffman_refutes": true,
+        "mobius_im_sum_w": -0.49498,
+        "mobius_max_unit_circle_err": 2.220446049250313e-16,
+        "mobius_detects_non_bipartite_odd_cycle": true,
+        "trace_A3": 30.0,
+        "trace_A5": 460.0,
+        "bang_zero_R": 2.3625,
+        "bang_zero_swap_err": 4.440892098500626e-16
+      },
+      "xk_absorber_pc": {
+        "k2_unpinned_F7": {
+          "refuted": false,
+          "pivots": 10,
+          "iters": 1,
+          "mod_p": 7
+        },
+        "k3_unpinned_F7": {
+          "refuted": true,
+          "pivots": 63,
+          "iters": 4,
+          "mod_p": 7
+        },
+        "k3_pinned_F7": {
+          "refuted": true,
+          "pivots": 65,
+          "iters": 2,
+          "mod_p": 7
+        },
+        "k3_pinned_F13": {
+          "refuted": true,
+          "pivots": 65,
+          "iters": 2,
+          "mod_p": 13
+        },
+        "k4_pinned_F7": null
+      }
+    },
+    {
+      "name": "OddWheel_W7",
+      "description": "Hub + C7 rim (8v, 14e, 7 triangles)",
+      "n": 8,
+      "m": 14,
+      "exact_3col": false,
+      "dsatur_nodes": 3,
+      "dsatur_backtracks": 3,
+      "propagation_and_local": {
+        "triangle_count": 7,
+        "has_k4_subgraph": false,
+        "pin_ac3_bipartite_refuted": true
+      },
+      "spectral_and_085_reciprocity": {
+        "l_min": -1.82843,
+        "l_max": 3.82843,
+        "eisenstein_rayleigh_threshold": -1.75,
+        "eisenstein_rayleigh_refutes": false,
+        "hoffman_bound": 3.09384,
+        "norm_hoffman_bound": 2.66487,
+        "hoffman_refutes": true,
+        "mobius_im_sum_w": 1.8874,
+        "mobius_max_unit_circle_err": 4.440892098500626e-16,
+        "mobius_detects_non_bipartite_odd_cycle": true,
+        "trace_A3": 42.0,
+        "trace_A5": 770.0,
+        "bang_zero_R": 2.64575,
+        "bang_zero_swap_err": 4.440892098500626e-16
+      },
+      "xk_absorber_pc": {
+        "k2_unpinned_F7": {
+          "refuted": false,
+          "pivots": 14,
+          "iters": 1,
+          "mod_p": 7
+        },
+        "k3_unpinned_F7": {
+          "refuted": true,
+          "pivots": 115,
+          "iters": 4,
+          "mod_p": 7
+        },
+        "k3_pinned_F7": {
+          "refuted": true,
+          "pivots": 117,
+          "iters": 2,
+          "mod_p": 7
+        },
+        "k3_pinned_F13": {
+          "refuted": true,
+          "pivots": 117,
+          "iters": 2,
+          "mod_p": 13
+        },
+        "k4_pinned_F7": null
+      }
+    },
+    {
+      "name": "OddWheel_W9",
+      "description": "Hub + C9 rim (10v, 18e, 9 triangles)",
+      "n": 10,
+      "m": 18,
+      "exact_3col": false,
+      "dsatur_nodes": 3,
+      "dsatur_backtracks": 3,
+      "propagation_and_local": {
+        "triangle_count": 9,
+        "has_k4_subgraph": false,
+        "pin_ac3_bipartite_refuted": true
+      },
+      "spectral_and_085_reciprocity": {
+        "l_min": -2.16228,
+        "l_max": 4.16228,
+        "eisenstein_rayleigh_threshold": -1.8,
+        "eisenstein_rayleigh_refutes": false,
+        "hoffman_bound": 2.92495,
+        "norm_hoffman_bound": 2.59627,
+        "hoffman_refutes": false,
+        "mobius_im_sum_w": -0.25792,
+        "mobius_max_unit_circle_err": 4.440892098500626e-16,
+        "mobius_detects_non_bipartite_odd_cycle": true,
+        "trace_A3": 54.0,
+        "trace_A5": 1170.0,
+        "bang_zero_R": 3.0,
+        "bang_zero_swap_err": 8.881784197001252e-16
+      },
+      "xk_absorber_pc": {
+        "k2_unpinned_F7": {
+          "refuted": false,
+          "pivots": 18,
+          "iters": 1,
+          "mod_p": 7
+        },
+        "k3_unpinned_F7": {
+          "refuted": true,
+          "pivots": 183,
+          "iters": 4,
+          "mod_p": 7
+        },
+        "k3_pinned_F7": {
+          "refuted": true,
+          "pivots": 185,
+          "iters": 2,
+          "mod_p": 7
+        },
+        "k3_pinned_F13": {
+          "refuted": true,
+          "pivots": 185,
+          "iters": 2,
+          "mod_p": 13
+        },
+        "k4_pinned_F7": null
+      }
+    },
+    {
+      "name": "Mycielski_M4_Grotzsch",
+      "description": "Triangle-free 4-chromatic Grotzsch graph (11v, 20e, 0 triangles)",
+      "n": 11,
+      "m": 20,
+      "exact_3col": false,
+      "dsatur_nodes": 15,
+      "dsatur_backtracks": 15,
+      "propagation_and_local": {
+        "triangle_count": 0,
+        "has_k4_subgraph": false,
+        "pin_ac3_bipartite_refuted": false
+      },
+      "spectral_and_085_reciprocity": {
+        "l_min": -2.70156,
+        "l_max": 3.70156,
+        "eisenstein_rayleigh_threshold": -1.81818,
+        "eisenstein_rayleigh_refutes": false,
+        "hoffman_bound": 2.37016,
+        "norm_hoffman_bound": 2.37228,
+        "hoffman_refutes": false,
+        "mobius_im_sum_w": -1.24075,
+        "mobius_max_unit_circle_err": 4.440892098500626e-16,
+        "mobius_detects_non_bipartite_odd_cycle": true,
+        "trace_A3": -0.0,
+        "trace_A5": 310.0,
+        "bang_zero_R": 3.16228,
+        "bang_zero_swap_err": 8.881784197001252e-16
+      },
+      "xk_absorber_pc": {
+        "k2_unpinned_F7": {
+          "refuted": false,
+          "pivots": 20,
+          "iters": 1,
+          "mod_p": 7
+        },
+        "k3_unpinned_F7": {
+          "refuted": false,
+          "pivots": 210,
+          "iters": 2,
+          "mod_p": 7
+        },
+        "k3_pinned_F7": {
+          "refuted": false,
+          "pivots": 267,
+          "iters": 3,
+          "mod_p": 7
+        },
+        "k3_pinned_F13": {
+          "refuted": false,
+          "pivots": 267,
+          "iters": 3,
+          "mod_p": 13
+        },
+        "k4_pinned_F7": {
+          "refuted": false,
+          "pivots": 1217,
+          "iters": 4,
+          "mod_p": 7
+        }
+      }
+    }
+  ],
+  "part2_er_sweep": {
+    "n_vertices": 18,
+    "trials_per_c": 25,
+    "c_grid": [
+      2.5,
+      3.5,
+      4.0,
+      4.5,
+      4.69,
+      5.0,
+      5.5,
+      6.5
+    ],
+    "rows": [
+      {
+        "c_avg": 2.5,
+        "p_edge": 0.14706,
+        "trials": 25,
+        "sat_3col_fraction": 0.96,
+        "sat_count": 24,
+        "unsat_count": 1,
+        "unsat_caught_by_pin_ac3_bipartite": 0,
+        "unsat_caught_by_k4_subgraph": 1,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 1,
+        "mean_dsatur_nodes": 12.92,
+        "mean_dsatur_backtracks": 0.44
+      },
+      {
+        "c_avg": 3.5,
+        "p_edge": 0.20588,
+        "trials": 25,
+        "sat_3col_fraction": 0.56,
+        "sat_count": 14,
+        "unsat_count": 11,
+        "unsat_caught_by_pin_ac3_bipartite": 5,
+        "unsat_caught_by_k4_subgraph": 6,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 6,
+        "mean_dsatur_nodes": 7.44,
+        "mean_dsatur_backtracks": 1.64
+      },
+      {
+        "c_avg": 4.0,
+        "p_edge": 0.23529,
+        "trials": 25,
+        "sat_3col_fraction": 0.56,
+        "sat_count": 14,
+        "unsat_count": 11,
+        "unsat_caught_by_pin_ac3_bipartite": 5,
+        "unsat_caught_by_k4_subgraph": 6,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 6,
+        "mean_dsatur_nodes": 5.92,
+        "mean_dsatur_backtracks": 1.72
+      },
+      {
+        "c_avg": 4.5,
+        "p_edge": 0.26471,
+        "trials": 25,
+        "sat_3col_fraction": 0.16,
+        "sat_count": 4,
+        "unsat_count": 21,
+        "unsat_caught_by_pin_ac3_bipartite": 11,
+        "unsat_caught_by_k4_subgraph": 12,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 12,
+        "mean_dsatur_nodes": 3.76,
+        "mean_dsatur_backtracks": 3.04
+      },
+      {
+        "c_avg": 4.69,
+        "p_edge": 0.27588,
+        "trials": 25,
+        "sat_3col_fraction": 0.24,
+        "sat_count": 6,
+        "unsat_count": 19,
+        "unsat_caught_by_pin_ac3_bipartite": 11,
+        "unsat_caught_by_k4_subgraph": 11,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 12,
+        "mean_dsatur_nodes": 3.64,
+        "mean_dsatur_backtracks": 2.48
+      },
+      {
+        "c_avg": 5.0,
+        "p_edge": 0.29412,
+        "trials": 25,
+        "sat_3col_fraction": 0.12,
+        "sat_count": 3,
+        "unsat_count": 22,
+        "unsat_caught_by_pin_ac3_bipartite": 15,
+        "unsat_caught_by_k4_subgraph": 16,
+        "unsat_caught_by_hoffman": 1,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 19,
+        "mean_dsatur_nodes": 3.28,
+        "mean_dsatur_backtracks": 2.64
+      },
+      {
+        "c_avg": 5.5,
+        "p_edge": 0.32353,
+        "trials": 25,
+        "sat_3col_fraction": 0.0,
+        "sat_count": 0,
+        "unsat_count": 25,
+        "unsat_caught_by_pin_ac3_bipartite": 22,
+        "unsat_caught_by_k4_subgraph": 23,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 24,
+        "mean_dsatur_nodes": 3.32,
+        "mean_dsatur_backtracks": 3.32
+      },
+      {
+        "c_avg": 6.5,
+        "p_edge": 0.38235,
+        "trials": 25,
+        "sat_3col_fraction": 0.0,
+        "sat_count": 0,
+        "unsat_count": 25,
+        "unsat_caught_by_pin_ac3_bipartite": 24,
+        "unsat_caught_by_k4_subgraph": 23,
+        "unsat_caught_by_hoffman": 12,
+        "unsat_caught_by_eisenstein_rayleigh": 3,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 24,
+        "mean_dsatur_nodes": 3.0,
+        "mean_dsatur_backtracks": 3.0
+      }
+    ]
+  },
+  "sat_guard_3": {
+    "guardrail_id": "SAT-GUARD-3",
+    "eisenstein_mod12_carrier": "Z[omega] 3-coloring ideal (x_u^3 - 1 = 0, x_u^2 + x_u*x_v + x_v^2 = 0) lifts cleanly onto Z[zeta_12] Mod-12 4-Rail (R1, R7 fix Z[omega] orientation; R5, R11 apply conjugate duality omega <-> omega^2; F_7 (R7) and F_13 (R1) split X^3 - 1 completely). Standard 3-SAT-to-3-COL preserves satisfiability 100% across n=4..8, with linear blowup |V| = 3 + 2n + 6m, |E| = 3 + 3n + 13m (avg degree -> 4.33, just below the G(n, c/n) 3-colorability threshold c ~ 4.69).",
+    "gadget_outcomes": {
+      "K4": {
+        "pin_ac3_bipartite_refuted": true,
+        "hoffman_refutes": true,
+        "eisenstein_rayleigh_refutes": true,
+        "mobius_odd_cycle_detected": true,
+        "xk_k2_unpinned_refuted": false,
+        "xk_k3_unpinned_refuted": false,
+        "xk_k3_pinned_refuted": true,
+        "dsatur_nodes": 3
+      },
+      "Moser_Spindle": {
+        "pin_ac3_bipartite_refuted": false,
+        "hoffman_refutes": false,
+        "eisenstein_rayleigh_refutes": false,
+        "mobius_odd_cycle_detected": true,
+        "xk_k2_unpinned_refuted": false,
+        "xk_k3_unpinned_refuted": false,
+        "xk_k3_pinned_refuted": true,
+        "dsatur_nodes": 7
+      },
+      "OddWheel_W5": {
+        "pin_ac3_bipartite_refuted": true,
+        "hoffman_refutes": true,
+        "eisenstein_rayleigh_refutes": true,
+        "mobius_odd_cycle_detected": true,
+        "xk_k2_unpinned_refuted": false,
+        "xk_k3_unpinned_refuted": true,
+        "xk_k3_pinned_refuted": true,
+        "dsatur_nodes": 3
+      },
+      "OddWheel_W7": {
+        "pin_ac3_bipartite_refuted": true,
+        "hoffman_refutes": true,
+        "eisenstein_rayleigh_refutes": false,
+        "mobius_odd_cycle_detected": true,
+        "xk_k2_unpinned_refuted": false,
+        "xk_k3_unpinned_refuted": true,
+        "xk_k3_pinned_refuted": true,
+        "dsatur_nodes": 3
+      },
+      "OddWheel_W9": {
+        "pin_ac3_bipartite_refuted": true,
+        "hoffman_refutes": false,
+        "eisenstein_rayleigh_refutes": false,
+        "mobius_odd_cycle_detected": true,
+        "xk_k2_unpinned_refuted": false,
+        "xk_k3_unpinned_refuted": true,
+        "xk_k3_pinned_refuted": true,
+        "dsatur_nodes": 3
+      },
+      "Mycielski_M4_Grotzsch": {
+        "pin_ac3_bipartite_refuted": false,
+        "hoffman_refutes": false,
+        "eisenstein_rayleigh_refutes": false,
+        "mobius_odd_cycle_detected": true,
+        "xk_k2_unpinned_refuted": false,
+        "xk_k3_unpinned_refuted": false,
+        "xk_k3_pinned_refuted": false,
+        "dsatur_nodes": 15
+      }
+    },
+    "mechanism3_xk_absorber_wall": "Activating the X^3 - 1 cubic absorber (dynamic k=3 PC closure over F_7/F_13) certifies odd wheels W_5, W_7, W_9 UNSAT even unpinned, and certifies K_4 and Moser spindle UNSAT with 1-vertex symmetry breaking (whereas k=2 fails all). HOWEVER, triangle-free Mycielski M_4 (Grotzsch, 11v, 20e) defeats local triangle checks, pin+AC-3+bipartite checks, Hoffman/Rayleigh spectral bounds, AND k=2,3,4 X^3-1 absorber PC closure, demonstrating an honest algebraic degree wall >= 5.",
+    "mechanism4_085_reciprocity_wall": "#085 mobiusUnitInversion w(1/2 + i*lam) lands identically on |w| = 1 and detects non-bipartite odd-cycle asymmetry (Im sum w != 0) on ALL 6 gadgets including triangle-free M_4 (where Tr(A^3)=0), proving chi >= 3; bangZeroCircleSwitch J_R(z) = -R^2/z swaps +l_max <-> l_min and maps {1,w,w^2} <-> {-1,-w^2,-w}. HOWEVER, reciprocity duals preserve the spectral gap ratio and cannot lift chi >= 3 to chi >= 4 on M_4 (Hoffman = 2.3702 < 3).",
+    "erdos_renyi_c_469_findings": [
+      {
+        "c_avg": 2.5,
+        "p_edge": 0.14706,
+        "trials": 25,
+        "sat_3col_fraction": 0.96,
+        "sat_count": 24,
+        "unsat_count": 1,
+        "unsat_caught_by_pin_ac3_bipartite": 0,
+        "unsat_caught_by_k4_subgraph": 1,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 1,
+        "mean_dsatur_nodes": 12.92,
+        "mean_dsatur_backtracks": 0.44
+      },
+      {
+        "c_avg": 3.5,
+        "p_edge": 0.20588,
+        "trials": 25,
+        "sat_3col_fraction": 0.56,
+        "sat_count": 14,
+        "unsat_count": 11,
+        "unsat_caught_by_pin_ac3_bipartite": 5,
+        "unsat_caught_by_k4_subgraph": 6,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 6,
+        "mean_dsatur_nodes": 7.44,
+        "mean_dsatur_backtracks": 1.64
+      },
+      {
+        "c_avg": 4.0,
+        "p_edge": 0.23529,
+        "trials": 25,
+        "sat_3col_fraction": 0.56,
+        "sat_count": 14,
+        "unsat_count": 11,
+        "unsat_caught_by_pin_ac3_bipartite": 5,
+        "unsat_caught_by_k4_subgraph": 6,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 6,
+        "mean_dsatur_nodes": 5.92,
+        "mean_dsatur_backtracks": 1.72
+      },
+      {
+        "c_avg": 4.5,
+        "p_edge": 0.26471,
+        "trials": 25,
+        "sat_3col_fraction": 0.16,
+        "sat_count": 4,
+        "unsat_count": 21,
+        "unsat_caught_by_pin_ac3_bipartite": 11,
+        "unsat_caught_by_k4_subgraph": 12,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 12,
+        "mean_dsatur_nodes": 3.76,
+        "mean_dsatur_backtracks": 3.04
+      },
+      {
+        "c_avg": 4.69,
+        "p_edge": 0.27588,
+        "trials": 25,
+        "sat_3col_fraction": 0.24,
+        "sat_count": 6,
+        "unsat_count": 19,
+        "unsat_caught_by_pin_ac3_bipartite": 11,
+        "unsat_caught_by_k4_subgraph": 11,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 12,
+        "mean_dsatur_nodes": 3.64,
+        "mean_dsatur_backtracks": 2.48
+      },
+      {
+        "c_avg": 5.0,
+        "p_edge": 0.29412,
+        "trials": 25,
+        "sat_3col_fraction": 0.12,
+        "sat_count": 3,
+        "unsat_count": 22,
+        "unsat_caught_by_pin_ac3_bipartite": 15,
+        "unsat_caught_by_k4_subgraph": 16,
+        "unsat_caught_by_hoffman": 1,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 19,
+        "mean_dsatur_nodes": 3.28,
+        "mean_dsatur_backtracks": 2.64
+      },
+      {
+        "c_avg": 5.5,
+        "p_edge": 0.32353,
+        "trials": 25,
+        "sat_3col_fraction": 0.0,
+        "sat_count": 0,
+        "unsat_count": 25,
+        "unsat_caught_by_pin_ac3_bipartite": 22,
+        "unsat_caught_by_k4_subgraph": 23,
+        "unsat_caught_by_hoffman": 0,
+        "unsat_caught_by_eisenstein_rayleigh": 0,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 24,
+        "mean_dsatur_nodes": 3.32,
+        "mean_dsatur_backtracks": 3.32
+      },
+      {
+        "c_avg": 6.5,
+        "p_edge": 0.38235,
+        "trials": 25,
+        "sat_3col_fraction": 0.0,
+        "sat_count": 0,
+        "unsat_count": 25,
+        "unsat_caught_by_pin_ac3_bipartite": 24,
+        "unsat_caught_by_k4_subgraph": 23,
+        "unsat_caught_by_hoffman": 12,
+        "unsat_caught_by_eisenstein_rayleigh": 3,
+        "unsat_caught_by_global_k3_xk_absorber_pc": 0,
+        "unsat_caught_by_local_ego_k3_xk_absorber_pc": 24,
+        "mean_dsatur_nodes": 3.0,
+        "mean_dsatur_backtracks": 3.0
+      }
+    ]
+  },
+  "self_audit_nff_law_2c": {
+    "files_scanned": [
+      "probe_s3_eisenstein_mod12_3col_sat3.py",
+      "receipt_s3.json"
+    ],
+    "ast_hits": [],
+    "regex_hits": [],
+    "total_forbidden_hits": 0,
+    "audit_passed": true
+  },
+  "all_checks_ok": true
+}

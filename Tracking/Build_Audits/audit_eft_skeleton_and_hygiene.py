@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
 audit_eft_skeleton_and_hygiene.py
-Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline, Research Debt Ratchet &
-Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.15.3).
+Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline, Freeze Gate,
+AxiomAudit Dedup, Pure-Discrete Classical Guardrail, Research Debt Ratchet &
+Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.17.0).
 """
 from __future__ import annotations
 
 import argparse
 from collections import deque
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -678,7 +680,17 @@ RESEARCH_RATCHET_TOKENS: Tuple[str, ...] = (
     "maxHeartbeats",
     "maxRecDepth",
 )
-RESEARCH_BASELINE_PATH = BUILD_AUDITS_DIR / "research_legacy_baseline_v1_15_3.json"
+RESEARCH_BASELINE_PATH = BUILD_AUDITS_DIR / "research_legacy_baseline_v1_17_0.json"
+LEGACY_RESEARCH_BASELINE_V1_15_3_PATH = BUILD_AUDITS_DIR / "research_legacy_baseline_v1_15_3.json"
+FROZEN_STAGE10_BRIDGE_REL = "RiemannHypothesis/Research/ExternalMathStage10CrossWiringBridge.lean"
+FROZEN_STAGE10_BRIDGE_LINES = 841
+FROZEN_STAGE10_BRIDGE_SHA256 = "97ae6d636b1e85a2b31f43fd5b6c5fb3264b71d9d6845c6e38ed6752e9a24346"
+PRE_RUN2_PURE_DISCRETE_CLASSICAL_ALLOWLIST: Set[str] = {
+    "Goldbach/Research/MirroredMUR/AllStrikeProfile.lean",
+    "Goldbach/Research/PairedContinuation/Batch11FullWaveObstructionAndCRTTransfers.lean",
+    "Goldbach/Research/PairedContinuation/PrimorialPkLimitsAndAllKReciprocityTower.lean",
+    "TwinPrimes/Research/Gate4JacobsthalCharacterConservation.lean",
+}
 V1153_NEW_HARDENED_STEMS: Tuple[str, ...] = (
     "Batch23LegendreConstructiveCofactorAndParityFloor",
     "Batch23GoldbachGeneralGcdF37AndTwoBankRatchet",
@@ -729,10 +741,14 @@ def strip_lean_comments_and_strings(src: str) -> str:
     while i < n:
         if in_str:
             if src[i] == "\\" and i + 1 < n:
+                if src[i + 1] == "\n":
+                    out.append("\n")
                 i += 2
                 continue
             if src[i] == '"':
                 in_str = False
+            elif src[i] == "\n":
+                out.append("\n")
             i += 1
         elif depth > 0:
             if src[i : i + 2] == "/-":
@@ -763,8 +779,86 @@ def strip_lean_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 
+def utc_today_iso() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_frozen_stage10_bridge(errors: List[str]) -> Dict[str, object]:
+    fpath = EFT_ROOT / FROZEN_STAGE10_BRIDGE_REL
+    if not fpath.is_file():
+        errors.append(f"Frozen Stage-10 bridge missing: {FROZEN_STAGE10_BRIDGE_REL}")
+        return {
+            "path": FROZEN_STAGE10_BRIDGE_REL,
+            "exists": False,
+            "expected_lines": FROZEN_STAGE10_BRIDGE_LINES,
+            "actual_lines": None,
+            "expected_sha256": FROZEN_STAGE10_BRIDGE_SHA256,
+            "actual_sha256": None,
+            "match": False,
+        }
+    raw = fpath.read_text(encoding="utf-8")
+    actual_lines = len(raw.splitlines())
+    actual_sha256 = sha256_file(fpath)
+    lines_ok = actual_lines == FROZEN_STAGE10_BRIDGE_LINES
+    sha_ok = actual_sha256 == FROZEN_STAGE10_BRIDGE_SHA256
+    if not lines_ok:
+        errors.append(
+            f"Frozen Stage-10 bridge line-count mismatch on {FROZEN_STAGE10_BRIDGE_REL}: "
+            f"expected {FROZEN_STAGE10_BRIDGE_LINES}, got {actual_lines}"
+        )
+    if not sha_ok:
+        errors.append(
+            f"Frozen Stage-10 bridge SHA-256 mismatch on {FROZEN_STAGE10_BRIDGE_REL}: "
+            f"expected {FROZEN_STAGE10_BRIDGE_SHA256}, got {actual_sha256}"
+        )
+    return {
+        "path": FROZEN_STAGE10_BRIDGE_REL,
+        "exists": True,
+        "expected_lines": FROZEN_STAGE10_BRIDGE_LINES,
+        "actual_lines": actual_lines,
+        "expected_sha256": FROZEN_STAGE10_BRIDGE_SHA256,
+        "actual_sha256": actual_sha256,
+        "match": lines_ok and sha_ok,
+    }
+
+
+def check_axiom_audit_duplicates(errors: List[str]) -> Dict[str, object]:
+    axiom_audit_path = BUILD_AUDITS_DIR / "AxiomAudit.lean"
+    rel_path = "Tracking/Build_Audits/AxiomAudit.lean"
+    if not axiom_audit_path.is_file():
+        errors.append(f"Missing central axiom audit file: {rel_path}")
+        return {
+            "path": rel_path,
+            "exists": False,
+            "total_print_axioms": 0,
+            "unique_print_axioms": 0,
+            "duplicates": {},
+            "passed": False,
+        }
+    raw = axiom_audit_path.read_text(encoding="utf-8")
+    masked = strip_lean_comments_and_strings(raw)
+    seen: Dict[str, List[int]] = {}
+    total = 0
+    for m in re.finditer(r"(?m)^\s*#print\s+axioms\s+(.+?)\s*$", masked):
+        ident = re.sub(r"\s+", " ", m.group(1).strip())
+        lineno = masked[: m.start()].count("\n") + 1
+        seen.setdefault(ident, []).append(lineno)
+        total += 1
+    duplicates = {ident: lines for ident, lines in seen.items() if len(lines) > 1}
+    for ident, lines in sorted(duplicates.items()):
+        errors.append(f"AxiomAudit.lean duplicate #print axioms `{ident}` at lines {lines}")
+    return {
+        "path": rel_path,
+        "exists": True,
+        "total_print_axioms": total,
+        "unique_print_axioms": len(seen),
+        "duplicates": duplicates,
+        "passed": len(duplicates) == 0,
+    }
 
 
 def check_markdown_fences(md_text: str, label: str, errors: List[str]) -> None:
@@ -909,15 +1003,26 @@ def run_research_audit(
     baseline_files: Dict[str, Dict[str, int]] = {}
     if not write_baseline:
         if not RESEARCH_BASELINE_PATH.is_file():
-            errors.append(f"Research audit baseline missing: {RESEARCH_BASELINE_PATH}")
+            errors.append(
+                f"Research audit baseline missing: {RESEARCH_BASELINE_PATH} "
+                f"(preserving {LEGACY_RESEARCH_BASELINE_V1_15_3_PATH.name}; "
+                f"run --write-research-baseline after H1/H2 completion)"
+            )
         else:
             raw_base = json.loads(RESEARCH_BASELINE_PATH.read_text(encoding="utf-8"))
             baseline_files = raw_base.get("files", {})
-            for b_rel in baseline_files:
+            for b_rel, b_metrics in baseline_files.items():
                 if Path(b_rel).stem in V1153_NEW_HARDENED_STEMS:
                     errors.append(f"Baseline violation: v1.15.3 hardened module `{b_rel}` must never appear in legacy baseline")
+                if isinstance(b_metrics, dict) and int(b_metrics.get("lines_gt_900", 0)) > 0:
+                    errors.append(
+                        f"Baseline violation: v1.17.0 baseline `{b_rel}` must have lines_gt_900 == 0 "
+                        f"(got {b_metrics.get('lines_gt_900')})"
+                    )
 
     current_nonzero: Dict[str, Dict[str, int]] = {}
+    research_lines_gt_900: List[str] = []
+    classical_research_violations: List[Dict[str, object]] = []
     zero_debt_count = 0
     baselined_count = 0
 
@@ -928,6 +1033,11 @@ def run_research_audit(
         masked = strip_lean_comments_and_strings(raw)
 
         # Zero-tolerance hard blocks
+        if line_count > 900:
+            research_lines_gt_900.append(rel)
+            errors.append(
+                f"Research hard block ({rel}): file length {line_count} lines exceeds LAW-5 hard cap 900"
+            )
         if re.search(r"(?m)^\s*#print\s+axioms\b", masked):
             errors.append(f"Research hard block ({rel}): bare `#print axioms` must be centralized in AxiomAudit.lean")
         for tok in RESEARCH_ZERO_TOLERANCE_TOKENS:
@@ -944,12 +1054,32 @@ def run_research_audit(
             if leak is not None:
                 errors.append(f"Research LAW-4 leak ({rel}): transitively imports `{leak}`")
 
+        # Deterministic pure-discrete Classical guardrail on Run 2-8+ modules
+        if rel.startswith(("Goldbach/Research/", "TwinPrimes/Research/", "RiemannHypothesis/Research/")):
+            if rel not in PRE_RUN2_PURE_DISCRETE_CLASSICAL_ALLOWLIST:
+                hit_patterns: List[str] = []
+                if re.search(r"(?m)\bopen\s+scoped\s+[^\n]*\bClassical\b", masked):
+                    hit_patterns.append("open scoped Classical")
+                if re.search(r"(?m)\bopen\s+(?!scoped\b)[^\n]*\bClassical\b", masked):
+                    hit_patterns.append("open Classical")
+                if re.search(r"\bClassical\.choose\b", masked):
+                    hit_patterns.append("Classical.choose")
+                if hit_patterns:
+                    leak = _local_research_first_leak(rel, quarantined_mods, mathlib_dir, ml_memo, local_memo)
+                    if leak is None:
+                        classical_research_violations.append({"file": rel, "patterns": hit_patterns})
+                        errors.append(
+                            f"Pure-discrete Run 2-8+ Classical violation ({rel}): "
+                            f"forbidden {', '.join(hit_patterns)}"
+                        )
+
         # Legacy debt metrics
         metrics: Dict[str, int] = {
             tok: len(re.findall(rf"\b{tok}\b", masked))
             for tok in RESEARCH_RATCHET_TOKENS
         }
         metrics["lines_gt_900"] = 1 if line_count > 900 else 0
+        tactic_debt = {k: v for k, v in metrics.items() if k != "lines_gt_900" and v > 0}
         has_debt = any(v > 0 for v in metrics.values())
         if has_debt:
             current_nonzero[rel] = metrics
@@ -960,13 +1090,15 @@ def run_research_audit(
         elif RESEARCH_BASELINE_PATH.is_file():
             base = baseline_files.get(rel)
             if base is None:
-                if has_debt:
-                    errors.append(f"Research ratchet failure ({rel}): unbaselined file has nonzero debt {metrics}")
-                else:
+                if tactic_debt:
+                    errors.append(f"Research ratchet failure ({rel}): unbaselined file has nonzero debt {tactic_debt}")
+                elif not has_debt:
                     zero_debt_count += 1
             else:
                 baselined_count += 1
                 for k, cur_v in metrics.items():
+                    if k == "lines_gt_900":
+                        continue
                     base_v = int(base.get(k, 0))
                     if cur_v > base_v:
                         errors.append(
@@ -975,8 +1107,8 @@ def run_research_audit(
 
     if write_baseline and not errors:
         payload = {
-            "version": "1.15.3",
-            "date": "2026-11-28",
+            "version": "1.17.0",
+            "date": utc_today_iso(),
             "total_research_files": len(res_paths),
             "baselined_files_with_debt": len(current_nonzero),
             "zero_debt_files": len(res_paths) - len(current_nonzero),
@@ -991,6 +1123,9 @@ def run_research_audit(
         "zero_debt_files": zero_debt_count,
         "baselined_legacy_files": baselined_count,
         "baseline_path": str(RESEARCH_BASELINE_PATH.relative_to(EFT_ROOT)),
+        "lines_gt_900": len(research_lines_gt_900),
+        "lines_gt_900_files": research_lines_gt_900,
+        "pure_discrete_classical_violations": classical_research_violations,
     }
 
 
@@ -1007,7 +1142,7 @@ def run_audit(
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_141, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_159, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -1260,10 +1395,8 @@ def run_audit(
         lean_path = EFT_ROOT / (mod.replace(".", "/") + ".lean")
         raw = lean_path.read_text(encoding="utf-8")
         line_count = len(raw.splitlines())
-        if line_count > 1200:
-            errors.append(f"{mod}: file length {line_count} lines exceeds hard cap 1200")
-        elif line_count > 900:
-            warnings.append(f"{mod}: file length {line_count} lines exceeds target cap 900")
+        if line_count > 900:
+            errors.append(f"{mod}: file length {line_count} lines exceeds LAW-5 hard cap 900")
         masked = strip_lean_comments_and_strings(raw)
         if not re.search(r"(?m)^\s*module\b", masked):
             errors.append(f"{mod}: missing `module` header")
@@ -1281,7 +1414,7 @@ def run_audit(
         if priv_imps:
             errors.append(
                 f"{mod}: undeclared private `import` lines forbidden: {priv_imps} "
-                f"(all imports must be declared `public import`s in MODULES_152)"
+                f"(all imports must be declared `public import`s in MODULES_159)"
             )
         if re.search(r"(?m)^\s*(?:public\s+)?import\s+ExactFlickerTheorem\.", masked):
             errors.append(f"{mod}: NS-1 violation (`import ExactFlickerTheorem.*` forbidden)")
@@ -1458,6 +1591,40 @@ def run_audit(
         else:
             ns_tracker_verified = True
 
+    frozen_stage10_bridge_check = check_frozen_stage10_bridge(errors)
+    axiom_audit_check = check_axiom_audit_duplicates(errors)
+
+    # Repo-wide domain library LAW-5 <= 900L sweep across all 11 domain libraries
+    # (excludes .lake/, _a_NOTES/, archived research/ snapshots, and Tracking/Build_Audits/AxiomAudit.lean)
+    repo_lines_gt_900: List[str] = []
+    research_roots_slash = (
+        "Goldbach/Research/",
+        "TwinPrimes/Research/",
+        "RiemannHypothesis/Research/",
+        "Goldbach/AnalyticLegacy/",
+    )
+    for lib in CANONICAL_DOMAIN_LIBS:
+        lib_dir = EFT_ROOT / lib
+        if not lib_dir.is_dir():
+            continue
+        for p in sorted(lib_dir.rglob("*.lean")):
+            rel_path = p.relative_to(EFT_ROOT)
+            if ".lake" in rel_path.parts or "_a_NOTES" in rel_path.parts or "research" in rel_path.parts:
+                continue
+            rel = rel_path.as_posix()
+            if rel == "Tracking/Build_Audits/AxiomAudit.lean":
+                continue
+            lc = len(p.read_text(encoding="utf-8").splitlines())
+            if lc > 900:
+                repo_lines_gt_900.append(rel)
+                mod_name = ".".join(rel_path.with_suffix("").parts)
+                is_canonical = mod_name in disk_leans
+                is_research = rel.startswith(research_roots_slash) and (
+                    audit_research or write_research_baseline
+                )
+                if not is_canonical and not is_research:
+                    errors.append(f"Repo-wide LAW-5 hard cap ({rel}): file length {lc} lines exceeds 900")
+
     research_audit_summary: Optional[Dict[str, object]] = None
     if audit_research or write_research_baseline:
         research_audit_summary = run_research_audit(
@@ -1468,17 +1635,18 @@ def run_audit(
         )
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_141:
+    for _, stg_name, _, _, _ in MODULES_159:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_141 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_141 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_141 if s == 11 and not q)
-    main_backbone_count = sum(1 for s, *_ in MODULES_141 if s <= 8)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_159 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_159 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_159 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_159 if s <= 8)
+    today_iso = utc_today_iso()
 
     report: Dict[str, object] = {
-        "version": "1.16.0",
-        "date": "2026-11-28",
+        "version": "1.17.0",
+        "date": today_iso,
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
         "total_crosswalk_modules": len(MODULES_145),
@@ -1501,6 +1669,16 @@ def run_audit(
         "canonical_namespace_tracker_verified": ns_tracker_verified,
         "specsheets_verified_modules": len(spec_mods_seen),
         "stage_counts": stage_counts,
+        "frozen_stage10_bridge_check": frozen_stage10_bridge_check,
+        "axiom_audit_check": axiom_audit_check,
+        "repo_lines_gt_900": len(repo_lines_gt_900),
+        "repo_lines_gt_900_files": repo_lines_gt_900,
+        "lines_gt_900": len(repo_lines_gt_900),
+        "pure_discrete_classical_violations": (
+            research_audit_summary["pure_discrete_classical_violations"]
+            if isinstance(research_audit_summary, dict)
+            else None
+        ),
         "research_audit": research_audit_summary,
         "errors": errors,
         "warnings": warnings,
@@ -1509,8 +1687,8 @@ def run_audit(
 
     if write_json:
         crosswalk_json = {
-            "version": "1.16.0",
-            "date": "2026-11-28",
+            "version": "1.17.0",
+            "date": today_iso,
             "total_modules": len(MODULES_145),
             "main_backbone_modules": main_backbone_count,
             "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_145 if s == 9),
@@ -1537,8 +1715,8 @@ def run_audit(
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.16.0",
-            "date": "2026-11-28",
+            "version": "1.17.0",
+            "date": today_iso,
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
             "total_modules": len(namespace_entries),
@@ -1556,8 +1734,8 @@ def run_audit(
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.16.0",
-            "date": "2026-11-28",
+            "version": "1.17.0",
+            "date": today_iso,
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
             "total_modules": len(MODULES_145),
@@ -1587,7 +1765,7 @@ def run_audit(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 159-module DAG, 4-wall quarantine & research debt ratchet (v1.16.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 159-module DAG, 4-wall quarantine & research debt ratchet (v1.17.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -1601,12 +1779,12 @@ def main() -> None:
     parser.add_argument(
         "--audit-research",
         action="store_true",
-        help="Audit all Research & AnalyticLegacy files against zero-tolerance hard blocks, LAW-4 closure, and research_legacy_baseline_v1_15_3.json",
+        help="Audit all Research & AnalyticLegacy files against zero-tolerance hard blocks, LAW-4 closure, pure-discrete Classical guardrail, and research_legacy_baseline_v1_17_0.json",
     )
     parser.add_argument(
         "--write-research-baseline",
         action="store_true",
-        help="Freeze current pre-existing legacy research debt into research_legacy_baseline_v1_15_3.json (rejects any v1.15.3 module debt)",
+        help="Freeze current pre-existing legacy research debt into research_legacy_baseline_v1_17_0.json (preserving v1.15.3; rejects lines_gt_900 > 0, Classical violations, or v1.15.3 module debt)",
     )
     args = parser.parse_args()
     rep = run_audit(
@@ -1619,12 +1797,14 @@ def main() -> None:
         rep["passed"] = False
     ra = rep.get("research_audit")
     ra_str = (
-        f" | research_files={ra['files_scanned']} (zero_debt={ra['zero_debt_files']}, baselined={ra['baselined_legacy_files']})"
+        f" | research_files={ra['files_scanned']} (zero_debt={ra['zero_debt_files']}, "
+        f"baselined={ra['baselined_legacy_files']}, gt900={ra['lines_gt_900']}, "
+        f"classical_violations={len(ra['pure_discrete_classical_violations'])})"
         if isinstance(ra, dict)
         else ""
     )
     print(
-        f"ExactFlickerTheorem Audit v1.16.0: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.17.0: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}, rh_discrete={rep['rh_discrete_modules']}, "
         f"rh_complex_quarantined={rep['rh_complex_quarantined_modules']}, "
@@ -1634,7 +1814,10 @@ def main() -> None:
         f"specsheets={rep['specsheets_verified_modules']}/152 | "
         f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | "
-        f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']})"
+        f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']}) | "
+        f"repo_gt900={rep['repo_lines_gt_900']} | "
+        f"frozen_bridge={rep['frozen_stage10_bridge_check']['match']} | "
+        f"axiom_audit_ok={rep['axiom_audit_check']['passed']}"
         f"{ra_str}"
     )
     if rep["warnings"]:

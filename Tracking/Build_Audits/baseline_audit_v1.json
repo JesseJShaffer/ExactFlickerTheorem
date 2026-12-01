@@ -1,6 +1,6 @@
 {
-  "version": "1.16.0",
-  "date": "2026-11-28",
+  "version": "1.17.0",
+  "date": "2026-12-01",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": true,
   "total_crosswalk_modules": 159,
@@ -73,11 +73,35 @@
     "RiemannHypothesis": 13,
     "LegendreClosure": 6
   },
+  "frozen_stage10_bridge_check": {
+    "path": "RiemannHypothesis/Research/ExternalMathStage10CrossWiringBridge.lean",
+    "exists": true,
+    "expected_lines": 841,
+    "actual_lines": 841,
+    "expected_sha256": "97ae6d636b1e85a2b31f43fd5b6c5fb3264b71d9d6845c6e38ed6752e9a24346",
+    "actual_sha256": "97ae6d636b1e85a2b31f43fd5b6c5fb3264b71d9d6845c6e38ed6752e9a24346",
+    "match": true
+  },
+  "axiom_audit_check": {
+    "path": "Tracking/Build_Audits/AxiomAudit.lean",
+    "exists": true,
+    "total_print_axioms": 1417,
+    "unique_print_axioms": 1417,
+    "duplicates": {},
+    "passed": true
+  },
+  "repo_lines_gt_900": 0,
+  "repo_lines_gt_900_files": [],
+  "lines_gt_900": 0,
+  "pure_discrete_classical_violations": [],
   "research_audit": {
-    "files_scanned": 535,
-    "zero_debt_files": 264,
-    "baselined_legacy_files": 271,
-    "baseline_path": "Tracking/Build_Audits/research_legacy_baseline_v1_15_3.json"
+    "files_scanned": 609,
+    "zero_debt_files": 342,
+    "baselined_legacy_files": 267,
+    "baseline_path": "Tracking/Build_Audits/research_legacy_baseline_v1_17_0.json",
+    "lines_gt_900": 0,
+    "lines_gt_900_files": [],
+    "pure_discrete_classical_violations": []
   },
   "errors": [],
   "warnings": [],

@@ -12,7 +12,6 @@ namespace ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryKernelCoverage
 
 @[expose] public section
 
-open scoped Classical
 open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains ExactFlickerTheorem.Topologies.ModularTopologies
 open ExactFlickerTheorem.FlickerWaveform.PrefixCoset_Definition ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.BurauGapRepresentation
 open ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryModularSignatureAndSpeciesBridge ExactFlickerTheorem.RiemannHypothesis.Research.GaussianSpeciesRSCAndHNFBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryPrimePulseGeneratorBridge ExactFlickerTheorem.RiemannHypothesis.Research.GaussianAnchorBisectionBridge ExactFlickerTheorem.RiemannHypothesis.Research.BilateralBurauMUREnergyBridge
@@ -213,18 +212,110 @@ theorem gaussLocalOrderTraceQ_prime_step_transfer (v : ℤ) {π : GaussInt}
   rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hpi_sum, hpi2_sum]; rfl
 
 private lemma prime_11_12_21_30_spec : isGaussPrimaryPrime ⟨1, 1⟩ ∧ isGaussPrimaryPrime ⟨1, 2⟩ ∧ isGaussPrimaryPrime ⟨2, 1⟩ ∧ isGaussPrimaryPrime ⟨3, 0⟩ := by
-  have h5 := gauss_five_way_law1_single_carrier_lock.2.2.2.2
-  have hm : ∀ π ∈ ([⟨1, 1⟩, ⟨1, 2⟩, ⟨2, 1⟩, ⟨3, 0⟩] : List GaussInt), isGaussPrimaryPrime π := fun π hπ => by
-    change π ∈ ({x : GaussInt | isGaussPrimaryPrime x} : Set GaussInt); rw [← h5]
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hπ; rcases hπ with rfl | rfl | rfl | rfl
-    · exact ⟨⟨by norm_num, by norm_num⟩, Or.inl rfl⟩
-    · exact ⟨⟨by norm_num, by norm_num⟩, Or.inr (Or.inr ⟨5, by norm_num, by norm_num, by norm_num [gaussNormSq]⟩)⟩
-    · exact ⟨⟨by norm_num, by norm_num⟩, Or.inr (Or.inr ⟨5, by norm_num, by norm_num, by norm_num [gaussNormSq]⟩)⟩
-    · exact ⟨⟨by norm_num, by norm_num⟩, Or.inr (Or.inl ⟨3, by norm_num, by norm_num, rfl⟩)⟩
-  exact ⟨hm _ (by simp), hm _ (by simp), hm _ (by simp), hm _ (by simp)⟩
+  have hz2 : (0 : ℤ) ≤ 2 := (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2)
+  have hz3 : (0 : ℤ) ≤ 3 := (by exact Int.natCast_nonneg 3 : (0 : ℤ) ≤ 3)
+  have hz4 : (0 : ℤ) ≤ 4 := (by exact Int.natCast_nonneg 4 : (0 : ℤ) ≤ 4)
+  have hsq4 : ∀ x : ℤ, 2 ≤ x → 4 ≤ x * x := fun x hx => Int.mul_le_mul hx hx hz2 (Int.le_trans hz2 hx)
+  have hle1_pos : ∀ x : ℤ, 0 ≤ x → x * x ≤ 3 → x = 0 ∨ x = 1 := fun x hx0 hx3 => by
+    rcases Int.lt_or_eq_of_le hx0 with hxpos | hxzero
+    · have hx1 : 1 ≤ x := by have h := Int.add_one_le_of_lt hxpos; rwa [show (0 : ℤ) + 1 = 1 by rfl] at h
+      rcases Int.lt_or_eq_of_le hx1 with hxgt | hxone
+      · have hx2 : 2 ≤ x := by have h := Int.add_one_le_of_lt hxgt; rwa [show (1 : ℤ) + 1 = 2 by rfl] at h
+        have hc := Int.le_trans (hsq4 x hx2) hx3
+        cases hc
+      · exact Or.inr hxone.symm
+    · exact Or.inl hxzero.symm
+  have hnorm2 : ∀ δ : GaussInt, gaussInPrimaryQ1 δ → gaussNormSq δ = 2 → δ = ⟨1, 1⟩ := fun δ hQ hns => by
+    unfold gaussNormSq at hns
+    have him_nn : 0 ≤ δ.im * δ.im := Int.mul_nonneg hQ.2 hQ.2
+    have hre_le3 : δ.re * δ.re ≤ 3 := by
+      have ha := Int.add_le_add_left him_nn (δ.re * δ.re)
+      rw [Int.add_zero, hns] at ha
+      exact Int.le_trans ha (by exact Int.ofNat_le.mpr (Nat.le_succ 2))
+    have hre1 : δ.re = 1 := by
+      rcases hle1_pos δ.re (Int.le_of_lt hQ.1) hre_le3 with h0 | h1
+      · exact False.elim (Int.lt_irrefl 0 (h0 ▸ hQ.1))
+      · exact h1
+    have him_sq : δ.im * δ.im = 1 := by
+      rw [hre1] at hns
+      have h := congrArg (· - 1) hns
+      rwa [show (1 : ℤ) * 1 + δ.im * δ.im - 1 = δ.im * δ.im by ring, show (2 : ℤ) - 1 = 1 by rfl] at h
+    have him1 : δ.im = 1 := by
+      rcases hle1_pos δ.im hQ.2 (by rw [him_sq]; exact (by exact Int.ofNat_le.mpr (Nat.le_trans (Nat.le_succ 1) (Nat.le_succ 2)))) with h0 | h1
+      · rw [h0] at him_sq; cases him_sq
+      · exact h1
+    ext <;> [exact hre1; exact him1]
+  have hnorm3_abs : ∀ δ : GaussInt, gaussInPrimaryQ1 δ → gaussNormSq δ ≠ 3 := fun δ hQ hns => by
+    unfold gaussNormSq at hns
+    have hre_le3 : δ.re * δ.re ≤ 3 := by
+      have ha := Int.add_le_add_left (Int.mul_nonneg hQ.2 hQ.2) (δ.re * δ.re)
+      rwa [Int.add_zero, hns] at ha
+    have hre1 : δ.re = 1 := by
+      rcases hle1_pos δ.re (Int.le_of_lt hQ.1) hre_le3 with h0 | h1
+      · exact False.elim (Int.lt_irrefl 0 (h0 ▸ hQ.1))
+      · exact h1
+    have him_sq : δ.im * δ.im = 2 := by
+      rw [hre1] at hns
+      have h := congrArg (· - 1) hns
+      rwa [show (1 : ℤ) * 1 + δ.im * δ.im - 1 = δ.im * δ.im by ring, show (3 : ℤ) - 1 = 2 by rfl] at h
+    rcases hle1_pos δ.im hQ.2 (by rw [him_sq]; exact (by exact Int.ofNat_le.mpr (Nat.le_succ 2))) with h0 | h1
+    · rw [h0] at him_sq; cases him_sq
+    · rw [h1] at him_sq; cases him_sq
+  have h11_ne : (⟨1, 1⟩ : GaussInt) ≠ 0 := fun h => by cases (congrArg GaussInt.re h)
+  have hp11 : isGaussPrimaryPrime ⟨1, 1⟩ :=
+    (gaussPrime_iff_squareCutoff (α := ⟨1, 1⟩) ⟨Int.ofNat_lt.mpr (Nat.succ_pos 0), Int.natCast_nonneg 1⟩ (Int.le_refl 2)).mpr
+      (fun δ _ hδ2 hsq => by
+        have hc := Int.le_trans (hsq4 (gaussNormSq δ) hδ2) hsq
+        cases hc)
+  have hp12 : isGaussPrimaryPrime ⟨1, 2⟩ :=
+    (gaussPrime_iff_squareCutoff (α := ⟨1, 2⟩) ⟨Int.ofNat_lt.mpr (Nat.succ_pos 0), Int.natCast_nonneg 2⟩ (by exact Int.ofNat_le.mpr (Nat.le_add_right 2 3))).mpr
+      (fun δ hQ hδ2 hsq hdvd => by
+        have hδeq2 : gaussNormSq δ = 2 := by
+          rcases Int.le_total (gaussNormSq δ) 2 with hle2 | hge2
+          · exact Int.le_antisymm hle2 hδ2
+          · rcases Int.lt_or_eq_of_le hge2 with hgt2 | h2eq
+            · have h3 : 3 ≤ gaussNormSq δ := by have h := Int.add_one_le_of_lt hgt2; rwa [show (2 : ℤ) + 1 = 3 by rfl] at h
+              have hc := Int.le_trans (Int.mul_le_mul h3 h3 hz3 (Int.le_trans hz3 h3)) hsq
+              cases hc
+            · exact h2eq.symm
+        have h11_dvd : (⟨1, 1⟩ : GaussInt) ∣ ⟨1, 2⟩ := (hnorm2 δ hQ hδeq2) ▸ hdvd
+        have hb1 := (bPulseGauss_eq_one_iff_dvd h11_ne).mpr h11_dvd
+        cases hb1)
+  have hp21 : isGaussPrimaryPrime ⟨2, 1⟩ :=
+    (gaussPrime_iff_squareCutoff (α := ⟨2, 1⟩) ⟨Int.ofNat_lt.mpr (Nat.succ_pos 1), Int.natCast_nonneg 1⟩ (by exact Int.ofNat_le.mpr (Nat.le_add_right 2 3))).mpr
+      (fun δ hQ hδ2 hsq hdvd => by
+        have hδeq2 : gaussNormSq δ = 2 := by
+          rcases Int.le_total (gaussNormSq δ) 2 with hle2 | hge2
+          · exact Int.le_antisymm hle2 hδ2
+          · rcases Int.lt_or_eq_of_le hge2 with hgt2 | h2eq
+            · have h3 : 3 ≤ gaussNormSq δ := by have h := Int.add_one_le_of_lt hgt2; rwa [show (2 : ℤ) + 1 = 3 by rfl] at h
+              have hc := Int.le_trans (Int.mul_le_mul h3 h3 hz3 (Int.le_trans hz3 h3)) hsq
+              cases hc
+            · exact h2eq.symm
+        have h11_dvd : (⟨1, 1⟩ : GaussInt) ∣ ⟨2, 1⟩ := (hnorm2 δ hQ hδeq2) ▸ hdvd
+        have hb1 := (bPulseGauss_eq_one_iff_dvd h11_ne).mpr h11_dvd
+        cases hb1)
+  have hp30 : isGaussPrimaryPrime ⟨3, 0⟩ :=
+    (gaussPrime_iff_squareCutoff (α := ⟨3, 0⟩) ⟨Int.ofNat_lt.mpr (Nat.succ_pos 2), Int.natCast_nonneg 0⟩ (by exact Int.ofNat_le.mpr (Nat.le_add_right 2 7))).mpr
+      (fun δ hQ hδ2 hsq hdvd => by
+        have hδeq2 : gaussNormSq δ = 2 := by
+          rcases Int.le_total (gaussNormSq δ) 2 with hle2 | hge2
+          · exact Int.le_antisymm hle2 hδ2
+          · rcases Int.lt_or_eq_of_le hge2 with hgt2 | h2eq
+            · have h3 : 3 ≤ gaussNormSq δ := by have h := Int.add_one_le_of_lt hgt2; rwa [show (2 : ℤ) + 1 = 3 by rfl] at h
+              rcases Int.lt_or_eq_of_le h3 with hgt3 | h3eq
+              · have h4 : 4 ≤ gaussNormSq δ := by have h := Int.add_one_le_of_lt hgt3; rwa [show (3 : ℤ) + 1 = 4 by rfl] at h
+                have hc := Int.le_trans (Int.mul_le_mul h4 h4 hz4 (Int.le_trans hz4 h4)) hsq
+                cases hc
+              · exact False.elim (hnorm3_abs δ hQ h3eq.symm)
+            · exact h2eq.symm
+        have h11_dvd : (⟨1, 1⟩ : GaussInt) ∣ ⟨3, 0⟩ := (hnorm2 δ hQ hδeq2) ▸ hdvd
+        have hb1 := (bPulseGauss_eq_one_iff_dvd h11_ne).mpr h11_dvd
+        cases hb1)
+  exact ⟨hp11, hp12, hp21, hp30⟩
 
 private lemma pw_11_12 : ([⟨1, 1⟩, ⟨1, 2⟩] : List GaussInt).Pairwise (· ≠ ·) := List.pairwise_cons.mpr
-  ⟨fun p hp h0 => by (rw [List.mem_singleton.mp hp] at h0; exact absurd (congrArg GaussInt.im h0) (by norm_num)), List.pairwise_singleton _ _⟩
+  ⟨fun p hp h0 => by (rw [List.mem_singleton.mp hp] at h0; cases (congrArg GaussInt.im h0)), List.pairwise_singleton _ _⟩
 
 /-- `C4_v2`/`C4_v4` concrete instantiation at `U = 500`, `R = 4`, `π = ⟨2, 1⟩`. -/
 theorem v4_clipped_transfer_500_witness (v : ℤ) :
@@ -301,8 +392,8 @@ theorem v4_guard_8_conjugate_split_radial_blindness :
       have h := congrArg gaussNormSq hk; rw [gaussNormSq_mul, gaussNormSq_mul] at h; rcases hps q hq with rfl | rfl | rfl
       · unfold gaussNormSq at h; norm_num at h; have h5 : (5 : ℤ) % 2 = 1 := (by norm_num); rw [h, show (4 : ℤ) * (k.re * k.re + k.im * k.im) = 2 * (2 * (k.re * k.re + k.im * k.im)) by ring, Int.mul_emod_right] at h5; norm_num at h5
       all_goals unfold gaussNormSq at h; norm_num at h; rcases le_or_gt (gaussNormSq k) 0 with hk0 | hk1 <;> first | (unfold gaussNormSq at hk0; nlinarith [mul_self_nonneg k.re, mul_self_nonneg k.im]) | (unfold gaussNormSq at hk1; nlinarith [mul_self_nonneg k.re, mul_self_nonneg k.im])
-    have hexA : ¬ ∃ q ∈ ([⟨1, 1⟩, ⟨1, 2⟩] : List GaussInt), q * q ∣ ⟨2, 1⟩ := hnsq _ fun q hq => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hq; tauto
-    have hexB : ¬ ∃ q ∈ ([⟨1, 1⟩, ⟨2, 1⟩] : List GaussInt), q * q ∣ ⟨2, 1⟩ := hnsq _ fun q hq => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hq; tauto
+    have hexA : ¬ ∃ q ∈ ([⟨1, 1⟩, ⟨1, 2⟩] : List GaussInt), q * q ∣ ⟨2, 1⟩ := hnsq _ fun q hq => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hq; rcases hq with rfl | rfl; exact Or.inl rfl; exact Or.inr (Or.inl rfl)
+    have hexB : ¬ ∃ q ∈ ([⟨1, 1⟩, ⟨2, 1⟩] : List GaussInt), q * q ∣ ⟨2, 1⟩ := hnsq _ fun q hq => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hq; rcases hq with rfl | rfl; exact Or.inl rfl; exact Or.inr (Or.inr rfl)
     refine ⟨?_, ?_⟩
     · rw [gaussLocalOrderSum_eq_spec (-1) pw_11_12 hprA ⟨2, 1⟩, ite_eq_right hexA]; simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, (bPulseGauss_eq_zero_iff_not_dvd hne11).mpr hnd11, (bPulseGauss_eq_zero_iff_not_dvd hne12).mpr hnd12]; norm_num
     · rw [gaussLocalOrderSum_eq_spec (-1) hpwB hprB ⟨2, 1⟩, ite_eq_right hexB]; simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, (bPulseGauss_eq_zero_iff_not_dvd hne11).mpr hnd11, (bPulseGauss_eq_one_iff_dvd hne21).mpr (dvd_refl _)]; norm_num
@@ -310,12 +401,22 @@ theorem v4_guard_8_conjugate_split_radial_blindness :
 -- SECTION 2: SECOND-CLOCK QUOTIENT CARRY & `V4-GUARD-7`
 theorem gaussQRSignature_dvd_iff_remainder_eq_zero {α π : GaussInt} (hπ : π ≠ 0) : π ∣ α ↔ (gaussQRSignature α π).remainder = 0 := by
   have hrec := gaussQRSignature_reconstruct hπ (α := α); constructor
-  · rintro ⟨k, rfl⟩; have hdiff : (k - (gaussQRSignature (π * k) π).quotient) * π = (gaussQRSignature (π * k) π).remainder := by linear_combination -hrec
+  · rintro ⟨k, rfl⟩
+    have hdiff : (k - (gaussQRSignature (π * k) π).quotient) * π = (gaussQRSignature (π * k) π).remainder :=
+      Eq.trans (by ring) (Eq.trans (congrArg (· - (gaussQRSignature (π * k) π).quotient * π) hrec.symm) (by ring))
     have hns : gaussNormSq (k - (gaussQRSignature (π * k) π).quotient) * gaussNormSq π = gaussNormSq (gaussQRSignature (π * k) π).remainder := by rw [← gaussNormSq_mul, hdiff]
     have hq0 : k - (gaussQRSignature (π * k) π).quotient = 0 := by
       have hπ_pos := (gaussNormSq_pos_iff π).mpr hπ
-      by_contra hne; have : gaussNormSq π ≤ gaussNormSq (gaussQRSignature (π * k) π).remainder := by rw [← hns]; exact le_mul_of_one_le_left hπ_pos.le ((gaussNormSq_pos_iff _).mpr hne)
-      linarith [gaussQRSignature_normSq_bound (π * k) π]
+      by_cases hne : k - (gaussQRSignature (π * k) π).quotient = 0
+      · exact hne
+      · have h1 : 1 ≤ gaussNormSq (k - (gaussQRSignature (π * k) π).quotient) := (gaussNormSq_pos_iff _).mpr hne
+        have hle : gaussNormSq π ≤ gaussNormSq (gaussQRSignature (π * k) π).remainder := by
+          rw [← hns]; have hm := Int.mul_le_mul_of_nonneg_right h1 (Int.le_of_lt hπ_pos); rwa [Int.one_mul] at hm
+        have h2 := Int.mul_le_mul_of_nonneg_left hle (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2)
+        have hbd := Int.le_trans h2 (gaussQRSignature_normSq_bound (π * k) π)
+        have hlt := Int.add_lt_add_left hπ_pos (gaussNormSq π)
+        rw [Int.add_zero, show gaussNormSq π + gaussNormSq π = 2 * gaussNormSq π by ring] at hlt
+        exact False.elim (Int.lt_irrefl _ (Int.lt_of_lt_of_le hlt hbd))
     rw [← hdiff, hq0, zero_mul]
   · intro hr0; exact ⟨(gaussQRSignature α π).quotient, by conv_lhs => rw [← hrec]; rw [hr0, add_zero, mul_comm]⟩
 
@@ -329,7 +430,10 @@ theorem gaussSecondClock_carry_law {α π : GaussInt} (hπ : π ≠ 0) :
   dsimp only; have hproj := gaussQRSignature_second_clock_proj (α := α) hπ; have hrec2 := gaussQRSignature_reconstruct (mul_ne_zero hπ hπ) (α := α)
   have hiff : π ∣ α ↔ (gaussQRSignature (gaussQRSignature α (π * π)).remainder π).remainder = 0 := by
     rw [← gaussQRSignature_dvd_iff_remainder_eq_zero hπ]
-    exact ⟨fun ⟨k, hk⟩ => ⟨k - (gaussQRSignature α (π * π)).quotient * π, by linear_combination hk + hrec2⟩, fun ⟨k, hk⟩ => ⟨(gaussQRSignature α (π * π)).quotient * π + k, by linear_combination -hrec2 + hk⟩⟩
+    exact ⟨fun ⟨k, hk⟩ => ⟨k - (gaussQRSignature α (π * π)).quotient * π,
+        Eq.trans (Eq.trans (by ring) (congrArg (· - (gaussQRSignature α (π * π)).quotient * (π * π)) (hrec2.trans hk))) (by ring)⟩,
+      fun ⟨k, hk⟩ => ⟨(gaussQRSignature α (π * π)).quotient * π + k,
+        Eq.trans hrec2.symm (Eq.trans (congrArg ((gaussQRSignature α (π * π)).quotient * (π * π) + ·) hk) (by ring))⟩⟩
   refine ⟨hrec2, hproj.1.symm, hproj.2.1, hiff, fun hdvd => ?_⟩; have hr0 := hiff.mp hdvd; have hpr := hproj.2.2.2 hr0; exact ⟨hpr.1, hr0, hpr.2⟩
 
 /-- Nonzero second-clock carry witness (`⟨9, 9⟩` modulo `⟨1, 1⟩² = ⟨0, 2⟩`, `carry = -i ≠ 0`). -/
@@ -337,14 +441,15 @@ theorem secondClock_nonzero_carry_witness :
     let π : GaussInt := ⟨1, 1⟩; let α : GaussInt := ⟨9, 9⟩; let sig2 := gaussQRSignature α (π * π); let r2_div := gaussQRSignature sig2.remainder π
     sig2.quotient = ⟨5, -4⟩ ∧ sig2.remainder = ⟨1, -1⟩ ∧ r2_div.quotient = ⟨0, -1⟩ ∧ r2_div.quotient ≠ 0 ∧ r2_div.remainder = 0 ∧
     (gaussQRSignature α π).quotient = sig2.quotient * π + r2_div.quotient := by
-  dsimp only; have h11 : (⟨1, 1⟩ : GaussInt) ≠ 0 := fun h => by have := congrArg GaussInt.re h; norm_num at this
-  have h2 := mul_ne_zero h11 h11
-  have hq2 : (gaussQRSignature ⟨9, 9⟩ (⟨1, 1⟩ * ⟨1, 1⟩)).quotient = ⟨5, -4⟩ := by unfold gaussQRSignature; rw [ite_eq_right h2]; dsimp only; unfold roundHalfOpenZ gaussNormSq gaussConj; ext <;> norm_num
-  have hr2 : (gaussQRSignature ⟨9, 9⟩ (⟨1, 1⟩ * ⟨1, 1⟩)).remainder = ⟨1, -1⟩ := by unfold gaussQRSignature; rw [ite_eq_right h2]; dsimp only; unfold roundHalfOpenZ gaussNormSq gaussConj; ext <;> norm_num
-  have hc : (gaussQRSignature ⟨1, -1⟩ ⟨1, 1⟩).quotient = ⟨0, -1⟩ := by unfold gaussQRSignature; rw [ite_eq_right h11]; dsimp only; unfold roundHalfOpenZ gaussNormSq gaussConj; ext <;> norm_num
-  have hcr : (gaussQRSignature ⟨1, -1⟩ ⟨1, 1⟩).remainder = 0 := by unfold gaussQRSignature; rw [ite_eq_right h11]; dsimp only; unfold roundHalfOpenZ gaussNormSq gaussConj; ext <;> norm_num
-  have hq1 : (gaussQRSignature ⟨9, 9⟩ ⟨1, 1⟩).quotient = ⟨9, 0⟩ := by unfold gaussQRSignature; rw [ite_eq_right h11]; dsimp only; unfold roundHalfOpenZ gaussNormSq gaussConj; ext <;> norm_num
-  exact ⟨hq2, hr2, by rw [hr2, hc], by (rw [hr2, hc]; intro h0; have := congrArg GaussInt.im h0; norm_num at this), by rw [hr2, hcr], by (rw [hq1, hq2, hr2, hc]; ext <;> norm_num)⟩
+  dsimp only
+  have h11 : (⟨1, 1⟩ : GaussInt) ≠ 0 := fun h => by cases (congrArg GaussInt.re h)
+  have h2 : (⟨1, 1⟩ * ⟨1, 1⟩ : GaussInt) ≠ 0 := fun h => by cases (congrArg GaussInt.im h)
+  have hq2 : (gaussQRSignature ⟨9, 9⟩ (⟨1, 1⟩ * ⟨1, 1⟩)).quotient = ⟨5, -4⟩ := by unfold gaussQRSignature; rw [ite_eq_right h2]; rfl
+  have hr2 : (gaussQRSignature ⟨9, 9⟩ (⟨1, 1⟩ * ⟨1, 1⟩)).remainder = ⟨1, -1⟩ := by unfold gaussQRSignature; rw [ite_eq_right h2]; rfl
+  have hc : (gaussQRSignature ⟨1, -1⟩ ⟨1, 1⟩).quotient = ⟨0, -1⟩ := by unfold gaussQRSignature; rw [ite_eq_right h11]; rfl
+  have hcr : (gaussQRSignature ⟨1, -1⟩ ⟨1, 1⟩).remainder = 0 := by unfold gaussQRSignature; rw [ite_eq_right h11]; rfl
+  have hq1 : (gaussQRSignature ⟨9, 9⟩ ⟨1, 1⟩).quotient = ⟨9, 0⟩ := by unfold gaussQRSignature; rw [ite_eq_right h11]; rfl
+  exact ⟨hq2, hr2, by rw [hr2, hc], (fun h0 => by rw [hr2, hc] at h0; cases (congrArg GaussInt.im h0)), by rw [hr2, hcr], by rw [hq1, hq2, hr2, hc]; rfl⟩
 
 /-- **`V4-GUARD-7` (`⟨9, 9⟩ = ⟨1, 1⟩ * ⟨3, 0⟩²`):**
     Local-odd (`-1`) under prefix `N ≤ 6` (`ps50`), yet globally square-bearing with `μ_G = 0`. -/
@@ -356,27 +461,57 @@ theorem v4_guard_7_local_odd_vs_global_square_bearing_9p9i :
   have hpr := prime_11_12_21_30_spec
   have hpw50 : ps50.Pairwise (· ≠ ·) := by
     unfold ps50; refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨?_, List.pairwise_singleton _ _⟩⟩
-    · rintro p hp h0; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with rfl | rfl <;> [exact absurd (congrArg GaussInt.im h0) (by norm_num); exact absurd (congrArg GaussInt.re h0) (by norm_num)]
-    · rintro p hp h0; rw [List.mem_singleton.mp hp] at h0; exact absurd (congrArg GaussInt.re h0) (by norm_num)
+    · rintro p hp h0; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with rfl | rfl <;> [cases (congrArg GaussInt.im h0); cases (congrArg GaussInt.re h0)]
+    · rintro p hp h0; rw [List.mem_singleton.mp hp] at h0; cases (congrArg GaussInt.re h0)
   have hpr50 : ∀ q ∈ ps50, isGaussPrimaryPrime q := fun π hπ => by simp only [ps50, List.mem_cons, List.not_mem_nil, or_false] at hπ; rcases hπ with rfl | rfl | rfl; exact hpr.1; exact hpr.2.1; exact hpr.2.2.1
-  refine ⟨⟨⟨by norm_num, by norm_num⟩, by unfold gaussNormSq; norm_num⟩, by ext <;> norm_num,
-    fun π hπ => by simp only [ps50, List.mem_cons, List.not_mem_nil, or_false] at hπ; rcases hπ with rfl | rfl | rfl; exact ⟨hpr.1, by unfold gaussNormSq; norm_num⟩; exact ⟨hpr.2.1, by unfold gaussNormSq; norm_num⟩; exact ⟨hpr.2.2.1, by unfold gaussNormSq; norm_num⟩,
-    ⟨hpr.2.2.2, by unfold gaussNormSq; norm_num⟩, ?_, fun ps hpw hq hmem => by rw [gaussLocalOrderSum_eq_spec (-1) hpw hq ⟨9, 9⟩, ite_eq_left ⟨⟨3, 0⟩, hmem, ⟨⟨1, 1⟩, by ext <;> norm_num⟩⟩]⟩
+  have h6lt9 : (6 : ℤ) < gaussNormSq ⟨3, 0⟩ := Int.lt_iff_add_one_le.mpr (by rw [show (6 : ℤ) + 1 = 7 by rfl]; exact Int.ofNat_le.mpr (Nat.le_add_right 7 2))
+  refine ⟨⟨⟨Int.ofNat_lt.mpr (Nat.succ_pos 8), (by exact Int.natCast_nonneg 9 : (0 : ℤ) ≤ 9)⟩, rfl⟩, rfl,
+    fun π hπ => by
+      simp only [ps50, List.mem_cons, List.not_mem_nil, or_false] at hπ
+      rcases hπ with rfl | rfl | rfl
+      · exact ⟨hpr.1, (by exact Int.ofNat_le.mpr (Nat.le_add_right 2 4))⟩
+      · exact ⟨hpr.2.1, (by exact Int.ofNat_le.mpr (Nat.le_add_right 5 1))⟩
+      · exact ⟨hpr.2.2.1, (by exact Int.ofNat_le.mpr (Nat.le_add_right 5 1))⟩,
+    ⟨hpr.2.2.2, h6lt9⟩, ?_, fun ps hpw hq hmem => by rw [gaussLocalOrderSum_eq_spec (-1) hpw hq ⟨9, 9⟩, ite_eq_left ⟨⟨3, 0⟩, hmem, ⟨⟨1, 1⟩, rfl⟩⟩]⟩
   have hex : ¬ ∃ π ∈ ps50, π * π ∣ ⟨9, 9⟩ := fun ⟨π, hm, hd⟩ => by
     simp only [ps50, List.mem_cons, List.not_mem_nil, or_false] at hm
-    have hns : gaussNormSq (π * π) ∣ 162 := by obtain ⟨k, hk⟩ := hd; exact ⟨gaussNormSq k, by rw [← gaussNormSq_mul, ← hk]; unfold gaussNormSq; norm_num⟩
-    rcases hm with rfl | rfl | rfl <;> unfold gaussNormSq at hns <;> norm_num at hns
-  have hsum1 : (ps50.map (fun π => if bPulseGauss π ⟨9, 9⟩ = 1 then 1 else 0)).sum = 1 := by simp only [ps50, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, bPulseGauss, bPulseℤ, gaussNormSq, gaussConj]; norm_num
-  constructor <;> (rw [gaussLocalOrderSum_eq_spec _ hpw50 hpr50 ⟨9, 9⟩, ite_eq_right hex, hsum1]; norm_num)
+    have hns : gaussNormSq (π * π) ∣ 162 := by obtain ⟨k, hk⟩ := hd; exact ⟨gaussNormSq k, by rw [← gaussNormSq_mul, ← hk]; rfl⟩
+    rcases hm with rfl | rfl | rfl
+    · rcases hns with ⟨k, hk⟩
+      have hm4 := congrArg (· % (4 : ℤ)) hk
+      rw [show (162 : ℤ) % 4 = 2 by rfl, show gaussNormSq (⟨1, 1⟩ * ⟨1, 1⟩) = 4 by rfl, Int.mul_emod_right] at hm4
+      cases hm4
+    · rcases hns with ⟨k, hk⟩
+      have hm25 := congrArg (· % (25 : ℤ)) hk
+      rw [show (162 : ℤ) % 25 = 12 by rfl, show gaussNormSq (⟨1, 2⟩ * ⟨1, 2⟩) = 25 by rfl, Int.mul_emod_right] at hm25
+      cases hm25
+    · rcases hns with ⟨k, hk⟩
+      have hm25 := congrArg (· % (25 : ℤ)) hk
+      rw [show (162 : ℤ) % 25 = 12 by rfl, show gaussNormSq (⟨2, 1⟩ * ⟨2, 1⟩) = 25 by rfl, Int.mul_emod_right] at hm25
+      cases hm25
+  have hsum1 : (ps50.map (fun π => if bPulseGauss π ⟨9, 9⟩ = 1 then 1 else 0)).sum = 1 := rfl
+  exact ⟨by rw [gaussLocalOrderSum_eq_spec (-1) hpw50 hpr50 ⟨9, 9⟩, ite_eq_right hex, hsum1, pow_one],
+    by rw [gaussLocalOrderSum_eq_spec 1 hpw50 hpr50 ⟨9, 9⟩, ite_eq_right hex, hsum1, pow_one]⟩
 -- SECTION 3: EISENSTEIN 4-CORNER BOUND & ALL-6-RAIL CYCLIC BURAU
 theorem eisenQRSignature_dvd_iff_remainder_eq_zero {α β : EisenInt} (hβ : β ≠ 0) : β ∣ α ↔ (eisenQRSignature α β).remainder = 0 := by
   have hrec := eisenQRSignature_reconstruct hβ (α := α); constructor
-  · rintro ⟨k, rfl⟩; have hdiff : (k - (eisenQRSignature (β * k) β).quotient) * β = (eisenQRSignature (β * k) β).remainder := by linear_combination -hrec
+  · rintro ⟨k, rfl⟩
+    have hdiff : (k - (eisenQRSignature (β * k) β).quotient) * β = (eisenQRSignature (β * k) β).remainder :=
+      Eq.trans (by ring) (Eq.trans (congrArg (· - (eisenQRSignature (β * k) β).quotient * β) hrec.symm) (by ring))
     have hns : eisenNormSq (k - (eisenQRSignature (β * k) β).quotient) * eisenNormSq β = eisenNormSq (eisenQRSignature (β * k) β).remainder := by rw [← eisenNormSq_mul, hdiff]
     have hq0 : k - (eisenQRSignature (β * k) β).quotient = 0 := by
       have hβ_pos := (eisenNormSq_pos_iff β).mpr hβ
-      by_contra hne; have : eisenNormSq β ≤ eisenNormSq (eisenQRSignature (β * k) β).remainder := by rw [← hns]; exact le_mul_of_one_le_left hβ_pos.le ((eisenNormSq_pos_iff _).mpr hne)
-      linarith [eisenQRSignature_normSq_bound (β * k) β]
+      by_cases hne : k - (eisenQRSignature (β * k) β).quotient = 0
+      · exact hne
+      · have h1 : 1 ≤ eisenNormSq (k - (eisenQRSignature (β * k) β).quotient) := (eisenNormSq_pos_iff _).mpr hne
+        have hle : eisenNormSq β ≤ eisenNormSq (eisenQRSignature (β * k) β).remainder := by
+          rw [← hns]; have hm := Int.mul_le_mul_of_nonneg_right h1 (Int.le_of_lt hβ_pos); rwa [Int.one_mul] at hm
+        have h3 := Int.mul_le_mul_of_nonneg_left hle (by exact Int.natCast_nonneg 3 : (0 : ℤ) ≤ 3)
+        have hbd := Int.le_trans h3 (eisenQRSignature_normSq_bound (β * k) β)
+        have hlt : eisenNormSq β < 3 * eisenNormSq β := by
+          have ha := Int.add_lt_add_left (Int.mul_pos (by exact Int.ofNat_lt.mpr (Nat.succ_pos 1) : (0 : ℤ) < 2) hβ_pos) (eisenNormSq β)
+          rwa [Int.add_zero, show eisenNormSq β + 2 * eisenNormSq β = 3 * eisenNormSq β by ring] at ha
+        exact False.elim (Int.lt_irrefl _ (Int.lt_of_lt_of_le hlt hbd))
     rw [← hdiff, hq0, zero_mul]
   · intro hr0; exact ⟨(eisenQRSignature α β).quotient, by conv_lhs => rw [← hrec]; rw [hr0, add_zero, mul_comm]⟩
 
@@ -393,12 +528,10 @@ theorem eisenstein_hex_vs_square_rounding_witness :
       eisenNormSq (⟨5, 0⟩ : EisenInt) = 25 ∧ (eisenSquareRoundQR ⟨-3, -2⟩ ⟨5, 0⟩).remainder = ⟨2, -2⟩ ∧
       eisenNormSq (⟨5, 0⟩ : EisenInt) < 3 * eisenNormSq (eisenSquareRoundQR ⟨-3, -2⟩ ⟨5, 0⟩).remainder) := by
   refine ⟨fun α β => ⟨fun hβ => eisenQRSignature_reconstruct hβ, eisenQRSignature_normSq_bound α β⟩, ?_⟩
-  have h50 : (⟨5, 0⟩ : EisenInt) ≠ 0 := fun h => by have := congrArg EisenInt.re h; norm_num at this
-  have hhex : (eisenQRSignature ⟨-3, -2⟩ ⟨5, 0⟩).remainder = ⟨2, 3⟩ := by
-    unfold eisenQRSignature bestEisenCorner eisenNormSq eisenConj; rw [ite_eq_right h50]; dsimp only; simp only [eisen_mul_re, eisen_mul_om, eisen_sub_re, eisen_sub_om, eisen_add_re, eisen_add_om]; ext <;> norm_num
-  have hsq : (eisenSquareRoundQR ⟨-3, -2⟩ ⟨5, 0⟩).remainder = ⟨2, -2⟩ := by
-    unfold eisenSquareRoundQR roundHalfOpenZ eisenNormSq eisenConj; rw [ite_eq_right h50]; dsimp only; ext <;> simp only [eisen_sub_re, eisen_sub_om, eisen_mul_re, eisen_mul_om] <;> norm_num
-  exact ⟨hhex, by rw [hhex]; norm_num [eisenNormSq], by norm_num [eisenNormSq], hsq, by rw [hsq]; norm_num [eisenNormSq]⟩
+  have h50 : (⟨5, 0⟩ : EisenInt) ≠ 0 := fun h => by cases (congrArg EisenInt.re h)
+  have hhex : (eisenQRSignature ⟨-3, -2⟩ ⟨5, 0⟩).remainder = ⟨2, 3⟩ := by unfold eisenQRSignature; rw [ite_eq_right h50]; rfl
+  have hsq : (eisenSquareRoundQR ⟨-3, -2⟩ ⟨5, 0⟩).remainder = ⟨2, -2⟩ := by unfold eisenSquareRoundQR; rw [ite_eq_right h50]; rfl
+  exact ⟨hhex, by rw [hhex]; rfl, rfl, hsq, by rw [hsq]; exact Int.ofNat_lt.mpr (Nat.lt_of_lt_of_le (Nat.lt_succ_self 25) (Nat.le_add_right 26 10))⟩
 
 private lemma mod_add_right_cancel {a b c D : ℕ} (ha : a < D) (hb : b < D) (hc : c < D) (heq : (a + c) % D = (b + c) % D) : a = b := by
   by_cases hac : a + c < D <;> by_cases hbc : b + c < D
@@ -506,7 +639,7 @@ theorem cyclic_burau_all_even_rails_and_mixed_witnesses :
   have hsf30 : Squarefree 30 := by rw [show (30 : ℕ) = 2 * (3 * 5) by norm_num]; exact sf_mul hp2.squarefree (sf_mul hp3.squarefree hp5.squarefree (by norm_num)) (by norm_num)
   have hpf30 : (30 : ℕ).primeFactors = {2, 3, 5} := by rw [show (30 : ℕ) = 2 * (3 * 5) by norm_num, Nat.primeFactors_mul (by norm_num) (by norm_num), Nat.primeFactors_mul (by norm_num) (by norm_num), hp2.primeFactors, hp3.primeFactors, hp5.primeFactors]; ext p; simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_insert]
   have hsf210 : Squarefree 210 := by rw [show (210 : ℕ) = 30 * 7 by norm_num]; exact sf_mul hsf30 hp7.squarefree (by norm_num)
-  have hpf210 : (210 : ℕ).primeFactors = {2, 3, 5, 7} := by rw [show (210 : ℕ) = 30 * 7 by norm_num, Nat.primeFactors_mul (by norm_num) (by norm_num), hpf30, hp7.primeFactors]; ext p; simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_insert]; tauto
+  have hpf210 : (210 : ℕ).primeFactors = {2, 3, 5, 7} := by rw [show (210 : ℕ) = 30 * 7 by norm_num, Nat.primeFactors_mul (by norm_num) (by norm_num), hpf30, hp7.primeFactors]; ext p; simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_insert]; exact ⟨fun h => by rcases h with (h | h | h) | h <;> simp [h], fun h => by rcases h with h | h | h | h <;> simp [h]⟩
   have hcard30 : ∀ E : ℕ, (bilateralPrefixCoset 30 E).card = (2 - if 2 ∣ E then 1 else 2) * ((3 - if 3 ∣ E then 1 else 2) * (5 - if 5 ∣ E then 1 else 2)) := fun E => by rw [bilateralPrefixCoset_card_squarefree hsf30, hpf30, Finset.prod_insert (by norm_num), Finset.prod_insert (by norm_num), Finset.prod_singleton]
   have hcard210 : ∀ E : ℕ, (bilateralPrefixCoset 210 E).card = (2 - if 2 ∣ E then 1 else 2) * ((3 - if 3 ∣ E then 1 else 2) * ((5 - if 5 ∣ E then 1 else 2) * (7 - if 7 ∣ E then 1 else 2))) := fun E => by rw [bilateralPrefixCoset_card_squarefree hsf210, hpf210, Finset.prod_insert (by norm_num), Finset.prod_insert (by norm_num), Finset.prod_insert (by norm_num), Finset.prod_singleton]
   have hcop_p : ∀ {x p : ℕ}, Nat.Prime p → x % p ≠ 0 → Nat.Coprime x p := fun hp h => (hp.coprime_iff_not_dvd.mpr (by rwa [Nat.dvd_iff_mod_eq_zero])).symm

@@ -63,7 +63,9 @@ noncomputable def gaussianLocalPseudoSpeciesBundle
   { psUnit := 1, psPA := psPA, psPB := H_L - 1 - psPA, psSQ := H_Q - 1, psC := H_C0 - 1
     psPSQ := H_LQ - H_L - H_Q + 1, psPC := H_LC - H_L - H_C0 + 1, psSQC := H_QC - H_Q - H_C0 + 1
     psPSQC := H_all - H_LQ - H_LC - H_QC + H_L + H_Q + H_C0 - 1, totalEuler := H_all
-    modelAEuler := fun _ => 0, modelBEuler := fun _ => 0 }
+    modelAEuler := fun r => ∏ π ∈ S, (1 + r * z π) * (1 - r * (z π) ^ 2)⁻¹
+    modelBEuler := fun r => let E_r := ∏ π ∈ S, (1 + r * z π)
+      let Z_ker := ∏ π ∈ S, (1 - (z π) ^ 2)⁻¹ * (1 + r * z π); E_r + r * (Z_ker - E_r) }
 
 private lemma norm_gaussNormSq_cpow_neg_eq {π : GaussInt} (hπ : 2 ≤ gaussNormSq π) (s : ℂ) :
     ‖((gaussNormSq π : ℝ) : ℂ) ^ (-s)‖ = (gaussNormSq π : ℝ) ^ (-s.re) := by
@@ -146,6 +148,49 @@ theorem gaussianLocalPseudoSpeciesBundle_norm25_conjugate_twist_separation
     rw [show (1 * (5 : ℂ) ^ (-s)) ^ 2 = (25 : ℂ) ^ (-s) by rw [one_mul, sq, h25],
       show (Complex.I * (5 : ℂ) ^ (-s)) ^ 2 = -((25 : ℂ) ^ (-s)) by rw [mul_pow, Complex.I_sq, sq, h25]; ring, ← h625]
     field_simp [h1m, h1p, h1m2]; ring
+
+private lemma local_euler_model_factor_eq {π : GaussInt} {θ : GaussInt → ℂ} {s : ℂ}
+    (hπ : isGaussPrimaryPrime π) (hθ : ‖θ π‖ = 1) (hs : 0 < s.re) :
+    let w : ℂ := θ π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)
+    (1 + w) * (1 - w ^ 2)⁻¹ = (1 - w)⁻¹ := by
+  set w : ℂ := θ π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)
+  have hw_lt : ‖w‖ < 1 := by rw [norm_mul, hθ, one_mul]; exact norm_gaussNormSq_cpow_neg_lt_one hπ.2.1 hs
+  field_simp [one_sub_ne_zero_of_norm_lt_one hw_lt, one_sub_ne_zero_of_norm_lt_one (by rw [norm_pow]; nlinarith [norm_nonneg w] : ‖w ^ 2‖ < 1)]; ring
+
+/-- Exact `Model A` and `Model B` agreement with `totalEuler` at `r = 1` on `0 < s.re`. -/
+theorem gaussianLocalPseudoSpeciesBundle_modelAB_at_one (S : Finset GaussInt) (θ : GaussInt → ℂ) {s : ℂ}
+    (hS : ∀ π ∈ S, isGaussPrimaryPrime π) (hθ : ∀ π ∈ S, ‖θ π‖ = 1) (hs : 0 < s.re) :
+    let B := gaussianLocalPseudoSpeciesBundle S θ s; B.modelAEuler 1 = B.totalEuler ∧ B.modelBEuler 1 = B.totalEuler := by
+  have htot := (gaussianLocalPseudoSpeciesBundle_nine_sum_eq_total_of_pos_re S θ hS hθ hs).2
+  dsimp only [gaussianLocalPseudoSpeciesBundle] at htot ⊢; rw [htot]; simp only [one_mul]
+  refine ⟨Finset.prod_congr rfl fun π hπ => local_euler_model_factor_eq (hS π hπ) (hθ π hπ) hs, ?_⟩
+  rw [show ∀ a b : ℂ, a + (b - a) = b by intros; ring]
+  exact Finset.prod_congr rfl fun π hπ => by rw [mul_comm]; exact local_euler_model_factor_eq (hS π hπ) (hθ π hπ) hs
+
+/-- Exact `Model B` mixed-term cancellation at `r = -1` and `EvenΩ` squarefree projection. -/
+theorem gaussianLocalPseudoSpeciesBundle_modelB_evenOmega_cancel (S : Finset GaussInt) (θ : GaussInt → ℂ) {s : ℂ}
+    (hS : ∀ π ∈ S, isGaussPrimaryPrime π) (hθ : ∀ π ∈ S, ‖θ π‖ = 1) (hs : 0 < s.re) :
+    let z : GaussInt → ℂ := fun π => θ π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)
+    let B_pos := gaussianLocalPseudoSpeciesBundle S θ s; let B_neg := gaussianLocalPseudoSpeciesBundle S (fun π => -θ π) s
+    B_pos.totalEuler + B_neg.modelBEuler (-1) = 2 * ∏ π ∈ S, (1 + z π) ∧ B_neg.totalEuler + B_pos.modelBEuler (-1) = 2 * ∏ π ∈ S, (1 - z π) ∧
+    (B_pos.totalEuler + B_neg.totalEuler) / 2 + (B_pos.modelBEuler (-1) + B_neg.modelBEuler (-1)) / 2 = (∏ π ∈ S, (1 + z π)) + (∏ π ∈ S, (1 - z π)) := by
+  have hmix : ∀ (θ' : GaussInt → ℂ), (∀ π ∈ S, ‖θ' π‖ = 1) → (gaussianLocalPseudoSpeciesBundle S θ' s).totalEuler +
+      (gaussianLocalPseudoSpeciesBundle S (fun π => -θ' π) s).modelBEuler (-1) = 2 * ∏ π ∈ S, (1 + θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) := fun θ' hθ' => by
+    have htot := (gaussianLocalPseudoSpeciesBundle_nine_sum_eq_total_of_pos_re S θ' hS hθ' hs).2
+    dsimp only [gaussianLocalPseudoSpeciesBundle] at htot ⊢; rw [htot]
+    have hE : ∏ π ∈ S, (1 + (-1 : ℂ) * (-θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s))) = ∏ π ∈ S, (1 + θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) := Finset.prod_congr rfl fun π _ => by ring
+    have hZ : ∏ π ∈ S, (1 - (-θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) ^ 2)⁻¹ * (1 + (-1 : ℂ) * (-θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s))) =
+        ∏ π ∈ S, (1 - θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s))⁻¹ := Finset.prod_congr rfl fun π hπ => by
+      rw [show (-θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) ^ 2 = (θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) ^ 2 by ring,
+        show 1 + (-1 : ℂ) * (-θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) = 1 + θ' π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s) by ring, mul_comm]
+      exact local_euler_model_factor_eq (hS π hπ) (hθ' π hπ) hs
+    rw [hE, hZ]; ring
+  have h1 := hmix θ hθ
+  have h2 : (gaussianLocalPseudoSpeciesBundle S (fun π => -θ π) s).totalEuler + (gaussianLocalPseudoSpeciesBundle S θ s).modelBEuler (-1) =
+      2 * ∏ π ∈ S, (1 - θ π * ((gaussNormSq π : ℝ) : ℂ) ^ (-s)) := by
+    have h2' := hmix (fun π => -θ π) fun π hπ => by rw [norm_neg]; exact hθ π hπ
+    simp only [neg_neg] at h2'; exact h2'.trans (congrArg (2 * ·) (Finset.prod_congr rfl fun π _ => by ring))
+  exact ⟨h1, h2, by dsimp only; rw [show ∀ a b c d : ℂ, (a + b) / 2 + (c + d) / 2 = ((a + d) + (b + c)) / 2 by intros; ring, h1, h2]; ring⟩
 
 -- ============================================================================
 -- SECTION 2: CONVERGENT NONVANISHING EULER FACTOR `H_reg(s)` (`V4-GUARD-2`)

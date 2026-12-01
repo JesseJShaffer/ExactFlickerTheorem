@@ -136,7 +136,8 @@ theorem run4_fpsk_pven_coverage_hecke_lighthouse_master_hub :
       ((100000 : ℤ) * (c5P4_A60_errHi.u * (c5P4_A12_errLo.v : ℤ)) <
         c5P4_A12_errLo.u * (c5P4_A60_errHi.v : ℤ))) :=
   ⟨gaussian_fpsk_phase_keying_summary,
-   imaginary_pven_well_order_and_burau_gap_summary,
+   (let hp := imaginary_pven_well_order_and_burau_gap_summary
+    ⟨fun α h2 => let ⟨π, hlpf, hgpf⟩ := hp.1 α h2; ⟨π, hlpf, (isEisenGPF_unique hgpf (Classical.choose_spec (exists_isEisenGPF h2))) ▸ hgpf⟩, hp.2⟩),
    imaginary_kernel_coverage_and_clipped_transfer_summary,
    gaussian_nine_channel_fpsk_and_hreg_summary,
    euclidean_anchor_lighthouse_critical_strip_summary⟩

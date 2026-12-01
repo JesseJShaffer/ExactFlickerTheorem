@@ -14,8 +14,7 @@ namespace ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryNativeOmegaAnd
 
 @[expose] public section
 
-open scoped Classical
-open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains ExactFlickerTheorem.Topologies.Domains.ExactExponentDomains_PrimeEx
+open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains ExactFlickerTheorem.Topologies.Domains.ExactExponentDomains_PrimeEx ExactFlickerTheorem.Topologies.Domains.NaturalNumbers
 open ExactFlickerTheorem.ExactSpecies.PrimeEX.PrimeExDefinitions (linExp sqExp cbExp local_primeEx_reconstruct_and_exclusivity)
 open ExactFlickerTheorem.ExactSpecies.PseudoExactSpeciesDefinitions (PseudoSpecies9 presenceCoarse9Of)
 open ExactFlickerTheorem.ExactSpecies.RSC_canonicalDefinitions (IndexedRSC5Tuple)
@@ -94,12 +93,144 @@ private lemma ring_primeList_length_unique {R : Type*} [CommRing R] [NoZeroDivis
     simp [List.length_append] at hlen ⊢; linarith
 
 -- SECTION 1: GAUSSIAN NATIVE Ω_G, 1-BIT Q₁ CARRY & COMPLETE ADDITIVITY
-noncomputable def gaussFactorList (α : GaussInt) : List (GaussInt × ℕ) :=
-  if h : α = 0 then [] else Classical.choose (exists_isGaussPrimaryFactorization _ α rfl ((gaussNormSq_pos_iff α).mpr h))
-noncomputable def gaussBigOmega (α : GaussInt) : ℕ := gaussBigOmegaOf (gaussFactorList α)
-noncomputable def gaussQuarterTurnRotor (α : GaussInt) : GaussInt := gaussI ^ gaussBigOmega α
+@[simp] private lemma iteBool_eq_true (P : Prop) [Decidable P] : (if P then true else false) = true ↔ P := by
+  split_ifs with h <;> simp [h]
+
+def gaussPrimaryDivisorList (α : GaussInt) : List GaussInt :=
+  let N := (gaussNormSq α).toNat
+  ((List.range N).flatMap fun (i : ℕ) =>
+    (List.range (N + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : GaussInt)).filter
+      (fun q => if isGaussPrimaryPrime q ∧ q ∣ α then true else false)
+
+private lemma mem_gaussPrimaryDivisorList_iff {α q : GaussInt} (hα : α ≠ 0) :
+    q ∈ gaussPrimaryDivisorList α ↔ isGaussPrimaryPrime q ∧ q ∣ α := by
+  unfold gaussPrimaryDivisorList
+  rw [List.mem_filter]
+  constructor
+  · rintro ⟨_, h⟩; exact (iteBool_eq_true _).mp h
+  · rintro ⟨hq, hqd⟩
+    have hle : q.re * q.re + q.im * q.im ≤ gaussNormSq α := by
+      rcases hqd with ⟨k, hk⟩; have hk_ne : k ≠ 0 := fun h0 => hα (by rw [hk, h0, mul_zero])
+      have hk1 : 1 ≤ gaussNormSq k := (gaussNormSq_pos_iff k).mpr hk_ne
+      have hmul := congrArg gaussNormSq hk; rw [gaussNormSq_mul] at hmul; unfold gaussNormSq at hmul hk1 ⊢; nlinarith [hq.2.1]
+    refine ⟨?_, (iteBool_eq_true _).mpr ⟨hq, hqd⟩⟩
+    rw [List.mem_flatMap]; refine ⟨(q.re - 1).toNat, List.mem_range.mpr ?_, ?_⟩
+    · have hr1 : 1 ≤ q.re := Int.add_one_le_of_lt hq.1.1
+      have hsq : q.re ≤ q.re * q.re := by nlinarith
+      rw [← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (gaussNormSq_nonneg α)]; linarith [mul_self_nonneg q.im]
+    · rw [List.mem_map]; refine ⟨q.im.toNat, List.mem_range.mpr ?_, ?_⟩
+      · have him_nn : 0 ≤ q.im := hq.1.2
+        have hsq : q.im ≤ q.im * q.im := (eq_or_lt_of_le him_nn).elim (fun h0 => by rw [← h0]; norm_num) (fun hp => by have := Int.add_one_le_of_lt hp; nlinarith)
+        rw [← Int.ofNat_lt, Int.toNat_of_nonneg him_nn, Nat.cast_add, Nat.cast_one, Int.toNat_of_nonneg (gaussNormSq_nonneg α)]; linarith [mul_self_nonneg q.re]
+      · ext <;> [ (dsimp only; rw [Int.toNat_of_nonneg (by linarith [hq.1.1] : 0 ≤ q.re - 1)]; ring); exact Int.toNat_of_nonneg hq.1.2 ]
+
+def gaussMinLexList : GaussInt → List GaussInt → GaussInt
+  | m, [] => m
+  | m, x :: xs => gaussMinLexList (if gaussLexLT x m then x else m) xs
+
+private lemma gaussMinLexList_spec : ∀ (xs : List GaussInt) (m : GaussInt),
+    gaussMinLexList m xs ∈ m :: xs ∧ ∀ q ∈ m :: xs, gaussLexLE (gaussMinLexList m xs) q
+  | [], m => ⟨List.mem_cons_self, fun q hq => (List.mem_singleton.mp hq) ▸ Or.inr rfl⟩
+  | x :: rest, m => by
+    simp only [gaussMinLexList]
+    by_cases hxm : gaussLexLT x m
+    · rw [ite_eq_left hxm]; obtain ⟨hm, hall⟩ := gaussMinLexList_spec rest x
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_of_mem m List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'
+      · exact (hall x List.mem_cons_self).elim (fun h => Or.inl (gaussLexLT_trans h hxm)) (fun h => by rw [h]; exact Or.inl hxm)
+      · exact hall q hq'
+    · rw [ite_eq_right hxm]; obtain ⟨hm, hall⟩ := gaussMinLexList_spec rest m
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'; exact hall q List.mem_cons_self
+      rcases List.mem_cons.mp hq' with rfl | hq''
+      · exact (gaussLexLT_trichotomy q m).elim (fun h => absurd h hxm) (fun h => h.elim (fun heq => heq ▸ hall m List.mem_cons_self) (fun hgt => (hall m List.mem_cons_self).elim (fun h => Or.inl (gaussLexLT_trans h hgt)) (fun h => by rw [h]; exact Or.inl hgt)))
+      · exact hall q (List.mem_cons_of_mem m hq'')
+
+def gaussDivExact (α π : GaussInt) : GaussInt :=
+  let n := gaussNormSq π; let p := α * gaussConj π; ⟨p.re / n, p.im / n⟩
+
+private lemma gaussDivExact_spec {α π : GaussInt} (hπ : π ≠ 0) (hd : π ∣ α) : α = π * gaussDivExact α π := by
+  rcases hd with ⟨q, rfl⟩; have hn : gaussNormSq π ≠ 0 := ((gaussNormSq_pos_iff π).mpr hπ).ne'
+  have hmc : π * gaussConj π = ⟨gaussNormSq π, 0⟩ := by ext <;> [simp [gaussConj, gaussNormSq]; (simp [gaussConj]; ring)]
+  have hmul : (π * q) * gaussConj π = ⟨q.re * gaussNormSq π, q.im * gaussNormSq π⟩ := by
+    rw [mul_comm π q, mul_assoc, hmc]; ext <;> simp
+  have hde : gaussDivExact (π * q) π = q := by
+    unfold gaussDivExact; rw [hmul]; ext <;> simp [Int.mul_ediv_cancel _ hn]
+  rw [hde]
+
+def gaussFactorListFuel : ℕ → GaussInt → List (GaussInt × ℕ)
+  | 0, _ => []
+  | fuel + 1, α =>
+    if gaussNormSq α ≤ 1 then []
+    else match gaussPrimaryDivisorList α with
+      | [] => []
+      | d :: ds =>
+        let π := gaussMinLexList d ds
+        let β := gaussPrimaryPart (gaussDivExact α π)
+        match gaussFactorListFuel fuel β with
+        | [] => [(π, 1)]
+        | (π', e') :: tl => if π = π' then (π, e' + 1) :: tl else (π, 1) :: (π', e') :: tl
+
+private lemma gaussFactorListFuel_spec : ∀ (fuel : ℕ) (α : GaussInt),
+    1 ≤ gaussNormSq α → (gaussNormSq α).toNat ≤ fuel → IsGaussPrimaryFactorization α (gaussFactorListFuel fuel α)
+  | 0, α, h1, hle => by exfalso; rw [← Int.ofNat_le, Nat.cast_zero, Int.toNat_of_nonneg (by linarith)] at hle; linarith
+  | fuel + 1, α, h1, hle => by
+    unfold gaussFactorListFuel; by_cases hle1 : gaussNormSq α ≤ 1
+    · rw [ite_eq_left hle1]; exact ⟨List.Pairwise.nil, fun _ hm => by simp at hm, α, le_antisymm hle1 h1, by simp [gaussSigProd]⟩
+    · rw [ite_eq_right hle1]; have hα2 : 2 ≤ gaussNormSq α := Int.add_one_le_of_lt (not_le.mp hle1)
+      have hα_ne : α ≠ 0 := (gaussNormSq_pos_iff α).mp (by linarith)
+      obtain ⟨π₀, hlpf₀⟩ := exists_isGaussLPF hα2
+      have hne_list : gaussPrimaryDivisorList α ≠ [] := fun hemp => by
+        have hm := (mem_gaussPrimaryDivisorList_iff hα_ne).mpr ⟨hlpf₀.1, hlpf₀.2.1⟩
+        rw [hemp] at hm; simp at hm
+      cases hlst : gaussPrimaryDivisorList α with
+      | nil => exact absurd hlst hne_list
+      | cons d ds =>
+        dsimp only; set π := gaussMinLexList d ds
+        obtain ⟨hπ_mem, hπ_min⟩ := gaussMinLexList_spec ds d
+        have hπ_in : π ∈ gaussPrimaryDivisorList α := hlst ▸ hπ_mem
+        obtain ⟨hπ_pr, hπ_dvd⟩ := (mem_gaussPrimaryDivisorList_iff hα_ne).mp hπ_in
+        have hlpf : IsGaussLPF π α := ⟨hπ_pr, hπ_dvd, fun q hq hqd => hπ_min q (hlst ▸ (mem_gaussPrimaryDivisorList_iff hα_ne).mpr ⟨hq, hqd⟩)⟩
+        have hπ_ne : π ≠ 0 := (gaussNormSq_pos_iff π).mp (by linarith [hπ_pr.2.1])
+        set cof := gaussDivExact α π; have hα_eq : α = π * cof := gaussDivExact_spec hπ_ne hπ_dvd
+        have hcof_ne : cof ≠ 0 := fun h0 => hα_ne (by rw [hα_eq, h0, mul_zero])
+        have hdec := gaussPrimaryDecompose hcof_ne; set β := gaussPrimaryPart cof
+        have hβ_ns : gaussNormSq β = gaussNormSq cof := by have h := congrArg gaussNormSq hdec.2.2; rw [gaussNormSq_mul, hdec.1, one_mul] at h; exact h
+        have hβ_pos : 1 ≤ gaussNormSq β := (gaussNormSq_pos_iff β).mpr fun h0 => by have := hdec.2.1.1; rw [h0] at this; simp at this
+        have hlt_ns : gaussNormSq β < gaussNormSq α := by rw [hβ_ns, hα_eq, gaussNormSq_mul]; nlinarith [hπ_pr.2.1]
+        have hlt_nat : (gaussNormSq β).toNat < (gaussNormSq α).toNat := by
+          rw [← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (by linarith)]; exact hlt_ns
+        have hfac_β := gaussFactorListFuel_spec fuel β hβ_pos (Nat.le_of_lt_succ (lt_of_lt_of_le hlt_nat hle))
+        obtain ⟨hpw', hspec', u', hu', hβ_eq⟩ := hfac_β
+        set u := gaussPrimaryUnit cof * u'; have hu_ns : gaussNormSq u = 1 := by unfold u; rw [gaussNormSq_mul, hdec.1, hu', one_mul]
+        have hα_prod : α = u * (π * gaussSigProd (gaussFactorListFuel fuel β)) := by rw [hα_eq]; (conv_lhs => rw [← hdec.2.2, hβ_eq]); dsimp only [u]; ring
+        cases hrec : gaussFactorListFuel fuel β with
+        | nil =>
+          rw [hrec] at hα_prod
+          exact ⟨List.pairwise_cons.mpr ⟨fun _ hm => by simp at hm, List.Pairwise.nil⟩, fun pe hpe => by rw [List.mem_singleton.mp hpe]; exact ⟨hπ_pr, le_rfl⟩, u, hu_ns, by simpa [gaussSigProd] using hα_prod⟩
+        | cons hd tl =>
+          rcases hd with ⟨π', e'⟩
+          have hfac_β' : IsGaussPrimaryFactorization β ((π', e') :: tl) := hrec ▸ ⟨hpw', hspec', u', hu', hβ_eq⟩
+          have hpw'' := hfac_β'.1; have hspec'' := hfac_β'.2.1
+          have hπ'_lpf := isGaussLPF_of_factorization_head hfac_β'
+          have hβ_d_α : β ∣ α := ⟨gaussPrimaryUnit cof * π, by rw [hα_eq]; (conv_lhs => rw [← hdec.2.2]); ring⟩
+          have hle_π : gaussLexLE π π' := hlpf.2.2 π' hπ'_lpf.1 (dvd_trans hπ'_lpf.2.1 hβ_d_α)
+          rw [hrec] at hα_prod; dsimp only
+          by_cases heq_π : π = π'
+          · rw [ite_eq_left heq_π]; subst heq_π
+            refine ⟨List.pairwise_cons.mpr (List.pairwise_cons.mp hpw''), fun pe hpe => (List.mem_cons.mp hpe).elim (by rintro rfl; exact ⟨hπ_pr, by linarith⟩) (fun htl => hspec'' pe (List.mem_cons_of_mem _ htl)), u, hu_ns, ?_⟩
+            unfold gaussSigProd at hα_prod ⊢; simp only [List.map_cons, List.prod_cons, pow_succ'] at hα_prod ⊢; linear_combination hα_prod
+          · rw [ite_eq_right heq_π]
+            have hlt_π : gaussLexLT π π' := hle_π.elim id (fun h => absurd h heq_π)
+            exact ⟨List.pairwise_cons.mpr ⟨fun pe hpe => (List.mem_cons.mp hpe).elim (· ▸ hlt_π) (fun htl => gaussLexLT_trans hlt_π ((List.pairwise_cons.mp hpw'').1 pe htl)), hpw''⟩,
+              fun pe hpe => (List.mem_cons.mp hpe).elim (· ▸ ⟨hπ_pr, le_rfl⟩) (hspec'' pe), u, hu_ns, by simpa [gaussSigProd] using hα_prod⟩
+
+def gaussFactorList (α : GaussInt) : List (GaussInt × ℕ) :=
+  if α = 0 then [] else gaussFactorListFuel (gaussNormSq α).toNat α
+def gaussBigOmega (α : GaussInt) : ℕ := gaussBigOmegaOf (gaussFactorList α)
+def gaussQuarterTurnRotor (α : GaussInt) : GaussInt := gaussI ^ gaussBigOmega α
 private lemma gaussFactorList_spec {α : GaussInt} (hα : α ≠ 0) : IsGaussPrimaryFactorization α (gaussFactorList α) := by
-  unfold gaussFactorList; rw [dite_eq_right hα]; exact Classical.choose_spec (exists_isGaussPrimaryFactorization _ α rfl ((gaussNormSq_pos_iff α).mpr hα))
+  unfold gaussFactorList; rw [ite_eq_right hα]; exact gaussFactorListFuel_spec _ α ((gaussNormSq_pos_iff α).mpr hα) le_rfl
 theorem gaussFactorList_eq_of_fac {α : GaussInt} {fs : List (GaussInt × ℕ)} (hfac : IsGaussPrimaryFactorization α fs) : gaussFactorList α = fs := by
   have ⟨hpw, hs, u, hu, hα_eq⟩ := hfac
   have hnz : gaussSigProd fs ≠ 0 := by
@@ -167,18 +298,18 @@ def eisenPrimaryPart (z : EisenInt) : EisenInt := eisenConj (eisenPrimaryUnit z)
 private lemma eisen_mul_conj_eq' (π : EisenInt) : π * eisenConj π = ⟨eisenNormSq π, 0⟩ := EisenInt.ext (by simp [eisenConj, eisenNormSq]; ring) (by simp [eisenConj]; ring)
 theorem eisenNormSq_eq_one_iff (u : EisenInt) :
     eisenNormSq u = 1 ↔ u = 1 ∨ u = eisenZeta6 ∨ u = ⟨0, 1⟩ ∨ u = -1 ∨ u = ⟨-1, -1⟩ ∨ u = ⟨0, -1⟩ := by
+  have hnn : ∀ x : ℤ, 0 ≤ x * x := fun x => (Int.le_total x 0).elim (fun hx => Int.neg_mul_neg x x ▸ Int.mul_nonneg (Int.neg_nonneg_of_nonpos hx) (Int.neg_nonneg_of_nonpos hx)) (fun hx => Int.mul_nonneg hx hx)
+  have hz2 : (0 : ℤ) ≤ 2 := Int.natCast_nonneg 2; have h4sq : ∀ x : ℤ, 2 ≤ x → 4 ≤ x * x := fun x hx => Int.mul_le_mul hx hx hz2 (Int.le_trans hz2 hx)
   constructor
-  · intro h; have h4 : (2 * u.re - u.om) ^ 2 + 3 * u.om ^ 2 = 4 := by unfold eisenNormSq at h; linarith
-    have hom_bd : -1 ≤ u.om ∧ u.om ≤ 1 := ⟨by nlinarith [sq_nonneg (2 * u.re - u.om)], by nlinarith [sq_nonneg (2 * u.re - u.om)]⟩
-    have hom_tri : u.om = -1 ∨ u.om = 0 ∨ u.om = 1 := by
-      by_cases hm1 : u.om = -1; · exact Or.inl hm1
-      · by_cases h0 : u.om = 0; · exact Or.inr (Or.inl h0)
-        · exact Or.inr (Or.inr (le_antisymm hom_bd.2 (Int.add_one_le_of_lt (lt_of_le_of_ne (Int.add_one_le_of_lt (lt_of_le_of_ne hom_bd.1 (Ne.symm hm1))) (Ne.symm h0)))))
+  · intro h; have h4 : (2 * u.re - u.om) * (2 * u.re - u.om) + 3 * (u.om * u.om) = 4 := by rw [show (2 * u.re - u.om) * (2 * u.re - u.om) + 3 * (u.om * u.om) = 4 * eisenNormSq u by unfold eisenNormSq; ring, h]; rfl
+    have h3le : 3 * (u.om * u.om) ≤ 4 := by have ha := Int.add_le_add_right (hnn (2 * u.re - u.om)) (3 * (u.om * u.om)); rwa [Int.zero_add, h4] at ha
+    have hom_tri : u.om = -1 ∨ u.om = 0 ∨ u.om = 1 := (Int.le_total u.om (-2)).elim (fun hm2 => False.elim (by have hc := Int.mul_le_mul_of_nonneg_left (Int.neg_mul_neg u.om u.om ▸ h4sq (-u.om) (by have hn := Int.neg_le_neg hm2; rwa [show -(-2 : ℤ) = 2 by rfl] at hn)) (Int.natCast_nonneg 3); have hle := Int.le_trans hc h3le; cases hle)) fun hge2 => (Int.lt_or_eq_of_le hge2).elim (fun hgt2 => (Int.lt_or_eq_of_le (show (-1 : ℤ) ≤ u.om from by have ha := Int.add_one_le_of_lt hgt2; rwa [show (-2 : ℤ) + 1 = -1 by rfl] at ha)).elim (fun hgt1 => (Int.lt_or_eq_of_le (show (0 : ℤ) ≤ u.om from by have ha := Int.add_one_le_of_lt hgt1; rwa [show (-1 : ℤ) + 1 = 0 by rfl] at ha)).elim (fun hgt0 => (Int.lt_or_eq_of_le (show (1 : ℤ) ≤ u.om from by have ha := Int.add_one_le_of_lt hgt0; rwa [show (0 : ℤ) + 1 = 1 by rfl] at ha)).elim (fun hgt1p => False.elim (by have hc := Int.mul_le_mul_of_nonneg_left (h4sq u.om (by have ha := Int.add_one_le_of_lt hgt1p; rwa [show (1 : ℤ) + 1 = 2 by rfl] at ha)) (Int.natCast_nonneg 3); have hle := Int.le_trans hc h3le; cases hle)) fun heq1p => Or.inr (Or.inr heq1p.symm)) fun heq0 => Or.inr (Or.inl heq0.symm)) fun heq1 => Or.inl heq1.symm) fun heq2 => False.elim (by rw [← heq2] at h3le; cases h3le)
+    have h4nz : (4 : ℤ) ≠ 0 := fun h0 => by cases h0
     rcases hom_tri with hom | hom | hom <;> rw [hom] at h4
-    · exact (mul_eq_zero.mp (by linarith : u.re * (u.re + 1) = 0)).elim (fun hr => Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (EisenInt.ext hr hom)))))) fun hr => Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (EisenInt.ext (eq_neg_of_add_eq_zero_left hr) hom)))))
-    · exact (mul_eq_zero.mp (by linarith : (u.re - 1) * (u.re + 1) = 0)).elim (fun hr => Or.inl (EisenInt.ext (sub_eq_zero.mp hr) hom)) fun hr => Or.inr (Or.inr (Or.inr (Or.inl (EisenInt.ext (eq_neg_of_add_eq_zero_left hr) hom))))
-    · exact (mul_eq_zero.mp (by linarith : (u.re - 1) * u.re = 0)).elim (fun hr => Or.inr (Or.inl (EisenInt.ext (by simp [eisenZeta6]; exact sub_eq_zero.mp hr) (by simp [eisenZeta6, hom])))) fun hr => Or.inr (Or.inr (Or.inl (EisenInt.ext hr hom)))
-  · rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> simp [eisenNormSq, eisenZeta6]
+    · have hm : u.re * (u.re + 1) = 0 := (Int.mul_eq_zero.mp (by rw [show (4 : ℤ) * (u.re * (u.re + 1)) = (2 * u.re - -1) * (2 * u.re - -1) + 3 * (-1 * -1) - 4 by ring, h4]; rfl)).resolve_left h4nz; exact (Int.mul_eq_zero.mp hm).elim (fun hr => Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (EisenInt.ext hr hom)))))) fun hr => Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (EisenInt.ext (by rw [show u.re = u.re + 1 - 1 by ring, hr]; rfl) hom)))))
+    · have hm : (u.re - 1) * (u.re + 1) = 0 := (Int.mul_eq_zero.mp (by rw [show (4 : ℤ) * ((u.re - 1) * (u.re + 1)) = (2 * u.re - 0) * (2 * u.re - 0) + 3 * (0 * 0) - 4 by ring, h4]; rfl)).resolve_left h4nz; exact (Int.mul_eq_zero.mp hm).elim (fun hr => Or.inl (EisenInt.ext (Int.sub_eq_zero.mp hr) hom)) fun hr => Or.inr (Or.inr (Or.inr (Or.inl (EisenInt.ext (by rw [show u.re = u.re + 1 - 1 by ring, hr]; rfl) hom))))
+    · have hm : (u.re - 1) * u.re = 0 := (Int.mul_eq_zero.mp (by rw [show (4 : ℤ) * ((u.re - 1) * u.re) = (2 * u.re - 1) * (2 * u.re - 1) + 3 * (1 * 1) - 4 by ring, h4]; rfl)).resolve_left h4nz; exact (Int.mul_eq_zero.mp hm).elim (fun hr => Or.inr (Or.inl (EisenInt.ext (Int.sub_eq_zero.mp hr) hom))) fun hr => Or.inr (Or.inr (Or.inl (EisenInt.ext hr hom)))
+  · rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> rfl
 theorem eisenPrimaryDecompose {z : EisenInt} (hz : z ≠ 0) :
     eisenNormSq (eisenPrimaryUnit z) = 1 ∧ eisenInPrimaryS6 (eisenPrimaryPart z) ∧ eisenPrimaryUnit z * eisenPrimaryPart z = z := by
   have hunit : ∀ u : EisenInt, u = 1 ∨ u = eisenZeta6 ∨ u = ⟨0, 1⟩ ∨ u = -1 ∨ u = ⟨-1, -1⟩ ∨ u = ⟨0, -1⟩ → eisenNormSq u = 1 ∧ u * eisenConj u = 1 :=
@@ -228,6 +359,46 @@ theorem eisenPrime_iff_squareCutoff {α : EisenInt} (hS : eisenInPrimaryS6 α) (
       rcases le_or_gt (eisenNormSq δ) (eisenNormSq γ₁) with _ | _
       · exact False.elim (hcut δ hδS hδ2 (by nlinarith [hγ₁_ns]) ⟨γ, hγ⟩)
       · exact False.elim (hcut γ₁ hdec.2.1 hγ₂ (by nlinarith [hγ₁_ns]) ⟨eisenPrimaryUnit γ * δ, by (conv_lhs => rw [hγ, ← hdec.2.2]); ring⟩)
+def eisenPrimaryPrimeCutoffBox (α : EisenInt) : Finset EisenInt :=
+  let r : ℤ := (2 * isqrtExec (isqrtExec (eisenNormSq α).toNat) + 1 : ℤ)
+  (Finset.Icc (1 : ℤ) r ×ˢ Finset.Icc (0 : ℤ) r).image (fun p => (⟨p.1, p.2⟩ : EisenInt))
+theorem isEisenPrimaryPrime_iff_box (α : EisenInt) :
+    isEisenPrimaryPrime α ↔
+      eisenInPrimaryS6 α ∧ 2 ≤ eisenNormSq α ∧
+      ∀ δ ∈ eisenPrimaryPrimeCutoffBox α,
+        eisenInPrimaryS6 δ → 2 ≤ eisenNormSq δ → eisenNormSq δ * eisenNormSq δ ≤ eisenNormSq α → ¬ (δ ∣ α) := by
+  constructor
+  · intro hpr; exact ⟨hpr.1, hpr.2.1, fun δ _ hδS hδ2 hsq => (eisenPrime_iff_squareCutoff hpr.1 hpr.2.1).mp hpr δ hδS hδ2 hsq⟩
+  · rintro ⟨hαS, hα2, hbox⟩; rw [eisenPrime_iff_squareCutoff hαS hα2]; intro δ hδS hδ2 hsq hdvd
+    have hmem : δ ∈ eisenPrimaryPrimeCutoffBox α := by
+      set n : ℕ := (eisenNormSq α).toNat; set m : ℕ := isqrtExec n; set s : ℕ := isqrtExec m
+      have hn_eq : (n : ℤ) = eisenNormSq α := Int.toNat_of_nonneg (by linarith)
+      have hm_lt : (n : ℤ) < ((m : ℤ) + 1) * ((m : ℤ) + 1) := by exact_mod_cast (isqrtExec_spec n).2
+      have hs_lt : (m : ℤ) < ((s : ℤ) + 1) * ((s : ℤ) + 1) := by exact_mod_cast (isqrtExec_spec m).2
+      have hδ_le_m : eisenNormSq δ ≤ (m : ℤ) := by by_contra hgt; have hm1 : (m : ℤ) + 1 ≤ eisenNormSq δ := Int.add_one_le_of_lt (lt_of_not_ge hgt); nlinarith
+      have h4_bd : (2 * δ.re - δ.om) ^ 2 + 3 * δ.om ^ 2 ≤ 4 * (m : ℤ) := by unfold eisenNormSq at hδ_le_m; linarith
+      have hre_bd : δ.re ≤ 2 * (s : ℤ) + 1 := by
+        by_contra hgt; have hr1 : 2 * (s : ℤ) + 2 ≤ δ.re := Int.add_one_le_of_lt (lt_of_not_ge hgt)
+        have h2re : δ.re ≤ 2 * δ.re - δ.om := by linarith [hδS.1]
+        nlinarith [sq_nonneg δ.om]
+      have hom_bd : δ.om ≤ 2 * (s : ℤ) + 1 := by linarith [hδS.1]
+      exact Finset.mem_image.mpr ⟨(δ.re, δ.om), Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by linarith [hδS.1, hδS.2], hre_bd⟩, Finset.mem_Icc.mpr ⟨hδS.2, hom_bd⟩⟩, by ext <;> rfl⟩
+    exact hbox δ hmem hδS hδ2 hsq hdvd
+instance instDecidableEisenInPrimaryS6 : DecidablePred eisenInPrimaryS6 := fun z =>
+  decidable_of_iff (z.om < z.re ∧ 0 ≤ z.om) Iff.rfl
+instance instDecidableIsEisenPrimaryPrime : DecidablePred isEisenPrimaryPrime := fun α =>
+  decidable_of_iff _ (isEisenPrimaryPrime_iff_box α).symm
+private lemma exists_eisen_squareCutoff_divisor_of_not_prime {α : EisenInt}
+    (hS : eisenInPrimaryS6 α) (h2 : 2 ≤ eisenNormSq α) (hnp : ¬ isEisenPrimaryPrime α) :
+    ∃ δ : EisenInt, eisenInPrimaryS6 δ ∧ 2 ≤ eisenNormSq δ ∧ eisenNormSq δ * eisenNormSq δ ≤ eisenNormSq α ∧ δ ∣ α := by
+  let S := (eisenPrimaryPrimeCutoffBox α).filter (fun δ =>
+    eisenInPrimaryS6 δ ∧ 2 ≤ eisenNormSq δ ∧ eisenNormSq δ * eisenNormSq δ ≤ eisenNormSq α ∧ δ ∣ α)
+  have hne : S.Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]; intro hemp; apply hnp
+    rw [isEisenPrimaryPrime_iff_box]; refine ⟨hS, h2, fun δ hδm hδS hδ2 hsq hdvd => ?_⟩
+    have hmem : δ ∈ S := Finset.mem_filter.mpr ⟨hδm, hδS, hδ2, hsq, hdvd⟩
+    rw [hemp] at hmem; simp at hmem
+  obtain ⟨δ, hδ⟩ := hne; exact ⟨δ, (Finset.mem_filter.mp hδ).2⟩
 private lemma eisen_bezout_aux : ∀ (n : ℕ) (x y : EisenInt), (eisenNormSq y).toNat = n → ∃ g u v : EisenInt, g ∣ x ∧ g ∣ y ∧ g = u * x + v * y := by
   intro n; induction n using Nat.strong_induction_on with | ind n ih =>
     intro x y hn; by_cases hy : y = 0; · subst hy; exact ⟨x, 1, 0, dvd_refl x, dvd_zero x, by ring⟩
@@ -249,8 +420,8 @@ def IsEisenPrimeList (α : EisenInt) (ps : List EisenInt) : Prop := (∀ π ∈ 
 private lemma exists_eisenPrimaryPrime_dvd_aux : ∀ (n : ℕ) (z : EisenInt), (eisenNormSq z).toNat = n → eisenInPrimaryS6 z → 2 ≤ eisenNormSq z → ∃ π : EisenInt, isEisenPrimaryPrime π ∧ π ∣ z := by
   intro n; induction n using Nat.strong_induction_on with | ind n ih =>
     intro z hn hzS hz2; by_cases hpr : isEisenPrimaryPrime z; · exact ⟨z, hpr, dvd_refl z⟩
-    have hnot : ¬ ∀ δ, eisenInPrimaryS6 δ → 2 ≤ eisenNormSq δ → eisenNormSq δ * eisenNormSq δ ≤ eisenNormSq z → ¬ (δ ∣ z) := fun hall => hpr ((eisenPrime_iff_squareCutoff hzS hz2).mpr hall)
-    push Not at hnot; obtain ⟨δ, hδS, hδ2, _, hdvd⟩ := hnot; obtain ⟨π, hπ, hπδ⟩ := ih _ (by rw [← hn, ← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (by linarith)]; nlinarith) δ rfl hδS hδ2
+    obtain ⟨δ, hδS, hδ2, _, hdvd⟩ := exists_eisen_squareCutoff_divisor_of_not_prime hzS hz2 hpr
+    obtain ⟨π, hπ, hπδ⟩ := ih _ (by rw [← hn, ← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (by linarith)]; nlinarith) δ rfl hδS hδ2
     exact ⟨π, hπ, dvd_trans hπδ hdvd⟩
 theorem exists_isEisenPrimeList : ∀ (n : ℕ) (α : EisenInt), (eisenNormSq α).toNat = n → 1 ≤ eisenNormSq α → ∃ ps : List EisenInt, IsEisenPrimeList α ps := by
   intro n; induction n using Nat.strong_induction_on with | ind n ih =>
@@ -263,23 +434,99 @@ theorem exists_isEisenPrimeList : ∀ (n : ℕ) (α : EisenInt), (eisenNormSq α
     have hlt_n : (eisenNormSq β).toNat < n := by rw [← hn, ← Int.ofNat_lt, Int.toNat_of_nonneg ((eisenNormSq_pos_iff β).mpr hβ_ne).le, Int.toNat_of_nonneg (by linarith [hα1])]; exact hns_β
     obtain ⟨ps, hps, u, hu, hβ_eq⟩ := ih _ hlt_n β rfl ((eisenNormSq_pos_iff β).mpr hβ_ne)
     exact ⟨π :: ps, fun q hq => (List.mem_cons.mp hq).elim (· ▸ hπ) (hps q), eisenPrimaryUnit α * u, by rw [eisenNormSq_mul, hdec.1, hu, mul_one], by (conv_lhs => rw [← hdec.2.2, hβ, hβ_eq]); rw [List.prod_cons]; ring⟩
-noncomputable def eisenBigOmega (α : EisenInt) : ℕ := if h : α = 0 then 0 else (Classical.choose (exists_isEisenPrimeList _ α rfl ((eisenNormSq_pos_iff α).mpr h))).length
-noncomputable def eisenSixthTurnRotor (α : EisenInt) : EisenInt := eisenZeta6 ^ eisenBigOmega α
+def eisenPrimaryDivisorList (α : EisenInt) : List EisenInt :=
+  let N := (eisenNormSq α).toNat
+  ((List.range N).flatMap fun (i : ℕ) =>
+    (List.range (N + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : EisenInt)).filter
+      (fun q => if isEisenPrimaryPrime q ∧ q ∣ α then true else false)
+private lemma mem_eisenPrimaryDivisorList_iff {α q : EisenInt} (hα : α ≠ 0) :
+    q ∈ eisenPrimaryDivisorList α ↔ isEisenPrimaryPrime q ∧ q ∣ α := by
+  unfold eisenPrimaryDivisorList
+  rw [List.mem_filter]
+  constructor
+  · rintro ⟨_, h⟩; exact (iteBool_eq_true _).mp h
+  · rintro ⟨hq, hqd⟩
+    have hle : eisenNormSq q ≤ eisenNormSq α := by
+      rcases hqd with ⟨k, hk⟩; have hk_ne : k ≠ 0 := fun h0 => hα (by rw [hk, h0, mul_zero])
+      have hk1 : 1 ≤ eisenNormSq k := (eisenNormSq_pos_iff k).mpr hk_ne
+      have := congrArg eisenNormSq hk; rw [eisenNormSq_mul] at this; nlinarith [hq.2.1]
+    have hre_le : q.re ≤ eisenNormSq q := by
+      have h1 : 1 ≤ q.re - q.om := by linarith [hq.1.1]
+      have hre0 : 0 ≤ q.re := by linarith [hq.1.2]
+      unfold eisenNormSq; nlinarith [mul_self_nonneg q.om]
+    refine ⟨?_, (iteBool_eq_true _).mpr ⟨hq, hqd⟩⟩
+    rw [List.mem_flatMap]; refine ⟨(q.re - 1).toNat, List.mem_range.mpr ?_, ?_⟩
+    · rw [← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith [hq.1.1, hq.1.2]), Int.toNat_of_nonneg (eisenNormSq_nonneg α)]; linarith
+    · rw [List.mem_map]; refine ⟨q.om.toNat, List.mem_range.mpr ?_, ?_⟩
+      · rw [← Int.ofNat_lt, Int.toNat_of_nonneg hq.1.2, Nat.cast_add, Nat.cast_one, Int.toNat_of_nonneg (eisenNormSq_nonneg α)]; linarith [hq.1.1]
+      · ext <;> [ (dsimp only; rw [Int.toNat_of_nonneg (by linarith [hq.1.1, hq.1.2] : 0 ≤ q.re - 1)]; ring); exact Int.toNat_of_nonneg hq.1.2 ]
+def eisenDivExact (α π : EisenInt) : EisenInt :=
+  let n := eisenNormSq π; let p := α * eisenConj π; ⟨p.re / n, p.om / n⟩
+private lemma eisenDivExact_spec {α π : EisenInt} (hπ : π ≠ 0) (hd : π ∣ α) : α = π * eisenDivExact α π := by
+  rcases hd with ⟨q, rfl⟩; have hn : eisenNormSq π ≠ 0 := ((eisenNormSq_pos_iff π).mpr hπ).ne'
+  have hmul : (π * q) * eisenConj π = ⟨q.re * eisenNormSq π, q.om * eisenNormSq π⟩ := by
+    rw [mul_comm π q, mul_assoc, eisen_mul_conj_eq']; ext <;> simp
+  have hde : eisenDivExact (π * q) π = q := by unfold eisenDivExact; rw [hmul]; ext <;> simp [Int.mul_ediv_cancel _ hn]
+  rw [hde]
+def eisenFactorListFuel : ℕ → EisenInt → List EisenInt
+  | 0, _ => []
+  | fuel + 1, α =>
+    if eisenNormSq α ≤ 1 then []
+    else match eisenPrimaryDivisorList α with
+      | [] => []
+      | π :: _ => π :: eisenFactorListFuel fuel (eisenDivExact α π)
+private lemma eisenFactorListFuel_spec : ∀ (fuel : ℕ) (α : EisenInt),
+    1 ≤ eisenNormSq α → (eisenNormSq α).toNat ≤ fuel → IsEisenPrimeList α (eisenFactorListFuel fuel α)
+  | 0, α, h1, hle => by exfalso; rw [← Int.ofNat_le, Nat.cast_zero, Int.toNat_of_nonneg (by linarith)] at hle; linarith
+  | fuel + 1, α, h1, hle => by
+    unfold eisenFactorListFuel; by_cases hle1 : eisenNormSq α ≤ 1
+    · rw [ite_eq_left hle1]; exact ⟨fun _ hm => by simp at hm, α, le_antisymm hle1 h1, by simp⟩
+    · rw [ite_eq_right hle1]; have hα2 : 2 ≤ eisenNormSq α := Int.add_one_le_of_lt (not_le.mp hle1)
+      have hα_ne : α ≠ 0 := (eisenNormSq_pos_iff α).mp (by linarith)
+      have hdec := eisenPrimaryDecompose hα_ne
+      have hαp_ns : eisenNormSq (eisenPrimaryPart α) = eisenNormSq α := by have := congrArg eisenNormSq hdec.2.2; rw [eisenNormSq_mul, hdec.1, one_mul] at this; exact this
+      obtain ⟨π₀, hπ₀, hπ₀d⟩ := exists_eisenPrimaryPrime_dvd_aux _ (eisenPrimaryPart α) rfl hdec.2.1 (hαp_ns ▸ hα2)
+      have hπ₀_α : π₀ ∣ α := dvd_trans hπ₀d ⟨eisenPrimaryUnit α, by rw [mul_comm]; exact hdec.2.2.symm⟩
+      have hne_list : eisenPrimaryDivisorList α ≠ [] := fun hemp => by
+        have hm := (mem_eisenPrimaryDivisorList_iff hα_ne).mpr ⟨hπ₀, hπ₀_α⟩; rw [hemp] at hm; simp at hm
+      cases hlst : eisenPrimaryDivisorList α with
+      | nil => exact absurd hlst hne_list
+      | cons π _ =>
+        obtain ⟨hπ_pr, hπ_dvd⟩ := (mem_eisenPrimaryDivisorList_iff hα_ne).mp (hlst ▸ List.mem_cons_self)
+        have hπ_ne : π ≠ 0 := (eisenNormSq_pos_iff π).mp (by linarith [hπ_pr.2.1])
+        set β := eisenDivExact α π; have hα_eq : α = π * β := eisenDivExact_spec hπ_ne hπ_dvd
+        have hβ_ne : β ≠ 0 := fun h0 => hα_ne (by rw [hα_eq, h0, mul_zero])
+        have hβ_pos : 1 ≤ eisenNormSq β := (eisenNormSq_pos_iff β).mpr hβ_ne
+        have hlt_ns : eisenNormSq β < eisenNormSq α := by rw [hα_eq, eisenNormSq_mul]; nlinarith [hπ_pr.2.1]
+        have hlt_nat : (eisenNormSq β).toNat < (eisenNormSq α).toNat := by
+          rw [← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (by linarith)]; exact hlt_ns
+        obtain ⟨hps, u, hu, hβ_eq⟩ := eisenFactorListFuel_spec fuel β hβ_pos (Nat.le_of_lt_succ (lt_of_lt_of_le hlt_nat hle))
+        refine ⟨fun q hq => (List.mem_cons.mp hq).elim (· ▸ hπ_pr) (hps q), u, hu, ?_⟩
+        conv_lhs => rw [hα_eq, hβ_eq]
+        rw [List.prod_cons]; ring
+def eisenFactorListExec (α : EisenInt) : List EisenInt :=
+  eisenFactorListFuel (eisenNormSq α).toNat α
+private lemma eisenFactorListExec_spec {α : EisenInt} (hα : α ≠ 0) : IsEisenPrimeList α (eisenFactorListExec α) :=
+  eisenFactorListFuel_spec _ α ((eisenNormSq_pos_iff α).mpr hα) le_rfl
+def eisenBigOmega (α : EisenInt) : ℕ := if α = 0 then 0 else (eisenFactorListExec α).length
+def eisenSixthTurnRotor (α : EisenInt) : EisenInt := eisenZeta6 ^ eisenBigOmega α
 theorem eisenBigOmega_eq_length {α : EisenInt} {ps : List EisenInt} (hα : α ≠ 0) (hps : IsEisenPrimeList α ps) : eisenBigOmega α = ps.length := by
-  unfold eisenBigOmega; rw [dite_eq_right hα]; obtain ⟨hs1, u₁, hu₁, h1⟩ := Classical.choose_spec (exists_isEisenPrimeList _ α rfl ((eisenNormSq_pos_iff α).mpr hα))
+  unfold eisenBigOmega; rw [ite_eq_right hα]
+  obtain ⟨hs1, u₁, hu₁, h1⟩ := eisenFactorListExec_spec hα
+  obtain ⟨u₂, hu₂, h2⟩ := hps.2
   exact ring_primeList_length_unique eisenNormSq eisenNormSq_mul (by simp [eisenNormSq]) (by simp [eisenNormSq]) eisenNormSq_pos_iff isEisenPrimaryPrime (fun _ h => h.2.1)
-    (fun _ _ _ h => isEisenPrimaryPrime_dvd_mul h) (fun _ _ hp hq hd => hq.2.2 _ hp.1 hp.2.1 hd) eisenConj (fun u hu => by rw [eisen_mul_conj_eq', hu]; rfl) _ ps u₁ hps.2.choose hu₁ hps.2.choose_spec.1 hs1 hps.1 (h1.symm.trans hps.2.choose_spec.2)
+    (fun _ _ _ h => isEisenPrimaryPrime_dvd_mul h) (fun _ _ hp hq hd => hq.2.2 _ hp.1 hp.2.1 hd) eisenConj (fun u hu => by rw [eisen_mul_conj_eq', hu]; rfl) _ ps u₁ u₂ hu₁ hu₂ hs1 hps.1 (h1.symm.trans h2)
 theorem eisenBigOmega_prime {π : EisenInt} (hπ : isEisenPrimaryPrime π) : eisenBigOmega π = 1 :=
   eisenBigOmega_eq_length (ps := [π]) ((eisenNormSq_pos_iff π).mp (by linarith [hπ.2.1])) ⟨fun q h => by rw [List.mem_singleton.mp h]; exact hπ, 1, by simp [eisenNormSq], by simp⟩
 theorem eisenBigOmega_unit_mul {u α : EisenInt} (hu : eisenNormSq u = 1) (hα : α ≠ 0) : eisenBigOmega (u * α) = eisenBigOmega α := by
-  have hc := Classical.choose_spec (exists_isEisenPrimeList _ α rfl ((eisenNormSq_pos_iff α).mpr hα))
-  have hce : α = hc.2.choose * _ := hc.2.choose_spec.2
-  exact (eisenBigOmega_eq_length (mul_ne_zero ((eisenNormSq_pos_iff u).mp (by linarith)) hα) ⟨hc.1, u * hc.2.choose, by rw [eisenNormSq_mul, hu, hc.2.choose_spec.1, mul_one], by (conv_lhs => rw [hce]); ring⟩).trans (eisenBigOmega_eq_length hα hc).symm
+  have hc := eisenFactorListExec_spec hα
+  obtain ⟨u₀, hu₀, hce⟩ := hc.2
+  exact (eisenBigOmega_eq_length (mul_ne_zero ((eisenNormSq_pos_iff u).mp (by linarith)) hα) ⟨hc.1, u * u₀, by rw [eisenNormSq_mul, hu, hu₀, mul_one], by (conv_lhs => rw [hce]); ring⟩).trans (eisenBigOmega_eq_length hα hc).symm
 theorem eisenBigOmega_mul {α β : EisenInt} (hα : α ≠ 0) (hβ : β ≠ 0) : eisenBigOmega (α * β) = eisenBigOmega α + eisenBigOmega β := by
-  have h1 := Classical.choose_spec (exists_isEisenPrimeList _ α rfl ((eisenNormSq_pos_iff α).mpr hα)); have h2 := Classical.choose_spec (exists_isEisenPrimeList _ β rfl ((eisenNormSq_pos_iff β).mpr hβ))
-  have h1e : α = h1.2.choose * _ := h1.2.choose_spec.2; have h2e : β = h2.2.choose * _ := h2.2.choose_spec.2
-  refine (eisenBigOmega_eq_length (mul_ne_zero hα hβ) ⟨fun q hq => (List.mem_append.mp hq).elim (h1.1 q) (h2.1 q), h1.2.choose * h2.2.choose,
-    by rw [eisenNormSq_mul, h1.2.choose_spec.1, h2.2.choose_spec.1, mul_one], by (conv_lhs => rw [h1e, h2e]); rw [List.prod_append]; ring⟩).trans ?_
+  have h1 := eisenFactorListExec_spec hα; have h2 := eisenFactorListExec_spec hβ
+  obtain ⟨u₁, hu₁, h1e⟩ := h1.2; obtain ⟨u₂, hu₂, h2e⟩ := h2.2
+  refine (eisenBigOmega_eq_length (mul_ne_zero hα hβ) ⟨fun q hq => (List.mem_append.mp hq).elim (h1.1 q) (h2.1 q), u₁ * u₂,
+    by rw [eisenNormSq_mul, hu₁, hu₂, mul_one], by (conv_lhs => rw [h1e, h2e]); rw [List.prod_append]; ring⟩).trans ?_
   rw [List.length_append, ← eisenBigOmega_eq_length hα h1, ← eisenBigOmega_eq_length hβ h2]
 theorem eisenBigOmega_S6_mul_additive {α β : EisenInt} (hα : eisenInPrimaryS6 α) (hβ : eisenInPrimaryS6 β) :
     eisenBigOmega (eisenPrimaryPart (α * β)) = eisenBigOmega α + eisenBigOmega β ∧ eisenSixthTurnRotor (eisenPrimaryPart (α * β)) = eisenSixthTurnRotor α * eisenSixthTurnRotor β := by
@@ -373,7 +620,11 @@ private lemma eisen_prime_splitting_mod3 {p : ℕ} (hp : Nat.Prime p) (hp3 : p %
     have hm_eq : p - 1 = 3 * m := by have hdiv := Nat.div_add_mod p 3; rw [hp1] at hdiv; have hp1eq : p - 1 = 3 * (p / 3) := Nat.sub_eq_of_eq_add (by linarith); dsimp only [m]; rw [hp1eq, Nat.mul_div_right _ (by norm_num)]
     have hm1 : 1 ≤ m := Nat.div_pos (Nat.le_sub_of_add_le (by linarith : 1 + 3 ≤ p)) (by norm_num)
     have hnot_all : ¬ ∀ x : (ZMod p)ˣ, x ^ m = 1 := mt (FiniteField.forall_pow_eq_one_iff (ZMod p) m).mp (by rw [ZMod.card p, hm_eq]; intro hd; linarith [Nat.le_of_dvd hm1 hd])
-    push Not at hnot_all; obtain ⟨y, hy⟩ := hnot_all; set u : ZMod p := (y : ZMod p) ^ m
+    have hne : (Finset.univ.filter (fun x : (ZMod p)ˣ => x ^ m ≠ 1)).Nonempty := by
+      rw [Finset.nonempty_iff_ne_empty]; intro hemp; apply hnot_all; intro x
+      by_contra hne1; have hm : x ∈ Finset.univ.filter (fun x : (ZMod p)ˣ => x ^ m ≠ 1) := Finset.mem_filter.mpr ⟨Finset.mem_univ x, hne1⟩
+      rw [hemp] at hm; simp at hm
+    obtain ⟨y, hy⟩ := hne; rw [Finset.mem_filter] at hy; replace hy := hy.2; set u : ZMod p := (y : ZMod p) ^ m
     have hu3 : u ^ 3 = 1 := by dsimp only [u]; rw [← pow_mul, mul_comm m 3, ← hm_eq]; exact congrArg Units.val (ZMod.units_pow_card_sub_one_eq_one p y)
     have hmin : u ^ 2 + u + 1 = 0 := (mul_eq_zero.mp (by rw [show (u - 1) * (u ^ 2 + u + 1) = u ^ 3 - 1 by ring, hu3, sub_self])).resolve_left (sub_ne_zero.mpr (fun h => hy (Units.ext (by push_cast; exact h))))
     set x : ℤ := (u.val : ℤ); have hx_dvd : (p : ℤ) ∣ x * x + x + 1 := by rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; push_cast [x]; rw [ZMod.natCast_zmod_val]; simpa [pow_two] using hmin
@@ -383,8 +634,8 @@ private lemma eisen_prime_splitting_mod3 {p : ℕ} (hp : Nat.Prime p) (hp3 : p %
       rcases isEisenPrimaryPrime_dvd_mul hpr hd with ⟨q, hq⟩ | ⟨q, hq⟩
       · have ho := congrArg EisenInt.om hq; simp at ho; have hle1 : (p : ℤ) ≤ 1 := Int.le_of_dvd one_pos ⟨-q.om, by linarith⟩; linarith
       · have ho := congrArg EisenInt.om hq; simp [eisenConj] at ho; have hle1 : (p : ℤ) ≤ 1 := Int.le_of_dvd one_pos ⟨q.om, ho⟩; linarith
-    have hnot : ¬ ∀ δ, eisenInPrimaryS6 δ → 2 ≤ eisenNormSq δ → eisenNormSq δ * eisenNormSq δ ≤ eisenNormSq ⟨(p : ℤ), 0⟩ → ¬ (δ ∣ ⟨(p : ℤ), 0⟩) := fun hall => hnot_pr ((eisenPrime_iff_squareCutoff (α := ⟨(p : ℤ), 0⟩) ⟨Int.natCast_pos.mpr hp.pos, le_rfl⟩ (by unfold eisenNormSq; nlinarith [hp.two_le])).mpr hall)
-    push Not at hnot; obtain ⟨π, hπS, hπ2, hπsq, hdvd⟩ := hnot; have hp0 : eisenNormSq ⟨(p : ℤ), 0⟩ = (p : ℤ) * (p : ℤ) := by unfold eisenNormSq; ring
+    obtain ⟨π, hπS, hπ2, hπsq, hdvd⟩ := exists_eisen_squareCutoff_divisor_of_not_prime ⟨Int.natCast_pos.mpr hp.pos, le_rfl⟩ (by unfold eisenNormSq; nlinarith [hp.two_le]) hnot_pr
+    have hp0 : eisenNormSq ⟨(p : ℤ), 0⟩ = (p : ℤ) * (p : ℤ) := by unfold eisenNormSq; ring
     have hns := ring_dvd_prime_sq_eq_prime eisenNormSq eisenNormSq_mul eisenNormSq_nonneg hp hp0 hπ2 (by rwa [hp0] at hπsq) hdvd
     have hπ := ringPrime_of_normSq_prime eisenNormSq eisenInPrimaryS6 isEisenPrimaryPrime eisenNormSq_mul eisenNormSq_nonneg eisenPrime_iff_squareCutoff hπS hp hns
     have hπc_ne : eisenConj π ≠ 0 := fun h0 => by have h := congrArg eisenNormSq h0; rw [show eisenNormSq (eisenConj π) = eisenNormSq π by unfold eisenNormSq eisenConj; ring, hns] at h; simp [eisenNormSq] at h; linarith [hp.pos]
@@ -429,7 +680,7 @@ theorem eisenRotor_realAxis_chi3_lock : ∀ (n : ℕ), 1 ≤ n → ¬ (3 ∣ n) 
     · set p := n.minFac; set m := n / p; have hp := Nat.minFac_prime (by linarith); have hpm : p * m = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
       have hm1 : 1 ≤ m := Nat.div_pos (Nat.minFac_le (by linarith)) hp.pos
       have hp_nd3 : ¬ (3 ∣ m) := fun hd => hnd3 (dvd_trans hd ⟨p, by dsimp only [p, m] at *; rw [mul_comm, hpm]⟩)
-      have hp3 : p % 3 = 1 ∨ p % 3 = 2 := (eq_or_lt_of_le (Nat.zero_le (p % 3))).elim (fun h0 => absurd (Nat.dvd_of_mod_eq_zero h0.symm) fun hd => hnd3 (dvd_trans hd (Nat.minFac_dvd n))) fun hlt0 => (Classical.em (p % 3 = 1)).elim Or.inl fun h1 => Or.inr (le_antisymm (Nat.le_of_lt_succ (Nat.mod_lt p (by norm_num))) (Nat.succ_le_of_lt (lt_of_le_of_ne (Nat.succ_le_of_lt hlt0) (Ne.symm h1))))
+      have hp3 : p % 3 = 1 ∨ p % 3 = 2 := (eq_or_lt_of_le (Nat.zero_le (p % 3))).elim (fun h0 => absurd (Nat.dvd_of_mod_eq_zero h0.symm) fun hd => hnd3 (dvd_trans hd (Nat.minFac_dvd n))) fun hlt0 => if h1 : p % 3 = 1 then Or.inl h1 else Or.inr (le_antisymm (Nat.le_of_lt_succ (Nat.mod_lt p (by norm_num))) (Nat.succ_le_of_lt (lt_of_le_of_ne (Nat.succ_le_of_lt hlt0) (Ne.symm h1))))
       have hm_c3 : (-1 : ℤ) ^ eisenBigOmega ⟨(m : ℤ), 0⟩ = chi3Int (m : ℤ) := by have h := ih m (Nat.div_lt_self (by linarith) hp.two_le) hm1 hp_nd3; exact congrArg EisenInt.re (h.1.symm.trans h.2)
       have hne : ∀ k : ℕ, 1 ≤ k → (⟨(k : ℤ), 0⟩ : EisenInt) ≠ 0 := fun k hk h0 => by have := congrArg EisenInt.re h0; change (k : ℤ) = 0 at this; linarith
       have hn_eq : (⟨(n : ℤ), 0⟩ : EisenInt) = ⟨(p : ℤ), 0⟩ * ⟨(m : ℤ), 0⟩ := by (conv_lhs => rw [← hpm]); ext <;> simp [Nat.cast_mul]
@@ -485,8 +736,8 @@ theorem gaussLPF_cofactor_inverse_turn {α π cof : GaussInt} (hαQ : gaussInPri
 -- SECTION 4: `PseudoSpecies9` ALIGNMENT & RING FLATTENING (`Ψ_G` & `Ψ_E`)
 theorem presenceCoarse9Of_pureCube_unified (I : IndexedRSC5Tuple) (hk : I.k = 0) (hj : I.j = 0) (hell : 1 ≤ I.ell) : presenceCoarse9Of I = .PS_C := by
   unfold presenceCoarse9Of; have hl0 : (I.ell == 0) = false := beq_eq_false_iff_ne.mpr (by linarith); simp [hk, hj, hl0]
-noncomputable def gaussFlatten (α : GaussInt) : GaussInt := gaussQuarterTurnRotor α * α
-noncomputable def eisenFlatten (α : EisenInt) : EisenInt := eisenSixthTurnRotor α * α
+def gaussFlatten (α : GaussInt) : GaussInt := gaussQuarterTurnRotor α * α
+def eisenFlatten (α : EisenInt) : EisenInt := eisenSixthTurnRotor α * α
 def gaussPrimeExR (fs : List (GaussInt × ℕ)) : GaussInt := (fs.map (fun pe => pe.1 ^ linExp pe.2)).prod
 def gaussPrimeExS (fs : List (GaussInt × ℕ)) : GaussInt := (fs.map (fun pe => pe.1 ^ sqExp pe.2)).prod
 def gaussPrimeExC (fs : List (GaussInt × ℕ)) : GaussInt := (fs.map (fun pe => pe.1 ^ cbExp pe.2)).prod
@@ -572,7 +823,8 @@ theorem gaussFlatten_Q1_mul_and_voronoi_transport {A α β : GaussInt} (hA : A �
 -- SECTION 5: GENERATOR-NATIVE COUNTERCASES (`IO-GUARD-1`..`IO-GUARD-5`)
 private lemma gaussPrime3_helper : isGaussPrimaryPrime ⟨3, 0⟩ := by
   rw [gaussPrime_iff_squareCutoff ⟨by norm_num, by norm_num⟩ (by unfold gaussNormSq; norm_num)]; intro δ _ hδ2 hsq hdvd
-  have hmul := congrArg gaussNormSq hdvd.choose_spec; rw [gaussNormSq_mul] at hmul; have h9 : gaussNormSq δ ∣ 9 := ⟨gaussNormSq hdvd.choose, by simpa [gaussNormSq] using hmul⟩
+  obtain ⟨k, hk⟩ := hdvd
+  have hmul := congrArg gaussNormSq hk; rw [gaussNormSq_mul] at hmul; have h9 : gaussNormSq δ ∣ 9 := ⟨gaussNormSq k, by simpa [gaussNormSq] using hmul⟩
   have hδ_eq : gaussNormSq δ = 3 := by
     have hle : gaussNormSq δ ≤ 3 := by unfold gaussNormSq at hsq ⊢; nlinarith
     rcases eq_or_lt_of_le hδ2 with h2 | _; · exfalso; rw [← h2] at h9; rcases h9 with ⟨k, hk⟩; rcases le_or_gt k 4 with _ | _ <;> linarith
@@ -615,22 +867,20 @@ theorem io_guard_2_co_occupancy_and_omega5_witness :
 theorem io_guard_3_unit_order_locks :
     (¬ ∃ z : EisenInt, z * z = -1) ∧ (¬ ∃ z : GaussInt, z * z = z - 1) ∧ (∀ a b : ℤ, a * a + a * b + 6 * (b * b) = 1 → b = 0 ∧ (a = 1 ∨ a = -1)) ∧
     idealMul (idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 0, 1⟩) ⟨2, 0, 1⟩ = ⟨8, 6, 1⟩ := by
+  have hsq_nn : ∀ x : ℤ, 0 ≤ x * x := fun x => (Int.le_total x 0).elim (fun hx => Int.neg_mul_neg x x ▸ Int.mul_nonneg (Int.neg_nonneg_of_nonpos hx) (Int.neg_nonneg_of_nonpos hx)) (fun hx => Int.mul_nonneg hx hx); have hz2 : (0 : ℤ) ≤ 2 := Int.natCast_nonneg 2; have hz1 : (0 : ℤ) ≤ 1 := Int.natCast_nonneg 1; have hsq4 : ∀ x : ℤ, 2 ≤ x → 4 ≤ x * x := fun x hx => Int.mul_le_mul hx hx hz2 (Int.le_trans hz2 hx)
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rintro ⟨z, hz⟩; have hz1 : eisenNormSq z = 1 := by nlinarith [show eisenNormSq z * eisenNormSq z = 1 by rw [← eisenNormSq_mul, hz]; simp [eisenNormSq], eisenNormSq_nonneg z]
-    rcases (eisenNormSq_eq_one_iff z).mp hz1 with rfl | rfl | rfl | rfl | rfl | rfl <;> (have hr := congrArg EisenInt.re hz; have ho := congrArg EisenInt.om hz; simp [eisenZeta6] at hr ho)
+  · rintro ⟨z, hz⟩; have hmul : eisenNormSq z * eisenNormSq z = 1 := by rw [← eisenNormSq_mul, hz]; rfl
+    have hz1_eq : eisenNormSq z = 1 := (Int.lt_or_eq_of_le (eisenNormSq_nonneg z)).elim (fun hzpos => (Int.lt_or_eq_of_le (show (1 : ℤ) ≤ eisenNormSq z from by have h := Int.add_one_le_of_lt hzpos; rwa [show (0 : ℤ) + 1 = 1 by rfl] at h)).elim (fun hzgt => False.elim (by have hc := hsq4 (eisenNormSq z) (by have h := Int.add_one_le_of_lt hzgt; rwa [show (1 : ℤ) + 1 = 2 by rfl] at h); rw [hmul] at hc; cases hc)) fun hz1e => hz1e.symm) fun hz0 => False.elim (by rw [← hz0] at hmul; cases hmul)
+    have hr := congrArg EisenInt.re hz; have ho := congrArg EisenInt.om hz; rcases (eisenNormSq_eq_one_iff z).mp hz1_eq with rfl | rfl | rfl | rfl | rfl | rfl <;> [cases hr; cases hr; cases ho; cases hr; cases ho; cases ho]
   · rintro ⟨z, hz⟩; have hre := congrArg GaussInt.re hz; have him := congrArg GaussInt.im hz; simp only [gauss_mul_re, gauss_mul_im, gauss_sub_re, gauss_sub_im, gauss_one_re, gauss_one_im] at hre him
-    by_cases hi0 : z.im = 0; · rw [hi0, mul_zero, sub_zero] at hre; nlinarith [sq_nonneg (2 * z.re - 1)]
-    · have h2r : 2 * z.re = 1 := sub_eq_zero.mp ((mul_eq_zero.mp (by linarith : (2 * z.re - 1) * z.im = 0)).resolve_right hi0); rcases le_or_gt z.re 0 with h | h; linarith; linarith [Int.add_one_le_of_lt h]
-  · intro a b h; have h4 : (2 * a + b) ^ 2 + 23 * (b * b) = 4 := (by linarith)
-    have hb0 : b = 0 := by by_contra hb; have hb1 : 1 ≤ b * b := (le_or_gt b 0).elim (fun hle => by have : b ≤ -1 := (by linarith [Int.add_one_le_of_lt (lt_of_le_of_ne hle hb)]); nlinarith) fun hgt => (by have := Int.add_one_le_of_lt hgt; nlinarith); nlinarith [sq_nonneg (2 * a + b), hb1]
-    rw [hb0] at h; exact ⟨hb0, (le_or_gt a 0).elim (fun hle => Or.inr (by by_contra hne; exact (eq_or_lt_of_le hle).elim (fun r0 => by rw [r0] at h; norm_num at h) fun hlt => by have h1 : a ≤ -1 := (by linarith [Int.add_one_le_of_lt hlt]); have h2 : a ≤ -2 := (by linarith [Int.add_one_le_of_lt (lt_of_le_of_ne h1 hne)]); nlinarith)) fun hgt => Or.inl (by by_contra hne; have : 2 ≤ a := Int.add_one_le_of_lt (lt_of_le_of_ne (Int.add_one_le_of_lt hgt) (Ne.symm hne)); nlinarith)⟩
-  · have h21 : Nat.xgcd 2 1 = (0, 1) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (by norm_num)]; norm_num; rw [Nat.xgcdAux_rec (by norm_num)]; norm_num)
-    have h42 : Nat.xgcd 4 2 = (0, 1) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (by norm_num)]; norm_num; rw [Nat.xgcdAux_rec (by norm_num)]; norm_num)
-    have h23 : Nat.xgcd 2 3 = (-1, 1) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (by norm_num)]; norm_num; rw [Nat.xgcdAux_rec (by norm_num)]; norm_num)
-    have hxB21 : Int.gcdB (2 : ℤ) 1 = 1 := (by change Nat.gcdB 2 1 = 1; simp [Nat.gcdB, h21]); have hxB42 : Int.gcdB (4 : ℤ) 2 = 1 := (by change Nat.gcdB 4 2 = 1; simp [Nat.gcdB, h42])
-    have hxA23 : Int.gcdA (2 : ℤ) 3 = -1 := (by change Nat.gcdA 2 3 = -1; simp [Nat.gcdA, h23]); have hxB23 : Int.gcdB (2 : ℤ) 3 = 1 := (by change Nat.gcdB 2 3 = 1; simp [Nat.gcdB, h23])
-    rw [show idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 0, 1⟩ = ⟨4, 2, 1⟩ by unfold idealMul bezoutCombinePair; dsimp only; norm_num; simp only [hxB21]; norm_num]
-    unfold idealMul bezoutCombinePair; dsimp only; norm_num; simp only [hxB42, hxA23, hxB23]; norm_num
+    exact match decEq z.im 0 with | isTrue hi0 => (by rw [hi0, Int.mul_zero, Int.sub_zero] at hre; have hsq := hsq_nn (2 * z.re - 1); rw [show (2 * z.re - 1) * (2 * z.re - 1) = 4 * (z.re * z.re - (z.re - 1)) - 3 by ring, hre, show 4 * (z.re - 1 - (z.re - 1)) - 3 = -3 by ring] at hsq; cases hsq) | isFalse hi0 => (by have h2r : 2 * z.re - 1 = 0 := (Int.mul_eq_zero.mp (by rw [show (2 * z.re - 1) * z.im = (z.re * z.im + z.im * z.re) - z.im by ring, him, show z.im - 0 - z.im = 0 by ring])).resolve_right hi0; exact (Int.le_total z.re 0).elim (fun h => by have hle := Int.add_le_add_right (Int.mul_le_mul_of_nonneg_left h hz2) (-1); rw [show 2 * z.re + -1 = 2 * z.re - 1 by ring, h2r, Int.mul_zero] at hle; cases hle) fun h => (Int.lt_or_eq_of_le h).elim (fun hgt => by have hle := Int.add_le_add_right (Int.mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ z.re from by have ha := Int.add_one_le_of_lt hgt; rwa [show (0 : ℤ) + 1 = 1 by rfl] at ha) hz2) (-1); rw [show 2 * z.re + -1 = 2 * z.re - 1 by ring, h2r] at hle; cases hle) fun heq => by rw [← heq] at h2r; cases h2r)
+  · intro a b h; have h4 : (2 * a + b) * (2 * a + b) + 23 * (b * b) = 4 := by rw [show (2 * a + b) * (2 * a + b) + 23 * (b * b) = 4 * (a * a + a * b + 6 * (b * b)) by ring, h]; rfl
+    have hb0 : b = 0 := match decEq b 0 with | isTrue hb => hb | isFalse hb => False.elim (by have hbb : 1 ≤ b * b := (Int.le_total b 0).elim (fun hbl => (Int.lt_or_eq_of_le hbl).elim (fun hblt => (by have hb1 : 1 ≤ -b := (by have ha := Int.add_le_add_right (Int.neg_le_neg (Int.add_one_le_of_lt hblt)) 1; rwa [show -(0 : ℤ) + 1 = 1 by rfl, show -(b + 1) + 1 = -b by ring] at ha); exact Int.neg_mul_neg b b ▸ Int.mul_le_mul hb1 hb1 hz1 (Int.le_trans hz1 hb1))) fun hbeq => False.elim (hb hbeq)) fun hbg => (Int.lt_or_eq_of_le hbg).elim (fun hbgt => (by have hb1 : 1 ≤ b := (by have ha := Int.add_one_le_of_lt hbgt; rwa [show (0 : ℤ) + 1 = 1 by rfl] at ha); exact Int.mul_le_mul hb1 hb1 hz1 (Int.le_trans hz1 hb1))) fun hbeq => False.elim (hb hbeq.symm); have h23 : 23 ≤ (2 * a + b) * (2 * a + b) + 23 * (b * b) := (by have ha := Int.add_le_add (hsq_nn (2 * a + b)) (Int.mul_le_mul_of_nonneg_left hbb (Int.natCast_nonneg 23)); rwa [Int.zero_add, Int.mul_one] at ha); rw [h4] at h23; cases h23)
+    rw [hb0, show a * a + a * 0 + 6 * (0 * 0) = a * a by ring] at h; refine ⟨hb0, (Int.le_total a (-2)).elim (fun ha2 => False.elim (by have hc := Int.neg_mul_neg a a ▸ hsq4 (-a) (by have hn := Int.neg_le_neg ha2; rwa [show -(-2 : ℤ) = 2 by rfl] at hn); rw [h] at hc; cases hc)) fun hna2 => (Int.lt_or_eq_of_le hna2).elim (fun hgt2 => (Int.lt_or_eq_of_le (show (-1 : ℤ) ≤ a from by have ha := Int.add_one_le_of_lt hgt2; rwa [show (-2 : ℤ) + 1 = -1 by rfl] at ha)).elim (fun hgt1 => (Int.lt_or_eq_of_le (show (0 : ℤ) ≤ a from by have ha := Int.add_one_le_of_lt hgt1; rwa [show (-1 : ℤ) + 1 = 0 by rfl] at ha)).elim (fun hgt0 => (Int.lt_or_eq_of_le (show (1 : ℤ) ≤ a from by have ha := Int.add_one_le_of_lt hgt0; rwa [show (0 : ℤ) + 1 = 1 by rfl] at ha)).elim (fun hgt1p => False.elim (by have hc := hsq4 a (by have ha := Int.add_one_le_of_lt hgt1p; rwa [show (1 : ℤ) + 1 = 2 by rfl] at ha); rw [h] at hc; cases hc)) fun heq1p => Or.inl heq1p.symm) fun heq0 => False.elim (by rw [← heq0] at h; cases h)) fun heq1 => Or.inr heq1.symm) fun heq2 => False.elim (by rw [← heq2] at h; cases h)⟩
+  · have h22 : Nat.xgcd 2 2 = (1, 0) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (Nat.succ_pos 1), show (2 % Nat.succ 1 : ℕ) = 0 from rfl, Nat.xgcd_zero_left]); have h21 : Nat.xgcd 2 1 = (0, 1) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (Nat.succ_pos 1), show (1 % Nat.succ 1 : ℕ) = 1 from rfl, Nat.xgcdAux_rec (Nat.succ_pos 0), show (Nat.succ 1 % Nat.succ 0 : ℕ) = 0 from rfl, Nat.xgcd_zero_left]; rfl); have h42 : Nat.xgcd 4 2 = (0, 1) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (Nat.succ_pos 3), show (2 % Nat.succ 3 : ℕ) = 2 from rfl, Nat.xgcdAux_rec (Nat.succ_pos 1), show (Nat.succ 3 % Nat.succ 1 : ℕ) = 0 from rfl, Nat.xgcd_zero_left]; rfl); have h23 : Nat.xgcd 2 3 = (-1, 1) := (by unfold Nat.xgcd; rw [Nat.xgcdAux_rec (Nat.succ_pos 1), show (3 % Nat.succ 1 : ℕ) = 1 from rfl, Nat.xgcdAux_rec (Nat.succ_pos 0), show (Nat.succ 1 % Nat.succ 0 : ℕ) = 0 from rfl, Nat.xgcd_zero_left]; rfl)
+    have hg22 : Int.gcd ((2 : ℕ) : ℤ) ((2 : ℕ) : ℤ) = 2 := (by rw [Int.gcd_def, Int.natAbs_natCast]; rfl); have hg42 : Int.gcd ((4 : ℕ) : ℤ) ((2 : ℕ) : ℤ) = 2 := (by rw [Int.gcd_def, Int.natAbs_natCast]; rfl); have hxA22 : Int.gcdA ((2 : ℕ) : ℤ) ((2 : ℕ) : ℤ) = 1 := (by change Nat.gcdA 2 2 = 1; unfold Nat.gcdA; rw [h22]); have hxB22 : Int.gcdB ((2 : ℕ) : ℤ) ((2 : ℕ) : ℤ) = 0 := (by change Nat.gcdB 2 2 = 0; unfold Nat.gcdB; rw [h22]); have hxA21 : Int.gcdA ((2 : ℕ) : ℤ) ((1 : ℕ) : ℤ) = 0 := (by change Nat.gcdA 2 1 = 0; unfold Nat.gcdA; rw [h21]); have hxB21 : Int.gcdB ((2 : ℕ) : ℤ) ((1 : ℕ) : ℤ) = 1 := (by change Nat.gcdB 2 1 = 1; unfold Nat.gcdB; rw [h21])
+    have hxA42 : Int.gcdA ((4 : ℕ) : ℤ) ((2 : ℕ) : ℤ) = 0 := (by change Nat.gcdA 4 2 = 0; unfold Nat.gcdA; rw [h42]); have hxB42 : Int.gcdB ((4 : ℕ) : ℤ) ((2 : ℕ) : ℤ) = 1 := (by change Nat.gcdB 4 2 = 1; unfold Nat.gcdB; rw [h42]); have hxA23 : Int.gcdA ((2 : ℕ) : ℤ) ((3 : ℕ) : ℤ) = -1 := (by change Nat.gcdA 2 3 = -1; unfold Nat.gcdA; rw [h23]); have hxB23 : Int.gcdB ((2 : ℕ) : ℤ) ((3 : ℕ) : ℤ) = 1 := (by change Nat.gcdB 2 3 = 1; unfold Nat.gcdB; rw [h23])
+    rw [show idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 0, 1⟩ = ⟨4, 2, 1⟩ by unfold idealMul bezoutCombinePair; dsimp only; rw [show (2 * 1 : ℕ) = 2 from rfl, hg22, hxA22, hxB22, show ((0 * 1 + 0 * 1 : ℕ) : ℤ) + (if 23 % 4 = 3 then 1 else 0) * ((1 * 1 : ℕ) : ℤ) = ((1 : ℕ) : ℤ) from rfl, hxA21, hxB21]; rfl]; unfold idealMul bezoutCombinePair; dsimp only; rw [show (4 * 1 : ℕ) = 4 from rfl, show (2 * 1 : ℕ) = 2 from rfl, hg42, hxA42, hxB42, show ((2 * 1 + 0 * 1 : ℕ) : ℤ) + (if 23 % 4 = 3 then 1 else 0) * ((1 * 1 : ℕ) : ℤ) = ((3 : ℕ) : ℤ) from rfl, hxA23, hxB23]; rfl
 theorem io_guard_4_and_5_discrete_pulse_mutation_and_inert_drop :
     (bPulseGauss ⟨2, 1⟩ ⟨3, 4⟩ = 1 ∧ bPulseGauss (⟨2, 1⟩ * ⟨2, 1⟩) ⟨3, 4⟩ = 1 ∧ bPulseGauss ⟨1, 2⟩ ⟨3, 4⟩ = 0 ∧ bPulseGauss (⟨1, 2⟩ * ⟨1, 2⟩) ⟨3, 4⟩ = 0 ∧ gaussFlatten ⟨3, 4⟩ = ⟨-3, -4⟩ ∧ gaussI * ⟨3, 4⟩ = ⟨-4, 3⟩) ∧
     (∀ π : GaussInt, isGaussPrimaryPrime π → ¬ (π.im = 0 ∧ π.re % 4 = 3) → bPulseGauss π ⟨9, 0⟩ = 0 ∧ bPulseGauss π ⟨3, 0⟩ = 0) ∧

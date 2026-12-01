@@ -13,7 +13,6 @@ namespace ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryCubePhaseFTDMA
 
 @[expose] public section
 
-open scoped Classical
 open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains
 open ExactFlickerTheorem.Topologies.CoordinateGridTopology
 open ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryModularSignatureAndSpeciesBridge
@@ -66,9 +65,18 @@ theorem cubePhaseUnit_inj {p q : Bool × Bool}
     (h : cubePhaseUnit p.1 p.2 = cubePhaseUnit q.1 q.2) : p = q := by
   rcases p with ⟨a₁, b₁⟩; rcases q with ⟨a₂, b₂⟩
   have hre := congrArg GaussInt.re h; have him := congrArg GaussInt.im h; dsimp only at hre him
+  have h10 : (1 : ℤ) ≠ 0 := fun h => by cases h
+  have h01 : (0 : ℤ) ≠ 1 := fun h => by cases h
+  have h1n : (1 : ℤ) ≠ -1 := fun h => by cases h
+  have hn1 : (-1 : ℤ) ≠ 1 := fun h => by cases h
+  have hn0 : (-1 : ℤ) ≠ 0 := fun h => by cases h
+  have h0n : (0 : ℤ) ≠ -1 := fun h => by cases h
   cases a₁ <;> cases b₁ <;> cases a₂ <;> cases b₂ <;>
-    first | exact Prod.ext rfl rfl |
-      (exfalso; simp only [cubePhaseUnit, gaussI, Bool.false_eq_true, ↓reduceIte, gauss_mul_re, gauss_mul_im, gauss_neg_re, gauss_neg_im, gauss_one_re, gauss_one_im, mul_zero, mul_one, sub_zero, add_zero, neg_zero] at hre him; linarith)
+    (dsimp only [cubePhaseUnit, gaussI] at hre him
+     first | exact Prod.ext rfl rfl |
+       exact False.elim (h10 hre) | exact False.elim (h01 hre) | exact False.elim (h1n hre) |
+       exact False.elim (hn1 hre) | exact False.elim (hn0 hre) | exact False.elim (h0n hre) |
+       exact False.elim (h1n him) | exact False.elim (hn1 him))
 
 theorem cubePhaseInv_bijective :
     Function.Bijective (fun p : Bool × Bool => cubePhaseInv p.1 p.2) := by
@@ -88,25 +96,40 @@ theorem cubePhaseUnit_cube_inj :
 theorem gaussUnit_eq_cubePhaseUnit {u : GaussInt} (hu : gaussNormSq u = 1) :
     ∃ p : Bool × Bool, cubePhaseUnit p.1 p.2 = u := by
   unfold gaussNormSq at hu
+  have hsq_nn : ∀ z : ℤ, 0 ≤ z * z := fun z => by
+    rcases Int.le_total z 0 with hz | hz
+    · exact Int.neg_mul_neg z z ▸ Int.mul_nonneg (Int.neg_nonneg_of_nonpos hz) (Int.neg_nonneg_of_nonpos hz)
+    · exact Int.mul_nonneg hz hz
+  have hz2 : (0 : ℤ) ≤ 2 := (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2)
+  have hsq4 : ∀ z : ℤ, 2 ≤ z → 4 ≤ z * z := fun z hz => Int.mul_le_mul hz hz hz2 (Int.le_trans hz2 hz)
+  have hbd : ∀ z w : ℤ, z * z + w * w = 1 → z = -1 ∨ z = 0 ∨ z = 1 := fun z w h => by
+    have hz_le1 : z * z ≤ 1 := by have ha := Int.add_le_add_left (hsq_nn w) (z * z); rwa [Int.add_zero, h] at ha
+    rcases Int.le_total z (-2) with hz2n | hzn2
+    · have hc := Int.le_trans (Int.neg_mul_neg z z ▸ hsq4 (-z) (by have hn := Int.neg_le_neg hz2n; rwa [show -(-2 : ℤ) = 2 by rfl] at hn)) hz_le1
+      cases hc
+    · rcases Int.lt_or_eq_of_le hzn2 with hgt2 | heq2
+      · have hge1 : -1 ≤ z := by have ha := Int.add_one_le_of_lt hgt2; rwa [show (-2 : ℤ) + 1 = -1 by rfl] at ha
+        rcases Int.lt_or_eq_of_le hge1 with hgt1 | heq1
+        · have hge0 : 0 ≤ z := by have ha := Int.add_one_le_of_lt hgt1; rwa [show (-1 : ℤ) + 1 = 0 by rfl] at ha
+          rcases Int.lt_or_eq_of_le hge0 with hgt0 | heq0
+          · have hge1p : 1 ≤ z := by have ha := Int.add_one_le_of_lt hgt0; rwa [show (0 : ℤ) + 1 = 1 by rfl] at ha
+            rcases Int.lt_or_eq_of_le hge1p with hgt1p | heq1p
+            · have hz2p : 2 ≤ z := by have ha := Int.add_one_le_of_lt hgt1p; rwa [show (1 : ℤ) + 1 = 2 by rfl] at ha
+              have hc := Int.le_trans (hsq4 z hz2p) hz_le1
+              cases hc
+            · exact Or.inr (Or.inr heq1p.symm)
+          · exact Or.inr (Or.inl heq0.symm)
+        · exact Or.inl heq1.symm
+      · rw [← heq2] at hz_le1; cases hz_le1
   have hsq1 : ∀ x y : ℤ, x * x + y * y = 1 → (x = 1 ∧ y = 0) ∨ (x = -1 ∧ y = 0) ∨
       (x = 0 ∧ y = 1) ∨ (x = 0 ∧ y = -1) := fun x y h => by
-    have hx_bd : -1 ≤ x ∧ x ≤ 1 := ⟨by nlinarith [mul_self_nonneg y], by nlinarith [mul_self_nonneg y]⟩
-    have hy_bd : -1 ≤ y ∧ y ≤ 1 := ⟨by nlinarith [mul_self_nonneg x], by nlinarith [mul_self_nonneg x]⟩
-    have htri : ∀ z : ℤ, -1 ≤ z → z ≤ 1 → z = -1 ∨ z = 0 ∨ z = 1 := fun z hlo hhi => by
-      by_cases hm : z = -1; · exact Or.inl hm
-      by_cases h0 : z = 0; · exact Or.inr (Or.inl h0)
-      have hz1 : 0 ≤ z := by
-        have := Int.add_one_le_of_lt (lt_of_le_of_ne hlo (Ne.symm hm))
-        linarith
-      have hz2 : 1 ≤ z := Int.add_one_le_of_lt (lt_of_le_of_ne hz1 (Ne.symm h0))
-      exact Or.inr (Or.inr (le_antisymm hhi hz2))
-    rcases htri x hx_bd.1 hx_bd.2 with hx | hx | hx <;> rcases htri y hy_bd.1 hy_bd.2 with hy | hy | hy <;>
+    rcases hbd x y h with hx | hx | hx <;> rcases hbd y x (by rw [Int.add_comm]; exact h) with hy | hy | hy <;>
       first
       | exact Or.inl ⟨hx, hy⟩
       | exact Or.inr (Or.inl ⟨hx, hy⟩)
       | exact Or.inr (Or.inr (Or.inl ⟨hx, hy⟩))
       | exact Or.inr (Or.inr (Or.inr ⟨hx, hy⟩))
-      | (exfalso; rw [hx, hy] at h; norm_num at h)
+      | (exfalso; rw [hx, hy] at h; first | cases (show (0 : ℤ) = 1 from h) | cases (show (2 : ℤ) = 1 from h))
   rcases hsq1 u.re u.im hu with ⟨hr, hi⟩ | ⟨hr, hi⟩ | ⟨hr, hi⟩ | ⟨hr, hi⟩
   · refine ⟨(false, false), ?_⟩; ext <;> simp [cubePhaseUnit, hr, hi]
   · refine ⟨(true, false), ?_⟩; ext <;> simp [cubePhaseUnit, hr, hi]
@@ -230,8 +253,38 @@ def decodeGaussRealAxisSample (A : ℕ) (hA : 1 ≤ A) (n : ℕ) :
              sShared := S.rsc5.s, B := S.rsc5.B }
     species := S.species, h_grid := fun hA0 => ofGaussGridCoord_toGaussGridCoord hA0 ⟨(n : ℤ), 0⟩, h_unit := rfl }
 
+private lemma gauss_mul_conj_local_c8 (π : GaussInt) : π * gaussConj π = ⟨gaussNormSq π, 0⟩ := by
+  ext <;> [ (simp [gaussConj, gaussNormSq]); (simp [gaussConj]; ring) ]
+
+theorem gauss_dvd_iff_conj_mod_c8 {π α : GaussInt} (hπ : π ≠ 0) :
+    ((α * gaussConj π).re % gaussNormSq π = 0 ∧ (α * gaussConj π).im % gaussNormSq π = 0) ↔ π ∣ α := by
+  constructor
+  · rintro ⟨hre, him⟩
+    obtain ⟨u, hu⟩ := Int.dvd_of_emod_eq_zero hre
+    obtain ⟨v, hv⟩ := Int.dvd_of_emod_eq_zero him
+    have hc_ne : gaussConj π ≠ 0 := fun hc => hπ (by
+      have := congrArg gaussConj hc; rw [gaussConj_involutive] at this
+      exact this.trans (by ext <;> simp [gaussConj]))
+    have hsub : α * gaussConj π = (π * ⟨u, v⟩) * gaussConj π := by
+      rw [mul_assoc, mul_comm ⟨u, v⟩ (gaussConj π), ← mul_assoc, gauss_mul_conj_local_c8]
+      ext <;> simp [hu, hv, mul_comm]
+    exact ⟨⟨u, v⟩, sub_eq_zero.mp ((eq_zero_or_eq_zero_of_mul_eq_zero (by rw [sub_mul, hsub, sub_self])).resolve_right hc_ne)⟩
+  · rintro ⟨q, rfl⟩
+    rw [show π * q * gaussConj π = q * ⟨gaussNormSq π, 0⟩ by rw [mul_comm π q, mul_assoc, gauss_mul_conj_local_c8]]
+    exact ⟨Int.emod_eq_zero_of_dvd ⟨q.re, by simp; ring⟩, Int.emod_eq_zero_of_dvd ⟨q.im, by simp; ring⟩⟩
+
+local instance : DecidableRel (· ∣ · : GaussInt → GaussInt → Prop) := fun π α =>
+  if hπ : π = 0 then
+    decidable_of_iff (α = 0) (by rw [hπ]; exact (zero_dvd_iff (a := α)).symm)
+  else
+    decidable_of_iff ((α * gaussConj π).re % gaussNormSq π = 0 ∧ (α * gaussConj π).im % gaussNormSq π = 0)
+      (gauss_dvd_iff_conj_mod_c8 hπ)
+
+local instance : DecidablePred gaussInPrimaryQ1 := fun z =>
+  decidable_of_iff (0 < z.re ∧ 0 ≤ z.im) Iff.rfl
+
 /-- Strict 2D Square-Cutoff primary divisor pulse (`N(π)² ≤ N(α)`, zero CubeShell). -/
-noncomputable def gaussSquareCutoffPrimaryPulse (π α : GaussInt) : ℕ :=
+def gaussSquareCutoffPrimaryPulse (π α : GaussInt) : ℕ :=
   if gaussInPrimaryQ1 π ∧ 2 ≤ gaussNormSq π ∧
      gaussNormSq π * gaussNormSq π ≤ gaussNormSq α ∧ π ∣ α then 1 else 0
 
@@ -297,32 +350,38 @@ def gaussLexLT (a b : GaussInt) : Prop :=
   gaussNormSq a < gaussNormSq b ∨
   (gaussNormSq a = gaussNormSq b ∧ (a.re < b.re ∨ (a.re = b.re ∧ a.im < b.im)))
 
+local instance : DecidableRel gaussLexLT := fun a b =>
+  decidable_of_iff
+    (gaussNormSq a < gaussNormSq b ∨
+      (gaussNormSq a = gaussNormSq b ∧ (a.re < b.re ∨ (a.re = b.re ∧ a.im < b.im))))
+    Iff.rfl
+
 def gaussLexLE (a b : GaussInt) : Prop := gaussLexLT a b ∨ a = b
 
 theorem gaussLexLT_irrefl (a : GaussInt) : ¬ gaussLexLT a a := by
-  rintro (h | ⟨_, h | ⟨_, h⟩⟩) <;> linarith
+  rintro (h | ⟨_, h | ⟨_, h⟩⟩) <;> exact Int.lt_irrefl _ h
 
 theorem gaussLexLT_trans {a b c : GaussInt}
     (hab : gaussLexLT a b) (hbc : gaussLexLT b c) : gaussLexLT a c := by
   rcases hab with hn1 | ⟨hn1, hr1 | ⟨hr1, hi1⟩⟩ <;>
     rcases hbc with hn2 | ⟨hn2, hr2 | ⟨hr2, hi2⟩⟩
-  · exact Or.inl (lt_trans hn1 hn2)
+  · exact Or.inl (Int.lt_trans hn1 hn2)
   · exact Or.inl (hn2 ▸ hn1)
   · exact Or.inl (hn2 ▸ hn1)
   · exact Or.inl (hn1 ▸ hn2)
-  · exact Or.inr ⟨hn1.trans hn2, Or.inl (lt_trans hr1 hr2)⟩
+  · exact Or.inr ⟨hn1.trans hn2, Or.inl (Int.lt_trans hr1 hr2)⟩
   · exact Or.inr ⟨hn1.trans hn2, Or.inl (hr2 ▸ hr1)⟩
   · exact Or.inl (hn1 ▸ hn2)
   · exact Or.inr ⟨hn1.trans hn2, Or.inl (hr1 ▸ hr2)⟩
-  · exact Or.inr ⟨hn1.trans hn2, Or.inr ⟨hr1.trans hr2, lt_trans hi1 hi2⟩⟩
+  · exact Or.inr ⟨hn1.trans hn2, Or.inr ⟨hr1.trans hr2, Int.lt_trans hi1 hi2⟩⟩
 
 theorem gaussLexLT_trichotomy (a b : GaussInt) :
     gaussLexLT a b ∨ a = b ∨ gaussLexLT b a := by
-  rcases lt_trichotomy (gaussNormSq a) (gaussNormSq b) with hn | hn | hn
+  rcases Int.lt_trichotomy (gaussNormSq a) (gaussNormSq b) with hn | hn | hn
   · exact Or.inl (Or.inl hn)
-  · rcases lt_trichotomy a.re b.re with hr | hr | hr
+  · rcases Int.lt_trichotomy a.re b.re with hr | hr | hr
     · exact Or.inl (Or.inr ⟨hn, Or.inl hr⟩)
-    · rcases lt_trichotomy a.im b.im with hi | hi | hi
+    · rcases Int.lt_trichotomy a.im b.im with hi | hi | hi
       · exact Or.inl (Or.inr ⟨hn, Or.inr ⟨hr, hi⟩⟩)
       · exact Or.inr (Or.inl (by ext <;> assumption))
       · exact Or.inr (Or.inr (Or.inr ⟨hn.symm, Or.inr ⟨hr.symm, hi⟩⟩))

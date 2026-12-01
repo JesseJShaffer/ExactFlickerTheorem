@@ -10,7 +10,6 @@ public import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 namespace ExactFlickerTheorem.RiemannHypothesis.Research.GaussianAnchorBisectionBridge
 @[expose] public section
-open scoped Classical
 open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryModularSignatureAndSpeciesBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.GaussianSpeciesRSCAndHNFBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryCoordinateGridAndWaveShearBridge
 open ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryPrimePulseGeneratorBridge
@@ -116,7 +115,7 @@ theorem gaussCharPhaseNum_halfStep {W : GaussInt} (hW : W ≠ 0) (k a : GaussInt
   simp only [gauss_add_re]; rw [h1, h2]
 noncomputable def gaussModeSpectrum (V : GaussInt) (f : GaussInt → ℤ) (k : GaussInt) : ZMod (gaussNormSq V).toNat →₀ ℤ :=
   ∑ z ∈ voronoiTileFinset V, Finsupp.single ((gaussCharPhaseNum V k z : ℤ) : ZMod (gaussNormSq V).toNat) (f z)
-private lemma finsupp_sum_apply {α ι : Type} (s : Finset ι) (f : ι → (α →₀ ℤ)) (m : α) : (∑ i ∈ s, f i) m = ∑ i ∈ s, f i m := by
+private lemma finsupp_sum_apply {α ι : Type} [DecidableEq ι] (s : Finset ι) (f : ι → (α →₀ ℤ)) (m : α) : (∑ i ∈ s, f i) m = ∑ i ∈ s, f i m := by
   induction s using Finset.induction_on with | empty => simp | @insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Finsupp.add_apply, ih]
 private lemma gaussModeSpectrum_cast_halfStep {W : GaussInt} (hW : W ≠ 0) (k a : GaussInt) :
     let V := gaussAnchorDouble W; let N := (gaussNormSq V).toNat; let M := (gaussNormSq W).toNat

@@ -1,11 +1,20 @@
 # Conversation Segments Index (`_a_NOTES/Conversations/`)
 
-**Generated:** `2026-11-23` · **Updated:** `2026-11-28` · **Total Files Indexed:** `102` (`~93 MB`)  
-**Purpose:** Single compact map of all conversation exports in `_a_NOTES/Conversations/` so agents never drop formulas or re-scan 93 MB of raw PDFs. All active Goldbach/FTDM formulas are distilled verbatim into [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) (`Appendix A.1–A.15`), enforced on every turn via [GEMINI.md](../../GEMINI.md), and reconciled against [RH_GRH_Countercase_Attack_Plan.md](RH_GRH_Countercase_Attack_Plan.md) & [Closures.MD](Closures.MD).
+**Generated:** `2026-11-23` · **Updated:** `2026-11-30` · **Total Files Indexed:** `104` (`102` PDFs + `2` MDs, `~93 MB`; `+2` PDFs added in Run 9 on top of the `100` Nov 28 PDFs / pre-Nov-28 `97 → 99` baseline)  
+**Purpose:** Single compact map of all conversation exports in `_a_NOTES/Conversations/` so agents never drop formulas or re-scan 93 MB of raw PDFs. All active Goldbach/FTDM formulas are distilled verbatim into [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) (`Appendix A.1–A.18`), enforced on every turn via [GEMINI.md](../../GEMINI.md), and reconciled against [RH_GRH_Countercase_Attack_Plan.md](RH_GRH_Countercase_Attack_Plan.md), [Closures.MD](Closures.MD), and [Master_Guardrail_Registry.md](Master_Guardrail_Registry.md).
 
 ---
 
-## 0. Active Nov 28 Hardening, Variance Stabilization, Euler-Tail & Casus Irreducibilis Segments (5 New Files — 100% Audited)
+## 0a. Active Nov 30 Run-8 Operational WaveSum & Dual RSC Space Segments (2 New PDFs — 100% Audited)
+
+| Timestamp | File | Pages | Size | Tracker / Kernel Sync & Audit Verdict |
+|---|---|---:|---:|---|
+| `2026-11-30 06:09` | [Chat-Excerpt.pdf](../_a_NOTES/Conversations/Chat-Excerpt.pdf) | 10 | 162K | **100% landed in Run 8 `M1`/`M2` (Verbatim 10-page excerpt of `MorningChat.pdf` pp. 18–27):** Universal channel operators (`R`, `S²`, `C³`, same-parity `U·V`), exact `S(a,b)/T(X)` table for all `13` Exact Species + Neutral Unit (`ExactSpecies14`), 3-channel RSC cross-species telescoping, extension to `ℂ` / `ℤ[i]` (`2 = -i(1+i)²`, Cornacchia `p ≡ 1 mod 4`), `01_precompute_dual_rsc_spaces.py`, denominator-free commutative ring laws (`tHat`, `sHat`: `4UV = Ŝ(V-U, V+U) - 2V`, `4X^k = Ŝ(X^{k-1}-X, X^{k-1}+X) - 2X^{k-1}`), odd-integer `ℤ → ℤ[i]` channel invariance, and Lean 4 gate — landed in [OperationalWaveSumCommRingAndWalkBridge.lean](../Goldbach/Research/PairedContinuation/OperationalWaveSumCommRingAndWalkBridge.lean) (`M1`) & [OddChannelInvarianceMod12AndSquierConeBridge.lean](../Goldbach/Research/PairedContinuation/OddChannelInvarianceMod12AndSquierConeBridge.lean) (`M2`). |
+| `2026-11-30 06:06` | [MorningChat.pdf](../_a_NOTES/Conversations/MorningChat.pdf) | 27 | 589K | **100% reconciled & landed in Run 8 `M1`/`M2`:** Full 27-page thread adding **pp. 1–17** — integer sums `b² - a² = 2 S(a,b) - (a+b)`, `X` vs `X²`, Newton Z-transform / Mod-4 (`4k+1` split vs `4k+3` inert) & Mod-12 `R1/R5/R7/R11` factorial alignment, oriented `S(a,b)` / `T(X)` vs `W(X)` / `I(a,b)` discrete calculus (`Method 1` vs `Method 2` piecewise polynomial resistance), semiprime gap identities `#1`–`#9`, and $k$-term $P_k$-product telescoping (`N_B - N_A = ∑(b_m - a_m) ∏_{j<m} b_j ∏_{j>m} a_j`) — plus **pp. 18–27** (identical to `Chat-Excerpt.pdf` pp. 1–10); landed in Run 8 `M1` & `M2`. |
+
+---
+
+## 0. Active Nov 28 Hardening, Variance Stabilization, Euler-Tail & Casus Irreducibilis Segments (5 Files — 100% Audited)
 
 | Timestamp | File | Pages | Size | Tracker / Kernel Sync & Audit Verdict |
 |---|---|---:|---:|---|

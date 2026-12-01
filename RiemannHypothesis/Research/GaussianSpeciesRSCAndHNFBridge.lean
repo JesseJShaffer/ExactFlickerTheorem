@@ -45,6 +45,25 @@ Pure-discrete algebraic bridge (`0` `ℝ`/`ℂ` imports) pairing with
 -- SECTION 1: `#012` `T6`–`T8` LIFT (`Ω = 2`), SQUARE CUTOFF & 2D 14 EXACT SPECIES
 -- ============================================================================
 
+private lemma gsc_int_mul_self_nonneg (a : ℤ) : 0 ≤ a * a :=
+  (Int.le_total 0 a).elim (fun h => Int.mul_nonneg h h)
+    (fun h => Int.neg_mul_neg a a ▸ Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h))
+
+private lemma gsc_int_le_of_not_lt {a b : ℤ} (h : ¬ (b < a)) : a ≤ b :=
+  if hle : a ≤ b then hle
+  else False.elim (h ((Int.lt_or_eq_of_le ((Int.le_total a b).resolve_left hle)).resolve_right
+    (fun heq => hle (heq ▸ Int.le_refl a))))
+
+private lemma gsc_int_lt_of_not_le {a b : ℤ} (h : ¬ (b ≤ a)) : a < b :=
+  (Int.lt_or_eq_of_le (gsc_int_le_of_not_lt (fun hlt => h (Int.le_of_lt hlt)))).resolve_right
+    (fun heq => h (heq ▸ Int.le_refl a))
+
+private lemma gsc_int_sub_nonneg_of_le {a b : ℤ} (h : a ≤ b) : 0 ≤ b - a :=
+  Int.sub_nonneg.mpr h
+
+private lemma gsc_int_le_of_sub_nonneg {a b : ℤ} (h : 0 ≤ b - a) : a ≤ b :=
+  Int.sub_nonneg.mp h
+
 /-- Primary Gaussian prime predicate enforcing `CGA-GUARD-A4` (`2 ≤ gaussNormSq π`). -/
 def isGaussPrimaryPrime (π : GaussInt) : Prop :=
   gaussInPrimaryQ1 π ∧ 2 ≤ gaussNormSq π ∧
@@ -56,26 +75,36 @@ theorem gaussPrime_iff_squareCutoff {α : GaussInt} (hQ : gaussInPrimaryQ1 α) (
     isGaussPrimaryPrime α ↔
     ∀ δ : GaussInt, gaussInPrimaryQ1 δ → 2 ≤ gaussNormSq δ →
       gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq α → ¬ (δ ∣ α) := by
+  have h2pos : (0 : ℤ) < 2 := Int.ofNat_lt.mpr (Nat.succ_pos 1)
   constructor
   · intro hpr δ hδQ hδ2 hsq hdvd
     have heq := hpr.2.2 δ hδQ hδ2 hdvd
     subst heq
-    nlinarith
+    have hδpos : 0 < gaussNormSq δ := Int.lt_of_lt_of_le h2pos hδ2
+    have h2mul : 2 * gaussNormSq δ ≤ gaussNormSq δ * gaussNormSq δ :=
+      Int.mul_le_mul_of_nonneg_right hδ2 (Int.le_of_lt hδpos)
+    have hlt2 : gaussNormSq δ < 2 * gaussNormSq δ := by
+      calc gaussNormSq δ = 0 + gaussNormSq δ := (Int.zero_add _).symm
+        _ < gaussNormSq δ + gaussNormSq δ := Int.add_lt_add_right hδpos _
+        _ = 2 * gaussNormSq δ := by ring
+    exact Int.lt_irrefl (gaussNormSq δ) (Int.lt_of_lt_of_le hlt2 (Int.le_trans h2mul hsq))
   · intro hcut
     refine ⟨hQ, h2, fun δ hδQ hδ2 hdvd => ?_⟩
     rcases hdvd with ⟨γ, hγ⟩
-    have hα_pos : 0 < gaussNormSq α := by linarith
+    have hα_pos : 0 < gaussNormSq α := Int.lt_of_lt_of_le h2pos h2
     have hmul : gaussNormSq α = gaussNormSq δ * gaussNormSq γ := by rw [hγ, gaussNormSq_mul]
     have hγ_ne : γ ≠ 0 := by
       intro h0
       have hns0 : gaussNormSq γ = 0 := (gaussNormSq_eq_zero_iff γ).mpr h0
-      rw [hns0, mul_zero] at hmul; linarith
+      rw [hns0, Int.mul_zero] at hmul
+      rw [hmul] at hα_pos
+      exact Int.lt_irrefl 0 hα_pos
     have hdec := gaussPrimaryDecompose hγ_ne
     set u := gaussPrimaryUnit γ
     set γ₁ := gaussPrimaryPart γ
     have hu_ns : gaussNormSq u = 1 := hdec.1
     have hγ₁_ns : gaussNormSq γ₁ = gaussNormSq γ := by
-      calc gaussNormSq γ₁ = 1 * gaussNormSq γ₁ := (one_mul _).symm
+      calc gaussNormSq γ₁ = 1 * gaussNormSq γ₁ := (Int.one_mul _).symm
         _ = gaussNormSq u * gaussNormSq γ₁ := by rw [hu_ns]
         _ = gaussNormSq (u * γ₁) := (gaussNormSq_mul u γ₁).symm
         _ = gaussNormSq γ := by rw [hdec.2.2]
@@ -83,30 +112,64 @@ theorem gaussPrime_iff_squareCutoff {α : GaussInt} (hQ : gaussInPrimaryQ1 α) (
     · have hα_div : α = (u * δ) * γ₁ := by rw [hγ, ← hdec.2.2]; ring
       have hq_u : γ₁ = 1 := by
         have hγ₁Q := hdec.2.1
-        have him0 : γ₁.im = 0 := by unfold gaussNormSq at hγ1; nlinarith [hγ₁Q.1, hγ₁Q.2]
-        have hre1 : γ₁.re = 1 := by unfold gaussNormSq at hγ1; rw [him0] at hγ1; nlinarith [hγ₁Q.1]
+        have hre1_le : 1 ≤ γ₁.re := Int.add_one_le_of_lt hγ₁Q.1
+        have hre_sq : 1 ≤ γ₁.re * γ₁.re := by
+          calc (1 : ℤ) = 1 * 1 := rfl
+            _ ≤ γ₁.re * γ₁.re := Int.mul_le_mul hre1_le hre1_le (Int.le_of_lt (Int.ofNat_lt.mpr (Nat.succ_pos 0))) (Int.le_of_lt hγ₁Q.1)
+        have him0 : γ₁.im = 0 := by
+          rcases Int.lt_or_eq_of_le hγ₁Q.2 with him_pos | him_eq
+          · exfalso
+            have him1 : 1 ≤ γ₁.im := Int.add_one_le_of_lt him_pos
+            have him_sq : 1 ≤ γ₁.im * γ₁.im := by
+              calc (1 : ℤ) = 1 * 1 := rfl
+                _ ≤ γ₁.im * γ₁.im := Int.mul_le_mul him1 him1 (Int.le_of_lt (Int.ofNat_lt.mpr (Nat.succ_pos 0))) hγ₁Q.2
+            have h2le : (2 : ℤ) ≤ gaussNormSq γ₁ := by
+              unfold gaussNormSq; exact Int.add_le_add hre_sq him_sq
+            rw [hγ1] at h2le
+            exact Int.lt_irrefl 1 (Int.lt_of_lt_of_le (Int.ofNat_lt.mpr (Nat.lt_succ_self 1)) h2le)
+          · exact him_eq.symm
+        have hre_sq1 : γ₁.re * γ₁.re = 1 := by
+          unfold gaussNormSq at hγ1; rw [him0, Int.mul_zero, Int.add_zero] at hγ1; exact hγ1
+        have hre1 : γ₁.re = 1 := by
+          rcases Int.lt_or_eq_of_le hre1_le with hre_gt | hre_eq
+          · exfalso
+            have hre2 : 2 ≤ γ₁.re := Int.add_one_le_of_lt hre_gt
+            have h4le : (4 : ℤ) ≤ γ₁.re * γ₁.re := by
+              calc (4 : ℤ) = 2 * 2 := rfl
+                _ ≤ γ₁.re * γ₁.re := Int.mul_le_mul hre2 hre2 (Int.le_of_lt h2pos) (Int.le_of_lt hγ₁Q.1)
+            rw [hre_sq1] at h4le
+            cases h4le
+          · exact hre_eq.symm
         ext <;> assumption
       have hu_eq : u * δ = α := by rw [hα_div, hq_u, mul_one]
       have hunit_id : u = 1 := by
         by_contra hune
-        have hre_le : (u * δ).re ≤ 0 := by
-          have hu_cases : u = gaussI ∨ u = -1 ∨ u = -gaussI := by
-            dsimp only [u, gaussPrimaryUnit]
-            split_ifs
-            · exfalso; exact hune (by dsimp only [u, gaussPrimaryUnit]; split_ifs; rfl)
-            · exact Or.inl rfl
-            · exact Or.inr (Or.inl rfl)
-            · exact Or.inr (Or.inr rfl)
-          rcases hu_cases with h_eq | h_eq | h_eq
-          · rw [h_eq]; simp only [gaussI, gauss_mul_re, zero_mul, one_mul, zero_sub]; linarith [hδQ.2]
-          · rw [h_eq]; simp only [gauss_neg_re, neg_mul, one_mul]; linarith [hδQ.1]
-          · exfalso
-            have him_neg : α.im < 0 := by
-              rw [← hu_eq, h_eq]
-              simp only [gaussI, gauss_neg_im, gauss_mul_im, zero_mul, neg_mul, one_mul, zero_add]
-              linarith [hδQ.1]
-            linarith [hQ.2]
-        linarith [hu_eq ▸ hQ.1]
+        have hu_cases : u = gaussI ∨ u = -1 ∨ u = -gaussI := by
+          dsimp only [u, gaussPrimaryUnit]
+          split_ifs
+          · exfalso; exact hune (by dsimp only [u, gaussPrimaryUnit]; split_ifs; rfl)
+          · exact Or.inl rfl
+          · exact Or.inr (Or.inl rfl)
+          · exact Or.inr (Or.inr rfl)
+        rcases hu_cases with h_eq | h_eq | h_eq
+        · have hre_pos : 0 < (u * δ).re := hu_eq ▸ hQ.1
+          rw [h_eq] at hre_pos
+          have hle0 : (gaussI * δ).re ≤ 0 := by
+            rw [show (gaussI * δ).re = -δ.im by simp [gaussI]]
+            exact Int.neg_nonpos_of_nonneg hδQ.2
+          exact Int.lt_irrefl 0 (Int.lt_of_lt_of_le hre_pos hle0)
+        · have hre_pos : 0 < (u * δ).re := hu_eq ▸ hQ.1
+          rw [h_eq] at hre_pos
+          have hle0 : ((-1 : GaussInt) * δ).re ≤ 0 := by
+            rw [show ((-1 : GaussInt) * δ).re = -δ.re by simp]
+            exact Int.neg_nonpos_of_nonneg (Int.le_of_lt hδQ.1)
+          exact Int.lt_irrefl 0 (Int.lt_of_lt_of_le hre_pos hle0)
+        · have him_nn : 0 ≤ α.im := hQ.2
+          rw [← hu_eq, h_eq] at him_nn
+          have him_neg : ((-gaussI) * δ).im < 0 := by
+            rw [show ((-gaussI) * δ).im = -δ.re by simp [gaussI]]
+            exact Int.neg_neg_of_pos hδQ.1
+          exact Int.lt_irrefl 0 (Int.lt_of_le_of_lt him_nn him_neg)
       rw [← hu_eq, hunit_id, one_mul]
     · have hγ₂ : 2 ≤ gaussNormSq γ₁ := by
         have hp := (gaussNormSq_pos_iff γ₁).mpr (by
@@ -114,12 +177,18 @@ theorem gaussPrime_iff_squareCutoff {α : GaussInt} (hQ : gaussInPrimaryQ1 α) (
           have hz0 : gaussNormSq γ₁ = 0 := (gaussNormSq_eq_zero_iff γ₁).mpr h0
           rw [hz0] at hγ₁_ns
           exact hγ_ne ((gaussNormSq_eq_zero_iff γ).mp hγ₁_ns.symm))
-        by_contra hlt; have : gaussNormSq γ₁ = 1 := by linarith
-        exact hγ1 this
+        exact Int.add_one_le_of_lt ((Int.lt_or_eq_of_le (Int.add_one_le_of_lt hp)).resolve_right (fun heq => hγ1 heq.symm))
       have hγ₁_dvd : γ₁ ∣ α := ⟨u * δ, by rw [hγ, ← hdec.2.2]; ring⟩
-      rcases le_or_gt (gaussNormSq δ) (gaussNormSq γ₁) with hle | hgt
-      · exact False.elim (hcut δ hδQ hδ2 (by nlinarith [hγ₁_ns]) ⟨γ, hγ⟩)
-      · exact False.elim (hcut γ₁ hdec.2.1 hγ₂ (by nlinarith [hγ₁_ns]) hγ₁_dvd)
+      have hmul1 : gaussNormSq α = gaussNormSq δ * gaussNormSq γ₁ := by rw [hmul, hγ₁_ns]
+      rcases Int.le_total (gaussNormSq δ) (gaussNormSq γ₁) with hle | hgt
+      · have hsq : gaussNormSq δ * gaussNormSq δ ≤ gaussNormSq α := by
+          rw [hmul1]
+          exact Int.mul_le_mul_of_nonneg_left hle (Int.le_trans (Int.le_of_lt h2pos) hδ2)
+        exact False.elim (hcut δ hδQ hδ2 hsq ⟨γ, hγ⟩)
+      · have hsq : gaussNormSq γ₁ * gaussNormSq γ₁ ≤ gaussNormSq α := by
+          rw [hmul1]
+          exact Int.mul_le_mul_of_nonneg_right hgt (Int.le_trans (Int.le_of_lt h2pos) hγ₂)
+        exact False.elim (hcut γ₁ hdec.2.1 hγ₂ hsq hγ₁_dvd)
 
 /-- Primary factorization divisor statistics lifting `#011` `T7` and `#012` `T6`–`T8`. -/
 def gaussTauOf (fs : List (GaussInt × ℕ)) : ℕ :=
@@ -258,26 +327,33 @@ theorem rational_to_imaginary_omega2_and_inert_witnesses :
   · ext <;> simp [gaussI]
   · ext <;> simp [eisenOmega, pow_two]
   · intro p hp a b heq
-    have hmod : (a * a + b * b) % 4 = 3 := by rw [heq]; exact_mod_cast hp
+    have hmod : (a * a + b * b) % 4 = 3 := by
+      rw [heq]; exact congrArg Int.ofNat hp
     have hsq : ∀ x : ℤ, (x * x) % 4 = 0 ∨ (x * x) % 4 = 1 := fun x => by
       have h := Int.mul_ediv_add_emod x 2
       set q := x / 2; set r := x % 2
-      have hr0 : 0 ≤ r := Int.emod_nonneg x (by norm_num)
-      have hr2 : r < 2 := Int.emod_lt_of_pos x (by norm_num)
-      have hx : x = 2 * q + r := by linarith
+      have h2ne : (2 : ℤ) ≠ 0 := by intro hz; cases hz
+      have h2pos : (0 : ℤ) < 2 := Int.ofNat_lt.mpr (Nat.succ_pos 1)
+      have hr0 : 0 ≤ r := Int.emod_nonneg x h2ne
+      have hr2 : r < 2 := Int.emod_lt_of_pos x h2pos
+      have hx : x = 2 * q + r := by rw [← h]
       have hr_cases : r = 0 ∨ r = 1 := by
         by_cases hz : r = 0
         · exact Or.inl hz
         · right
-          have hge1 : 1 ≤ r := Int.add_one_le_of_lt (lt_of_le_of_ne hr0 (Ne.symm hz))
-          linarith
+          have hge1 : 1 ≤ r := Int.add_one_le_of_lt ((Int.lt_or_eq_of_le hr0).resolve_right (fun h0 => hz h0.symm))
+          have hle1 : r ≤ 1 := gsc_int_le_of_sub_nonneg (by
+            have := Int.add_one_le_of_lt hr2
+            rw [show (1 : ℤ) - r = 2 - (r + 1) by ring]
+            exact gsc_int_sub_nonneg_of_le this)
+          exact Int.le_antisymm hle1 hge1
       rcases hr_cases with h_r | h_r
       · left; rw [hx, h_r]; ring_nf; rw [Int.mul_emod_left]
       · right; rw [hx, h_r]
         have h4 : (2 * q + 1) * (2 * q + 1) = 4 * (q * q + q) + 1 := by ring
-        rw [h4, Int.add_emod, Int.mul_emod_right]; norm_num
+        rw [h4, Int.add_emod, Int.mul_emod_right]; rfl
     rcases hsq a with ha | ha <;> rcases hsq b with hb | hb <;>
-      rw [Int.add_emod, ha, hb] at hmod <;> norm_num at hmod
+      (rw [Int.add_emod, ha, hb] at hmod; cases hmod)
 
 /-- `e = 1` squarefree conservation (`linExp e = 1 ↔ e = 1`) and 2D 14 Exact Species `H_P * H_Q` decoupling. -/
 theorem gaussSpecies_squarefree_and_HP_HQ_decoupling {R : Type*} [CommRing R]
@@ -615,7 +691,7 @@ private lemma bezoutCombinePair_nat_dvd (x1 x2 : ℤ) (r y : ℕ) (hr : 0 < r) (
     exact Nat.gcd_eq_left (Nat.dvd_of_mod_eq_zero hdvd)
   rw [hA, hB, hG, one_mul, zero_mul, add_zero]
 
-private lemma idealMul_d23_eq {I J R : IdealHNF 23}
+theorem idealMul_d23_eq {I J R : IdealHNF 23}
     (h0 : 0 < I.a * J.a) (h1 : 0 < I.a * J.c)
     (h2 : (J.a * I.c) % (I.a * J.c) = 0)
     (h3 : (I.b * J.c + J.b * I.c + I.c * J.c) % (I.a * J.c) = 0)
@@ -629,8 +705,8 @@ private lemma idealMul_d23_eq {I J R : IdealHNF 23}
     (hc : I.a * J.c = R.c) :
     idealMul I J = R := by
   unfold idealMul; dsimp only
-  have h23 : (23 : ℕ) % 4 = 3 := by norm_num
-  have hk : (((23 + 1) / 4 : ℕ) : ℤ) = 6 := by norm_num
+  have h23 : (23 : ℕ) % 4 = 3 := rfl
+  have hk : (((23 + 1) / 4 : ℕ) : ℤ) = 6 := rfl
   simp only [h23, ↓reduceIte, hk, one_mul]
   have hg3y : ((I.b * J.c + J.b * I.c : ℕ) : ℤ) + ((I.c * J.c : ℕ) : ℤ) =
       ((I.b * J.c + J.b * I.c + I.c * J.c : ℕ) : ℤ) := by push_cast; ring
@@ -638,13 +714,14 @@ private lemma idealMul_d23_eq {I J R : IdealHNF 23}
   dsimp only
   rw [bezoutCombinePair_nat_dvd _ _ (I.a * J.c) (I.b * J.c + J.b * I.c + I.c * J.c) h1 h3]
   dsimp only
-  have hc_ne : ((I.a * J.c : ℕ) : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr (Nat.ne_of_gt h1)
+  have hc_ne : ((I.a * J.c : ℕ) : ℤ) ≠ 0 := fun hz => Nat.ne_of_gt h1 (Int.ofNat.inj hz)
   rw [Int.ediv_self hc_ne, one_mul, sub_self, Int.natAbs_zero, Nat.gcd_zero_left,
     Int.natAbs_natCast]
   rw [ite_eq_right (fun h => by
     rcases h with hc0 | ha0
     · exact hc_ne hc0
-    · exact Nat.ne_of_gt h0 (Nat.gcd_eq_zero_iff.mp ha0).1), Int.toNat_natCast]
+    · refine absurd ?_ (Nat.ne_of_gt h0)
+      exact Nat.eq_zero_of_zero_dvd (ha0 ▸ Nat.gcd_dvd_left _ _)), Int.toNat_natCast]
   rcases R with ⟨ra, rb, rc⟩
   dsimp only at ha hb hc ⊢
   rw [ha, hb, Int.toNat_natCast, hc]
@@ -658,38 +735,64 @@ theorem d23_element_nonUFD_counterexample :
     idealNorm (⟨6, 0, 6⟩ : IdealHNF 23) =
       idealNorm (⟨2, 0, 1⟩ : IdealHNF 23) * idealNorm (⟨2, 1, 1⟩ : IdealHNF 23) *
       idealNorm (⟨3, 0, 1⟩ : IdealHNF 23) * idealNorm (⟨3, 2, 1⟩ : IdealHNF 23) := by
-  refine ⟨fun a b => ?_, ⟨by norm_num, by norm_num⟩, by norm_num [idealNorm]⟩
-  have h4 : 4 * (a * a + a * b + 6 * (b * b)) = (2 * a + b) ^ 2 + 23 * (b * b) := by ring
-  by_cases hb0 : b = 0
-  · subst hb0
-    simp only [mul_zero, add_zero]
-    have hsq23 : a * a ≠ 2 ∧ a * a ≠ 3 := by
-      rcases le_or_gt a 0 with ha | ha
-      · by_cases ha2 : a ≤ -2
-        · constructor <;> (intro h; nlinarith)
-        · rcases eq_or_lt_of_le ha with rfl | hlt
-          · constructor <;> norm_num
-          · have ha1 : a = -1 := by linarith
-            subst ha1; constructor <;> norm_num
-      · by_cases ha2 : 2 ≤ a
-        · constructor <;> (intro h; nlinarith)
-        · have ha1 : a = 1 := by linarith
-          subst ha1; constructor <;> norm_num
-    exact hsq23
-  · have hb1 : 1 ≤ b * b := by
-      have := Int.one_le_abs hb0
-      rcases abs_cases b with ⟨h1, _⟩ | ⟨h1, _⟩ <;> nlinarith
-    have hge : 23 ≤ 4 * (a * a + a * b + 6 * (b * b)) := by
-      rw [h4]; nlinarith [sq_nonneg (2 * a + b)]
-    exact ⟨by linarith, by linarith⟩
+  refine ⟨fun a b => ?_, ⟨rfl, rfl⟩, rfl⟩
+  have h4 : 4 * (a * a + a * b + 6 * (b * b)) = (2 * a + b) * (2 * a + b) + 23 * (b * b) := by ring
+  have hz2 : (0 : ℤ) ≤ 2 := (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2)
+  have hz1 : (0 : ℤ) ≤ 1 := (by exact Int.natCast_nonneg 1 : (0 : ℤ) ≤ 1)
+  have hsq4 : ∀ x : ℤ, 2 ≤ x → 4 ≤ x * x := fun x hx =>
+    Int.mul_le_mul hx hx hz2 (Int.le_trans hz2 hx)
+  have hsq_nn : ∀ x : ℤ, 0 ≤ x * x := fun x => by
+    rcases Int.le_total x 0 with hx | hx
+    · exact Int.neg_mul_neg x x ▸ Int.mul_nonneg (Int.neg_nonneg_of_nonpos hx) (Int.neg_nonneg_of_nonpos hx)
+    · exact Int.mul_nonneg hx hx
+  have hne23 : ∀ s : ℤ, 4 ≤ s → s ≠ 2 ∧ s ≠ 3 := fun s hs =>
+    ⟨(fun heq => by rw [heq] at hs; exact absurd hs (by intro h; cases h)),
+     (fun heq => by rw [heq] at hs; exact absurd hs (by intro h; cases h))⟩
+  by_cases hb : b = 0
+  · subst hb; simp only [Int.mul_zero, Int.add_zero]
+    rcases Int.le_total a (-2) with ha2 | hna2
+    · exact hne23 (a * a) (Int.neg_mul_neg a a ▸ hsq4 (-a) (by have h := Int.neg_le_neg ha2; rwa [show -(-2 : ℤ) = 2 by rfl] at h))
+    · rcases Int.lt_or_eq_of_le hna2 with hgt2 | rfl
+      · rcases Int.lt_or_eq_of_le (show (-1 : ℤ) ≤ a from by have h := Int.add_one_le_of_lt hgt2; rwa [show (-2 : ℤ) + 1 = -1 by rfl] at h) with hgt1 | rfl
+        · rcases Int.lt_or_eq_of_le (show (0 : ℤ) ≤ a from by have h := Int.add_one_le_of_lt hgt1; rwa [show (-1 : ℤ) + 1 = 0 by rfl] at h) with hgt0 | rfl
+          · rcases Int.lt_or_eq_of_le (show (1 : ℤ) ≤ a from by have h := Int.add_one_le_of_lt hgt0; rwa [show (0 : ℤ) + 1 = 1 by rfl] at h) with hgt2p | rfl
+            · exact hne23 (a * a) (hsq4 a (by have h := Int.add_one_le_of_lt hgt2p; rwa [show (1 : ℤ) + 1 = 2 by rfl] at h))
+            · exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+          · exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+        · exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+      · exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+  · have hbb : 1 ≤ b * b := by
+      rcases Int.le_total b 0 with hb0 | hb0
+      · rcases Int.lt_or_eq_of_le hb0 with hblt | hbeq
+        · have hb1 : 1 ≤ -b := by
+            have h := Int.add_le_add_right (Int.neg_le_neg (Int.add_one_le_of_lt hblt)) 1
+            rwa [show -(0 : ℤ) + 1 = 1 by rfl, show -(b + 1) + 1 = -b by ring] at h
+          exact Int.neg_mul_neg b b ▸ Int.mul_le_mul hb1 hb1 hz1 (Int.le_trans hz1 hb1)
+        · exact False.elim (hb hbeq)
+      · rcases Int.lt_or_eq_of_le hb0 with hbgt | hbeq
+        · have hb1 : 1 ≤ b := by have h := Int.add_one_le_of_lt hbgt; rwa [show (0 : ℤ) + 1 = 1 by rfl] at h
+          exact Int.mul_le_mul hb1 hb1 hz1 (Int.le_trans hz1 hb1)
+        · exact False.elim (hb hbeq.symm)
+    have h23 : 23 ≤ 4 * (a * a + a * b + 6 * (b * b)) := by
+      have hm := Int.mul_le_mul_of_nonneg_left hbb (by exact Int.natCast_nonneg 23 : (0 : ℤ) ≤ 23)
+      rw [show (23 : ℤ) * 1 = 23 by rfl] at hm
+      have hadd := Int.add_le_add (hsq_nn (2 * a + b)) hm; rwa [Int.zero_add, ← h4] at hadd
+    exact ⟨(fun heq => by rw [heq] at h23; exact absurd h23 (by intro h; cases h)),
+      (fun heq => by rw [heq] at h23; exact absurd h23 (by intro h; cases h))⟩
 
 /-- Invalid HNF falsification (`⟨3, 1, 1⟩` fails `3 ∣ 8` at `D = 23`). -/
 theorem d23_invalid_hnf_311 : ¬ IsValidIdealHNF 23 ⟨3, 1, 1⟩ := by
   intro ⟨_, _, _, _, h⟩
-  have h23 : (23 : ℕ) % 4 = 3 := by norm_num
+  have h23 : (23 : ℕ) % 4 = 3 := rfl
   simp only [h23, ↓reduceIte] at h
   rcases h with ⟨k, hk⟩
-  rcases Nat.lt_or_ge k 3 with hlt | hge <;> linarith
+  rcases Nat.lt_or_ge k 3 with hlt | hge
+  · have hm : 3 * k ≤ 3 * 2 := Nat.mul_le_mul_left 3 (Nat.le_of_lt_succ hlt)
+    rw [← hk] at hm
+    exact absurd hm (Nat.not_le_of_lt (Nat.lt_trans (Nat.lt_succ_self 6) (Nat.lt_succ_self 7)))
+  · have hm : 3 * 3 ≤ 3 * k := Nat.mul_le_mul_left 3 hge
+    rw [← hk] at hm
+    exact absurd hm (Nat.not_le_of_lt (Nat.lt_succ_self 8))
 
 /-- Valid prime ideals and exact HNF ideal multiplication for `D = 23`. -/
 theorem d23_valid_prime_ideals_and_exact_mul :
@@ -702,17 +805,32 @@ theorem d23_valid_prime_ideals_and_exact_mul :
       (idealMul ⟨3, 0, 1⟩ ⟨3, 2, 1⟩) = ⟨6, 0, 6⟩ ∧
     idealMul (idealMul (idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 1, 1⟩) ⟨3, 0, 1⟩)
       ⟨3, 2, 1⟩ = ⟨6, 0, 6⟩ := by
-  have h23 : (23 : ℕ) % 4 = 3 := by norm_num
-  have h201 : IsValidIdealHNF 23 ⟨2, 0, 1⟩ := by simp only [IsValidIdealHNF, h23, ↓reduceIte]; exact ⟨by norm_num, ⟨2, by norm_num⟩, ⟨0, by norm_num⟩, by norm_num, ⟨3, by norm_num⟩⟩
-  have h211 : IsValidIdealHNF 23 ⟨2, 1, 1⟩ := by simp only [IsValidIdealHNF, h23, ↓reduceIte]; exact ⟨by norm_num, ⟨2, by norm_num⟩, ⟨1, by norm_num⟩, by norm_num, ⟨4, by norm_num⟩⟩
-  have h301 : IsValidIdealHNF 23 ⟨3, 0, 1⟩ := by simp only [IsValidIdealHNF, h23, ↓reduceIte]; exact ⟨by norm_num, ⟨3, by norm_num⟩, ⟨0, by norm_num⟩, by norm_num, ⟨2, by norm_num⟩⟩
-  have h321 : IsValidIdealHNF 23 ⟨3, 2, 1⟩ := by simp only [IsValidIdealHNF, h23, ↓reduceIte]; exact ⟨by norm_num, ⟨3, by norm_num⟩, ⟨2, by norm_num⟩, by norm_num, ⟨4, by norm_num⟩⟩
-  have h606 : IsValidIdealHNF 23 ⟨6, 0, 6⟩ := by simp only [IsValidIdealHNF, h23, ↓reduceIte]; exact ⟨by norm_num, ⟨1, by norm_num⟩, ⟨0, by norm_num⟩, by norm_num, ⟨6, by norm_num⟩⟩
-  have hm2 : idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 1, 1⟩ = ⟨2, 0, 2⟩ := idealMul_d23_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hm3 : idealMul (⟨3, 0, 1⟩ : IdealHNF 23) ⟨3, 2, 1⟩ = ⟨3, 0, 3⟩ := idealMul_d23_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hm6 : idealMul (⟨2, 0, 2⟩ : IdealHNF 23) ⟨3, 0, 3⟩ = ⟨6, 0, 6⟩ := idealMul_d23_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hm23 : idealMul (⟨2, 0, 2⟩ : IdealHNF 23) ⟨3, 0, 1⟩ = ⟨6, 0, 2⟩ := idealMul_d23_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have hm6' : idealMul (⟨6, 0, 2⟩ : IdealHNF 23) ⟨3, 2, 1⟩ = ⟨6, 0, 6⟩ := idealMul_d23_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have h23 : (23 : ℕ) % 4 = 3 := rfl
+  have h201 : IsValidIdealHNF 23 ⟨2, 0, 1⟩ := by
+    simp only [IsValidIdealHNF, h23, ↓reduceIte]
+    exact ⟨Nat.succ_pos 0, ⟨2, rfl⟩, ⟨0, rfl⟩, Nat.succ_pos 1, ⟨3, rfl⟩⟩
+  have h211 : IsValidIdealHNF 23 ⟨2, 1, 1⟩ := by
+    simp only [IsValidIdealHNF, h23, ↓reduceIte]
+    exact ⟨Nat.succ_pos 0, ⟨2, rfl⟩, ⟨1, rfl⟩, Nat.lt_succ_self 1, ⟨4, rfl⟩⟩
+  have h301 : IsValidIdealHNF 23 ⟨3, 0, 1⟩ := by
+    simp only [IsValidIdealHNF, h23, ↓reduceIte]
+    exact ⟨Nat.succ_pos 0, ⟨3, rfl⟩, ⟨0, rfl⟩, Nat.succ_pos 2, ⟨2, rfl⟩⟩
+  have h321 : IsValidIdealHNF 23 ⟨3, 2, 1⟩ := by
+    simp only [IsValidIdealHNF, h23, ↓reduceIte]
+    exact ⟨Nat.succ_pos 0, ⟨3, rfl⟩, ⟨2, rfl⟩, Nat.lt_succ_self 2, ⟨4, rfl⟩⟩
+  have h606 : IsValidIdealHNF 23 ⟨6, 0, 6⟩ := by
+    simp only [IsValidIdealHNF, h23, ↓reduceIte]
+    exact ⟨Nat.succ_pos 5, ⟨1, rfl⟩, ⟨0, rfl⟩, Nat.succ_pos 5, ⟨6, rfl⟩⟩
+  have hm2 : idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 1, 1⟩ = ⟨2, 0, 2⟩ :=
+    idealMul_d23_eq (Nat.succ_pos 3) (Nat.succ_pos 1) rfl rfl rfl rfl rfl
+  have hm3 : idealMul (⟨3, 0, 1⟩ : IdealHNF 23) ⟨3, 2, 1⟩ = ⟨3, 0, 3⟩ :=
+    idealMul_d23_eq (Nat.succ_pos 8) (Nat.succ_pos 2) rfl rfl rfl rfl rfl
+  have hm6 : idealMul (⟨2, 0, 2⟩ : IdealHNF 23) ⟨3, 0, 3⟩ = ⟨6, 0, 6⟩ :=
+    idealMul_d23_eq (Nat.succ_pos 5) (Nat.succ_pos 5) rfl rfl rfl rfl rfl
+  have hm23 : idealMul (⟨2, 0, 2⟩ : IdealHNF 23) ⟨3, 0, 1⟩ = ⟨6, 0, 2⟩ :=
+    idealMul_d23_eq (Nat.succ_pos 5) (Nat.succ_pos 1) rfl rfl rfl rfl rfl
+  have hm6' : idealMul (⟨6, 0, 2⟩ : IdealHNF 23) ⟨3, 2, 1⟩ = ⟨6, 0, 6⟩ :=
+    idealMul_d23_eq (Nat.succ_pos 17) (Nat.succ_pos 5) rfl rfl rfl rfl rfl
   exact ⟨⟨h201, h211, h301, h321, h606⟩, hm2, hm3, by rw [hm2, hm3]; exact hm6, by rw [hm2, hm23]; exact hm6'⟩
 
 /-- Norm multiplicativity across the `D = 23` HNF ideal products. -/
@@ -725,7 +843,9 @@ theorem idealNorm_idealMul_d23 :
       idealNorm (⟨2, 0, 2⟩ : IdealHNF 23) * idealNorm (⟨3, 0, 3⟩ : IdealHNF 23) := by
   have hm := d23_valid_prime_ideals_and_exact_mul
   have hm6 : idealMul (⟨2, 0, 2⟩ : IdealHNF 23) ⟨3, 0, 3⟩ = ⟨6, 0, 6⟩ := by rw [← hm.2.1, ← hm.2.2.1]; exact hm.2.2.2.1
-  rw [hm.2.1, hm.2.2.1, hm6]; norm_num [idealNorm]
+  rw [hm.2.1, hm.2.2.1, hm6]
+  dsimp only [idealNorm]
+  exact ⟨rfl, rfl, rfl⟩
 
 /-- **`CGA-GUARD-D1`/`D2` (4D Quaternionic Boundary Control):**
     Lipschitz `ℍ_L` fails Euclidean reduction at `((1,1,1,1), (2,0,0,0))` (`min N(r) = 4 = N(β)`),
@@ -744,14 +864,31 @@ theorem hurwitz_and_lipschitz_boundary_controls :
      mulQ (mulQ qi qj) (mulQ qj qi) = (1, 0, 0, 0) ∧
      mulQ (mulQ qi qj) (mulQ qi qj) = (-1, 0, 0, 0)) := by
   have hodd : ∀ q : ℤ, 1 ≤ (1 - 2 * q) ^ 2 := fun q => by
-    by_cases hq : q ≤ 0
-    · have : 1 ≤ 1 - 2 * q := by linarith
-      nlinarith
-    · have : 1 ≤ 2 * q - 1 := by linarith
-      have : (1 - 2 * q) ^ 2 = (2 * q - 1) ^ 2 := by ring
-      rw [this]; nlinarith
+    have h0le1 : (0 : ℤ) ≤ 1 := (by exact Int.natCast_nonneg 1 : (0 : ℤ) ≤ 1)
+    rcases Int.le_total q 0 with hq | hq
+    · have hnq : 0 ≤ -2 * q := by
+        have hm := Int.mul_nonneg (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2) (Int.neg_nonneg_of_nonpos hq)
+        rwa [show (2 : ℤ) * -q = -2 * q by ring] at hm
+      have h1 : 1 ≤ 1 - 2 * q := by
+        have ha := Int.add_le_add_left hnq 1
+        rwa [Int.add_zero, show (1 : ℤ) + -2 * q = 1 - 2 * q by ring] at ha
+      rw [show (1 - 2 * q) ^ 2 = (1 - 2 * q) * (1 - 2 * q) by ring]
+      exact Int.mul_le_mul h1 h1 h0le1 (Int.le_trans h0le1 h1)
+    · rcases Int.lt_or_eq_of_le hq with hqgt | rfl
+      · have hq1 : 1 ≤ q := by have h := Int.add_one_le_of_lt hqgt; rwa [show (0 : ℤ) + 1 = 1 by rfl] at h
+        have h1 : 1 ≤ 2 * q - 1 := by
+          have hm := Int.mul_le_mul_of_nonneg_left hq1 (by exact Int.natCast_nonneg 2 : (0 : ℤ) ≤ 2)
+          have ha := Int.add_le_add_right hm (-1)
+          rwa [show (2 : ℤ) * 1 + -1 = 1 by rfl, show 2 * q + -1 = 2 * q - 1 by rfl] at ha
+        rw [show (1 - 2 * q) ^ 2 = (2 * q - 1) * (2 * q - 1) by ring]
+        exact Int.mul_le_mul h1 h1 h0le1 (Int.le_trans h0le1 h1)
+      · exact Int.le_refl 1
   refine ⟨fun q0 q1 q2 q3 => ?_, ?_⟩
-  · have h0 := hodd q0; have h1 := hodd q1; have h2 := hodd q2; have h3 := hodd q3; linarith
+  · have hadd := Int.add_le_add (Int.add_le_add (hodd q0) (hodd q1)) (Int.add_le_add (hodd q2) (hodd q3))
+    rw [show (1 : ℤ) + 1 + (1 + 1) = 2 ^ 2 by rfl] at hadd
+    rw [show (1 - 2 * q0) ^ 2 + (1 - 2 * q1) ^ 2 + (1 - 2 * q2) ^ 2 + (1 - 2 * q3) ^ 2 =
+      ((1 - 2 * q0) ^ 2 + (1 - 2 * q1) ^ 2) + ((1 - 2 * q2) ^ 2 + (1 - 2 * q3) ^ 2) by ring]
+    exact hadd
   · constructor <;> rfl
 
 end

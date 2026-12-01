@@ -11,7 +11,6 @@ namespace ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryPvenWellOrderA
 
 @[expose] public section
 
-open scoped Classical
 open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains ExactFlickerTheorem.Topologies.Domains.PvenDomains ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryModularSignatureAndSpeciesBridge ExactFlickerTheorem.RiemannHypothesis.Research.GaussianSpeciesRSCAndHNFBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryCoordinateGridAndWaveShearBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryCubePhaseFTDMAndExactFlickerBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryPrimePulseGeneratorBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryLPFGPFOwnershipRulesBridge ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryNativeOmegaAndFlatteningBridge ExactFlickerTheorem.RiemannHypothesis.Research.GaussianAnchorBisectionBridge
 /-!
 # Imaginary Pven Well-Order (`ℤ[ω]`/`ℤ[i]`/`D=23`) & Burau Gap Polynomial Bridge (`LAW-4` Pure Discrete)
@@ -22,6 +21,14 @@ def eisenLexKey (z : EisenInt) : ℤ × ℤ × ℤ := (eisenNormSq z, z.re, z.om
 def eisenLexLT (a b : EisenInt) : Prop :=
   eisenNormSq a < eisenNormSq b ∨ (eisenNormSq a = eisenNormSq b ∧ (a.re < b.re ∨ (a.re = b.re ∧ a.om < b.om)))
 def eisenLexLE (a b : EisenInt) : Prop := eisenLexLT a b ∨ a = b
+
+instance instDecidableRelEisenLexLT : DecidableRel eisenLexLT := fun a b =>
+  decidable_of_iff
+    (eisenNormSq a < eisenNormSq b ∨
+      (eisenNormSq a = eisenNormSq b ∧ (a.re < b.re ∨ (a.re = b.re ∧ a.om < b.om))))
+    Iff.rfl
+instance instDecidableRelEisenLexLE : DecidableRel eisenLexLE := fun a b =>
+  decidable_of_iff (eisenLexLT a b ∨ a = b) Iff.rfl
 
 theorem eisenLexLT_irrefl (a : EisenInt) : ¬ eisenLexLT a a := by rintro (h | ⟨_, h | ⟨_, h⟩⟩) <;> linarith
 
@@ -108,6 +115,180 @@ theorem exists_isEisenGPF {α : EisenInt} (h2 : 2 ≤ eisenNormSq α) : ∃ π :
   obtain ⟨ps, hne, hmem, hcov⟩ := eisen_primeList_support h2
   obtain ⟨π, hπm, hπmax⟩ := list_exists_extremum (fun x y => eisenLexLE y x) (fun _ => Or.inr rfl) (fun x y => eisenLexLE_total y x) (fun _ _ _ h1 h2 => eisenLexLE_trans h2 h1) ps hne
   exact ⟨π, (hmem π hπm).1, (hmem π hπm).2, fun q hq hqd => hπmax q (hcov q hq hqd)⟩
+
+@[simp] private lemma iteBool_eq_true_pven (P : Prop) [Decidable P] : (if P then true else false) = true ↔ P := by
+  split_ifs with h <;> simp [h]
+
+def eisenBoxDivisorList (α : EisenInt) : List EisenInt :=
+  let N := (eisenNormSq α).toNat
+  ((List.range N).flatMap fun (i : ℕ) =>
+    (List.range (N + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : EisenInt)).filter
+      (fun q => if isEisenPrimaryPrime q ∧ q ∣ α then true else false)
+
+private lemma mem_eisenBoxDivisorList_iff {α q : EisenInt} (hα : α ≠ 0) :
+    q ∈ eisenBoxDivisorList α ↔ isEisenPrimaryPrime q ∧ q ∣ α := by
+  unfold eisenBoxDivisorList; rw [List.mem_filter]; constructor
+  · rintro ⟨_, h⟩; exact (iteBool_eq_true_pven _).mp h
+  · rintro ⟨hq, hqd⟩
+    have hle : eisenNormSq q ≤ eisenNormSq α := eisenNormSq_le_of_dvd hα hqd
+    have hre_le : q.re ≤ eisenNormSq q := by
+      have h1 : 1 ≤ q.re - q.om := by linarith [hq.1.1]
+      have hre0 : 0 ≤ q.re := by linarith [hq.1.2]
+      unfold eisenNormSq; nlinarith [mul_self_nonneg q.om]
+    refine ⟨?_, (iteBool_eq_true_pven _).mpr ⟨hq, hqd⟩⟩
+    rw [List.mem_flatMap]; refine ⟨(q.re - 1).toNat, List.mem_range.mpr ?_, ?_⟩
+    · rw [← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith [hq.1.1, hq.1.2]), Int.toNat_of_nonneg (eisenNormSq_nonneg α)]; linarith
+    · rw [List.mem_map]; refine ⟨q.om.toNat, List.mem_range.mpr ?_, ?_⟩
+      · rw [← Int.ofNat_lt, Int.toNat_of_nonneg hq.1.2, Nat.cast_add, Nat.cast_one, Int.toNat_of_nonneg (eisenNormSq_nonneg α)]; linarith [hq.1.1]
+      · ext <;> [ (dsimp only; rw [Int.toNat_of_nonneg (by linarith [hq.1.1, hq.1.2] : 0 ≤ q.re - 1)]; ring); exact Int.toNat_of_nonneg hq.1.2 ]
+
+def eisenMinLexList : EisenInt → List EisenInt → EisenInt
+  | m, [] => m
+  | m, x :: xs => eisenMinLexList (if eisenLexLT x m then x else m) xs
+
+def eisenMaxLexList : EisenInt → List EisenInt → EisenInt
+  | m, [] => m
+  | m, x :: xs => eisenMaxLexList (if eisenLexLT m x then x else m) xs
+
+private lemma eisenMinLexList_spec : ∀ (xs : List EisenInt) (m : EisenInt),
+    eisenMinLexList m xs ∈ m :: xs ∧ ∀ q ∈ m :: xs, eisenLexLE (eisenMinLexList m xs) q
+  | [], m => ⟨List.mem_cons_self, fun q hq => (List.mem_singleton.mp hq) ▸ Or.inr rfl⟩
+  | x :: rest, m => by
+    simp only [eisenMinLexList]; by_cases hxm : eisenLexLT x m
+    · rw [ite_eq_left hxm]; obtain ⟨hm, hall⟩ := eisenMinLexList_spec rest x
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_of_mem m List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'
+      · exact (hall x List.mem_cons_self).elim (fun h => Or.inl (eisenLexLT_trans h hxm)) (fun h => by rw [h]; exact Or.inl hxm)
+      · exact hall q hq'
+    · rw [ite_eq_right hxm]; obtain ⟨hm, hall⟩ := eisenMinLexList_spec rest m
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'; exact hall q List.mem_cons_self
+      rcases List.mem_cons.mp hq' with rfl | hq''
+      · exact (eisenLexLT_trichotomy q m).elim (fun h => absurd h hxm) (fun h => h.elim (fun heq => heq ▸ hall m List.mem_cons_self) (fun hgt => (hall m List.mem_cons_self).elim (fun h => Or.inl (eisenLexLT_trans h hgt)) (fun h => by rw [h]; exact Or.inl hgt)))
+      · exact hall q (List.mem_cons_of_mem m hq'')
+
+private lemma eisenMaxLexList_spec : ∀ (xs : List EisenInt) (m : EisenInt),
+    eisenMaxLexList m xs ∈ m :: xs ∧ ∀ q ∈ m :: xs, eisenLexLE q (eisenMaxLexList m xs)
+  | [], m => ⟨List.mem_cons_self, fun q hq => (List.mem_singleton.mp hq) ▸ Or.inr rfl⟩
+  | x :: rest, m => by
+    simp only [eisenMaxLexList]; by_cases hmx : eisenLexLT m x
+    · rw [ite_eq_left hmx]; obtain ⟨hm, hall⟩ := eisenMaxLexList_spec rest x
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_of_mem m List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'
+      · exact (hall x List.mem_cons_self).elim (fun h => Or.inl (eisenLexLT_trans hmx h)) (fun h => by rw [← h]; exact Or.inl hmx)
+      · exact hall q hq'
+    · rw [ite_eq_right hmx]; obtain ⟨hm, hall⟩ := eisenMaxLexList_spec rest m
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'; exact hall q List.mem_cons_self
+      rcases List.mem_cons.mp hq' with rfl | hq''
+      · exact (eisenLexLT_trichotomy m q).elim (fun h => absurd h hmx) (fun h => h.elim (fun heq => heq ▸ hall m List.mem_cons_self) (fun hgt => (hall m List.mem_cons_self).elim (fun h => Or.inl (eisenLexLT_trans hgt h)) (fun h => by rw [← h]; exact Or.inl hgt)))
+      · exact hall q (List.mem_cons_of_mem m hq'')
+
+def eisenLPFOf (α : EisenInt) : EisenInt :=
+  if 2 ≤ eisenNormSq α then
+    match eisenBoxDivisorList α with
+    | [] => 0
+    | d :: ds => eisenMinLexList d ds
+  else 0
+
+def eisenGPFOf (α : EisenInt) : EisenInt :=
+  if 2 ≤ eisenNormSq α then
+    match eisenBoxDivisorList α with
+    | [] => 0
+    | d :: ds => eisenMaxLexList d ds
+  else 0
+
+theorem isEisenLPF_eisenLPFOf {α : EisenInt} (h2 : 2 ≤ eisenNormSq α) : IsEisenLPF (eisenLPFOf α) α := by
+  have hα_ne : α ≠ 0 := (eisenNormSq_pos_iff α).mp (by linarith)
+  obtain ⟨π₀, hπ₀⟩ := exists_isEisenLPF h2
+  have hne : eisenBoxDivisorList α ≠ [] := fun hemp => by
+    have hm := (mem_eisenBoxDivisorList_iff hα_ne).mpr ⟨hπ₀.1, hπ₀.2.1⟩; rw [hemp] at hm; simp at hm
+  unfold eisenLPFOf; rw [ite_eq_left h2]
+  cases hlst : eisenBoxDivisorList α with
+  | nil => exact absurd hlst hne
+  | cons d ds =>
+    dsimp only; obtain ⟨hm, hall⟩ := eisenMinLexList_spec ds d
+    obtain ⟨hpr, hdvd⟩ := (mem_eisenBoxDivisorList_iff hα_ne).mp (hlst ▸ hm)
+    exact ⟨hpr, hdvd, fun q hq hqd => hall q (hlst ▸ (mem_eisenBoxDivisorList_iff hα_ne).mpr ⟨hq, hqd⟩)⟩
+
+theorem isEisenGPF_eisenGPFOf {α : EisenInt} (h2 : 2 ≤ eisenNormSq α) : IsEisenGPF (eisenGPFOf α) α := by
+  have hα_ne : α ≠ 0 := (eisenNormSq_pos_iff α).mp (by linarith)
+  obtain ⟨π₀, hπ₀⟩ := exists_isEisenGPF h2
+  have hne : eisenBoxDivisorList α ≠ [] := fun hemp => by
+    have hm := (mem_eisenBoxDivisorList_iff hα_ne).mpr ⟨hπ₀.1, hπ₀.2.1⟩; rw [hemp] at hm; simp at hm
+  unfold eisenGPFOf; rw [ite_eq_left h2]
+  cases hlst : eisenBoxDivisorList α with
+  | nil => exact absurd hlst hne
+  | cons d ds =>
+    dsimp only; obtain ⟨hm, hall⟩ := eisenMaxLexList_spec ds d
+    obtain ⟨hpr, hdvd⟩ := (mem_eisenBoxDivisorList_iff hα_ne).mp (hlst ▸ hm)
+    exact ⟨hpr, hdvd, fun q hq hqd => hall q (hlst ▸ (mem_eisenBoxDivisorList_iff hα_ne).mpr ⟨hq, hqd⟩)⟩
+
+private lemma eisenPrimaryPrime_normSq_three_or_ge_four {π : EisenInt} (hπ : isEisenPrimaryPrime π) :
+    π = ⟨2, 1⟩ ∨ 4 ≤ eisenNormSq π := by
+  refine (lt_or_ge (eisenNormSq π) 4).elim (fun hlt => Or.inl ?_) Or.inr
+  have h4 : (2 * π.re - π.om) ^ 2 + 3 * π.om ^ 2 = 4 * eisenNormSq π := by unfold eisenNormSq; ring
+  have hne2 : eisenNormSq π ≠ 2 := fun h2 => by
+    rw [h2] at h4
+    have hmod : ((2 * π.re - π.om) ^ 2) % 3 = 2 := by
+      rw [show (2 * π.re - π.om) ^ 2 = 8 + (-(π.om ^ 2)) * 3 by linarith, Int.add_mul_emod_self_right]; norm_num
+    set r := (2 * π.re - π.om) % 3
+    have hsq_mod : (r * r) % 3 = 2 := by dsimp only [r]; rw [← Int.mul_emod, ← pow_two]; exact hmod
+    have hr0 := Int.emod_nonneg (2 * π.re - π.om) (by norm_num : (3 : ℤ) ≠ 0)
+    have hr3 := Int.emod_lt_of_pos (2 * π.re - π.om) (by norm_num : (0 : ℤ) < 3)
+    rcases eq_or_lt_of_le hr0 with h0 | hp; · rw [show r = 0 from h0.symm] at hsq_mod; norm_num at hsq_mod
+    · rcases eq_or_lt_of_le (Int.add_one_le_of_lt hp) with h1 | hg1; · rw [show r = 1 by linarith] at hsq_mod; norm_num at hsq_mod
+      · rw [show r = 2 by linarith [Int.add_one_le_of_lt hg1]] at hsq_mod; norm_num at hsq_mod
+  have hge3 : 3 ≤ eisenNormSq π := (lt_or_gt_of_ne hne2).elim (fun h => absurd h (not_lt.mpr hπ.2.1)) Int.add_one_le_of_lt
+  have h3 : eisenNormSq π = 3 := by linarith [hge3, hlt]
+  rw [h3] at h4
+  have hom_le : π.om ≤ 1 := by by_contra hgt; have h2 : 2 ≤ π.om := Int.add_one_le_of_lt (lt_of_not_ge hgt); have hlin : 4 ≤ 2 * π.re - π.om := (by linarith [Int.add_one_le_of_lt hπ.1.1]); nlinarith
+  rcases eq_or_lt_of_le hπ.1.2 with hom0 | hom_pos
+  · exfalso; rw [← hom0] at h4; norm_num at h4; unfold eisenNormSq at h3; rw [← hom0] at h3
+    have hre1 : 1 ≤ π.re := by linarith [hπ.1.1, hom0]
+    have hre2 : π.re ≤ 2 := by nlinarith
+    rcases eq_or_lt_of_le hre1 with h1 | hg1
+    · rw [← h1] at h3; norm_num at h3
+    · rw [show π.re = 2 by linarith [Int.add_one_le_of_lt hg1]] at h3; norm_num at h3
+  · have hom1 : π.om = 1 := le_antisymm hom_le (Int.add_one_le_of_lt hom_pos)
+    rw [hom1] at h4
+    have hre2 : 2 ≤ π.re := Int.add_one_le_of_lt (hom1 ▸ hπ.1.1)
+    have hre_eq : π.re = 2 := by by_contra hne; have h3' : 3 ≤ π.re := Int.add_one_le_of_lt (lt_of_le_of_ne hre2 (Ne.symm hne)); nlinarith
+    exact EisenInt.ext hre_eq hom1
+
+@[reducible] def isEisenLPFDecProp (π α : EisenInt) : Prop :=
+  if 2 ≤ eisenNormSq α then isEisenPrimaryPrime π ∧ π ∣ α ∧ ∀ q ∈ eisenBoxDivisorList α, eisenLexLE π q
+  else if α = 0 then π = ⟨2, 1⟩ else False
+
+theorem isEisenLPF_iff_decProp (π α : EisenInt) : IsEisenLPF π α ↔ isEisenLPFDecProp π α := by
+  have hp21 : isEisenPrimaryPrime ⟨2, 1⟩ := by
+    rw [eisenPrime_iff_squareCutoff ⟨by norm_num, by norm_num⟩ (by unfold eisenNormSq; norm_num)]
+    intro δ _ hδ2 hsq _; unfold eisenNormSq at hδ2 hsq; norm_num at hsq; nlinarith
+  unfold isEisenLPFDecProp
+  by_cases h2 : 2 ≤ eisenNormSq α
+  · have hα_ne : α ≠ 0 := (eisenNormSq_pos_iff α).mp (by linarith)
+    rw [ite_eq_left h2]; constructor
+    · intro h; exact ⟨h.1, h.2.1, fun q hqm => h.2.2 q ((mem_eisenBoxDivisorList_iff hα_ne).mp hqm).1 ((mem_eisenBoxDivisorList_iff hα_ne).mp hqm).2⟩
+    · rintro ⟨hpr, hdvd, hmin⟩; exact ⟨hpr, hdvd, fun q hq hqd => hmin q ((mem_eisenBoxDivisorList_iff hα_ne).mpr ⟨hq, hqd⟩)⟩
+  · rw [ite_eq_right h2]; by_cases h0 : α = 0
+    · rw [ite_eq_left h0]; subst h0; constructor
+      · intro hlpf
+        have hle : eisenNormSq π ≤ 3 := by
+          have h := eisenLexLE_norm_le (hlpf.2.2 ⟨2, 1⟩ hp21 (dvd_zero _))
+          unfold eisenNormSq at h ⊢; linarith
+        rcases eisenPrimaryPrime_normSq_three_or_ge_four hlpf.1 with rfl | hge4
+        · rfl
+        · unfold eisenNormSq at hle hge4; linarith
+      · rintro rfl; refine ⟨hp21, dvd_zero _, fun q hq _ => ?_⟩
+        rcases eisenPrimaryPrime_normSq_three_or_ge_four hq with rfl | hge4
+        · exact Or.inr rfl
+        · exact Or.inl (Or.inl (by unfold eisenNormSq at hge4 ⊢; norm_num; linarith))
+    · rw [ite_eq_right h0]; constructor
+      · intro hlpf; have hle := eisenNormSq_le_of_dvd h0 hlpf.2.1; linarith [hlpf.1.2.1]
+      · intro hf; exact False.elim hf
+
+instance instDecidableRelIsEisenLPF : DecidableRel IsEisenLPF := fun π α =>
+  decidable_of_iff (isEisenLPFDecProp π α) (isEisenLPF_iff_decProp π α).symm
 
 theorem eisenLPF_square_cutoff {α π cof : EisenInt} (hαS : eisenInPrimaryS6 α) (h2 : 2 ≤ eisenNormSq α)
     (hnp : ¬ isEisenPrimaryPrime α) (hlpf : IsEisenLPF π α) (hfac : α = π * cof) :
@@ -447,14 +628,78 @@ theorem oddPvenLabeledGapPolynomial_113_127_witness :
   refine ⟨hG, hP, by unfold oddPvenLabeledGapPolynomial markedInteriorGapPolynomial; rw [hP, Finset.sum_singleton], hnone, by rw [hcnt 3]; norm_num, by rw [hcnt 5]; norm_num, by rw [hcnt 7]; norm_num, by rw [hcnt 11]; norm_num, ?_⟩
   rw [pvenToRunLengthHom_oddPvenLabeledGapPolynomial]; unfold oddCompositeRunPolynomial; rw [hP, Finset.sum_singleton, Nat.card_Ioo]; norm_num
 
-noncomputable def gaussLPFOf (α : GaussInt) : GaussInt := if h : 2 ≤ gaussNormSq α then Classical.choose (exists_isGaussLPF h) else 0
+def gaussLPFOf (α : GaussInt) : GaussInt :=
+  if 2 ≤ gaussNormSq α then
+    let N := (gaussNormSq α).toNat
+    let ds := ((List.range N).flatMap fun (i : ℕ) =>
+      (List.range (N + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : GaussInt)).filter
+        (fun q => if isGaussPrimaryPrime q ∧ q ∣ α then true else false)
+    match ds with
+    | [] => 0
+    | d :: rest => gaussMinLexList d rest
+  else 0
+
+private lemma mem_gaussBoxDiv_iff {α q : GaussInt} (hα : α ≠ 0) :
+    q ∈ (((List.range (gaussNormSq α).toNat).flatMap fun (i : ℕ) =>
+      (List.range ((gaussNormSq α).toNat + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : GaussInt)).filter
+        (fun q => if isGaussPrimaryPrime q ∧ q ∣ α then true else false)) ↔ isGaussPrimaryPrime q ∧ q ∣ α := by
+  rw [List.mem_filter]; constructor
+  · rintro ⟨_, h⟩; exact (iteBool_eq_true_pven _).mp h
+  · rintro ⟨hq, hqd⟩
+    have hle : q.re * q.re + q.im * q.im ≤ gaussNormSq α := by
+      rcases hqd with ⟨k, hk⟩; have hk_ne : k ≠ 0 := fun h0 => hα (by rw [hk, h0, mul_zero])
+      have hk1 : 1 ≤ gaussNormSq k := (gaussNormSq_pos_iff k).mpr hk_ne
+      have hmul := congrArg gaussNormSq hk; rw [gaussNormSq_mul] at hmul; unfold gaussNormSq at hmul hk1 ⊢; nlinarith [hq.2.1]
+    refine ⟨?_, (iteBool_eq_true_pven _).mpr ⟨hq, hqd⟩⟩
+    rw [List.mem_flatMap]; refine ⟨(q.re - 1).toNat, List.mem_range.mpr ?_, ?_⟩
+    · have hr1 : 1 ≤ q.re := Int.add_one_le_of_lt hq.1.1; have hsq : q.re ≤ q.re * q.re := by nlinarith
+      rw [← Int.ofNat_lt, Int.toNat_of_nonneg (by linarith), Int.toNat_of_nonneg (gaussNormSq_nonneg α)]; linarith [mul_self_nonneg q.im]
+    · rw [List.mem_map]; refine ⟨q.im.toNat, List.mem_range.mpr ?_, ?_⟩
+      · have him_nn : 0 ≤ q.im := hq.1.2
+        have hsq : q.im ≤ q.im * q.im := (eq_or_lt_of_le him_nn).elim (fun h0 => by rw [← h0]; norm_num) (fun hp => by have := Int.add_one_le_of_lt hp; nlinarith)
+        rw [← Int.ofNat_lt, Int.toNat_of_nonneg him_nn, Nat.cast_add, Nat.cast_one, Int.toNat_of_nonneg (gaussNormSq_nonneg α)]; linarith [mul_self_nonneg q.re]
+      · ext <;> [ (dsimp only; rw [Int.toNat_of_nonneg (by linarith [hq.1.1] : 0 ≤ q.re - 1)]; ring); exact Int.toNat_of_nonneg hq.1.2 ]
+
+private lemma gaussMinLexList_spec_pven : ∀ (xs : List GaussInt) (m : GaussInt),
+    gaussMinLexList m xs ∈ m :: xs ∧ ∀ q ∈ m :: xs, gaussLexLE (gaussMinLexList m xs) q
+  | [], m => ⟨List.mem_cons_self, fun q hq => (List.mem_singleton.mp hq) ▸ Or.inr rfl⟩
+  | x :: rest, m => by
+    simp only [gaussMinLexList]
+    by_cases hxm : gaussLexLT x m
+    · rw [ite_eq_left hxm]; obtain ⟨hm, hall⟩ := gaussMinLexList_spec_pven rest x
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_of_mem m List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'
+      · exact (hall x List.mem_cons_self).elim (fun h => Or.inl (gaussLexLT_trans h hxm)) (fun h => by rw [h]; exact Or.inl hxm)
+      · exact hall q hq'
+    · rw [ite_eq_right hxm]; obtain ⟨hm, hall⟩ := gaussMinLexList_spec_pven rest m
+      refine ⟨(List.mem_cons.mp hm).elim (fun heq => by rw [heq]; exact List.mem_cons_self) (fun hr => List.mem_cons_of_mem m (List.mem_cons_of_mem x hr)), fun q hq => ?_⟩
+      rcases List.mem_cons.mp hq with rfl | hq'; exact hall q List.mem_cons_self
+      rcases List.mem_cons.mp hq' with rfl | hq''
+      · exact (gaussLexLT_trichotomy q m).elim (fun h => absurd h hxm) (fun h => h.elim (fun heq => heq ▸ hall m List.mem_cons_self) (fun hgt => (hall m List.mem_cons_self).elim (fun h => Or.inl (gaussLexLT_trans h hgt)) (fun h => by rw [h]; exact Or.inl hgt)))
+      · exact hall q (List.mem_cons_of_mem m hq'')
+
 theorem isGaussLPF_gaussLPFOf {α : GaussInt} (h2 : 2 ≤ gaussNormSq α) : IsGaussLPF (gaussLPFOf α) α := by
-  unfold gaussLPFOf; rw [dite_eq_left h2]; exact Classical.choose_spec (exists_isGaussLPF h2)
+  have hα_ne : α ≠ 0 := (gaussNormSq_pos_iff α).mp (by linarith)
+  obtain ⟨π₀, hπ₀⟩ := exists_isGaussLPF h2
+  let ds := ((List.range (gaussNormSq α).toNat).flatMap fun (i : ℕ) =>
+    (List.range ((gaussNormSq α).toNat + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : GaussInt)).filter
+      (fun q => if isGaussPrimaryPrime q ∧ q ∣ α then true else false)
+  have hne : ds ≠ [] := fun hemp => by
+    have hm := (mem_gaussBoxDiv_iff hα_ne).mpr ⟨hπ₀.1, hπ₀.2.1⟩; change π₀ ∈ ds at hm; rw [hemp] at hm; simp at hm
+  unfold gaussLPFOf; rw [ite_eq_left h2]; dsimp only
+  cases hlst : ((List.range (gaussNormSq α).toNat).flatMap fun (i : ℕ) =>
+    (List.range ((gaussNormSq α).toNat + 1)).map fun (j : ℕ) => (⟨(i : ℤ) + 1, (j : ℤ)⟩ : GaussInt)).filter
+      (fun q => if isGaussPrimaryPrime q ∧ q ∣ α then true else false) with
+  | nil => exact absurd hlst hne
+  | cons d rest =>
+    obtain ⟨hm, hall⟩ := gaussMinLexList_spec_pven rest d
+    obtain ⟨hpr, hdvd⟩ := (mem_gaussBoxDiv_iff hα_ne).mp (hlst ▸ hm)
+    exact ⟨hpr, hdvd, fun q hq hqd => hall q (hlst ▸ (mem_gaussBoxDiv_iff hα_ne).mpr ⟨hq, hqd⟩)⟩
 theorem gaussLPFOf_eq_of_isGaussLPF {α π : GaussInt} (h2 : 2 ≤ gaussNormSq α) (hlpf : IsGaussLPF π α) : gaussLPFOf α = π :=
   isGaussLPF_unique (isGaussLPF_gaussLPFOf h2) hlpf
 
 def rowBaseX (y : ℤ) : ℕ := if y % 2 = 0 then 1 else 0
-noncomputable def gaussRowPrimeIndices (y : ℤ) (lo hi : ℕ) : Finset ℕ :=
+def gaussRowPrimeIndices (y : ℤ) (lo hi : ℕ) : Finset ℕ :=
   (Finset.Icc lo hi).filter (fun k => isGaussPrimaryPrime ⟨((rowBaseX y + 2 * k : ℕ) : ℤ), y⟩)
 noncomputable def gaussRowPvenGapPoly (y : ℤ) (lo hi : ℕ) : MvPolynomial (Option GaussInt) ℕ :=
   markedInteriorGapPolynomial (gaussRowPrimeIndices y lo hi) (fun x => gaussLPFOf ⟨(x : ℤ), y⟩) (rowBaseX y) 2
@@ -528,14 +773,14 @@ theorem gaussRowPvenGapPoly_y1_40_to_54_witness :
 
 -- SECTION 5: SUMMARY THEOREM FOR `Run4FPSKAndPvenClosureHub`
 theorem imaginary_pven_well_order_and_burau_gap_summary :
-    (∀ (α : EisenInt) (h2 : 2 ≤ eisenNormSq α), ∃ π : EisenInt, IsEisenLPF π α ∧ IsEisenGPF (Classical.choose (exists_isEisenGPF h2)) α) ∧
+    (∀ (α : EisenInt) (_h2 : 2 ≤ eisenNormSq α), ∃ π : EisenInt, IsEisenLPF π α ∧ IsEisenGPF (eisenGPFOf α) α) ∧
     ((⟨4, 2⟩ : EisenInt) = ⟨2, 0⟩ * ⟨2, 1⟩ ∧ IsEisenLPF ⟨2, 1⟩ ⟨4, 2⟩ ∧ ¬ IsEisenLPF ⟨2, 0⟩ ⟨4, 2⟩ ∧ bPulseEisen ⟨2, 0⟩ ⟨4, 2⟩ = 1) ∧
     (IsValidIdealHNF 23 ⟨2, 0, 1⟩ ∧ IsValidIdealHNF 23 ⟨2, 1, 1⟩ ∧ idealMul (⟨2, 0, 1⟩ : IdealHNF 23) ⟨2, 1, 1⟩ = ⟨2, 0, 2⟩) ∧
     (gaussNormConj ⟨1, 2⟩ = ⟨2, 1⟩ ∧ eisenNormConj ⟨3, 1⟩ = ⟨3, 2⟩) ∧
     (∀ lo hi : ℕ, pvenToRunLengthHom (oddPvenLabeledGapPolynomial lo hi) = oddCompositeRunPolynomial lo hi) ∧
     pvenToRunLengthHom (oddPvenLabeledGapPolynomial 56 63) = (Polynomial.X : Polynomial ℚ) ^ 6 ∧
     pvenToRunLengthHom (gaussRowPvenGapPoly 1 20 27) = (Polynomial.X : Polynomial ℚ) ^ 6 :=
-  ⟨fun _ h2 => ⟨Classical.choose (exists_isEisenLPF h2), Classical.choose_spec (exists_isEisenLPF h2), Classical.choose_spec (exists_isEisenGPF h2)⟩,
+  ⟨fun _ h2 => ⟨eisenLPFOf _, isEisenLPF_eisenLPFOf h2, isEisenGPF_eisenGPFOf h2⟩,
     ⟨pven_guard_e1_eisenstein_dyadic_priority.1, pven_guard_e1_eisenstein_dyadic_priority.2.2.2.2.2.2.2.1,
       pven_guard_e1_eisenstein_dyadic_priority.2.2.2.2.2.2.2.2.2.1, pven_guard_e1_eisenstein_dyadic_priority.2.2.2.2.2.2.2.2.2.2⟩,
     ⟨d23_dyadic_split_ideal_screen.1, d23_dyadic_split_ideal_screen.2.1, d23_dyadic_split_ideal_screen.2.2.2.2.1⟩,

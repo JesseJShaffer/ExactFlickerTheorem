@@ -1,0 +1,1571 @@
+{
+  "run_id": "Run9-PartIIB-OWF-Trapdoor-Crypto-Audit-Lab-C1",
+  "lab_mode": "exploratory",
+  "guardrail": "OWF-GUARD-1",
+  "elapsed_seconds": 4.9512,
+  "timings_seconds": {
+    "tdm_prime_pool_prep": 0.0985,
+    "semiprime_suite_generation": 0.1244,
+    "adversarial_vs_eft_benchmarks": 4.6714,
+    "five_mechanism_and_mod12_audits": 0.0567
+  },
+  "config": {
+    "bit_lengths": [
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ],
+    "instances_per_cell": 10,
+    "max_secant_steps": 25000,
+    "max_rho_steps": 250000,
+    "prng_seed": 20261130
+  },
+  "native_operator_receipts": {
+    "wave_shear_live_carrier_checks": 29352,
+    "b_pulse_and_tdm_checks": 1131343,
+    "semiprime_witness_107_checks": 360,
+    "secant_cayley_norm_mod12_checks": 480,
+    "phase_of_shift_210_checks": 240,
+    "phase_of_shift_420_checks": 240,
+    "mod12_four_rail_checks": 480,
+    "factorial_anchor_and_pk_checks": 19208,
+    "reciprocity_085_circle_switch_checks": 3
+  },
+  "bit_length_scaling_suites": {
+    "balanced_random": [
+      {
+        "bits": 24,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 121.2,
+          "mean_steps_solved": 121.2,
+          "mean_ms": 0.0191
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 20.8,
+          "mean_steps_solved": 20.8,
+          "mean_ms": 0.0146
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.9638
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.1624
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 87.8,
+          "mean_steps_solved": 87.8,
+          "mean_ms": 0.0486
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 402.6,
+          "mean_steps_solved": 402.6,
+          "mean_ms": 0.0926
+        }
+      },
+      {
+        "bits": 32,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 2687.4,
+          "mean_steps_solved": 2687.4,
+          "mean_ms": 0.4987
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 853.9,
+          "mean_steps_solved": 853.9,
+          "mean_ms": 0.237
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.2467
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.1933
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 276.4,
+          "mean_steps_solved": 276.4,
+          "mean_ms": 0.1467
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 4323.8,
+          "mean_steps_solved": 4323.8,
+          "mean_ms": 1.2886
+        }
+      },
+      {
+        "bits": 40,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 5,
+          "total": 10,
+          "success_rate": 0.5,
+          "mean_steps_all": 15619.2,
+          "mean_steps_solved": 6238.4,
+          "mean_ms": 3.1197
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 8038.0,
+          "mean_steps_solved": 8038.0,
+          "mean_ms": 2.2989
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.6859
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.7038
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1774.5,
+          "mean_steps_solved": 1774.5,
+          "mean_ms": 0.7835
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.7889
+        }
+      },
+      {
+        "bits": 48,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3941
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 1,
+          "total": 10,
+          "success_rate": 0.1,
+          "mean_steps_all": 23340.8,
+          "mean_steps_solved": 8408.0,
+          "mean_ms": 6.0268
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3364
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3136
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 6031.6,
+          "mean_steps_solved": 6031.6,
+          "mean_ms": 2.5128
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.6439
+        }
+      },
+      {
+        "bits": 56,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3607
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 3,
+          "total": 10,
+          "success_rate": 0.3,
+          "mean_steps_all": 20793.0,
+          "mean_steps_solved": 10976.67,
+          "mean_ms": 5.3888
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.238
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2466
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 26812.4,
+          "mean_steps_solved": 26812.4,
+          "mean_ms": 11.5994
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.6429
+        }
+      },
+      {
+        "bits": 64,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.3721
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 7.2976
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.4214
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.4055
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 61969.2,
+          "mean_steps_solved": 61969.2,
+          "mean_ms": 34.4839
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.7345
+        }
+      }
+    ],
+    "fermat_close": [
+      {
+        "bits": 24,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 2.1,
+          "mean_steps_solved": 2.1,
+          "mean_ms": 0.0011
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0099
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3035
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.5256
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 126.8,
+          "mean_steps_solved": 126.8,
+          "mean_ms": 0.0531
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 539.7,
+          "mean_steps_solved": 539.7,
+          "mean_ms": 0.1092
+        }
+      },
+      {
+        "bits": 32,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 5.0,
+          "mean_steps_solved": 5.0,
+          "mean_ms": 0.003
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.9,
+          "mean_steps_solved": 1.9,
+          "mean_ms": 0.0131
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.0033
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.8124
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 354.8,
+          "mean_steps_solved": 354.8,
+          "mean_ms": 0.1705
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 6332.3,
+          "mean_steps_solved": 6332.3,
+          "mean_ms": 1.7198
+        }
+      },
+      {
+        "bits": 40,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 18.2,
+          "mean_steps_solved": 18.2,
+          "mean_ms": 0.0062
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 4.9,
+          "mean_steps_solved": 4.9,
+          "mean_ms": 0.0154
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.9242
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 6.0618
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1252.4,
+          "mean_steps_solved": 1252.4,
+          "mean_ms": 0.6108
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 2.0642
+        }
+      },
+      {
+        "bits": 48,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 61.4,
+          "mean_steps_solved": 61.4,
+          "mean_ms": 0.0115
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 13.8,
+          "mean_steps_solved": 13.8,
+          "mean_ms": 0.0104
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2267
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.246
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 6042.8,
+          "mean_steps_solved": 6042.8,
+          "mean_ms": 2.4409
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.6265
+        }
+      },
+      {
+        "bits": 56,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 295.9,
+          "mean_steps_solved": 295.9,
+          "mean_ms": 0.0534
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 71.8,
+          "mean_steps_solved": 71.8,
+          "mean_ms": 0.0288
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2313
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.1932
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 22209.2,
+          "mean_steps_solved": 22209.2,
+          "mean_ms": 10.0542
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.6495
+        }
+      },
+      {
+        "bits": 64,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1363.1,
+          "mean_steps_solved": 1363.1,
+          "mean_ms": 0.2958
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 373.5,
+          "mean_steps_solved": 373.5,
+          "mean_ms": 0.1196
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.665
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.6327
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 63692.4,
+          "mean_steps_solved": 63692.4,
+          "mean_ms": 33.8494
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.8133
+        }
+      }
+    ],
+    "unbalanced_small_factor": [
+      {
+        "bits": 24,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 1,
+          "total": 10,
+          "success_rate": 0.1,
+          "mean_steps_all": 24361.5,
+          "mean_steps_solved": 18615.0,
+          "mean_ms": 3.4674
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 9402.6,
+          "mean_steps_solved": 9402.6,
+          "mean_ms": 2.0056
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2631
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2027
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 39.6,
+          "mean_steps_solved": 39.6,
+          "mean_ms": 0.0279
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 41.4,
+          "mean_steps_solved": 41.4,
+          "mean_ms": 0.0102
+        }
+      },
+      {
+        "bits": 32,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2045
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 6.3575
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.1897
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.214
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 60.4,
+          "mean_steps_solved": 60.4,
+          "mean_ms": 0.0418
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 125.7,
+          "mean_steps_solved": 125.7,
+          "mean_ms": 0.0307
+        }
+      },
+      {
+        "bits": 40,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2852
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 6.4231
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3965
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.1767
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 188.4,
+          "mean_steps_solved": 188.4,
+          "mean_ms": 0.0976
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 726.5,
+          "mean_steps_solved": 726.5,
+          "mean_ms": 0.1788
+        }
+      },
+      {
+        "bits": 48,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2733
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 6.3322
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.142
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.1237
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 543.6,
+          "mean_steps_solved": 543.6,
+          "mean_ms": 0.2399
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 4778.2,
+          "mean_steps_solved": 4778.2,
+          "mean_ms": 1.172
+        }
+      },
+      {
+        "bits": 56,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.3586
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 6.5919
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.2646
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 4.1607
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 409.2,
+          "mean_steps_solved": 409.2,
+          "mean_ms": 0.2115
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 5075.8,
+          "mean_steps_solved": 5075.8,
+          "mean_ms": 1.2476
+        }
+      },
+      {
+        "bits": 64,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.3593
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 7.5806
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.5805
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 25000.0,
+          "mean_steps_solved": null,
+          "mean_ms": 5.5019
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 454.0,
+          "mean_steps_solved": 454.0,
+          "mean_ms": 0.2951
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 4850.6,
+          "mean_steps_solved": 4850.6,
+          "mean_ms": 1.3696
+        }
+      }
+    ],
+    "smooth_shift_mod420_cayley": [
+      {
+        "bits": 24,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 2.1,
+          "mean_steps_solved": 2.1,
+          "mean_ms": 0.0012
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0037
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0012
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.001
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 121.9,
+          "mean_steps_solved": 121.9,
+          "mean_ms": 0.0497
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 533.3,
+          "mean_steps_solved": 533.3,
+          "mean_ms": 0.1351
+        }
+      },
+      {
+        "bits": 32,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 5.1,
+          "mean_steps_solved": 5.1,
+          "mean_ms": 0.0017
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.8,
+          "mean_steps_solved": 1.8,
+          "mean_ms": 0.0032
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0009
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0008
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 484.4,
+          "mean_steps_solved": 484.4,
+          "mean_ms": 0.1914
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 6246.2,
+          "mean_steps_solved": 6246.2,
+          "mean_ms": 1.5894
+        }
+      },
+      {
+        "bits": 40,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 19.5,
+          "mean_steps_solved": 19.5,
+          "mean_ms": 0.004
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 6.9,
+          "mean_steps_solved": 6.9,
+          "mean_ms": 0.0053
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.001
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0008
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 2196.4,
+          "mean_steps_solved": 2196.4,
+          "mean_ms": 0.8461
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.6474
+        }
+      },
+      {
+        "bits": 48,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 77.4,
+          "mean_steps_solved": 77.4,
+          "mean_ms": 0.0142
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 26.3,
+          "mean_steps_solved": 26.3,
+          "mean_ms": 0.01
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.2,
+          "mean_steps_solved": 1.2,
+          "mean_ms": 0.0011
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1.0,
+          "mean_steps_solved": 1.0,
+          "mean_ms": 0.0009
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 5961.2,
+          "mean_steps_solved": 5961.2,
+          "mean_ms": 2.3757
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.6342
+        }
+      },
+      {
+        "bits": 56,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 319.6,
+          "mean_steps_solved": 319.6,
+          "mean_ms": 0.0559
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 107.1,
+          "mean_steps_solved": 107.1,
+          "mean_ms": 0.037
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 3.5,
+          "mean_steps_solved": 3.5,
+          "mean_ms": 0.0019
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 2.0,
+          "mean_steps_solved": 2.0,
+          "mean_ms": 0.0012
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 26870.0,
+          "mean_steps_solved": 26870.0,
+          "mean_ms": 11.9756
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.7425
+        }
+      },
+      {
+        "bits": 64,
+        "instances": 10,
+        "fermat_classical": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 1389.4,
+          "mean_steps_solved": 1389.4,
+          "mean_ms": 0.3138
+        },
+        "eft_secant_cayley_mod12": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 463.6,
+          "mean_steps_solved": 463.6,
+          "mean_ms": 0.156
+        },
+        "eft_phase_of_shift_210": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 13.8,
+          "mean_steps_solved": 13.8,
+          "mean_ms": 0.0047
+        },
+        "eft_phase_of_shift_420": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 7.2,
+          "mean_steps_solved": 7.2,
+          "mean_ms": 0.0027
+        },
+        "pollard_rho_brent": {
+          "solved": 10,
+          "total": 10,
+          "success_rate": 1.0,
+          "mean_steps_all": 101014.0,
+          "mean_steps_solved": 101014.0,
+          "mean_ms": 52.4337
+        },
+        "eft_107_tdm_pulse_scan": {
+          "solved": 0,
+          "total": 10,
+          "success_rate": 0.0,
+          "mean_steps_all": 6542.0,
+          "mean_steps_solved": null,
+          "mean_ms": 1.8169
+        }
+      }
+    ]
+  },
+  "empirical_log2_step_slopes_per_bit": {
+    "balanced_random": {
+      "fermat_classical": 0.558844,
+      "eft_secant_cayley_mod12": 0.537132,
+      "eft_phase_of_shift_210": null,
+      "eft_phase_of_shift_420": null,
+      "pollard_rho_brent": 0.246002,
+      "eft_107_tdm_pulse_scan": 0.42811
+    },
+    "fermat_close": {
+      "fermat_classical": 0.236167,
+      "eft_secant_cayley_mod12": 0.214066,
+      "eft_phase_of_shift_210": null,
+      "eft_phase_of_shift_420": null,
+      "pollard_rho_brent": 0.232274,
+      "eft_107_tdm_pulse_scan": 0.444063
+    },
+    "unbalanced_small_factor": {
+      "fermat_classical": null,
+      "eft_secant_cayley_mod12": null,
+      "eft_phase_of_shift_210": null,
+      "eft_phase_of_shift_420": null,
+      "pollard_rho_brent": 0.097875,
+      "eft_107_tdm_pulse_scan": 0.189593
+    },
+    "smooth_shift_mod420_cayley": {
+      "fermat_classical": 0.238382,
+      "eft_secant_cayley_mod12": 0.228209,
+      "eft_phase_of_shift_210": 0.087922,
+      "eft_phase_of_shift_420": 0.061571,
+      "pollard_rho_brent": 0.240338,
+      "eft_107_tdm_pulse_scan": 0.443745
+    }
+  },
+  "mod12_cayley_rail_audit": {
+    "unordered_rail_pairs_per_N_mod12": {
+      "1": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          11,
+          11
+        ]
+      ],
+      "5": [
+        [
+          1,
+          5
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "7": [
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "11": [
+        [
+          1,
+          11
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    "cayley_norm_mod12_all_prime_pairs_gt3": 1,
+    "allowed_M_mod6_given_N_mod12": {
+      "1": [
+        1,
+        5
+      ],
+      "5": [
+        3
+      ],
+      "7": [
+        2,
+        4
+      ],
+      "11": [
+        0
+      ]
+    },
+    "max_rail_reduction_factor": 6,
+    "sig4_factorization_dependence": "fullMod12Sig4(p*q) = (Omega_i, Omega_omega, Omega_{sqrt(3)}, Omega_12) distinguishes (1,1) sig4=(4,4,4,8) from (5,5) sig4=(4,2,2,4) even though both satisfy N === 1 (mod 12), meaning fullMod12Sig4(N) leaks rail pair ONLY after N is factored (protected by Quadratic Residuosity)."
+  },
+  "five_mechanism_toolkit_tests": {
+    "factorial_primorial_korial_anchoring": {
+      "anchors": [
+        {
+          "anchor_name": "5!_factorial",
+          "A": 120,
+          "phi_A": 32,
+          "coprime_retention_ratio": 0.266667,
+          "linear_filter_speedup_x": 3.75,
+          "bit_len_A": 7,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "6!_factorial",
+          "A": 720,
+          "phi_A": 192,
+          "coprime_retention_ratio": 0.266667,
+          "linear_filter_speedup_x": 3.75,
+          "bit_len_A": 10,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "7!_factorial",
+          "A": 5040,
+          "phi_A": 1152,
+          "coprime_retention_ratio": 0.228571,
+          "linear_filter_speedup_x": 4.375,
+          "bit_len_A": 13,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "K(4,4)_7!/3!",
+          "A": 840,
+          "phi_A": 192,
+          "coprime_retention_ratio": 0.228571,
+          "linear_filter_speedup_x": 4.375,
+          "bit_len_A": 10,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "P4#_primorial",
+          "A": 210,
+          "phi_A": 48,
+          "coprime_retention_ratio": 0.228571,
+          "linear_filter_speedup_x": 4.375,
+          "bit_len_A": 8,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "P5#_primorial",
+          "A": 2310,
+          "phi_A": 480,
+          "coprime_retention_ratio": 0.207792,
+          "linear_filter_speedup_x": 4.8125,
+          "bit_len_A": 12,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "P6#_primorial",
+          "A": 30030,
+          "phi_A": 5760,
+          "coprime_retention_ratio": 0.191808,
+          "linear_filter_speedup_x": 5.2135,
+          "bit_len_A": 15,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "(6!)^2_squarorial",
+          "A": 518400,
+          "phi_A": 138240,
+          "coprime_retention_ratio": 0.266667,
+          "linear_filter_speedup_x": 3.75,
+          "bit_len_A": 19,
+          "materializable_in_ram": true
+        },
+        {
+          "anchor_name": "13!_64bit_sqrt_wall",
+          "A": 6227020800,
+          "phi_A": 1194393600,
+          "coprime_retention_ratio": 0.191808,
+          "linear_filter_speedup_x": 5.2135,
+          "bit_len_A": 33,
+          "materializable_in_ram": false
+        }
+      ],
+      "conclusion": "Anchoring linearizes modular coprime-slot filtering to O(1) lookup per Wave-0 slot (210 gives 4.38x, 30030 gives 5.21x), but phi(A)/A decays only at Mertens rate O(1 / log log A) while A = N! explodes super-exponentially (13! > 6.2e9 slots for 64-bit sqrt(N))."
+    },
+    "reciprocity_085_bangZeroCircleSwitch": {
+      "checks": [
+        {
+          "N": 10403,
+          "p": 101,
+          "q": 103,
+          "J_R_of_plus_p": -103.0,
+          "J_R_of_minus_q": 101.0,
+          "pole_fixed_err": 0.0,
+          "search_interval_reduction": "[3, 10403] -> [3, 101] (multiplicative symmetry, still O(sqrt(N)))"
+        },
+        {
+          "N": 16843009,
+          "p": 257,
+          "q": 65537,
+          "J_R_of_plus_p": -65537.0,
+          "J_R_of_minus_q": 257.0,
+          "pole_fixed_err": 1e-12,
+          "search_interval_reduction": "[3, 16843009] -> [3, 4104] (multiplicative symmetry, still O(sqrt(N)))"
+        },
+        {
+          "N": 10969629647,
+          "p": 104729,
+          "q": 104743,
+          "J_R_of_plus_p": -104743.0,
+          "J_R_of_minus_q": 104729.0,
+          "pole_fixed_err": 1.5e-11,
+          "search_interval_reduction": "[3, 10969629647] -> [3, 104735] (multiplicative symmetry, still O(sqrt(N)))"
+        }
+      ],
+      "conclusion": "J_{sqrt(N)}(+d) = -u is an exact involution swapping small divisors d <= sqrt(N) with large cofactors -u, collapsing [3, N] to [3, sqrt(N)], but does not beat O(sqrt(N)) for balanced factors."
+    },
+    "pk_025_operator_separation": {
+      "raster_anchor": 720,
+      "raster_max_n": 72000,
+      "coprime_30_odd_class_counts": {
+        "P_A_prime": 7125,
+        "SQ_A_prime_square": 53,
+        "P_2_semiprime_sqf": 8889,
+        "higher_omega_nonsqf": 909,
+        "P_ge3_sqf": 2223
+      },
+      "conclusion": "#025 ownedPurePkSlice achieves 100% exact separation of P_2 semiprimes vs P_{>=3} vs SQ_A inside a pre-factored Wave RASTER, but evaluating Omega(N) / squarefreeness on an arbitrary large cryptographic N without a RASTER is at least as hard as factoring / Mobius parity."
+    }
+  },
+  "owf_guard_1": {
+    "guardrail_id": "OWF-GUARD-1",
+    "status": "ACTIVE",
+    "statement": "EFT geometric and congruence operators (#107 SemiprimeWitness, SecantParabola, CayleyCone norm % 12 = 1, Mod-12 4-rail, phase_of_shift 210/420 | (E - F), Factorial/Primorial coset anchoring, #085 reciprocity, and #025 P_k separation) yield strictly constant-factor (O(1) bits: <= 6x from Mod-12/CayleyCone, <= 210x when 420 | (E - F) shift is leaked) or weak-key-only speedups. On balanced random semiprimes N = p*q with p, q ~ sqrt(N), EFT operators do NOT achieve sub-exponential factorization and remain strictly bounded by O(sqrt(N)) / Fermat O(N^(1/2)) barriers (vs. Pollard rho O(N^(1/4)), empirical log2 slope ~0.25/bit). Gains concentrate exclusively on weak-key regimes: Fermat-close |p - q| <= O(N^(3/8)), small unbalanced factor p <= 16-bit, or known 210/420-aligned shift (E - F). No production RSA/OWF break is claimed; symmetric OWF diffusion is audited separately in OWF-GUARD-2.",
+    "empirical_64bit_separation": {
+      "balanced_random_64b_eft_secant_solved": 0,
+      "balanced_random_64b_pollard_rho_solved": 10,
+      "balanced_random_pollard_rho_log2_slope_per_bit": 0.246002,
+      "fermat_close_64b_eft_secant_solved": 10,
+      "fermat_close_64b_fermat_vs_eft_steps": {
+        "classical_fermat": 1363.1,
+        "eft_secant_cayley_mod12": 373.5
+      },
+      "unbalanced_64b_eft_107_tdm_solved": 10,
+      "smooth_shift_420_64b_fermat_vs_shift_steps": {
+        "classical_fermat": 1389.4,
+        "eft_secant_cayley_mod12": 463.6,
+        "eft_phase_of_shift_210": 13.8,
+        "eft_phase_of_shift_420": 7.2
+      }
+    },
+    "non_claims": [
+      "No production cryptographic security or post-quantum security claims are made.",
+      "Symmetric OWF/hash properties are never conflated with asymmetric semiprime trapdoors."
+    ]
+  },
+  "self_audit_nff_law_2c": {
+    "files_scanned": [
+      "probe_c1_semiprime_fallout_audit.py",
+      "receipt_c1.json"
+    ],
+    "ast_hits": [],
+    "regex_hits": [],
+    "total_forbidden_hits": 0,
+    "audit_passed": true
+  },
+  "total_forbidden_hits": 0,
+  "audit_passed": true,
+  "all_checks_ok": true
+}
