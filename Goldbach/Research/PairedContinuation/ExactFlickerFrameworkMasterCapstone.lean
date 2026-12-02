@@ -7,6 +7,8 @@ public import Goldbach.Research.PairedContinuation.OppermannTwoShellM4AndBilinea
 public import Goldbach.Research.PairedContinuation.OMCPureRatchetCore
 public import Goldbach.Research.PairedContinuation.OperationalWaveSumCommRingAndWalkBridge
 public import Goldbach.Research.PairedContinuation.OddChannelInvarianceMod12AndSquierConeBridge
+public import Goldbach.Research.PairedContinuation.EisensteinComplexOMCPvenGuardAndConeBridge
+public import Goldbach.Research.PairedContinuation.Korial105120121Class3HybridAndShadowBombBridge
 
 set_option autoImplicit false
 
@@ -31,6 +33,8 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OppermannTwoShellM
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OMCPureRatchetCore
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OperationalWaveSumCommRingAndWalkBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OddChannelInvarianceMod12AndSquierConeBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.EisensteinComplexOMCPvenGuardAndConeBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Korial105120121Class3HybridAndShadowBombBridge
 
 /-!
 # ExactFlickerFramework Master Capstone (`L5`, Run 12A)
@@ -261,6 +265,48 @@ theorem exactFlickerTheorem_unconditional_master_capstone :
   ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
    pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
    pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval⟩
+
+/-- Pillar 7 (`Run 12B`): Eisenstein `ℤ[ω]` 2D Complex OMC + `R12-GUARD-ZW1` + Cayley `T_2` ↔ Squier `H_3` Cone
+    + `105/120/121` Class-3 Hybrid + K-orial parity/channel-isolation switches + `Δ³ = 0` Shadow Bomb. -/
+abbrev Pillar7Run12BEisensteinKorialShadowBomb : Prop :=
+  (∀ (E : ℤ × ℤ) (W_win : Finset (ℤ × ℤ)),
+    (eisenOmcLowerPrimes2D W_win).card = (eisenOmcWitnessPA2D E W_win).card + (eisenOmcMissSet2D E W_win).card ∧
+    (eisenOmcWitnessPA2D E W_win).card + W_win.card =
+      (eisenOmcLowerPrimes2D W_win).card + (eisenOmcUpperPrimes2D E W_win).card + (eisenOmcCCSet2D E W_win).card) ∧
+  (∀ {E : ℤ × ℤ} {W_win : Finset (ℤ × ℤ)} {M : ℕ},
+    (∀ α ∈ W_win, 2 ≤ eisenNormSq2D (E.1 - α.1, E.2 - α.2) ∧ eisenNormSq2D (E.1 - α.1, E.2 - α.2) ≤ M) →
+    let P_bank := eisenPrimeBank2D M
+    (P_bank : Set (ℤ × ℤ)).PairwiseDisjoint (eisenLpfSlice2D E W_win) ∧
+    (∑ π ∈ P_bank, (eisenLpfSlice2D E W_win π).card) = (eisenOmcMissSet2D E W_win).card) ∧
+  (∀ (E₀ a b : ℤ), E₀ % 3 ≠ 1 → 2 ≤ a → 2 ≤ b → a + b = E₀ → ¬ (IsEisenPrime2D (a, 0) ∧ IsEisenPrime2D (b, 0))) ∧
+  (∀ (a b : ℤ), (a : ℚ) ^ 2 + (b : ℚ) ^ 2 ≠ 0 →
+    (chebyshevT 2 (((a : ℚ) ^ 2 - (b : ℚ) ^ 2) / ((a : ℚ) ^ 2 + (b : ℚ) ^ 2)) > 0 ↔ a ^ 4 + b ^ 4 > 6 * a ^ 2 * b ^ 2)) ∧
+  (Nat.Prime 113 ∧ Nat.Prime 127 ∧ Finset.Icc 114 126 = class1Core120 ∪ (primorialBridge105 ∪ squareOnset121)) ∧
+  (korial 4 4 = 840 ∧ korial 20 3 = 9240 ∧ korial 17 3 % 12 = 6 ∧ korial 11 3 % 12 = 0 ∧
+    (∑ k ∈ Finset.range 11, wOrthZ 11 (100 + (k : ℤ) * 840) * wOrthZ 11 (720 - (100 + (k : ℤ) * 840))) = -11 ∧
+    (∑ k ∈ Finset.range 11, wOrthZ 11 (100 + (k : ℤ) * 840) * wOrthZ 11 (770 - (100 + (k : ℤ) * 840))) = 110) ∧
+  (∀ D A r : ℤ, ∀ j : ℕ, iterFwdDiff 3 (fun t => D * (A * (t : ℤ) + r) ^ 2) j = 0)
+
+theorem pillar7_eisenstein_korial_shadowBomb_unification : Pillar7Run12BEisensteinKorialShadowBomb :=
+  ⟨eisen_omc_six_cardinality_conservation_2d,
+   fun hwin => ⟨(eisen_disjoint_lpf_owner_partition_2d hwin).1, (eisen_disjoint_lpf_owner_partition_2d hwin).2.1⟩,
+   r12_guard_zw1_real_axis_collapse,
+   chebyshevT_two_pos_iff_squier_cone,
+   ⟨class3_hybrid_105_120_121_gap_113_127.1, class3_hybrid_105_120_121_gap_113_127.2.1,
+    class3_hybrid_105_120_121_gap_113_127.2.2.2.2.1⟩,
+   ⟨korial_halfFactorial_and_parity_switches.1, korial_halfFactorial_and_parity_switches.2.2.1,
+    korial_halfFactorial_and_parity_switches.2.2.2.2.1, korial_halfFactorial_and_parity_switches.2.2.2.2.2.2,
+    korial_840_q11_channel_isolation_switch.2.2.1, korial_840_q11_channel_isolation_switch.2.2.2⟩,
+   fun D A r j => (shadowBomb_iterFwdDiff3_zero D A r j).2.2⟩
+
+theorem exactFlickerTheorem_v2_0_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification⟩
 
 end
 
