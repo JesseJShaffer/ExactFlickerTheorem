@@ -19,6 +19,8 @@ public import Goldbach.Research.PairedContinuation.LegendreHeadAlignedPulseAndPh
 public import Goldbach.Research.PairedContinuation.HigherDegreeTwoBandPolynomialBypassBridge
 public import Goldbach.Research.PairedContinuation.LegendreExactSpeciesAndOverlapCreditBridge
 public import Goldbach.Research.PairedContinuation.SixSevenEightBandBypassAndRationalScalingBridge
+public import Goldbach.Research.PairedContinuation.CenteredDivisorPhaseAndGrowingWheelBridge
+public import Goldbach.Research.PairedContinuation.AdaptiveTailDepthAndFixedCoreObstructionBridge
 
 set_option autoImplicit false
 
@@ -55,6 +57,8 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreHeadAligne
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HigherDegreeTwoBandPolynomialBypassBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreExactSpeciesAndOverlapCreditBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SixSevenEightBandBypassAndRationalScalingBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CenteredDivisorPhaseAndGrowingWheelBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.AdaptiveTailDepthAndFixedCoreObstructionBridge
 open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone (LegendreConjectureTarget)
 open ExactFlickerTheorem.Topologies.ModularSignatures (chi4Nat)
 open ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules (gpfOf gpfShellPrecursor)
@@ -684,6 +688,33 @@ theorem exactFlickerTheorem_v2_5_0_master_capstone :
    pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
    pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge,
    pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge⟩
+
+/-- Pillar 13 (`Run 20` / `v2.6.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` `ℝ`/`ℂ`) centered divisor
+    remainder, all-`r` anchored-core & coset-bisected product Bonferroni, `δ = 0` receivers (`21-M2`),
+    adaptive clip-exact depth cutoff, Depth-2 obstruction, & `KFlexp` absorption (`21-M4`). -/
+def Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge : Prop :=
+  Pillar13CenteredPhaseAndBonferroniBundle ∧ Pillar13AdaptiveTailDepthAndObstructionBundle
+
+theorem pillar13_run20_centeredPhase_bonferroni_and_adaptiveDepth_bridge :
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge :=
+  ⟨pillar13CenteredPhaseAndBonferroniBundle_holds, pillar13AdaptiveTailDepthAndObstructionBundle_holds⟩
+
+theorem exactFlickerTheorem_v2_6_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge, pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
+   pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge,
+   pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge,
+   pillar13_run20_centeredPhase_bonferroni_and_adaptiveDepth_bridge⟩
 
 end
 
