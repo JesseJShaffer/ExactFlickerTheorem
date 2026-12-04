@@ -22,7 +22,9 @@ open PrimePulseGenerator.FactorialPrimorialGeneratorSource
 open ExactSpecies.SixRail_EvenSpecies
 
 theorem squarefree_width_mod_twelve {W : ℕ} (h6 : 6 ∣ W) (hfree : Squarefree W) : W%12 = 6 := by
-  have h4 : ¬4 ∣ W := fun h => (by decide : ¬IsUnit (2 : ℕ)) (hfree 2 h)
+  have h4 : ¬4 ∣ W := fun h => by
+    have hu := Nat.isUnit_iff.mp (hfree 2 h)
+    norm_num at hu
   omega
 
 /-- A squarefree even primorial divisible by three has width 6 modulo 12.
@@ -143,7 +145,7 @@ theorem core_singleton_iff (E : ℕ) : oddCoreSpecies5Of E = .Core_Singleton ↔
 private theorem core_of_odd_midpoint {M : ℕ} (hM : M%2 = 1) : evenOddCore (2*M) = M := by
   let α := evenTwoAdicDepth (2*M)
   obtain ⟨hd, hn⟩ := Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec_spec
-    (n := 2*M) (p := 2) (by omega) (by decide)
+    (n := 2*M) (p := 2) (by omega) (by norm_num)
   change 2^α ∣ 2*M at hd
   change ¬ 2^(α+1) ∣ 2*M at hn
   have hα : α = 1 := by
@@ -246,15 +248,15 @@ private theorem mixed_core_of_depths {E : ℕ} (hE : 2 ≤ E) (he : E%2 = 0)
     by_contra h
     rw [show U = 0 by omega, mul_zero] at hrec
     omega
-  have hu5 := (lift 5 (by decide)).mp h5
-  have hu9 := (lift 9 (by decide)).mp h9
-  have h3 := depth_from_consecutive_powers (p := 3) (d := 2) hu (by decide) hu9
-    (fun h => h27 ((lift 27 (by decide)).mpr h))
-  have h5' := depth_from_consecutive_powers (p := 5) (d := 1) hu (by decide) hu5
-    (fun h => h25 ((lift 25 (by decide)).mpr h))
+  have hu5 := (lift 5 (by norm_num)).mp h5
+  have hu9 := (lift 9 (by norm_num)).mp h9
+  have h3 := depth_from_consecutive_powers (p := 3) (d := 2) hu (by norm_num) hu9
+    (fun h => h27 ((lift 27 (by norm_num)).mpr h))
+  have h5' := depth_from_consecutive_powers (p := 5) (d := 1) hu (by norm_num) hu5
+    (fun h => h25 ((lift 25 (by norm_num)).mpr h))
   have hmem3 : 3 ∈ primeSupportFinset U := (mem_primeDivisorSupport_iff hu).mpr
-    ⟨by decide, dvd_trans (by decide : 3 ∣ 9) hu9⟩
-  have hmem5 : 5 ∈ primeSupportFinset U := (mem_primeDivisorSupport_iff hu).mpr ⟨by decide,hu5⟩
+    ⟨Nat.prime_three, dvd_trans ⟨3, rfl⟩ hu9⟩
+  have hmem5 : 5 ∈ primeSupportFinset U := (mem_primeDivisorSupport_iff hu).mpr ⟨by norm_num,hu5⟩
   have hk : linExp (eDepthExec U 5) ≤ I.k :=
     Finset.single_le_sum (f := fun p => linExp (eDepthExec U p)) (fun _ _ => Nat.zero_le _) hmem5
   have hj : sqInd (eDepthExec U 3) ≤ I.j :=

@@ -118,7 +118,7 @@ def primeMask (H : ℕ) : ℕ :=
 
 theorem primeMask_bit (H n : ℕ) :
     (primeMask H).testBit n = true ↔ n ≤ H ∧ n.Prime := by
-  have low : (3 : ℕ).testBit n = decide (n < 2) := Nat.testBit_two_pow_sub_one 2 n
+  have low := Nat.testBit_two_pow_sub_one 2 n; rw [show 2 ^ 2 - 1 = 3 by norm_num] at low
   simp only [primeMask,Nat.testBit_and,Nat.testBit_xor,Nat.testBit_or,Nat.testBit_two_pow_sub_one,low]
   by_cases hb : n ≤ H
   · have hw : n < H+1 := Nat.lt_succ_of_le hb

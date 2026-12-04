@@ -28,8 +28,8 @@ def parentSegment (lo width z : ℕ) : ℕ :=
 theorem parentSegment_bit (A lo width z i : ℕ) :
     (parentSegment lo width z).testBit i = true ↔
       i < width ∧ 2 ≤ lo+i ∧ earlierOwnersClear A z (lo+i) := by
-  have low := Nat.testBit_two_pow_sub_one 2 (lo+i)
-  change (3 : ℕ).testBit (lo+i) = decide (lo+i < 2) at low
+  have low := Nat.testBit_two_pow_sub_one 2 (lo + i)
+  rw [show 2 ^ 2 - 1 = 3 by norm_num] at low
   rw [parentSegment, Nat.testBit_and, Nat.testBit_xor, Nat.testBit_or,
     Nat.testBit_shiftRight, low, Nat.testBit_two_pow_sub_one]
   by_cases hi : i < width
@@ -234,7 +234,7 @@ private theorem parentSegmentFast_sound {A lo width i : ℕ}
     i < width ∧ 2 ≤ lo + i ∧ earlierOwnersClear A 3701 (lo + i) := by
   have hpow : (1 : ℕ) <<< width = 2 ^ width := Nat.one_shiftLeft width
   have low := Nat.testBit_two_pow_sub_one 2 (lo + i)
-  change (3 : ℕ).testBit (lo + i) = decide (lo + i < 2) at low
+  rw [show 2 ^ 2 - 1 = 3 by norm_num] at low
   rw [parentSegmentFast, hpow, Nat.testBit_and, Nat.testBit_xor, Nat.testBit_or,
     Nat.testBit_shiftRight, low, Nat.testBit_two_pow_sub_one] at h
   have hi : i < width := by

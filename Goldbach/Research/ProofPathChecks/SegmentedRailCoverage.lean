@@ -93,7 +93,7 @@ def segmentPrime (lo width : ℕ) : ℕ :=
 /-- Every address, including zero, one and the prime source itself, has its usual prime bit. -/
 theorem segmentPrime_bit (lo width i : ℕ) :
     (segmentPrime lo width).testBit i=true ↔ i<width ∧ (lo+i).Prime := by
-  have low : (3 : ℕ).testBit (lo+i) = decide (lo+i<2) := Nat.testBit_two_pow_sub_one 2 _
+  have low := Nat.testBit_two_pow_sub_one 2 (lo + i); rw [show 2 ^ 2 - 1 = 3 by norm_num] at low
   rw [segmentPrime, Nat.testBit_and, Nat.testBit_xor, Nat.testBit_or, Nat.testBit_shiftRight,
     low, Nat.testBit_two_pow_sub_one]
   by_cases hi : i<width

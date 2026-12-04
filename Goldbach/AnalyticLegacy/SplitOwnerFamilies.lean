@@ -22,14 +22,18 @@ private theorem disjoint_reflections {E q r : ℕ} (hE : 169≤E) (he : E%2=0)
   intro p hx hy
   obtain ⟨hp,_,hd⟩ := mem_squareStrikes.mp hx
   rcases shape with ⟨rfl,rfl⟩|⟨rfl,rfl,h3⟩
-  · have d : p∣2 := shared_source_spacing (by decide : 5≤7) (by omega : 7≤E) hx hy
+  · have d : p∣2 := shared_source_spacing (by norm_num : 5≤7) (by omega : 7≤E) hx hy
     have eq := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp d
     subst p
     omega
-  · have d : p∣12 := shared_source_spacing (by decide : 7≤19) (by omega : 19≤E) hx hy
-    have small := Nat.le_of_dvd (by decide : 0<12) d
-    have cases : ∀ t∈Finset.range 13, Nat.Prime t → t∣12 → t=2 ∨ t=3 := by decide
-    rcases cases p (Finset.mem_range.mpr (by omega)) hp d with rfl|rfl <;> omega
+  · have d : p∣12 := shared_source_spacing (by norm_num : 7≤19) (by omega : 19≤E) hx hy
+    have h23 : p=2 ∨ p=3 := by
+      rcases hp.dvd_mul.mp (show p ∣ 2 * (2 * 3) from d) with h2 | h6
+      · exact Or.inl ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h2)
+      · rcases hp.dvd_mul.mp h6 with h2 | h3
+        · exact Or.inl ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h2)
+        · exact Or.inr ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp h3)
+    rcases h23 with rfl|rfl <;> omega
 
 private theorem template {e q r b : ℕ} (unit : b.Coprime 1716) (small : b<1716)
     (shape : q=5 ∧ r=7 ∨ q=7 ∧ r=19 ∧ e%3=2)
@@ -39,11 +43,13 @@ private theorem template {e q r b : ℕ} (unit : b.Coprime 1716) (small : b<1716
       11∈squareStrikes (E-q) ∧ 13∈squareStrikes (E-r) ∧
       Disjoint (squareStrikes (E-q)) (squareStrikes (E-r)) := by
   obtain ⟨a,hbig,ha,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (N+200+q*r)
-    (by decide : 1716≠0) unit
+    (by norm_num : 1716≠0) unit
   change a%1716=b%1716 at hmod
   rw [Nat.mod_eq_of_lt small] at hmod
-  have hq : q.Prime ∧ 5≤q ∧ 0<q := by rcases shape with ⟨rfl,_⟩|⟨rfl,_⟩ <;> decide
-  have hr : r.Prime ∧ q<r := by rcases shape with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩ <;> decide
+  have hq : q.Prime ∧ 5≤q ∧ 0<q := by
+    rcases shape with ⟨rfl,_⟩|⟨rfl,_⟩ <;> exact ⟨by norm_num, by norm_num, by norm_num⟩
+  have hr : r.Prime ∧ q<r := by
+    rcases shape with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩ <;> exact ⟨by norm_num, by norm_num⟩
   have qr : r≤q*r := by simpa using Nat.mul_le_mul_right r hq.2.2
   have pos := Nat.mul_pos hq.2.2 hr.1.pos
   have lift := Nat.div_add_mod a 1716
@@ -54,8 +60,8 @@ private theorem template {e q r b : ℕ} (unit : b.Coprime 1716) (small : b<1716
     have := Nat.le_of_dvd pos hd
     omega
   refine ⟨a+q*r,a,by omega,rail',⟨ha,hu,hq.1,hr.1,hq.2.1,hr.2,rfl⟩,
-    mem_squareStrikes.mpr ⟨by decide,by norm_num; omega,?_⟩,
-    mem_squareStrikes.mpr ⟨by decide,by norm_num; omega,?_⟩,?_⟩
+    mem_squareStrikes.mpr ⟨by norm_num,by norm_num; omega,?_⟩,
+    mem_squareStrikes.mpr ⟨by norm_num,by norm_num; omega,?_⟩,?_⟩
   · omega
   · omega
   · apply disjoint_reflections (by omega) (by omega)
@@ -79,12 +85,12 @@ theorem split_rows_all_six (e N : ℕ) (he : e∈({0,2,4,6,8,10} : Finset ℕ)) 
     exact Exists.intro E (Exists.intro a (Exists.intro q (Exists.intro r hits)))
   simp only [Finset.mem_insert,Finset.mem_singleton] at he
   rcases he with rfl|rfl|rfl|rfl|rfl|rfl
-  · apply assign (q:=5) (r:=7) (b:=817) <;> decide
-  · apply assign (q:=7) (r:=19) (b:=1381) <;> decide
-  · apply assign (q:=5) (r:=7) (b:=245) <;> decide
-  · apply assign (q:=5) (r:=7) (b:=1675) <;> decide
-  · apply assign (q:=7) (r:=19) (b:=523) <;> decide
-  · apply assign (q:=5) (r:=7) (b:=1103) <;> decide
+  · apply assign (q:=5) (r:=7) (b:=817) <;> norm_num
+  · apply assign (q:=7) (r:=19) (b:=1381) <;> norm_num
+  · apply assign (q:=5) (r:=7) (b:=245) <;> norm_num
+  · apply assign (q:=5) (r:=7) (b:=1675) <;> norm_num
+  · apply assign (q:=7) (r:=19) (b:=523) <;> norm_num
+  · apply assign (q:=5) (r:=7) (b:=1103) <;> norm_num
 
 /-- Quantifying the factor separately at each source disagrees with retaining
 one factor through the square-root frontier, on every rail without a size ceiling. -/

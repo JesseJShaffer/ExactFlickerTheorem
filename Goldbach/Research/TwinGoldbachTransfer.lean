@@ -307,7 +307,8 @@ theorem released_sqA_even_iff {A E a : ℕ} (hA : 0 < A) (hE : E%2 = 0) :
   · rintro ⟨rfl, h⟩
     have hr : a ∈ released A (a+9) := by
       apply (mem_released hA).mpr
-      rcases h with rfl | rfl | rfl <;> decide
+      rcases h with rfl | rfl | rfl <;>
+        exact ⟨⟨by norm_num, by norm_num⟩, by norm_num, by norm_num, by norm_num⟩
     exact ⟨hr, (released_sqA_iff_nine hA hr).mpr (by omega)⟩
 
 /-- Every destination winner is retained, released by one old owner/species
@@ -434,22 +435,234 @@ theorem next_frame_lower_bound {A E H z : ℕ} (hA : 0 < A) (Q : Finset ℕ)
   rw [← Finset.card_eq_sum_card_image] at hpartition
   omega
 
+private def isPrimeB (n : ℕ) : Bool :=
+  Nat.ble 2 n && (List.range n).all (fun d => Nat.blt d 2 || !(n % d == 0))
+
+private theorem isPrimeB_iff (n : ℕ) : isPrimeB n = true ↔ n.Prime := by
+  simp only [isPrimeB, Bool.and_eq_true, Nat.ble_eq, List.all_eq_true, List.mem_range,
+    Bool.or_eq_true, Nat.blt_eq, Bool.not_eq_true', beq_eq_false_iff_ne]
+  rw [Nat.prime_def_lt]
+  refine and_congr_right fun h2 => ⟨fun hall m hmn hd => ?_, fun h d hdn => ?_⟩
+  · rcases hall m hmn with hm2 | hne
+    · cases m with
+      | zero => exact absurd (Nat.zero_dvd.mp hd ▸ h2) (by norm_num)
+      | succ k =>
+        cases k with
+        | zero => rfl
+        | succ _ => exact absurd hm2 (by norm_num)
+    · exact absurd (Nat.mod_eq_zero_of_dvd hd) hne
+  · by_cases hd2 : d < 2
+    · exact Or.inl hd2
+    · exact Or.inr fun h0 => by
+        have h1 : d = 1 := h d hdn (Nat.dvd_of_mod_eq_zero h0)
+        subst h1; exact hd2 (by norm_num)
+
+private def iccList (lo hi : ℕ) : List ℕ :=
+  (List.range (hi + 1 - lo)).map (lo + ·)
+
+private theorem iccList_nodup (lo hi : ℕ) : (iccList lo hi).Nodup :=
+  List.nodup_range.map (fun _ _ h => Nat.add_left_cancel h)
+
+private theorem iccList_toFinset (lo hi : ℕ) : (iccList lo hi).toFinset = Finset.Icc lo hi := by
+  ext x
+  simp only [iccList, List.mem_toFinset, List.mem_map, List.mem_range, Finset.mem_Icc]
+  constructor
+  · rintro ⟨k, hk, rfl⟩
+    refine ⟨Nat.le_add_right lo k, ?_⟩
+    by_cases h : lo ≤ hi
+    · have hk' : lo + k < lo + (hi + 1 - lo) := Nat.add_lt_add_left hk lo
+      rw [Nat.add_sub_of_le (le_trans h (Nat.le_succ hi))] at hk'
+      exact Nat.lt_succ_iff.mp hk'
+    · have h0 : hi + 1 - lo = 0 := Nat.sub_eq_zero_of_le (lt_of_not_ge h)
+      rw [h0] at hk; exact absurd hk (Nat.not_lt_zero _)
+  · rintro ⟨hlo, hhi⟩
+    refine ⟨x - lo, ?_, Nat.add_sub_of_le hlo⟩
+    have hx : x < hi + 1 := Nat.lt_succ_of_le hhi
+    exact Nat.sub_lt_sub_right hlo hx
+
+private def genList (N : ℕ) : List ℕ :=
+  (iccList 2 N).filter isPrimeB
+
+private theorem genList_nodup (N : ℕ) : (genList N).Nodup :=
+  (iccList_nodup 2 N).filter _
+
+private theorem genList_toFinset (N : ℕ) : (genList N).toFinset = derivedGeneratorFinset N := by
+  ext q
+  simp only [genList, List.mem_toFinset, List.mem_filter, isPrimeB_iff,
+    mem_derivedGeneratorFinset_iff_prime]
+  rw [← List.mem_toFinset, iccList_toFinset, Finset.mem_Icc]
+  exact ⟨fun ⟨⟨_, hle⟩, hp⟩ => ⟨hle, hp⟩, fun ⟨hle, hp⟩ => ⟨⟨hp.two_le, hle⟩, hp⟩⟩
+
+private def sqStrikeB (q n : ℕ) : Bool :=
+  Nat.ble (q * q) n && (n % q == 0)
+
+private theorem sqStrikeB_iff {A q n : ℕ} (hq : 0 < q) :
+    sqStrikeB q n = true ↔ squareStrike A q n := by
+  simp only [sqStrikeB, Bool.and_eq_true, Nat.ble_eq, beq_iff_eq, squareStrike,
+    clockPulse_eq hq, sq, pow_one]
+  refine and_congr_right fun _ => ?_
+  by_cases h : n % q = 0 <;> simp [h, Nat.dvd_iff_mod_eq_zero]
+
+private def clearedList (z : ℕ) (rList : List ℕ) (f g : ℕ → ℕ) : List ℕ :=
+  let head := genList z
+  rList.filter fun x => !(head.any fun q => sqStrikeB q (f x) || sqStrikeB q (g x))
+
+private theorem clearedList_nodup (z : ℕ) {rList : List ℕ} (hr : rList.Nodup) (f g : ℕ → ℕ) :
+    (clearedList z rList f g).Nodup :=
+  hr.filter _
+
+private theorem clearedList_toFinset (A z : ℕ) (rList : List ℕ) (f g : ℕ → ℕ) :
+    (clearedList z rList f g).toFinset = cleared A z rList.toFinset f g := by
+  ext x
+  simp only [clearedList, cleared, cutoffPulseRows, List.mem_toFinset, List.mem_filter,
+    Finset.mem_sdiff, Finset.mem_union, Finset.mem_biUnion, Finset.mem_filter,
+    Bool.not_eq_true', Bool.eq_false_iff]
+  refine and_congr_right fun hxR => not_congr ?_
+  rw [List.any_eq_true]
+  constructor
+  · rintro ⟨q, hq, hhit⟩
+    have hqm : q ∈ derivedGeneratorFinset z := by
+      rw [← genList_toFinset]; exact List.mem_toFinset.mpr hq
+    have hpos : 0 < q := (mem_derivedGeneratorFinset_iff_prime.mp hqm).2.pos
+    rw [Bool.or_eq_true, sqStrikeB_iff (A := A) hpos, sqStrikeB_iff (A := A) hpos] at hhit
+    rcases hhit with hl | hr
+    · exact Or.inl ⟨q, hqm, hxR, hl⟩
+    · exact Or.inr ⟨q, hqm, hxR, hr⟩
+  · rintro (⟨q, hqm, _, hl⟩ | ⟨q, hqm, _, hr⟩)
+    · have hpos : 0 < q := (mem_derivedGeneratorFinset_iff_prime.mp hqm).2.pos
+      have hq : q ∈ genList z := List.mem_toFinset.mp (genList_toFinset z ▸ hqm)
+      exact ⟨q, hq, (Bool.or_eq_true _ _).mpr (Or.inl ((sqStrikeB_iff (A := A) hpos).mpr hl))⟩
+    · have hpos : 0 < q := (mem_derivedGeneratorFinset_iff_prime.mp hqm).2.pos
+      have hq : q ∈ genList z := List.mem_toFinset.mp (genList_toFinset z ▸ hqm)
+      exact ⟨q, hq, (Bool.or_eq_true _ _).mpr (Or.inr ((sqStrikeB_iff (A := A) hpos).mpr hr))⟩
+
+private def clippedFloorEval (hSqrt z : ℕ) (rList : List ℕ) (f g : ℕ → ℕ) : ℕ :=
+  let vList := clearedList z rList f g
+  let dList := (genList hSqrt).filter (fun q => Nat.blt z q)
+  vList.length - (dList.map fun q =>
+    (vList.filter fun x => sqStrikeB q (f x) || sqStrikeB q (g x)).length).sum
+
+private theorem clippedFloor_eq_eval {A H hSqrt z : ℕ} (hs : H.sqrt = hSqrt)
+    {rList : List ℕ} (hr : rList.Nodup) (f g : ℕ → ℕ) :
+    clippedFloor A H z rList.toFinset f g = clippedFloorEval hSqrt z rList f g := by
+  unfold clippedFloor clippedFloorEval
+  dsimp only
+  have hv_set : cleared A z rList.toFinset f g = (clearedList z rList f g).toFinset :=
+    (clearedList_toFinset A z rList f g).symm
+  have hv_nodup : (clearedList z rList f g).Nodup := clearedList_nodup z hr f g
+  have hd_nodup : ((genList hSqrt).filter (fun q => Nat.blt z q)).Nodup :=
+    (genList_nodup hSqrt).filter _
+  have hd_set : derivedGeneratorFinset H.sqrt \ derivedGeneratorFinset z =
+      ((genList hSqrt).filter (fun q => Nat.blt z q)).toFinset := by
+    ext q
+    rw [hs, Finset.mem_sdiff, List.mem_toFinset, List.mem_filter, ← List.mem_toFinset,
+      genList_toFinset, mem_derivedGeneratorFinset_iff_prime, mem_derivedGeneratorFinset_iff_prime,
+      Nat.blt_eq]
+    constructor
+    · rintro ⟨⟨hle, hp⟩, hnot⟩
+      refine ⟨⟨hle, hp⟩, ?_⟩
+      exact lt_of_not_ge fun hqz => hnot ⟨hqz, hp⟩
+    · rintro ⟨⟨hle, hp⟩, hgt⟩
+      exact ⟨⟨hle, hp⟩, fun ⟨hqz, _⟩ => not_le_of_gt hgt hqz⟩
+  rw [hv_set, List.toFinset_card_of_nodup hv_nodup, hd_set]
+  congr 1
+  rw [List.sum_toFinset _ hd_nodup]
+  have hmap : ∀ q ∈ (genList hSqrt).filter (fun q => Nat.blt z q),
+      (sourceHits A (clearedList z rList f g).toFinset f g q).card =
+      ((clearedList z rList f g).filter fun x => sqStrikeB q (f x) || sqStrikeB q (g x)).length := by
+    intro q hq
+    have hqm : q ∈ derivedGeneratorFinset hSqrt := by
+      rw [← genList_toFinset]; exact List.mem_toFinset.mpr (List.mem_filter.mp hq).1
+    have hpos : 0 < q := (mem_derivedGeneratorFinset_iff_prime.mp hqm).2.pos
+    have hfilt : sourceHits A (clearedList z rList f g).toFinset f g q =
+        ((clearedList z rList f g).filter fun x => sqStrikeB q (f x) || sqStrikeB q (g x)).toFinset := by
+      ext x
+      simp only [sourceHits, Finset.mem_filter, List.mem_toFinset, List.mem_filter,
+        Bool.or_eq_true, sqStrikeB_iff (A := A) hpos]
+    rw [hfilt, List.toFinset_card_of_nodup (hv_nodup.filter _)]
+  exact congrArg List.sum (List.map_congr_left hmap)
+
+private def oddOwnerCofactorsList (E q : ℕ) : List ℕ :=
+  (iccList 2 (E / q)).filter fun k =>
+    (List.range q).all (fun d => Nat.blt d 2 || !(k % d == 0)) &&
+    Nat.ble 2 (E - q * k) && Nat.ble (E - q * k) (E / 2) && ((E - q * k) % 2 == 1)
+
+private theorem oddOwnerCofactorsList_nodup (E q : ℕ) : (oddOwnerCofactorsList E q).Nodup :=
+  (iccList_nodup 2 (E / q)).filter _
+
+private theorem oddOwnerCofactorsList_toFinset (E q : ℕ) :
+    (oddOwnerCofactorsList E q).toFinset = oddOwnerCofactors E q := by
+  ext k
+  simp only [oddOwnerCofactorsList, oddOwnerCofactors, List.mem_toFinset, List.mem_filter,
+    Finset.mem_filter, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true,
+    Nat.blt_eq, Bool.not_eq_true', beq_eq_false_iff_ne, Nat.ble_eq, beq_iff_eq]
+  rw [← List.mem_toFinset, iccList_toFinset]
+  refine and_congr_right fun hk => ?_
+  have hk2 : 2 ≤ k := (Finset.mem_Icc.mp hk).1
+  have hmin : (∀ d < q, d < 2 ∨ k % d ≠ 0) ↔ q ≤ k.minFac := by
+    constructor
+    · intro hall
+      by_contra hlt
+      have hmf := Nat.minFac_prime (ne_of_gt (lt_of_lt_of_le (by norm_num) hk2))
+      rcases hall k.minFac (lt_of_not_ge hlt) with hm2 | hne
+      · exact not_le_of_gt hm2 hmf.two_le
+      · exact hne (Nat.mod_eq_zero_of_dvd (Nat.minFac_dvd k))
+    · intro hle d hdq
+      by_cases hd2 : d < 2
+      · exact Or.inl hd2
+      · exact Or.inr fun h0 =>
+          not_lt_of_ge (hle.trans (Nat.minFac_le_of_dvd (le_of_not_gt hd2) (Nat.dvd_of_mod_eq_zero h0))) hdq
+  tauto
+
+private theorem nat_sqrt_eq {n r : ℕ} (hlo : r * r ≤ n) (hhi : n < (r + 1) * (r + 1)) :
+    n.sqrt = r :=
+  le_antisymm (Nat.lt_succ_iff.mp (Nat.sqrt_lt.mpr hhi)) (Nat.le_sqrt.mpr hlo)
+
 /-- R6 pilot on [501,700], with both physical endpoints bounded by 702. -/
 theorem twin_pilot_clipped_floors :
     let R := twinCandidates 30 501 700
     (clippedFloor 30 702 5 R id (·+2), clippedFloor 30 702 17 R id (·+2)) = (2, 6) := by
-  decide +kernel
+  dsimp only
+  let rList := (iccList 501 700).filter fun p => (Nat.gcd p 30 == 1) && (Nat.gcd (p + 2) 30 == 1)
+  have hr_nodup : rList.Nodup := (iccList_nodup 501 700).filter _
+  have hr_set : twinCandidates 30 501 700 = rList.toFinset := by
+    ext p
+    simp only [twinCandidates, rList, Finset.mem_filter, List.mem_toFinset, List.mem_filter,
+      Bool.and_eq_true, beq_iff_eq, Nat.coprime_iff_gcd_eq_one]
+    rw [← List.mem_toFinset, iccList_toFinset]
+  have hs : Nat.sqrt 702 = 26 := nat_sqrt_eq (by norm_num) (by norm_num)
+  rw [hr_set, clippedFloor_eq_eval hs hr_nodup, clippedFloor_eq_eval hs hr_nodup]
+  rfl
 
 /-- At 68 → 70 the 3-ray includes the composite cofactor 15 giving 45 → 47. -/
 theorem target68_owner_floors :
     (clippedFloor 30 67 7 {13,15,17,19} (fun k => 68-3*k) (fun k => 3*k+2),
      clippedFloor 30 67 7 {13} (fun k => 68-5*k) (fun k => 5*k+2)) = (4, 1) := by
-  decide +kernel
+  have hs : Nat.sqrt 67 = 8 := nat_sqrt_eq (by norm_num) (by norm_num)
+  have h1 : ({13, 15, 17, 19} : Finset ℕ) = ([13, 15, 17, 19] : List ℕ).toFinset := by
+    ext x; simp
+  have h2 : ({13} : Finset ℕ) = ([13] : List ℕ).toFinset := by ext x; simp
+  have hn1 : ([13, 15, 17, 19] : List ℕ).Nodup := by simp
+  have hn2 : ([13] : List ℕ).Nodup := by simp
+  rw [h1, h2, clippedFloor_eq_eval hs hn1, clippedFloor_eq_eval hs hn2]
+  rfl
 
 /-- Using all eligible old cofactors and head cutoff two also certifies the five destination winners. -/
 theorem target70_five_from_cofactors : 5 ≤ (frameWinners 30 70).card := by
-  have hn : oddReleaseFloor 30 68 2 = 5 := by decide +kernel
-  have hf := oddReleaseFloor_le_released (E := 68) (z := 2) (by decide : 0 < 30)
+  have hn : oddReleaseFloor 30 68 2 = 5 := by
+    unfold oddReleaseFloor
+    have hs68 : Nat.sqrt 68 = 8 := nat_sqrt_eq (by norm_num) (by norm_num)
+    have hs70 : Nat.sqrt 70 = 8 := nat_sqrt_eq (by norm_num) (by norm_num)
+    rw [hs68, ← genList_toFinset 8, List.sum_toFinset _ (genList_nodup 8)]
+    have hmap : ∀ q ∈ genList 8,
+        clippedFloor 30 (68 + 2) 2 (oddOwnerCofactors 68 q) (fun k => 68 - q * k) (fun k => q * k + 2) =
+        clippedFloorEval 8 2 (oddOwnerCofactorsList 68 q) (fun k => 68 - q * k) (fun k => q * k + 2) := by
+      intro q _
+      rw [← oddOwnerCofactorsList_toFinset 68 q]
+      exact clippedFloor_eq_eval hs70 (oddOwnerCofactorsList_nodup 68 q) _ _
+    rw [congrArg List.sum (List.map_congr_left hmap)]
+    rfl
+  have hf := oddReleaseFloor_le_released (E := 68) (z := 2) (by norm_num : 0 < 30)
   rw [hn] at hf
   have hs : released 30 68 ⊆ frameWinners 30 70 :=
     fun _ ha => (Finset.mem_filter.mp (Finset.mem_filter.mp ha).1).1
@@ -457,8 +670,8 @@ theorem target70_five_from_cofactors : 5 ≤ (frameWinners 30 70).card := by
 
 /-- A higher square survives the modular-three test and releases on this step, 81 → 83. -/
 theorem target110_fourth_power_release : 29 ∈ released 30 110 := by
-  rw [mem_released (by decide : 0 < 30)]
-  decide +kernel
+  rw [mem_released (by norm_num : 0 < 30)]
+  exact ⟨⟨by norm_num, by norm_num⟩, by norm_num, by norm_num, by norm_num⟩
 
 end
 

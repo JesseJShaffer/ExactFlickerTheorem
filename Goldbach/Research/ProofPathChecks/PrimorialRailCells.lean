@@ -31,15 +31,16 @@ theorem five_divides_offset_iff (b : ℕ) (j : Fin 5) :
   have := j.isLt
   omega
 
-private theorem quintet : ∀ j : Fin 5, Nat.Prime (5+12*j.val) := by decide +kernel
+private theorem quintet : ∀ j : Fin 5, Nat.Prime (5+12*j.val) := by
+  intro j; fin_cases j <;> norm_num
 
 theorem five_prime_complements_iff (b : ℕ) :
     (∀ j : Fin 5, (b+12*j.val).Prime) ↔ b=5 := by
   constructor
   · intro h
-    let j : Fin 5 := ⟨(2*b)%5, Nat.mod_lt _ (by decide)⟩
+    let j : Fin 5 := ⟨(2*b)%5, Nat.mod_lt _ (by norm_num)⟩
     have hd := (five_divides_offset_iff b j).2 rfl
-    have := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 5) (h j)).mp hd
+    have := (Nat.prime_dvd_prime_iff_eq (by norm_num : Nat.Prime 5) (h j)).mp hd
     omega
   · rintro rfl
     exact quintet
@@ -72,7 +73,7 @@ theorem shared_summand_six_rails {k g : ℕ} (hk : 0<k) (i : Fin 6) :
     have hd {p : ℕ} (hp : p.Prime) (hsmall : p<g) : ¬p∣g :=
       fun hh => hsmall.ne ((Nat.prime_dvd_prime_iff_eq hp hg).mp hh)
     have h3 := hd Nat.prime_three (by omega : 3<g)
-    have h5 := hd (by decide : Nat.Prime 5) (by omega : 5<g)
+    have h5 := hd (by norm_num : Nat.Prime 5) (by omega : 5<g)
     refine ⟨hg,?_⟩
     fin_cases i <;> norm_num at hs ⊢ <;> omega
   · rintro ⟨hg,h⟩
@@ -87,7 +88,45 @@ def phase (i : Fin 6) := (60+2*i.val-seedBase i)%60
 
 theorem seed_table : ∀ i : Fin 6, (phase i).Coprime 60 ∧ seedBase i≤19 ∧
     (phase i+seedBase i)%60=2*i.val ∧
-    (seedSlots i).card = (if i.val=2 ∨ i.val=3 then 5 else 4) := by decide +kernel
+    (seedSlots i).card = (if i.val=2 ∨ i.val=3 then 5 else 4) := by
+  intro i
+  fin_cases i <;> dsimp only
+  · refine ⟨by norm_num [phase, seedBase], by norm_num [seedBase], by norm_num [phase, seedBase], ?_⟩
+    have hs : seedSlots 0 = Finset.univ.erase (4 : Fin 5) := by
+      ext j; rw [seedSlots, Finset.mem_filter]; simp only [seedBase, Finset.mem_univ, true_and,
+        Finset.mem_erase, and_true]; fin_cases j <;> norm_num
+    change (seedSlots 0).card = _
+    rw [hs]; simp
+  · refine ⟨by norm_num [phase, seedBase], by norm_num [seedBase], by norm_num [phase, seedBase], ?_⟩
+    have hs : seedSlots 1 = Finset.univ.erase (3 : Fin 5) := by
+      ext j; rw [seedSlots, Finset.mem_filter]; simp only [seedBase, Finset.mem_univ, true_and,
+        Finset.mem_erase, and_true]; fin_cases j <;> norm_num
+    change (seedSlots 1).card = _
+    rw [hs]; simp
+  · refine ⟨by norm_num [phase, seedBase], by norm_num [seedBase], by norm_num [phase, seedBase], ?_⟩
+    have hs : seedSlots 2 = Finset.univ := by
+      ext j; rw [seedSlots, Finset.mem_filter]; simp only [seedBase, Finset.mem_univ, true_and,
+        iff_true]; exact quintet j
+    change (seedSlots 2).card = _
+    rw [hs]; simp
+  · refine ⟨by norm_num [phase, seedBase], by norm_num [seedBase], by norm_num [phase, seedBase], ?_⟩
+    have hs : seedSlots 3 = Finset.univ := by
+      ext j; rw [seedSlots, Finset.mem_filter]; simp only [seedBase, Finset.mem_univ, true_and,
+        iff_true]; exact quintet j
+    change (seedSlots 3).card = _
+    rw [hs]; simp
+  · refine ⟨by norm_num [phase, seedBase], by norm_num [seedBase], by norm_num [phase, seedBase], ?_⟩
+    have hs : seedSlots 4 = Finset.univ.erase (4 : Fin 5) := by
+      ext j; rw [seedSlots, Finset.mem_filter]; simp only [seedBase, Finset.mem_univ, true_and,
+        Finset.mem_erase, and_true]; fin_cases j <;> norm_num
+    change (seedSlots 4).card = _
+    rw [hs]; simp
+  · refine ⟨by norm_num [phase, seedBase], by norm_num [seedBase], by norm_num [phase, seedBase], ?_⟩
+    have hs : seedSlots 5 = Finset.univ.erase (4 : Fin 5) := by
+      ext j; rw [seedSlots, Finset.mem_filter]; simp only [seedBase, Finset.mem_univ, true_and,
+        Finset.mem_erase, and_true]; fin_cases j <;> norm_num
+    change (seedSlots 5).card = _
+    rw [hs]; simp
 
 theorem lower_seed_wins {A p g E : ℕ} (hA : 0<A) (hp : p.Prime) (hg : g.Prime)
     (hpg : p≤g) (hs : p+g=E) : p ∈ frameWinners A E := by

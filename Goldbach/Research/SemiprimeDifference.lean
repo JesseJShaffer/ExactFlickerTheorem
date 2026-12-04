@@ -63,7 +63,7 @@ theorem totient_rectangle_iff_distinct_primes {a b : ℕ} (ha : 2 ≤ a) (hb : 2
       obtain ⟨p, hp, hpa, hpb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
       have hdiv : p * p ∣ a * b := Nat.mul_dvd_mul hpa hpb
       have ht := Nat.totient_dvd_of_dvd hdiv
-      rw [← sq, Nat.totient_prime_pow hp (by decide : 0 < 2), harea] at ht
+      rw [← sq, Nat.totient_prime_pow hp (by norm_num : 0 < 2), harea] at ht
       simp only [Nat.reduceSub, pow_one] at ht
       have noPred (n : ℕ) (h2 : 2 ≤ n) (hd : p ∣ n) (hpre : p ∣ n - 1) : False := by
         have hsucc : n - 1 + 1 = n := by omega
@@ -114,7 +114,7 @@ theorem square_procession_of_prime_product {p q : ℕ}
     (hp : Nat.Prime p) (hq : Nat.Prime q) (hlt : p < q) :
     squareYV4 (p * q) = p ∧ squareZV4 (p * q) = q := by
   have hpin := (Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-    (p := 3) hp.two_le hlt (show p * q = p * q from rfl) (by decide)).1
+    (p := 3) hp.two_le hlt (show p * q = p * q from rfl) (by norm_num)).1
   have hy := (hpin.mpr ⟨hp, Or.inl hq⟩).2
   have harea := (c06_squareYV4_greatest_le_sqrt
     (show 2 ≤ p * q by nlinarith [hp.two_le, hq.two_le])).2.2.2.1
@@ -151,7 +151,7 @@ theorem same_processions_iff_semiprime_or_prime_cube {n : ℕ} (hn : 2 ≤ n) :
     · exact Or.inl ((bigOmega_two_factor_unique hn).mpr
         ⟨_, _, hpy, hdiag ▸ hpy, hyz, hprod.symm⟩)
     · obtain ⟨_, hhi⟩ := ((Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-        (p := 3) hpy.two_le hlt hprod.symm (by decide)).1).mp ⟨h, rfl⟩
+        (p := 3) hpy.two_le hlt hprod.symm (by norm_num)).1).mp ⟨h, rfl⟩
       rcases hhi with hq | hc
       · exact Or.inl ((bigOmega_two_factor_unique hn).mpr ⟨_, _, hpy, hq, hyz, hprod.symm⟩)
       · exact Or.inr ⟨_, hpy, by nth_rw 1 [← hprod]; rw [hc]; ring⟩
@@ -166,7 +166,7 @@ theorem same_processions_iff_semiprime_or_prime_cube {n : ℕ} (hn : 2 ≤ n) :
       · exact (square_procession_of_prime_product hp hq hlt).1.symm
     · have hlt : p < p * p := by nlinarith [hp.two_le, Nat.mul_le_mul hp.two_le hp.two_le]
       have hpin := (Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-        (p := 3) hp.two_le hlt (show p ^ 3 = p * (p * p) by ring) (by decide)).1
+        (p := 3) hp.two_le hlt (show p ^ 3 = p * (p * p) by ring) (by norm_num)).1
       obtain ⟨hy, hs⟩ := hpin.mpr ⟨hp, Or.inr rfl⟩
       exact hy.trans hs.symm
 
@@ -199,9 +199,14 @@ theorem predecessor_rectangle_changes_procession {a b : ℕ}
   have hmax := (c06_squareYV4_greatest_le_sqrt hc2).2.2.2.2
   by_cases hsmall : i * j = 3
   · have hc12 : c = 12 := by omega
-    rw [hc12] at hs
-    have hval : squareYV4 12 = 3 := by decide
-    omega
+    have hroot3 : 3 ≤ Topologies.Domains.NaturalNumbers.isqrtExec c := by
+      have hu := (Topologies.Domains.NaturalNumbers.isqrtExec_spec c).2
+      by_contra! h
+      have hle : Topologies.Domains.NaturalNumbers.isqrtExec c + 1 ≤ 3 := Nat.succ_le_of_lt h
+      have hmul := Nat.mul_le_mul hle hle
+      linarith
+    have h3le := hmax 3 (by norm_num) ⟨4, by linarith⟩ hroot3
+    linarith
   · have h16 : 16 ≤ c := by omega
     have hroot : 4 ≤ Topologies.Domains.NaturalNumbers.isqrtExec c := by
       have hu := (Topologies.Domains.NaturalNumbers.isqrtExec_spec c).2
@@ -209,7 +214,7 @@ theorem predecessor_rectangle_changes_procession {a b : ℕ}
       have hle : Topologies.Domains.NaturalNumbers.isqrtExec c + 1 ≤ 4 := by omega
       have := Nat.mul_le_mul hle hle
       omega
-    have := hmax 4 (by decide) ⟨i*j, hc⟩ hroot
+    have := hmax 4 (by norm_num) ⟨i*j, hc⟩ hroot
     omega
 
 private theorem fixed_rectangle_test {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) :
@@ -229,7 +234,7 @@ private theorem fixed_rectangle_test {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) 
         (Or.inl ((bigOmega_two_factor_unique hn).mpr ⟨a,a,hp,hp,le_rfl,rfl⟩))
       exact ⟨hu, ((same_charts_iff_first_side hn).mp hs).symm.trans hu⟩
   · exact (Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-      (p := 3) ha hlt rfl (by decide)).1
+      (p := 3) ha hlt rfl (by norm_num)).1
 
 /-- Lower coordinates at which both processions give the actual target rectangle. -/
 def matchingRectangles (T : Finset ℕ) (E : ℕ) : Finset ℕ :=
@@ -319,7 +324,7 @@ theorem clipped_rectangle_sets {E : ℕ} (T : Finset ℕ)
 theorem no_cube_on_one_mod_three {E p : ℕ} (hE : E % 3 = 1) : E ≠ p*(p+1) := by
   intro he
   rw [he, Nat.mul_mod, Nat.add_mod] at hE
-  have hr := Nat.mod_lt p (by decide : 0 < 3)
+  have hr := Nat.mod_lt p (by norm_num : 0 < 3)
   interval_cases p % 3 <;> norm_num at hE
 
 /-- On E = 2^a s with prime s, a cubic false row at an odd prime p forces
@@ -419,7 +424,7 @@ theorem high_cototient_fiber_iff {E n : ℕ} (hE : 4 ≤ E) (hn : 2 ≤ n)
       omega
     obtain ⟨p, q, hp, hq, hle, rfl⟩ := (bigOmega_two_factor_unique hn).mp htwo
     rcases eq_or_lt_of_le hle with rfl | hlt
-    · rw [← sq, Nat.totient_prime_pow hp (by decide : 0 < 2)] at heq
+    · rw [← sq, Nat.totient_prime_pow hp (by norm_num : 0 < 2)] at heq
       simp only [Nat.reduceSub, pow_one] at heq
       have hp1 := Nat.sub_add_cancel (show 1 ≤ p from hp.one_le)
       have hEp : E = p + 1 := by nlinarith [congrArg (p * ·) hp1]
@@ -438,7 +443,7 @@ theorem high_cototient_fiber_iff {E n : ℕ} (hE : 4 ≤ E) (hn : 2 ≤ n)
 /-- Prime cubes attain equality at the lower boundary for E = p²+1. -/
 theorem prime_cube_cototient_boundary {p : ℕ} (hp : Nat.Prime p) :
     p ^ 3 + 1 = (p ^ 3).totient + (p ^ 2 + 1) ∧ (p ^ 3) ^ 2 = (p ^ 2) ^ 3 := by
-  rw [Nat.totient_prime_pow hp (by decide : 0 < 3)]
+  rw [Nat.totient_prime_pow hp (by norm_num : 0 < 3)]
   simp only [Nat.reduceSub]
   constructor
   · nlinarith [congrArg (p ^ 2 * ·) (Nat.sub_add_cancel hp.one_le)]
@@ -464,7 +469,7 @@ theorem rough_composite_rectangle_deficit {n b : ℕ} (hn : 4 ≤ n)
   rcases eq_or_lt_of_le hle with rfl | hlt
   · have hsqrt : (p * p).sqrt = p := by simp
     simp only [rectangleDefectCost, hsqrt, ite_true]
-    rw [← sq, Nat.totient_prime_pow hp (by decide : 0 < 2)]
+    rw [← sq, Nat.totient_prime_pow hp (by norm_num : 0 < 2)]
     simp only [Nat.reduceSub, pow_one]
     have hG : p ^ 2 = p * (p - 1) + p := by
       nlinarith [congrArg (p * ·) (Nat.sub_add_cancel hp.one_le)]

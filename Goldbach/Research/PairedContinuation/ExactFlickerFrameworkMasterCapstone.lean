@@ -9,6 +9,10 @@ public import Goldbach.Research.PairedContinuation.OperationalWaveSumCommRingAnd
 public import Goldbach.Research.PairedContinuation.OddChannelInvarianceMod12AndSquierConeBridge
 public import Goldbach.Research.PairedContinuation.EisensteinComplexOMCPvenGuardAndConeBridge
 public import Goldbach.Research.PairedContinuation.Korial105120121Class3HybridAndShadowBombBridge
+public import Goldbach.Research.PairedContinuation.GCircuitDiodeAndRationalWeierstrassBridge
+public import TwinPrimes.Research.TwinMonotonePlogCausalVoidAndComplexOMCBridge
+public import Goldbach.Research.PairedContinuation.AdditiveSemiprimeCompositeAndGPFShadowEnergyBridge
+public import TwinPrimes.Research.Mod12FourRailTwinLanesAndParityControlBridge
 
 set_option autoImplicit false
 
@@ -35,6 +39,21 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OperationalWaveSum
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OddChannelInvarianceMod12AndSquierConeBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.EisensteinComplexOMCPvenGuardAndConeBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Korial105120121Class3HybridAndShadowBombBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GCircuitDiodeAndRationalWeierstrassBridge
+open ExactFlickerTheorem.TwinPrimes.Research.TwinMonotonePlogCausalVoidAndComplexOMCBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.AdditiveSemiprimeCompositeAndGPFShadowEnergyBridge
+open ExactFlickerTheorem.TwinPrimes.Research.Mod12FourRailTwinLanesAndParityControlBridge
+open ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules (gpfOf gpfShellPrecursor)
+open ExactFlickerTheorem.Topologies.Domains.ExactExponentDomains_PrimeEx (eDepthExec)
+open ExactFlickerTheorem.ExactSpecies.PrimeEX.DehydratingPrimeEx (primeSupportFinset)
+open ExactFlickerTheorem.Operations.OvercomingSelbergParity (ParityBypassCertificate)
+open ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor (bigOmega5UP omegaQuarterTurnRotor)
+open ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains (GaussInt)
+open ExactFlickerTheorem.Topologies.PureBaseN (scaleInvariantProcessionChart)
+open ExactFlickerTheorem.Topologies.FiveUP_19UPSpace (numericSignature5UPOf)
+open ExactFlickerTheorem.Topologies.EuclideanFractionSignatures (radixAnchor)
+open ExactFlickerTheorem.ExactSpecies.Catalan.CatalanWeightingFunctions (catalanWeightQ)
+open ExactFlickerTheorem.TwinPrimes.Research.Batch22ThreeStagePhaseVarianceAndExtensionGuard (phaseScaledVar)
 
 /-!
 # ExactFlickerFramework Master Capstone (`L5`, Run 12A)
@@ -307,6 +326,167 @@ theorem exactFlickerTheorem_v2_0_0_master_capstone :
    pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
    pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
    pillar7_eisenstein_korial_shadowBomb_unification⟩
+
+/-- Pillar 8 (`Run 15 / v2.1.0`): Pure-discrete `15-M1` (`G-CIRCUIT` diode, `+4, -2, +4` micro-wave,
+    exact `E ↦ E + 2` conservation, `#150` `anchorLog`/`ScaleInvariantProcession`/K-orial step-down,
+    pure-`ℚ` Binocular 14-Species Flicker, rational Weierstrass & `#013` boundary telescoping)
+    and `15-M2` (monotone `Plog` `sMono`/`mMono` dominating `phaseScaledVar`, `Wall 2A` Zone-1
+    outer causal void & `R5 ↔ R7` square immunity, and `Wall 2C` 2D `Ω`-even norm-count exclusion). -/
+abbrev Pillar8Run14BDiscreteBreakthroughs : Prop :=
+  (∀ {q E a : ℕ}, Nat.Prime q → 3 ≤ q → a ≤ E →
+    ¬ (q ∣ (E - a) ∧ q ∣ (E + 2 - a)) ∧ ¬ (q ∣ (E - a) ∧ q ∣ (E + 4 - a))) ∧
+  ((∀ n : ℕ, gcircuitMicroInv (gcircuitMicro n) = n) ∧
+   (∀ E : ℕ, E % 2 = 0 → gcircuitMicro (gcircuitMicroInv E) = E) ∧
+   (∀ n : ℕ, gcircuitMicro (n + 6) = gcircuitMicro n + 12)) ∧
+  (∀ {E : ℕ}, E % 2 = 0 → coreExitWitness E = ∅ ∧ (coreExitWitness E).card = 0) ∧
+  ((∀ (E : ℕ) (W₁ W₂ : Finset ℕ),
+      (omcWitnessPA (E + 2) W₂).card + (stepBlk E W₁ W₂).card + (stepExtW E W₁ W₂).card =
+        (omcWitnessPA E W₁).card + (stepRel E W₁ W₂).card + (stepEntW E W₁ W₂).card) ∧
+   (∀ {W E a : ℕ}, a ∈ Finset.Ico 2 (W * W) → E - a ∈ Finset.Ico 2 (W * W) →
+      ((∏ q ∈ (Finset.Ico 2 W).filter (· < a), invFlickerZ a q) *
+       (∏ q ∈ (Finset.Ico 2 W).filter (· < E - a), invFlickerZ (E - a) q) = 1 ↔
+        Nat.Prime a ∧ Nat.Prime (E - a)))) ∧
+  ((∀ N : ℕ, anchorProcessionChart (radixAnchor 2 (by norm_num)) N = scaleInvariantProcessionChart N ∧
+      anchorProcessionChart (radixAnchor 2 (by norm_num)) N = (numericSignature5UPOf N).scaleState) ∧
+   (∀ N₁ N₃ : ℕ, N₁ ≤ N₃ → flexp N₃ = flexp N₁ * korial (N₁ + 1) (N₃ - N₁))) ∧
+  (∀ (S : Finset ℕ), (∀ p ∈ S, 2 ≤ p) →
+    (mkBinocularSpeciesBundleQ S catalanWeightQ).H_PQC =
+      (mkBinocularSpeciesBundleQ S catalanWeightQ).H_P * (mkBinocularSpeciesBundleQ S catalanWeightQ).H_Q ∧
+    (mkBinocularSpeciesBundleQ S flexpFloorWeightQ).H_PQC =
+      (mkBinocularSpeciesBundleQ S flexpFloorWeightQ).H_P * (mkBinocularSpeciesBundleQ S flexpFloorWeightQ).H_Q ∧
+    (mkBinocularSpeciesBundleQ S pexpFloorWeightQ).H_PQC =
+      (mkBinocularSpeciesBundleQ S pexpFloorWeightQ).H_P * (mkBinocularSpeciesBundleQ S pexpFloorWeightQ).H_Q) ∧
+  ((∀ (Q : Finset ℕ), (∀ q ∈ Q, 2 ≤ q) →
+      1 - (∑ q ∈ Q, (1 : ℚ) / (q : ℚ)) ≤ ∏ q ∈ Q, (1 - (1 : ℚ) / (q : ℚ))) ∧
+   (∀ {M q A B C : ℕ}, 1 ≤ M → 1 ≤ q → A ≤ B → B ≤ C →
+      (C / q - B / q) + (B / q - A / q) = C / q - A / q)) ∧
+  ((∀ {p : ℕ} {x y : Fin p → ℤ} {L : ℤ}, (∀ j : Fin p, x j ≤ y j) → sMono p x L ≤ sMono p y L) ∧
+   (∀ {p : ℕ} [NeZero p] {x y : Fin p → ℤ} {L : ℤ}, (∀ j : Fin p, x j ≤ y j) → mMono p x L ≤ mMono p y L) ∧
+   (∀ (p : ℕ) [NeZero p] (x : Fin p → ℤ) (L : ℤ), (∑ j : Fin p, x j) > (p : ℤ) * L →
+      ((∑ j : Fin p, x j) - (p : ℤ) * L) ^ 2 > (p - 1 : ℤ) * phaseScaledVar p x →
+      (∀ j : Fin p, L + 1 ≤ x j) ∧ sMono p x L = (p : ℤ) ∧ 1 ≤ mMono p x L)) ∧
+  ((∀ {q₁ q₂ X : ℕ}, Nat.Prime q₁ → Nat.Prime q₂ → q₁ ≠ q₂ → 5 ≤ q₁ → 5 ≤ q₂ → X < 12 * q₁ * q₂ →
+      ∀ r r₁ r₂ : ℕ, ((Finset.range (X + 1)).filter
+        (fun m => 12 * m + r ≤ X ∧ (12 * m + r₁) % q₁ = 0 ∧ (12 * m + r₂) % q₂ = 0)).card ≤ 1) ∧
+   (∀ n : ℕ, 2 ≤ n → ¬ Nat.Prime n → (n % 12 = 5 ∨ n % 12 = 7) →
+      5 ≤ n.minFac ∧ n.minFac * n.minFac < n)) ∧
+  ((∀ p : ℕ, Nat.Prime p → p % 12 = 5 → (gaussQ1Reps p).card = 2 ∧ (gaussPrimQ1Reps p).card = 2) ∧
+   (∀ p : ℕ, Nat.Prime p → p % 12 = 7 → (eisenS6Reps p).card = 2 ∧ (eisenPrimS6Reps p).card = 2) ∧
+   ((gaussPrimQ1Reps 39401).card = 0 ∧ (eisenPrimS6Reps 36163).card = 0))
+
+theorem pillar8_run14b_discrete_breakthroughs : Pillar8Run14BDiscreteBreakthroughs :=
+  ⟨fun hq hq3 ha => gcircuit_two_step_and_four_step_odd_owner_zero_lockin hq hq3 ha,
+   ⟨gcircuit_micro_4_m2_4_bijection_and_mod12_cycle.2.1,
+    gcircuit_micro_4_m2_4_bijection_and_mod12_cycle.2.2.1,
+    fun n => (gcircuit_micro_4_m2_4_bijection_and_mod12_cycle.2.2.2.2.1 n).2.1⟩,
+   fun hEven => ⟨(gcircuit_repeating_middle_core_left_exit_diode hEven).2.1,
+                 (gcircuit_repeating_middle_core_left_exit_diode hEven).2.2.1⟩,
+   ⟨gcircuit_plus2_exact_step_conservation.{0}.1,
+    gcircuit_plus2_exact_step_conservation.{0}.2.2.2.2⟩,
+   ⟨flexp_korial_absorption_and_scaleInvariantProcession.1,
+    fun N₁ N₃ hle => (flexp_korial_absorption_and_scaleInvariantProcession.2.2.1 N₁ N₃ hle).1⟩,
+   fun S hS =>
+     let h := binocular14Species_classical_vs_flexp_pexp.1 S hS
+     ⟨h.1.2, h.2.1.2, h.2.2.2⟩,
+   ⟨fun Q hQ => (rational_weierstrass_survival_ineq Q hQ).1,
+    fun hM hq hAB hBC => (grid013_contiguous_boundary_phase_telescoping hM hq hAB hBC).1⟩,
+   ⟨fun hxy => sMono_monotone hxy, fun hxy => mMono_monotone hxy,
+    sMono_dominates_phaseScaledVar_and_counterexample.1⟩,
+   ⟨fun hq₁ hq₂ hne h5₁ h5₂ hX => (wall2a_zone1_outer_causal_void hq₁ hq₂ hne h5₁ h5₂ hX).2,
+    wall2a_r5_r7_square_immune_onset_gt_qsq.2.2⟩,
+   ⟨wall2c_r5_r7_omega_even_norm_count_exclusion.1,
+    wall2c_r5_r7_omega_even_norm_count_exclusion.2.2.1,
+    ⟨wall2c_r5_r7_omega_even_norm_count_exclusion.2.2.2.2.2.2.2.2.2.2.2.2.1,
+     wall2c_r5_r7_omega_even_norm_count_exclusion.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩⟩⟩
+
+theorem exactFlickerTheorem_v2_1_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs⟩
+
+/-- Pillar 9 (`Run 16` / `v2.2.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` `ℝ`/`ℂ`) additive
+    semiprime/composite shell bridges, computable `gSmoothPrecursors` universal `m = 1` vs.
+    `m > 1` GPF dichotomy, Newtonian Shadow Energy gap dilation/telescoping, totient-rectangle
+    binocular bridge (`16-M2`), plus Mod-12 four-rail twin-lane isolation (`R5 ↔ R7` `0/2` vs.
+    `R11 ↔ R1` `1/2` odd-prime-square asymmetry), `ℤ[√3]`/`ℤ[ζ₁₂]` ring-parity separation, and
+    `#097`/`#148` parity control (`16-M5`). -/
+abbrev Pillar9Run16AdditiveGPFAndFourRailTwinBridge : Prop :=
+  ((∀ N₁ k : ℕ, 1 ≤ korial (N₁ + 1) k) ∧
+   (∀ N₁ N₃ : ℕ, N₁ ≤ N₃ →
+      flexp N₃ - flexp N₁ = flexp N₁ * (korial (N₁ + 1) (N₃ - N₁) - 1))) ∧
+  (∀ {g X e : ℕ}, Nat.Prime g → 1 ≤ e →
+    (∀ m ∈ gSmoothPrecursors g X e,
+      g ^ e * m ≤ X ∧ gpfOf (g ^ e * m) = g ∧ eDepthExec (g ^ e * m) g = e ∧
+      gpfShellPrecursor (g ^ e * m) = m) ∧
+    ((g ^ e).minFac = g ∧ gpfOf (g ^ e) = g) ∧
+    (∀ m ∈ gSmoothPrecursors g X e, 1 < m →
+      ∃ p ∈ primeSupportFinset m, (g ^ e * m).minFac ≤ p ∧ p < g ∧ gpfOf (g ^ e * m) = g)) ∧
+  ((∀ g e m₁ m₂ : ℕ, g ^ e * m₂ - g ^ e * m₁ = g ^ e * (m₂ - m₁)) ∧
+   (∀ g e m₁ m₂ : ℕ, m₁ ≤ m₂ → 2 ≤ g →
+      (g ^ (e + 1) * m₂ - g ^ (e + 1) * m₁) - (g ^ e * m₂ - g ^ e * m₁) =
+        (g - 1) * g ^ e * (m₂ - m₁)) ∧
+   (∀ (g e k : ℕ) (m : ℕ → ℕ), (∀ i < k, m i ≤ m (i + 1)) →
+      (∑ i ∈ Finset.range k, (g ^ e * m (i + 1) - g ^ e * m i)) = g ^ e * (m k - m 0))) ∧
+  ((∀ {p q : ℕ}, 2 ≤ p → 2 ≤ q →
+      p * q - ((p - 1) * (q - 1) - 1) = p + q ∧
+      ((p * q).totient = (p - 1) * (q - 1) ↔ Nat.Prime p ∧ Nat.Prime q ∧ p ≠ q)) ∧
+   (∀ (S : Finset ℕ) (w : ℕ → ℚ),
+      (mkBinocularSpeciesBundleQ S w).D_SP_semiprime =
+        (mkBinocularSpeciesBundleQ S w).D_PP_distinct + (mkBinocularSpeciesBundleQ S w).D_SQA)) ∧
+  ((∀ p : ℕ, 5 ≤ p → Nat.Prime p → Nat.Prime (p + 2) →
+      ((p % 12 = 5 ∧ (p + 2) % 12 = 7) ∨ (p % 12 = 11 ∧ (p + 2) % 12 = 1)) ∧
+      ¬ ((p % 12 = 5 ∧ (p + 2) % 12 = 7) ∧ (p % 12 = 11 ∧ (p + 2) % 12 = 1))) ∧
+   (∀ q : ℕ, 5 ≤ q → Nat.Prime q →
+      q ^ 2 % 12 = 1 ∧ q ^ 2 % 12 ≠ 5 ∧ q ^ 2 % 12 ≠ 7 ∧ q ^ 2 % 12 ≠ 11)) ∧
+  ((∀ n : ℕ, (n % 12 = 1 ∨ n % 12 = 11) → (-1 : ℤ) ^ omegaZSqrt3 n = 1) ∧
+   (∀ n : ℕ, (n % 12 = 5 ∨ n % 12 = 7) → (-1 : ℤ) ^ omegaZSqrt3 n = -1) ∧
+   (∀ n : ℕ, n % 12 = 11 →
+      (¬ ∃ x y : ℤ, x ^ 2 + y ^ 2 = (n : ℤ)) ∧
+      (¬ ∃ x y : ℤ, x ^ 2 - x * y + y ^ 2 = (n : ℤ)))) ∧
+  ((∀ n : ℕ, 2 ≤ n → ¬ Nat.Prime n → (n % 12 = 5 ∨ n % 12 = 7 ∨ n % 12 = 11) →
+      5 ≤ n.minFac ∧ n.minFac * n.minFac < n) ∧
+   (∀ P : ParityBypassCertificate, 1 ≤ P.N_winners) ∧
+   (∀ p q : ℕ, Nat.Prime p → Nat.Prime q →
+      omegaQuarterTurnRotor (bigOmega5UP p) = GaussInt.mk 0 1 ∧
+      omegaQuarterTurnRotor (bigOmega5UP (p * q)) = GaussInt.mk (-1) 0 ∧
+      omegaQuarterTurnRotor (bigOmega5UP (p * p)) = GaussInt.mk (-1) 0))
+
+theorem pillar9_run16_additive_gpf_and_fourRail_twin_bridge :
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge :=
+  ⟨⟨semiprime_and_higher_composite_additive_shell_bridge.1,
+    fun N₁ N₃ hle => (semiprime_and_higher_composite_additive_shell_bridge.2.1 N₁ N₃ hle).2.2.2.1⟩,
+   fun hg he =>
+     let h := gpf_species_chaining_precursor_dichotomy_and_onset hg he
+     ⟨fun m hm => let hm' := h.1 m hm; ⟨hm'.1, hm'.2.2.1, hm'.2.2.2.1, hm'.2.2.2.2⟩,
+      ⟨h.2.2.1.1, h.2.2.1.2.1⟩, h.2.2.2.1⟩,
+   ⟨newtonian_shadow_energy_gap_dilation_and_telescoping.1,
+    fun g e m₁ m₂ hle hg => (newtonian_shadow_energy_gap_dilation_and_telescoping.2.1 g e m₁ m₂ hle hg).2,
+    newtonian_shadow_energy_gap_dilation_and_telescoping.2.2.1⟩,
+   ⟨fun hp hq => totient_rectangle_semiprime_to_binocular_bridge.1 hp hq,
+    fun S w => (totient_rectangle_semiprime_to_binocular_bridge.2.2.1 S w).1⟩,
+   ⟨mod12_four_rail_twin_lane_exhaustive_partition.1,
+    mod12_four_rail_twin_lane_exhaustive_partition.2.1⟩,
+   ⟨mod12_r11_r1_vs_r5_r7_ring_parity_isolation.2.2.1,
+    mod12_r11_r1_vs_r5_r7_ring_parity_isolation.2.2.2.1,
+    fun n hn => let h := mod12_r11_r1_vs_r5_r7_ring_parity_isolation.2.2.2.2.2.2.1 n hn; ⟨h.1, h.2.1⟩⟩,
+   ⟨twin_four_rail_parity_control_and_guard_summary.2.2.1,
+    twin_four_rail_parity_control_and_guard_summary.2.2.2.1.1,
+    twin_four_rail_parity_control_and_guard_summary.2.2.2.2.1.2⟩⟩
+
+theorem exactFlickerTheorem_v2_2_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge⟩
 
 end
 

@@ -115,12 +115,11 @@ theorem transmitted_smallDepth {A j b p : ℕ} (hn : 1 ≤ A*j+b)
   rw [List.countP_map]
   simp only [Function.comp_def, hpos, List.countP_eq_length_filter]
   rw [← List.toFinset_card_of_nodup (List.nodup_range.filter _), List.toFinset_filter, List.toFinset_range]
-  change ((Finset.range (Nat.log p n + 1)).filter (fun k => decide (k < v) = true)).card = v
-  have he : (Finset.range (Nat.log p n + 1)).filter (fun k => decide (k < v) = true) = Finset.range v := by
-    ext k
-    simp only [Finset.mem_filter, Finset.mem_range, decide_eq_true_eq]
-    omega
-  rw [he, Finset.card_range]
+  convert Finset.card_range v
+  ext k
+  simp only [Finset.mem_filter, Finset.mem_range, decide_eq_true_eq]
+  dsimp only [n, v] at hv ⊢
+  omega
 
 theorem transmitted_divisor {A j b : ℕ} (hn : 1 ≤ A*j+b) :
     (transmit A j b).peeledDivisor = sqrtPeeledDivisor (A*j+b) := by
@@ -412,7 +411,7 @@ Carry transports the lower timestamp and borrow reflects it before either set of
 theorem pairedRead_after_steps {A E x : ℕ} (hA : 0 < A) (steps : List ℕ) (hx : x+steps.sum ≤ E) :
     pairedRead A E (steps.foldl (fun st h => stepTDMBurauState A h st) (readTDMBurauState A x)) =
       (decodeFTDMSample A (x+steps.sum), decodeFTDMSample A (E-(x+steps.sum))) := by
-  rw [(tdmCarry_chain_and_fibShell_shift (F := 0) (s := 0) (a := 0) hA (by decide) steps).1]
+  rw [(tdmCarry_chain_and_fibShell_shift (F := 0) (s := 0) (a := 0) hA (by norm_num) steps).1]
   exact pairedRead_at hA hx
 
 /-- Count the double prime signal, including seeds and the diagonal, on the complete unordered carrier. -/
@@ -481,7 +480,13 @@ theorem timingTracks_eq {A : ℕ} (W : Finset ℕ) (hW : ∀ n ∈ W, 1 ≤ n)
     · exact FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime h
     · have he : n = 1 := by have := hW n hn; omega
       subst n
-      decide
+      have hS1 : ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset 1 = ∅ := by
+        rw [Finset.eq_empty_iff_forall_notMem]
+        intro p hp
+        have hm := (mem_primeDivisorSupport_iff (by norm_num : 1 ≤ 1)).mp hp
+        exact hm.1.not_dvd_one hm.2
+      simp [ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of, hS1,
+        ExactSpecies.ExactSpecies_canonicalDefinitions.classify5Tuple, Nat.not_prime_one]
   · apply Finset.filter_congr
     intro n hn
     change (2 ≤ n ∧ ExactSpecies.PseudoExactSpeciesDefinitions.presenceCoarse9Of

@@ -64,7 +64,7 @@ private theorem squareStrike_no_earlier {A n p : ℕ} (hn : 2 ≤ n) (hp : p.Pri
     obtain ⟨hrlt, hrp⟩ := mem_derivedGeneratorFinset_iff_prime.mp hr
     have hrd : r ∣ n := by simpa [clockPulse_eq hrp.pos] using hfire
     have hle : p ≤ r := he ▸ Nat.minFac_le_of_dvd hrp.two_le hrd
-    exact (not_lt_of_ge hle) (hrlt.trans_lt (Nat.sub_lt hp.pos (by decide)))
+    exact (not_lt_of_ge hle) (hrlt.trans_lt (Nat.sub_lt hp.pos (by norm_num)))
 
 private theorem earlierStrikes_subset (A : ℕ) (J : Finset ℕ) (f : ℕ → ℕ) (p : ℕ) :
     earlierStrikes A J f p ⊆ J := by
@@ -419,17 +419,320 @@ theorem pulseFloor_le_catalanMass {A M H z : ℕ} (hA : 0 < A) (hM : 3 ≤ M) (R
 /-- Full T11 test window, with an odd midpoint occurring once. -/
 def oddLowerHalf (E : ℕ) : Finset ℕ := (Finset.Icc 3 (E/2)).filter fun a => a%2 = 1
 
+private def isPrimeB (n : ℕ) : Bool :=
+  Nat.ble 2 n && (List.range n).all (fun d => Nat.blt d 2 || !(n % d == 0))
+
+private theorem isPrimeB_iff (n : ℕ) : isPrimeB n = true ↔ n.Prime := by
+  simp only [isPrimeB, Bool.and_eq_true, Nat.ble_eq, List.all_eq_true, List.mem_range,
+    Bool.or_eq_true, Nat.blt_eq, Bool.not_eq_true', beq_eq_false_iff_ne]
+  rw [Nat.prime_def_lt]
+  refine and_congr_right fun h2 => ⟨fun hall m hmn hd => ?_, fun h d hdn => ?_⟩
+  · rcases hall m hmn with hm2 | hne
+    · cases m with
+      | zero => exact absurd (Nat.zero_dvd.mp hd ▸ h2) (by norm_num)
+      | succ k =>
+        cases k with
+        | zero => rfl
+        | succ _ => exact absurd hm2 (by norm_num)
+    · exact absurd (Nat.mod_eq_zero_of_dvd hd) hne
+  · by_cases hd2 : d < 2
+    · exact Or.inl hd2
+    · exact Or.inr fun h0 => by
+        have h1 : d = 1 := h d hdn (Nat.dvd_of_mod_eq_zero h0)
+        subst h1; exact hd2 (by norm_num)
+
+private def iccList (lo hi : ℕ) : List ℕ :=
+  (List.range (hi + 1 - lo)).map (lo + ·)
+
+private theorem iccList_nodup (lo hi : ℕ) : (iccList lo hi).Nodup :=
+  List.nodup_range.map (fun _ _ h => Nat.add_left_cancel h)
+
+private theorem iccList_toFinset (lo hi : ℕ) : (iccList lo hi).toFinset = Finset.Icc lo hi := by
+  ext x
+  simp only [iccList, List.mem_toFinset, List.mem_map, List.mem_range, Finset.mem_Icc]
+  constructor
+  · rintro ⟨k, hk, rfl⟩
+    refine ⟨Nat.le_add_right lo k, ?_⟩
+    by_cases h : lo ≤ hi
+    · have hk' : lo + k < lo + (hi + 1 - lo) := Nat.add_lt_add_left hk lo
+      rw [Nat.add_sub_of_le (le_trans h (Nat.le_succ hi))] at hk'
+      exact Nat.lt_succ_iff.mp hk'
+    · have h0 : hi + 1 - lo = 0 := Nat.sub_eq_zero_of_le (lt_of_not_ge h)
+      rw [h0] at hk; exact absurd hk (Nat.not_lt_zero _)
+  · rintro ⟨hlo, hhi⟩
+    refine ⟨x - lo, ?_, Nat.add_sub_of_le hlo⟩
+    exact Nat.sub_lt_sub_right hlo (Nat.lt_succ_of_le hhi)
+
+private def genList (N : ℕ) : List ℕ :=
+  (iccList 2 N).filter isPrimeB
+
+private theorem genList_nodup (N : ℕ) : (genList N).Nodup :=
+  (iccList_nodup 2 N).filter _
+
+private theorem genList_toFinset (N : ℕ) : (genList N).toFinset = derivedGeneratorFinset N := by
+  ext q
+  simp only [genList, List.mem_toFinset, List.mem_filter, isPrimeB_iff,
+    mem_derivedGeneratorFinset_iff_prime]
+  rw [← List.mem_toFinset, iccList_toFinset, Finset.mem_Icc]
+  exact ⟨fun ⟨⟨_, hle⟩, hp⟩ => ⟨hle, hp⟩, fun ⟨hle, hp⟩ => ⟨⟨hp.two_le, hle⟩, hp⟩⟩
+
+private theorem clockPulse_one_iff {A r n : ℕ} (hr : 0 < r) :
+    clockPulse A r 1 n = 1 ↔ n % r = 0 := by
+  rw [clockPulse_eq hr, pow_one]
+  by_cases h : n % r = 0 <;> simp [h, Nat.dvd_iff_mod_eq_zero]
+
+private def sqStrikeB (q n : ℕ) : Bool :=
+  Nat.ble (q * q) n && (n % q == 0)
+
+private theorem sqStrikeB_iff {A q n : ℕ} (hq : 0 < q) :
+    sqStrikeB q n = true ↔ squareStrike A q n := by
+  simp only [sqStrikeB, Bool.and_eq_true, Nat.ble_eq, beq_iff_eq, squareStrike,
+    clockPulse_one_iff (A := A) hq, sq]
+
+private theorem nat_sqrt_eq {n r : ℕ} (hlo : r * r ≤ n) (hhi : n < (r + 1) * (r + 1)) :
+    n.sqrt = r :=
+  le_antisymm (Nat.lt_succ_iff.mp (Nat.sqrt_lt.mpr hhi)) (Nat.le_sqrt.mpr hlo)
+
+private def oddLowerHalfList (E : ℕ) : List ℕ :=
+  (iccList 3 (E / 2)).filter fun a => a % 2 == 1
+
+private theorem oddLowerHalfList_nodup (E : ℕ) : (oddLowerHalfList E).Nodup :=
+  (iccList_nodup 3 (E / 2)).filter _
+
+private theorem oddLowerHalfList_toFinset (E : ℕ) :
+    (oddLowerHalfList E).toFinset = oddLowerHalf E := by
+  ext a
+  simp only [oddLowerHalfList, oddLowerHalf, List.mem_toFinset, List.mem_filter,
+    Finset.mem_filter, beq_iff_eq]
+  rw [← List.mem_toFinset, iccList_toFinset]
+
+private def rawJointList (E : ℕ) (rList : List ℕ) (p q : ℕ) : List ℕ :=
+  rList.filter fun a => sqStrikeB p a && sqStrikeB q (E - a)
+
+private theorem rawJointList_nodup (E : ℕ) {rList : List ℕ} (hr : rList.Nodup) (p q : ℕ) :
+    (rawJointList E rList p q).Nodup :=
+  hr.filter _
+
+private theorem rawJointList_toFinset {A E p q : ℕ} (hp : 0 < p) (hq : 0 < q) (rList : List ℕ) :
+    (rawJointList E rList p q).toFinset = rawJoint A E rList.toFinset p q := by
+  ext a
+  simp only [rawJointList, rawJoint, List.mem_toFinset, List.mem_filter, Finset.mem_filter,
+    Bool.and_eq_true, sqStrikeB_iff (A := A) hp, sqStrikeB_iff (A := A) hq]
+
+private def vetoCountEval (jList : List ℕ) (f : ℕ → ℕ) (p : ℕ) : ℕ :=
+  ((genList (p - 1)).map fun r => (jList.filter fun a => f a % r == 0).length).sum
+
+private theorem vetoCount_eq_eval {A p : ℕ} {jList : List ℕ} (hj : jList.Nodup) (f : ℕ → ℕ) :
+    vetoCount A jList.toFinset f p = vetoCountEval jList f p := by
+  unfold vetoCount vetoCountEval
+  rw [← genList_toFinset (p - 1), List.sum_toFinset _ (genList_nodup (p - 1))]
+  have hmap : ∀ r ∈ genList (p - 1),
+      (jList.toFinset.filter fun a => clockPulse A r 1 (f a) = 1).card =
+      (jList.filter fun a => f a % r == 0).length := by
+    intro r hr
+    have hrm : r ∈ derivedGeneratorFinset (p - 1) := by
+      rw [← genList_toFinset]; exact List.mem_toFinset.mpr hr
+    have hrpos : 0 < r := (mem_derivedGeneratorFinset_iff_prime.mp hrm).2.pos
+    have hset : (jList.toFinset.filter fun a => clockPulse A r 1 (f a) = 1) =
+        (jList.filter fun a => f a % r == 0).toFinset := by
+      ext a
+      simp only [Finset.mem_filter, List.mem_toFinset, List.mem_filter, beq_iff_eq,
+        clockPulse_one_iff (A := A) hrpos]
+    rw [hset, List.toFinset_card_of_nodup (hj.filter _)]
+  exact congrArg List.sum (List.map_congr_left hmap)
+
+private def cleanJointList (E : ℕ) (rList : List ℕ) (p q : ℕ) : List ℕ :=
+  (rawJointList E rList p q).filter fun a =>
+    !((genList (p - 1)).any fun r => a % r == 0) &&
+    !((genList (q - 1)).any fun r => (E - a) % r == 0)
+
+private theorem cleanJointList_nodup (E : ℕ) {rList : List ℕ} (hr : rList.Nodup) (p q : ℕ) :
+    (cleanJointList E rList p q).Nodup :=
+  (rawJointList_nodup E hr p q).filter _
+
+private theorem cleanJointList_toFinset {A E p q : ℕ} (hp : 0 < p) (hq : 0 < q) (rList : List ℕ) :
+    (cleanJointList E rList p q).toFinset = cleanJoint A E rList.toFinset p q := by
+  ext a
+  simp only [cleanJointList, cleanJoint, earlierStrikes, List.mem_toFinset, List.mem_filter,
+    Finset.mem_sdiff, Finset.mem_union, Finset.mem_biUnion, Finset.mem_filter, not_or,
+    Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff]
+  rw [← List.mem_toFinset, rawJointList_toFinset (A := A) hp hq rList]
+  refine and_congr_right fun haJ => ?_
+  have hside (f : ℕ → ℕ) (m : ℕ) :
+      ((genList (m - 1)).any fun r => f a % r == 0) ≠ true ↔
+        ¬∃ r ∈ derivedGeneratorFinset (m - 1), a ∈ rawJoint A E rList.toFinset p q ∧
+          clockPulse A r 1 (f a) = 1 := by
+    refine not_congr ?_
+    rw [List.any_eq_true]
+    constructor
+    · rintro ⟨r, hr, hmod⟩
+      have hrm : r ∈ derivedGeneratorFinset (m - 1) := by
+        rw [← genList_toFinset]; exact List.mem_toFinset.mpr hr
+      have hrpos : 0 < r := (mem_derivedGeneratorFinset_iff_prime.mp hrm).2.pos
+      exact ⟨r, hrm, haJ, (clockPulse_one_iff (A := A) hrpos).mpr (beq_iff_eq.mp hmod)⟩
+    · rintro ⟨r, hrm, _, hcp⟩
+      have hrpos : 0 < r := (mem_derivedGeneratorFinset_iff_prime.mp hrm).2.pos
+      have hr : r ∈ genList (m - 1) := List.mem_toFinset.mp (genList_toFinset (m - 1) ▸ hrm)
+      exact ⟨r, hr, beq_iff_eq.mpr ((clockPulse_one_iff (A := A) hrpos).mp hcp)⟩
+  exact and_congr (hside id p) (hside (E - ·) q)
+
+private def wheelClearList (E : ℕ) (rList sList : List ℕ) : List ℕ :=
+  rList.filter fun a => sList.all fun r => !(a % r == 0) && !((E - a) % r == 0)
+
+private theorem wheelClearList_nodup (E : ℕ) {rList : List ℕ} (hr : rList.Nodup) (sList : List ℕ) :
+    (wheelClearList E rList sList).Nodup :=
+  hr.filter _
+
+private theorem wheelClearList_toFinset {A E : ℕ} (rList sList : List ℕ)
+    (hs : ∀ r ∈ sList, 0 < r) :
+    (wheelClearList E rList sList).toFinset = wheelClear A E rList.toFinset sList.toFinset := by
+  ext a
+  simp only [wheelClearList, wheelClear, List.mem_toFinset, List.mem_filter, Finset.mem_filter,
+    List.all_eq_true, Bool.and_eq_true, Bool.not_eq_true', beq_eq_false_iff_ne]
+  refine and_congr_right fun _ => forall_congr' fun r => imp_congr_right fun hr => ?_
+  have hrpos := hs r hr
+  simp only [ne_eq, clockPulse_one_iff (A := A) hrpos]
+
+private def wheelSeedsList (E : ℕ) (rList sList : List ℕ) : List ℕ :=
+  rList.filter fun a => sList.contains a || sList.contains (E - a)
+
+private theorem wheelSeedsList_nodup (E : ℕ) {rList : List ℕ} (hr : rList.Nodup) (sList : List ℕ) :
+    (wheelSeedsList E rList sList).Nodup :=
+  hr.filter _
+
+private theorem wheelSeedsList_toFinset (E : ℕ) (rList sList : List ℕ) :
+    (wheelSeedsList E rList sList).toFinset = wheelSeeds E rList.toFinset sList.toFinset := by
+  ext a
+  simp only [wheelSeedsList, wheelSeeds, List.mem_toFinset, List.mem_filter, Finset.mem_filter,
+    Bool.or_eq_true, List.contains_iff_mem]
+
+private def tailBudgetEval (E hSqrt z : ℕ) (rList sList : List ℕ) : ℕ :=
+  let vList := wheelClearList E rList sList
+  let dList := (genList hSqrt).filter fun p => Nat.blt z p
+  if hSqrt ≤ z then 0 else min rList.length ((wheelSeedsList E rList sList).length +
+    (dList.map fun p => (vList.filter fun a => sqStrikeB p a).length +
+      (vList.filter fun a => sqStrikeB p (E - a)).length).sum)
+
+private theorem tailBudget_eq_eval {A E H hSqrt z : ℕ} (hsq : H.sqrt = hSqrt)
+    {rList : List ℕ} (hr : rList.Nodup) (sList : List ℕ) (hs : ∀ r ∈ sList, 0 < r) :
+    tailBudget A E H z rList.toFinset sList.toFinset = tailBudgetEval E hSqrt z rList sList := by
+  unfold tailBudget tailBudgetEval
+  dsimp only
+  rw [hsq]
+  split_ifs with hle
+  · rfl
+  · have hv_set : wheelClear A E rList.toFinset sList.toFinset = (wheelClearList E rList sList).toFinset :=
+      (wheelClearList_toFinset (A := A) rList sList hs).symm
+    have hv_nodup : (wheelClearList E rList sList).Nodup := wheelClearList_nodup E hr sList
+    have hd_nodup : ((genList hSqrt).filter fun p => Nat.blt z p).Nodup :=
+      (genList_nodup hSqrt).filter _
+    have hd_set : derivedGeneratorFinset hSqrt \ derivedGeneratorFinset z =
+        ((genList hSqrt).filter fun p => Nat.blt z p).toFinset := by
+      ext q
+      rw [Finset.mem_sdiff, List.mem_toFinset, List.mem_filter, ← List.mem_toFinset,
+        genList_toFinset, mem_derivedGeneratorFinset_iff_prime, mem_derivedGeneratorFinset_iff_prime,
+        Nat.blt_eq]
+      constructor
+      · rintro ⟨⟨hqle, hp⟩, hnot⟩
+        exact ⟨⟨hqle, hp⟩, lt_of_not_ge fun hqz => hnot ⟨hqz, hp⟩⟩
+      · rintro ⟨⟨hqle, hp⟩, hgt⟩
+        exact ⟨⟨hqle, hp⟩, fun ⟨hqz, _⟩ => not_le_of_gt hgt hqz⟩
+    rw [List.toFinset_card_of_nodup hr, ← wheelSeedsList_toFinset E rList sList,
+      List.toFinset_card_of_nodup (wheelSeedsList_nodup E hr sList), hv_set, hd_set,
+      List.sum_toFinset _ hd_nodup]
+    congr 2
+    have hmap : ∀ p ∈ (genList hSqrt).filter fun p => Nat.blt z p,
+        ((wheelClearList E rList sList).toFinset.filter fun a => squareStrike A p a).card +
+          ((wheelClearList E rList sList).toFinset.filter fun a => squareStrike A p (E - a)).card =
+        ((wheelClearList E rList sList).filter fun a => sqStrikeB p a).length +
+          ((wheelClearList E rList sList).filter fun a => sqStrikeB p (E - a)).length := by
+      intro p hp
+      have hpm : p ∈ derivedGeneratorFinset hSqrt := by
+        rw [← genList_toFinset]; exact List.mem_toFinset.mpr (List.mem_filter.mp hp).1
+      have hppos : 0 < p := (mem_derivedGeneratorFinset_iff_prime.mp hpm).2.pos
+      have hside (f : ℕ → ℕ) :
+          ((wheelClearList E rList sList).toFinset.filter fun a => squareStrike A p (f a)).card =
+          ((wheelClearList E rList sList).filter fun a => sqStrikeB p (f a)).length := by
+        have hfilt : ((wheelClearList E rList sList).toFinset.filter fun a => squareStrike A p (f a)) =
+            ((wheelClearList E rList sList).filter fun a => sqStrikeB p (f a)).toFinset := by
+          ext a
+          simp only [Finset.mem_filter, List.mem_toFinset, List.mem_filter,
+            sqStrikeB_iff (A := A) hppos]
+        rw [hfilt, List.toFinset_card_of_nodup (hv_nodup.filter _)]
+      rw [hside (fun a => a), hside (E - ·)]
+    exact congrArg List.sum (List.map_congr_left hmap)
+
+private def pulseFloorEval (E hSqrt z : ℕ) (rList sList : List ℕ) : ℕ :=
+  let surv := rList.filter fun a => !((genList z).any fun p => sqStrikeB p a || sqStrikeB p (E - a))
+  surv.length - tailBudgetEval E hSqrt z rList sList
+
+private theorem pulseFloor_eq_eval {A E H hSqrt z : ℕ} (hsq : H.sqrt = hSqrt)
+    {rList : List ℕ} (hr : rList.Nodup) (sList : List ℕ) (hs : ∀ r ∈ sList, 0 < r) :
+    pulseFloor A E H z rList.toFinset sList.toFinset = pulseFloorEval E hSqrt z rList sList := by
+  unfold pulseFloor pulseFloorEval
+  dsimp only
+  rw [tailBudget_eq_eval (A := A) hsq hr sList hs]
+  congr 1
+  have hsurv : rList.toFinset \ (cutoffPulseRows A z rList.toFinset id ∪
+      cutoffPulseRows A z rList.toFinset (E - ·)) =
+      (rList.filter fun a => !((genList z).any fun p => sqStrikeB p a || sqStrikeB p (E - a))).toFinset := by
+    ext a
+    simp only [cutoffPulseRows, Finset.mem_sdiff, Finset.mem_union, Finset.mem_biUnion,
+      Finset.mem_filter, List.mem_toFinset, List.mem_filter, Bool.not_eq_true',
+      Bool.eq_false_iff, id_eq]
+    refine and_congr_right fun haR => not_congr ?_
+    rw [List.any_eq_true]
+    constructor
+    · rintro (⟨p, hpm, _, hl⟩ | ⟨p, hpm, _, hr'⟩)
+      · have hppos : 0 < p := (mem_derivedGeneratorFinset_iff_prime.mp hpm).2.pos
+        have hp : p ∈ genList z := List.mem_toFinset.mp (genList_toFinset z ▸ hpm)
+        exact ⟨p, hp, (Bool.or_eq_true _ _).mpr (Or.inl ((sqStrikeB_iff (A := A) hppos).mpr hl))⟩
+      · have hppos : 0 < p := (mem_derivedGeneratorFinset_iff_prime.mp hpm).2.pos
+        have hp : p ∈ genList z := List.mem_toFinset.mp (genList_toFinset z ▸ hpm)
+        exact ⟨p, hp, (Bool.or_eq_true _ _).mpr (Or.inr ((sqStrikeB_iff (A := A) hppos).mpr hr'))⟩
+    · rintro ⟨p, hp, hhit⟩
+      have hpm : p ∈ derivedGeneratorFinset z := by
+        rw [← genList_toFinset]; exact List.mem_toFinset.mpr hp
+      have hppos : 0 < p := (mem_derivedGeneratorFinset_iff_prime.mp hpm).2.pos
+      rw [Bool.or_eq_true, sqStrikeB_iff (A := A) hppos, sqStrikeB_iff (A := A) hppos] at hhit
+      rcases hhit with hl | hr'
+      · exact Or.inl ⟨p, hpm, haR, hl⟩
+      · exact Or.inr ⟨p, hpm, haR, hr'⟩
+  rw [hsurv, List.toFinset_card_of_nodup (hr.filter _)]
+
 /-- At E=120, the earlier prime 3 fires on both sides of (45,75).
 The (5,5) raw cell has four rows, two veto incidences and three owned rows. -/
 theorem target120_equal_owner_veto :
     let R := oddLowerHalf 120
     let J := rawJoint 30 120 R 5 5
     (J.card, vetoCount 30 J id 5 + vetoCount 30 J (120-·) 5, (cleanJoint 30 120 R 5 5).card)
-      = (4, 2, 3) := by decide +kernel
+      = (4, 2, 3) := by
+  dsimp only
+  have h5 : 0 < 5 := by norm_num
+  have hR : oddLowerHalf 120 = (oddLowerHalfList 120).toFinset := (oddLowerHalfList_toFinset 120).symm
+  have hJ : rawJoint 30 120 (oddLowerHalfList 120).toFinset 5 5 =
+      (rawJointList 120 (oddLowerHalfList 120) 5 5).toFinset :=
+    (rawJointList_toFinset h5 h5 _).symm
+  have hJnd := rawJointList_nodup 120 (oddLowerHalfList_nodup 120) 5 5
+  have hC : cleanJoint 30 120 (oddLowerHalfList 120).toFinset 5 5 =
+      (cleanJointList 120 (oddLowerHalfList 120) 5 5).toFinset :=
+    (cleanJointList_toFinset h5 h5 _).symm
+  have hCnd := cleanJointList_nodup 120 (oddLowerHalfList_nodup 120) 5 5
+  rw [hR, hJ, hC, List.toFinset_card_of_nodup hJnd, List.toFinset_card_of_nodup hCnd,
+    vetoCount_eq_eval hJnd, vetoCount_eq_eval hJnd]
+  rfl
 
 /-- Physical pulse counts alone certify twelve unordered pairs at this target. -/
 theorem target120_pulse_floor :
-    pulseFloor 30 120 117 13 (oddLowerHalf 120) {3, 5, 7, 11} = 12 := by decide +kernel
+    pulseFloor 30 120 117 13 (oddLowerHalf 120) {3, 5, 7, 11} = 12 := by
+  have hsq : Nat.sqrt 117 = 10 := nat_sqrt_eq (by norm_num) (by norm_num)
+  have hS : ({3, 5, 7, 11} : Finset ℕ) = ([3, 5, 7, 11] : List ℕ).toFinset := by ext x; simp
+  have hs : ∀ r ∈ ([3, 5, 7, 11] : List ℕ), 0 < r := by
+    intro r hr; simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl <;> norm_num
+  rw [← oddLowerHalfList_toFinset 120, hS,
+    pulseFloor_eq_eval hsq (oddLowerHalfList_nodup 120) [3, 5, 7, 11] hs]
+  rfl
 
 /-- (3,25) is the sole residual row at E=28, z=3. The wheel removes the
 row at its prime seed, and the separate seed term restores the tail budget. -/
@@ -438,9 +741,32 @@ theorem target28_wheel_seed_tail :
     wheelSeeds 28 R {3} = {3} ∧ 3 ∉ wheelClear 30 28 R {3} ∧
       tailBudget 30 28 25 3 R {3} = 1 ∧ pulseFloor 30 28 25 3 R {3} = 2 ∧
       3 ∈ residualRows 30 28 R (derivedGeneratorFinset 3) := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-  rw [mem_residualRows_iff (by decide) _ _ (by decide) (by decide)]
-  decide +kernel
+  dsimp only
+  have hsq : Nat.sqrt 25 = 5 := nat_sqrt_eq (by norm_num) (by norm_num)
+  have hS : ({3} : Finset ℕ) = ([3] : List ℕ).toFinset := by ext x; simp
+  have hs : ∀ r ∈ ([3] : List ℕ), 0 < r := by
+    intro r hr; simp only [List.mem_cons, List.not_mem_nil, or_false] at hr; subst hr; norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [← oddLowerHalfList_toFinset 28, hS, ← wheelSeedsList_toFinset 28 (oddLowerHalfList 28) [3]]
+    have heq : wheelSeedsList 28 (oddLowerHalfList 28) [3] = [3] := rfl
+    rw [heq]
+  · intro h
+    have h3 := (Finset.mem_filter.mp h).2 3 (Finset.mem_singleton_self 3)
+    exact h3.1 ((clockPulse_one_iff (by norm_num : 0 < 3)).mpr (by norm_num))
+  · rw [← oddLowerHalfList_toFinset 28, hS,
+      tailBudget_eq_eval hsq (oddLowerHalfList_nodup 28) [3] hs]
+    rfl
+  · rw [← oddLowerHalfList_toFinset 28, hS,
+      pulseFloor_eq_eval hsq (oddLowerHalfList_nodup 28) [3] hs]
+    rfl
+  · rw [mem_residualRows_iff (by norm_num) _ _ (by norm_num) (by norm_num)]
+    refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by norm_num, by norm_num⟩, by norm_num⟩,
+      fun h => absurd (by norm_num) h, ?_, Or.inr (by norm_num)⟩
+    intro _ hmem
+    obtain ⟨hle, hpr⟩ := mem_derivedGeneratorFinset_iff_prime.mp hmem
+    have hd := Nat.minFac_dvd (28 - 3)
+    have h2 : 2 ≤ (28 - 3).minFac := hpr.two_le
+    interval_cases (28 - 3).minFac <;> norm_num at hd
 
 open ForwardBitmapStepping (shiftedOverlapHits oddSlot)
 

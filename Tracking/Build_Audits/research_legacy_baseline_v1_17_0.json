@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-02",
-  "total_research_files": 618,
-  "baselined_files_with_debt": 252,
-  "zero_debt_files": 366,
+  "total_research_files": 630,
+  "baselined_files_with_debt": 249,
+  "zero_debt_files": 381,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -48,7 +48,7 @@
     "Goldbach/AnalyticLegacy/ProofPathChecksAnalytic.lean": {
       "lia": 2,
       "omega": 28,
-      "decide": 6,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -71,8 +71,8 @@
     },
     "Goldbach/AnalyticLegacy/SplitOwnerFamilies.lean": {
       "lia": 0,
-      "omega": 17,
-      "decide": 15,
+      "omega": 16,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -80,7 +80,7 @@
     "Goldbach/Research/CatalanCorrelatedOwners.lean": {
       "lia": 0,
       "omega": 24,
-      "decide": 11,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -104,7 +104,7 @@
     "Goldbach/Research/FlickerFTDMTransmission.lean": {
       "lia": 0,
       "omega": 29,
-      "decide": 4,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -821,14 +821,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/PeanoOwnerBand.lean": {
-      "lia": 0,
-      "omega": 0,
-      "decide": 2,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/PeanoOwnerWindow.lean": {
       "lia": 0,
       "omega": 9,
@@ -1104,7 +1096,7 @@
     "Goldbach/Research/ProofPathChecks/PrimorialRailCells.lean": {
       "lia": 0,
       "omega": 15,
-      "decide": 5,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -1121,14 +1113,6 @@
       "lia": 0,
       "omega": 7,
       "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/SegmentedRailCoverage.lean": {
-      "lia": 0,
-      "omega": 0,
-      "decide": 1,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -1152,7 +1136,7 @@
     "Goldbach/Research/ProofPathChecks/SixRailWaveSync.lean": {
       "lia": 0,
       "omega": 50,
-      "decide": 11,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -1183,16 +1167,8 @@
     },
     "Goldbach/Research/SemiprimeDifference.lean": {
       "lia": 0,
-      "omega": 55,
-      "decide": 11,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/SquareTailCoverage.lean": {
-      "lia": 0,
-      "omega": 0,
-      "decide": 1,
+      "omega": 54,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0
@@ -1272,7 +1248,7 @@
     "Goldbach/Research/TwinGoldbachTransfer.lean": {
       "lia": 0,
       "omega": 39,
-      "decide": 7,
+      "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
       "lines_gt_900": 0

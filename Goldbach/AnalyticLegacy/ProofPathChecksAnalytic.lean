@@ -35,7 +35,7 @@ theorem unbounded_shared_seed_cells {A : ℕ} (hA : 0<A) (i : Fin 6) (H : ℕ) :
       ∀ j ∈ seedSlots i, seedBase i+12*j.val ∈ frameWinners A (cellTarget k i j) ∧
         seedBase i+12*j.val+g=cellTarget k i j := by
   obtain ⟨hc,hb,hr,hcount⟩ := seed_table i
-  obtain ⟨g,hbig,hg,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (60*H+100) (by decide : 60≠0) hc
+  obtain ⟨g,hbig,hg,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (60*H+100) (by norm_num : 60≠0) hc
   let k := (g+seedBase i)/60
   have hres := hmod.add_right (seedBase i)
   change (g+seedBase i)%60=(phase i+seedBase i)%60 at hres
@@ -53,11 +53,12 @@ theorem unbounded_four_on_residual_family {A : ℕ} (hA : 0<A) (H : ℕ) :
       ∀ j : Fin 4, 7+12*j.val ∈ frameWinners A (7268+37777740*t+12*j.val) ∧
         7+12*j.val+g=7268+37777740*t+12*j.val := by
   obtain ⟨g,hbig,hg,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (37777740*(H+1))
-    (by decide : 37777740 ≠ 0) (by decide : Nat.Coprime 7261 37777740)
+    (by norm_num : 37777740 ≠ 0) (by norm_num : Nat.Coprime 7261 37777740)
   change g%37777740=7261%37777740 at hmod
   let t := g/37777740
   have he : g=7261+37777740*t := by dsimp [t]; omega
-  have primes : ∀ j : Fin 4, Nat.Prime (7+12*j.val) := by decide +kernel
+  have primes : ∀ j : Fin 4, Nat.Prime (7+12*j.val) := by
+    intro j; fin_cases j <;> norm_num
   refine ⟨t,g,by dsimp [t]; omega,hg,by unfold familyTarget; omega,?_⟩
   intro j
   have := j.isLt
@@ -88,7 +89,7 @@ theorem step165_unbounded_ftdm_examples {W : ℕ} (hW : 0 < W) (H : ℕ) :
       d ∈ frameWinners W (p+d) ∧ oddCoreSpecies5Of (p+d) = .Core_Mixed ∧
       (p+d)%12 = (if d = 89 ∨ d = 1709 then 6 else 0) := by
   obtain ⟨p, hsize, hp, hphase⟩ :=
-    Nat.forall_exists_prime_gt_and_modEq (H+11159) (by decide : 151200 ≠ 0) (by decide : Nat.Coprime 1 151200)
+    Nat.forall_exists_prime_gt_and_modEq (H+11159) (by norm_num : 151200 ≠ 0) (Nat.coprime_one_left _)
   exact ⟨p, by omega, hp, fun _ hd => step165_mixed_rail_winners hW hp (by omega) hphase hd⟩
 
 /-- Every fixed centered radius bound eventually misses on the 420k track,
