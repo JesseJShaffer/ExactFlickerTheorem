@@ -13,6 +13,10 @@ public import Goldbach.Research.PairedContinuation.GCircuitDiodeAndRationalWeier
 public import TwinPrimes.Research.TwinMonotonePlogCausalVoidAndComplexOMCBridge
 public import Goldbach.Research.PairedContinuation.AdditiveSemiprimeCompositeAndGPFShadowEnergyBridge
 public import TwinPrimes.Research.Mod12FourRailTwinLanesAndParityControlBridge
+public import Goldbach.Research.PairedContinuation.HalfSumAdditiveRootAndCardanoBandBridge
+public import Goldbach.Research.PairedContinuation.KFlexpCrossoversAndKlein4Mod12Bridge
+public import Goldbach.Research.PairedContinuation.LegendreHeadAlignedPulseAndPhaseFreeWideBridge
+public import Goldbach.Research.PairedContinuation.HigherDegreeTwoBandPolynomialBypassBridge
 
 set_option autoImplicit false
 
@@ -43,6 +47,12 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GCircuitDiodeAndRa
 open ExactFlickerTheorem.TwinPrimes.Research.TwinMonotonePlogCausalVoidAndComplexOMCBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.AdditiveSemiprimeCompositeAndGPFShadowEnergyBridge
 open ExactFlickerTheorem.TwinPrimes.Research.Mod12FourRailTwinLanesAndParityControlBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HalfSumAdditiveRootAndCardanoBandBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.KFlexpCrossoversAndKlein4Mod12Bridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreHeadAlignedPulseAndPhaseFreeWideBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HigherDegreeTwoBandPolynomialBypassBridge
+open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone (LegendreConjectureTarget)
+open ExactFlickerTheorem.Topologies.ModularSignatures (chi4Nat)
 open ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules (gpfOf gpfShellPrecursor)
 open ExactFlickerTheorem.Topologies.Domains.ExactExponentDomains_PrimeEx (eDepthExec)
 open ExactFlickerTheorem.ExactSpecies.PrimeEX.DehydratingPrimeEx (primeSupportFinset)
@@ -487,6 +497,159 @@ theorem exactFlickerTheorem_v2_2_0_master_capstone :
    pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
    pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
    pillar9_run16_additive_gpf_and_fourRail_twin_bridge⟩
+
+/-- Pillar 10 (`Run 17` / `v2.3.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` `ℝ`/`ℂ`) recursive
+    `halfSumB` additive partial-root extraction, Run 18 `U`/`F` additive step recurrences,
+    Jesse's symmetric `y`-peeled partial-root laws, Master Cardano Cubic Band-Collapse (`17-M1`),
+    plus `kFlexp` discrete calculus, Jesse's 4-factor `0..H` identity & unique base-10 cubic
+    crossing, all three rational `log ↔ flog` crossovers, Mod-12 Klein-4 orthogonal reflections,
+    `e = 1, 2, 3` prime-step identities, Mod-12 square/cube locks, and `Q`-rough cofactor
+    extinction (`17-M2`). -/
+abbrev Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge : Prop :=
+  ((∀ {d X : ℕ}, 1 ≤ d → 1 ≤ X → 2 * halfSumB d X + X = X ^ d ∧ X ^ d - 2 * halfSumB d X = X) ∧
+   (∀ {d : ℕ}, 1 ≤ d →
+      upperCubeBandU d + halfSumB 2 d = d ^ 3 ∧
+      (upperCubeBandU d + halfSumB 2 d) - cubeHalfSumF d - cubeHalfSumF d = d) ∧
+   (∀ {d : ℕ}, 2 ≤ d →
+      upperCubeBandU d = upperCubeBandU (d - 1) + 2 * sqAddQ (d - 1) + sqAddQ d ∧
+      cubeHalfSumF d = cubeHalfSumF (d - 1) + sqAddQ (d - 1) + triStep d - 1)) ∧
+  ((∀ {X y : ℕ}, 1 ≤ X → 2 * y ≤ X + 1 →
+      2 * safeBandSum y (X - y) + 2 * y * X = X ^ 2 + X ∧
+      (2 * safeBandSum y (X - y) + 2 * y * X) - X = X ^ 2) ∧
+   (∀ {X b c d s : ℤ}, 2 * s = c - b + 1 →
+      sHat (halfSumZ X + s) (halfSumZ X + s + X + b - 1) = (X + b) * (X ^ 2 + c) ∧
+      (X ^ 3 + b * X ^ 2 + c * X + d = 0 ↔
+        sHat (halfSumZ X + s) (halfSumZ X + s + X + b - 1) = b * c - d) ∧
+      (sHat (halfSumZ X + s) (halfSumZ X + s + X + b - 1) = 0 ↔ X = -b ∨ X ^ 2 + c = 0)) ∧
+   (∀ {M r₁ r₂ : ℕ}, r₁ < r₂ → r₂ ≤ M →
+      (M ^ 2 - r₁ ^ 2) - (M ^ 2 - r₂ ^ 2) = 2 * endpointSumFromTo r₁ (r₂ - 1) + (r₂ - r₁))) ∧
+  ((∀ X k : ℕ, Nat.factorial (k + 1) ∣ kFlexp X k) ∧
+   (∀ k N : ℕ, (k + 2) * (∑ j ∈ Finset.Icc k N, kFlexp j k) = kFlexp (N + 1) (k + 1)) ∧
+   (∀ {X H y : ℤ}, 2 * H = X * (X - 1) →
+      4 * sHat y (H - y) + 8 * (y - 1) * H = (X + 1) * X * (X - 1) * (X - 2)) ∧
+   (∀ X : ℕ, kFlexp (X + 1) 3 + 8 * X = 8 * X ^ 3 ↔ X = 0 ∨ X = 1 ∨ X = 10)) ∧
+  ((∀ {X : ℕ}, 1 ≤ X → (kFlexp X 1 : ℚ) / (X : ℚ) ^ 2 = 1 - 1 / (X : ℚ)) ∧
+   (∀ {d : ℕ}, 1 ≤ d → (kFlexp (d + 1) 2 : ℚ) / (d : ℚ) ^ 3 = 1 - 1 / (d : ℚ) ^ 2) ∧
+   (∀ {M r : ℕ}, r < M →
+      (korial (M - r) (2 * r + 1) : ℚ) / (M : ℚ) ^ (2 * r + 1) =
+        ∏ j ∈ Finset.Icc 1 r, (1 - (j : ℚ) ^ 2 / (M : ℚ) ^ 2)) ∧
+   ((korial (4 - 3) (2 * 3 + 1) : ℚ) / (4 : ℚ) ^ 7 = 315 / 1024)) ∧
+  ((∀ {A r : ℕ}, 12 ∣ A → r < A →
+      chi4Nat (A - r) = -chi4Nat r ∧ chiNeg3Nat (A - r) = -chiNeg3Nat r ∧
+      chiPos12Nat (A - r) = chiPos12Nat r) ∧
+   (∀ {M r : ℕ}, M % 12 = 6 → r < M →
+      chi4Nat (M - r) = chi4Nat r ∧ chiNeg3Nat (M - r) = -chiNeg3Nat r ∧
+      chiPos12Nat (M - r) = -chiPos12Nat r) ∧
+   (∀ r : ℕ,
+      chi4Nat (r + 6) = -chi4Nat r ∧ chiNeg3Nat (r + 6) = chiNeg3Nat r ∧
+      chiPos12Nat (r + 6) = -chiPos12Nat r) ∧
+   (∀ {u : ℕ}, Nat.Coprime u 6 → (u ^ 2) % 12 = 1 ∧ (u ^ 3) % 12 = u % 12) ∧
+   (∀ {n c p V p_next T : ℕ}, n = c * p → V < p → 2 ≤ c →
+      (∀ q : ℕ, Nat.Prime q → q ∣ c → p_next ≤ q) → T < p_next * (V + 1) → T < n))
+
+theorem pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge :
+    Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge :=
+  ⟨⟨fun hd hX => ⟨two_mul_halfSumB_add_self hd hX, pow_sub_two_mul_halfSumB hd hX⟩,
+    fun hd => ⟨upperCubeBandU_add_halfSum_eq_cube hd, run18_additive_cube_root_extract hd⟩,
+    fun hd => ⟨upperCubeBandU_step_rec hd, cubeHalfSumF_step_rec hd⟩⟩,
+   ⟨fun hX hy => ⟨(yPeeled_sq_safeBand hX hy).1, (yPeeled_sq_safeBand hX hy).2.1⟩,
+    fun hs => ⟨(cardano_band_collapse_odd_parity hs).1,
+      cardano_band_collapse_odd_parity_iff hs, cardano_zero_band_factoring hs⟩,
+    fun h12 h2M => mur_same_midpoint_diff_band h12 h2M⟩,
+   ⟨factorial_dvd_kFlexp, sum_kFlexp_telescope,
+    fun hH => jesse_four_factor_sHat_int hH, kFlexp3_base10_crossing_nat_iff⟩,
+   ⟨fun hX => kFlexp_one_div_sq_eq_u085 hX, fun hd => kFlexp_two_div_cube_eq_recip_sq hd,
+    fun hr => mur_allRadius_korial_div_pow_rat hr, mur_allRadius_m4_r3_witness⟩,
+   ⟨fun hA hr => (klein4_div12_reflect hA hr).2.2,
+    fun hM hr => (klein4_sixMod12_reflect hM hr).2.2,
+    fun r => (klein4_add6_shift r).2.2,
+    fun hcop => mod12_unit_sq_eq_one_and_cube_eq_self hcop,
+    fun hn hp hc hrough hbound => qrough_cofactor_extinction hn hp hc hrough hbound⟩⟩
+
+theorem exactFlickerTheorem_v2_3_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧
+    Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge,
+   pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge⟩
+
+/-- Pillar 11 (`Run 18` / `v2.4.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` `ℝ`/`ℂ`) Legendre
+    head-aligned first-owner soundness, exact `h = z` `ω`-identity, semiprime exactness &
+    four-factor extinction, phase-free `13#` cyclic wide-band receiver, pure-`ℚ` Mertens margin,
+    all-`N` `u < 3` impossibility, Newton-shift carry/birth, high-owner semiprime rigidity &
+    `H`-shell cofactor telescope (`19-M1`), plus universal `halfSumRing` slide-and-peel,
+    Degree-4/5 two-band quartic/quintic collapse, all-degree (`∀ d ≥ 2`) constructive multi-band
+    collapse, Run 21 quintic root witness, and `SAT-GUARD-3` `X^3 - 1` `sHat` identity (`19-M2`). -/
+abbrev Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge : Prop :=
+  ((∀ {N z h : ℕ}, h ≤ z →
+      (headSurvivors N z).card ≤ (shellPrimes N).card + headAlignedDebit N z h) ∧
+   (∀ {S₀ : ℕ}, S₀ ≤ 33 →
+      (∀ N : ℕ, S₀ ≤ N → ∃ z h : ℕ, h ≤ z ∧ headAlignedDebit N z h < (headSurvivors N z).card) →
+      LegendreConjectureTarget) ∧
+   (∀ {N z : ℕ}, z ≤ N * N →
+      (headSurvivors N z).card +
+        ∑ m ∈ (headSurvivors N z).filter (fun m => ¬ Nat.Prime m), (omegaLe N m - 1) =
+      (shellPrimes N).card + headAlignedDebit N z z) ∧
+   (∀ {N q r : ℕ}, Nat.Prime q → Nat.Prime r → q ≤ N → N * N < q * r →
+      N < r ∧ omegaLe N (q * r) = 1) ∧
+   (∀ {N m : ℕ}, m ∈ headSurvivors N (Nat.sqrt N) → omegaLe N m ≤ 3)) ∧
+  ((∀ {W h a b : ℕ}, 1 ≤ W → (∀ p : ℕ, Nat.Prime p → p ∣ W → p ≤ h) →
+      ((Finset.Ioc a b).filter (headClearPred h)).card ≤ cyclicCoprimeMax W (b - a)) ∧
+   (∀ {N q h : ℕ}, N < q ^ 2 → 4 * N < h ^ 6 → 2 * N < q * h ^ 3) ∧
+   (∀ {L N D j : ℕ}, 1 ≤ D →
+      ((L + j) % D = 0 ↔ ((L + 2 * N + 1) + newtonShiftPhase N D j) % D = 0)) ∧
+   (∀ {N z q m : ℕ}, 2 ≤ N → (N + 1) * (N + 1) - 1 < q ^ 3 →
+      m ∈ headSurvivors N z → ¬ Nat.Prime m → m.minFac = q → Nat.Prime (m / q))) ∧
+  ((∀ (X b c d e : ℚ),
+      X ^ 4 + b * X ^ 3 + c * X ^ 2 + d * X + e = 0 ↔
+        sHat (halfSumRing (1 / 2 : ℚ) 3 X + (1 - b) / 2 + d / 2)
+          (halfSumRing (1 / 2 : ℚ) 3 X + X - (1 - b) / 2 + d / 2) +
+          c * sHat (1 / 2 : ℚ) (X - 1 / 2) = b * d - e) ∧
+   (∀ X : ℚ,
+      X ^ 5 - X - 1 = 0 ↔
+        sHat (halfSumRing (1 / 2 : ℚ) 4 X) (halfSumRing (1 / 2 : ℚ) 4 X + X - 1) = 1) ∧
+   (∀ {d : ℕ}, 2 ≤ d → ∀ a : ℕ → ℚ, ∃ C : ℚ, ∀ X : ℚ, ∃ L : List (ℚ × ℚ × ℚ),
+      L.length ≤ (d + 1) / 2 ∧ X ^ d + ∑ j ∈ Finset.range d, a j * X ^ j = evalBandList L + C) ∧
+   (∀ X : ℤ,
+      X ^ 3 - X = sHat (halfSumZ X) (halfSumZ X + X - 1) ∧
+      (X ^ 3 - 1 = 0 ↔ sHat (halfSumZ X) (halfSumZ X + X - 1) + X = 1)))
+
+theorem pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge :
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge :=
+  ⟨⟨fun hhz => headSurvivors_card_le_primes_add_headAlignedDebit hhz,
+    fun hS₀ hM => legendre_conjecture_of_headAligned_margin hS₀ hM,
+    fun hz => legendre_fullHeadAligned_exact_identity hz,
+    fun hq hr hqN hgt => semiprime_omegaLe_eq_one hq hr hqN hgt,
+    fun hm => four_factor_extinction_omegaLe_le_three hm⟩,
+   ⟨fun hW hW_le => headClear_Ioc_card_le_cyclicCoprimeMax hW hW_le,
+    fun hq hh => two_mul_lt_mul_cube_of_sq_and_pow_six hq hh,
+    @newton_shift_phase_carry_iff,
+    fun hN hq3 hm hcomp hmin => high_owner_semiprime_rigidity hN hq3 hm hcomp hmin⟩,
+   ⟨quartic_pureTwoBand_rat_iff,
+    quintic_bringJerrard_canonical_iff,
+    fun hd a => monic_all_degree_multiBand_collapse_rat hd a,
+    fun X => ⟨satGuard3_cube_sub_self_sHat X, satGuard3_cube_sub_one_sHat_iff X⟩⟩⟩
+
+theorem exactFlickerTheorem_v2_4_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧
+    Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge,
+   pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
+   pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge⟩
 
 end
 
