@@ -19,3 +19,7 @@ research/Codex_GapPlacement_Batch*/b*_summary.csv
 
 # Duplicate top-level research zip archives (extracted directories are tracked)
 research/*.zip
+
+# Large reproducible Run lab JSON receipts (e.g., Run 19 = 161 MiB; rebuildable via probe_*.py)
+# Manifests (MANIFEST_*.md with pinned SHA-256 digests), findings reports, and probe scripts stay tracked!
+research/Run*/receipt_*.json
