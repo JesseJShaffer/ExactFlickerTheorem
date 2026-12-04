@@ -17,6 +17,8 @@ public import Goldbach.Research.PairedContinuation.HalfSumAdditiveRootAndCardano
 public import Goldbach.Research.PairedContinuation.KFlexpCrossoversAndKlein4Mod12Bridge
 public import Goldbach.Research.PairedContinuation.LegendreHeadAlignedPulseAndPhaseFreeWideBridge
 public import Goldbach.Research.PairedContinuation.HigherDegreeTwoBandPolynomialBypassBridge
+public import Goldbach.Research.PairedContinuation.LegendreExactSpeciesAndOverlapCreditBridge
+public import Goldbach.Research.PairedContinuation.SixSevenEightBandBypassAndRationalScalingBridge
 
 set_option autoImplicit false
 
@@ -51,6 +53,8 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HalfSumAdditiveRoo
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.KFlexpCrossoversAndKlein4Mod12Bridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreHeadAlignedPulseAndPhaseFreeWideBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HigherDegreeTwoBandPolynomialBypassBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreExactSpeciesAndOverlapCreditBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SixSevenEightBandBypassAndRationalScalingBridge
 open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone (LegendreConjectureTarget)
 open ExactFlickerTheorem.Topologies.ModularSignatures (chi4Nat)
 open ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules (gpfOf gpfShellPrecursor)
@@ -650,6 +654,36 @@ theorem exactFlickerTheorem_v2_4_0_master_capstone :
    pillar9_run16_additive_gpf_and_fourRail_twin_bridge,
    pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
    pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge⟩
+
+/-- Pillar 12 (`Run 19` / `v2.5.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`/`[CommRing]`, `0` `ℝ`/`ℂ`)
+    all-`N` cubic cofactor cutoff & prospective triprime ceiling `r ≤ N`, exact Legendre species
+    identity `|T| + C = |P| + D_z` (`C = |rep| + 2 |sqfree|`), credited hybrid prime-existence
+    bridge, multi-period `W`-tile subadditivity & wheel monotonicity (`20-M2`), plus Degree-6/7/8
+    multi-band collapse, `2 P(x) ± 1` irrationality, pure-rational `L_rat(N)` scaling & `19#`
+    wheel density ratio, and finite `S1` odd-species parity sum (`20-M3`). -/
+def Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge : Prop :=
+  Pillar12LegendreExactSpeciesBundle ∧ Pillar12HigherBandAndRationalScalingBundle
+
+theorem pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge :
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge :=
+  ⟨pillar12LegendreExactSpeciesBundle_holds, pillar12HigherBandAndRationalScalingBundle_holds⟩
+
+theorem exactFlickerTheorem_v2_5_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧
+    Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge,
+   pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
+   pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge,
+   pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge⟩
 
 end
 

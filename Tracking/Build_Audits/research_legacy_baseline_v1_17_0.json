@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-04",
-  "total_research_files": 638,
+  "total_research_files": 642,
   "baselined_files_with_debt": 249,
-  "zero_debt_files": 389,
+  "zero_debt_files": 393,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
