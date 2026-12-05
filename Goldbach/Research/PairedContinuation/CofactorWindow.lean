@@ -33,7 +33,7 @@ theorem composite_mem_upperProducts {A z L H n : ℕ} (hz : 0 < z) (hlo : L ≤ 
   obtain ⟨r, hprod⟩ := hd
   change n = q*r at hprod
   have hqr : q ≤ r := by
-    have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) hc
+    have hsq := Nat.minFac_sq_le_self (by linarith : 0 < n) hc
     change q^2 ≤ n at hsq
     rw [sq, hprod] at hsq
     exact Nat.le_of_mul_le_mul_left hsq hp.pos
@@ -48,9 +48,9 @@ theorem composite_mem_upperProducts {A z L H n : ℕ} (hz : 0 < z) (hlo : L ≤ 
     by_contra h
     have h₂ : 2 ≤ r := hp.two_le.trans hqr
     have hdiv : r.minFac ∣ n := hprod ▸ (Nat.minFac_dvd r).trans (dvd_mul_left r q)
-    have hqf := Nat.minFac_le_of_dvd (Nat.minFac_prime (show r ≠ 1 by omega)).two_le hdiv
+    have hqf := Nat.minFac_le_of_dvd (Nat.minFac_prime (fun h1 => by linarith)).two_le hdiv
     exact (not_le.mpr floor) (((Nat.pow_le_pow_left (hzq.trans hqf) 2).trans
-      (Nat.minFac_sq_le_self (by omega) h)).trans hzr)
+      (Nat.minFac_sq_le_self (by linarith) h)).trans hzr)
   apply Finset.mem_biUnion.mpr
   refine ⟨q, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hzq, hroot⟩,
     (isPrimeSqrtExec_eq_true_iff_prime _).mpr hp⟩, Finset.mem_image.mpr ⟨r, ?_, hprod.symm⟩⟩
@@ -71,7 +71,7 @@ theorem local_product_cap (P : Finset ℕ) {a b w k : ℕ} (hw : b ≤ a+w)
     apply Finset.card_le_card
     intro x hx
     obtain ⟨hxP, hxI⟩ := Finset.mem_filter.mp hx
-    exact Finset.mem_filter.mpr ⟨hxP, C.min'_le x hx, by omega⟩
+    exact Finset.mem_filter.mpr ⟨hxP, C.min'_le x hx, by linarith [hclip.1, hxI.2]⟩
   · simp [Finset.not_nonempty_iff_eq_empty.mp hn]
 
 /-- Deduplicate by the physical coordinate before counting. A losing
@@ -91,14 +91,16 @@ theorem frame_product_budget {A E z L H l u : ℕ} (C : Finset ℕ) (hA : 0 < A)
       have h₂ := hp.two_le
       have hc : ¬ (E-a).Prime := fun h => hm ((mem_frameWinners hA).mpr ⟨⟨h₂,hmid⟩,hp,h⟩)
       exact Finset.mem_filter.mpr ⟨composite_mem_upperProducts (n := E-a) hz hL hH
-        (by omega) floor hhead hc, hl, hu⟩
+        (Nat.le_sub_of_add_le (by linarith [Nat.div_mul_le_self E 2])) floor hhead hc, hl, hu⟩
     · intro a ha b hb eqn
       have ham := (bank a (Finset.mem_filter.mp ha).1).2.1
       have hbm := (bank b (Finset.mem_filter.mp hb).1).2.1
       change E-a = E-b at eqn
-      omega
+      have haE := Nat.sub_add_cancel (ham.trans (Nat.div_le_self E 2))
+      have hbE := Nat.sub_add_cancel (hbm.trans (Nat.div_le_self E 2))
+      linarith
   have split := Finset.card_filter_add_card_filter_not (s := C) (fun a => a ∈ frameWinners A E)
   change _ + bad.card = C.card at split
-  omega
+  linarith
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation

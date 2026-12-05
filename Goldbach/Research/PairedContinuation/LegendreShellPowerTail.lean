@@ -10,14 +10,14 @@ namespace ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ShellFactorGe
 are farther apart than the rest of the physical shell. -/
 theorem square_base_forced {s v d a : ℕ} (order : d ≤ a)
     (lo : s^2 < v*d^2) (hi : v*a^2 < (s+1)^2) : d=a := by
-  have vp : 0<v := by by_contra! h; simp [show v=0 by omega] at lo
+  have vp : 0<v := by by_contra! h; simp [Nat.eq_zero_of_le_zero h] at lo
   have vd : s < v*d := by
     by_contra! h
     have le := Nat.pow_le_pow_left h 2
-    have extra := Nat.mul_le_mul_left (v*d^2) (show 1 ≤ v by omega)
+    have extra := Nat.mul_le_mul_left (v*d^2) (Nat.succ_le_of_lt vp)
     nlinarith
   by_contra! ne
-  have next := Nat.mul_le_mul_left v (Nat.pow_le_pow_left (show d+1≤a by omega) 2)
+  have next := Nat.mul_le_mul_left v (Nat.pow_le_pow_left (Nat.succ_le_of_lt (lt_of_le_of_ne order ne)) 2)
   nlinarith
 
 /-- The same one-root rule holds for every exponent at least two. -/
@@ -59,7 +59,7 @@ theorem power_tail_cap {s k Z Y : ℕ} {T : Finset ℕ} (depth : 2 ≤ k)
     intro n hn
     obtain ⟨d,zd,v,prod⟩ := powerHit n hn
     obtain ⟨lo,hi⟩ := clip n hn
-    have dp : 0<d^k := Nat.pow_pos (by omega : 0<d)
+    have dp : 0<d^k := Nat.pow_pos (by linarith : 0<d)
     have loc : v*d^k=n := by rw [prod,Nat.mul_comm]
     have inside : v*d^k ≤ H := by dsimp [H]; nlinarith
     by_cases dy : d≤Y
@@ -68,10 +68,10 @@ theorem power_tail_cap {s k Z Y : ℕ} {T : Finset ℕ} (depth : 2 ≤ k)
         Finset.mem_Ioc.mpr ⟨(Nat.div_lt_iff_lt_mul dp).mpr (loc ▸ lo),
         (Nat.le_div_iff_mul_le dp).mpr inside⟩,loc⟩⟩
     · apply Finset.mem_union_right
-      have low : 1 ≤ v := by by_contra! hv; simp [show v=0 by omega] at loc; omega
-      have high := (Nat.mul_le_mul_left v (Nat.pow_le_pow_left (show Y+1≤d by omega) k)).trans inside
+      have low : 1 ≤ v := by by_contra! hv; simp [Nat.lt_one_iff.mp hv] at loc; exact absurd (loc ▸ lo) (Nat.not_lt_zero _)
+      have high := (Nat.mul_le_mul_left v (Nat.pow_le_pow_left (Nat.succ_le_of_lt (Nat.lt_of_not_ge dy)) k)).trans inside
       exact Finset.mem_biUnion.mpr ⟨v,Finset.mem_Icc.mpr ⟨low,(Nat.le_div_iff_mul_le
-        (Nat.pow_pos (Nat.zero_lt_succ Y))).mpr high⟩,Finset.mem_filter.mpr ⟨hn,d,by omega,loc⟩⟩
+        (Nat.pow_pos (Nat.zero_lt_succ Y))).mpr high⟩,Finset.mem_filter.mpr ⟨hn,d,Nat.lt_of_not_ge dy,loc⟩⟩
   have smallCap : ((Finset.Ioc Z Y).biUnion small).card ≤ ∑ d ∈ Finset.Ioc Z Y, (H/d^k-s^2/d^k) := by
     apply Finset.card_biUnion_le.trans
     apply Finset.sum_le_sum

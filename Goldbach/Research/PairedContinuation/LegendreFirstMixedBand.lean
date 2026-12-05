@@ -20,7 +20,7 @@ theorem depth_pulse_source_horizon {A p k t r H E z : ℕ} (hp : p.Prime)
   have physical := Nat.le_of_dvd positive divides
   refine ⟨physical,(physical.trans inside).trans_lt proper,?_⟩
   by_contra! large
-  exact root.2.not_ge ((Nat.pow_le_pow_left (show z+1 ≤ p by omega) k).trans (physical.trans inside))
+  exact root.2.not_ge ((Nat.pow_le_pow_left (Nat.succ_le_of_lt large) k).trans (physical.trans inside))
 
 /-- Below the next allowed cofactor threshold, an order-k pulse can charge
 only the pure power itself. A mixed row would have another prime at least a. -/
@@ -36,12 +36,12 @@ theorem isolated_depth_pulse {A p k t r a : ℕ} (hp : p.Prime) (positive : 0 < 
     have ud : u ∣ A*t+r := ⟨p^k,by rw [Nat.mul_comm u,← hu]⟩
     have u_pos : 0 < u := by
       by_contra! zero
-      rw [show u = 0 by omega, Nat.mul_zero] at hu
-      omega
+      rw [Nat.eq_zero_of_le_zero zero, Nat.mul_zero] at hu
+      linarith
     have au := (rough _ up ((Nat.minFac_dvd u).trans ud)).trans (Nat.minFac_le u_pos)
     have too := Nat.mul_le_mul_right (p^k) au
     rw [Nat.mul_comm u,← hu] at too
-    omega
+    linarith
   rwa [one,Nat.mul_one] at hu
 
 /-- Earlier prime-pair frames generate the two-factor rows. The extra cube
@@ -66,11 +66,11 @@ theorem shell_losses_before_mixed_onset {A s a b : ℕ} {T : Finset ℕ}
     · have aq := rough n ht n.minFac qp (Nat.minFac_dvd n)
       have qs : n.minFac ≤ s := by
         by_contra! lt
-        have hq := Nat.pow_le_pow_left (show s+1 ≤ n.minFac by omega) 2
+        have hq := Nat.pow_le_pow_left (Nat.succ_le_of_lt lt) 2
         have hprod := Nat.mul_le_mul_left n.minFac order
         have sqle : n.minFac^2 ≤ n := by simpa only [sq,← eqn] using hprod
         exact hi.not_ge (hq.trans sqle)
-      have oq := Nat.odd_iff.mp (qp.odd_of_ne_two (by omega))
+      have oq := Nat.odd_iff.mp (qp.odd_of_ne_two (Nat.ne_of_gt (by linarith)))
       apply Finset.mem_inter.mpr ⟨ht,Finset.mem_insert_of_mem ?_⟩
       exact Finset.mem_biUnion.mpr ⟨n.minFac,Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨aq,qs⟩,qp⟩,
         (mem_earlierOwnerPositions hA qp oq qs).mpr ⟨lo,hi,r,rp,eqn.symm⟩⟩
@@ -80,11 +80,11 @@ theorem shell_losses_before_mixed_onset {A s a b : ℕ} {T : Finset ℕ}
     refine Finset.mem_filter.mpr ⟨ht,?_⟩
     rcases Finset.mem_insert.mp catalog with cube|semiprime
     · rw [cube,show a^3=a*a^2 by ring]
-      exact Nat.not_prime_mul (by omega) (by nlinarith)
+      exact Nat.not_prime_mul (Nat.ne_of_gt (by linarith)) (by nlinarith)
     · obtain ⟨q,hq,hn⟩ := Finset.mem_biUnion.mp semiprime
       obtain ⟨qi,qp⟩ := Finset.mem_filter.mp hq
       obtain ⟨aq,qs⟩ := Finset.mem_Icc.mp qi
-      have oq := Nat.odd_iff.mp (qp.odd_of_ne_two (by omega))
+      have oq := Nat.odd_iff.mp (qp.odd_of_ne_two (Nat.ne_of_gt (by linarith)))
       obtain ⟨_,_,r,rp,rfl⟩ := (mem_earlierOwnerPositions hA qp oq qs).mp hn
       exact Nat.not_prime_mul qp.ne_one rp.ne_one
 
@@ -98,7 +98,7 @@ theorem shell_prime_before_mixed_onset {A s a b : ℕ} {T : Finset ℕ}
     (room : (T ∩ beforeMixedCatalog A s a).card < T.card) : ∃ n ∈ T, n.Prime := by
   have part := Finset.card_filter_add_card_filter_not (s := T) Nat.Prime
   rw [shell_losses_before_mixed_onset hA hs ha next rough window] at part
-  obtain ⟨n,hn⟩ := Finset.card_pos.mp (show 0 < (T.filter Nat.Prime).card by omega)
+  obtain ⟨n,hn⟩ := Finset.card_pos.mp (show 0 < (T.filter Nat.Prime).card by linarith)
   exact ⟨n,Finset.mem_filter.mp hn⟩
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WitnessReturn

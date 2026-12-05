@@ -1,0 +1,7 @@
+module
+
+public import Goldbach.Research.PairedContinuation.NativeSparseClockConjunction
+public import Goldbach.Research.PairedContinuation.NativeSpeciesOwnerQuota
+public import Goldbach.Research.PairedContinuation.NativeSpeciesFlickerReceiver
+
+set_option autoImplicit false

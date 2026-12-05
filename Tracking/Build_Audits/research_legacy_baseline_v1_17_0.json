@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-05",
-  "total_research_files": 660,
-  "baselined_files_with_debt": 241,
-  "zero_debt_files": 419,
+  "total_research_files": 670,
+  "baselined_files_with_debt": 235,
+  "zero_debt_files": 435,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -509,14 +509,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/CofactorWindow.lean": {
-      "lia": 0,
-      "omega": 7,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/CompressedAnchorsAndReciprocityArchiveImport.lean": {
       "lia": 43,
       "omega": 0,
@@ -669,33 +661,9 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/LegendreBisectionOverlap.lean": {
-      "lia": 0,
-      "omega": 8,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/LegendreFTDMPrimorialPincerBridge.lean": {
       "lia": 15,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/LegendreFirstMixedBand.lean": {
-      "lia": 0,
-      "omega": 9,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/LegendreGapPhase.lean": {
-      "lia": 0,
-      "omega": 5,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -712,14 +680,6 @@
     "Goldbach/Research/PairedContinuation/LegendreShellFactorGeometry.lean": {
       "lia": 0,
       "omega": 52,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/LegendreShellPowerTail.lean": {
-      "lia": 0,
-      "omega": 8,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -800,14 +760,6 @@
     "Goldbach/Research/PairedContinuation/PeanoOwnerWindow.lean": {
       "lia": 0,
       "omega": 9,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/PredecessorGapBoundary.lean": {
-      "lia": 0,
-      "omega": 8,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

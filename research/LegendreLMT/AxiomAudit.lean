@@ -1,4 +1,7 @@
 import DoubleLargeCofactor
+import PhaseTwoGeometry
+import PhaseTwoSmooth
+import JointPrefixEnvelope
 import KorialRadixWitness
 import RiemannHypothesis.Research.WaveObstructionInverseFlickerGapTimingAndLKB4QuartetBridge
 
@@ -85,3 +88,30 @@ example (k x : ℕ) : inverseAt k x = invFlickerProd (k+1) x := rfl
 #print axioms factorBandProduct_exact
 #print axioms k_factor_band_difference
 #print axioms threeFactorBand_increases
+#print axioms cutoff_removal_first_owner
+#print axioms cube_horizon_rotor
+#print axioms shell_pair_straddles_midpoint
+#print axioms scaled_clip_remainder
+#print axioms mur_cardano_pair_section
+#print axioms proper_strike_cofactor_spec
+#print axioms proper_strike_cofactor_exists_iff
+#print axioms first_owner_root_remainder_pulse
+#print axioms odd_pair_clip_unique
+#print axioms cube_horizon_exact_debit
+#print axioms shell_head_support_bounds
+#print axioms triprime_unitary_moment_eq
+#print axioms shell_triprime_unitary_moment
+#print axioms shell_late_cofactor_prime_or_unit
+#print axioms shell_abel_summation_by_parts_Q
+#print axioms rational_lemniscate_parametrization
+#print axioms shell_lemniscate_placement
+#print axioms rational_outer_radius_iff
+#print axioms rational_prime_outer_void_iff
+#print axioms factor_grid_reflection
+#print axioms complete_wave_abel
+#print axioms complete_wave_abs_bound
+#print axioms shell_abel_discrete_residual
+#print axioms triprime_inner_antiderivative
+#print axioms joint_prefix_price_identity
+#print axioms joint_prefix_capacity_dual_lower
+#print axioms joint_prefix_two_slot_transfer
