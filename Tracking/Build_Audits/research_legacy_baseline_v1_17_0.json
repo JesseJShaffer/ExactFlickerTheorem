@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
-  "date": "2026-12-04",
-  "total_research_files": 654,
-  "baselined_files_with_debt": 245,
-  "zero_debt_files": 409,
+  "date": "2026-12-05",
+  "total_research_files": 660,
+  "baselined_files_with_debt": 241,
+  "zero_debt_files": 419,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -861,30 +861,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/SemiprimeWitnessBranches.lean": {
-      "lia": 0,
-      "omega": 30,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/SemiprimeWitnessPacking.lean": {
-      "lia": 0,
-      "omega": 14,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/SemiprimeWitnessReturn.lean": {
-      "lia": 0,
-      "omega": 18,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/SignedClippedGramPhaseReset.lean": {
       "lia": 37,
       "omega": 0,
@@ -984,14 +960,6 @@
     "Goldbach/Research/PairedContinuation/WideBandGuardedBipartiteGapCap.lean": {
       "lia": 37,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/WitnessCommonClocks.lean": {
-      "lia": 0,
-      "omega": 2,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

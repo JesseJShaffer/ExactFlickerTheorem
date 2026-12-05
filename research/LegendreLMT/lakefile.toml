@@ -1,0 +1,25 @@
+name = "LegendreLMT"
+defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor"]
+packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
+
+[[require]]
+name = "ExactFlickerTheorem"
+path = "../.."
+
+[[lean_lib]]
+name = "ShellMargin"
+
+[[lean_lib]]
+name = "ShadowStep"
+
+[[lean_lib]]
+name = "CofactorPhase"
+
+[[lean_lib]]
+name = "NewtonianCardanoWitness"
+
+[[lean_lib]]
+name = "KorialRadixWitness"
+
+[[lean_lib]]
+name = "DoubleLargeCofactor"

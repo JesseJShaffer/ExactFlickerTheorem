@@ -26,11 +26,23 @@ theorem odd_factor_coordinates {u v : ℕ} (hu : u%2=1) (hv : v%2=1) (h : u ≤ 
   dsimp only
   let c := (u+v)/2
   let d := (v-u)/2
-  have hl : c = u+d := by dsimp [c,d]; omega
-  have hr : v = c+d := by dsimp [c,d]; omega
-  have hs : 2*c=u+v := by omega
+  have hu2 : u = 2 * (u / 2) + 1 := by linarith [Nat.div_add_mod u 2]
+  have hv2 : v = 2 * (v / 2) + 1 := by linarith [Nat.div_add_mod v 2]
+  have huv2 : u / 2 ≤ v / 2 := by linarith
+  have hsub2 : v / 2 - u / 2 + u / 2 = v / 2 := Nat.sub_add_cancel huv2
+  have hc : c = u / 2 + v / 2 + 1 := by
+    dsimp [c]
+    rw [show u + v = 2 * (u / 2 + v / 2 + 1) by linarith]
+    exact Nat.mul_div_cancel_left _ (by norm_num)
+  have hd : d = v / 2 - u / 2 := by
+    dsimp [d]
+    rw [show v - u = 2 * (v / 2 - u / 2) by linarith [Nat.sub_add_cancel h]]
+    exact Nat.mul_div_cancel_left _ (by norm_num)
+  have hl : c = u+d := by linarith
+  have hr : v = c+d := by linarith
+  have hs : 2*c=u+v := by linarith
   have hsquare : c^2=u*v+d^2 := by rw [hr,hl]; ring
-  refine ⟨by change c-d=u; omega,hr.symm,hs,hsquare,?_⟩
+  refine ⟨by change c-d=u; rw [hl, Nat.add_sub_cancel],hr.symm,hs,hsquare,?_⟩
   change signedWave (d : ℤ) (c : ℤ) = (↑(u*v) : ℤ)
   rw [signedWave_eq]
   have he : (c : ℤ)^2=(u : ℤ)*v+(d : ℤ)^2 := by exact_mod_cast hsquare
@@ -43,13 +55,14 @@ theorem square_coordinate_distance {x y b span : ℕ} (hb : b ≤ x) (hxy : x �
     (hs : y^2 ≤ x^2+span) : y-x ≤ span/(2*b+1) := by
   by_cases he : y=x
   · simp [he]
-  have hstep : 2*b+1 ≤ y+x := by omega
+  have hstep : 2*b+1 ≤ y+x := by
+    linarith [Nat.succ_le_of_lt (lt_of_le_of_ne hxy (Ne.symm he))]
   have hmul := Nat.mul_le_mul_left (y-x) hstep
   have hdiff : (y-x)*(y+x)+x^2=y^2 := by
     obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hxy
     rw [hk,Nat.add_sub_cancel_left]
     ring
-  exact (Nat.le_div_iff_mul_le (by omega)).mpr (by omega)
+  exact (Nat.le_div_iff_mul_le (Nat.succ_pos (2 * b))).mpr (by linarith)
 
 /-- Squares of distinct coordinates above b advance by at least 2b+1 per unit.
 The floor and the extra first point both apply to a clipped endpoint. -/
@@ -66,11 +79,12 @@ theorem square_coordinate_cap (s : Finset ℕ) {b span : ℕ}
       apply Finset.mem_Icc.mpr
       refine ⟨hmx,?_⟩
       have hdiv := square_coordinate_distance (base m hm) hmx (spread x hx m hm)
-      omega
+      linarith [Nat.sub_add_cancel hmx]
     have bound := Finset.card_le_card hsub
     rw [Nat.card_Icc] at bound
     generalize span/(2*b+1)=k at bound ⊢
-    omega
+    rw [Nat.add_assoc, Nat.add_sub_cancel_left] at bound
+    linarith
   · simp [Finset.not_nonempty_iff_eq_empty.mp hn]
 
 private theorem fiber_budget (T : Finset (ℕ × ℕ)) (keys : Finset ℕ) (key : ℕ × ℕ → ℕ)
@@ -115,16 +129,18 @@ theorem greatest_factor_supply (T : Finset (ℕ × ℕ)) {L H : ℕ} (hL : 0 < L
       have scale := Nat.mul_le_mul_left (x-m) vr
       have low := (mem hm).1
       have high := (mem hx).2
+      have hLH : L ≤ H := low.trans ((Nat.mul_le_mul_right v hmx).trans high)
       have hd : x-m ≤ (H-L)/L.sqrt :=
-        (Nat.le_div_iff_mul_le (Nat.sqrt_pos.mpr hL)).mpr (by omega)
-      exact Finset.mem_Icc.mpr ⟨hmx,by omega⟩
+        (Nat.le_div_iff_mul_le (Nat.sqrt_pos.mpr hL)).mpr (by linarith [Nat.sub_add_cancel hLH])
+      exact Finset.mem_Icc.mpr ⟨hmx, by linarith [Nat.sub_add_cancel hmx]⟩
     change f.card ≤ _
     rw [← Finset.card_image_of_injOn hinj]
     change s.card ≤ _
     have bound := Finset.card_le_card sub
     rw [Nat.card_Icc] at bound
     generalize (H-L)/L.sqrt=k at bound ⊢
-    omega
+    rw [Nat.add_assoc, Nat.add_sub_cancel_left] at bound
+    linarith
 
 /-- Split short gaps by d and the remaining rows by c. The second projection
 counts the distinct witnessed evens 2c even when several products share one. -/
@@ -156,9 +172,8 @@ theorem window_packing (T : Finset (ℕ × ℕ)) (L H D : ℕ)
         have hL : L ≤ x^2 := (Nat.le_add_right _ _).trans (row hx).1
         simpa using Nat.sqrt_le_sqrt hL
       · intro x hx y hy
-        have := (row hx).2
-        have := (row hy).1
-        omega
+        have hLH : L ≤ H := by linarith [(row hx).1, (row hx).2]
+        linarith [(row hx).2, (row hy).1, Nat.sub_add_cancel hLH]
   have hfar : far.card ≤ (far.image Prod.fst).card*(1+(H-L)/(2*D+1)) := by
     apply fiber_budget far (far.image Prod.fst) Prod.fst
     · exact fun t ht => Finset.mem_image_of_mem _ ht
@@ -178,9 +193,8 @@ theorem window_packing (T : Finset (ℕ × ℕ)) (L H D : ℕ)
       apply square_coordinate_cap
       · exact fun _ hy => (row hy).1
       · intro x hx y hy
-        have := (row hx).2.1
-        have := (row hy).2.2
-        omega
+        have hLH : L ≤ H := by linarith [(row hx).2.1, (row hx).2.2]
+        linarith [(row hx).2.1, (row hy).2.2, Nat.sub_add_cancel hLH]
   have split := Finset.card_filter_add_card_filter_not (s := T) (fun t => t.2<D)
   simp only [Nat.not_lt] at split
   change near.card+far.card=T.card at split

@@ -25,6 +25,9 @@ public import Goldbach.Research.PairedContinuation.SingleSumDiffOfSquaresAndPrim
 public import Goldbach.Research.PairedContinuation.SelbergLambdaSquaredAndReversePlacementBridge
 public import Goldbach.Research.PairedContinuation.TripleFiberRadicalBoundAndGoldbachQuarticBridge
 public import Goldbach.Research.PairedContinuation.ThreeLayerDiscrepancyAndGrowingSelbergBridge
+public import Goldbach.Research.PairedContinuation.ThreePairWitnessCoverAndReachableQuotientBridge
+public import Goldbach.Research.PairedContinuation.ExactSpeciesKFlexpAndCardanoBandUnificationBridge
+public import Goldbach.Research.PairedContinuation.FourQuadrantToroidalGridAndEightOctantFactorBridge
 
 set_option autoImplicit false
 
@@ -67,6 +70,12 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SingleSumDiffOfSqu
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SelbergLambdaSquaredAndReversePlacementBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TripleFiberRadicalBoundAndGoldbachQuarticBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ThreeLayerDiscrepancyAndGrowingSelbergBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ThreePairWitnessCoverAndReachableQuotientBridge
+  (Pillar16ThreePairPerfectFrameBundle pillar16ThreePairPerfectFrameBundle_holds)
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactSpeciesKFlexpAndCardanoBandUnificationBridge
+  (Pillar16ExactSpeciesCardanoAnd5iBERGroupBundle pillar16ExactSpeciesCardanoAnd5iBERGroupBundle_holds)
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FourQuadrantToroidalGridAndEightOctantFactorBridge
+  (Pillar16FourQuadrantEightOctantBundle pillar16FourQuadrantEightOctantBundle_holds)
 open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone (LegendreConjectureTarget)
 open ExactFlickerTheorem.Topologies.ModularSignatures (chi4Nat)
 open ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules (gpfOf gpfShellPrecursor)
@@ -786,6 +795,46 @@ theorem exactFlickerTheorem_v2_8_0_master_capstone :
    pillar13_run20_centeredPhase_bonferroni_and_adaptiveDepth_bridge,
    pillar14_run21_singleSum_unifiedLadder_selberg_and_reversePlacement_bridge,
    pillar15_run22_tripleFiber_cardano_goldbach_and_growingSelberg_bridge⟩
+
+/-- Pillar 16 (`Run 23` / `v2.9.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` `ℝ`/`ℂ`) Run 33 three-pair
+    witness cover, `189/400` 6-weight bound, factorial-rung thinning, `M* + R*` recentering,
+    Perfect-Frame square horizon (`24-M2`), Exact Species `#026` ↔ `kFlexp` ↔ Cardano discriminant
+    `> 0`, `S_4/V_4 ≅ S_3` Ferrari resolvent, `5iBER` dihedral `D_∞`/`D_4` & `#013` 2-cocycle,
+    Plücker-free `SecantParabola`/OMC/Burau weld (`24-M4`), plus 4-Quadrant `!0` Toroidal Grid,
+    8-Octant Factor Space, and discrete `i³`/`ω³`/`kji` cubic closure (`24-M5`). -/
+def Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge : Prop :=
+  Pillar16ThreePairPerfectFrameBundle ∧
+  Pillar16ExactSpeciesCardanoAnd5iBERGroupBundle ∧
+  Pillar16FourQuadrantEightOctantBundle
+
+theorem pillar16_run23_threePair_cardano_group_and_eightOctant_bridge :
+    Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge :=
+  ⟨pillar16ThreePairPerfectFrameBundle_holds,
+   pillar16ExactSpeciesCardanoAnd5iBERGroupBundle_holds,
+   pillar16FourQuadrantEightOctantBundle_holds⟩
+
+theorem exactFlickerTheorem_v2_9_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge ∧
+    Pillar14Run21SingleSumUnifiedLadderSelbergAndReversePlacementBridge ∧
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge ∧
+    Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge, pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
+   pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge,
+   pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge,
+   pillar13_run20_centeredPhase_bonferroni_and_adaptiveDepth_bridge,
+   pillar14_run21_singleSum_unifiedLadder_selberg_and_reversePlacement_bridge,
+   pillar15_run22_tripleFiber_cardano_goldbach_and_growingSelberg_bridge,
+   pillar16_run23_threePair_cardano_group_and_eightOctant_bridge⟩
 
 end
 

@@ -48,7 +48,9 @@ theorem shared_clear_children (s : PnPlusOneEvolutionStep) {E : ℕ} (Y : Finset
   have split := Finset.card_filter_add_card_filter_not (s := Finset.range s.p_next)
     (fun k => ∃ y ∈ Y, s.p_next ∣ E+2*k*s.W_n-y)
   simp only [not_exists,not_and,Finset.card_range] at split
-  omega
+  apply Nat.sub_le_of_le_add
+  rw [Nat.add_comm]
+  exact split.symm.le.trans (Nat.add_le_add_right (count ▸ cap) _)
 
 /-- At every prescribed copy, two old centers with different incoming residues
 cannot both lose their opposite arms to that same prime. -/
@@ -56,7 +58,17 @@ theorem centers_distinct_phase_escape (s : PnPlusOneEvolutionStep) {x F G E : �
     (hx : x ≤ F) (hfg : F ≤ G) (hg : G ≤ E) (different : ¬ s.p_next ∣ G-F) (k : ℕ) :
     ¬ s.p_next ∣ E+2*k*s.W_n-(F-x) ∨ ¬ s.p_next ∣ E+2*k*s.W_n-(G-x) := by
   by_contra! both
-  have eqn : (E+2*k*s.W_n-(G-x))+(G-F)=E+2*k*s.W_n-(F-x) := by omega
+  have hGx : G-x ≤ E+2*k*s.W_n :=
+    Nat.le_trans (Nat.sub_le G x) (Nat.le_trans hg (Nat.le_add_right E _))
+  have hFx : F-x ≤ E+2*k*s.W_n :=
+    Nat.le_trans (Nat.sub_le_sub_right hfg x) hGx
+  have hGF : (G-F)+(F-x)=G-x :=
+    Nat.add_right_cancel (by
+      rw [Nat.add_assoc, Nat.sub_add_cancel hx, Nat.sub_add_cancel hfg,
+        Nat.sub_add_cancel (hx.trans hfg)])
+  have eqn : (E+2*k*s.W_n-(G-x))+(G-F)=E+2*k*s.W_n-(F-x) :=
+    Nat.add_right_cancel (by
+      rw [Nat.add_assoc, hGF, Nat.sub_add_cancel hGx, Nat.sub_add_cancel hFx])
   exact different ((Nat.dvd_add_right both.2).mp (eqn ▸ both.1))
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WitnessReturn

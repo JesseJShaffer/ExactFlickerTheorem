@@ -23,14 +23,20 @@ theorem witness_size {p u v : ℕ} (hp : 3 ≤ p) (hu : 3 ≤ u) (hv : 3 ≤ v) 
 whenever the outer target lies below 3B. -/
 theorem witness_in_even_prefix {B p u v : ℕ} (hp : 3 ≤ p) (hu : 3 ≤ u) (hv : 3 ≤ v)
     (hB : B%2=0) (hF : (u+v)%2=0) (hE : p+u*v < 3*B) : u+v ≤ B := by
-  have := (witness_size hp hu hv).1
-  omega
+  have h1 := (witness_size hp hu hv).1
+  have hB2 : 2 * (B / 2) = B := by linarith [Nat.div_add_mod B 2]
+  have hF2 : 2 * ((u + v) / 2) = u + v := by linarith [Nat.div_add_mod (u + v) 2]
+  have hlt : (u + v) / 2 < B / 2 + 1 := by linarith
+  have hle : (u + v) / 2 ≤ B / 2 := Nat.lt_succ_iff.mp hlt
+  linarith
 
 theorem shift_from_witness {p u v : ℕ} (hu : 2 ≤ u) (hv : 2 ≤ v) :
     (p+u*v) - (u+v) = p+((u-1)*(v-1)-1) := by
   have h := SemiprimeDifference.product_sub_shifted_predecessors hu hv
-  have hpos : 0 < u+v := by omega
-  omega
+  have hlt : (u - 1) * (v - 1) - 1 < u * v := Nat.sub_pos_iff_lt.mp (by linarith)
+  have hsum : p + u * v = p + ((u - 1) * (v - 1) - 1) + (u + v) := by
+    linarith [Nat.sub_add_cancel hlt.le]
+  rw [hsum, Nat.add_sub_cancel]
 
 /-- Compressed unordered FTDM winners are expanded to the set of physical
 prime summands. A diagonal appears just once in this set. -/
@@ -42,13 +48,16 @@ theorem mem_donors {A F x : ℕ} (hA : 0 < A) :
   simp only [donors, Finset.mem_union, Finset.mem_image, mem_frameWinners hA]
   constructor
   · rintro (⟨⟨_,hx⟩,hp,hq⟩ | ⟨a,⟨⟨_,ha⟩,hp,hq⟩,rfl⟩)
-    · exact ⟨by omega,hp,hq⟩
-    · exact ⟨by omega,hq,by rwa [show F-(F-a)=a by omega]⟩
+    · exact ⟨hx.trans (Nat.div_le_self F 2),hp,hq⟩
+    · exact ⟨Nat.sub_le F a,hq,by rwa [Nat.sub_sub_self (ha.trans (Nat.div_le_self F 2))]⟩
   · rintro ⟨hx,hp,hq⟩
     by_cases hm : x ≤ F/2
     · exact Or.inl ⟨⟨hp.two_le,hm⟩,hp,hq⟩
-    · have href : F-(F-x)=x := by omega
-      exact Or.inr ⟨F-x,⟨⟨hq.two_le,by omega⟩,hq,by rwa [href]⟩,href⟩
+    · have href : F-(F-x)=x := Nat.sub_sub_self hx
+      have hlt : F / 2 + 1 ≤ x := Nat.succ_le_of_lt (Nat.lt_of_not_ge hm)
+      have hmod : F % 2 ≤ 1 := Nat.le_of_lt_succ (Nat.mod_lt F (by norm_num : 0 < 2))
+      have hfx : F - x ≤ F / 2 := by linarith [Nat.div_add_mod F 2, Nat.sub_add_cancel hx]
+      exact Or.inr ⟨F-x,⟨⟨hq.two_le,hfx⟩,hq,by rwa [href]⟩,href⟩
 
 theorem factors_are_donors {A u v : ℕ} (hA : 0 < A) (hu : u.Prime) (hv : v.Prime) :
     u ∈ donors A (u+v) ∧ v ∈ donors A (u+v) := by
@@ -69,7 +78,8 @@ theorem mem_return {A E x : ℕ} {centers : Finset ℕ} (hA : 0 < A)
 This includes its prime-self case when the shifted arm becomes a proper multiple. -/
 theorem phase_of_shift {F E x q : ℕ} (hx : x ≤ F) (hF : F ≤ E) (hq : q ∣ E-F) :
     q ∣ E-x ↔ q ∣ F-x := by
-  rw [show E-x = (E-F)+(F-x) by omega]
+  rw [show E-x = (E-F)+(F-x) by
+    linarith [Nat.sub_add_cancel hx, Nat.sub_add_cancel hF, Nat.sub_add_cancel (hx.trans hF)]]
   exact Nat.dvd_add_right hq
 
 /-- Price every losing returned address by an independently placed upper
@@ -100,7 +110,7 @@ theorem catalog_composite {z L H n : ℕ} (h : n ∈ upperProducts z L H) : ¬ n
   have hp := (OtherLocalLawsAndLimits.isPrimeSqrtExec_eq_true_iff_prime _).mp
     (Finset.mem_filter.mp hq).2
   have hqr := (Finset.mem_Icc.mp (Finset.mem_filter.mp hr).1).1
-  exact Nat.not_prime_mul hp.ne_one (by have := hp.two_le; omega)
+  exact Nat.not_prime_mul hp.ne_one (by linarith [hp.two_le])
 
 /-- On a screened smaller pair a double loss is exactly a single physical
 hit in the reflected product-pair catalog. -/
@@ -115,10 +125,23 @@ theorem double_loss_iff {A E F a z L H : ℕ} (hA : 0 < A) (hF : F ≤ E/2)
       n ∈ upperProducts z L H ↔ ¬ n.Prime := by
     obtain ⟨hl,hh,head⟩ := screen n hn
     exact ⟨catalog_composite,composite_mem_upperProducts hz hl hh h2 floor head⟩
-  simp only [pairedProducts, Finset.mem_filter, show 2*E-F-(E-(F-a))=E-a by omega,
-    show E-(F-a) ≤ (2*E-F)/2 by omega, true_and, get (n := E-a) (by simp) (by omega),
-    get (n := E-(F-a)) (by simp) (by omega), mem_frameWinners hA, hp, hq, ha2, hq2,
-    show a ≤ E/2 by omega, show F-a ≤ E/2 by omega, and_self, true_and]
+  have hEdiv : 2 * (E / 2) ≤ E := Nat.mul_div_le E 2
+  have hFdiv : 2 * (F / 2) ≤ F := Nat.mul_div_le F 2
+  have haF : a ≤ F := by linarith
+  have hFE : F ≤ E := by linarith
+  have hFsub : F - a + a = F := Nat.sub_add_cancel haF
+  have hEFasub : E - (F - a) + (F - a) = E := Nat.sub_add_cancel ((Nat.sub_le F a).trans hFE)
+  have hEasub : E - a + a = E := Nat.sub_add_cancel (haF.trans hFE)
+  have h2EFsub : 2 * E - F + F = 2 * E := Nat.sub_add_cancel (by linarith)
+  have hsub1 : 2 * E - F - (E - (F - a)) = E - a := by
+    rw [show 2 * E - F = (E - a) + (E - (F - a)) by linarith]
+    exact Nat.add_sub_cancel _ _
+  have hmid : E - (F - a) ≤ (2 * E - F) / 2 :=
+    (Nat.le_div_iff_mul_le (by norm_num : 0 < 2)).mpr (by linarith)
+  simp only [pairedProducts, Finset.mem_filter, hsub1, hmid, true_and,
+    get (n := E-a) (by simp) (by linarith), get (n := E-(F-a)) (by simp) (by linarith),
+    mem_frameWinners hA, hp, hq, ha2, hq2, haF.trans hF, (Nat.sub_le F a).trans hF,
+    and_self, true_and]
   exact and_comm
 
 /-- If neither arm of a smaller prime pair returns, its two new complements
@@ -143,7 +166,12 @@ theorem paired_return_budget {A E F z L H : ℕ} {S : Finset ℕ}
       have h₁ := ((mem_frameWinners hA).mp (old (Finset.mem_filter.mp ha).1)).1.2
       have h₂ := ((mem_frameWinners hA).mp (old (Finset.mem_filter.mp hb).1)).1.2
       change E-(F-a)=E-(F-b) at eqn
-      omega
+      have haF : a ≤ F := h₁.trans (Nat.div_le_self F 2)
+      have hbF : b ≤ F := h₂.trans (Nat.div_le_self F 2)
+      have hFE : F ≤ E := hF.trans (Nat.div_le_self E 2)
+      linarith [Nat.sub_add_cancel haF, Nat.sub_add_cancel hbF,
+        Nat.sub_add_cancel ((Nat.sub_le F a).trans hFE),
+        Nat.sub_add_cancel ((Nat.sub_le F b).trans hFE)]
   have split := Finset.card_filter_add_card_filter_not (s := S) good
   change _+bad.card=S.card at split
   exact split ▸ Nat.add_le_add_left bound _
@@ -160,8 +188,14 @@ theorem paired_floor_on_target {A E F z L H : ℕ} {S : Finset ℕ}
   let pick := fun a => if a ∈ frameWinners A E then a else F-a
   have recover (a : ℕ) (ha : a ∈ good) : min (pick a) (F-pick a)=a := by
     have hm := ((mem_frameWinners hA).mp (old (Finset.mem_filter.mp ha).1)).1.2
+    have hF2 : 2 * (F / 2) ≤ F := Nat.mul_div_le F 2
+    have haF : a ≤ F := by linarith
+    have hle : a ≤ F - a := by linarith [Nat.sub_add_cancel haF]
     dsimp [pick]
-    split <;> omega
+    split
+    · exact min_eq_left hle
+    · rw [Nat.sub_sub_self haF]
+      exact min_eq_right hle
   have h : good.card ≤ (frameWinners A E).card := by
     apply Finset.card_le_card_of_injOn pick
     · intro a ha

@@ -1,134 +1,95 @@
-# `ExactFlickerTheorem` — RH / GRH Countercase Attack Plan (`C1` / `C2` / `C3`)
+# `ExactFlickerTheorem` — RH / GRH / ERH & Goldbach Unified Countercase Attack Plan (`v5.0` / `v2.9.0`)
 
-**Created:** `2026-11-28` (`ExactFlickerTheorem v1.15.3` + `G2.67` / `GRH62a` / `GRH62b`)  
-**Master Directory:** [00_Tracking_Index.md](00_Tracking_Index.md) · [Closures.MD](Closures.MD) · [Slack_Ledger_v1.md](Slack_Ledger_v1.md) · [GRH_Stage10_Research_Running_Log.md](GRH_Stage10_Research_Running_Log.md)
+**Updated:** `2026-12-04` (`ExactFlickerTheorem v2.9.0` / Run 23, refreshing the legacy `2026-11-28` `v1.15.3` plan to `v5.0` Flicker-First & `5UP → 5iBER → Algebra` Group Hardening)  
+**Master Directory:** [00_Tracking_Index.md](00_Tracking_Index.md) · [Closures.MD](Closures.MD) · [Master_Guardrail_Registry.md](Master_Guardrail_Registry.md) · [GRH_Stage10_Research_Running_Log.md](GRH_Stage10_Research_Running_Log.md) · [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) · [Legendre_Unconditional_Theory_Tracker.md](Legendre_Unconditional_Theory_Tracker.md)
 
 > [!IMPORTANT]
-> **Goal — Global Countercase Contradiction (`Assume ∃ ρ₀ with 1/2 < Re(ρ₀) < 1 and ζ(ρ₀) = 0 (or L(ρ₀, χ) = 0) → derive ⊥`):**  
-> Do **not** grind degree-by-degree (`d → d + 1`) or single-discriminant certificates. `ExactFlickerTheorem v1.15.3` already machine-checks ~80% of the Countercase translation layer, narrowing any hypothetical off-line zero down to **3 global attack lanes (`C1`, `C2`, `C3`)** governed strictly by our **4-Step Bisection-to-Symbolic Discipline** (`Python falsification first → Carrier Lock → Bisection Identity → Symbolic Lean 4.36 < 900L LAW-5`).
+> **Strategic Pivot (`v1.15.3 → v2.9.0 / v5.0` — Native Flicker-First, Dual RH/Goldbach Pincer & Group Hardening):**  
+> This plan replaces the legacy `v1.15.3` `C1/C2/C3` draft with the verified `v2.9.0` (`v5.0`) architecture:
+> - **Retired / Closed Dead Ends:** Explicitly **retires** angular-QAM-only proxies (`R12-GUARD-TP1`, `R16-GUARD-C2`), fixed-basis Hermite / column-monotonicity / degree-by-degree (`d → d + 1`) Jensen grinding (`GEMINI.md §4.1`, `R16B-GUARD-C2`, `R17A-GUARD-C2`, `R30-GUARD-QD-*`, `R32-GUARD-A1/A2`), fixed-depth `360,360` denominator cutoffs (`R34-GUARD-09`), lossy scalar `FPSK` (`V4-GUARD-6..9`), and fixed-wheel static-slice throttling (`RH-GUARD-16b`, `GB-GUARD-01`, `GB-GUARD-22`, `R25-GUARD-SHELL-*`).
+> - **Active `v5.0` Primary Paths:** Moves onto (1) **Native Flicker-First `#085` Weil Positivity + Collective `1_S` Cancellation** (`24-M1`, Re-Sealed Run 34 `730b5465...`), (2) the **`5UP` Sets $\to$ `5iBER` Group Extensions $\to$ EFT Algebra** spine (`24-M1`, `24-M4`), (3) **4-Quadrant `!0` Toroidal Grid & 8-Octant Factor Space** (`24-M5`), (4) **Native ERH All-Conductor `D ≥ 8192` Siegel Supply Discharge (`19-M4 → #123`), `#150/#151 → #121/#159` Wave-Shear Anchor Weld & Signed Negative-Arch `FLog`** (`24-M6`), and (5) **Full 17-Version `P(n+1)` Factorial-Ruler Goldbach + Cardano Cubic Summation** (`24-M2`, `24-M4`, Run 35 `v3.0.0` Upgrade Lab).
+> - **Scientific Honesty:** Unconditional closure of RH/GRH/ERH, Binary Goldbach, Twin Primes, and Legendre's Conjecture remains **open** (see §4 and [Closures.MD](Closures.MD) §5).
 
 ---
 
 ## 0. Mandatory Core Invariants & Hard Gates (Never Drop or Downgrade)
 
-Every probe, formalization, and theorem along `C1`/`C2`/`C3` MUST preserve both `GEMINI.md` invariant frameworks:
+Every probe, formalization, and theorem MUST preserve both `GEMINI.md` invariant frameworks:
 
 1. **8-Point Core Mathematical Invariants:**
-   - Pure `PA-PA` channel from exact $\Phi_{0 \to t}$ (`A.1` + `A.3` + `A.4`, zero `gcd`, zero black-box prime filters);
+   - Pure `PA-PA` channel from exact $\Phi_{0 \to t}$ (`A.1` + `A.3` + `A.4`, zero `gcd`, zero sieves, zero black-box prime filters);
    - Disjoint LPF/GPF first-ownership ($\sum_{q \le \sqrt{E}} |H_q^{\mathrm{LPF}}| = |A_{\mathrm{miss}}|$, zero raw-strike double-counting);
    - Full OMC 6-cardinality conservation + Subset-2 tensor slice / `F37` phase-shift / chiral $\eta^{\chi_4(x_L)}$ (never cancel $\chi_4(x_L)\chi_4(E - x_L)$);
    - One-Arm Ratchet Repeating Middle Core (`A.7`, inside-out & outside-in $\mathbb{N}$-safe Reverse-Step Transpose);
-   - Master Factorial Anchor $A = N!$ + K-orial $K(a, L)$ + Squarorial-Factorial $(N!)^2$ (`#037`/`#038`) + `#151` `lcmAnchor`;
+   - Master Factorial Anchor $A = N!$ + K-orial $K(a, L)$ + Squarorial-Factorial $(N!)^2$ (`#037`/`#038`) + cutoff-free `#151` `lcmAnchorNat B` (`24-M1` `arbitrary_depth_lcm_divides_all_rungs`, zero fixed `360,360` cutoffs!);
    - 3-Pair Mod-12 split & progressive $M_N = 4 W_N$ square extinction (`A.8`);
    - Mirrored OMC Void-Cardinality Polynomial $F_{P_E}^{\mathrm{OMC}}$ & Combined Shadow Band $\Phi_E^{\mathrm{Sh}}$;
-   - Strict separation of routes and neutral scientific framing (preserve all `RH-GUARD-*`, `GB-GUARD-*`, `Q*-OBS` guardrails).
+   - Strict separation of routes and neutral scientific framing (preserve all `340` deduplicated `*-GUARD-*` rules in [Master_Guardrail_Registry.md](Master_Guardrail_Registry.md)).
 2. **4 Hard Coordinate & Cutoff Gates (`CurrentInstructions-FromJesse.txt`):**
-   - **Full `(t_wave, r_slot, u_cof, rem)` Carrier (Zero Naked CRT):** Lift moduli onto `#010` `GridCoord A` + `#013` `WaveShearQuotientWitness` ($A \cdot t_{\mathrm{wave}} + r_{\mathrm{slot}} = d \cdot u_{\mathrm{cof}} + \mathrm{rem}$); never drop `u_cof` into bare 1D congruence proxies.
-   - **Anchored Prefix/Tail Bisection (Not Binary Halving):** Freeze Wave 0 $[1, A)$ at anchor $H$ (or $A$) without resetting it and propagate symbolic Wave Tails $\bigsqcup_{t \ge 1} [tA, (t+1)A)$ before Catalan/Dirichlet evaluation.
-   - **Square Cutoff Only:** Keep $q \le \lfloor \sqrt{U} \rfloor$ as the sole primary composite boundary (zero CubeShell sieve proxies).
-   - **Disjoint Pvens $q > 2$ & Chiral Split $W^\pm$:** Replace bare odd/modulus-2 approximations with disjoint Pven owners $q > 2$ and chiral-split $W^\pm$ lanes while honoring `RH-GUARD-28` Mellin collars and `RH-GUARD-16b` dynamic anchor scaling.
+   - **Full `(t_wave, r_slot, u_cof, rem)` Carrier (Zero Naked CRT):** Lift moduli onto `#010`/`#013`/`#135`/`24-M5` `FourQuadrantSignedGrid` and preserve `#026` Exact Species 5-registers (lossless typed `FPSK`, zero bare congruence proxies);
+   - **Anchored Prefix/Tail Bisection (Not Binary Halving):** Freeze Wave 0 $[1, A)$ at anchor $A$ (`N!` / `lcmAnchorNat B`, `24-M6` `euclideanAnchor_lcm_factorial_waveShear_bisection_weld`) and propagate symbolic Wave Tails with zero phase leakage;
+   - **Square Cutoff Only:** Keep $d \le \lfloor\sqrt{X}\rfloor$ as the sole primary composite boundary (never call it a sieve; zero CubeShell sifting proxies);
+   - **Disjoint Pvens $q > 2$ & Chiral Split $W^\pm$:** Replace bare modulus-2 approximations with disjoint Pven owners $q > 2$ and chiral-split $W^\pm$ lanes honoring `RH-GUARD-28` Mellin collars and `RH-GUARD-16b` growing anchors.
 
 ---
 
-## 1. Live Machine-Checked Countercase Infrastructure (`v1.15.3` + `G2.67` / `GRH62a` / `GRH62b`)
+## 1. Live Machine-Checked `v2.9.0` Countercase Infrastructure (`100%` Sealed, `0` Bad Axioms)
 
-### 1.1 Countercase Translation & Existing Zero-Exclusion Engines
+### 1.1 Retired Legacy Barriers vs. Sealed `v2.9.0` Upgrades
 
-| Layer | Module | Verified Theorem(s) | Countercase Role |
-|---|---|---|---|
-| **`#085` Open Unit Disk** | [UnitCircleLiLaguerreAndFlickerBridge.lean](../RiemannHypothesis/Research/UnitCircleLiLaguerreAndFlickerBridge.lean#L112) | `riemannHypothesisTarget_iff_unitDisk_nonzero`, `dirichlet_grh_iff_charUnitDiskH_nonzero` | Maps any off-line zero $\rho_0$ ($\beta_0 > \frac12$) bijectively to a countercase root $u_0 = 1 - 1/\rho_0$ strictly inside `‖u₀‖ < 1`. |
-| **Li Blowup Equivalence** | [UnitCircleLiGrowthCriterion.lean](../RiemannHypothesis/Research/UnitCircleLiGrowthCriterion.lean#L267) | `riemannHypothesisTarget_iff_xi_li_limsup_le_one`, `lighthouse_bisection_conservation_and_contraction` | Any zero `‖u₀‖ < 1` forces exponential blowup $\limsup_{n\to\infty} |\lambda_n|^{1/n} = 1/\|u_0\| > 1$, linked directly to FTDM lighthouse bisection + Laguerre–Li generating function. |
-| **Pólya–Jensen Credits** | [PhysicalThetaJensenEquivalenceBridge.lean](../RiemannHypothesis/Research/PhysicalThetaJensenEquivalenceBridge.lean#L526-L583) | `all_jensen_of_transverse_credits`, `all_jensen_of_annular_angular_credits` | Reduces eliminating every countercase zero to uniform annular or transverse phase credits on the physical theta waveform. |
-| **High-Shift & Low-Deg** | [ConstructiveHighShiftGORZBridge.lean](../RiemannHypothesis/Research/ConstructiveHighShiftGORZBridge.lean#L179-L331) | `constructive_highShift_zeroFree_and_tail_concentration`, `q3_obs5_finite_prefix_residual_decomposition` | **Already eliminates** every non-real countercase root in the constructive Kim–Lee high-shift regime $n \ge N_*(d)$ (joining unconditional $d \le 4$ for all $n$ via `GRH17b`/`18`/`18b` and $d + n \le 13$ via `GRH58b` [XiDegree13AndDedekindTriangleTheorem.lean](../RiemannHypothesis/Research/XiDegree13AndDedekindTriangleTheorem.lean)). |
-| **Sector & Offset IBP** | [ChasseSectorAndQuarticWalshRestorationEngine.lean](../RiemannHypothesis/Research/ChasseSectorAndQuarticWalshRestorationEngine.lean#L114), [OffsetAwareLaguerreIBPAndGuard40Bridge.lean](../RiemannHypothesis/Research/OffsetAwareLaguerreIBPAndGuard40Bridge.lean) | Chasse sector $d \le \lfloor 1/\sin^2\delta\rfloor$, `GRH61d` `assocLaguerreQ_critical_point_ibp_offset_excess_split` | Traps remaining Jensen countercase strictly in `0 ≤ n < N_*(d)` (`d ≥ 5`), with offset-aware IBP (`RH-GUARD-40`) separating origin vs. excess channels. |
-| **Stechkin & `ProjRat`** | [StechkinHigherCosineStripWideningEngine.lean](../RiemannHypothesis/Research/StechkinHigherCosineStripWideningEngine.lean), [ProjRatHemisphereBridge.lean](../RiemannHypothesis/Research/ProjRatHemisphereBridge.lean#L214) | `riemannZeta_stechkin_k4_zero_free_1820`, `w_south` (`GRH61c`) | Excludes every countercase zero in the `1/1820` Stechkin strip and `1/2500` `#085` South-Pole ball (`1/1410`, `1/2700`, `1/15000` for Dirichlet $L$). |
-| **DH & Pven Dipole** | [DistinctCharDeuringHeilbronnTightEngine.lean](../RiemannHypothesis/Research/DistinctCharDeuringHeilbronnTightEngine.lean), [PvenDipoleAbelGainAndHybridCollarEngine.lean](../RiemannHypothesis/Research/PvenDipoleAbelGainAndHybridCollarEngine.lean) | `GRH61a` (`1/42` DH), `GRH61b` (`#010`/`#013` dipole), [ExternalMathStage10CrossWiringBridge.lean](../RiemannHypothesis/Research/ExternalMathStage10CrossWiringBridge.lean) | Unconditional distinct-character `1/42` Deuring–Heilbronn repulsion, Pven chiral mod-4 antipodal cancellation, & hybrid `SD2/2^k` collar. |
-| **Euler-Tail Bridges** | [ZetaEulerTailStabilizationBridge.lean](../RiemannHypothesis/Research/ZetaEulerTailStabilizationBridge.lean), [DirichletEulerTailGRHBridge.lean](../RiemannHypothesis/Research/DirichletEulerTailGRHBridge.lean) | `GRH62a` (`RH-GUARD-41` disproof), `GRH62b` `dirichletEulerTailGRHContract_iff_unitDisk` | Exact `ζ_{>B}(s)` & `L_{>B}(s, χ)` zero preservation on `Re(s) > 0` and `#085` `‖u‖ < 1`, explicit `σ > 1` tail bounds, and non-vacuous non-principal (`χ ≠ 1`) GRH bridge. |
-| **`lcmAnchor` & Chebyshev** | [MultiplicativeChebyshevLogFreeEngine.lean](../Goldbach/Research/PairedContinuation/MultiplicativeChebyshevLogFreeEngine.lean), [MultiplicativeChebyshevRealBridge.lean](../RiemannHypothesis/Research/MultiplicativeChebyshevRealBridge.lean) | `G2.66` / `GRH62` `chebyshevPsi_exp_eq_lcmAnchorUpTo`, `eulerPincer_real_sound` | Pure-discrete `lcmAnchorUpTo = e^{\psi(B)}` & `#150` Euler pincer bridged cleanly to real Chebyshev $\vartheta, \psi$. |
+| Former `v1.15.3` / `v4.0` Bottleneck | Exact Status in `v2.9.0` | Sealed `v2.9.0` Machine-Checked Replacement |
+|---|---|---|
+| **Mathlib `v4.36.0` Explicit-Formula Wall #1 (`TrueWeilExplicitFormulaContract`)** | **DISCHARGED UNCONDITIONALLY** (Runs `5` & `16`) | [GuinandWeilHorizontalCapDecayBridge.lean](../RiemannHypothesis/Research/GuinandWeilHorizontalCapDecayBridge.lean) (`ζ` & all primitive `L(s, χ)`) + `16-M4` [DedekindCyclotomic12WeilExplicitDischargeBridge.lean](../RiemannHypothesis/Research/DedekindCyclotomic12WeilExplicitDischargeBridge.lean) (`ζ_{ℚ(i)}`, `ζ_{ℚ(ω)}`, `ζ_{ℚ(ζ_{12})}`). |
+| **`#150`/`#151` Stage-10 Under-Wiring** | **CLOSED IN `v2.9.0` (`24-M6`)** | `24-M6` [NativeERHSiegelSplitPrimeAndSignedFLogGridBridge.lean](../RiemannHypothesis/Research/NativeERHSiegelSplitPrimeAndSignedFLogGridBridge.lean) (`euclideanAnchor_lcm_factorial_waveShear_bisection_weld`) wires `#150` `factorialAnchor`/`RationalPincer` & `#151` `lcmAnchorNat B` directly onto `#121` `lighthouse_mirror_dipole_sum_zero` & `#159` `anchored_waveTail_dft_zero_phase_leakage`. |
+| **Siegel Split-Prime Supply Hypothesis (`#123.EffectiveSplitPrimeDensityContract`)** | **DISCHARGED FOR ALL `D ≥ 8192` (`24-M6`)** | `24-M6` (`allConductor_splitPrime_discharges_siegel_supply_contract`, `no_siegel_zero_of_inert_pileup_all_conductors_ge_8192`) eliminates `h_supply` unconditionally from `#123` via `19-M4` (`K_D > D^2 / 1600`, `H_D > 1/(18720 D^3)`), leaving `h_inert_pileup` as the sole analytic premise. |
+| **Angular QAM & Fixed-Basis Hermite / Column-Monotonicity Grinding** | **RETIRED** (`R12-GUARD-TP1`, `R16-GUARD-C2`, `R30-GUARD-QD-*`, `R32-GUARD-A1/A2`) | Replaced by `24-M1` Native Flicker-First `#085` Weil DC/AC (`clipped_firstOwner_pullback_iff`, `fullTile_wOrth_abel_sharp_bound`, `r34_guard05_central_spline_negativity_ge15`, `mobius085_klein4_orbit_stabilizer_critical_line`, `commuting_involution_schur_block_diagonalization`) + `24-M4`/`24-M5`/`24-M6`. |
+| **Fixed-Depth `360,360` Cutoffs & Clamped Negative-`Y` Carry Distortion** | **ELIMINATED (`24-M1`, `24-M5`, `24-M6`)** | `24-M1` `arbitrary_depth_lcm_divides_all_rungs` (`#340` `REFINED`); `24-M5` `FourQuadrantSignedGrid` zero-carry `!0` flip & toroidal seam 1-coboundary + 8-octant un-inverted-$Z$ lift; `24-M6` branch-cut-free signed `FLog` & inductive `(-1)^k Γ(x+1) > 0` negative-arch alternation. |
 
-### 1.2 Bridge Health Audit (`ComplexBridge/` & `#150`/`#151` Euclidean Fractions)
+### 1.2 The 3-Layer `5UP → 5iBER → Algebra` Group-Hardening Spine (`v2.9.0`)
 
-Direct source inspection across `ExactFlickerTheorem v1.15.3` confirms **neither `RiemannHypothesis/ComplexBridge/` nor `#150`/`#151` Euclidean Fractions has any bug or structural defect preventing calculations**:
-
-- **Complex Bridge (`RiemannHypothesis/ComplexBridge/` — `9` Modules, `3,362`L, Healthy):**
-  - [ClockToThetaMellinAbsorber.lean](../RiemannHypothesis/ComplexBridge/ClockToThetaMellinAbsorber.lean) (`831`L) & [DirichletMellinAbsorberBridge.lean](../RiemannHypothesis/ComplexBridge/DirichletMellinAbsorberBridge.lean) (`650`L) prove exact identity of FTDM Mellin absorbers with Mathlib's `completedRiemannZeta` and `completedLFunction` for all even/odd primitive characters.
-  - [LighthouseQuadrupoleContinuation.lean](../RiemannHypothesis/ComplexBridge/LighthouseQuadrupoleContinuation.lean) (`607`L) proves `screenedWaveBlock_summable_of_neg_one_lt_re` ($\operatorname{Re}(s) > -1$) and `signedLighthouseWaveBlock_summable_of_pos_re` ($\operatorname{Re}(s) > 0$).
-  - [DualChannelSQABackbone.lean](../RiemannHypothesis/ComplexBridge/DualChannelSQABackbone.lean) & [NativeOmegaV4_QuarterTurnEulerBridge.lean](../RiemannHypothesis/ComplexBridge/NativeOmegaV4_QuarterTurnEulerBridge.lean) prove exact Euler-channel decoupling and quarter-turn anchor orthogonality.
-- **Euclidean Fractions (`#150` & `#151` — Healthy, Pure Discrete):**
-  - `#150` [EuclideanFractionSignatures.lean](../Topologies/EuclideanFractionSignatures.lean) (`877`L, `41` defs, `32` thms) and `#151` [EuclideanAnchorBridge.lean](../FlickerWaveform/EuclideanAnchorBridge.lean) (`800`L, `10` defs, `21` thms) provide verified `FractionPair`, `ConvergentMatrix`, `ef25_factorial_tail_pincer`, `primorialAnchor`, `korialAnchor`, `squareorialAnchor`, and `lcmAnchorNat`.
-- **Two Real Analytic / Wiring Boundaries (Not Bugs):**
-  1. **Mathlib `v4.36.0` Hadamard / Explicit-Formula Boundary:** Mathlib `v4.36.0` does not yet ship Hadamard product factorization of $\xi(s)$ or contour-shifted Perron / Guinand–Weil Explicit Formula. Consequently, `6` Weil-positivity modules (`UnitCircleLiLaguerreAndFlickerBridge`, `GuinandWeilExplicitFormulaBridge`, `AllDimWeilToeplitzSpectralAndSquarorialEngine`, `CompactSupportZeroTailWeilPositivityBridge`, `EFTGlobalWeilOperatorBisectionEngine`, `HyperbolicPoleFilterCompactWeilEngine`) take `TrueWeilExplicitFormulaContract` as an explicit hypothesis. **Pólya–Jensen (`C2`), Stechkin/DH/non-principal strips (`C3`), and `#085` Li growth run unconditionally today without this boundary.**
-  2. **`#150`/`#151` Stage-10 Under-Wiring:** Currently `0/283` modules in `RiemannHypothesis/Research/` import `#150` directly and only `2/283` import `#151` (`AllKPowerAbsorberEulerAndLogFreeRatioBridge`, `LcmAnchorChebyshevPsiBridge`). Wiring `#150` exact rational pincers + `#151` `primorialAnchor`/`lcmAnchorNat` directly onto `LighthouseQuadrupoleContinuation.screenedWaveBlock_summable_of_neg_one_lt_re` ($\operatorname{Re}(s) > -1$) will replace ad-hoc `P = 10^5` integer-scaled interval code and attach dynamic Option A + Option B anchor scaling (`W_B ≈ √x`) directly inside the critical strip.
+1. **Layer 1 (`5UP` Carrier Space):** `#010`/`#013`/`#135` + `24-M5` `FourQuadrantSignedGrid` & `eightOctant_real_vs_paired_imaginary_lift`, `#016`/`#026` Exact Species 5-registers, `24-M1` exact set-theoretic pullback (`clipped_firstOwner_pullback_iff`, width-independent `prefix_clear_discrepancy_le_twoPow_sub_one`), and `24-M2` Perfect-Frame square horizon (`legendre_open_shell_two_N_tiles_partition`, `perfect_frame_frozen_owner_alphabet`, `legendre_lpf_high_owner_pure_semiprime`).
+2. **Layer 2 (`5iBER` Group Extensions):**
+   - Infinite dihedral OMC action $D_\infty = \mathbb{Z} \rtimes C_2$ (`24-M4` `omc5iBER_dihedral_composition_eq_even_step`) & exact `#013` carry 2-cocycle $H^2(\mathbb{Z}/W\mathbb{Z}, \mathbb{Z})$ (`24-M4` `grid013_carry_two_cocycle_identity`).
+   - Lemniscate divisor-swap & Gaussian $D_4$ (`24-M4` `lemniscate_divisor_swap_fixed_iff_square`, `gauss_dihedral_d4_order_eight_relations`), 3-factor `i³`/`ω³`/`kji` discrete closure trichotomy (`24-M5` `threeFactor_cubic_closure_split_discrete`), and `#085` Klein-4 $V_4 = \langle \text{conj}, 1/\bar{u} \rangle$ with critical line $|u| = 1$ as exact fixed points (`24-M1` `mobius085_klein4_orbit_stabilizer_critical_line`).
+   - Arbitrary braid-word Squier Hermitian homomorphism $B_n \to U(H)$ (`24-M1` `squier_braid_word_preserves_hermitian_form`, `squierH2_H3_braid_word_unitary`) and symmetric/Galois quotient $S_4/V_4 \cong S_3$ Ferrari resolvent + positive Cardano triprime discriminant (`24-M4` `triprime_cardano_discriminant_strict_pos`, `quadruple_ferrari_resolvent_eq_three_middle_pairs`).
+3. **Layer 3 (EFT Operator & Character Algebra):** Sharp `W(d - 1) M_diff / 2` full-tile `wOrth` Abel bound (`24-M1` `fullTile_wOrth_abel_sharp_bound`), commuting-involution Schur block-diagonalization `v_+ᵀ M v_- = 0` (`24-M1` `commuting_involution_schur_block_diagonalization`), `Flog/Plog/Glog` congruence spectrum invariance (`24-M1` `congruence_preserves_posDef_and_rayleigh_spectrum`, `#339`), Plücker-free `SecantParabola`/OMC/Burau unified weld (`24-M4` `plucker_free_secant_omc_burau_unified_weld`), and `24-M6` cubic-solver $\leftrightarrow$ opposite-sign pocket $\leftrightarrow$ Eisenstein 3-step clock weld (`cubic_solver_opposite_sign_pocket_eisenstein_clock_weld`).
 
 ---
 
-## 2. Formalized Obstruction Boundaries (What Cannot Trigger the Countercase Alone)
+## 2. Active Dual-Primary Attack Lanes (`v5.0` — RH ↔ Goldbach Pincer)
 
-Before committing Lean effort to any countercase route, honor all empirical & analytic obstructions established alongside `v1.15.3`:
+### 2.1 Primary Track A — RH / GRH / ERH on the `#085` Open Unit Disk
+- **Exact Open Missing Data (`R-1` Primary, `R-2` Secondary Backup):**
+  - **`R-1` (All-Support Signed `1_S` Weil Inequality — `#334`, `#335`, `#337`, `#338`):** For every support width $2L$ ($X = e^{2L}$) and symmetry-adapted test span $g$ (`G = g * g̃`) with growing `lcm(1..D)` anchor $W(L)$:
+    $$-P_g(\mathbf{1}_S) \;\le\; D(g) - P_g(A_W) - P_g(\mathbf{1}_E), \qquad D(g) = W_{\mathrm{pole}} + W_{\mathrm{arch}} - W_{\mathrm{even}} - W_{\mathrm{odd}3} - W_{\mathrm{prefix}} - P_g(\Phi).$$
+    Because `24-M1` (`r34_guard05_central_spline_negativity_ge15`, `#337`) proves `U(h) < 0` for ALL $h \ge 15$ (proving `p^1` primes must enter actively) and `1_S` drives `99.9%+` of the perturbation (`#338`), closing `R-1` requires controlling **collective cross-owner signed cancellation** of `P_g(1_S)` over `B < d ≤ ⌊√X⌋` past per-source `2^{|P|} - 1` growth (`#335`) + an adaptive positive reference metric $D_+(g)$ clearing stress cells (`X = 30, W = 12, m = 6`, `#334`).
+  - **`R-2` (All-Degree `23-M1` Residue-Velocity Backup):** Proving either the Hankel-pivot hierarchy `1 ≤ r^0_0 ≤ r^1_0 ≤ ...` or uniform generalized-eigenvalue lower bound `f D ≽ η G` for all `d ≥ 1` on `ξ`/`ζ_K` (noting `23-M1` `#322` proved strong log-concavity alone does NOT suffice; fixed-basis degree grinding is retired).
+  - **`R-3` (Native ERH Siegel Zero Track — `24-M6`):** Discharging `h_inert_pileup` in `24-M6` `no_siegel_zero_of_inert_pileup_all_conductors_ge_8192` + finite-table Lean replay for `3 ≤ D < 8192`.
 
-1. **Beurling-Prime Test (Why Purely Multiplicative Bounds Cannot Imply RH):**
-   - Generic Euler products and abstract disjoint LPF first-ownership counts depend only on a formal prime sequence $\{p_k\}$ and never distinguish $\mathbb{N}$ from generalized Beurling prime systems (which can have off-line zeros inside the critical strip).
-   - **Rule:** Any valid countercase mechanism **must** invoke arithmetic properties unique to $\mathbb{Z}$'s additive lattice: **FTDM Prime Pulse Generator (`A.1`–`A.4`)** + **`#010`/`#013` Quotient-Shear ($A t_{\mathrm{wave}} + r_{\mathrm{slot}} = d u_{\mathrm{cof}} + \mathrm{rem}$)** + **additive–multiplicative functional symmetry** ($\theta(1/t) = \sqrt{t}\,\theta(t)$, $\xi(s) = \xi(1-s)$, Guinand–Weil Explicit Formula, or Pólya–Jensen integral transforms).
-2. **Option A + Option B Dynamic Scaling (`W_B ≈ √x`) & Disjoint Band-3 LPF Sign Cancellation:**
-   - Even with 100% disjoint LPF first-ownership (`0` overlap, `0` PIE), even with dynamic `W_B ≈ √x`, and even assuming an inductive error bound $|\Delta(y)| \le y^\Theta$ ($\frac12 \le \Theta < 1$), summing **unsigned** absolute values across disjoint Band-3 LPF owners $q \in (x^{1/3}, \sqrt{x}]$ overshoots the target order $x^\Theta$:
-     $$\sum_{x^{1/3} < q \le \sqrt{x}} \left(\frac{x}{q}\right)^\Theta \sim \frac{2\, x^{(1+\Theta)/2}}{(1 - \Theta)\log x} \gg x^\Theta \qquad (\Theta = 0.5 \mapsto 0.75,\;\; 0.8 \mapsto 0.90,\;\; 0.9 \mapsto 0.95).$$
-   - **Live Exact Benchmark (`x = 10^6`, `143` disjoint LPF owners $q \in (100, 1000]$, `42,286` composites):** Signed $\sum_q (\psi(\lfloor x/q \rfloor) - \lfloor x/q \rfloor) = +65.31$ (`75` positive / `68` negative) vs. unsigned $= 1,084.21$ (**`16.6×` cross-prime sign cancellation**); meanwhile bare $\pi(y) - \operatorname{li}(y)$ without `SQ-A` prime-square correction is negative on `143/143` fibers (summing to `-1,966.96`).
-   - **Rule:** Never aggregate Band-2/Band-3 LPF residuals via unsigned triangle inequality; preserve signed / Fourier / Pven dipole phase cancellation.
-3. **$P_8\# = 9,699,690$ Exponent Trichotomy:**
-   - Finite primorial filtering removes `82.90%` of integers (`91.08%` of composites $\le 200{,}000$), captures **`99.79%`** of Goldbach modular variance ($(p-1)^{-3}$, $\alpha = 3$), and captures **`97.72%`** of $\sum p^{-2}$ ($\alpha = 2$), yet removes **`0%`** of the asymptotic critical-line tail ($\alpha = 1/2$, $\sum_{p > 19} p^{-1/2} = +\infty$) and removes **`0`** nontrivial zeta zeros (`GRH62a`).
-   - **Rule:** Never treat fixed primorials/wheels as asymptotically RH-closing (`RH-GUARD-16b`, `GB-GUARD-01`, `GB-GUARD-22`).
-4. **`RH-GUARD-41` Pole Trap & Optional Akatsuka (`2017`) Variant:**
-   - Proved unconditionally in `GRH62a` ([ZetaEulerTailStabilizationBridge.lean](../RiemannHypothesis/Research/ZetaEulerTailStabilizationBridge.lean)): raw $\zeta_{>B}(s) \to 1$ fails on $\operatorname{Re}(s) > 1/2$ ($\zeta(3/4) \approx -3.441285 < 0 \implies \zeta_{>B}(3/4) \to 0^-$; Gate `G0` `g2_end_tail = -0.000034`; off-axis $s = 0.75 + 2i$ rebounds `0.26207@B=59 → 1.10180@B=200k` under the $s = 1$ pole).
-   - **Two Clean Ways Past `RH-GUARD-41`:** (i) move to **non-principal entire $L(s, \chi)$ (`GRH62b`, Lane `C3`)** which has zero $s = 1$ pole, or (ii) optionally test Akatsuka's (`2017`) pole-corrected zeta tail $\exp(\operatorname{li}(B^{1-s}))\,\zeta_{>B}(s)$ (`Probe CC-3b`).
-5. **`Wantzel–Hölder` / `Viète` Guardrail (`Cauchy and Negative Numbers.pdf` pp. 1–9):**
-   - Purely algebraic real-radical identities (`casus irreducibilis`, Cardano/Bombelli) cannot bypass Wantzel–Hölder impossibility or discharge analytic RH, though Viète's triple-angle cubic discriminant $4p^3 \ge 27q^2$ aligns directly with our degree-3 Jensen criterion (`GRH7c`) and `#150` `RationalPincer` root bracketing.
+### 2.2 Primary Track B — Binary Goldbach (`E = p + q`, Full 17-Version `P(n+1)` Factorial Ruler)
+- **Exact Open Missing Data (`G-1` Primary, `G-2` Dynamic Backup):**
+  - **`G-1` (Pointwise Upper-Rail `P-2 ⊔ P-3` Species Cap `< |V_b|`):** Under `23-M2`'s `E^{1/4}` quartic cutoff (`Ω(u) ≤ 3`, `#320`), prove pointwise `|S(E)| + |T(E)| < |V_b|` for every even $E$ (beating Run 32 `#323`'s `68.5836544%` dyadic average pointwise across all 6 Mod-12 rails).
+  - **`G-2` (Dynamic `A.7` One-Arm Ratchet Composite-Step Hit):** Unleash the full 17-Version $P(n+1)$ factorial-ruler generating function ($\mathcal{P}_{qW}$, $\mathcal{W}_{A, q}(x, y)$, $\Gamma_N = N!/N\#$, opposing roots $t_\pm(r)$, Burau coalescence, Fibonacci locks) + `24-M4` dihedral `D_∞`/`D_W` + `24-M5` 4-quadrant `!0` toroidal seam coordinates + `23-M4` `E ↦ E + 2` zero-persistence to force composite-step slack $X < 2$ past `223,093,290`.
+
+### 2.3 Coupled Secondary Tracks (Legendre & Twin Primes)
+- **Legendre (`(N², (N+1)²)`):** `24-M2` + `24-M3` unconditionally drop the all-$N \ge 2$ quadruple bound from `16/3 = 5.333` (`23-M3`) to `≤ 567/1000 < 689/1000` (`24-M3` `run33_pair_constant_upper_lt_689`, zero PNT/Mertens/integrals!) and `0.500088345` via the `189/400` 6-weight cut (`24-M2` `six_weight_singleton_pair_cover_ineq`), while sealing `θ > 1/4` grouped-absolute divergence (`24-M3`, `#328`) and the Perfect-Frame square horizon (`24-M2`). Remaining gap (`#327`, `#330`, `#333`): breaking `θ = 1/4` / `0.50009` via Cardano Cubic Summation (`24-M4` `27 Δ₃² < 4(3Δ₂)³`) + signed `1_prime = Φ_W + A_W - 1_S` + proving an all-$N$ lower bound on `T(N) - D_true(N)`.
+- **Twin Primes (`p, p + 2`):** Coupling `15-M2`/`16-M5` four-rail isolation (`R5 ↔ R7` `0/2` odd squares) with Catalan signed `P(n+1)` (`Version 7`), lossless typed `FPSK`, and `GRH61a` collar damping (`T-1` / `T-2`).
 
 ---
 
-## 3. The Three Global Countercase Attack Lanes
+## 3. Permanent Obstruction & Beurling Guardrails (Never Violate)
 
-### Lane `C1` — `#085` Unit-Disk Li / Dynamic `W_B ≈ √x` Signed Schur–Weil Positivity
-- **Countercase Trigger:** Assume $\exists u_0$ with $\|u_0\| < 1$ and $H_\xi(u_0) = 0$. By [UnitCircleLiGrowthCriterion.lean](../RiemannHypothesis/Research/UnitCircleLiGrowthCriterion.lean), $1/\bar{u}_0$ lies outside the disk, forcing $|\lambda_n|$ to blow up exponentially ($\limsup |c_n|^{1/n} = 1/\|u_0\| > 1$) and forcing the Weil/Schur/Toeplitz quadratic form $W(g * \tilde{g})$ to take a strictly negative eigenvalue on some finite-support test vector $g$.
-- **Exact Open Wall (`Q2-OBS`, `RH-GUARD-36`, + `TrueWeilExplicitFormulaContract`):** [SchurContractionAndGrenanderSzegoLimitEngine.lean](../RiemannHypothesis/Research/SchurContractionAndGrenanderSzegoLimitEngine.lean#L731) and [Batch23CoerciveMetricNestingAndSchurPivotEngine.lean](../RiemannHypothesis/Research/Batch23CoerciveMetricNestingAndSchurPivotEngine.lean#L482) already formalize Schur contraction, Pick PSD, and principal Schur-pivot nesting, while `RH-GUARD-36` blocks fixed-width (`H = 27720`) constant-step Fejér matrices via non-monotone Rayleigh collapse. The missing link is a **dynamically anchored (`W_B ≈ √x`), signed** basis avoiding fixed-anchor `RH-GUARD-16b` dilution and unsigned LPF blowup.
-- **ExactFlicker Mechanism:** Couple [EFTGlobalWeilBasisAndTailEngine.lean](../RiemannHypothesis/Research/EFTGlobalWeilBasisAndTailEngine.lean) + `G2.66`/`GRH62` (`lcmAnchor` $\leftrightarrow e^\psi$) + `#010`/`#013` anchored wave-tail bisection directly into the signed FTDM/Laguerre–Li Gram matrix so prime-side sums retain cross-prime cancellation instead of triangle-inequality bounds (and optionally connect `#150`/`#151` to `LighthouseQuadrupoleContinuation` on $\operatorname{Re}(s) > -1$).
-
-### Lane `C2` — Pólya–Jensen `0 ≤ n < N_*(d)` Wedge Closure (`∀ d ≥ 5`)
-- **Countercase Trigger:** Assume $\exists \rho_0$ with $\beta_0 \neq \frac12$. By `GRH7a`, some Jensen polynomial $J^{d,n}$ has a non-real root. Because `GRH17b`/`18`/`18b` close $d \le 4$ ($\forall n$), `GRH58b` closes $d + n \le 13$, and `GRH59c` (`ConstructiveHighShiftGORZBridge`) constructively closes all $n \ge N_*(d)$ ($\forall d \ge 1$), **any countercase non-real root is trapped inside the finite-shift wedge $0 \le n < N_*(d)$ for $d \ge 5$**.
-- **Exact Open Wall (`Q3-OBS`):** Closing the gap between Chasse's Sector Theorem ($d \le \lfloor 1/\sin^2\delta\rfloor$, [ChasseSectorTheoremEngine.lean](../RiemannHypothesis/Research/ChasseSectorTheoremEngine.lean)) and Kim–Lee's constructive $N_*(d)$ ([KimLeeBesselPhaseConcentrationEngine.lean](../RiemannHypothesis/Research/KimLeeBesselPhaseConcentrationEngine.lean)) via a **uniform all-$d$ annular angular credit** ([PhysicalThetaJensenEquivalenceBridge.lean](../RiemannHypothesis/Research/PhysicalThetaJensenEquivalenceBridge.lean#L526-L583)), without case-by-case $d \to d + 1$ grinding.
-- **ExactFlicker Mechanism:** Apply anchored prefix/tail bisection on the physical theta / PrimeEX waveform (`GRH8` even-depth cancellation + `GRH61d` offset-aware IBP `RH-GUARD-40` split) to test whether `0 ≤ n < N_*(d)` admits a uniform annular angular credit lower bound as a function of $d$ and $n$.
-
-### Lane `C3` — Non-Principal Entire $L(s, \chi)$ Countercase (Zero $s = 1$ Pole)
-- **Countercase Trigger:** Assume $\exists \rho_0$ with $\frac12 < \operatorname{Re}(\rho_0) < 1$ and $L(\rho_0, \chi) = 0$ for a primitive non-principal character $\chi \neq \chi_0$ (starting with $\chi_{-4}$). Because $L(s, \chi)$ is **entire** (no $s = 1$ pole), **`RH-GUARD-41` does not apply** and `GRH62b` proves direct equivalence on `Re(s) > 0` and `#085` `‖u‖ < 1`.
-- **ExactFlicker Mechanism:** Combine `GRH62b` (`DirichletEulerTailGRHBridge`), `GRH61b` (`#010`/`#013` Pven chiral mod-4 antipodal dipole cancellation + hybrid `SD2/2^k` collar), and `GRH61a` (`1/42` distinct-char DH) to test zero-free strip widening past `GRH60b`'s `1/15000` real-character constant and stabilized $L_{>B}(s, \chi_{-4})$ convergence inside $\frac12 < \sigma < 1$.
+1. **Beurling-Prime Test:** Any RH countercase proof MUST invoke $\mathbb{Z}$'s additive lattice (`A.1`–`A.4` prime pulses, `#010`/`#013`/`24-M5` quotient-shear carry 2-cocycle, additive–multiplicative functional symmetry, or Guinand–Weil explicit formula) — never purely multiplicative prime bounds.
+2. **No Unsigned Band-3 Triangle Aggregation:** Summing `|·|` across disjoint LPF owners $q \in (x^{1/3}, \sqrt{x}]$ overshoots $x^\Theta$ (`16.6×` cross-prime cancellation at $x = 10^6$); always preserve signed / chiral / Schur-block cancellation (`#335`).
+3. **No Fixed-Anchor or Fixed-Depth Artifacts:** Never freeze `W = 900`, `19#`, or `360,360 = lcm(1..15)` (`RH-GUARD-16b`, `#287`, `#340`); always use growing `lcm(1..D)` and `N!`/`K(a,L)` rulers.
+4. **Pure-Addition Zero-Artifact Lab Contract (`NFF-LAW-2c+`):** All empirical bisection probes (`Run 35+`) enforce `0 **`/`pow`, `0 complex`/`1j`, `0 math.gcd`, `0` sieves, `0` fixed `360,360` cutoffs, `0` PNT/Mertens/zero-tables inside operators, prospective SHA-256 forecast sealing, `2×` byte-identical receipts, and `audit_nff_research_lab.py --mode eft --json` `0` violations.
 
 ---
 
-## 4. Mandatory 4-Step Bisection-to-Symbolic Execution Protocol (`Step 0`–`Step 4`)
+## 4. Active Execution Roadmap (`v2.9.0 → v3.0.0`)
 
-### Step 0 — Clean `v1.15.3` Baseline *(Completed)*
-- Canonical kernel `152/152` active (`0` stubs, `0` `maxHeartbeats`, `0` forbidden tokens, `AxiomAudit.lean` `726/726` clean), unified 4-research-lib build PASS (`9,283` jobs), `G2.67` (`GB-GUARD-22`), `GRH62a` (`RH-GUARD-41`), `GRH62b`, and Gate `G0` verified, plus strict audit **`passed=True, errors=[], warnings=[]`**.
-
-### Step 1 — Parallel Python Empirical Bisection & Falsification Sprint (`CC-G0`) & Lean 4.36 Shortlist *(Completed)*
-
-Executed [run_cc_g0_lab.py](../Python/run_cc_g0_lab.py) → [cc_g0_lab_summary.json](../Python/cc_g0_lab_summary.json) (`all_probes_ok=true`, `45.462s`, `317.98 MB + 23.71 MB < 1 GB`) and formalized the surviving results + guardrails **`RH-GUARD-42/43/44`** across 4 `LAW-5`-clean modules (`AxiomAudit.lean` `753/753` clean, `9,291`-job unified build PASS, `audit_eft_skeleton_and_hygiene.py --strict-mathlib --audit-research` `passed=True`, `research_files=527 (zero_debt=256, baselined=271)`):
-
-1. **`GRH63a` (`RH-GUARD-42`, `208`L, `5/5` clean — [WeilDynamicAnchorGuard42AndSchurBridge.lean](../RiemannHypothesis/Research/WeilDynamicAnchorGuard42AndSchurBridge.lean)):** Dynamic `w = 1/√x` scaling forces `576 x²` Toeplitz conditioning; `#085` Cayley pole breaks Schur-1917 `‖γ_k‖ < 1` (explicit depth-2 quartet `24/7 > 1`).
-2. **`GRH63b` (`RH-GUARD-43`, `254`L, `7/7` clean — [JensenWedgeExactMuCutoffAndGuard43Bridge.lean](../RiemannHypothesis/Research/JensenWedgeExactMuCutoffAndGuard43Bridge.lean)):** Exact `d/dx J^{d+1,n} = (d+1) J^{d,n+1}`, `d=64, n=15` `20×` exact-`μ_n` compression (`79 ≤ 91` vs. `296`), Chasse Dirichlet first-zero ceiling (`χ_{+12}` `< 16`, `χ_{-4}` `< 37`), & fixed-`H` annular collapse.
-3. **`GRH63c` (`RH-GUARD-44`, `154`L, `4/4` clean — [SiegelParityMD4AndLogCrestGuard44Bridge.lean](../RiemannHypothesis/Research/SiegelParityMD4AndLogCrestGuard44Bridge.lean)) + `G2.68` (`394`L, `11/11` clean, pure `LAW-4` — [ShiftParitySplitCollisionAndFibGearBridge.lean](../Goldbach/Research/PairedContinuation/ShiftParitySplitCollisionAndFibGearBridge.lean)):** `+D` shift-parity split-prime `r_D^{PX} = 2`, `M_D^{PX,(4)}` `2⁴ = 16` tower, discrete crest floor `≥ 1`, `ℤ` Cassini + `PseudoLucasLimiters`, & ring-generic NTT Parseval.
-
-### Steps 2–4 — Carrier Lock, Bisection Formalization & Symbolic Lean 4.36
-Only after `CC-G0` identifies surviving bounds (or sharp negative guardrails):
-- **Step 2 (Carrier):** Lock `#010`/`#013` `(t_wave, r_slot, u_cof, rem)` + `#150`/`#151` `lcmAnchor` / `FractionPair` + `#085` disk (`u(s) = 1 - 1/s`) / `GRH62b` non-principal carrier; optionally bridge `#150`/`#151` into `LighthouseQuadrupoleContinuation`.
-- **Step 3 (Bisection):** Formalize the exact empirical bisection threshold from `CC-1`/`CC-2`/`CC-3` as a closed identity / inequality without finite hardcodes.
-- **Step 4 (Symbolic Lean 4.36):** Author strictly `< 900`-line `LAW-5`-clean modules inside `RiemannHypothesis/Research/`, register all public theorems in [AxiomAudit.lean](Build_Audits/AxiomAudit.lean), pass `-D warningAsError=true` + unified `lake build` + `audit_eft_skeleton_and_hygiene.py --write-json --strict-mathlib --audit-research` (`passed=True`), and log every new positive OR negative finding honestly in [Closures.MD](Closures.MD) & [GRH_Stage10_Research_Running_Log.md](GRH_Stage10_Research_Running_Log.md).
-
----
-
-## 5. Ready-to-Plan Next `/teamwork` Run Checklist
-
-When kicking off the next `/teamwork` session, select:
-1. **Scope of `CC-G0` (Step 1 Parallel Python Probes):**
-   - **Option A (Recommended):** Run all 3 probes in parallel (`CC-1` Dynamic Weil/Schur + `CC-2` Jensen Wedge + `CC-3`/`CC-3b` Non-Principal $\chi_{-4}$ Dipole & Akatsuka) before touching any `.lean` file.
-   - **Option B:** Focus `CC-G0` deeply on one primary lane first (`C1`, `C2`, or `C3`).
-2. **Optional Engineering Clean-Up Alongside `CC-G0`:**
-   - Wire `#150` [EuclideanFractionSignatures.lean](../Topologies/EuclideanFractionSignatures.lean) + `#151` [EuclideanAnchorBridge.lean](../FlickerWaveform/EuclideanAnchorBridge.lean) onto `LighthouseQuadrupoleContinuation` in a dedicated `< 450`L opt-in `RiemannHypothesis/Research/` adapter (zero canonical `#001`–`#152` edits).
+1. **Stage I (`v2.9.0` Sealed):** Wave 0 `H2-SW` (`64 → 0` `omega`, `baselined: 245 → 241`), `24-M1..24-M6`, Capstone Pillar 16, `AxiomAudit.lean` (`2,257` unique decls, `0` bad axioms), `Master_Guardrail_Registry.md` (`340` rules), and `7`-ledger sync.
+2. **Stage II (`Run 35` `v3.0.0` Upgrade Research Lab — `research/Run35_v3Upgrade_RH_Goldbach_GroupHardening_Lab/`):**
+   - **`R35-W1` (RH `#085` Hardening):** Lossless typed `FPSK` + `lcm(1..D)` through `131,072`, `Flog`/`kFlexp` + signed `FLog` conditioning, `5iBER` commuting-group Schur block-diagonalization (`v_+ᵀ M v_- = 0`), and `#026`-stratified collective `1_S` cancellation + prospectively sealed adaptive metric `D_+`.
+   - **`R35-W2` (Goldbach Full 17-Version `P(n+1)` Factorial Ruler):** `Versions 5/6/8/9/10/11/13/14/17` (`Γ_N = N!/N#`, direct `[y^X]` wave-slice extraction, opposing roots $t_\pm$, Burau coalescence, Fibonacci locks), pointwise `E^{1/4}` `P-2 ⊔ P-3` species cap across all 6 rails + adversarial families, and Cardano cubic summation + `24-M5` toroidal coordinates + `E ↦ E + 2` dihedral turnover.
+   - **`R35-W3` (Legendre Cardano Cubic Summation + Pullback):** Cardano cubic-band re-indexing past `θ = 1/4`, signed `1_prime = Φ_W + A_W - 1_S` & Perfect-Frame `[p_k², p_{k+1}²)` cancellation, and exact set-theoretic pullback past `N² > 10^{100}` (`N = 10^{50}`, `50!`, `P_{25}#`).
