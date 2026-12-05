@@ -1,0 +1,56 @@
+# Research-folder gitignore: exclude JSON receipts/dumps, oversized unpacked
+# data artifacts, archives, logs, and local build/cache directories while
+# keeping all research .lean files (plus scripts, reports, and manifests) uploadable.
+
+# All JSON / JSONL receipts, diagnostics, prospective dumps & local manifests
+*.json
+*.jsonl
+*.json.gz
+
+# Compressed archives and packed data dumps (at any depth under research/)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.xz
+*.tar.zst
+*.gz
+*.xz
+*.zst
+*.bz2
+*.7z
+*.zlib
+
+# Oversized tabular, numerical, binary, checkpoint, and database dumps
+*.csv
+*.tsv
+*.parquet
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.bin
+*.dat
+*.u8
+*.db
+*.sqlite
+*.sqlite3
+*.part
+
+# Run/verification logs, scratch workdirs, native binaries & Lean/Python build caches
+*.log
+.lake/
+.work/
+.deps/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.deb
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ir
+*.sig
+*.trace

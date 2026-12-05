@@ -1,5 +1,5 @@
 name = "LegendreLMT"
-defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor"]
+defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope"]
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
 
 [[require]]
@@ -23,3 +23,15 @@ name = "KorialRadixWitness"
 
 [[lean_lib]]
 name = "DoubleLargeCofactor"
+
+[[lean_lib]]
+name = "PhaseTwoSpecies"
+
+[[lean_lib]]
+name = "PhaseTwoGeometry"
+
+[[lean_lib]]
+name = "PhaseTwoSmooth"
+
+[[lean_lib]]
+name = "JointPrefixEnvelope"
