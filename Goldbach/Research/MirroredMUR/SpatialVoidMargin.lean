@@ -46,7 +46,7 @@ theorem cell_void_margin_split (T D owners resolved : Finset ℕ) (wheel : ℕ �
   unfold cellVoidMargin prospectiveVoidMargin
   rw [live, live]
   dsimp only
-  omega
+  rw [← supply, ← split, Nat.cast_add, Nat.cast_add, add_sub_add_comm]
 
 /-- Keeping each positive child count gives a floor at least as large as
 the one obtained by keeping the positive part of the parent count. -/
@@ -57,7 +57,8 @@ theorem positive_part_of_spatial_split (T D owners resolved : Finset ℕ)
       max 0 (cellVoidMargin (T.filter (fun n => ¬side n)) (D.filter (fun n => ¬side n))
         owners resolved wheel S A B) := by
   rw [cell_void_margin_split T D owners resolved wheel S A B side]
-  omega
+  exact max_le (add_nonneg (le_max_left 0 _) (le_max_left 0 _))
+    (add_le_add (le_max_right 0 _) (le_max_right 0 _))
 
 /-- On a rough bank, multiplication by the source maps each prospective
 quotient back into that owner's physical fiber. Division gives the reverse bound. -/
@@ -111,7 +112,7 @@ theorem rough_clip_margin_exact {ws z S A B : ℕ} {T : Finset ℕ}
     have total := Finset.sum_congr (s₁ := bp2Primes z S) rfl exactCap
     simp only [cellVoidMargin, prospectiveVoidMargin, remainingVoids, Finset.notMem_empty,
       false_implies, implies_true, Finset.filter_true_of_mem, Finset.sdiff_empty, total]
-    omega
+    rw [counts, Nat.cast_add, add_sub_cancel_right]
   | @insert q rest fresh ih =>
     have prior : rest ⊆ bp2Primes z S := (Finset.subset_insert ..).trans done
     have hq := done (Finset.mem_insert_self q rest)

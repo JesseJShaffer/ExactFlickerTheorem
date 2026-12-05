@@ -23,10 +23,10 @@ theorem full_window_zero_iff_profile_empty {A B n : ℕ} (two : 2 ≤ n) (top : 
   constructor
   · intro clear
     by_contra composite
-    have factor := Nat.minFac_prime (by omega : n ≠ 1)
+    have factor := Nat.minFac_prime (Nat.lt_of_succ_le two).ne'
     have small := (gate1_minFac_sq_le_of_composite two composite).2
     exact clear n.minFac factor (small.trans (Nat.sqrt_le_sqrt top))
-      (small.trans_lt (Nat.sqrt_lt_self (by omega))) (Nat.minFac_dvd n)
+      (small.trans_lt (Nat.sqrt_lt_self (Nat.lt_of_succ_le two))) (Nat.minFac_dvd n)
   · intro prime p primeP _ proper hit
     exact proper.ne ((Nat.prime_dvd_prime_iff_eq primeP prime).mp hit)
 
@@ -55,9 +55,14 @@ theorem shell_amplitude_at {ws z S A B n : ℕ} (shell : SingleSquareShell S A B
   rw [Finset.card_singleton, singleton] at partition
   by_cases prime : n.Prime
   · rw [ite_eq_left prime] at partition ⊢
-    omega
+    have hzero : ∑ q ∈ bp2Primes z S, (bp2OwnerFiberOnSubset {n} q).card = 0 :=
+      Nat.add_left_cancel (partition.symm.trans (Nat.add_zero 1).symm)
+    rw [hzero]
+    norm_num
   · rw [ite_eq_right prime] at partition ⊢
-    omega
+    rw [Nat.zero_add] at partition
+    rw [← partition]
+    norm_num
 
 /-- Assign both populations their own weights using only the transmitted
 channels and the selected rough bank. -/

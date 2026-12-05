@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0.0",
+  "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
+  "snapshot_date": "2026-12-05",
+  "repo_head_committed": "8c2afa5 (v3.0.0 base -> v3.1.0 / Run 25 sealed)",
+  "installed_version": "v3.1.0",
+  "live_in_flight": {
+    "stage_I_sealed": "Run 25 (ExactFlickerTheorem v3.1.0: Wave 0 H4-MM 31->0 omega, 10 leaves 26-M1a..26-M4b, continuation ExactFlickerFrameworkV3MasterCapstone Pillar 18, 2,526 AxiomAudit checks, 681 research [453 zero-debt / 228 baselined], 367 guardrails)",
+    "stage_II_queued": "Run 37 (research/Run37_NativeERH_DistributedReset_PronicV13_Lab/, 8 files NFF-LAW-2c+)",
+    "astra": "research/LegendreLMT Phase 2 promoted cleanly into 26-M1a, 26-M3a, 26-M3b; Phase 3 queued"
+  },
+  "target_tracking_drop_in_version": "v3.1.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v7.0 / v3.1.0)",
+  "layers": [
+    {
+      "id": "S0.1",
+      "layer": 0,
+      "name": "Discrete Universe and Exact Anchor Family",
+      "set_definition": "U_N = N_{>=1}; A = {N!} U {K(a,L)} U {P_k#} U {(N!)^2}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": []
+    },
+    {
+      "id": "S0.2",
+      "layer": 0,
+      "name": "Wave-Shear Full Coordinate Witness (#010/#013)",
+      "set_definition": "W_{A,d}(x) = (t_wave, r_slot, u_cof, rem) with A*t_wave + r_slot = x = d*u_cof + rem, r_slot < A, rem < d",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.1"]
+    },
+    {
+      "id": "S0.3",
+      "layer": 0,
+      "name": "Newtonian Flicker Atom and Exact Valuations (V2)",
+      "set_definition": "D_p(k; n) = 1_{p^k | n}; nu_p(n) = sum_{k>=1} D_p(k; n); Omega(n) = sum_p nu_p(n); omega(n) = |{p : D_p(1; n)=1}|",
+      "status": "PROVED_v3.0_SEALED",
+      "depends_on": ["S0.2"]
+    },
+    {
+      "id": "S0.4",
+      "layer": 0,
+      "name": "Square Cutoff Prime Void Set (Sole Primary Composite Boundary)",
+      "set_definition": "P = {n >= 2 : forall d in [2, isqrt(n)], D_d(1; n) = 0}; C = N_{>=2} \\ P",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.3"]
+    },
+    {
+      "id": "S1.1",
+      "layer": 1,
+      "name": "Disjoint LPF First-Ownership Partition (#067)",
+      "set_definition": "C = disjoint_union_{q in P} H_q^LPF, where H_q^LPF = {q*m in C : LPF(m) >= q}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.4"]
+    },
+    {
+      "id": "S1.2",
+      "layer": 1,
+      "name": "Exact Species Partition, PrimeEX and V1(+)V2 Depth-5 Readout (#120, 25-M4b, 26-M2b, 26-M3d)",
+      "set_definition": "U_N = {1} (+) P (+) SQ-A (+) P_2 (+) P_3 (+) P-SQ (+) C-A (+) S_{Omega>=4}; n = n_core * T_6^6 = R * S^2 * C^3",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S1.1"]
+    },
+    {
+      "id": "S1.3",
+      "layer": 1,
+      "name": "NativeOmegaV4 Quarter-Turn Rotor",
+      "set_definition": "rho(n) = i^{Omega(n)} in {1, i, -1, -i}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.3", "S1.2"]
+    },
+    {
+      "id": "S1.4",
+      "layer": 1,
+      "name": "Half 1 Rational Lemniscate and 24-M5 4-Quadrant Toroidal Embedding (26-M1a/b, 26-M2a, 26-M3b)",
+      "set_definition": "inv3D(j,q,0) = (R*j^3/(j^4+x^2), R*x*j/(j^4+x^2), 0); x in P <-> OuterLobe_x(Q) = empty",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S0.4", "S1.1"]
+    },
+    {
+      "id": "S2.L1",
+      "layer": 2,
+      "track": "Legendre",
+      "name": "Single Square Shell and Pronic Midpoint Carrier (26-M2b, 26-M3a/b)",
+      "set_definition": "I_N = (N^2, N^2+2N] = L_N (+) {N(N+1)} (+) U_N; P_N = I_N cap P = I_N \\ disjoint_union_{q<=N} H_q^LPF(I_N)",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S1.1", "S1.4"]
+    },
+    {
+      "id": "S2.L2",
+      "layer": 2,
+      "track": "Legendre",
+      "name": "Fourth-Root Head-Clear Carrier, Unitary 24 F_N Moment and Proper-Strike Readout (26-M3a, 26-M3d)",
+      "set_definition": "V_z(I_N) = P_N (+) S_z (+) F_N (+) R_N (+) C_N (z=isqrt(N), Omega<=3); sum_{V_z} (2^omega-2)(2^omega-4) = 24 |F_N|",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S1.2", "S1.3", "S2.L1"]
+    },
+    {
+      "id": "S2.L3",
+      "layer": 2,
+      "track": "Legendre",
+      "name": "Direct Prime Receiver, Distributed Primorial Reset, 19# 1.018 Block Certificate & Jarviniemi 7/50 Bound (26-M1a, 26-M3b/c/d)",
+      "set_definition": "theta(U)-theta(L) = 2*A_W*N - S_W(N) + o(N), S_W = 2*N*(A_W-1) + D + O(B_1*N^{beta-1}); Distributed Primorial Reset achieves head silence + A >> sqrt(log k) + B_1 = W^{o(1)}; Period-30 unique min-jump-L^2 bank achieves 77/150 < 8/15; 19# 6720-slot dual LP certifies prime block ratio c=1.018 (+8,811,280 ticks, zero PNT) and 17# net margin c=1.035; Jarviniemi gives <= O_eps(X^{7/50+eps}) failing lower half-shells [N^2, N^2+N]",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S2.L2"]
+    },
+    {
+      "id": "S2.G1",
+      "layer": 2,
+      "track": "Goldbach",
+      "name": "Pure PA-PA Witness Channel and 6-Cardinality OMC Conservation",
+      "set_definition": "W_PA(E) = P_low(E) cap P_up(E); |P_low| = |W_PA| + sum_{q<=isqrt(E)} |H_q^LPF(P_low)|; |W_PA| = |P_low|+|P_up|-|W_win|+|CC|",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S1.1", "S1.2"]
+    },
+    {
+      "id": "S2.G2",
+      "layer": 2,
+      "track": "Goldbach",
+      "name": "3-Pair Mod-12, One-Arm Ratchet, E->E+2 Stepping, Pronic/Cubic Locks and V13 Two-Clock Union (26-M2a/b)",
+      "set_definition": "gcd(E-a, E+2-a)=1 zero-persistence; ab - ((a-1)(b-1)-1) = a+b; 2^{-pi(N)} square extinction; 25-M2a/b; 26-M2a/b V13 two-clock (LPF+GPF+gcd(2M-lk,6)=1) exact union recovers 12/12 frozen V12 rows (7,602 -> 4,760 exact; 189 -> 152 disjoint 81+71)",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S2.G1"]
+    },
+    {
+      "id": "S2.R1",
+      "layer": 2,
+      "track": "RH_GRH",
+      "name": "Critical Strip and #085 Circle-Pencil Bijection",
+      "set_definition": "u(s) = 1 - 1/s bijects L_{1/2} <-> S^1 and Re(s) > 1/2 <-> {|u| < 1}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S1.4"]
+    },
+    {
+      "id": "S2.R2",
+      "layer": 2,
+      "track": "RH_GRH",
+      "name": "Guinand-Weil Quadratic-Form Contraction, Order-k Fuss-Catalan, Option B K-orial Geode and RationalPincer (25-M1a/b, 25-M4b, 26-M1a/b)",
+      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; (1-a)(1-sa^2)+sa^2+ca^3 = 1-a+(s+c)a^3; pure-R/Q RationalPincer brackets and #085 rational lemniscates",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S1.2", "S2.R1"]
+    },
+    {
+      "id": "S2.R3",
+      "layer": 2,
+      "track": "ERH_Siegel",
+      "name": "Lighthouse Split-Slot Omega=2 Trap, 8-Octant RHP Extinction, PrimeEX 2^omega Identity, FLog/PLog & +2D Parity Flip (19-M4, 24-M6, GRH46, 26-M4a)",
+      "set_definition": "V_{D^2}((D^2, D^8]) cap R_+(D) has Omega in {1,2,3} (and (D^2, D^4] has Q3=0 unconditionally, pure split primes!); zero split primes forces 8-Octant Right-Half-Plane Extinction Q1 U Q4 = empty (100% R_+(D) in Q3 = P_2 U SQ-A with 2^Omega - 4 == 0, and Phi_odd = 2^omega - 4 == 0 on squarefree P_2 while SQ-A p^2 has 2^omega - 4 = -2); odd D uses +2D rough shift; r_D^{PX} = 2^omega on split-only; two-sided PrimeEX has zero collar; weighted via refactored FLog/PLog on A = lcm(D, W_s)",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S1.2", "S2.R1"]
+    }
+  ],
+  "hard_stop_frontier": {
+    "date": "2026-12-05",
+    "summary": "All layers S0.* through S2.* are formally proved and machine-checked in ExactFlickerTheorem v3.1.0 (Run 25, Pillar 18, 2,526 AxiomAudit checks, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "open_gaps": [
+      {
+        "id": "GAP-L1",
+        "track": "Legendre",
+        "depends_on": ["S2.L3"],
+        "unlocks": "END-L",
+        "missing_predicate": "exists W(N), eta > 0, N_0 : forall N >= N_0, D(N) = sum_{j>=2} a_j*(theta(J_j) - |J_j|) <= (2 - eta)*N (equivalently S_W(N) <= (2*A_W - delta)*N, OR replicating 1 bad shell into >= X^{7/50+2*eps} distinct lower half-shells [N^2, N^2+N])",
+        "right_question": "On the Distributed Primorial Reset (B_1 = W^{o(1)}, A >> sqrt(log k)), what simultaneous occupancy constraint across disconnected quotient windows (j <= N/2) proves D(N) <= (2 - eta)*N uniformly — OR what promotion replicates a bad shell beyond Jarviniemi's X^{7/50+eps} lower half-shell ceiling?",
+        "detour_to_avoid": "Over-investing in (2*F_N + Q_N)*log(U) < 8.70*N for plain Legendre (LMT-GUARD-05), OR attempting universal nonpositivity S_30(N) <= 0 (LMT-GUARD-08 proved in 26-M3d: 190/1985 shells on [64,2048], N=1024 j=391..420 wave, and 7*347 in I_49 are strictly positive!)."
+      },
+      {
+        "id": "GAP-G1",
+        "track": "Goldbach",
+        "depends_on": ["S2.G2"],
+        "unlocks": "END-G",
+        "missing_predicate": "exists E_0 : forall even E >= E_0, sum_{q<=isqrt(E)} |H_q^LPF(P_low(E))| < |P_low(E)|",
+        "right_question": "What structural mechanism on 3-Pair Mod-12, E->E+2 stepping, MUR/SemiprimeDifference, V13 two-clock union, and |CC| prevents disjoint LPF hits from saturating 100% of P_low?",
+        "detour_to_avoid": "Raw-strike inclusion-exclusion or partial-sieve downgrades that break #067 LPF disjointness or pure PA-PA."
+      },
+      {
+        "id": "GAP-R1",
+        "track": "RH_GRH",
+        "depends_on": ["S2.R2"],
+        "unlocks": "END-R",
+        "missing_predicate": "forall x in H_Weil \\ {0}, |x^T R_+ x| < x^T D_+ x (all-dimension Weil positivity)",
+        "right_question": "What all-dimension operator bound on W_full = D_+ + R_+ via #085, 5iBER Noether blocks, and integrated scale-normalized Rayleigh entropy enforces strict positivity uniformly across all dimensions?",
+        "detour_to_avoid": "Finite-degree Jensen J_{d,n} >= 0 grinding (C2) or raw pointwise non-integrated defect metrics (LMT-GUARD-07)."
+      },
+      {
+        "id": "GAP-R2",
+        "track": "ERH_Siegel",
+        "depends_on": ["S2.R3"],
+        "unlocks": "END-E",
+        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 (equivalently breaking the Omega=2 monopoly 2^Omega - 4 == 0 on Q3 = P_2 U SQ-A [and squarefree Phi_odd = 2^omega - 4 == 0 on P_2] inside V_{D^2}((D^2, D^8]) cap R_+(D), or proving two-sided zero-collar PrimeEX quadratic-form contraction |x^T R_+ x| < x^T D_+ x)",
+        "right_question": "On the split Lighthouse slots V_{D^2}((D^2, D^8]) cap R_+(D) (Omega in {1,2,3} only), why cannot two inert primes (Q3 = P_2 U SQ-A, 2^Omega - 4 == 0; squarefree P_2 Phi_odd = 2^omega - 4 == 0) monopolize 100% of the split slots, and can two-sided zero-collar PrimeEX + 25-M1a contraction + FLog/PLog twisted Period-W crests force constant harmonic mass c_0 > 0?",
+        "detour_to_avoid": "Auditing 24-M6's h_inert_pileup at D^2/1600 up to D^6 (ERH-GUARD-01: scale D^{-4} only, weaker than Dirichlet) or fighting GRH46's one-sided v=1 collar (ERH-GUARD-02)."
+      }
+    ]
+  },
+  "end_goals": [
+    {
+      "id": "END-L",
+      "track": "Legendre",
+      "statement": "forall N >= 1, I_N cap P != empty (stronger Oppermann: forall N >= 2, L_N cap P != empty and U_N cap P != empty)"
+    },
+    {
+      "id": "END-G",
+      "track": "Goldbach",
+      "statement": "forall M >= 2, W_PA(2*M) != empty"
+    },
+    {
+      "id": "END-R",
+      "track": "RH_GRH",
+      "statement": "forall primitive chi, Z(L_chi) subseteq L_{1/2} (equivalently u(Z(L_chi)) subseteq S^1)"
+    },
+    {
+      "id": "END-E",
+      "track": "ERH_Siegel",
+      "statement": "exists c > 0 : forall D >= 3, Z(L_{chi_D}) cap [1 - c/log(D), 1) = empty"
+    }
+  ],
+  "unifying_meta_diagnosis": "All four open bridge predicates (GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed parity/phase sum on a low-Omega (Omega in {1,2,3}) rough carrier."
+}

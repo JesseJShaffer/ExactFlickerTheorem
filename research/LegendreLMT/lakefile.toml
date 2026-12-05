@@ -1,5 +1,5 @@
 name = "LegendreLMT"
-defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope"]
+defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope", "PhaseThreeGeodeFaces", "PhaseThreeSharedResidue", "PhaseThreePairwiseBridge"]
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
 
 [[require]]
@@ -35,3 +35,12 @@ name = "PhaseTwoSmooth"
 
 [[lean_lib]]
 name = "JointPrefixEnvelope"
+
+[[lean_lib]]
+name = "PhaseThreeGeodeFaces"
+
+[[lean_lib]]
+name = "PhaseThreeSharedResidue"
+
+[[lean_lib]]
+name = "PhaseThreePairwiseBridge"

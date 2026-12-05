@@ -53,7 +53,11 @@ theorem physical_row_margin_values {ws z S A B n : ℕ} {T resolved : Finset ℕ
     simp [physicalRowMargin, Finset.filter_singleton, live, cellVoidMargin,
       prospectiveVoidMargin, remainingVoids, primesOnSubset]
     rw [← Nat.cast_sum]
-    omega
+    have hcap : ((∑ q ∈ bp2Primes z S \ resolved,
+        (clippedCofactors {n} (wheel q) S A B q).card : ℕ) : ℤ) ≤ 2 := Nat.cast_le.mpr cap
+    have hnonneg : (0 : ℤ) ≤ ((∑ q ∈ bp2Primes z S \ resolved,
+        (clippedCofactors {n} (wheel q) S A B q).card : ℕ) : ℤ) := Nat.cast_nonneg _
+    exact ⟨by linarith, by linarith, by intro h; linarith⟩
 
 /-- For a signed score in [-2,1], the quadratic m²+2m gives -1 for a
 single shadow, 0 for a double shadow or a zero, and 3 for a winner. -/
@@ -83,8 +87,10 @@ theorem shell_shadow_moment_floor {ws z S A B : ℕ} {T D resolved : Finset ℕ}
         norm_num
       · rw [ite_eq_right present]
         have miss := mt win.mp present
-        have possibilities : m n = -2 ∨ m n = -1 ∨ m n = 0 := by omega
-        rcases possibilities with v | v | v <;> norm_num [v]
+        have hle0 : m n ≤ 0 := Int.le_of_lt_add_one (lt_of_le_of_ne hi miss)
+        have hge0 : 0 ≤ m n + 2 := by linarith
+        calc (m n)^2 + 2 * m n = m n * (m n + 2) := by ring
+          _ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hle0 hge0
     _ = 3 * (P.card : ℤ) := by rw [← Finset.sum_filter, selected]; simp [mul_comm]
 
 /-- The exact quadratic correction only needs the number of double shadows
@@ -113,7 +119,17 @@ theorem shell_shadow_second_moment_exact {ws z S A B : ℕ} {T D resolved : Fins
       change m n ≤ 1 at hi
       change m n = 1 ↔ n ∈ P at win
       simp only [← win]
-      have possibilities : m n = -2 ∨ m n = -1 ∨ m n = 0 ∨ m n = 1 := by omega
+      have possibilities : m n = -2 ∨ m n = -1 ∨ m n = 0 ∨ m n = 1 := by
+        rcases eq_or_lt_of_le lo with h | h
+        · exact Or.inl h.symm
+        · have h1 : (-1 : ℤ) ≤ m n := Int.add_one_le_iff.mpr h
+          rcases eq_or_lt_of_le h1 with h | h
+          · exact Or.inr (Or.inl h.symm)
+          · have h2 : (0 : ℤ) ≤ m n := Int.add_one_le_iff.mpr h
+            rcases eq_or_lt_of_le h2 with h | h
+            · exact Or.inr (Or.inr (Or.inl h.symm))
+            · have h3 : (1 : ℤ) ≤ m n := Int.add_one_le_iff.mpr h
+              exact Or.inr (Or.inr (Or.inr (le_antisymm hi h3)))
       rcases possibilities with v | v | v | v <;> norm_num [v]
     _ = _ := by
       rw [Finset.sum_add_distrib, ← Finset.sum_filter, ← Finset.sum_filter, selected]
@@ -131,17 +147,22 @@ theorem reflected_prime_card_eq_frame {width M : ℕ} {T : Finset ℕ} (pos : 0 
   · intro n hn
     obtain ⟨slot, prime⟩ := Finset.mem_filter.mp hn
     obtain ⟨above, physical, donor⟩ := donors n slot
-    have reflect : 2*M-(2*M-n) = n := by omega
+    have reflect : 2*M-(2*M-n) = n := Nat.sub_sub_self physical
+    have halfBound : 2*M-n ≤ (2*M)/2 := by
+      rw [Nat.mul_div_cancel_left M Nat.zero_lt_two]
+      exact Nat.sub_le_iff_le_add.mpr ((two_mul M).le.trans (Nat.add_le_add_left above M))
     exact Finset.mem_filter.mpr ⟨(ForwardBitmapStepping.mem_frameWinners pos).mpr
-      ⟨⟨donor.two_le, by omega⟩, donor, by rwa [reflect]⟩, by rwa [reflect]⟩
+      ⟨⟨donor.two_le, halfBound⟩, donor, by rwa [reflect]⟩, by rwa [reflect]⟩
   · intro n hn k hk same
     have first := (donors n (Finset.mem_filter.mp hn).1).2.1
     have second := (donors k (Finset.mem_filter.mp hk).1).2.1
-    omega
+    exact (Nat.sub_sub_self first).symm.trans
+      ((congrArg (2*M - ·) same).trans (Nat.sub_sub_self second))
   · intro a ha
     obtain ⟨win, slot⟩ := Finset.mem_filter.mp ha
     obtain ⟨⟨_, half⟩, _, prime⟩ := (ForwardBitmapStepping.mem_frameWinners pos).mp win
-    exact ⟨2*M-a, Finset.mem_filter.mpr ⟨slot, prime⟩, by omega⟩
+    exact ⟨2*M-a, Finset.mem_filter.mpr ⟨slot, prime⟩,
+      Nat.sub_sub_self (half.trans (Nat.div_le_self (2*M) 2))⟩
 
 /-- Exact correction and prospective floor for the number of distinct paired
 FTDM addresses at the prescribed even, for every positive read width. -/

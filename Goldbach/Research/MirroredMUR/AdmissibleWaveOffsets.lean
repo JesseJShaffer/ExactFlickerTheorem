@@ -35,8 +35,8 @@ theorem recurring_difference_in_tuple {k : ℕ} (tuples : twoPrimesInTranslates 
       unfold recurringPrimeDifference at bad
       push Not at bad
       obtain ⟨N, beyond⟩ := bad
-      refine ⟨N, fun n hn _ _ _ primes => beyond (n+ij.1) (by omega) primes.1 ?_⟩
-      rw [show n+ij.1+(ij.2-ij.1) = n+ij.2 by omega]
+      refine ⟨N, fun n hn _ _ _ primes => beyond (n+ij.1) (hn.trans (Nat.le_add_right n ij.1)) primes.1 ?_⟩
+      rw [Nat.add_assoc, Nat.add_sub_of_le ok.2.2.le]
       exact primes.2
     · exact ⟨0, fun _ _ ha hb lt _ => ok ⟨ha, hb, lt⟩⟩
   choose cutoff blocks using stop
@@ -59,7 +59,8 @@ private theorem omit_one_residue (H : Finset ℕ) {p : ℕ} (pos : 0 < p) :
     (f := fun n : ℕ => n%p) bound
   have split := H.card_filter_add_card_filter_not (fun n => n%p = a)
   change (H.filter (fun x => x%p = a)).card + (H.filter (fun x => x%p ≠ a)).card = H.card at split
-  exact ⟨a, Finset.mem_range.mp ha, by omega⟩
+  exact ⟨a, Finset.mem_range.mp ha,
+    Nat.sub_le_iff_le_add'.mpr (split.symm.trans_le (Nat.add_le_add_right (Nat.le_of_lt_succ small) _))⟩
 
 theorem sieve_offsets_on_wave (W : ℕ) (rows : List ℕ) (primeRows : ∀ p ∈ rows, p.Prime)
     {H : Finset ℕ} (lattice : ∀ h ∈ H, W ∣ h) {n : ℕ} (supply : n ≤ H.card) :
@@ -97,7 +98,7 @@ private theorem omit_large_modulus (H : Finset ℕ) {p : ℕ} (large : H.card < 
   obtain ⟨a, ha, empty⟩ := Finset.exists_card_fiber_lt_of_card_lt_mul
     (f := fun n : ℕ => n%p) size
   refine ⟨a, Finset.mem_range.mp ha, fun h hh eq => ?_⟩
-  exact (by omega : ¬0 < (H.filter (fun n => n%p = a)).card)
+  exact (Nat.not_lt_of_ge (Nat.le_of_lt_succ empty))
     (Finset.card_pos.mpr ⟨h, Finset.mem_filter.mpr ⟨hh,eq⟩⟩)
 
 /-- The exact-physical difference W*(j-i) recurs among offsets in any bank
@@ -120,7 +121,7 @@ theorem recurring_difference_on_wave {W k K : ℕ} (pos : 0 < W)
     by_cases small : p ≤ k
     · obtain ⟨a, ha, skip⟩ := omitted p (complete p prime small)
       exact ⟨a,ha,fun h hh => skip h (keep hh)⟩
-    · exact omit_large_modulus A (by omega)
+    · exact omit_large_modulus A (kA.trans_lt (Nat.lt_of_not_ge small))
   obtain ⟨a, ha, b, hb, earlier, gap⟩ := recurring_difference_in_tuple tuples kA admissible
   obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp (sub (keep ha))
   obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp (sub (keep hb))

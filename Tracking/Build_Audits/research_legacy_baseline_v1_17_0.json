@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-05",
-  "total_research_files": 670,
-  "baselined_files_with_debt": 235,
-  "zero_debt_files": 435,
+  "total_research_files": 681,
+  "baselined_files_with_debt": 228,
+  "zero_debt_files": 453,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -101,14 +101,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/MirroredMUR/AdmissibleWaveOffsets.lean": {
-      "lia": 0,
-      "omega": 5,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/MirroredMUR/AllStrikeProfile.lean": {
       "lia": 0,
       "omega": 15,
@@ -144,22 +136,6 @@
     "Goldbach/Research/MirroredMUR/MovingDonorWindow.lean": {
       "lia": 0,
       "omega": 13,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/MirroredMUR/OrderedVoidTransfer.lean": {
-      "lia": 0,
-      "omega": 9,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/MirroredMUR/ProportionalSlack.lean": {
-      "lia": 0,
-      "omega": 2,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -221,14 +197,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/MirroredMUR/ShellFTDMReadout.lean": {
-      "lia": 0,
-      "omega": 4,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/MirroredMUR/ShellHeadMatching.lean": {
       "lia": 0,
       "omega": 15,
@@ -261,14 +229,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/MirroredMUR/ShellShadowMoments.lean": {
-      "lia": 0,
-      "omega": 7,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/MirroredMUR/SignedDifferenceOffsets.lean": {
       "lia": 0,
       "omega": 19,
@@ -280,14 +240,6 @@
     "Goldbach/Research/MirroredMUR/SmallOffsetCover.lean": {
       "lia": 0,
       "omega": 12,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/MirroredMUR/SpatialVoidMargin.lean": {
-      "lia": 0,
-      "omega": 3,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -312,14 +264,6 @@
     "Goldbach/Research/MirroredMUR/TwinShellBoundary.lean": {
       "lia": 0,
       "omega": 31,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/MirroredMUR/VoidCofactorRelease.lean": {
-      "lia": 0,
-      "omega": 1,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

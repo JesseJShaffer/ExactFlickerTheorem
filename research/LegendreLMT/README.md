@@ -1,6 +1,14 @@
 # Legendre shell margin research log
 
-The target is a prime on every prescribed physical shell \(N^2<x<(N+1)^2\). The existing Lean receiver uses the stronger net inequality \(D_{\rm true}(N)+Q_N<T_N\). The latest asymptotic paper bounds place a shell with positive net margin in every sufficiently large \([X,\lfloor1.064X\rfloor)\), and a shell with a prime in every sufficiently large \([X,\lfloor1.034X\rfloor)\). The direct factorial projection reduces the plain single-shell target to a bound on the late signed Flicker sum. The uniform bound remains open. [Kernel receiver](../../Goldbach/Research/PairedContinuation/SelbergLambdaSquaredAndReversePlacementBridge.lean) · [Phase 2 wave and block proofs](PhaseTwoWaves.md)
+The target is a prime on every prescribed physical shell \(N^2<x<(N+1)^2\). The existing Lean receiver uses the stronger net inequality \(D_{\rm true}(N)+Q_N<T_N\). The earlier paper bounds give a shell with a prime in every sufficiently large \([X,\lfloor1.034X\rfloor)\). The local joint-prefix certificate improves the stronger net block ratio to \(1.035\). The read-only Saito v3 sparse-bank derivation reports fixed block ratios \(1.00101\) for a direct prime and \(1.00190\) for a native species surplus; these are separate certificates, and none proves a prime on every prescribed shell. The direct factorial projection reduces that remaining pointwise target to a bound on the late signed Flicker sum. [Kernel receiver](../../Goldbach/Research/PairedContinuation/SelbergLambdaSquaredAndReversePlacementBridge.lean) · [Phase 2 wave and block proofs](PhaseTwoWaves.md) · [Phase 3 log](PhaseThreeResearchLog.md)
+
+## Phase 3 research log, 2026-12-05
+
+The three local modules [Geode faces](PhaseThreeGeodeFaces.lean), [shared residues](PhaseThreeSharedResidue.lean), and [pairwise bridge](PhaseThreePairwiseBridge.lean) prove the fourth-root proper-source rank cap, the physical three-factor source identity, exact square-multiple clipping and fixed-cofactor uniqueness, the weighted MUR cubic identity, shared-residue face gluing, the centered density-two block receiver, the complete `3M0−3M1+2M2` source-outer sum swap, late single-fibre degeneracy, all-phase variance, and an exact conductor-energy decomposition. The [research log](PhaseThreeResearchLog.md) separates those Lean theorems from finite receipts and remaining paper estimates. The [Kurama/pronic plan](KuramaPronicPlan.md) carries the already-proved pronic midpoint partition through the nine-stage species workflow.
+
+The two new [shared-residue](receipt_shared_residue_gluing.json) and [pairwise](receipt_pairwise_discrepancy.json) receipts were each reproduced byte for byte in fresh interpreters. Shared-residue gluing strictly improves independent component minima but does not further improve the 1.035 dual, which already uses exact period extrema. The pairwise replay found signed totals −5, −14 and −9 on shells 1000, 2000 and 4000. The uniform common-phase signed bound required for Legendre remains open.
+
+Pause checkpoint: [PhaseThreeRankTwoSpecies.lean](PhaseThreeRankTwoSpecies.lean) contains a warning-as-error compiled converse from two proper source labels to a repeated triprime. It has not yet been added to the local Lake targets or axiom/kernel replay. See the [Phase 3 log](PhaseThreeResearchLog.md) for the exact handoff.
 
 ## Phase 2 research log, 2026-12-04
 
@@ -40,7 +48,7 @@ The workbench is a local Lake package using the kernel's pinned dependencies. La
 lake -d research/LegendreLMT build --no-cache --wfail
 lake -d research/LegendreLMT env lean -DwarningAsError=true research/LegendreLMT/AxiomAudit.lean
 ulimit -s 131072
-for module in ShellMargin ShadowStep CofactorPhase NewtonianCardanoWitness KorialRadixWitness DoubleLargeCofactor PhaseTwoSpecies PhaseTwoGeometry PhaseTwoSmooth; do
+for module in ShellMargin ShadowStep CofactorPhase NewtonianCardanoWitness KorialRadixWitness DoubleLargeCofactor PhaseTwoSpecies PhaseTwoGeometry PhaseTwoSmooth JointPrefixEnvelope PhaseThreeGeodeFaces PhaseThreeSharedResidue PhaseThreePairwiseBridge; do
   LEAN_NUM_THREADS=1 lake -d research/LegendreLMT env leanchecker "$module" || exit 1
 done
 python3 -B research/LegendreLMT/check_margin.py
@@ -50,7 +58,10 @@ python3 -B research/LegendreLMT/check_reciprocal_shell.py
 python3 -B research/LegendreLMT/check_crest_energy.py
 python3 -B research/LegendreLMT/check_bareiss_crests.py
 python3 -B research/LegendreLMT/check_phase_two_shells.py
+python3 -B research/LegendreLMT/check_joint_prefix.py
+python3 -B research/LegendreLMT/check_shared_residue_gluing.py
+python3 -B research/LegendreLMT/check_pairwise_discrepancy.py
 python3 -B Tracking/Build_Audits/audit_nff_research_lab.py research/LegendreLMT --mode eft --json
 ~~~
 
-Each Python program emits its corresponding receipt. The shell verifier reads the saved Bareiss certificate. The verification uses Python's standard library and exact integer or rational arithmetic. All nine Lean modules passed the warning-as-error build and separate kernel replays. The axiom audit checks 102 public theorems and the identity with the kernel's existing inverse Flicker product by definitional equality. The EFT audit reported zero violations. [Local axiom audit](AxiomAudit.lean)
+Each Python program emits its corresponding receipt. The shell verifier reads the saved Bareiss certificate. The verification uses Python's standard library and exact integer or rational arithmetic. The axiom audit now registers 161 public theorems and the identity with the kernel's existing inverse Flicker product by definitional equality. The final local build and replay results are recorded in [PhaseThreeResearchLog.md](PhaseThreeResearchLog.md). [Local axiom audit](AxiomAudit.lean)

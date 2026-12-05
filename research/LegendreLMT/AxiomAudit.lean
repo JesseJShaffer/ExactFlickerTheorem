@@ -2,6 +2,7 @@ import DoubleLargeCofactor
 import PhaseTwoGeometry
 import PhaseTwoSmooth
 import JointPrefixEnvelope
+import PhaseThreePairwiseBridge
 import KorialRadixWitness
 import RiemannHypothesis.Research.WaveObstructionInverseFlickerGapTimingAndLKB4QuartetBridge
 
@@ -115,3 +116,59 @@ example (k x : ℕ) : inverseAt k x = invFlickerProd (k+1) x := rfl
 #print axioms joint_prefix_price_identity
 #print axioms joint_prefix_capacity_dual_lower
 #print axioms joint_prefix_two_slot_transfer
+#print axioms coprime_residue_fiber
+#print axioms affine_residue_face_extrema
+#print axioms shared_residue_face_gluing
+#print axioms residue13_nonempty
+#print axioms individual_face_zero
+#print axioms three_component_strict_gain
+#print axioms joint_prefix_glued_face_dual
+#print axioms density_two_centered
+#print axioms midpoint_centered_tail_bound
+#print axioms density_two_finite_residual
+#print axioms density_two_block_endpoints
+#print axioms density_two_native_debit_identity
+#print axioms density_two_shell_fraction_receiver
+#print axioms density_two_native_fraction_receiver
+#print axioms cofactor_wave_slot
+#print axioms pairwise_physical_grid
+#print axioms single_outer_source_swap
+#print axioms pairwise_outer_source_swap
+#print axioms full_pairwise_moment_swap
+#print axioms pairHit_onset
+#print axioms pairwise_complete_wave_discrepancy
+#print axioms pairwise_discrepancy_partition
+#print axioms late_single_fibre
+#print axioms zero_mean_phase_variance
+#print axioms conductor_rank_one_energy
+#print axioms ramanujan_conductor_energy
+#print axioms c6_four_class
+#print axioms c6_zero_mean
+#print axioms c6_two_crest_recovery
+#print axioms b6_four_mass_identity
+#print axioms base12_square_one_parent_lifts
+#print axioms fourth_root_next_prime_clear
+#print axioms fourth_root_head_depth
+#print axioms quartic_triprime_proper
+#print axioms mem_actualProperSources_iff
+#print axioms actualProperSources_empty_iff_prime
+#print axioms actualProperSources_card_le_bigOmega
+#print axioms fourth_root_actual_rank_le_three
+#print axioms actualProperSources_three_factors
+#print axioms actualProperSources_two_factors
+#print axioms actualProperSources_prime_cube
+#print axioms actualProperSources_repeated_triprime_rank
+#print axioms actualProperSources_squarefree_triprime_rank
+#print axioms fourth_root_face_row
+#print axioms fourth_root_face_sum
+#print axioms fourth_root_actual_face_sum
+#print axioms equal_moment_square_face_separation
+#print axioms physical_square_clip
+#print axioms shell_square_source_count
+#print axioms shell_small_square_bank_bound
+#print axioms shell_fixed_cofactor_square_unique
+#print axioms mur_cubic_face_point
+#print axioms mur_cubic_face_weighted
+#print axioms mur_cubic_face_unweighted
+#print axioms ternary_geode_mixed_coefficient
+#print axioms mixed_geode_coefficient_sixteen

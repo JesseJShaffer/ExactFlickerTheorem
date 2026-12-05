@@ -1,0 +1,48 @@
+# Physical three-Geode falsification
+
+The shifted collar changes the measured relative contraction in both directions on actual fourth-root rough addresses. On the six chosen finite subsemigroups the signed arithmetic difference between primitive PrimeEX and the shifted right section is positive for the quadratic character and negative for Liouville. On the complete small-conductor window at \(D=7\) the quadratic-character difference is negative too. The tested collar separates the two functions on some physical inputs. Neither its signed difference nor its relative contraction has a universal certification from these tests.
+
+## Clipping, face keys and rank coverage
+
+Set \(Y=D^2, Z=D^8\). For each of the six requested conductors take the first four primes strictly above each of \(Y,2Y,D^3,2D^3\). These choices are independent of character, modulo-12 sector and observed collar sign. Expand the resulting sixteen *physical prime coordinates* into every sorted multiset of size 1, 2 or 3. Keep the exact products \(Y<n\le Z\). This gives 560 distinct rough addresses at each conductor. Of 968 proposed monomials, 408 exceed the upper clip. The 560 retained addresses comprise 16 primes, 120 distinct semiprimes, 16 prime squares, 280 squarefree triprimes, 120 two-owner repeated triprimes and 8 cubes. The separately recorded 16 primes lie below the square subwindow ceiling \(D^4\). The proposed monomials use a selected sixteen-prime alphabet; the full rough carrier at these six conductors is much larger. The JSON gives each actual seed prime and a digest of ordered addresses, their complete factorization and the exact FLog offset.
+
+A second replay covers **every** rough address in \((49,5,764,801]\) at \(D=7\). There are 799,488, comprising 397,749 primes, 370,590 distinct semiprimes, 342 squares, 27,925 squarefree triprimes, 2,856 repeated two-owner triprimes and 26 cubes. The full sieve derives its limit from the window. Its signed Liouville recurrence also covers the neighboring integers at the shift.
+
+Three separate sections use the same physical record. The following normalization makes the falsification reproducible. It specifies a choice of test form in a setting where the brief gives no canonical spectral operator.
+
+* \(G_L\) uses the full ordered multiset of factors of \(n\). For \(\tau=\chi_{-D}\) or \(\lambda\), its raw local coefficient at \(p^e\) is \(r_e=\sum_{j=0}^e\tau(p)^j\). Möbius-square dehydration gives \(r_e-r_{e-2}\) with negative indices valued at zero. Multiplication over the factorization gives the primitive \(L(n)=r^{PX}_\tau(n)\), equal to \(2^{\omega(n)}\) on an all-split address and zero otherwise. Raw, primitive and deleted harmonic mass are each retained.
+* \(G_R\) chooses \(a=\operatorname{LPF}(n), b=\operatorname{GPF}(n)\). This LPF-based collar acts on a prime constituent of every rank. The two native local marks are \(u_1=\prod_{p\mid n}(1-1/p)\) and \(u_2=\prod_{p\mid n}(1-1/p^2)\). Choose nonnegative right sections \(R_0=u_1[1+\tau(a^2)]\) and \(R_1=u_1[1+\tau(a^2-1)]\). The even value \((a-1)(a+1)\) uses its actual quadratic character or the product of the two exact neighboring Liouville signs. In particular \(R_1\) can be nonzero even when \(L=0\).
+* \(G_M\) matches only the identical address and records the distinct-prime exponents, residue channel and true logarithmic offset. The common mark \(u_2\) is inserted on both test sections, and its removal is performed pointwise before projection. Both marked and unmarked masses are reported. This design distinguishes a matching local test mark from the actual Möbius-square convolution in \(G_L\), or an infinite product equal to \(1/\zeta(2)\). The head cut is already applied. Repeated mixed triprimes are deleted from *each* projected section and their two actual masses are debited separately. Equality of the two debits is not assumed. Cubes keep their own label. The final signed difference is the sum of \((L-R_1)/n\) over surviving addresses.
+* Coarse face labels alone admit spurious matches. Within each common species, modulo-12 reversal sector and offset stratum, the code compares the product of positive left and right support counts with the number positive at the *same* address. It deletes the difference before using spectral forms. The numerical support-overlap diagnostic covers all six species before the repeated-triprime debit. An address with positive mass on only one leg still contributes to the signed discrepancy on the union. Deleting such addresses from the discrepancy would incorrectly erase the entire Liouville test.
+* After upper clipping, an independent bounded Euler multiplication on the all-split seed primes recovers the same primitive left mass and the same directed bounds. The finite factors use coefficient 2 for each positive prime power up to degree three. Repeated powers and the top clip are accounted for explicitly. The four-term scalar exponential alone does not give these finite coefficients or their upper-clip loss.
+
+For positive inputs the native FLog offset is \(\log b-\log a=\log(b/a)\). The exact reduced rational \(b/a\) records its order and zero locus without evaluating any logarithm. We keep both the true zero/nonzero flag and the factorial-band step. Distinct \(a,b\) may share a factorial band. For example 72 off-diagonal addresses at \(D=163\) have this property. The refined Gram calculation uses three bins: \(a=b\), \(a<b\) in the same band, and \(a<b\) crossing a factorial boundary. The underlying exact ratio and physical pair remain in the reproducible digest. [Native within-wave logarithm](https://drive.google.com/file/d/172GwvwEded7wc5aEa9ginRLTojg2sph7/view)
+
+## Rational contraction test
+
+After the shared head and repeated-triprime cuts, let \(l_i=\sum L(n)/n\), \(r_i=\sum R(n)/n\) in reversal sectors \(\{1,11\}\) and \(\{5,7\}\bmod12\). For this test use diagonal matrices with entries \(D_i=l_i+r_i\) and \(B_i=l_i-r_i\). On the positive support of the denominator the exact sharp relative margin is
+\[
+ 1-\sup_{v\ne0}\frac{|v^TBv|}{v^TDv}
+ =\min_{i:l_i+r_i>0}\frac{2\min(l_i,r_i)}{l_i+r_i}.
+\]
+Replacing \(R_0\) by \(R_1\) changes the right section while fixing the left. The six-conductor JSON stores exact reduced rational numerators and denominators for the coarse and FLog-refined margins for both controls and both models. It independently encloses all sums by downward and upward integer division at scale \(10^{55}\). The complete \(D=7\) window uses these directed intervals throughout. Entries below truncate the lower endpoints to six decimal places.
+
+| \(D\) | Character control | Character shifted | Character shifted, FLog refined | Same-address positive matches | Incompatible positive pairings deleted |
+|---:|---:|---:|---:|---:|---:|
+|163|0.668260|0.288160|0.026737|56|2,922|
+|427|0.667464|0.750301|0.676898|55|1,760|
+|907|0.286567|0.998360|0.666668|114|4,005|
+|1,483|0|0|0|24|1,033|
+|2,683|0.545362|0.799972|0.560001|28|1,269|
+|5,923|0.799932|0.666816|0.666788|78|2,317|
+|7, full window|0.633295|0.939608|0.929906|197,451|29,085,694,640|
+
+For Liouville the primitive left section vanishes on every address, while the shifted right masses are strictly positive. Hence all its relative margins in this table are **exactly zero**. The right section remains occupied on the square subwindow for both models, while Q3 never occurs there. At \(D=163\) the selected square subwindow has 7 shifted right addresses for \(\chi\) and 6 for \(\lambda\). At \(D=7\) the corresponding full counts are 227 and 161.
+
+The original 0.954602823–0.976313163 values bound a different relative margin using directly observed split and inert prime harmonic mass on \((D^2,2D^2]\) and sixteen reciprocal strata. The four historical conductors were 163, 907, 2683 and 5923. In the new test, the coarse shifted value at 907 exceeds the old range. Resolving its FLog offset lowers that margin to 0.666668. At 1483 the second reversal sector on the selected alphabet has positive right mass and *zero* left mass, producing an exact zero coarse margin even for the genuine quadratic character. This is a finite counterexample to strict contraction for this selected-support construction. It does not assert a physical split-prime desert on the entire conductor window. The independent prime-channel replay now supplies the original-form lower bounds 0.963376672 at 427 and 0.975392606 at 1483 and matches all four historical receipts. [Six-conductor first-dyadic comparison](dyadic_margin.json)
+
+## What survives the falsification
+
+The character-specific residue identity is a valid structural distinction. But the observed signed difference also depends on which physical lifts, prime labels, harmonic weights, factorial offsets and clipped products occupy that residue. The Liouville desert keeps a live shifted right section and an empty primitive left section, yielding zero margin rather than an algebraic inconsistency. The complete \(D=7\) check also reverses the sign seen on the six selected alphabets. A Geode representation parameter \(t\) with a native implication from this physical discrepancy to an equilibrium condition has not been furnished. Rescaling a chosen form or identifying one of these margins directly with \(t\) would not prove that the inert model lies outside \(|t|<4/27\). A non-circular lower bound on a physical split-weighted projection remains necessary.
+
+Run `python -B coupler.py` from this directory to regenerate and compare the entire receipt. The generator uses standard-library integer, Fraction and digest operations, including the full small-conductor prime and Liouville checks.
