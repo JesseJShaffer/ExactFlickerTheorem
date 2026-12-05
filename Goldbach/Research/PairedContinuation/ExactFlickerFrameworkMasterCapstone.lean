@@ -23,6 +23,8 @@ public import Goldbach.Research.PairedContinuation.CenteredDivisorPhaseAndGrowin
 public import Goldbach.Research.PairedContinuation.AdaptiveTailDepthAndFixedCoreObstructionBridge
 public import Goldbach.Research.PairedContinuation.SingleSumDiffOfSquaresAndPrimorialBirthBridge
 public import Goldbach.Research.PairedContinuation.SelbergLambdaSquaredAndReversePlacementBridge
+public import Goldbach.Research.PairedContinuation.TripleFiberRadicalBoundAndGoldbachQuarticBridge
+public import Goldbach.Research.PairedContinuation.ThreeLayerDiscrepancyAndGrowingSelbergBridge
 
 set_option autoImplicit false
 
@@ -63,6 +65,8 @@ open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CenteredDivisorPha
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.AdaptiveTailDepthAndFixedCoreObstructionBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SingleSumDiffOfSquaresAndPrimorialBirthBridge
 open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SelbergLambdaSquaredAndReversePlacementBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TripleFiberRadicalBoundAndGoldbachQuarticBridge
+open ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ThreeLayerDiscrepancyAndGrowingSelbergBridge
 open ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone (LegendreConjectureTarget)
 open ExactFlickerTheorem.Topologies.ModularSignatures (chi4Nat)
 open ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules (gpfOf gpfShellPrecursor)
@@ -748,6 +752,40 @@ theorem exactFlickerTheorem_v2_7_0_master_capstone :
    pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge,
    pillar13_run20_centeredPhase_bonferroni_and_adaptiveDepth_bridge,
    pillar14_run21_singleSum_unifiedLadder_selberg_and_reversePlacement_bridge⟩
+
+/-- Pillar 15 (`Run 22` / `v2.8.0`): Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` `ℝ`/`ℂ`) `3/8` triple fiber
+    `Ω ≤ 5` & radical-harmonic `|Q| ≤ 2N/H_D + D²`, corrected `-3` Cardano spread, `LHH/HHH` exact
+    primality, Goldbach `E^{1/4}` quartic + Shield `q_E^h ≥ E` + phase-blind floor (`23-M2`), plus
+    3-layer `O1` discrepancy, growing-`D` Selberg `|λ_s| ≤ 1`, reversed-summation split, `p ≤ y`
+    support guard, and `E ↦ E + 2` zero-persistence stepping (`23-M4`). -/
+def Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge : Prop :=
+  Pillar15TripleFiberCardanoAndGoldbachQuarticBundle ∧ Pillar15ThreeLayerAndGrowingSelbergBundle
+
+theorem pillar15_run22_tripleFiber_cardano_goldbach_and_growingSelberg_bridge :
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge :=
+  ⟨pillar15TripleFiberCardanoAndGoldbachQuarticBundle_holds,
+   pillar15ThreeLayerAndGrowingSelbergBundle_holds⟩
+
+theorem exactFlickerTheorem_v2_8_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge ∧
+    Pillar14Run21SingleSumUnifiedLadderSelbergAndReversePlacementBridge ∧
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge :=
+  ⟨pillar1_pulse_and_waveShear_conservation, pillar2_disjoint_lpf_and_omc_conservation,
+   pillar3_waveSum_korial_and_mod12_nonobstruction, pillar4_exactFlicker_infinite_and_zeroOracle_builder,
+   pillar5_complexOMC_cayley_and_rational3D_inversion, pillar6_oppermann_twoShell_m4_and_qLo_parseval,
+   pillar7_eisenstein_korial_shadowBomb_unification, pillar8_run14b_discrete_breakthroughs,
+   pillar9_run16_additive_gpf_and_fourRail_twin_bridge, pillar10_run17_halfSum_cardano_kFlexp_and_klein4_bridge,
+   pillar11_run18_legendre_headAligned_and_higherDegree_bypass_bridge,
+   pillar12_run19_legendre_species_higherBand_and_rationalScaling_bridge,
+   pillar13_run20_centeredPhase_bonferroni_and_adaptiveDepth_bridge,
+   pillar14_run21_singleSum_unifiedLadder_selberg_and_reversePlacement_bridge,
+   pillar15_run22_tripleFiber_cardano_goldbach_and_growingSelberg_bridge⟩
 
 end
 

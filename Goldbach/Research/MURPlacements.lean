@@ -156,11 +156,29 @@ theorem strict_forward_twin_bridge_avoids_one_mod_three {p q : ℕ}
   have avoids (n : ℕ) (hn : Nat.Prime n) (hlarge : 3 < n) : n % 3 ≠ 0 := by
     intro h
     have heq := (Nat.prime_dvd_prime_iff_eq Nat.prime_three hn).mp (Nat.dvd_of_mod_eq_zero h)
-    omega
+    linarith
   have h1 := avoids p hp hp3
-  have h2 := avoids (p + 2) htwin (by omega)
+  have h2 := avoids (p + 2) htwin (by linarith)
   have h3 := avoids q hq hq3
-  omega
+  have hp_mod : p % 3 = 2 := by
+    have hlt := Nat.mod_lt p (by norm_num : 0 < 3)
+    by_contra hne
+    have hp1 : p % 3 = 1 := by
+      rcases Nat.eq_zero_or_pos (p % 3) with h0 | hpos
+      · exact False.elim (h1 h0)
+      · rcases eq_or_lt_of_le (Nat.succ_le_of_lt hpos) with h | h
+        · exact h.symm
+        · exact False.elim (hne (by linarith))
+    apply h2
+    rw [Nat.add_mod, hp1]
+  have hq_lt := Nat.mod_lt q (by norm_num : 0 < 3)
+  rw [Nat.add_mod, Nat.add_mod p 2, hp_mod]
+  rcases Nat.eq_zero_or_pos (q % 3) with h0 | hpos
+  · exact False.elim (h3 h0)
+  · rcases eq_or_lt_of_le (Nat.succ_le_of_lt hpos) with h1' | h2'
+    · rw [← h1']; norm_num
+    · have hq2 : q % 3 = 2 := by linarith
+      rw [hq2]; norm_num
 
 /-- Eventual strict twin-bridge coverage of either bottleneck rail would
     itself imply arbitrarily large twin primes. A factorial translate forces
@@ -174,21 +192,35 @@ theorem unbounded_twins_of_eventual_twin_bridge {a start : ℕ} (ha : a = 2 ∨ 
   let F := m.factorial * (start + m + 2)
   let E := 12 * F - c
   have hF : start + m + 2 ≤ F := le_mul_of_one_le_left' (Nat.factorial_pos m)
-  have hc : c = 10 ∨ c = 4 := by dsimp [c]; omega
-  have hE : E + c = 12 * F := by dsimp [E]; omega
-  have hstart : start ≤ E := by omega
-  have hrail : E % 12 = a := by dsimp [c] at hE; omega
+  have hc : c = 10 ∨ c = 4 := by
+    dsimp [c]
+    rcases ha with h | h <;> simp [h]
+  have hcF : c ≤ 12 * F := by
+    dsimp [m] at hF
+    linarith
+  have hE : E + c = 12 * F := Nat.sub_add_cancel hcF
+  have hstart : start ≤ E := by
+    dsimp [m] at hF
+    linarith
+  have hrail : E % 12 = a := by
+    have ha_lt : a < 12 := by rcases ha with h | h <;> linarith
+    have hac : a + c = 12 := by dsimp [c]; rcases ha with h | h <;> simp [h]
+    have hF1 : 1 ≤ F := by dsimp [m] at hF; linarith
+    have hE_eq : E = a + 12 * (F - 1) := by
+      have hFsub := Nat.sub_add_cancel hF1
+      linarith
+    rw [hE_eq, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt ha_lt]
   obtain ⟨p, q, hp, htwin, hq, hsum⟩ := hbridge E hstart hrail
   refine ⟨p, ?_, hp, htwin⟩
   by_contra! hsmall
   let d := p + 2 + c
-  have hdm : d ≤ m := by dsimp [d, m]; omega
-  have hlarge : 1 < d ∧ d < q := by dsimp [d] at *; omega
-  have hdF : d ∣ F := dvd_mul_of_dvd_left (Nat.dvd_factorial (by omega) hdm) _
+  have hdm : d ≤ m := by dsimp [d, m]; linarith
+  have hlarge : 1 < d ∧ d < q := by dsimp [d, m] at *; constructor <;> linarith
+  have hdF : d ∣ F := dvd_mul_of_dvd_left (Nat.dvd_factorial (by linarith) hdm) _
   have hdq : d ∣ q := by
-    have heq : d + q = 12 * F := by dsimp [d]; omega
+    have heq : d + q = 12 * F := by dsimp [d]; linarith
     exact (Nat.dvd_add_right (dvd_refl d)).mp (heq ▸ dvd_mul_of_dvd_right hdF 12)
-  rcases hq.eq_one_or_self_of_dvd d hdq with h | h <;> omega
+  rcases hq.eq_one_or_self_of_dvd d hdq with h | h <;> linarith
 
 end
 end ExactFlickerTheorem.Goldbach.Research.MURPlacements

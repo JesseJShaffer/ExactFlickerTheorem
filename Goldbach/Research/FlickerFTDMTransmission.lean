@@ -93,10 +93,10 @@ private theorem lookup_rows (ps : List ℕ) (row : ℕ → List ℤ) (p : ℕ) :
 
 private theorem positive_band_iff {p : ℕ} (hp : 2 ≤ p) (A j b k : ℕ) :
     0 < flickerBand A j b p k ↔ p^(k+1) ∣ A*j+b := by
-  simp only [flickerBand, wavesetDepthPulse_eq_dvd_indicator (by omega : 1 ≤ p)]
+  simp only [flickerBand, wavesetDepthPulse_eq_dvd_indicator (Nat.le_of_succ_le hp)]
   by_cases h : p^(k+1) ∣ A*j+b
   · simp [h, (pow_dvd_pow p (Nat.le_succ k)).trans h]
-    omega
+    linarith [show (2 : ℤ) ≤ p by exact_mod_cast hp]
   · by_cases h₀ : p^k ∣ A*j+b <;> simp [h, h₀]
 
 theorem transmitted_smallDepth {A j b p : ℕ} (hn : 1 ≤ A*j+b)
@@ -109,8 +109,8 @@ theorem transmitted_smallDepth {A j b p : ℕ} (hn : 1 ≤ A*j+b)
   have hv : v ≤ Nat.log p n := Nat.le_log_of_pow_le hpr.one_lt (Nat.le_of_dvd hn hd)
   have hpos (k : ℕ) : 0 < flickerBand A j b p k ↔ k < v := by
     rw [positive_band_iff hpr.two_le]
-    exact ⟨fun h => by_contra fun hle => hm ((pow_dvd_pow p (by omega : v+1 ≤ k+1)).trans h),
-      fun h => (pow_dvd_pow p (by omega : k+1 ≤ v)).trans hd⟩
+    exact ⟨fun h => by_contra fun hle => hm ((pow_dvd_pow p (Nat.succ_le_succ (not_lt.mp hle))).trans h),
+      fun h => (pow_dvd_pow p (Nat.succ_le_of_lt h)).trans hd⟩
   simp only [Frame.smallDepth, transmit, lookup_rows, Finset.mem_sort, hp, ite_true, Option.getD_some]
   rw [List.countP_map]
   simp only [Function.comp_def, hpos, List.countP_eq_length_filter]
@@ -119,7 +119,7 @@ theorem transmitted_smallDepth {A j b p : ℕ} (hn : 1 ≤ A*j+b)
   ext k
   simp only [Finset.mem_filter, Finset.mem_range, decide_eq_true_eq]
   dsimp only [n, v] at hv ⊢
-  omega
+  exact ⟨fun h => h.2, fun h => ⟨lt_of_lt_of_le h (Nat.le_succ_of_le hv), h⟩⟩
 
 theorem transmitted_divisor {A j b : ℕ} (hn : 1 ≤ A*j+b) :
     (transmit A j b).peeledDivisor = sqrtPeeledDivisor (A*j+b) := by
@@ -135,14 +135,14 @@ theorem transmitted_divisor {A j b : ℕ} (hn : 1 ≤ A*j+b) :
   unfold Frame.peeledDivisor
   rw [transmitted_channels]
   change _ = sqrtPeeledDivisor n
-  rw [sqrtPeeledDivisor, ite_eq_right (by simpa using (by omega : n ≠ 0)), ← hset]
+  rw [sqrtPeeledDivisor, ite_eq_right (by simpa using (Nat.ne_of_gt hn : n ≠ 0)), ← hset]
   exact Finset.prod_congr rfl fun p hp => congrArg (p ^ ·) (transmitted_smallDepth hn hp)
 
 /-- At every coordinate above the unit, a unit peeled divisor is exactly the prime readout. -/
 theorem unit_peeled_iff_prime {A j b : ℕ} (hn : 2 ≤ A*j+b) :
     (transmit A j b).peeledDivisor = 1 ↔ (A*j+b).Prime := by
   let n := A*j+b
-  have hn₁ : 1 ≤ n := by omega
+  have hn₁ : 1 ≤ n := Nat.le_of_succ_le hn
   let S := buildSqrtQuotientShearPeelState 1 le_rfl n hn₁
   have clear := (buildSqrtQuotientShearPeelState_sqrt_clear (A := 1) le_rfl hn₁).2.2
   have iffPrime := q_shear_eq_n_iff_prime S hn clear
@@ -156,7 +156,7 @@ private theorem depth_pos_iff {p n : ℕ} (hn : 1 ≤ n) (hp : 2 ≤ p) :
   obtain ⟨hd,hm⟩ := eDepthExec_spec hn hp
   constructor
   · intro h
-    exact (dvd_pow_self p (by omega : eDepthExec n p ≠ 0)).trans hd
+    exact (dvd_pow_self p (Nat.ne_of_gt h)).trans hd
   · intro h
     by_contra! hz
     simp [Nat.eq_zero_of_le_zero hz, h] at hm
@@ -168,7 +168,7 @@ theorem transmitted_large_source {A j b p : ℕ} (hn : 2 ≤ A*j+b)
     let t := (A*j+b)/(transmit A j b).peeledDivisor
     (p ∣ A*j+b ↔ p = t) ∧ (p = t → eDepthExec (A*j+b) p = 1) := by
   let n := A*j+b
-  have hn₁ : 1 ≤ n := by omega
+  have hn₁ : 1 ≤ n := Nat.le_of_succ_le hn
   let S := buildSqrtQuotientShearPeelState 1 le_rfl n hn₁
   have clear := (buildSqrtQuotientShearPeelState_sqrt_clear (A := 1) le_rfl hn₁).2.2
   rw [transmitted_divisor hn₁]
@@ -188,7 +188,7 @@ theorem transmitted_large_source {A j b p : ℕ} (hn : 2 ≤ A*j+b)
         have hz := Nat.eq_zero_of_le_zero h
         have hprod := S.h_prod
         rw [hz,mul_zero] at hprod
-        omega
+        exact absurd hprod.symm (Nat.ne_of_gt hn₁)
       have ht := (q_shear_gt_one_above_sqrt_is_prime S hn clear
         (hp.one_lt.trans_le (Nat.le_of_dvd ht₀ hdt))).1
       exact (Nat.prime_dvd_prime_iff_eq hp ht).mp hdt
@@ -200,7 +200,7 @@ theorem transmitted_large_source {A j b p : ℕ} (hn : 2 ≤ A*j+b)
   obtain ⟨hd,_⟩ := eDepthExec_spec hn₁ hp.two_le
   by_contra hne
   exact hs.not_ge (Nat.le_of_dvd hn₁ ((show p*p ∣ p^(eDepthExec n p) by
-    simpa [sq] using pow_dvd_pow p (by omega : 2 ≤ eDepthExec n p)).trans hd))
+    simpa [sq] using pow_dvd_pow p (Nat.succ_le_of_lt (lt_of_le_of_ne hv (Ne.symm hne)))).trans hd))
 
 /-- All prime rows and their exact exponents, including a possible final GPF channel. -/
 theorem transmitted_sources {A j b : ℕ} (hn : 2 ≤ A*j+b) :
@@ -210,7 +210,7 @@ theorem transmitted_sources {A j b : ℕ} (hn : 2 ≤ A*j+b) :
     f.support t = primeSupportFinset n ∧
     ∀ p ∈ primeSupportFinset n, f.depth t p = eDepthExec n p := by
   intro n f t
-  have hn₁ : 1 ≤ n := by omega
+  have hn₁ : 1 ≤ n := Nat.le_of_succ_le hn
   let S := buildSqrtQuotientShearPeelState 1 le_rfl n hn₁
   have ht : t = S.q_shear := by
     dsimp only [t,f]
@@ -269,7 +269,7 @@ theorem transmitted_bandAt {A j b p : ℕ} (hn : 2 ≤ A*j+b) (hp : p.Prime) (k 
   let n := A*j+b
   let f := transmit A j b
   let t := n/f.peeledDivisor
-  have hn₁ : 1 ≤ n := by omega
+  have hn₁ : 1 ≤ n := Nat.le_of_succ_le hn
   obtain ⟨hs,hd⟩ := transmitted_sources hn
   have hv : (if p ∈ f.support t then f.depth t p else 0) = eDepthExec n p := by
     change f.support t = primeSupportFinset n at hs
@@ -293,13 +293,13 @@ theorem transmitted_bandAt {A j b p : ℕ} (hn : 2 ≤ A*j+b) (hp : p.Prime) (k 
   rcases lt_trichotomy k v with h | h | h
   · simp [h,h.le,Nat.succ_le_of_lt h]
   · subst k; simp
-  · simp [h.ne',h.not_ge,not_lt.mpr h.le,show ¬ k+1 ≤ v by omega]
+  · simp [h.ne',h.not_ge,not_lt.mpr h.le,not_le.mpr (Nat.lt_succ_of_lt h)]
 
 theorem band_silent_above_exponent_cap {A j b p k : ℕ} (hn : 1 ≤ A*j+b) (hp : 2 ≤ p)
     (hk : Nat.log p (A*j+b) < k) : flickerBand A j b p k = 0 := by
   have h₀ : ¬ p^k ∣ A*j+b := fun h => hk.not_ge (Nat.le_log_of_pow_le hp (Nat.le_of_dvd hn h))
   have h₁ : ¬ p^(k+1) ∣ A*j+b := fun h => h₀ ((pow_dvd_pow p (Nat.le_succ k)).trans h)
-  simp [flickerBand, wavesetDepthPulse_eq_dvd_indicator (by omega : 0 < p), h₀, h₁]
+  simp [flickerBand, wavesetDepthPulse_eq_dvd_indicator (Nat.le_of_succ_le hp), h₀, h₁]
 
 def indexedFromRows (P : Finset ℕ) (d : ℕ → ℕ) : IndexedRSC5Tuple :=
   let total := fun (f : ℕ → ℕ) => ∑ p ∈ P, f (d p)
@@ -340,15 +340,15 @@ theorem receive_transmit (A j b : ℕ) :
   let t := n/f.peeledDivisor
   let P := primeSupportFinset n
   let d := f.depth t
-  have hn₂ : 2 ≤ n := by omega
-  have hn₁ : 1 ≤ n := by omega
+  have hn₂ : 2 ≤ n := not_le.mp h₀
+  have hn₁ : 1 ≤ n := Nat.le_of_succ_le hn₂
   obtain ⟨hS,hd⟩ := transmitted_sources hn₂
   change f.support t = P at hS
   change ∀ p ∈ P, d p = eDepthExec n p at hd
   dsimp only
   rw [hS,PairedFTDMWave.pulse_support_eq A n hn₁]
   have hm : n.minFac ∈ P := (mem_primeDivisorSupport_iff hn₁).mpr
-    ⟨Nat.minFac_prime (by omega),Nat.minFac_dvd n⟩
+    ⟨Nat.minFac_prime (Nat.ne_of_gt hn₂),Nat.minFac_dvd n⟩
   have hP : P.Nonempty := ⟨_,hm⟩
   have hg := P.max'_mem hP
   have hd' (p : ℕ) (hp : p ∈ P) : d p = PairedFTDMWave.clockDepth A p n := by
@@ -425,10 +425,12 @@ theorem frameWinners_eq_pulsePrimePairs {A : ℕ} (hA : 0 < A) (E : ℕ) :
   apply Finset.filter_congr
   intro a ha
   obtain ⟨h₂,hm⟩ := Finset.mem_Icc.mp ha
-  have he : a ≤ E := by omega
+  have he : a ≤ E := hm.trans (Nat.div_le_self E 2)
+  have h2a : a + a ≤ E := by linarith [Nat.div_mul_le_self E 2]
   simp only [pairedRead_at hA he]
   change _ ↔ _
-  rw [PairedFTDMWave.pulseRSC_eq A a (by omega), PairedFTDMWave.pulseRSC_eq A (E-a) (by omega)]
+  rw [PairedFTDMWave.pulseRSC_eq A a (Nat.le_of_succ_le h₂),
+    PairedFTDMWave.pulseRSC_eq A (E-a) ((Nat.le_of_succ_le h₂).trans (Nat.le_sub_of_add_le h2a))]
   rfl
 
 theorem frameWinners_nonempty_iff_goldbach {A : ℕ} (hA : 0 < A) (E : ℕ) :
@@ -452,8 +454,12 @@ theorem received_MUR_and_witness {A M : ℕ} (hA : 0 < A) (hM : 7 ≤ M) :
     intro r hr
     have hb := Finset.mem_range.mp (Finset.mem_filter.mp hr).1
     change r < M-6 at hb
-    simp only [pairedRead_at hA (show M-r ≤ 2*M by omega), show 2*M-(M-r) = M+r by omega,
-      PairedFTDMWave.pulseRSC_eq A (M-r) (by omega), PairedFTDMWave.pulseRSC_eq A (M+r) (by omega)]
+    have hM6 : M - 6 + 6 = M := Nat.sub_add_cancel (by linarith)
+    have hrM : r ≤ M := (le_of_lt hb).trans (Nat.sub_le M 6)
+    have hsub : M - r + r = M := Nat.sub_add_cancel hrM
+    simp only [pairedRead_at hA (show M-r ≤ 2*M by linarith),
+      show 2*M-(M-r) = M+r from Nat.sub_eq_of_eq_add (by linarith),
+      PairedFTDMWave.pulseRSC_eq A (M-r) (by linarith), PairedFTDMWave.pulseRSC_eq A (M+r) (by linarith)]
     rfl
   rw [heq]
   exact PairedFTDMWave.mur_and_witness_from_pulses A A M hM
@@ -478,7 +484,7 @@ theorem timingTracks_eq {A : ℕ} (W : Finset ℕ) (hW : ∀ n ∈ W, 1 ≤ n)
     rw [(ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical (hW n hn)).1]
     by_cases h : 2 ≤ n
     · exact FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime h
-    · have he : n = 1 := by have := hW n hn; omega
+    · have he : n = 1 := le_antisymm (Nat.le_of_lt_succ (not_le.mp h)) (hW n hn)
       subst n
       have hS1 : ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset 1 = ∅ := by
         rw [Finset.eq_empty_iff_forall_notMem]
@@ -534,9 +540,9 @@ theorem received_square_absorber {A j b : ℕ} (hn : 1 ≤ A*j+b) :
     rfl
   rw [htr]
   have hval : R*S^2*C^3 = n := rehydrateValue_dehydrateNat_eq hn
-  have hr : 1 ≤ R := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hval; omega
-  have hs : 1 ≤ S := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hval; omega
-  have hc : 1 ≤ C := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hval; omega
+  have hr : 1 ≤ R := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hval; exact absurd hval.symm (Nat.ne_of_gt hn)
+  have hs : 1 ≤ S := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hval; exact absurd hval.symm (Nat.ne_of_gt hn)
+  have hc : 1 ≤ C := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hval; exact absurd hval.symm (Nat.ne_of_gt hn)
   obtain ⟨hR,hC,hcop⟩ := rehydrateR_C_squarefree_and_coprime hn
   obtain ⟨hprod,_,hfree,hgcd,hrecover⟩ :=
     ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers.squareAbsorber_global_and_gcd_recovery

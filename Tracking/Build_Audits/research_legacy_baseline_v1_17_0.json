@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-04",
-  "total_research_files": 650,
-  "baselined_files_with_debt": 249,
-  "zero_debt_files": 401,
+  "total_research_files": 654,
+  "baselined_files_with_debt": 245,
+  "zero_debt_files": 409,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -93,33 +93,9 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/FirstIncidenceCapacity.lean": {
-      "lia": 0,
-      "omega": 4,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/FlickerFTDMTransmission.lean": {
-      "lia": 0,
-      "omega": 29,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/KRootReciprocalPlacement.lean": {
       "lia": 0,
       "omega": 18,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/MURPlacements.lean": {
-      "lia": 0,
-      "omega": 12,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -1160,14 +1136,6 @@
     "Goldbach/Research/ProofPathChecks/TranslatedRowCover.lean": {
       "lia": 0,
       "omega": 7,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/SemiprimeDifference.lean": {
-      "lia": 0,
-      "omega": 54,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

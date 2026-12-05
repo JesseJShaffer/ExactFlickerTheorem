@@ -131,7 +131,14 @@ theorem open_wheel_periods (W x k : ℕ) (hW : 0 < W) (hk : 0 < k) :
   have hins : insert x (Finset.Ioo x (x+k*W)) = Finset.Ico x (x+k*W) := by
     ext a
     simp only [Finset.mem_insert, Finset.mem_Ioo, Finset.mem_Ico]
-    omega
+    constructor
+    · rintro (rfl | ⟨h1, h2⟩)
+      · exact ⟨le_rfl, hx⟩
+      · exact ⟨le_of_lt h1, h2⟩
+    · rintro ⟨h1, h2⟩
+      rcases eq_or_lt_of_le h1 with rfl | hlt
+      · exact Or.inl rfl
+      · exact Or.inr ⟨hlt, h2⟩
   have hh := full k
   rw [← hins] at hh
   rw [Finset.filter_insert] at hh
@@ -193,7 +200,7 @@ theorem paired_floor_after_large_products {E H z : ℕ} (R Q : Finset ℕ) (cap 
     R.card ≤ (R.filter (fun a => Nat.Prime a ∧ Nat.Prime (E-a))).card + ∑ q ∈ Q, cap q := by
   have owner {x : ℕ} (hx : 2 ≤ x) (hxH : x ≤ H) (hc : ¬ largeSemiprime z x)
       (hn : ¬ Nat.Prime x) : x.minFac ≤ z ∧ x.minFac.Prime ∧ x.minFac^2 ≤ x ∧ x.minFac ∣ x := by
-    refine ⟨?_, Nat.minFac_prime (by omega), Nat.minFac_sq_le_self (by omega) hn, Nat.minFac_dvd x⟩
+    refine ⟨?_, Nat.minFac_prime (by linarith), Nat.minFac_sq_le_self (by linarith) hn, Nat.minFac_dvd x⟩
     by_contra! h
     obtain ⟨p,t,hp,ht,hz,hpt,he,_⟩ :=
       OffsetTimingReciprocalWave.subcubic_semiprime_factorization hx h hxH hcube hn
@@ -214,7 +221,7 @@ theorem paired_floor_after_large_products {E H z : ℕ} (R Q : Finset ℕ) (cap 
       exact mem_cover hz hq (Finset.mem_filter.mpr ⟨ha,Or.inl ⟨hs,hd⟩⟩)
   have hbound := (Finset.card_le_card hsub).trans (Finset.card_biUnion_le.trans (Finset.sum_le_sum hcap))
   have hadd := Finset.card_filter_add_card_filter_not (s := R) (fun a => Nat.Prime a ∧ Nat.Prime (E-a))
-  omega
+  linarith
 
 /-- After the initial owner screen, every failed prime pair has an actual strike
 in the remaining square-root alphabet. The carrier may include small prime seeds. -/
