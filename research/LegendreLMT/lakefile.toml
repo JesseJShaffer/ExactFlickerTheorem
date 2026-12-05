@@ -1,5 +1,5 @@
 name = "LegendreLMT"
-defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope", "PhaseThreeGeodeFaces", "PhaseThreeSharedResidue", "PhaseThreePairwiseBridge"]
+defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope", "PhaseThreeGeodeFaces", "PhaseThreeSharedResidue", "PhaseThreePairwiseBridge", "PhaseThreeRankTwoSpecies", "PhaseFourCyclicTransportAndBlockTelescoping", "PhaseFourKorialEliminatorAndSavingsBank", "PhaseFourMovingHorizon", "PhaseFourPhysicalSixQ", "PhaseFourSharedCofactorAndSignedGram", "PhaseFourGramPSD"]
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
 
 [[require]]
@@ -44,3 +44,24 @@ name = "PhaseThreeSharedResidue"
 
 [[lean_lib]]
 name = "PhaseThreePairwiseBridge"
+
+[[lean_lib]]
+name = "PhaseThreeRankTwoSpecies"
+
+[[lean_lib]]
+name = "PhaseFourCyclicTransportAndBlockTelescoping"
+
+[[lean_lib]]
+name = "PhaseFourKorialEliminatorAndSavingsBank"
+
+[[lean_lib]]
+name = "PhaseFourSharedCofactorAndSignedGram"
+
+[[lean_lib]]
+name = "PhaseFourGramPSD"
+
+[[lean_lib]]
+name = "PhaseFourMovingHorizon"
+
+[[lean_lib]]
+name = "PhaseFourPhysicalSixQ"

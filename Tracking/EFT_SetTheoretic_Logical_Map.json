@@ -1,16 +1,20 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-05",
-  "repo_head_committed": "8c2afa5 (v3.0.0 base -> v3.1.0 / Run 25 sealed)",
-  "installed_version": "v3.1.0",
+  "repo_head_committed": "676088b (v3.1.0 base -> v3.2.0 / Run 26 sealed)",
+  "installed_version": "v3.2.0",
   "live_in_flight": {
-    "stage_I_sealed": "Run 25 (ExactFlickerTheorem v3.1.0: Wave 0 H4-MM 31->0 omega, 10 leaves 26-M1a..26-M4b, continuation ExactFlickerFrameworkV3MasterCapstone Pillar 18, 2,526 AxiomAudit checks, 681 research [453 zero-debt / 228 baselined], 367 guardrails)",
-    "stage_II_queued": "Run 37 (research/Run37_NativeERH_DistributedReset_PronicV13_Lab/, 8 files NFF-LAW-2c+)",
-    "astra": "research/LegendreLMT Phase 2 promoted cleanly into 26-M1a, 26-M3a, 26-M3b; Phase 3 queued"
+    "stage_I_sealed": "Run 26 (ExactFlickerTheorem v3.2.0: Wave 0 H5-PPC 64->0 omega across 8 ProofPathChecks files [legacy omega 50->42], 12 fresh <420L modules 27-M1a..27-M5b, extended ExactFlickerFrameworkV3MasterCapstone Pillar 19 + KuramaTails1To8Sealed, 2,672 AxiomAudit checks, 693 research [473 zero-debt / 220 baselined], 385 guardrails)",
+    "stage_II_queued": "Run 38 (research/Run38_KuramaTail9_CosetBisection_Dedekind_Lab/, 8 files NFF-LAW-2c+: Kurama Tail 9, Anchored Coset Bisection, Un-Divided Dedekind)",
+    "astra_and_saito": "Astra Phase 3 (PhaseThreeGeodeFaces, PhaseThreeRankTwoSpecies + pause-handoff closure, PhaseThreeSharedResidue, PhaseThreePairwiseBridge) and Saito v2-v5 promoted cleanly into 27-M1a..27-M5b; Saito v6-v7.1 queued for Run 27 (v3.3.0)"
   },
-  "target_tracking_drop_in_version": "v3.1.0",
-  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v7.0 / v3.1.0)",
+  "target_tracking_drop_in_version": "v3.2.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v8.0 / v3.2.0)",
+  "kurama_nine_tails": {
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 19: KuramaTails1To8Sealed)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1 -> Run 38 W3)"
+  },
   "layers": [
     {
       "id": "S0.1",
@@ -31,9 +35,9 @@
     {
       "id": "S0.3",
       "layer": 0,
-      "name": "Newtonian Flicker Atom and Exact Valuations (V2)",
-      "set_definition": "D_p(k; n) = 1_{p^k | n}; nu_p(n) = sum_{k>=1} D_p(k; n); Omega(n) = sum_p nu_p(n); omega(n) = |{p : D_p(1; n)=1}|",
-      "status": "PROVED_v3.0_SEALED",
+      "name": "Newtonian Flicker Atom, Orthogonal Pulse Band and Exact Valuations (V2, 25-M4a, 27-M3d)",
+      "set_definition": "D_p(k; n) = 1_{p^k | n}; H_{p,e} = p*D_{p,e} - D_{p,e-1}; nu_p(n) = sum_{k>=1} D_p(k; n); Omega(n) = sum_p nu_p(n); omega(n) = |{p : D_p(1; n)=1}|",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S0.2"]
     },
     {
@@ -55,9 +59,9 @@
     {
       "id": "S1.2",
       "layer": 1,
-      "name": "Exact Species Partition, PrimeEX and V1(+)V2 Depth-5 Readout (#120, 25-M4b, 26-M2b, 26-M3d)",
-      "set_definition": "U_N = {1} (+) P (+) SQ-A (+) P_2 (+) P_3 (+) P-SQ (+) C-A (+) S_{Omega>=4}; n = n_core * T_6^6 = R * S^2 * C^3",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "Exact Species Partition, V1(+)V2 Depth-5 Readout, RSC e=3 Zeroing and Exact-Onset Ladder (#120, 25-M4b, 26-M2b, 26-M3d, 27-M3a, 27-M4a)",
+      "set_definition": "U_N = {1} (+) P (+) SQ-A (+) P_2 (+) P_3 (+) P-SQ (+) C-A (+) S_{Omega>=4}; (1, pq) \\ {p^2} pure primes; p>=3 [pq, q^2) single-owner pb semiprimes; B < p^2 q exact R_p(B) - S_p(B) - [p^3<=B] = pi_rough(B)",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S1.1"]
     },
     {
@@ -80,27 +84,27 @@
       "id": "S2.L1",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single Square Shell and Pronic Midpoint Carrier (26-M2b, 26-M3a/b)",
-      "set_definition": "I_N = (N^2, N^2+2N] = L_N (+) {N(N+1)} (+) U_N; P_N = I_N cap P = I_N \\ disjoint_union_{q<=N} H_q^LPF(I_N)",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "Single Square Shell, Kurama Pronic Two-Half Ledger, MUR Cubic Conservation & Exact Shell-Skip (Kurama Tails 1, 3, 5, 8: 26-M2b, 27-M2c, 27-M3a)",
+      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; post-square shell skip = isqrt(pq) - p",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S1.1", "S1.4"]
     },
     {
       "id": "S2.L2",
       "layer": 2,
       "track": "Legendre",
-      "name": "Fourth-Root Head-Clear Carrier, Unitary 24 F_N Moment and Proper-Strike Readout (26-M3a, 26-M3d)",
-      "set_definition": "V_z(I_N) = P_N (+) S_z (+) F_N (+) R_N (+) C_N (z=isqrt(N), Omega<=3); sum_{V_z} (2^omega-2)(2^omega-4) = 24 |F_N|",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "Per-Quotient Fourth-Root Geode Faces, Rank-Two Q_sq Closure & b < P^2 Exact Q (Kurama Tails 2, 3, 4: 26-M3a/d, 27-M2a, 27-M3a, 27-M5a)",
+      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq on B_j = floor((N^2+2N)/j) via actual_rank_two_iff_repeated_triprime and qrank2_eq_qsq; unique p^2*t in I_N forall t>=1; V < P^4 and u >= P and u^2*b <= V -> b < P^2 (exact Q without target primality tests)",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S1.2", "S1.3", "S2.L1"]
     },
     {
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Direct Prime Receiver, Distributed Primorial Reset, 19# 1.018 Block Certificate & Jarviniemi 7/50 Bound (26-M1a, 26-M3b/c/d)",
-      "set_definition": "theta(U)-theta(L) = 2*A_W*N - S_W(N) + o(N), S_W = 2*N*(A_W-1) + D + O(B_1*N^{beta-1}); Distributed Primorial Reset achieves head silence + A >> sqrt(log k) + B_1 = W^{o(1)}; Period-30 unique min-jump-L^2 bank achieves 77/150 < 8/15; 19# 6720-slot dual LP certifies prime block ratio c=1.018 (+8,811,280 ticks, zero PNT) and 17# net margin c=1.035; Jarviniemi gives <= O_eps(X^{7/50+eps}) failing lower half-shells [N^2, N^2+N]",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "Kurama Tails 6-8 Sealed: Log-Free B_6 & Sharp Sqrt2 Energy, Base-12 |R_k|=8, Ramanujan/Incomplete-Frame Gram, Multi-Group K>=2 Reset & Shared-Residue Zero-PNT Block Dual (27-M3b/c/d, 27-M4a, 27-M5a)",
+      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2 (log-free); 2E - D_0^2 = (D_0 - 2D_1)^2/3 >= 0; |R_k|=8 forall k>=2; mod 120 power-slot law; 2N<n single-fibre degeneracy (LMT-GUARD-09); W(D s)^2 <= (W-1) sum (D t)^2; K>=2 balance & a_7=0 silencing (R37-GUARD-W3-01); pure-Z incomplete-frame Gram & Int.ediv clipped counts; 19# 1.018 (+8,811,280 ticks) & 1.00022/1.00040 zero-PNT block positivity; anchor spacing <= m-k; LMT-GUARD-12 retiring C_6(t)",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S2.L2"]
     },
     {
@@ -116,9 +120,9 @@
       "id": "S2.G2",
       "layer": 2,
       "track": "Goldbach",
-      "name": "3-Pair Mod-12, One-Arm Ratchet, E->E+2 Stepping, Pronic/Cubic Locks and V13 Two-Clock Union (26-M2a/b)",
-      "set_definition": "gcd(E-a, E+2-a)=1 zero-persistence; ab - ((a-1)(b-1)-1) = a+b; 2^{-pi(N)} square extinction; 25-M2a/b; 26-M2a/b V13 two-clock (LPF+GPF+gcd(2M-lk,6)=1) exact union recovers 12/12 frozen V12 rows (7,602 -> 4,760 exact; 189 -> 152 disjoint 81+71)",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "V13 Exact Multi-Hit Deduplication, Mod-3 Renewal, Counterexamples & Pure-Rational >13/500 Zero-PNT Density (26-M2a/b, 27-M2b/c, 27-M5a)",
+      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri + S_unbal irreducibility (R37-GUARD-W2-01); M=1 mod 3 three-frame bound; (-2+6k, 4-6k) shears; GB-GUARD-V13-01 (M=342, l=19) & V13-02 (M=3319, l=73); pure-Q >13/500 (>2.6066%) IBP + 15th-power Holder (0 Real.log); GB-GUARD-FR-01 (15,015|H twin-prime barrier retiring frozen-reservoir stepping)",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S2.G1"]
     },
     {
@@ -134,60 +138,60 @@
       "id": "S2.R2",
       "layer": 2,
       "track": "RH_GRH",
-      "name": "Guinand-Weil Quadratic-Form Contraction, Order-k Fuss-Catalan, Option B K-orial Geode and RationalPincer (25-M1a/b, 25-M4b, 26-M1a/b)",
-      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; (1-a)(1-sa^2)+sa^2+ca^3 = 1-a+(s+c)a^3; pure-R/Q RationalPincer brackets and #085 rational lemniscates",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "Guinand-Weil Contraction, Option A/B Geode & Un-Divided Dedekind vs PrimeEX 0_arch Separation (25-M1a/b, 26-M1a/b, 27-M1a)",
+      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; Lambda_Ded(p^m) - Lambda_PX(p^m) = 2*Lambda_zeta(p^{m/2})*1_{2|m}; exact 0_arch log(D/4) completed Gamma cancellation; 3<=D<8192 interface into 24-M6; D^4 PrimeEX split T_PX^(2) = 2h_2 + 2h_1^2 + 4X + R_3 (R_3<=2h_1^3); parameterized 8*e_gamma/31",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S1.2", "S2.R1"]
     },
     {
       "id": "S2.R3",
       "layer": 2,
       "track": "ERH_Siegel",
-      "name": "Lighthouse Split-Slot Omega=2 Trap, 8-Octant RHP Extinction, PrimeEX 2^omega Identity, FLog/PLog & +2D Parity Flip (19-M4, 24-M6, GRH46, 26-M4a)",
-      "set_definition": "V_{D^2}((D^2, D^8]) cap R_+(D) has Omega in {1,2,3} (and (D^2, D^4] has Q3=0 unconditionally, pure split primes!); zero split primes forces 8-Octant Right-Half-Plane Extinction Q1 U Q4 = empty (100% R_+(D) in Q3 = P_2 U SQ-A with 2^Omega - 4 == 0, and Phi_odd = 2^omega - 4 == 0 on squarefree P_2 while SQ-A p^2 has 2^omega - 4 = -2); odd D uses +2D rough shift; r_D^{PX} = 2^omega on split-only; two-sided PrimeEX has zero collar; weighted via refactored FLog/PLog on A = lcm(D, W_s)",
-      "status": "PROVED_v3.1_SEALED",
+      "name": "8-Octant RHP Extinction, Oriented Semiprime g(n), D^4 Face Split, st-1 Prefix & Primorial Absorption Guard (26-M4a, 27-M3a, 27-M4b)",
+      "set_definition": "Zero split primes -> Q1 U Q4 = empty; g(n) = 2*[chi(n)=+1]*(1+chi(a)); C = C_lo + C_cross, T = T_lo + T_cross; split-prime st-1 prefix; SAITO-ERH-GUARD-03 (sum chi(u^2-1)=0, 8|x^2-1 -> r^PX=0, D=7 twin semiprimes); Phi_odd=0 vs -2; R37-GUARD-W1-03 (W_s absorbed in V_{D^2} forall D>=3)",
+      "status": "PROVED_v3.2_SEALED",
       "depends_on": ["S1.2", "S2.R1"]
     }
   ],
   "hard_stop_frontier": {
     "date": "2026-12-05",
-    "summary": "All layers S0.* through S2.* are formally proved and machine-checked in ExactFlickerTheorem v3.1.0 (Run 25, Pillar 18, 2,526 AxiomAudit checks, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed!) are formally proved and machine-checked in ExactFlickerTheorem v3.2.0 (Run 26, Pillar 19, 2,672 AxiomAudit checks, 385 guardrails, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
     "open_gaps": [
       {
         "id": "GAP-L1",
-        "track": "Legendre",
+        "track": "Legendre (Kurama Tail 9)",
         "depends_on": ["S2.L3"],
         "unlocks": "END-L",
-        "missing_predicate": "exists W(N), eta > 0, N_0 : forall N >= N_0, D(N) = sum_{j>=2} a_j*(theta(J_j) - |J_j|) <= (2 - eta)*N (equivalently S_W(N) <= (2*A_W - delta)*N, OR replicating 1 bad shell into >= X^{7/50+2*eps} distinct lower half-shells [N^2, N^2+N])",
-        "right_question": "On the Distributed Primorial Reset (B_1 = W^{o(1)}, A >> sqrt(log k)), what simultaneous occupancy constraint across disconnected quotient windows (j <= N/2) proves D(N) <= (2 - eta)*N uniformly — OR what promotion replicates a bad shell beyond Jarviniemi's X^{7/50+eps} lower half-shell ceiling?",
-        "detour_to_avoid": "Over-investing in (2*F_N + Q_N)*log(U) < 8.70*N for plain Legendre (LMT-GUARD-05), OR attempting universal nonpositivity S_30(N) <= 0 (LMT-GUARD-08 proved in 26-M3d: 190/1985 shells on [64,2048], N=1024 j=391..420 wave, and 7*347 in I_49 are strictly positive!)."
+        "missing_predicate": "Uniform target-prime-free bounds on 5-window head shift h_n - h_a and coupled signed incomplete-frame Gram tail rho(t_n - t_a) from zero-PNT block-supplied anchors P_2*P_3^2 >= 2^a*P_1*P_6^2 (equivalently forall N >= N_0, D(N) <= (2 - eta)*N)",
+        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection (preserving LMT-GUARD-11 head-tail covariance), what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
+        "detour_to_avoid": "Chasing fixed or polylog C_6(t) triple credit (LMT-GUARD-12 proved in 27-M5a: 81,000,068->69 reversal & gamma<2/3 -> -inf), single prime-step chaining (LMT-GUARD-11), unsplit K=1 resets (R37-GUARD-W3-01), or grinding D_species (R37-GUARD-W3-03)."
       },
       {
         "id": "GAP-G1",
         "track": "Goldbach",
         "depends_on": ["S2.G2"],
         "unlocks": "END-G",
-        "missing_predicate": "exists E_0 : forall even E >= E_0, sum_{q<=isqrt(E)} |H_q^LPF(P_low(E))| < |P_low(E)|",
-        "right_question": "What structural mechanism on 3-Pair Mod-12, E->E+2 stepping, MUR/SemiprimeDifference, V13 two-clock union, and |CC| prevents disjoint LPF hits from saturating 100% of P_low?",
-        "detour_to_avoid": "Raw-strike inclusion-exclusion or partial-sieve downgrades that break #067 LPF disjointness or pure PA-PA."
+        "missing_predicate": "exists E_0 : forall even E >= E_0, sum_{q<=isqrt(E)} |H_q^LPF(P_low(E))| < |P_low(E)| via catalog-free symbolic S_unbal control on Anchored Cosets",
+        "right_question": "Under Jesse's Anchored Coset Bisection (freezing Wave 0 at 6! -> 13# -> 17#), what catalog-free symbolic upper bound combining #066 Quotient-Shear, E->E+2 zero-persistence (0.7495 bilateral), and rational zero-PNT Holder moments (>13/500) compresses the remaining few-percent S_unbal tail variance below 1?",
+        "detour_to_avoid": "Same-bank frozen-reservoir stepping (GB-GUARD-FR-01 proved in 27-M5a: 15,015|H twin-prime barrier), single thin V13 rows (GB-GUARD-V13-01..02 proved in 27-M2b), or catalog-only deduplication (R37-GUARD-W2-02)."
       },
       {
         "id": "GAP-R1",
         "track": "RH_GRH",
         "depends_on": ["S2.R2"],
         "unlocks": "END-R",
-        "missing_predicate": "forall x in H_Weil \\ {0}, |x^T R_+ x| < x^T D_+ x (all-dimension Weil positivity)",
-        "right_question": "What all-dimension operator bound on W_full = D_+ + R_+ via #085, 5iBER Noether blocks, and integrated scale-normalized Rayleigh entropy enforces strict positivity uniformly across all dimensions?",
-        "detour_to_avoid": "Finite-degree Jensen J_{d,n} >= 0 grinding (C2) or raw pointwise non-integrated defect metrics (LMT-GUARD-07)."
+        "missing_predicate": "forall x in H_Weil \\ {0}, |x^T R_+ x| < x^T D_+ x (all-dimension positivity on pole-killed Weil space)",
+        "right_question": "What all-dimension operator bound on pole-killed W_full = D_+ + R_+ via #085, 5iBER Noether blocks, and integrated Rayleigh entropy enforces strict positivity uniformly across all dimensions?",
+        "detour_to_avoid": "Finite-degree Jensen grinding or non-pole-killed B_7 splines (R36-GUARD-W1-01)."
       },
       {
         "id": "GAP-R2",
         "track": "ERH_Siegel",
         "depends_on": ["S2.R3"],
         "unlocks": "END-E",
-        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 (equivalently breaking the Omega=2 monopoly 2^Omega - 4 == 0 on Q3 = P_2 U SQ-A [and squarefree Phi_odd = 2^omega - 4 == 0 on P_2] inside V_{D^2}((D^2, D^8]) cap R_+(D), or proving two-sided zero-collar PrimeEX quadratic-form contraction |x^T R_+ x| < x^T D_+ x)",
-        "right_question": "On the split Lighthouse slots V_{D^2}((D^2, D^8]) cap R_+(D) (Omega in {1,2,3} only), why cannot two inert primes (Q3 = P_2 U SQ-A, 2^Omega - 4 == 0; squarefree P_2 Phi_odd = 2^omega - 4 == 0) monopolize 100% of the split slots, and can two-sided zero-collar PrimeEX + 25-M1a contraction + FLog/PLog twisted Period-W crests force constant harmonic mass c_0 > 0?",
-        "detour_to_avoid": "Auditing 24-M6's h_inert_pileup at D^2/1600 up to D^6 (ERH-GUARD-01: scale D^{-4} only, weaker than Dirichlet) or fighting GRH46's one-sided v=1 collar (ERH-GUARD-02)."
+        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 via oriented D^4 faces (|T_F| < C_F/3), V_{D^2}-native character resets, OR un-divided Dedekind contraction at h >= 1/3",
+        "right_question": "Does un-divided Dedekind zeta(s)L(s,chi_{-D}) with re-weighted archimedean / D_kor diagonal norms retain whitened contraction at h >= 1/3, 2/5, and can oriented D^4 face control + st-1 prefixes + V_{D^2}-native resets force constant harmonic mass c_0 > 0?",
+        "detour_to_avoid": "Dividing Dedekind by zeta(2s) at h >= 1/3 or using half-Gamma PrimeEX proxies (R37-GUARD-W1-02), fixed W_s in {30, 210} inside V_{D^2} (R37-GUARD-W1-03 proved in 27-M4b), or dropping oriented LPF arithmetic (SAITO-ERH-GUARD-03 proved in 27-M4b)."
       }
     ]
   },
@@ -213,5 +217,5 @@
       "statement": "exists c > 0 : forall D >= 3, Z(L_{chi_D}) cap [1 - c/log(D), 1) = empty"
     }
   ],
-  "unifying_meta_diagnosis": "All four open bridge predicates (GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed parity/phase sum on a low-Omega (Omega in {1,2,3}) rough carrier."
+  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed in v3.2.0 (Pillar 19), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
 }

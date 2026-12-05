@@ -22,22 +22,24 @@ def bankRows (A Y k c D : ℕ) (J : Finset ℕ) : Finset ℕ :=
 
 theorem translated_upper {Y k a : ℕ} (hk : Y≤k) (ha : a<10*Y) (c D j : ℕ) :
     60*(k+D*j)+c-a = (60*k+c-a)+(60*D)*j := by
-  rw [Nat.mul_add, Nat.mul_assoc]
-  omega
+  have hale : a ≤ 60*k+c := by linarith
+  rw [Nat.mul_add, ← Nat.mul_assoc, Nat.add_right_comm, ← Nat.sub_add_comm hale]
 
 /-- A later prime on even one positive translation certifies the original upper address
 as a unit of the whole stride. This applies also when the original address is composite. -/
 theorem translated_subset_phase {A Y k D j : ℕ} (hA : 0<A) (hk : Y≤k)
     (hD : 0<D) (hj : 0<j) (c : ℕ) : placedRows A Y (k+D*j) c ⊆ phaseRows Y k c D := by
   intro a ha
-  obtain ⟨hi,hp,hq⟩ := (mem_placed hA (by omega : Y≤k+D*j)).mp ha
+  obtain ⟨hi,hp,hq⟩ := (mem_placed hA (hk.trans (Nat.le_add_right k (D*j)))).mp ha
   obtain ⟨hal,hah⟩ := Finset.mem_Ico.mp hi
   rw [translated_upper hk hah] at hq
   refine Finset.mem_filter.mpr ⟨mem_primeWindow.mpr ⟨hal,hah,hp⟩,?_⟩
   apply (Nat.coprime_add_mul_left_left _ _ j).mp
   apply hq.coprime_iff_not_dvd.mpr
   have hm := Nat.le_mul_of_pos_right (60*D) hj
-  exact Nat.not_dvd_of_pos_of_lt (by omega) (by omega)
+  have hpos : 0 < 60*k+c-a := Nat.sub_pos_of_lt (by linarith)
+  exact Nat.not_dvd_of_pos_of_lt (Nat.mul_pos (by norm_num) hD)
+    (Nat.lt_of_le_of_lt hm (Nat.lt_add_of_pos_left hpos))
 
 def bankLosses (A Y k c D : ℕ) (J : Finset ℕ) : Finset ℕ :=
   (bankRows A Y k c D J).filter fun a => upperOwner A (60*k+c) a ≠ 60*k+c-a
@@ -76,10 +78,14 @@ theorem bank_owner_partition {A Y k : ℕ} (hA : 0<A) (hk : Y≤k) (c D : ℕ) (
     apply and_congr_right
     intro ha
     obtain ⟨j,_,hj⟩ := Finset.mem_biUnion.mp ha
-    obtain ⟨hi,hp,_⟩ := (mem_placed hA (by omega : Y≤k+D*j)).mp hj
-    have := (Finset.mem_Ico.mp hi).2
-    rw [upperOwner_eq hA (by omega),mem_placed hA hk]
-    exact ⟨fun h => ⟨hi,hp,h ▸ Nat.minFac_prime (by omega)⟩,fun h => h.2.2.minFac_eq⟩
+    obtain ⟨hi,hp,_⟩ := (mem_placed hA (hk.trans (Nat.le_add_right k (D*j)))).mp hj
+    have hlt := (Finset.mem_Ico.mp hi).2
+    have hY : 1 ≤ Y := Nat.pos_of_ne_zero fun h0 => by simp [h0] at hlt
+    have hg : a+2 ≤ 60*k+c := by linarith
+    have hne1 : 60*k+c-a ≠ 1 :=
+      Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two (Nat.le_sub_of_add_le' hg))
+    rw [upperOwner_eq hA hg,mem_placed hA hk]
+    exact ⟨fun h => ⟨hi,hp,h ▸ Nat.minFac_prime hne1⟩,fun h => h.2.2.minFac_eq⟩
   have h := Finset.card_filter_add_card_filter_not (s := B)
     (fun a => upperOwner A (60*k+c) a=60*k+c-a)
   rw [he] at h

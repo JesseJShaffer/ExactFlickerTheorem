@@ -3,6 +3,10 @@ import PhaseTwoGeometry
 import PhaseTwoSmooth
 import JointPrefixEnvelope
 import PhaseThreePairwiseBridge
+import PhaseThreeRankTwoSpecies
+import PhaseFourGramPSD
+import PhaseFourMovingHorizon
+import PhaseFourPhysicalSixQ
 import KorialRadixWitness
 import RiemannHypothesis.Research.WaveObstructionInverseFlickerGapTimingAndLKB4QuartetBridge
 
@@ -172,3 +176,75 @@ example (k x : ℕ) : inverseAt k x = invFlickerProd (k+1) x := rfl
 #print axioms mur_cubic_face_unweighted
 #print axioms ternary_geode_mixed_coefficient
 #print axioms mixed_geode_coefficient_sixteen
+#print axioms actual_rank_two_repeated_triprime
+#print axioms actual_rank_two_iff_repeated_triprime
+#print axioms actual_Qrank2_eq_Qsq
+#print axioms fourth_root_actual_Qsq_face_sum
+#print axioms all_depth_geode_face_row
+#print axioms all_depth_geode_gem_cutter
+#print axioms all_depth_actual_rank_cap
+#print axioms all_depth_actual_geode_gem_cutter
+#print axioms cyclicQ3_first_coordinate
+#print axioms cyclic_leave_one_out
+#print axioms kurama_nine_lane_share_imbalance
+#print axioms full_block_source_threshold
+#print axioms dyadic_tick_product_bridge
+#print axioms rough_bank_is_prime
+#print axioms bank_prime_iff_not_discarded
+#print axioms discarded_433_iff_prime
+#print axioms minFac_of_ordered_primes
+#print axioms discarded_433_first_owner
+#print axioms rough_cubic_composite_two_bank_primes
+#print axioms ordered_prime_pair_unique
+#print axioms phaseFour_pair_image_eq_composite
+#print axioms phaseFour_pair_product_injective
+#print axioms phaseFour_prime_count_eq_rough_sub_pairs
+#print axioms phaseFour_pair_count_eq_cofactor_sum
+#print axioms phaseFour_bank_cofactor_eq_kept
+#print axioms phaseFour_cofactor_debit_eq_raw_sub_discarded
+#print axioms phaseFour_prime_count_exact_discarded_debit
+#print axioms peeled_superwave_coordinates
+#print axioms raw_complete_six_phase_zero
+#print axioms raw_complete_six_q_hits_zero
+#print axioms physical_complete_six_q_raw_zero
+#print axioms moving_horizon_cubic
+#print axioms moving_horizon_cofactor_past_sqrt
+#print axioms compact_corridor_all_composite
+#print axioms shared_cofactor_aggregate
+#print axioms shared_cofactor_affine_aggregate
+#print axioms shared_cofactor_joint_containment
+#print axioms shared_cofactor_five_way
+#print axioms family_zero_mean
+#print axioms family_phase_residue
+#print axioms family_slack_identity
+#print axioms chiralFour_mul
+#print axioms even_rail_of_odd_cofactors
+#print axioms signed_gram_survivor_upper
+#print axioms finite_gram_residual_mass
+#print axioms finite_gram_schur_survivor_upper
+#print axioms finite_gram_matrix_schur_survivor_upper
+#print axioms finite_gram_feature_energy_nonneg
+#print axioms finite_gram_matrix_psd
+
+-- Complete Phase 3/4 public-theorem audit, including helper declarations.
+#print axioms alternating_choose_face
+#print axioms truncated_rank_sum
+#print axioms alternating_choose_to_depth
+#print axioms alternating_choose_face_to_depth
+#print axioms cyclicQ3_nonneg
+#print axioms cyclicQ3_second_coordinate
+#print axioms cyclicQ3_rotation
+#print axioms cyclicQ3_six_translate
+#print axioms kuramaLaneShare_cases
+#print axioms consecutive_head_prefix_telescope
+#print axioms five_window_head_telescope
+#print axioms phaseFour_prime_count_exact_bank_debit
+#print axioms physical_tile_four_term_conservation
+#print axioms corridor_divisor_schedule
+#print axioms compact_corridor_base_escape
+#print axioms compact_corridor_owner_change
+#print axioms shared_lower_tighter
+#print axioms shared_upper_tighter
+#print axioms shared_status_interval
+#print axioms family_lambda_37_66
+#print axioms chiralFour_three_factors

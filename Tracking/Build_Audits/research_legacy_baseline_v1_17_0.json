@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-05",
-  "total_research_files": 681,
-  "baselined_files_with_debt": 228,
-  "zero_debt_files": 453,
+  "total_research_files": 693,
+  "baselined_files_with_debt": 220,
+  "zero_debt_files": 473,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -893,49 +893,9 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/ProofPathChecks/CoherentTransferStages.lean": {
-      "lia": 0,
-      "omega": 3,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/FactorTransferClocks.lean": {
-      "lia": 0,
-      "omega": 11,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/GreatestFactorOwnerConcentration.lean": {
-      "lia": 0,
-      "omega": 3,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/ProofPathChecks/OwnerThreeDirections.lean": {
       "lia": 24,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/PrimorialBisection.lean": {
-      "lia": 0,
-      "omega": 12,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/PrimorialRailCells.lean": {
-      "lia": 0,
-      "omega": 15,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -949,25 +909,9 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/ProofPathChecks/RoughOwnerCapacity.lean": {
-      "lia": 0,
-      "omega": 7,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/ProofPathChecks/SemiprimeFactorTransfers.lean": {
       "lia": 14,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/SemiprimeOwnerMatching.lean": {
-      "lia": 0,
-      "omega": 6,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -992,14 +936,6 @@
     "Goldbach/Research/ProofPathChecks/TransferReturnCounts.lean": {
       "lia": 15,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/ProofPathChecks/TranslatedRowCover.lean": {
-      "lia": 0,
-      "omega": 7,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

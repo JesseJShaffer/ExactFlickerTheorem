@@ -46,27 +46,33 @@ theorem endpoints {E a q r : ℕ} (hq : 0<q) (hr : 0<r) (he : a+q*r=E) (W j : �
     (E+W*j)-q=W*j+(a+q*(r-1)) ∧ (E+W*j)-r=W*j+(a+r*(q-1)) := by
   have h1 : q*(r-1)+q=q*r := by rw [← Nat.mul_add_one, Nat.sub_add_cancel hr]
   have h2 : r*(q-1)+r=q*r := by rw [← Nat.mul_add_one, Nat.sub_add_cancel hq,Nat.mul_comm]
-  omega
+  constructor
+  · have hE : E+W*j=(W*j+(a+q*(r-1)))+q := by rw [← he,← h1]; ac_rfl
+    rw [hE,Nat.add_sub_cancel]
+  · have hE : E+W*j=(W*j+(a+r*(q-1)))+r := by rw [← he,← h2]; ac_rfl
+    rw [hE,Nat.add_sub_cancel]
 
 theorem coincident_clocks (s : PnPlusOneEvolutionStep) {a q r : ℕ} (hq : 0<q) (hqr : q≤r) :
     (root s a=root s (a+q*(r-1)) ↔ s.p_next∣q ∨ s.p_next∣r-1) ∧
     (root s a=root s (a+r*(q-1)) ↔ s.p_next∣r ∨ s.p_next∣q-1) ∧
     (root s (a+r*(q-1))=root s (a+q*(r-1)) ↔ s.p_next∣r-q) := by
-  have he := endpoints (q := q) (r := r) (a := a) hq (by omega) rfl 0 0
-  simp only [zero_mul,Nat.add_zero,Nat.zero_add] at he
-  have hprod : r≤q*r := by simpa using Nat.mul_le_mul_right r hq
-  have hdiff : a+r*(q-1)+(r-q)=a+q*(r-1) := by omega
+  have hr : 0<r := Nat.lt_of_lt_of_le hq hqr
+  have h1 : q*(r-1)+q=q*r := by rw [← Nat.mul_add_one, Nat.sub_add_cancel hr]
+  have h2 : r*(q-1)+r=q*r := by rw [← Nat.mul_add_one, Nat.sub_add_cancel hq,Nat.mul_comm]
+  have hdiff : a+r*(q-1)+(r-q)=a+q*(r-1) := by
+    apply Nat.add_right_cancel (m := q)
+    rw [Nat.add_assoc (a+r*(q-1)),Nat.sub_add_cancel hqr,Nat.add_assoc a,h2,← h1,← Nat.add_assoc]
   exact ⟨(root_offset ..).trans s.hp_next.dvd_mul,(root_offset ..).trans s.hp_next.dvd_mul,
     hdiff ▸ root_offset s (a+r*(q-1)) (r-q)⟩
 
 private theorem clear_band (s : PnPlusOneEvolutionStep) {j : ℕ} (hj : j<s.p_next) (n : ℕ) :
     flickerBand s.W_n j n s.p_next 0 = -1 ↔ j≠root s n := by
   rw [next_coset_band,Nat.mod_eq_of_lt hj]
-  have hp := s.hp_next.pos
+  have hp : (0 : ℤ) < s.p_next := Nat.cast_pos.mpr s.hp_next.pos
   by_cases h : j=root s n
   · simp only [root] at h
     simp [root,h]
-    omega
+    linarith
   · simp only [root] at h
     simp [root,h]
 
@@ -91,7 +97,7 @@ theorem count_clearCopies (s : PnPlusOneEvolutionStep) (a q r : ℕ) :
   have eq : (clearCopies s a q r).card=s.p_next-(roots s a q r).card := by
     rw [clearCopies,Finset.card_sdiff_of_subset hs,Finset.card_range]
   have h3 : (roots s a q r).card≤3 := Finset.card_le_three
-  exact ⟨eq,by omega⟩
+  exact ⟨eq, eq ▸ Nat.sub_le_sub_left h3 s.p_next⟩
 
 /-- Any four child indices inside this next-prime period contain a simultaneous
 clearance on its incoming band. The clip may start inside the period. -/
@@ -104,8 +110,8 @@ theorem four_child_clip (s : PnPlusOneEvolutionStep) {a q r j : ℕ} (hj : j+4�
     exact miss k hk (Finset.mem_sdiff.mpr
       ⟨Finset.mem_range.mpr ((Finset.mem_Ico.mp hk).2.trans_le hj),hn⟩)
   have h := (Finset.card_le_card sub).trans (show (roots s a q r).card≤3 from Finset.card_le_three)
-  rw [Nat.card_Ico] at h
-  omega
+  rw [Nat.card_Ico, Nat.add_sub_cancel_left] at h
+  exact Nat.not_succ_le_self 3 h
 
 /-- With both transferred branches available on the previous head, an incoming
 source kills the seed if it hits a, or if it hits both transferred complements. -/
@@ -171,16 +177,20 @@ theorem fixed_input_strike {b c H N W j x : ℕ} (hbase : H+2≤b) (hcut : b+c�
     (b+c-x).minFac ∈ squareStrikes (b+j*(W*primorialUpTo N)+c-x) := by
   let u := b+c-x
   let p := u.minFac
-  have hu : 2≤u := by dsimp [u]; omega
-  have huN : u≤N := by dsimp [u]; omega
-  have hp : p.Prime := Nat.minFac_prime (by omega)
-  have hpN := (Nat.minFac_le (show 0<u by omega)).trans huN
+  have hxb : x+2≤b+c := (Nat.add_le_add_right hx 2).trans (hbase.trans (Nat.le_add_right b c))
+  have hu : 2≤u := Nat.le_sub_of_add_le' hxb
+  have huN : u≤N := (Nat.sub_le (b+c) x).trans hcut
+  have hp : p.Prime := Nat.minFac_prime (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two hu))
+  have hpN := (Nat.minFac_le (Nat.lt_of_lt_of_le Nat.zero_lt_two hu)).trans huN
   have hw := ((prime_dvd_primorialUpTo_iff hp).mpr hpN).trans (dvd_mul_left _ W)
   have hjw := hw.trans (dvd_mul_left _ j)
   have hp2 : p^2≤N^2 := Nat.pow_le_pow_left hpN 2
   have hj' : j≤j*(W*primorialUpTo N) := by
     simpa using Nat.mul_le_mul_left j (Nat.mul_pos hW (primorialUpTo_pos N))
-  have eq : b+j*(W*primorialUpTo N)+c-x=j*(W*primorialUpTo N)+u := by dsimp [u]; omega
+  have hxc : x≤b+c := (Nat.le_add_right x 2).trans hxb
+  have eq : b+j*(W*primorialUpTo N)+c-x=j*(W*primorialUpTo N)+u := by
+    rw [show b+j*(W*primorialUpTo N)+c=j*(W*primorialUpTo N)+(b+c) by ac_rfl,
+      Nat.add_sub_assoc hxc]
   change p ∈ squareStrikes (b+j*(W*primorialUpTo N)+c-x)
   rw [eq,mem_squareStrikes]
   exact ⟨hp,hp2.trans (hj.trans (hj'.trans (Nat.le_add_right _ _))),dvd_add hjw (Nat.minFac_dvd u)⟩
