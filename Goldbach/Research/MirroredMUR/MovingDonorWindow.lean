@@ -27,8 +27,9 @@ theorem all_strike_cardinal_step {A E a : ℕ} (S : Finset ℕ) (hA : 0<A)
     (insert a S ∩ frameWinners A E).card = (S ∩ frameWinners A E).card +
       (if properLabels A E a=∅ then 1 else 0) := by
   have win : a∈frameWinners A E ↔ properLabels A E a=∅ := by
+    have h2 : 2≤E-a := Nat.le_sub_of_add_le (by linarith [Nat.mul_div_le E 2])
     simp [ForwardBitmapStepping.mem_frameWinners hA,lo,hi,properLabels,properSources_empty_iff lo,
-      properSources_empty_iff (by omega : 2≤E-a)]
+      properSources_empty_iff h2]
   by_cases hit : a∈frameWinners A E
   · simp [win.mp hit,Finset.insert_inter_of_mem hit,
       Finset.card_insert_of_notMem (fun h => fresh (Finset.mem_inter.mp h).1)]
@@ -36,7 +37,7 @@ theorem all_strike_cardinal_step {A E a : ℕ} (S : Finset ℕ) (hA : 0<A)
 
 private theorem minFac_after_head {z q n : ℕ} (next : IsNextPrimeAboveCutoff z q)
     (hn : 2≤n) (unit : n.Coprime (primorialUpTo z)) : q≤n.minFac := by
-  have src := Nat.minFac_prime (by omega : n≠1)
+  have src := Nat.minFac_prime (by linarith : n≠1)
   by_contra! before
   have head : n.minFac≤z := by by_contra! above; exact next.2.2 _ above before src
   have common := Nat.dvd_gcd (Nat.minFac_dvd n) ((prime_dvd_primorialUpTo_iff src).mpr head)
@@ -56,7 +57,7 @@ theorem companion_before_next_square {z q n : ℕ} (next : IsNextPrimeAboveCutof
   · rintro (seed | unit)
     · exact (mem_derivedGeneratorFinset_iff_prime.mp seed).2
     · by_contra composite
-      have onset := Nat.minFac_sq_le_self (by omega : 0<n) composite
+      have onset := Nat.minFac_sq_le_self (by linarith : 0<n) composite
       exact small.not_ge ((Nat.pow_le_pow_left (minFac_after_head next hn unit) 2).trans onset)
 
 /-- On the next square band, every old-head-clear losing companion has
@@ -67,24 +68,25 @@ theorem promoted_square_owner {z q r n : ℕ} (next : IsNextPrimeAboveCutoff z q
     n.minFac=q ∧ ∃ t, t.Prime ∧ q≤t ∧ n=q*t ∧ LimitsAndBounds.GPFownershipRules.gpfOf n=t := by
   have two : 2≤n := by nlinarith
   have rough := minFac_after_head next two old
-  have onset := Nat.minFac_sq_le_self (by omega : 0<n) composite
+  have onset := Nat.minFac_sq_le_self (by linarith : 0<n) composite
   have low : n.minFac<r := by
     by_contra! late
     exact small.not_ge ((Nat.pow_le_pow_left late 2).trans onset)
-  have src := Nat.minFac_prime (by omega : n≠1)
+  have src := Nat.minFac_prime (by linarith : n≠1)
   have owner : n.minFac=q := by
     by_contra ne
-    exact after.2.2 _ (by omega) low src
+    exact after.2.2 _ (lt_of_le_of_ne rough (Ne.symm ne)) low src
   obtain ⟨p,pp,above,bound⟩ :=
-    Goldbach.Research.Support.PureNatBertrand.exists_prime_lt_and_le_two_mul_pureNat q (by omega)
+    Goldbach.Research.Support.PureNatBertrand.exists_prime_lt_and_le_two_mul_pureNat q (by linarith)
   have rle : r≤p := by by_contra! h; exact after.2.2 _ above h pp
   have cube : n<q^3 := calc
     n < r^2 := small
     _ ≤ (2*q)^2 := Nat.pow_le_pow_left (rle.trans bound) 2
     _ ≤ q^3 := by nlinarith [Nat.mul_le_mul_right (q^2) four]
-  have index : q-1+1=q := by omega
+  have index : q-1+1=q := Nat.sub_add_cancel (by linarith)
   obtain ⟨u,t,_,pt,_,le,prod,lpf⟩ := OffsetTimingReciprocalWave.subcubic_semiprime_factorization
-    (z := q-1) two (by omega) le_rfl (by rwa [index]) composite
+    (z := q-1) two (by rw [owner]; exact Nat.sub_lt (by linarith) Nat.one_pos)
+    le_rfl (by rwa [index]) composite
   have idu : u=q := lpf.symm.trans owner
   rw [idu] at le prod
   refine ⟨owner,t,pt,le,prod,?_⟩
@@ -136,8 +138,9 @@ theorem boundary_hit_in_old_bitmap {A B c d P Q s : ℕ} (hA : 0<A) (le : d≤B)
   have h := (boundary_winner (i := c) hA le upper).mpr lower
   have pair := (frameWinners_nonempty_iff_goldbach hA _).mp ⟨_,h⟩
   rw [sum] at pair
-  have hit := (legal_bitmap_iff_pair hp h3 next (by omega)).mpr pair
-  exact ⟨hit,(bitmap_remainder_zero_iff hp h3 next (by omega)).mpr hit⟩
+  have stop' : P+3+2*s≤Q+1 := by rw [← sum]; exact stop
+  have hit := (legal_bitmap_iff_pair hp h3 next stop').mpr pair
+  exact ⟨hit,(bitmap_remainder_zero_iff hp h3 next stop').mpr hit⟩
 
 /-- A boundary-minus-distance address borrows one whole copy. This is the
 incoming source of the native Flicker waveform at that exact FTDM address. -/
@@ -145,8 +148,7 @@ theorem donor_copy_clock (stage : PnPlusOneEvolutionStep) (j : ℕ) {d : ℕ} (h
     stage.p_next ∣ stage.W_n*(j+1)-d ↔
       j%stage.p_next = uniqueStruckCopyIndex stage.W_n stage.p_next (stage.W_n-d) := by
   have address : stage.W_n*j+(stage.W_n-d)=stage.W_n*(j+1)-d := by
-    rw [Nat.mul_add,Nat.mul_one]
-    omega
+    rw [Nat.mul_add,Nat.mul_one,Nat.add_sub_assoc hd (stage.W_n*j)]
   simpa [wavesetDepthPulse_eq_dvd_indicator stage.hp_next.pos,address] using
     (PairedFTDMWave.pn1_clock_continuation stage (stage.W_n-d) j).1
 
@@ -156,6 +158,10 @@ theorem donor_blocked_on_multiple {W k d : ℕ} (two : 2≤d) (far : 2*d<W*k) (m
     ¬(W*k-d).Prime := by
   intro prime
   have factor : d∣W*k-d := Nat.dvd_sub (multiple.trans (dvd_mul_left k W)) (dvd_refl _)
-  rcases (Nat.dvd_prime prime).mp factor with one | eq <;> omega
+  rcases (Nat.dvd_prime prime).mp factor with one | eq
+  · linarith
+  · have hsub : W*k-d+d = W*k := Nat.sub_add_cancel (by linarith)
+    rw [← eq] at hsub
+    linarith
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

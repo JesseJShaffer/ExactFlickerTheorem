@@ -101,15 +101,18 @@ theorem prime_clears_head {n : ℕ} (prime : n.Prime) (z : ℕ) : headOnsetClear
   nlinarith [prime.two_le]
 
 private theorem positive_factor_count {n : ℕ} (two : 2 ≤ n) : 0 < bigOmega5UP n := by
-  have pp := Nat.minFac_prime (by omega : n ≠ 1)
+  have pp := Nat.minFac_prime (Nat.lt_of_succ_le two).ne'
   have product := Nat.mul_div_cancel' (Nat.minFac_dvd n)
   have co : 0 < n/n.minFac := by
     by_contra! h
     rw [Nat.eq_zero_of_le_zero h, Nat.mul_zero] at product
-    omega
+    rw [← product] at two
+    exact Nat.not_succ_le_zero 1 two
   have one : bigOmega5UP n.minFac = 1 := bigOmega_prime_eq_one pp
   calc
-    0 < bigOmega5UP n.minFac + bigOmega5UP (n/n.minFac) := by omega
+    0 < bigOmega5UP n.minFac + bigOmega5UP (n/n.minFac) := by
+      rw [one]
+      exact Nat.lt_of_lt_of_le Nat.one_pos (Nat.le_add_right 1 _)
     _ = bigOmega5UP n := (bigOmega5UP_mul pp.pos co).symm.trans (congrArg bigOmega5UP product)
 
 /-- On a subcubic clip each head-clear composite supplies its two actual
@@ -119,24 +122,29 @@ theorem subcubic_composite_factors {z n : ℕ} (two : 2 ≤ n) (cube : n < (z+1)
     ∃ q r, q.Prime ∧ r.Prime ∧ z < q ∧ q ≤ r ∧ q*r = n ∧ bigOmega5UP n = 2 := by
   let q := n.minFac
   let r := n/q
-  have prime : q.Prime := Nat.minFac_prime (by omega)
+  have prime : q.Prime := Nat.minFac_prime (Nat.lt_of_succ_le two).ne'
   have sq : q*q ≤ n := by
-    simpa only [sq] using Nat.minFac_sq_le_self (by omega : 0 < n) composite
+    simpa only [sq] using Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.zero_lt_two two) composite
   have above : z < q := lt_of_not_ge (fun small => clear q prime small sq (Nat.minFac_dvd n))
   have order : q ≤ r := (Nat.le_div_iff_mul_le prime.pos).mpr sq
   have rp : 2 ≤ r := prime.two_le.trans order
   have product : q*r = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
   have cap := Operations.OMC.NativeOmegaV4_OSPBridge.rough_lower_bound_pow_bigOmega
-    (by omega : 1 ≤ n) (fun p pp hit => above.trans_le (Nat.minFac_le_of_dvd pp.two_le hit))
+    (Nat.le_trans (Nat.le_succ 1) two)
+    (fun p pp hit => above.trans_le (Nat.minFac_le_of_dvd pp.two_le hit))
   have fewer : bigOmega5UP n < 3 := by
     by_contra! many
-    exact cube.not_ge ((Nat.pow_le_pow_right (by omega : 0 < z+1) many).trans cap)
+    exact cube.not_ge ((Nat.pow_le_pow_right (Nat.succ_pos z : 0 < z+1) many).trans cap)
   have qOne : bigOmega5UP q = 1 := bigOmega_prime_eq_one prime
-  have add := bigOmega5UP_mul (m := q) (n := r) prime.pos (by omega)
+  have add := bigOmega5UP_mul (m := q) (n := r) prime.pos (Nat.lt_of_lt_of_le Nat.zero_lt_two rp)
   rw [product, qOne] at add
   have positive := positive_factor_count rp
-  exact ⟨q, r, prime, bigOmega_eq_one_imp_prime rp (by change bigOmega5UP r = 1; omega),
-    above, order, product, by omega⟩
+  have rOne : bigOmega5UP r = 1 := by
+    have hlt : bigOmega5UP r + 1 < 3 := by rw [Nat.add_comm, ← add]; exact fewer
+    exact le_antisymm (Nat.le_of_succ_le_succ (Nat.le_of_lt_succ hlt))
+      (Nat.succ_le_of_lt positive)
+  have nTwo : bigOmega5UP n = 2 := add.trans (congrArg (1 + ·) rOne)
+  exact ⟨q, r, prime, bigOmega_eq_one_imp_prime rp rOne, above, order, product, nTwo⟩
 
 /-- The forecast through the square root equals the native Liouville sign
 and decides primality throughout the head-clear subcubic carrier. -/
@@ -214,8 +222,13 @@ theorem paired_forecast_counts_winners {E width zL zU BL BU : ℕ} (pos : 0 < wi
     obtain ⟨lo, half⟩ := oriented a ha
     obtain ⟨tl, cl, hl⟩ := lower a ha
     obtain ⟨tu, cu, hu⟩ := upper a ha
+    have hi2 : 2 ≤ E - a := Nat.le_sub_of_add_le (calc
+      2 + a ≤ a + a := Nat.add_le_add_right lo a
+      _ = 2 * a := by ring
+      _ ≤ 2 * (E / 2) := Nat.mul_le_mul_left 2 half
+      _ ≤ E := Nat.mul_div_le E 2)
     simp only [(forecast_factor_parity lo tl cl hl).2,
-      (forecast_factor_parity (by omega : 2 ≤ E-a) tu cu hu).2,
+      (forecast_factor_parity hi2 tu cu hu).2,
       ForwardBitmapStepping.mem_frameWinners pos]
     by_cases p : a.Prime <;> by_cases q : (E-a).Prime <;> simp [p, q, lo, half]
   rw [Finset.sum_congr rfl row, ← Finset.sum_filter]
@@ -235,8 +248,8 @@ theorem complete_pair_forecast {E z width : ℕ} (pos : 0 < width) (cube : E < (
   let D := forecastPairBank E z
   have oriented {a : ℕ} (ha : a ∈ D) := Finset.mem_Icc.mp (Finset.mem_filter.mp ha).1
   have lower (a : ℕ) (ha : a ∈ D) : a ≤ E ∧ a < (z+1)^3 ∧ headOnsetClear z a := by
-    have half := (oriented ha).2
-    exact ⟨by omega, by omega, (scheduled_head_empty ..).mp (Finset.mem_filter.mp ha).2.1⟩
+    have hle : a ≤ E := (oriented ha).2.trans (Nat.div_le_self E 2)
+    exact ⟨hle, hle.trans_lt cube, (scheduled_head_empty ..).mp (Finset.mem_filter.mp ha).2.1⟩
   have upper (a : ℕ) (ha : a ∈ D) : E-a ≤ E ∧ E-a < (z+1)^3 ∧ headOnsetClear z (E-a) :=
     ⟨Nat.sub_le .., (Nat.sub_le ..).trans_lt cube, (scheduled_head_empty ..).mp (Finset.mem_filter.mp ha).2.2⟩
   have same : D.filter (fun a => a ∈ FlickerFTDMTransmission.frameWinners width E) =

@@ -49,12 +49,12 @@ theorem full_shell_prime_subtraction {N : ℕ} (pos : 1 ≤ N) :
     rw [shell_clock_eq_proper_sources 1 pos hn, properSources_empty_iff (by nlinarith : 2 ≤ n)]
   have size : I.card = 2*N := by
     dsimp [I]
-    rw [Nat.card_Ioo, show (N+1)^2 = N^2 + 2*N + 1 by ring]
-    omega
+    rw [Nat.card_Ioo, show (N+1)^2 = (2*N + 1) + N^2 by ring, Nat.add_sub_cancel, Nat.add_sub_cancel]
   have partition := Finset.card_filter_add_card_filter_not (s := I) (fun n => scheduledHeadHits N n = ∅)
   change _ + (I.filter fun n => scheduledHeadHits N n ≠ ∅).card = I.card at partition
+  rw [size] at partition
   rw [eq]
-  omega
+  exact Nat.eq_sub_of_add_eq partition
 
 /-- Addresses passing the pulse screen through the given source cutoff. -/
 def clearRows (z : ℕ) (C : Finset ℕ) : Finset ℕ :=
@@ -77,7 +77,7 @@ theorem clear_rows_next_source {z q : ℕ} (next : IsNextPrimeAboveCutoff z q) (
     · exact old p hp prior onset hit
     · have equal : p = q := by
         by_contra ne
-        exact gap p (by omega) (by omega) hp
+        exact gap p (Nat.lt_of_not_ge prior) (Nat.lt_of_le_of_ne bound ne) hp
       subst p
       exact fresh ⟨onset,hit⟩
 
@@ -88,7 +88,7 @@ theorem promoted_debit_iff_least_factor {z q n : ℕ} (next : IsNextPrimeAboveCu
     n ∈ (clearRows z C).filter (fun a => q*q ≤ a ∧ q ∣ a) ↔
       n ∈ C ∧ ¬n.Prime ∧ n.minFac = q := by
   obtain ⟨prime,after,gap⟩ := next
-  have lpf := Nat.minFac_prime (by omega : n ≠ 1)
+  have lpf := Nat.minFac_prime (show n ≠ 1 from fun h => by linarith)
   simp only [clearRows, Finset.mem_filter, scheduled_head_empty]
   constructor
   · rintro ⟨⟨member,old⟩,onset,hit⟩
@@ -105,10 +105,10 @@ theorem promoted_debit_iff_least_factor {z q n : ℕ} (next : IsNextPrimeAboveCu
     exact old _ lpf prior ((Nat.mul_le_mul cap cap).trans onset) (Nat.minFac_dvd n)
   · rintro ⟨member,dead,owner⟩
     have onset : n.minFac*n.minFac ≤ n := by
-      simpa only [sq] using Nat.minFac_sq_le_self (by omega : 0 < n) dead
+      simpa only [sq] using Nat.minFac_sq_le_self (by linarith : 0 < n) dead
     refine ⟨⟨member,fun p pp cap _ hit => ?_⟩,owner ▸ onset,owner ▸ Nat.minFac_dvd n⟩
     have floor := Nat.minFac_le_of_dvd pp.two_le hit
-    omega
+    linarith
 
 /-- A cut at any multiple of W preserves the two physical child counts,
 even if the cut is an endpoint or misses the shell. Both use the promoted clock. -/
@@ -148,13 +148,13 @@ theorem post_primorial_half_supply (s : PnPlusOneEvolutionStep) {a h : ℕ}
   intro start side
   have bound : start+h ≤ s.p_next := by
     simp only [Finset.mem_insert, Finset.mem_singleton] at side
-    omega
+    rcases side with rfl | rfl <;> linarith
   rw [promoted_copy_indices s unit _ (fun j hj => (Finset.mem_Ico.mp hj).2.trans_le bound)]
   have size : (Finset.Ico start (start+h)).card = h := by simp
   by_cases hit : uniqueStruckCopyIndex s.W_n s.p_next a ∈ Finset.Ico start (start+h)
   · rw [Finset.card_erase_of_mem hit,size]
   · rw [Finset.erase_eq_of_notMem hit,size]
-    omega
+    exact Nat.sub_le h 1
 
 /-- All remaining composites in the shortened shell head lie on the one
 mod-12 rail set by the earlier Goldbach frame at 2(N+1). -/
@@ -162,22 +162,25 @@ theorem shell_tail_product_rail {N n : ℕ} (large : 5 ≤ N)
     (head : n ∈ oddShellHead N) (composite : ¬ n.Prime) :
     n%12 = cofactorProductRail (N+1) := by
   have loss : n ∈ earlierTailAddresses 1 N := by
-    rw [earlier_tail_addresses_eq (by omega) (by omega)]
+    rw [earlier_tail_addresses_eq Nat.one_pos (by linarith)]
     exact Finset.mem_filter.mpr ⟨head,composite⟩
   obtain ⟨q,src,rfl⟩ := Finset.mem_image.mp loss
   obtain ⟨win,above,top,oq⟩ := Finset.mem_filter.mp src
-  obtain ⟨_,qp,rp⟩ := (ForwardBitmapStepping.mem_frameWinners (by omega)).mp win
+  obtain ⟨_,qp,rp⟩ := (ForwardBitmapStepping.mem_frameWinners Nat.one_pos).mp win
   have cutoff : 3 ≤ shellSourceCutoff N := by
+    have eq := Nat.sub_add_cancel (by linarith : 1 ≤ N)
     have bound : (2*N+3).sqrt < N-1 := Nat.sqrt_lt.mpr (by
-      have eq := Nat.sub_add_cancel (by omega : 1 ≤ N)
       nlinarith [sq_nonneg ((N:ℤ)-5), congrArg (·^2) eq])
     unfold shellSourceCutoff
-    omega
+    exact Nat.le_sub_of_add_le (by linarith [Nat.succ_le_of_lt bound])
   have away {p : ℕ} (hp : p.Prime) (big : 3 < p) : p%3 ≠ 0 :=
-    fun zero => (by omega : 3 ≠ p) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp
+    fun zero => (Nat.ne_of_lt big) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp
       (Nat.dvd_of_mod_eq_zero zero))
-  exact product_rail_of_even_frame oq (by omega) (away qp (by omega))
-    (away rp (by omega)) (by omega)
+  have hsum : q + (2*(N+1)-q) = 2*(N+1) := Nat.add_sub_of_le (by linarith)
+  have hq3 : 3 < q := lt_of_le_of_lt cutoff above
+  have hr3 : 3 < 2*(N+1)-q := by linarith
+  have orr : (2*(N+1)-q)%2 = 1 := rp.eq_two_or_odd.resolve_left (fun h => by linarith)
+  exact product_rail_of_even_frame oq orr (away qp hq3) (away rp hr3) hsum
 
 /-- A head-clear physical address on any other rail survives every later source. -/
 theorem shell_prime_off_tail_rail {N n : ℕ} (large : 5 ≤ N) (head : n ∈ oddShellHead N)
@@ -194,7 +197,17 @@ theorem reflected_head_pair_has_prime {N a b B : ℕ} (large : 5 ≤ N) (aligned
   have hb := shell_tail_product_rail large right dead.2
   have oa := (Finset.mem_filter.mp left).2.1
   obtain ⟨k,rfl⟩ := aligned
-  omega
+  have h12 : a % 12 = b % 12 := ha.trans hb.symm
+  have h4 : a % 4 = b % 4 := by
+    rw [← Nat.mod_mod_of_dvd a (show 4 ∣ 12 from ⟨3, rfl⟩), h12,
+        Nat.mod_mod_of_dvd b (show 4 ∣ 12 from ⟨3, rfl⟩)]
+  have hsum4 : (a + b) % 4 = 0 := by
+    rw [sum, show 2 * (6 * k) = 4 * (3 * k) by ring, Nat.mul_mod_right]
+  rw [Nat.add_mod, ← h4] at hsum4
+  have hdiv := Nat.div_add_mod (a % 4) 2
+  have ho4 : (a % 4) % 2 = 1 := (Nat.mod_mod_of_dvd a (show 2 ∣ 4 from ⟨2, rfl⟩)).trans oa
+  rw [show a % 4 + a % 4 = 2 + 4 * ((a % 4) / 2) by linarith, Nat.add_mul_mod_self_left] at hsum4
+  norm_num at hsum4
 
 /-- Each distinct lower address in a mirrored head match pays one unit of
 actual shell surplus. Choose the surviving arm by its predicted rail. -/
@@ -202,7 +215,7 @@ theorem shell_surplus_of_reflected_heads {N B : ℕ} (large : 5 ≤ N) (aligned 
     (D : Finset ℕ) (below : ∀ a ∈ D, a < B) (lower : D ⊆ oddShellHead N)
     (upper : ∀ a ∈ D, 2*B-a ∈ oddShellHead N) :
     D.card ≤ 2*N - ((Finset.Ioo (N^2) ((N+1)^2)).filter fun n => scheduledHeadHits N n ≠ ∅).card := by
-  rw [← full_shell_prime_subtraction (by omega)]
+  rw [← full_shell_prime_subtraction (by linarith)]
   let pick (a : ℕ) := if a%12 = cofactorProductRail (N+1) then 2*B-a else a
   apply Finset.card_le_card_of_injOn pick
   · intro a ha
@@ -214,7 +227,21 @@ theorem shell_surplus_of_reflected_heads {N B : ℕ} (large : 5 ≤ N) (aligned 
     · have off : (2*B-a)%12 ≠ cofactorProductRail (N+1) := by
         have parity := (Finset.mem_filter.mp l).2.1
         obtain ⟨k,rfl⟩ := aligned
-        omega
+        intro hb
+        have hsum : a + (2 * (6 * k) - a) = 2 * (6 * k) := Nat.add_sub_of_le (by linarith)
+        have h12 : a % 12 = (2 * (6 * k) - a) % 12 := rail.trans hb.symm
+        have h4 : a % 4 = (2 * (6 * k) - a) % 4 := by
+          rw [← Nat.mod_mod_of_dvd a (show 4 ∣ 12 from ⟨3, rfl⟩), h12,
+              Nat.mod_mod_of_dvd (2 * (6 * k) - a) (show 4 ∣ 12 from ⟨3, rfl⟩)]
+        have hsum4 : (a + (2 * (6 * k) - a)) % 4 = 0 := by
+          rw [hsum, show 2 * (6 * k) = 4 * (3 * k) by ring, Nat.mul_mod_right]
+        rw [Nat.add_mod, ← h4] at hsum4
+        have hdiv := Nat.div_add_mod (a % 4) 2
+        have ho4 : (a % 4) % 2 = 1 :=
+          (Nat.mod_mod_of_dvd a (show 2 ∣ 4 from ⟨2, rfl⟩)).trans parity
+        rw [show a % 4 + a % 4 = 2 + 4 * ((a % 4) / 2) by linarith,
+            Nat.add_mul_mod_self_left] at hsum4
+        norm_num at hsum4
       rw [show pick a = 2*B-a from ite_eq_left rail]
       exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp u).1,shell_prime_off_tail_rail large u off⟩
     · rw [show pick a = a from ite_eq_right rail]
@@ -222,8 +249,10 @@ theorem shell_surplus_of_reflected_heads {N B : ℕ} (large : 5 ≤ N) (aligned 
   · intro a ha b hb eq
     have la := below a ha
     have lb := below b hb
+    have hsa : a + (2*B-a) = 2*B := Nat.add_sub_of_le (by linarith)
+    have hsb : b + (2*B-b) = 2*B := Nat.add_sub_of_le (by linarith)
     dsimp [pick] at eq
-    split_ifs at eq <;> omega
+    split_ifs at eq <;> linarith
 
 /-- A matched head on two protected rails is a zero-slack native FTDM
 Goldbach row. The endpoint shells may have different indices. -/
@@ -250,9 +279,9 @@ theorem legendre_of_primorial_extensions (W h : ℕ → ℕ) (base : 25 ≤ W 0)
     induction k with
     | zero => simp
     | succ k ih =>
-      have factor := Nat.mul_le_mul_right (W k) (show 3 ≤ 2*h k+1 by have := grows k; omega)
+      have factor := Nat.mul_le_mul_right (W k) (show 3 ≤ 2*h k+1 by linarith [grows k])
       rw [step]
-      omega
+      linarith
   have covered (k N : ℕ) (pos : 1 ≤ N) (inside : shellTop N < W k) :
       ∃ p, N^2 < p ∧ p < (N+1)^2 ∧ p.Prime := by
     induction k with
@@ -263,10 +292,12 @@ theorem legendre_of_primorial_extensions (W h : ℕ → ℕ) (base : 25 ≤ W 0)
       · have size := reach k
         have large : 5 ≤ N := by
           by_contra! small
-          have cap := Nat.mul_le_mul (show N ≤ 4 by omega) (show N+2 ≤ 6 by omega)
+          have hN4 : N ≤ 4 := by linarith [Nat.succ_le_of_lt small]
+          have cap := Nat.mul_le_mul hN4 (show N+2 ≤ 6 by linarith)
           unfold shellTop at prior
-          omega
-        obtain ⟨B,a,b,aligned,sum,ha,hb⟩ := hmatches k N large (by omega) (step k ▸ inside)
+          linarith [Nat.le_of_not_lt prior]
+        obtain ⟨B,a,b,aligned,sum,ha,hb⟩ :=
+          hmatches k N large (Nat.le_of_not_lt prior) (step k ▸ inside)
         have witness {n : ℕ} (row : n ∈ oddShellHead N) (prime : n.Prime) :
             ∃ p, N^2 < p ∧ p < (N+1)^2 ∧ p.Prime := by
           obtain ⟨lo,hi⟩ := Finset.mem_Ioo.mp (Finset.mem_filter.mp row).1
@@ -274,6 +305,6 @@ theorem legendre_of_primorial_extensions (W h : ℕ → ℕ) (base : 25 ≤ W 0)
         exact (reflected_head_pair_has_prime large aligned sum ha hb).elim (witness ha) (witness hb)
   intro N pos
   have bound := reach (shellTop N+1)
-  simpa only [sq] using covered (shellTop N+1) N pos (by omega)
+  simpa only [sq] using covered (shellTop N+1) N pos (by linarith)
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

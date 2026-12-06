@@ -327,3 +327,13 @@ The `159`-module canonical registry (`#001`–`#159`) above remains strictly fro
 | `33-M2b` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.HyperbolicSecantAndUsinhStripPositivityBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.HyperbolicSecantAndUsinhStripPositivityBridge` | `false` |
 | `33-M2c` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.HighConductorCentralNonvanishingAndRepulsionBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.HighConductorCentralNonvanishingAndRepulsionBridge` | `false` |
 | `33-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar25Run32V38MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar25Run32V38MasterBundleBridge` | `false` |
+
+## 9. Opt-In Research Namespace Addendum — Run 33 (v3.9.0 / Pillar 26, 5 New Modules)
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `34-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ProspectiveCollarSmoothSupportBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ProspectiveCollarSmoothSupportBridge` | `false` |
+| `34-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ForbiddenGapSelbergMajorantAndRayleighBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ForbiddenGapSelbergMajorantAndRayleighBridge` | `false` |
+| `34-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.SignedWickLowerTreeAndPurePrimeChainBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedWickLowerTreeAndPurePrimeChainBridge` | `false` |
+| `34-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ExactCubeExceptionAndGeneralizedWheelBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactCubeExceptionAndGeneralizedWheelBridge` | `false` |
+| `34-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar26Run33V39MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar26Run33V39MasterBundleBridge` | `false` |

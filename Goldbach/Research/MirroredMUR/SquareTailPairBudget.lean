@@ -26,18 +26,23 @@ theorem canonical_cutoff_subcubic {S : ℕ} (large : 4 ≤ S) :
   · have small_cube (n k : ℕ) (lo : 4 ≤ n) (hi : n < 9) (cap : k < 5)
         (sqr : k*k ≤ 2*n+3) : (n+1)^2 ≤ (n+1-k+1)^3 := by
       interval_cases n <;> interval_cases k <;> norm_num at *
-    exact small_cube S _ large small (Nat.sqrt_lt.mpr (by omega)) (Nat.sqrt_le _)
+    exact small_cube S _ large small (Nat.sqrt_lt.mpr (by linarith)) (Nat.sqrt_le _)
   let k := (2*S+3).sqrt
   have sqr : k*k ≤ 2*S+3 := Nat.sqrt_le _
+  have hS9 : 9 ≤ S := Nat.le_of_not_lt small
   have twice : 2*k ≤ S+2 := by
     by_contra! off
-    have lower := Nat.mul_le_mul (by omega : S+3 ≤ 2*k) (by omega : S+3 ≤ 2*k)
-    have quad := Nat.mul_le_mul_right S (show 9 ≤ S by omega)
+    have hlow : S+3 ≤ 2*k := Nat.succ_le_of_lt off
+    have lower := Nat.mul_le_mul hlow hlow
+    have quad := Nat.mul_le_mul_right S hS9
     nlinarith only [lower, quad, sqr, large]
-  have sum : shellSourceCutoff S+k=S+1 := by unfold shellSourceCutoff; change S+1-k+k=S+1; omega
+  have sum : shellSourceCutoff S+k=S+1 := by
+    unfold shellSourceCutoff
+    change S+1-k+k=S+1
+    exact Nat.sub_add_cancel (by linarith)
   let z := shellSourceCutoff S+1
-  have enough : 4 ≤ z := by dsimp [z]; omega
-  have half : S+1 ≤ 2*z := by dsimp [z]; omega
+  have enough : 4 ≤ z := by dsimp [z]; linarith
+  have half : S+1 ≤ 2*z := by dsimp [z]; linarith
   have sqBound := Nat.mul_le_mul half half
   have cubeBound := Nat.mul_le_mul_right (z*z) enough
   change (S+1)^2 ≤ z^3
@@ -49,8 +54,11 @@ private theorem tail_near {S q : ℕ} (large : 3 ≤ S) (above : shellSourceCuto
   let t := (2*S+3).sqrt-2
   change t*(t+4) < 2*S at band
   change shellSourceCutoff S = S-(t+1) at cap
-  have small : S-q ≤ t := by omega
-  have mono := Nat.mul_le_mul small (by omega : S-q+4 ≤ t+4)
+  have small : S-q ≤ t := by
+    have hq : S-(t+1)+1 ≤ q := Nat.succ_le_of_lt (cap ▸ above)
+    have hS : S ≤ S-(t+1)+(t+1) := Nat.le_add_of_sub_le le_rfl
+    exact Nat.sub_le_iff_le_add.mpr (by linarith)
+  have mono := Nat.mul_le_mul small (Nat.add_le_add_right small 4)
   have center := Nat.sub_add_cancel top
   nlinarith only [mono, band, center]
 
@@ -60,7 +68,7 @@ theorem earlier_tail_addresses_eq {width S : ℕ} (pos : 0 < width) (large : 4 �
     earlierTailAddresses width S = (oddShellHead S).filter (fun n => ¬n.Prime) := by
   classical
   have cube := canonical_cutoff_subcubic large
-  have s3 : 3 ≤ S := by omega
+  have s3 : 3 ≤ S := by linarith
   ext n
   constructor
   · intro member
@@ -68,15 +76,16 @@ theorem earlier_tail_addresses_eq {width S : ℕ} (pos : 0 < width) (large : 4 �
     obtain ⟨win, above, top, oq⟩ := Finset.mem_filter.mp hq
     obtain ⟨_, pp, rp⟩ := (ForwardBitmapStepping.mem_frameWinners pos).mp win
     let j := S-q
-    have center : q+j=S := by dsimp [j]; omega
+    have center : q+j=S := Nat.add_sub_of_le top
     have near : j*(j+2)<2*q := tail_near s3 above top
     have rank := (only_first_shell_rise near).mpr rfl
-    have eq : 2*(S+1)-q = q+2*j+2*1 := by omega
+    have eq : 2*(S+1)-q = q+2*j+2*1 := Nat.sub_eq_of_eq_add (by linarith)
     have clip := (shell_rise_iff_physical_clip q j 1).mp rank
     rw [center, ← eq] at clip
-    have clear := (head_clear_product_iff_cofactor_prime pp above (by omega : q ≤ 2*(S+1)-q)
+    have clear := (head_clear_product_iff_cofactor_prime pp above (by rw [eq]; linarith : q ≤ 2*(S+1)-q)
       (clip.2.trans_le cube)).mpr rp
-    have parity : (2*(S+1)-q)%2=1 := by omega
+    have parity : (2*(S+1)-q)%2=1 := by
+      rw [eq, show q+2*j+2*1 = q+2*(j+1) by ring, Nat.add_mul_mod_self_left, oq]
     exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr clip,
       by rw [tailProduct, Nat.mul_mod, oq, parity],
       (scheduled_head_empty ..).mpr clear⟩, Nat.not_prime_mul pp.ne_one rp.ne_one⟩
@@ -85,36 +94,46 @@ theorem earlier_tail_addresses_eq {width S : ℕ} (pos : 0 < width) (large : 4 �
     obtain ⟨clip, on, head⟩ := Finset.mem_filter.mp hh
     obtain ⟨lo,hi⟩ := Finset.mem_Ioo.mp clip
     obtain ⟨_, cap⟩ := canonical_shell_band s3
+    let t := (2*S+3).sqrt-2
+    change shellSourceCutoff S = S-(t+1) at cap
     obtain ⟨q,j,pp,oq,hit,center,small⟩ := missed_shell_owner s3 lo hi on composite (cap ▸ head)
-    have above : shellSourceCutoff S < q := by omega
-    have top : q ≤ S := by omega
+    have above : shellSourceCutoff S < q := by
+      rw [cap]
+      by_cases h : t+1 ≤ S
+      · linarith [Nat.sub_add_cancel h]
+      · rw [Nat.sub_eq_zero_of_le (Nat.lt_of_not_ge h).le]
+        exact pp.pos
+    have top : q ≤ S := by linarith
     have near : j*(j+2) < 2*q := by
-      simpa only [show S-q=j by omega] using tail_near s3 above top
+      simpa only [show S-q=j from Nat.sub_eq_of_eq_add (by linarith)] using tail_near s3 above top
     have sq : q*q ≤ n := by
       have le := Nat.mul_le_mul top top
       nlinarith only [lo, le]
     have pulse : onsetPulse q n=1 := by rw [onsetPulse_eq pp.pos, ite_eq_left ⟨sq,hit⟩]
-    have frame := (shell_owner_iff_earlier_frame pos pp (by have := pp.two_le; omega) above
+    have q3 : 3 ≤ q := Nat.succ_le_of_lt (lt_of_le_of_ne pp.two_le fun h => by
+      rw [← h, Nat.mod_self] at oq; exact Nat.zero_ne_one oq)
+    have frame := (shell_owner_iff_earlier_frame pos pp q3 above
       (hi.trans_le cube)).mp ⟨center ▸ lo, center ▸ hi, (scheduled_head_empty ..).mp head, pulse⟩
     obtain ⟨h, rank, win, _, address⟩ := frame
     obtain rfl := (only_first_shell_rise near).mp rank
     rw [← center] at win
     refine Finset.mem_image.mpr ⟨q, Finset.mem_filter.mpr ⟨win,above,top,oq⟩, ?_⟩
-    rw [address,tailProduct,show 2*(S+1)-q=q+2*j+2*1 by omega]
+    rw [address,tailProduct,show 2*(S+1)-q=q+2*j+2*1 from Nat.sub_eq_of_eq_add (by linarith)]
 
 /-- Below the midpoint the product fixes the lower factor uniquely,
 including a query at a position outside the list of actual sources. -/
 theorem tail_product_injective {S q r : ℕ} (left : q ≤ S) (right : r ≤ S)
     (eq : tailProduct S q = tailProduct S r) : q = r := by
   have factor (x : ℕ) (h : x ≤ S) : tailProduct S x+(S+1-x)^2=(S+1)^2 := by
-    have one := Nat.sub_add_cancel (by omega : x ≤ S+1)
-    have two := Nat.sub_add_cancel (by omega : x ≤ 2*(S+1))
+    have one := Nat.sub_add_cancel (by linarith : x ≤ S+1)
+    have two := Nat.sub_add_cancel (by linarith : x ≤ 2*(S+1))
     unfold tailProduct
     nlinarith [congrArg (x*·) two, congrArg (·^2) one]
-  have equal : (S+1-q)^2=(S+1-r)^2 := by have := factor q left; have := factor r right; omega
+  have equal : (S+1-q)^2=(S+1-r)^2 := by linarith [factor q left, factor r right]
   have roots := congrArg Nat.sqrt equal
   simp only [Nat.sqrt_eq'] at roots
-  omega
+  linarith [Nat.sub_add_cancel (show q ≤ S+1 by linarith),
+    Nat.sub_add_cancel (show r ≤ S+1 by linarith)]
 
 theorem earlier_tail_card (width S : ℕ) :
     (earlierTailAddresses width S).card = (earlierTailSources width S).card := by
@@ -127,7 +146,7 @@ theorem shell_head_balance {width S : ℕ} (pos : 0 < width) (large : 4 ≤ S) :
     (shortShellForecast S).card+(earlierTailSources width S).card = (oddShellHead S).card := by
   rw [← earlier_tail_card, earlier_tail_addresses_eq pos large]
   have allPrimes : (oddShellHead S).filter Nat.Prime = shortShellForecast S := by
-    rw [short_shell_forecast_eq_primes (by omega)]
+    rw [short_shell_forecast_eq_primes (by linarith)]
     ext n
     simp only [oddShellHead, Finset.mem_filter]
     constructor
@@ -147,17 +166,17 @@ theorem legendre_iff_earlier_head_excess {width : ℕ} (pos : 0 < width) :
   rw [legendre_iff_short_forecast_nonempty]
   constructor
   · intro leg S large
-    have existsPrime := Finset.card_pos.mpr (leg S (by omega))
+    have existsPrime := Finset.card_pos.mpr (leg S (by linarith))
     have balance := shell_head_balance pos large
-    omega
+    linarith
   · intro room S large
     by_cases four : 4 ≤ S
     · apply Finset.card_pos.mp
       have strict := room S four
       have balance := shell_head_balance pos four
-      omega
-    · obtain rfl : S=3 := by omega
-      rw [short_shell_forecast_eq_primes (by omega)]
+      linarith
+    · obtain rfl : S = 3 := Nat.le_antisymm (Nat.le_of_lt_succ (Nat.lt_of_not_ge four)) large
+      rw [short_shell_forecast_eq_primes le_rfl]
       exact ⟨11, Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr ⟨by norm_num,by norm_num⟩,by norm_num⟩⟩
 
 def pairedShellHead (E L U : ℕ) (C : Finset ℕ) : Finset ℕ :=
@@ -200,7 +219,7 @@ theorem folded_tail_balance {E L U width : ℕ} (pos : 0 < width) (l4 : 4 ≤ L)
   have forecast : D \ (low ∪ high) = D ∩ FlickerFTDMTransmission.frameWinners width E :=
     folded_tail_forecast pos l4 u4 C oriented
   rw [forecast] at total
-  omega
+  linarith
 
 /-- Any clipped head population in excess of the two earlier native pair
 counts forces that many winners at the prescribed target. -/
@@ -222,7 +241,7 @@ theorem paired_earlier_budget {E L U width : ℕ} (pos : 0 < width) (l4 : 4 ≤ 
           ⟨ca,(ForwardBitmapStepping.mem_frameWinners pos).mpr ⟨legal,lp,up⟩⟩))
       · apply Finset.mem_union_right
         exact Finset.mem_image.mpr ⟨E-a, (earlier_tail_addresses_eq pos u4).symm ▸
-          Finset.mem_filter.mpr ⟨hu,up⟩, by omega⟩
+          Finset.mem_filter.mpr ⟨hu,up⟩, Nat.sub_sub_self (legal.2.trans (Nat.div_le_self E 2))⟩
     · apply Finset.mem_union_left
       apply Finset.mem_union_right
       change a ∈ earlierTailAddresses width L
@@ -235,6 +254,6 @@ theorem paired_earlier_budget {E L U width : ℕ} (pos : 0 < width) (l4 : 4 ≤ 
     Finset.card_image_le.trans_eq (earlier_tail_card ..)
   have lcard : lower.card = (earlierTailSources width L).card := earlier_tail_card ..
   change _ ≤ winners.card+_+_
-  omega
+  linarith
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

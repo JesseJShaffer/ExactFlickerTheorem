@@ -20,7 +20,7 @@ private theorem shell_top_succ (S : ℕ) : shellTop S + 1 = (S+1)^2 := by
   ring
 
 private theorem shell_top_three {S : ℕ} (pos : 1 ≤ S) : 3 ≤ shellTop S :=
-  Nat.mul_le_mul pos (by omega : 3 ≤ S+2)
+  Nat.mul_le_mul pos (Nat.add_le_add_right pos 2 : 3 ≤ S+2)
 
 /-- The predecessor lies strictly in this shell, whose index is maximal
 among all occupied indices up to S. This includes the first shell. -/
@@ -33,8 +33,8 @@ theorem last_occupied_square_shell {S : ℕ} (pos : 1 ≤ S) :
   have pl : p < (S+1)*(S+1) := by
     have limit := shell_top_succ S
     rw [sq] at limit
-    dsimp [p]
-    omega
+    rw [← limit]
+    exact Nat.lt_succ_of_le top
   have lower : p.sqrt^2 < p := by
     have le : p.sqrt^2 ≤ p := by simpa [sq] using Nat.sqrt_le p
     apply lt_of_le_of_ne le
@@ -44,14 +44,15 @@ theorem last_occupied_square_shell {S : ℕ} (pos : 1 ≤ S) :
       intro eq
       rw [eq, one_mul] at exactSquare
       change 3 ≤ p at three
-      omega
+      rw [← exactSquare] at three
+      exact Nat.not_succ_le_zero 1 (Nat.le_of_succ_le_succ three)
     exact Nat.not_prime_mul notOne notOne ((congrArg Nat.Prime exactSquare).mpr prime)
   refine ⟨prime, Nat.le_of_lt_succ (Nat.sqrt_lt.mpr pl), lower, Nat.lt_succ_sqrt' p, ?_⟩
   rintro t ht ⟨r, rp, lowerR, upperR⟩
   have limit : (t+1)^2 ≤ shellTop S+1 := by
     rw [shell_top_succ, sq, sq]
-    exact Nat.mul_le_mul (by omega) (by omega)
-  have rp_le : r ≤ p := greatest r rp (by omega)
+    exact Nat.mul_le_mul (Nat.add_le_add_right ht 1) (Nat.add_le_add_right ht 1)
+  have rp_le : r ≤ p := greatest r rp (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le upperR limit))
   exact Nat.le_sqrt.mpr (by simpa only [sq] using lowerR.le.trans rp_le)
 
 /-- Zero backward slack is equivalent to Legendre at the prescribed index. -/
@@ -61,7 +62,8 @@ theorem zero_shell_slack_iff {S : ℕ} (pos : 1 ≤ S) :
   unfold backwardShellSlack
   constructor
   · intro zero
-    have eq : (floorPrime (shellTop S)).sqrt = S := by omega
+    have eq : (floorPrime (shellTop S)).sqrt = S :=
+      le_antisymm earlier (Nat.sub_eq_zero_iff_le.mp zero)
     rw [eq] at lo hi
     exact ⟨_, prime, lo, hi⟩
   · intro win
@@ -74,16 +76,18 @@ theorem shell_slack_step_of_empty {S : ℕ} (pos : 1 ≤ S)
     backwardShellSlack (S+1) = backwardShellSlack S + 1 := by
   obtain ⟨oldPrime, oldLe, oldLo, oldHi, oldMax⟩ := last_occupied_square_shell pos
   obtain ⟨newPrime, newLe, newLo, newHi, newMax⟩ :=
-    last_occupied_square_shell (S := S+1) (by omega)
+    last_occupied_square_shell (S := S+1) (pos.trans (Nat.le_succ S))
   have strict : (floorPrime (shellTop (S+1))).sqrt ≤ S := by
     by_contra! after
-    have eq : (floorPrime (shellTop (S+1))).sqrt = S+1 := by omega
+    have eq : (floorPrime (shellTop (S+1))).sqrt = S+1 :=
+      le_antisymm newLe (Nat.succ_le_of_lt after)
     rw [eq] at newLo newHi
     exact empty ⟨_, newPrime, newLo, newHi⟩
   have upper := oldMax _ strict ⟨_, newPrime, newLo, newHi⟩
-  have lower := newMax _ (oldLe.trans (by omega)) ⟨_, oldPrime, oldLo, oldHi⟩
+  have lower := newMax _ (oldLe.trans (Nat.le_succ S)) ⟨_, oldPrime, oldLo, oldHi⟩
   unfold backwardShellSlack
-  omega
+  rw [le_antisymm upper lower]
+  exact Nat.sub_add_comm oldLe
 
 /-- The slack at the end of any consecutive empty run is at least its length. -/
 theorem empty_run_le_shell_slack {first S : ℕ} (pos : 1 ≤ S) (start : first ≤ S)
@@ -94,7 +98,12 @@ theorem empty_run_le_shell_slack {first S : ℕ} (pos : 1 ≤ S) (start : first 
     by_contra! inside
     exact empty _ inside earlier ⟨_, prime, lo, hi⟩
   unfold backwardShellSlack
-  omega
+  exact Nat.le_sub_of_add_le (calc
+    S - first + 1 + (floorPrime (shellTop S)).sqrt
+      = S - first + ((floorPrime (shellTop S)).sqrt + 1) := by
+          rw [Nat.add_assoc, Nat.add_comm 1]
+    _ ≤ S - first + first := Nat.add_le_add_left (Nat.succ_le_of_lt before) _
+    _ = S := Nat.sub_add_cancel start)
 
 /-- Crossing d whole shell boundaries consumes at least d*(S+t+2) units
 of physical predecessor gap, where t is the last occupied shell index. -/
@@ -111,7 +120,10 @@ theorem shell_slack_cost {S : ℕ} (pos : 1 ≤ S) :
     rw [shell_top_succ, ← add]
     ring
   change d*(S+t+2) ≤ shellTop S-p
-  omega
+  exact Nat.le_sub_of_add_le (Nat.le_of_succ_le_succ (calc
+    d*(S+t+2)+p+1 = (p+1)+d*(S+t+2) := by ring
+    _ ≤ (t+1)^2+d*(S+t+2) := Nat.add_le_add_right (Nat.succ_le_of_lt upper) _
+    _ = shellTop S+1 := eq))
 
 /-- Integer form of the short-interval transfer. At any endpoint B where
 the predecessor gap satisfies g^40 ≤ B^21, the shell slack satisfies d^20 < S. -/
@@ -120,14 +132,16 @@ theorem shell_slack_twentieth_power {S : ℕ} (pos : 1 ≤ S)
     (backwardShellSlack S)^20 < S := by
   let d := backwardShellSlack S
   have cost : d*(S+2) ≤ shellTop S-floorPrime (shellTop S) :=
-    (Nat.mul_le_mul_left _ (by omega)).trans (shell_slack_cost pos)
+    (Nat.mul_le_mul_left _
+      (Nat.add_le_add_right (Nat.le_add_right S (floorPrime (shellTop S)).sqrt) 2)).trans
+      (shell_slack_cost pos)
   by_contra! large
   change S ≤ d^20 at large
   have square : S^2 ≤ d^40 := by
     simpa only [← pow_mul] using Nat.pow_le_pow_left large 2
   have grow : S^19 < (S+2)^19 := by
     gcongr
-    omega
+    exact Nat.lt_add_of_pos_right Nat.zero_lt_two
   have strict : (shellTop S)^21 < (shellTop S)^21 := calc
     (shellTop S)^21 = (S^2 * S^19)*(S+2)^21 := by rw [shellTop, mul_pow, ← pow_add]
     _ < (S^2 * (S+2)^19)*(S+2)^21 :=
@@ -151,15 +165,20 @@ theorem last_shell_prime_has_unit_amplitude {S ws z : ℕ} (pos : 1 ≤ S)
   let t := p.sqrt
   obtain ⟨prime, _, lo, hi, _⟩ := last_occupied_square_shell pos
   have lower : t^2 < p := lo
-  have upper : p ≤ shellTop t := by have := shell_top_succ t; change p < (t+1)^2 at hi; omega
+  have upper : p ≤ shellTop t := by
+    have hlt : p < shellTop t + 1 := by
+      rw [shell_top_succ]
+      exact hi
+    exact Nat.le_of_lt_succ hlt
   have shell : SingleSquareShell t (t^2+1) (shellTop t) :=
-    ⟨by omega, by omega, by have := shell_top_succ t; omega⟩
+    ⟨Nat.lt_succ_self _, (Nat.succ_le_of_lt lower).trans upper,
+      by rw [← shell_top_succ t]; exact Nat.lt_succ_self _⟩
   have free (q : ℕ) (qp : q.Prime) (small : q ≤ z) : ¬q ∣ p := by
     intro divides
-    have same := (Nat.prime_dvd_prime_iff_eq qp prime).mp divides
+    have same : q = p := (Nat.prime_dvd_prime_iff_eq qp prime).mp divides
     have less : t < p := Nat.sqrt_lt_self prime.one_lt
     change z ≤ t at below
-    omega
+    exact ((small.trans below).trans_lt less).ne same
   have live : p ∈ bp1RoughSurvivors ws z (t^2+1) (shellTop t) :=
     Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨lower, upper⟩, prime.two_le,
       Nat.coprime_of_dvd (fun q qp hit hw => free q qp (headFits q qp hw) hit), free⟩
