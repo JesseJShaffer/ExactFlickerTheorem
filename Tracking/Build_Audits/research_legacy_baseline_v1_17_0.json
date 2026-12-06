@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-06",
-  "total_research_files": 718,
-  "baselined_files_with_debt": 216,
-  "zero_debt_files": 502,
+  "total_research_files": 726,
+  "baselined_files_with_debt": 212,
+  "zero_debt_files": 514,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -421,14 +421,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/CayleyShieldWaveWindow.lean": {
-      "lia": 0,
-      "omega": 14,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/CofactorPrimalityAndBatch7Transfers.lean": {
       "lia": 37,
       "omega": 0,
@@ -464,14 +456,6 @@
     "Goldbach/Research/PairedContinuation/DiscreteAbelAndPincerCalculus.lean": {
       "lia": 9,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/DonorStridePacking.lean": {
-      "lia": 0,
-      "omega": 11,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -685,14 +669,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/PeanoOwnerWindow.lean": {
-      "lia": 0,
-      "omega": 9,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/PrimorialPkLimitsAndAllKReciprocityTower.lean": {
       "lia": 29,
       "omega": 0,
@@ -824,14 +800,6 @@
     "Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean": {
       "lia": 47,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/WaveOwnerCount.lean": {
-      "lia": 0,
-      "omega": 10,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

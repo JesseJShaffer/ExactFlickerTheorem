@@ -39,20 +39,21 @@ theorem mem_head {n Q L H : ℕ} :
   · rintro ⟨hI,hn,ho,h⟩
     refine ⟨hI,⟨hn,ho⟩,fun p hit => ?_⟩
     obtain ⟨⟨⟨h3,hq⟩,hzero⟩,hs,hd⟩ := hit
-    exact h p h3 hq ((c04_prime_iff_unit_terminal (by omega : 2 ≤ p)).1.mpr
+    exact h p h3 hq ((c04_prime_iff_unit_terminal (Nat.le_trans (Nat.le_succ 2) h3)).1.mpr
       (Finset.eq_empty_iff_forall_notMem.mpr hzero))
       ⟨hs,Nat.dvd_of_mod_eq_zero hd⟩
 
 private theorem least_future {Q L H n : ℕ} (h : n ∈ smallRootSurvivorSetRQ Q L H)
     (hc : ¬n.Prime) : n.minFac ∈ futureSources Q H := by
   obtain ⟨hI,hn,ho,hh⟩ := mem_head.mp h
-  have hp := Nat.minFac_prime (by omega : n ≠ 1)
+  have hp := Nat.minFac_prime (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two hn))
   have hd := Nat.minFac_dvd n
-  have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) hc
+  have hsq := Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) hc
   have h3 : 3 ≤ n.minFac := by
     have h2 := hp.two_le
-    have hne : n.minFac ≠ 2 := fun he => (by omega : ¬2 ∣ n) (he ▸ hd)
-    omega
+    have hne : n.minFac ≠ 2 := fun he =>
+      Nat.one_ne_zero (ho.symm.trans (Nat.mod_eq_zero_of_dvd (he ▸ hd : 2 ∣ n)))
+    exact Nat.succ_le_of_lt (lt_of_le_of_ne h2 (Ne.symm hne))
   have hl : Q < n.minFac := by
     by_contra! low
     exact hh _ h3 low hp ⟨by simpa only [sq] using hsq,hd⟩
@@ -72,8 +73,9 @@ theorem future_union {Q L H : ℕ} {S : Finset ℕ} (hs : S ⊆ smallRootSurvivo
   · intro h
     obtain ⟨hn,hc⟩ := Finset.mem_filter.mp h
     have hh := (mem_head.mp (hs hn)).2.1
+    have hsq := Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.zero_lt_two hh) hc
     exact Finset.mem_biUnion.mpr ⟨n.minFac,least_future (hs hn) hc,Finset.mem_filter.mpr
-      ⟨hn,by simpa only [sq] using Nat.minFac_sq_le_self (by omega : 0 < n) hc,Nat.minFac_dvd n⟩⟩
+      ⟨hn,by simpa only [sq] using hsq,Nat.minFac_dvd n⟩⟩
 
 private theorem unique_future {Q L H z p n : ℕ} (hn : n ∈ smallRootSurvivorSetRQ Q L H)
     (hz : IsNextPrimeAboveCutoff Q z) (hsize : H < z^3) (hp : p ∈ futureSources Q H)
@@ -91,10 +93,11 @@ private theorem unique_future {Q L H z p n : ℕ} (hn : n ∈ smallRootSurvivorS
   have hkpr : k.Prime := by
     by_contra hkc
     have hk2 := hpr.two_le.trans hk
-    have hkm := Nat.minFac_prime (by omega : k ≠ 1)
+    have hkm := Nat.minFac_prime (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two hk2))
     have hdkn : k.minFac ∣ n := (Nat.minFac_dvd k).trans (hnk ▸ dvd_mul_left k p)
     have hzk := hr.trans (Nat.minFac_le_of_dvd hkm.two_le hdkn)
-    have hkz := (Nat.pow_le_pow_left hzk 2).trans (Nat.minFac_sq_le_self (by omega) hkc)
+    have hkz := (Nat.pow_le_pow_left hzk 2).trans
+      (Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.zero_lt_two hk2) hkc)
     have hprod := Nat.mul_le_mul hzp hkz
     have hhi := (Finset.mem_Icc.mp hI).2
     nlinarith [hprod]
@@ -120,7 +123,7 @@ theorem subcubic_mass {Q L H z : ℕ} {S : Finset ℕ} (hs : S ⊆ smallRootSurv
       obtain ⟨hn,hc⟩ := Finset.mem_filter.mp hn
       have h2 := (mem_head.mp (hs hn)).2.1
       rw [← hp']
-      have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) hc
+      have hsq := Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.zero_lt_two h2) hc
       exact Finset.mem_filter.mpr ⟨hn,by simpa only [sq] using hsq,Nat.minFac_dvd n⟩
     · intro h
       obtain ⟨hn,hon,hd⟩ := Finset.mem_filter.mp h
@@ -160,7 +163,7 @@ theorem native_rq_tq_exact {Q L H z : ℕ} (hz : IsNextPrimeAboveCutoff Q z) (hs
       congr 1
   rw [← heq,hbudget]
   change R.card - _ = _
-  omega
+  exact Nat.sub_eq_of_eq_add hmass.symm
 
 /-- The donor is a certified prime B-d, so every remaining loss belongs
 to its reflected address i+d. This counts successful donor rows with

@@ -5,18 +5,21 @@ public import Goldbach.Research.PairedContinuation.Pillar18Run25V31MasterBundleB
 public import Goldbach.Research.PairedContinuation.Pillar19Run26V32MasterBundleBridge
 public import Goldbach.Research.PairedContinuation.Pillar20Run27V33MasterBundleBridge
 public import Goldbach.Research.PairedContinuation.Pillar21Run28V34MasterBundleBridge
+public import Goldbach.Research.PairedContinuation.Pillar22Run29V35MasterBundleBridge
 
 /-!
-# ExactFlickerTheorem `v3.4.0` Continuation Master Capstone (Pillars 1–21 & Kurama Tails 1–8)
+# ExactFlickerTheorem `v3.5.0` Continuation Master Capstone (Pillars 1–22 & Kurama Tails 1–8)
 
 Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` analytic imports, `0` forbidden tokens) continuation capstone
 importing the frozen `875`-line `v1–v3.0.0` capstone `ExactFlickerFrameworkMasterCapstone`
 (Pillars `1–17`, strictly untouched) alongside `Pillar18Run25V31MasterBundleBridge` (`26-M4b`,
 Run 25 / `v3.1.0` Pillar 18), `Pillar19Run26V32MasterBundleBridge` (`27-M5b`, Run 26 /
 `v3.2.0` Pillar 19 + `KuramaTails1To8Sealed`), `Pillar20Run27V33MasterBundleBridge` (`28-M4`,
-Run 27 / `v3.3.0` Pillar 20), and `Pillar21Run28V34MasterBundleBridge` (`29-M4`, Run 28 /
-`v3.4.0` Pillar 21: Astra sealed Phase 5 + `Saito v12` smoothed gems, hyperbola dual split,
-telescoped Chebyshev/Wallis shell, two-scale `kFlog`/`FLog` lift, and `20M`/`50M` Tail-9 closure).
+Run 27 / `v3.3.0` Pillar 20), `Pillar21Run28V34MasterBundleBridge` (`29-M4`, Run 28 /
+`v3.4.0` Pillar 21), and `Pillar22Run29V35MasterBundleBridge` (`30-M4`, Run 29 / `v3.5.0`
+Pillar 22: Astra Phase 6 sharp `C₁ = 1/4` Euler–Maclaurin gem & universal `(ω, Ω)` / `16^n`
+Wallis lift + `Saito v13` dyadic Walsh–Parseval, ratchet flat-crown, hybrid dual-collapse, and
+conserved head–tail sweet-spot closure).
 -/
 
 namespace ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone
@@ -26,6 +29,7 @@ open Pillar18Run25V31MasterBundleBridge
 open Pillar19Run26V32MasterBundleBridge
 open Pillar20Run27V33MasterBundleBridge
 open Pillar21Run28V34MasterBundleBridge
+open Pillar22Run29V35MasterBundleBridge
 
 set_option autoImplicit false
 @[expose] public section
@@ -174,6 +178,43 @@ theorem exactFlickerTheorem_v3_4_0_master_capstone :
     ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt, h20⟩
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
     h20, pillar21_run28_v34_master_bridge⟩
+
+/-- **Pillar 22 (`Run 29` / `v3.5.0`) Master Bridge:** pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` analytic
+    imports) aggregation of all `6` pure-discrete Pillar 22 leaves (`30-M1a/b`, `30-M2a..d`):
+    Astra Phase 6 sharp `C₁ = 1/4` Euler–Maclaurin quadratic gem & universal 2D `(ω, Ω)` /
+    `16^n` Wallis pincer / `(n, 2n]` Chebyshev legs; `Saito v13` dyadic zero-carry & Walsh–
+    Parseval (`LMT-GUARD-20`), ratchet wing / flat-crown cross-shell geometry (`LMT-GUARD-21`),
+    hybrid 3-family dual collapse (`LMT-GUARD-22`), and conserved head–tail dyadic sweet-spot
+    ledger (`GB-GUARD-T9-02`). Companion pure-`ℚ` `RiemannHypothesisResearch` bridge (`30-M3a`
+    `CubicShellReaimedKernelAndBlockWeilBridge`, `ERH-GUARD-10`) remains strictly isolated under
+    `RiemannHypothesis/Research/` (`LAW-4`). -/
+def Pillar22Run29V35MasterBridge : Prop := Pillar22Run29V35MasterBundle
+
+/-- Unconditional proof of `Pillar22Run29V35MasterBridge`. -/
+theorem pillar22_run29_v35_master_bridge : Pillar22Run29V35MasterBridge :=
+  pillar22_run29_v35_master_bundle
+
+/-- **ExactFlickerTheorem `v3.5.0` Master Capstone (Pillars 1–22 & Kurama Tails 1–8 Sealed):**
+    combines the `v3.4.0` Pillars `1–21` + `KuramaTails1To8Sealed` master capstone with Pillar `22`
+    (`Run 29` / `v3.5.0`), 100% pure discrete (`ℕ`/`ℤ`/`ℚ`), zero forbidden tokens, and zero edits
+    to Pillars `1–21`. -/
+theorem exactFlickerTheorem_v3_5_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge ∧
+    Pillar14Run21SingleSumUnifiedLadderSelbergAndReversePlacementBridge ∧
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge ∧
+    Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge ∧ Pillar17Run24V3MasterBridge ∧
+    Pillar18Run25V31MasterBridge ∧ Pillar19Run26V32MasterBridge ∧ KuramaTails1To8Sealed ∧
+    Pillar20Run27V33MasterBridge ∧ Pillar21Run28V34MasterBridge ∧ Pillar22Run29V35MasterBridge := by
+  rcases exactFlickerTheorem_v3_4_0_master_capstone with
+    ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt, h20, h21⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
+    h20, h21, pillar22_run29_v35_master_bridge⟩
 
 end
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone

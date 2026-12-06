@@ -63,14 +63,16 @@ theorem fullWaveCount (P : Finset ℕ) (hp : ∀ p ∈ P, p.Prime) (E L : ℕ)
   have per : Function.Periodic (fun a : ℕ => a.Coprime W ∧ (a+g).Coprime W) W := by
     intro a
     dsimp only
-    rw [show a+W+g = (a+g)+W by omega, Nat.coprime_add_self_left, Nat.coprime_add_self_left]
+    rw [Nat.add_right_comm a W g, Nat.coprime_add_self_left, Nat.coprime_add_self_left]
   have carrier : rawWindow W E L = (Finset.Ico L (L+W)).filter
       (fun a => a.Coprime W ∧ (a+g).Coprime W) := by
     apply Finset.filter_congr
     intro a ha
     have hh := (Finset.mem_Ico.mp ha).2
     change L+W ≤ E+1 at hclip
-    have eqn : (E-a)+(a+g)=E*W := by omega
+    have haE : a ≤ E := Nat.le_of_lt_succ (lt_of_lt_of_le hh hclip)
+    have eqn : (E-a)+(a+g)=E*W := by
+      rw [← Nat.add_assoc (E-a) a g, Nat.sub_add_cancel haE, Nat.add_comm E g, hsum]
     exact and_congr_right' (oppositeCoprime (eqn ▸ dvd_mul_left W E))
   have phases : (Finset.range W).filter (fun a => a.Coprime W ∧ (a+g).Coprime W) =
       wAdmissiblePhases W g := by ext a; simp [wAdmissiblePhases,unitCarrier,and_assoc]
@@ -97,10 +99,11 @@ theorem fullWavesCount (P : Finset ℕ) (hp : ∀ p ∈ P, p.Prime) (E L k : ℕ
     change L+(k+1)*W ≤ E+1 at hclip
     change ((Finset.Ico L (L+(k+1)*W)).filter _).card = (k+1)*_
     rw [Nat.succ_mul, ← Nat.add_assoc] at hclip ⊢
-    rw [← Finset.Ico_union_Ico_eq_Ico (b := L+k*W) (by omega) (by omega),
+    rw [← Finset.Ico_union_Ico_eq_Ico (b := L+k*W)
+          (Nat.le_add_right L (k*W)) (Nat.le_add_right (L+k*W) W),
         Finset.filter_union, Finset.card_union_of_disjoint
           (Finset.disjoint_filter_filter (Finset.Ico_disjoint_Ico_consecutive _ _ _))]
-    have hfirst := ih (show L+k*W ≤ E+1 by omega)
+    have hfirst := ih ((Nat.le_add_right (L+k*W) W).trans hclip)
     have hlast := fullWaveCount P hp E (L+k*W) hclip
     rw [hfirst, Nat.succ_mul]
     exact congrArg (_ + ·) hlast
@@ -113,11 +116,11 @@ theorem fullWaveNonempty (z M L : ℕ) (hclip : L+primorialUpTo z ≤ 2*M+1) :
     (2*M) L hclip]
   apply Finset.prod_pos
   intro p hp
-  have h2 := (mem_derivedGeneratorFinset_iff_prime.mp hp).2.two_le
+  have hpp := (mem_derivedGeneratorFinset_iff_prime.mp hp).2
   split_ifs with hd
-  · omega
+  · exact Nat.sub_pos_of_lt hpp.one_lt
   · have hne : p ≠ 2 := fun he => hd (he ▸ dvd_mul_right 2 M)
-    omega
+    exact Nat.sub_pos_of_lt (lt_of_le_of_ne hpp.two_le hne.symm)
 
 /-- At fixed radius, increasing the midpoint by k waves advances the target
 by 2k waves. Both translated endpoint masks are retained past the prefix seeds. -/
@@ -128,13 +131,25 @@ theorem doubledWaveTransport {M r z : ℕ} (hr : r ≤ M) (hl : 2 ≤ M-r) (hz :
     (earlierOwnersClear W (z+1) ((M+k*W)-r) ↔ earlierOwnersClear W (z+1) (M-r)) ∧
     (earlierOwnersClear W (z+1) (M+k*W+r) ↔ earlierOwnersClear W (z+1) (M+r)) := by
   dsimp only
-  have replay := CayleyShieldCensus.reflectedCosetReplay (E := 2*M) hl (by omega) hz k k
+  have hm : M-r ≤ 2*M/2 := by
+    rw [Nat.mul_div_cancel_left M Nat.zero_lt_two]
+    exact Nat.sub_le M r
+  have replay := CayleyShieldCensus.reflectedCosetReplay (E := 2*M) hl hm hz k k
   dsimp only at replay
   rw [Nat.add_mul] at replay
   have upper : 2*M+(k*primorialUpTo z+k*primorialUpTo z)-(M-r+k*primorialUpTo z) =
-      M+k*primorialUpTo z+r := by omega
-  rw [upper, show 2*M-(M-r) = M+r by omega,
-    show M-r+k*primorialUpTo z = M+k*primorialUpTo z-r by omega] at replay
+      M+k*primorialUpTo z+r := by
+    apply Nat.sub_eq_of_eq_add
+    calc 2*M+(k*primorialUpTo z+k*primorialUpTo z)
+        = M+(M-r+r)+(k*primorialUpTo z+k*primorialUpTo z) := by
+            rw [Nat.sub_add_cancel hr, Nat.two_mul M]
+      _ = M+k*primorialUpTo z+r+(M-r+k*primorialUpTo z) := by ring
+  have hsub : 2*M-(M-r) = M+r := by
+    apply Nat.sub_eq_of_eq_add
+    calc 2*M = M+(M-r+r) := by rw [Nat.sub_add_cancel hr, Nat.two_mul M]
+         _ = M+r+(M-r) := by ring
+  rw [upper, hsub,
+    show M-r+k*primorialUpTo z = M+k*primorialUpTo z-r from (Nat.sub_add_comm hr).symm] at replay
   exact ⟨by ring,replay⟩
 
 /-- As the target moves by 2W at fixed r, the incoming source strikes the
@@ -143,7 +158,7 @@ theorem centeredStrikes {M r : ℕ} (hr : r ≤ M) (q W k : ℕ) :
     (q ∣ M+k*W-r ∨ q ∣ M+k*W+r) ↔
       (k : ZMod q)*W = -(M : ZMod q)+r ∨ (k : ZMod q)*W = -(M : ZMod q)-r := by
   rw [← ZMod.natCast_eq_zero_iff, ← ZMod.natCast_eq_zero_iff]
-  push_cast [Nat.cast_sub (by omega : r ≤ M+k*W)]
+  push_cast [Nat.cast_sub (hr.trans (Nat.le_add_right M (k*W)))]
   constructor <;> rintro (h | h)
   · left; linear_combination h
   · right; linear_combination h
@@ -166,13 +181,19 @@ theorem centeredWindowWinners {W M : ℕ} (hW : 0 < W) (z waves : ℕ) :
     simp only [Finset.mem_filter, Finset.mem_inter, Finset.mem_Ico, mem_frameWinners hW, id_eq]
     constructor
     · rintro ⟨hb,hp,hq⟩
-      exact ⟨hb,⟨(le_max_left _ _).trans hb.1,by omega⟩,hp,hq⟩
+      exact ⟨hb,⟨(le_max_left _ _).trans hb.1,
+        by rw [Nat.mul_div_cancel_left M Nat.zero_lt_two]; exact Nat.le_of_lt_succ hb.2⟩,hp,hq⟩
     · rintro ⟨hb,_,hp,hq⟩
       exact ⟨hb,hp,hq⟩
   · intro a ha
     obtain ⟨hl,hu⟩ := Finset.mem_Ico.mp ha
     simp only [id_eq]
-    omega
+    have h2a : 2 ≤ a := (le_max_left _ _).trans hl
+    have haM : a ≤ M := Nat.le_of_lt_succ hu
+    have haU : a ≤ 2*M-a :=
+      Nat.le_sub_of_add_le (by rw [Nat.two_mul M]; exact Nat.add_le_add haM haM)
+    have hU : 2*M-a ≤ 2*M-max 2 (M+1-waves*W) := Nat.sub_le_sub_left hl (2*M)
+    exact ⟨⟨h2a, haU.trans hU⟩, ⟨h2a.trans haU, hU⟩⟩
 
 /-- A pointwise two-wavelength criterion on the largest fitting primorial.
 The tail counts distinct physical rows struck on either endpoint. -/

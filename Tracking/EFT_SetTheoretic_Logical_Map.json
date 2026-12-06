@@ -2,18 +2,18 @@
   "schema_version": "1.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-06",
-  "repo_head_committed": "27a6d05 (v3.3.0 base -> v3.4.0 / Run 28 sealed)",
-  "installed_version": "v3.4.0",
+  "repo_head_committed": "f0b3baf (v3.4.0 base -> v3.5.0 / Run 29 sealed)",
+  "installed_version": "v3.5.0",
   "live_in_flight": {
-    "stage_I_sealed": "Run 28 (ExactFlickerTheorem v3.4.0: Wave 0 H7 Goldbach/Research root 23/23 zero-omega [81->0 omega, legacy omega 41->38, 991->910 calls], 11 fresh <420L modules 29-M1a/b/c1/c2, 29-M2a/b/c/d, 29-M3a/b, 29-M4, extended ExactFlickerFrameworkV3MasterCapstone Pillar 21 + KuramaTails1To8Sealed, 3,122 AxiomAudit checks [366 zero-Classical.choice], 718 research [502 zero-debt / 216 baselined], 409 guardrails [section 4.17 #404-#409, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
-    "stage_II_sealed": "Locally Verified Saito v12 (71/71 OK) + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
-    "astra_and_saito": "Sealed Astra Phase 5 (29-M1a..c2: band energy, FTDM decoder & LMT-GUARD-17, rank-2 species partition, multi-face & triangular Geodes) and locally verified Saito v12 (29-M2a..29-M3b) promoted cleanly with ZERO touches inside research/LegendreLMT/** (paused PhaseSix* deferred); Astra Phase 6 + Saito v13+ + FiberSpace HPC/TrackC queued for Run 29 (v3.5.0)"
+    "stage_I_sealed": "Run 29 (ExactFlickerTheorem v3.5.0: Wave 0 H8 4 PairedContinuation files 44->0 omega [legacy omega 38->34, 910->866 calls], 8 fresh <=401L modules 30-M1a/b, 30-M2a/b/c/d, pure-Q 30-M3a, 30-M4 [ALL .olean <= 197,656 B < 200 KiB and 0 R/C across ALL 8], extended 220L ExactFlickerFrameworkV3MasterCapstone Pillar 22 + KuramaTails1To8Sealed, 3,273 AxiomAudit checks [383 zero-Classical.choice], 726 research [514 zero-debt / 212 baselined], 414 guardrails [section 4.18 #410-#414, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
+    "stage_II_sealed": "Locally Verified Saito v13 + Astra Phase 6 + Saito v12 (71/71 OK) + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
+    "astra_and_saito": "Astra Phase 6 (30-M1a/b: sharp C1=1/4 Gem Euler-Maclaurin & universal 2D (omega,Omega) / 16^n Wallis lift) and locally verified Saito v13 (30-M2a..d, pure-Q 30-M3a) promoted cleanly with ZERO touches inside research/**; Saito v14 (Wick & physical-support rad(S)<=U) + GRH log L0 rollover + FiberSpace HPC/TrackC queued for Run 30 (v3.6.0)"
   },
-  "target_tracking_drop_in_version": "v3.4.0",
-  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v10.0 / v3.4.0)",
+  "target_tracking_drop_in_version": "v3.5.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v11.0 / v3.5.0)",
   "kurama_nine_tails": {
-    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_AND_v3_4_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-21: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Sealed Astra P5 + Saito v12 Smoothed Gems & Telescoped Shell)",
-    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..19 -> Run 29 / Run 39)"
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_TO_v3_5_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-22: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Astra P4-P6 + Saito v12-v13 Smoothed Gems, Telescoped Shell, Dyadic/Crown/Hybrid)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..22 -> Run 30 Saito v14 Wick/physical-support & Run 39)"
   },
   "layers": [
     {
@@ -84,27 +84,27 @@
       "id": "S2.L1",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single Square Shell, Kurama Pronic Two-Half Ledger, MUR Cubic Conservation & Exact Shell-Skip (Kurama Tails 1, 3, 5, 8: 26-M2b, 27-M2c, 27-M3a)",
-      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; post-square shell skip = isqrt(pq) - p",
-      "status": "PROVED_v3.2_SEALED",
+      "name": "Single Square Shell, Kurama Pronic Ledger, Telescoped Dyadic Carrier & Universal 2D (omega,Omega) / 16^n Wallis Lift (26-M2b, 27-M2c, 27-M3a, 29-M2c, 30-M1b, 30-M2a/b)",
+      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; d_min = 2^(Omega-omega)*P_omega# (6,678,671); 16^n Wallis pincer & (n,2n] prime-product; zero-carry dyadic octave/Walsh-Parseval & 4N+2 two-cell cross-shell crown",
+      "status": "PROVED_v3.5_SEALED",
       "depends_on": ["S1.1", "S1.4"]
     },
     {
       "id": "S2.L2",
       "layer": 2,
       "track": "Legendre",
-      "name": "Per-Quotient Fourth-Root Geode Faces, Rank-Two Q_sq Closure & b < P^2 Exact Q (Kurama Tails 2, 3, 4: 26-M3a/d, 27-M2a, 27-M3a, 27-M5a)",
-      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq on B_j = floor((N^2+2N)/j) via actual_rank_two_iff_repeated_triprime and qrank2_eq_qsq; unique p^2*t in I_N forall t>=1; V < P^4 and u >= P and u^2*b <= V -> b < P^2 (exact Q without target primality tests)",
-      "status": "PROVED_v3.2_SEALED",
+      "name": "Geode Faces, Rank-Two Q_sq, Universal Triangular/2D/Smoothed Geodes, Sharp C1=1/4 Gem Euler-Maclaurin & Hybrid Dual Collapse (27-M2a, 27-M3a, 28-M2a1..3, 29-M1c1..c2, 29-M2a/b, 30-M1a, 30-M2c)",
+      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq; b < P^2 exact Q; universal G_d(r) & 2D P5_2D_diag_m2/P7_2D_diag_m3; 2F_d <= d((d+1)M_0 - M_1); sharp |S/W1 - 1/D| <= D/(4N^2) & corrected midpoint > 3/(4N) (30-M1a); hybrid 0 <= R < 2 + 1/N & LMT-GUARD-22 (30-M2c)",
+      "status": "PROVED_v3.5_SEALED",
       "depends_on": ["S1.2", "S1.3", "S2.L1"]
     },
     {
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Kurama Tails 6-8 Sealed: Log-Free B_6 & Sharp Sqrt2 Energy, Base-12 |R_k|=8, Ramanujan/Incomplete-Frame Gram, Multi-Group K>=2 Reset & Shared-Residue Zero-PNT Block Dual (27-M3b/c/d, 27-M4a, 27-M5a)",
-      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2 (log-free); 2E - D_0^2 = (D_0 - 2D_1)^2/3 >= 0; |R_k|=8 forall k>=2; mod 120 power-slot law; 2N<n single-fibre degeneracy (LMT-GUARD-09); W(D s)^2 <= (W-1) sum (D t)^2; K>=2 balance & a_7=0 silencing (R37-GUARD-W3-01); pure-Z incomplete-frame Gram & Int.ediv clipped counts; 19# 1.018 (+8,811,280 ticks) & 1.00022/1.00040 zero-PNT block positivity; anchor spacing <= m-k; LMT-GUARD-12 retiring C_6(t)",
-      "status": "PROVED_v3.2_SEALED",
+      "name": "Kurama Tails 6-8 + Pillars 20-22: Log-Free B_6, Phase-Anchored Cyclic Tiles (DRIFT-12 Closed), Astra P4-P6, Saito v12-v13 & LMT-GUARD-09..22 (27-M3b..5a, 28-M2b1..d, 29-M1a/b, 29-M2b/d, 30-M2a..c)",
+      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2; Phase-Anchored Cyclic Zero-Mean Tile & nextPrime(C)^2 Tail-9 sweet spot (narrow LMT-GUARD-16); bad^50 <= X^7; FTDM decoder & LMT-GUARD-17; hyperbola dual split & LMT-GUARD-18..19; N>=10 (U/(L+1))^(2N) < L+1 & LMT-GUARD-20; Ratchet wing/168-crown & LMT-GUARD-21; LMT-GUARD-22",
+      "status": "PROVED_v3.5_SEALED",
       "depends_on": ["S2.L2"]
     },
     {
@@ -120,9 +120,9 @@
       "id": "S2.G2",
       "layer": 2,
       "track": "Goldbach",
-      "name": "V13 Exact Multi-Hit Deduplication, Mod-3 Renewal, Counterexamples & Pure-Rational >13/500 Zero-PNT Density (26-M2a/b, 27-M2b/c, 27-M5a)",
-      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri + S_unbal irreducibility (R37-GUARD-W2-01); M=1 mod 3 three-frame bound; (-2+6k, 4-6k) shears; GB-GUARD-V13-01 (M=342, l=19) & V13-02 (M=3319, l=73); pure-Q >13/500 (>2.6066%) IBP + 15th-power Holder (0 Real.log); GB-GUARD-FR-01 (15,015|H twin-prime barrier retiring frozen-reservoir stepping)",
-      "status": "PROVED_v3.2_SEALED",
+      "name": "V13 Deduplication, Anchored Coset Bisection, Two-Band >8.3176% Zero-PNT Density & Conserved Head+Tail 20M/50M Closure (27-M2b/5a, 28-M3a..c, 29-M3a, 30-M2d)",
+      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri; anchored phase retention & peeled middle; pure-Q two-band >83176073/10^9 & r=12 119447/63970 (GB-GUARD-PIN-01..02); 20M/50M bilateral OMC6 & conserved head+tail +365,331/103 invariant, 6,411,043 departing-raw partition, GB-GUARD-T9-01..02",
+      "status": "PROVED_v3.5_SEALED",
       "depends_on": ["S2.G1"]
     },
     {
@@ -138,33 +138,33 @@
       "id": "S2.R2",
       "layer": 2,
       "track": "RH_GRH",
-      "name": "Guinand-Weil Contraction, Option A/B Geode & Un-Divided Dedekind vs PrimeEX 0_arch Separation (25-M1a/b, 26-M1a/b, 27-M1a)",
-      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; Lambda_Ded(p^m) - Lambda_PX(p^m) = 2*Lambda_zeta(p^{m/2})*1_{2|m}; exact 0_arch log(D/4) completed Gamma cancellation; 3<=D<8192 interface into 24-M6; D^4 PrimeEX split T_PX^(2) = 2h_2 + 2h_1^2 + 4X + R_3 (R_3<=2h_1^3); parameterized 8*e_gamma/31",
-      "status": "PROVED_v3.2_SEALED",
+      "name": "Guinand-Weil Contraction, Dedekind arch0/5040x, Native Euler, QuarticGeodeStep & Pure-Q Re-Aimed [72h,108h] Block-Weil (25-M1a..27-M1a, 28-M1a..c, 29-M3b, 30-M3a)",
+      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; exact 0_arch log(D/4) & D_kor_arch0; Native Species Euler & periodic L; QuarticGeodeStep O(h_0^4); 5040x smoothed Dedekind & ERH-GUARD-08..09; pure-Q Schur pivot, [72h,108h] packet, 12/12 W - P_pair > 0.1150827 & ERH-GUARD-10 (30-M3a)",
+      "status": "PROVED_v3.5_SEALED",
       "depends_on": ["S1.2", "S2.R1"]
     },
     {
       "id": "S2.R3",
       "layer": 2,
       "track": "ERH_Siegel",
-      "name": "8-Octant RHP Extinction, Oriented Semiprime g(n), D^4 Face Split, st-1 Prefix & Primorial Absorption Guard (26-M4a, 27-M3a, 27-M4b)",
-      "set_definition": "Zero split primes -> Q1 U Q4 = empty; g(n) = 2*[chi(n)=+1]*(1+chi(a)); C = C_lo + C_cross, T = T_lo + T_cross; split-prime st-1 prefix; SAITO-ERH-GUARD-03 (sum chi(u^2-1)=0, 8|x^2-1 -> r^PX=0, D=7 twin semiprimes); Phi_odd=0 vs -2; R37-GUARD-W1-03 (W_s absorbed in V_{D^2} forall D>=3)",
-      "status": "PROVED_v3.2_SEALED",
+      "name": "8-Octant RHP Extinction, Oriented Semiprime g(n), Cubic-Shell (D^2,D^6] Rank-1 Collapse & Two-Channel Monotonicity (26-M4a, 27-M3a/4b, 28-M1a, 29-M3b, 30-M3a)",
+      "set_definition": "Zero split primes -> Q1 U Q4 = empty; g(n) = 2*[chi(n)=+1]*(1+chi(a)); Cubic-Shell (D^2,D^6] rank-1 collapse & moving-edge delta_crit (ERH-GUARD-03..07); ERH-GUARD-08..09; character_deck_identity & ERH-GUARD-10 two-channel monotonicity + equal-metric D0/2 failure -0.1646 at D=1,007 (30-M3a)",
+      "status": "PROVED_v3.5_SEALED",
       "depends_on": ["S1.2", "S2.R1"]
     }
   ],
   "hard_stop_frontier": {
     "date": "2026-12-06",
-    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-21: Sealed Astra Phase 5 29-M1a..c2, Saito v12 Smoothed Gems / Hyperbola Dual Split / Telescoped Shell & Dyadic Wallis-Chebyshev / Two-Scale kFlog / 20M & 50M Tail-9 Closure / 5040x Smoothed Dedekind arch0 & Positive-Shift ERH Congruence 29-M2a..29-M3b) are formally proved and machine-checked in ExactFlickerTheorem v3.4.0 (Run 28, Pillar 21, 3,122 AxiomAudit checks [366 zero-Classical.choice], 409 guardrails, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-22: Astra Phase 4-6 28-M2b1..c, 29-M1a..c2, 30-M1a..b; Saito v12-v13 29-M2a..3b, 30-M2a..d, and pure-exact-Q 30-M3a) are formally proved and machine-checked in ExactFlickerTheorem v3.5.0 (Run 29, Pillar 22, 3,273 AxiomAudit checks [383 zero-Classical.choice], 414 guardrails, 726 research files [514 zero-debt / 212 baselined], 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
     "open_gaps": [
       {
         "id": "GAP-L1",
         "track": "Legendre (Kurama Tail 9)",
         "depends_on": ["S2.L3"],
         "unlocks": "END-L",
-        "missing_predicate": "Uniform target-prime-free bounds on 5-window head shift h_n - h_a and coupled signed incomplete-frame Gram tail rho(t_n - t_a) from zero-PNT block-supplied anchors P_2*P_3^2 >= 2^a*P_1*P_6^2 (equivalently forall N >= N_0, D(N) <= (2 - eta)*N)",
-        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection (preserving LMT-GUARD-11 head-tail covariance), what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
-        "detour_to_avoid": "Chasing fixed or polylog C_6(t) triple credit (LMT-GUARD-12 proved in 27-M5a: 81,000,068->69 reversal & gamma<2/3 -> -inf), single prime-step chaining (LMT-GUARD-11), unsplit K=1 resets (R37-GUARD-W3-01), or grinding D_species (R37-GUARD-W3-03)."
+        "missing_predicate": "Uniform target-prime-free bounds on 5-window head shift h_n - h_a and coupled signed incomplete-frame Gram / hyperbola remainder tail rho(t_n - t_a) from zero-PNT block-supplied anchors P_2*P_3^2 >= 2^a*P_1*P_6^2 (equivalently forall N >= N_0, D(N) <= (2 - eta)*N)",
+        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection + centered Wick / dyadic-band / physical-support rad(S) <= U pathways, what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
+        "detour_to_avoid": "Chasing fixed/polylog C_6(t) (LMT-GUARD-12), uncentered dyadic autocorrelation V (LMT-GUARD-20), single-shell Ratchet yield exceeding W0 (LMT-GUARD-21), pointwise single-slice C<=2 caps (LMT-GUARD-22), or D<=Q<=2N dual parity (LMT-GUARD-19)."
       },
       {
         "id": "GAP-G1",
@@ -172,8 +172,8 @@
         "depends_on": ["S2.G2"],
         "unlocks": "END-G",
         "missing_predicate": "exists E_0 : forall even E >= E_0, sum_{q<=isqrt(E)} |H_q^LPF(P_low(E))| < |P_low(E)| via catalog-free symbolic S_unbal control on Anchored Cosets",
-        "right_question": "Under Jesse's Anchored Coset Bisection (freezing Wave 0 at 6! -> 13# -> 17#), what catalog-free symbolic upper bound combining #066 Quotient-Shear, E->E+2 zero-persistence (0.7495 bilateral), and rational zero-PNT Holder moments (>13/500) compresses the remaining few-percent S_unbal tail variance below 1?",
-        "detour_to_avoid": "Same-bank frozen-reservoir stepping (GB-GUARD-FR-01 proved in 27-M5a: 15,015|H twin-prime barrier), single thin V13 rows (GB-GUARD-V13-01..02 proved in 27-M2b), or catalog-only deduplication (R37-GUARD-W2-02)."
+        "right_question": "Under Jesse's Anchored Coset Bisection (freezing Wave 0 at 6! -> 13# -> 17#) with conserved head+tail totals (30-M2d), what catalog-free symbolic upper bound combining #066 Quotient-Shear, E->E+2 zero-persistence (0.7495 bilateral), and rational zero-PNT two-band Holder moments (>8.3176%) compresses the remaining few-percent S_unbal tail variance below 1?",
+        "detour_to_avoid": "Same-bank frozen-reservoir stepping (GB-GUARD-FR-01), single thin V13 rows (GB-GUARD-V13-01..02), or conflating empty unseen bank / 60,060->65,536 cutoff shifts with positive signed offset transfer (GB-GUARD-T9-01..02)."
       },
       {
         "id": "GAP-R1",
@@ -182,16 +182,16 @@
         "unlocks": "END-R",
         "missing_predicate": "forall x in H_Weil \\ {0}, |x^T R_+ x| < x^T D_+ x (all-dimension positivity on pole-killed Weil space)",
         "right_question": "What all-dimension operator bound on pole-killed W_full = D_+ + R_+ via #085, 5iBER Noether blocks, and integrated Rayleigh entropy enforces strict positivity uniformly across all dimensions?",
-        "detour_to_avoid": "Finite-degree Jensen grinding or non-pole-killed B_7 splines (R36-GUARD-W1-01)."
+        "detour_to_avoid": "Finite-degree Jensen grinding, invertible positive diagonal congruence (ERH-GUARD-08), or non-pole-killed B_7 splines (R36-GUARD-W1-01)."
       },
       {
         "id": "GAP-R2",
         "track": "ERH_Siegel",
         "depends_on": ["S2.R3"],
         "unlocks": "END-E",
-        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 via oriented D^4 faces (|T_F| < C_F/3), V_{D^2}-native character resets, OR un-divided Dedekind contraction at h >= 1/3",
-        "right_question": "Does un-divided Dedekind zeta(s)L(s,chi_{-D}) with re-weighted archimedean / D_kor diagonal norms retain whitened contraction at h >= 1/3, 2/5, and can oriented D^4 face control + st-1 prefixes + V_{D^2}-native resets force constant harmonic mass c_0 > 0?",
-        "detour_to_avoid": "Dividing Dedekind by zeta(2s) at h >= 1/3 or using half-Gamma PrimeEX proxies (R37-GUARD-W1-02), fixed W_s in {30, 210} inside V_{D^2} (R37-GUARD-W1-03 proved in 27-M4b), or dropping oriented LPF arithmetic (SAITO-ERH-GUARD-03 proved in 27-M4b)."
+        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 via oriented D^4/(D^2,D^6] faces (|T_F| < C_F/3), V_{D^2}-native character resets, OR conductor-matched un-divided Dedekind block-Weil contraction as h ~ log D",
+        "right_question": "Does un-divided Dedekind zeta(s)L(s,chi_{-D}) with conductor-matched channel metrics, re-aimed [72h,108h] packets (30-M3a), and D_kor_arch0 retain block-Weil contraction as h ~ log D, and can oriented D^4/(D^2,D^6] face control + st-1 prefixes + V_{D^2}-native resets force constant harmonic mass c_0 > 0?",
+        "detour_to_avoid": "Dividing Dedekind by zeta(2s) at h>=1/3 (R37-GUARD-W1-02), archived m=7 shells < D^2 (ERH-GUARD-09), equal-metric D0/2 splitting across (v_zeta, v_chi) (ERH-GUARD-10), or dropping oriented LPF arithmetic (SAITO-ERH-GUARD-03)."
       }
     ]
   },
@@ -217,5 +217,5 @@
       "statement": "exists c > 0 : forall D >= 3, Z(L_{chi_D}) cap [1 - c/log(D), 1) = empty"
     }
   ],
-  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed in v3.2.0 (Pillar 19), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
+  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed and fortified through Pillars 20-22 in v3.5.0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 22), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
 }

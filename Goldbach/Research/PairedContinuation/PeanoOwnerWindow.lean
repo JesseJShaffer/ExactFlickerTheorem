@@ -29,10 +29,11 @@ theorem predecessor_protects_source {q b h : ℕ} (hq : q.Prime) (hb : b.Prime)
 /-- On fewer than q midpoint steps a given odd source cannot fire twice. -/
 theorem peano_source_spacing {q u j k : ℕ} (hq : q.Prime) (hodd : q ≠ 2)
     (hj : q ∣ u+2*j) (hk : q ∣ u+2*k) (hjk : j < k) : j+q ≤ k := by
-  have eqn : u+2*k = (u+2*j) + 2*(k-j) := by omega
+  have hsub : k - j + j = k := Nat.sub_add_cancel (Nat.le_of_lt hjk)
+  have eqn : u+2*k = (u+2*j) + 2*(k-j) := by linarith
   rw [eqn, peano_source_return hq hodd hj] at hk
-  have hle := Nat.le_of_dvd (by omega : 0 < k-j) hk
-  omega
+  have hle := Nat.le_of_dvd (Nat.sub_pos_of_lt hjk) hk
+  linarith
 
 /-- Possible upper least owners on the square-root tail up to H. -/
 def windowSources (z H : ℕ) : Finset ℕ := (Finset.Icc z H.sqrt).filter Nat.Prime
@@ -45,9 +46,9 @@ theorem window_source_of_composite {A z H n : ℕ} (hn : 2 ≤ n) (hH : n ≤ H)
   rw [earlierOwnersClear, firstPulseOwner_eq hn] at head
   rw [firstPulseOwner_eq hn]
   have hlow := head.resolve_left (fun he => hc (Nat.prime_def_minFac.mpr ⟨hn, he⟩))
-  have hs := (Nat.minFac_sq_le_self (by omega) hc).trans hH
+  have hs := (Nat.minFac_sq_le_self (by linarith) hc).trans hH
   exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hlow, Nat.le_sqrt.mpr
-    (by simpa only [sq] using hs)⟩, Nat.minFac_prime (by omega)⟩, Nat.minFac_dvd n⟩
+    (by simpa only [sq] using hs)⟩, Nat.minFac_prime (by linarith)⟩, Nat.minFac_dvd n⟩
 
 /-- At most one selected composite shift per eligible upper source, after
 clipping to w odd positions. Q can incorporate source-specific protections. -/
@@ -68,13 +69,13 @@ theorem window_owner_budget {A u w : ℕ} (J Q : Finset ℕ)
     obtain ⟨hwq, hq, hodd⟩ := sources _ hQ
     intro hlt
     have dist := peano_source_spacing hq hodd hdj (h.symm ▸ hdk) hlt
-    omega
+    linarith
   have hbad : bad.card ≤ Q.card := Finset.card_le_card_of_injOn owner
     (fun _ hj => (facts hj).2.1) fun _ hj _ hk eqn =>
       le_antisymm (le_of_not_gt (noRepeat hk hj eqn.symm)) (le_of_not_gt (noRepeat hj hk eqn))
   have split := Finset.card_filter_add_card_filter_not (s := J) (fun j => (u+2*j).Prime)
   change (J.filter fun j => (u+2*j).Prime).card + bad.card = J.card at split
-  omega
+  linarith
 
 /-- A floor for winners at one prescribed even target, obtained from the
 lower prime records and the earlier upper pulses before the terminal read. -/
@@ -86,14 +87,14 @@ theorem prescribed_target_owner_budget {A E u z w H : ℕ} (J : Finset ℕ) (hA 
     J.card ≤ (J.filter fun j => E-(u+2*j) ∈ frameWinners A E).card + (windowSources z H).card := by
   have hn {j : ℕ} (hj : j ∈ J) : 2 ≤ u+2*j := by
     obtain ⟨_, hlo, hm, he, _⟩ := bank j hj
-    omega
+    linarith [Nat.sub_add_cancel he, Nat.mul_div_le E 2]
   have budget := window_owner_budget (A := A) (u := u) (w := w) J (windowSources z H)
     (fun j hj => ⟨(bank j hj).1, hn hj⟩)
     (fun j hj hc => (window_source_of_composite (hn hj) (bank j hj).2.2.2.2.1 (bank j hj).2.2.2.2.2.2 hc).1)
     (fun q hq => by
       obtain ⟨hI, hp⟩ := Finset.mem_filter.mp hq
       have hlow := (Finset.mem_Icc.mp hI).1
-      exact ⟨hw.trans hlow, hp, by omega⟩)
+      exact ⟨hw.trans hlow, hp, by linarith⟩)
   have eqn : (J.filter fun j => E-(u+2*j) ∈ frameWinners A E) =
       J.filter fun j => (u+2*j).Prime := by
     apply Finset.filter_congr
