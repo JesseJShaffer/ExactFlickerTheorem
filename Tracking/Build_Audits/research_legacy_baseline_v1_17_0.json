@@ -1,77 +1,13 @@
 {
   "version": "1.17.0",
   "date": "2026-12-06",
-  "total_research_files": 741,
-  "baselined_files_with_debt": 203,
-  "zero_debt_files": 538,
+  "total_research_files": 749,
+  "baselined_files_with_debt": 195,
+  "zero_debt_files": 554,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/FixedClipObstruction.lean": {
-      "lia": 0,
-      "omega": 32,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/MovingDonorDirichletBridge.lean": {
-      "lia": 7,
-      "omega": 8,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/PrimorialBisectionGrowth.lean": {
-      "lia": 0,
-      "omega": 13,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/PrimorialTailDensity.lean": {
-      "lia": 0,
-      "omega": 20,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/ProofPathChecksAnalytic.lean": {
-      "lia": 2,
-      "omega": 28,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/ProportionalSlackAnalytic.lean": {
-      "lia": 0,
-      "omega": 14,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/QuadraticFoldPhases.lean": {
-      "lia": 0,
-      "omega": 10,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/AnalyticLegacy/SplitOwnerFamilies.lean": {
-      "lia": 0,
-      "omega": 16,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

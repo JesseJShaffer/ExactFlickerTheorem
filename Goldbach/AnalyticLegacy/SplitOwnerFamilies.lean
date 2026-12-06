@@ -21,19 +21,32 @@ private theorem disjoint_reflections {E q r : ℕ} (hE : 169≤E) (he : E%2=0)
   apply Finset.disjoint_left.mpr
   intro p hx hy
   obtain ⟨hp,_,hd⟩ := mem_squareStrikes.mp hx
+  have hmod (k c : ℕ) (hc : c≤E) (hdiv : k∣E-c) : E%k=c%k := by
+    have hm : ((E-c)%k+c%k)%k=E%k := by
+      rw [← Nat.add_mod,Nat.sub_add_cancel hc]
+    rw [Nat.mod_eq_zero_of_dvd hdiv,Nat.zero_add,Nat.mod_mod] at hm
+    exact hm.symm
   rcases shape with ⟨rfl,rfl⟩|⟨rfl,rfl,h3⟩
-  · have d : p∣2 := shared_source_spacing (by norm_num : 5≤7) (by omega : 7≤E) hx hy
+  · have d : p∣2 := shared_source_spacing (by norm_num : 5≤7) (by linarith : 7≤E) hx hy
     have eq := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp d
     subst p
-    omega
-  · have d : p∣12 := shared_source_spacing (by norm_num : 7≤19) (by omega : 19≤E) hx hy
+    have hm := hmod 2 5 (by linarith) hd
+    rw [he] at hm
+    norm_num at hm
+  · have d : p∣12 := shared_source_spacing (by norm_num : 7≤19) (by linarith : 19≤E) hx hy
     have h23 : p=2 ∨ p=3 := by
       rcases hp.dvd_mul.mp (show p ∣ 2 * (2 * 3) from d) with h2 | h6
       · exact Or.inl ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h2)
       · rcases hp.dvd_mul.mp h6 with h2 | h3
         · exact Or.inl ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h2)
         · exact Or.inr ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp h3)
-    rcases h23 with rfl|rfl <;> omega
+    rcases h23 with rfl|rfl
+    · have hm := hmod 2 7 (by linarith) hd
+      rw [he] at hm
+      norm_num at hm
+    · have hm := hmod 3 7 (by linarith) hd
+      rw [h3] at hm
+      norm_num at hm
 
 private theorem template {e q r b : ℕ} (unit : b.Coprime 1716) (small : b<1716)
     (shape : q=5 ∧ r=7 ∨ q=7 ∧ r=19 ∧ e%3=2)
@@ -51,23 +64,46 @@ private theorem template {e q r b : ℕ} (unit : b.Coprime 1716) (small : b<1716
   have hr : r.Prime ∧ q<r := by
     rcases shape with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩ <;> exact ⟨by norm_num, by norm_num⟩
   have qr : r≤q*r := by simpa using Nat.mul_le_mul_right r hq.2.2
+  have hq_le : q≤q*r := Nat.le_trans (Nat.le_of_lt hr.2) qr
   have pos := Nat.mul_pos hq.2.2 hr.1.pos
   have lift := Nat.div_add_mod a 1716
-  have rail' : (a+q*r)%12=e := by omega
+  rw [hmod] at lift
+  have hmod_step (d k x : ℕ) (hd : 1716=d*k) : (a+x)%d=(b+x)%d := by
+    have heq : a+x=(b+x)+d*(k*(a/1716)) := calc
+      a+x = (1716*(a/1716)+b)+x := by rw [lift]
+      _ = d*(k*(a/1716))+(b+x) := by rw [hd,Nat.mul_assoc,Nat.add_assoc]
+      _ = (b+x)+d*(k*(a/1716)) := Nat.add_comm _ _
+    rw [heq,Nat.add_mul_mod_self_left]
+  have rail' : (a+q*r)%12=e := (hmod_step 12 143 (q*r) (by norm_num)).trans rail
   have hu : ¬a∣a+q*r := by
     rw [Nat.dvd_add_right (dvd_refl a)]
     intro hd
     have := Nat.le_of_dvd pos hd
-    omega
-  refine ⟨a+q*r,a,by omega,rail',⟨ha,hu,hq.1,hr.1,hq.2.1,hr.2,rfl⟩,
-    mem_squareStrikes.mpr ⟨by norm_num,by norm_num; omega,?_⟩,
-    mem_squareStrikes.mpr ⟨by norm_num,by norm_num; omega,?_⟩,?_⟩
-  · omega
-  · omega
-  · apply disjoint_reflections (by omega) (by omega)
+    linarith
+  have h169 : 169≤a := by linarith
+  have h11sq : 11^2≤a+q*r-q := by
+    norm_num
+    rw [Nat.add_sub_assoc hq_le]
+    exact (Nat.le_trans (by norm_num : 121≤169) h169).trans (Nat.le_add_right a _)
+  have h13sq : 13^2≤a+q*r-r := by
+    norm_num
+    rw [Nat.add_sub_assoc qr]
+    exact h169.trans (Nat.le_add_right a _)
+  refine ⟨a+q*r,a,by linarith,rail',⟨ha,hu,hq.1,hr.1,hq.2.1,hr.2,rfl⟩,
+    mem_squareStrikes.mpr ⟨by norm_num,h11sq,?_⟩,
+    mem_squareStrikes.mpr ⟨by norm_num,h13sq,?_⟩,?_⟩
+  · apply Nat.dvd_of_mod_eq_zero
+    rw [Nat.add_sub_assoc hq_le,hmod_step 11 156 (q*r-q) (by norm_num),← Nat.add_sub_assoc hq_le]
+    exact left
+  · apply Nat.dvd_of_mod_eq_zero
+    rw [Nat.add_sub_assoc qr,hmod_step 13 132 (q*r-r) (by norm_num),← Nat.add_sub_assoc qr]
+    exact right
+  · apply disjoint_reflections (h169.trans (Nat.le_add_right a (q*r)))
+      (by rw [← Nat.mod_mod_of_dvd (a+q*r) (⟨6,rfl⟩ : 2∣12),rail']; exact even)
     rcases shape with H|⟨rfl,rfl,h⟩
     · exact Or.inl H
-    · exact Or.inr ⟨rfl,rfl,by omega⟩
+    · exact Or.inr ⟨rfl,rfl,
+        by rw [← Nat.mod_mod_of_dvd (a+7*19) (⟨4,rfl⟩ : 3∣12),rail']; exact h⟩
 
 /-- Each named rail contains arbitrarily large genuine rows with disjoint
 square-strike sets on their two transfers and a specified strike on each. -/
@@ -98,8 +134,8 @@ theorem split_at_full_receiver (e N : ℕ) (he : e∈({0,2,4,6,8,10} : Finset �
     ∃ E a q r : ℕ, N<E ∧ E%12=e ∧ Row E 5 a q r ∧
       (∀ p : ℕ, (live E q r {p}).Nonempty) ∧ live E q r (sources E.sqrt).toFinset=∅ := by
   obtain ⟨E,a,q,r,hN,hrail,h,hl,hr,hd⟩ := split_rows_all_six e N he
-  have ht := h.target
-  have ha : squareStrikes (E-q*r)=∅ := by rw [show E-q*r=a by omega,prime_squareStrikes h.input]
+  have ha : squareStrikes (E-q*r)=∅ := by
+    rw [show E-q*r=a by rw [← h.target,Nat.add_sub_cancel],prime_squareStrikes h.input]
   refine ⟨E,a,q,r,hN,hrail,h,?_,?_⟩
   · intro p
     by_cases hit : p∈squareStrikes (E-q)
@@ -111,7 +147,7 @@ theorem split_at_full_receiver (e N : ℕ) (he : e∈({0,2,4,6,8,10} : Finset �
     have source {p t : ℕ} (hs : p∈squareStrikes (E-t)) : p∈(sources E.sqrt).toFinset := by
       obtain ⟨hp,hp2,_⟩ := mem_squareStrikes.mp hs
       exact List.mem_toFinset.mpr (mem_sources.mpr
-        ⟨Nat.le_sqrt.mpr (by rw [← sq]; omega),hp⟩)
+        ⟨Nat.le_sqrt.mpr (by rw [← sq]; exact hp2.trans (Nat.sub_le E t)),hp⟩)
     rcases choice with rfl|rfl
     · exact (clear 11 (source hl)).2 hl
     · exact (clear 13 (source hr)).2 hr

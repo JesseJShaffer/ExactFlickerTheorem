@@ -2,18 +2,18 @@
   "schema_version": "1.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-06",
-  "repo_head_committed": "ce46e19 (v3.6.0 base -> v3.7.0 / Run 31 sealed)",
-  "installed_version": "v3.7.0",
+  "repo_head_committed": "df284f8 (v3.7.0 base -> v3.8.0 / Run 32 sealed)",
+  "installed_version": "v3.8.0",
   "live_in_flight": {
-    "stage_I_sealed": "Run 31 (ExactFlickerTheorem v3.7.0: Wave 0 H10 final 5 PairedContinuation files 213->0 omega [sealing PairedContinuation at 100% zero-omega; legacy omega 30->25, 768->555 calls], 9 fresh modules 32-M1a/b/c/d [incl. PROVED_EXACT Heron Book III.20 + Halley 8/(27 m^8) <= 128/(81 m^8) pure-Q rational root bracket], 4 strictly pure-Q ERH bridges 32-M2a/b/c/d [incl. BONUS PROVED_EXACT pure-Q K3(a=1) global strip positivity theorem, 9/9 unconditional Dedekind exclusions, 6/6 biquadratic DH repulsion], 32-M3 [ALL .olean <= 180,936 B < 200 KiB, 0 R/C and 0 lia/omega across ALL 9], extended 301L ExactFlickerFrameworkV3MasterCapstone Pillar 24 + KuramaTails1To8Sealed, 3,509 AxiomAudit checks [395 zero-Classical.choice], 741 research [538 zero-debt / 203 baselined], 426 guardrails [section 4.20 #420-#426, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
-    "stage_II_sealed": "Locally Verified Saito v15 + Saito_Special_ERH_ExplicitPole_StripPositive_Research + Saito v14 + Saito v13 + Astra Phase 6 + Saito v12 (71/71 OK) + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
-    "astra_and_saito": "Locally verified Saito v15 (32-M1a..d, 32-M2a) + Saito_Special_ERH_ExplicitPole_StripPositive_Research (32-M2b..d: BONUS PROVED_EXACT K3(a=1) global strip positivity, 9/9 Dedekind finite-prefix exclusions, 6/6 biquadratic DH repulsion) promoted cleanly with ZERO touches inside research/**; Saito_v16_PrimorialSelbergPillars_WickChains_FibonacciGears_Research + ERH Special #2 (K3(a=1)) + Wave 0 H11 (remaining 25 omega files: 17 MirroredMUR + 8 AnalyticLegacy) + FiberSpace HPC/TrackC queued for Run 32 (v3.8.0)"
+    "stage_I_sealed": "Run 32 (ExactFlickerTheorem v3.8.0: Wave 0 H11 all 8 Goldbach/AnalyticLegacy files 141->0 omega + 9->0 lia [sealing AnalyticLegacy at 100% zero-omega alongside PairedContinuation; legacy omega 25->17, 555->414 calls ALL inside MirroredMUR], 8 fresh modules 33-M1a/b/c/d [incl. PROVED_EXACT head_part_forbidden_gap, PROVED_EXACT exact_cube_only_exception, & BOTH same-owner Fibonacci-jump Lucas exclusions], 3 strictly pure-Q ERH Special #2 bridges 33-M2a/b/c [cubic/quartic Laplace & subthreshold K2+K3, SECH1/USINH 48 ceilings & 195 Siegel depths, 13/13 unconditional real-zero exclusions & L(1/2)>0 through 100,151, 6/6 full open-square biquadratic closures], 33-M3 [ALL .olean <= 201,616 B < 200 KiB, 0 R/C and 0 lia/omega across ALL 8], extended 342L ExactFlickerFrameworkV3MasterCapstone Pillar 25 + KuramaTails1To8Sealed, 3,619 AxiomAudit checks [406 zero-Classical.choice], 749 research [554 zero-debt / 195 baselined], 433 guardrails [section 4.21 #427-#433, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
+    "stage_II_sealed": "Locally Verified Saito v16 (360/360 OK) + Saito_v16_Limit_Audit (14/14 OK) + Saito_Special_ERH2 (60/60 OK) + Saito v15 + ERH Special #1 + Saito v12-v14 + Astra Phase 4-6 + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
+    "astra_and_saito": "Locally verified Saito v16 + Limit Audit (33-M1a..d) + Saito_Special_ERH2_CubicLaplace_Sech_HigherOrder_Research (33-M2a..c) promoted cleanly with ZERO touches inside research/**; Saito_v17 + Saito_v18 + Wave 0 H12 (final 17 MirroredMUR omega files, 414 calls) + FiberSpace HPC/TrackC queued for Run 33 (v3.9.0)"
   },
-  "target_tracking_drop_in_version": "v3.7.0",
-  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v13.0 / v3.7.0)",
+  "target_tracking_drop_in_version": "v3.8.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v14.0 / v3.8.0)",
   "kurama_nine_tails": {
-    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_TO_v3_7_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-24: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Astra P4-P6 + Saito v12-v15 Anti-Species-Theft, Heron Equal-Mass Partition, Support-Safe Wick Subtree, & PROVED_EXACT Heron Book III.20 + Halley Bracket)",
-    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..28 -> Run 32 Saito v16 Primorial-Selberg Pillars / Wick Chains / Fibonacci Gears)"
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_TO_v3_8_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-25: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Astra P4-P6 + Saito v12-v16+Audit Primorial-Pven T2b, PROVED_EXACT head_part_forbidden_gap, Signed Wick 1,012/1,030, & PROVED_EXACT exact_cube_only_exception + Same-Owner Fibonacci-Jump Lucas Exclusions)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..32 -> Run 33 Saito v17 & v18)"
   },
   "layers": [
     {
@@ -84,27 +84,27 @@
       "id": "S2.L1",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single Square Shell, Kurama Pronic Ledger, Telescoped Dyadic, Universal 2D (omega,Omega) / 16^n Wallis, Multi-Shell 2MN+M(M-1) & Heron Equal-Mass Partition Carrier (26-M2b, 27-M2c, 27-M3a, 29-M2c, 30-M1b, 30-M2a/b, 31-M1b, 32-M1b/d)",
-      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; d_min = 2^(Omega-omega)*P_omega# (6,678,671); 16^n Wallis pincer & (n,2n] prime-product; zero-carry dyadic octave/Walsh-Parseval, 4N+2 crown & multi-shell 2MN+M(M-1) chain (31-M1b); Heron equal-mass partition K=3,4 (10/10 load drops, 32,767/32,767 in 32-M1b) & Book II frustum/pronic seam + PROVED_EXACT Heron Book III.20 + Halley 8/(27 m^8) <= 128/(81 m^8) rational root bracket (32-M1d)",
-      "status": "PROVED_v3.7_SEALED",
+      "name": "Single Square Shell, Kurama Pronic Ledger, Heron Partition, Signed Wick & Exact-Cube / Same-Owner Lucas Carrier (26-M2b..32-M1d, 33-M1a/c/d)",
+      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; d_min = 2^(Omega-omega)*P_omega# (6,678,671); Heron equal-mass partition K=3,4 & Book III.20 + Halley bracket (32-M1b/d); 32,768 4-wheel floors & T2 vs physical T2b>=607 (33-M1a); exact signed Wick W0=1,012 / W1=1,030 > 2.53 U^{1/3} (33-M1c); PROVED_EXACT exact_cube_only_exception + strict_upper_cube_forces_semiprime + BOTH same-owner Fibonacci-jump Lucas exclusions 2b/4b (33-M1d)",
+      "status": "PROVED_v3.8_SEALED",
       "depends_on": ["S1.1", "S1.4"]
     },
     {
       "id": "S2.L2",
       "layer": 2,
       "track": "Legendre",
-      "name": "Geode Faces, Rank-Two Q_sq, Universal/Smoothed/Wick/Bivariate-SOS/Anti-Theft Geodes & PROVED_EXACT Universal N>=2 Ceiling + Heron-Halley Bracket (27-M2a, 27-M3a, 28-M2a1..3, 29-M1c1..c2, 29-M2a/b, 30-M1a, 30-M2c, 31-M1a..c, 32-M1a..d)",
-      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq; b < P^2 exact Q; universal G_d(r) & 2D P5_2D_diag_m2/P7_2D_diag_m3; 2F_d <= d((d+1)M_0 - M_1); sharp |S/W1 - 1/D| <= D/(4N^2) (30-M1a); PROVED_EXACT universal N>=2 pure-N/Q exact prime-count ceiling (31-M1c); MixedSpecies5 anti-species-theft dual (136-case LP, 32,768 jump 2,635->2,820 in 32-M1a); support-safe Wick subtree (N=8,192 W0: 490->672 +37.1%, 63/63 improved in 32-M1c); PROVED_EXACT Heron Book III.20 + Halley rational root bracket (1,002/1,002 overlaps in 32-M1d)",
-      "status": "PROVED_v3.7_SEALED",
+      "name": "Geode Faces, Rank-Two Q_sq, PROVED_EXACT head_part_forbidden_gap Selberg Aggregate Majorant & Exact-Cube Stagewise Bridge (27-M2a..32-M1d, 33-M1a..d)",
+      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq; b < P^2 exact Q; universal G_d(r) & 2D P5/P7; PROVED_EXACT universal N>=2 ceiling (31-M1c) & Heron-Halley bracket (32-M1d); PROVED_EXACT head_part_forbidden_gap (N<h<=N^2 forbidden) unlocking 6/6 zero-target-query Forbidden-Gap Aggregate Selberg Majorant 1.7002..1.5172 (33-M1b); exact signed Wick 1,012/1,030 (33-M1c); PROVED_EXACT exact_cube_only_exception, 27,059 stages & 155x 30,030 packing jump (33-M1d)",
+      "status": "PROVED_v3.8_SEALED",
       "depends_on": ["S1.2", "S1.3", "S2.L1"]
     },
     {
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Kurama Tails 6-8 + Pillars 20-24: Log-Free B_6, Phase-Anchored Cyclic Tiles (DRIFT-12 Closed), Astra P4-P6, Saito v12-v15 & LMT-GUARD-09..28 (27-M3b..5a, 28-M2b1..d, 29-M1a/b, 29-M2b/d, 30-M2a..c, 31-M1a..c, 32-M1a..c)",
-      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2; Phase-Anchored Cyclic Zero-Mean Tile & nextPrime(C)^2 Tail-9 sweet spot (narrow LMT-GUARD-16); bad^50 <= X^7; LMT-GUARD-17..25; LMT-GUARD-26 two-param anti-species-theft C_pven<2 on 36/36 frontier points (32-M1a); LMT-GUARD-27 convention pooling & 32,768 Dyad5 common-cap spike 1.010576->1.096922 dropping 2,820->105 (32-M1b); LMT-GUARD-28 universal 2-prime immunity vs minimal 3-prime cutoff-drop failures 518, 2,067, 8,215 across all 4 legacy faces (32-M1c)",
-      "status": "PROVED_v3.7_SEALED",
+      "name": "Kurama Tails 6-8 + Pillars 20-25: Log-Free B_6, Phase-Anchored Cyclic Tiles, Astra P4-P6, Saito v12-v16+Audit & LMT-GUARD-09..32 (27-M3b..32-M1c, 33-M1a..d)",
+      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2; Phase-Anchored Cyclic Zero-Mean Tile (narrow LMT-GUARD-16); bad^50 <= X^7; LMT-GUARD-17..28; LMT-GUARD-29 off-shell tiny smooth clones m=d<=N vs physical T2b>=607 (33-M1a); LMT-GUARD-30 L1 fallback / reverse-pooling / quotient-wheel G_S/H_S inflation (33-M1b); LMT-GUARD-31 centered 672/880 vs signed 1,012/1,030 cutoff sensitivity & centered wing <672 barrier (33-M1c); LMT-GUARD-32 gears/common.py p>13 defect, N=1,045 W=2 q_90 break, cross-owner Lucas triple & binary64 sqrt(2) miss (33-M1d)",
+      "status": "PROVED_v3.8_SEALED",
       "depends_on": ["S2.L2"]
     },
     {
@@ -120,9 +120,9 @@
       "id": "S2.G2",
       "layer": 2,
       "track": "Goldbach",
-      "name": "V13 Deduplication, Anchored Coset Bisection, Two-Band >8.3176% Zero-PNT Density, Conserved/Normalized 20M/50M Tail Stability & PairedContinuation 100% Zero-Omega (27-M2b/5a, 28-M3a..c, 29-M3a, 30-M2d, 31-M1d, H10)",
-      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri; anchored phase retention & peeled middle; pure-Q two-band >83176073/10^9 & r=12 119447/63970 (GB-GUARD-PIN-01..02); 20M/50M bilateral OMC6, conserved head+tail +365,331/103 invariant, 4-species CofactorSpecies conservation, 9/9 50M mod-12 transfer > 700, GB-GUARD-T9-01..03 (31-M1d); Wave 0 H10 sealing PairedContinuation at 100% zero-omega (213->0)",
-      "status": "PROVED_v3.7_SEALED",
+      "name": "V13 Deduplication, Anchored Coset Bisection, Two-Band >8.3176% Zero-PNT Density, 20M/50M Tail Stability & PairedContinuation + AnalyticLegacy 100% Zero-Omega (27-M2b..31-M1d, H10, H11)",
+      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri; anchored phase retention & peeled middle; pure-Q two-band >83176073/10^9 & r=12 119447/63970 (GB-GUARD-PIN-01..02); 20M/50M bilateral OMC6, conserved +365,331/103 invariant, 4-species conservation, 9/9 50M mod-12 transfer > 700, GB-GUARD-T9-01..03 (31-M1d); Wave 0 H10 & H11 sealing PairedContinuation (213->0) & Goldbach/AnalyticLegacy (141->0 omega, 9->0 lia) at 100% zero-omega",
+      "status": "PROVED_v3.8_SEALED",
       "depends_on": ["S2.G1"]
     },
     {
@@ -138,24 +138,24 @@
       "id": "S2.R2",
       "layer": 2,
       "track": "RH_GRH",
-      "name": "Guinand-Weil Contraction, Dedekind arch0/5040x, Pure-Q Intrinsic-Channel Weil & BONUS PROVED_EXACT Pure-Q K3(a=1) Global Strip Positivity (25-M1a..31-M2a, 32-M2a..b)",
-      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; exact 0_arch log(D/4) & D_kor_arch0; pure-Q Schur pivot & intrinsic conductor-scaled Weil (30-M3a, 31-M2a); 14/42 charged crossover ladder & ERH-GUARD-12 (32-M2a); BONUS PROVED_EXACT pure-Q K3(a=1) global strip positivity (cubic_laplace_unit_scale_strip_nonnegative + a^2>=1, exact pole 1024/81), sharp_hybrid_mixing_law_asymptotic_two & ERH-GUARD-13 (32-M2b)",
-      "status": "PROVED_v3.7_SEALED",
+      "name": "Guinand-Weil Contraction, Dedekind arch0, Pure-Q K3/K4/Subthreshold K2+K3 & SECH1/USINH Strip Positivity (25-M1a..32-M2b, 33-M2a..b)",
+      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; pure-Q K3(a=1) global strip positivity (32-M2b); 10 cubic/quartic Laplace theorems, a_min(m) ladder, 120-bit Pell K4 bracket, 7 subthreshold K2+K3 limits (+0.492006 > 0.479166 at 10,007) & ERH-GUARD-16 (33-M2a); 5 SECH/USINH theorems, 48 exact 128-bit ceilings (SECH1_limit 2,361,034 / 4,409), Bochner h(0)>0 barrier, 195 Siegel depths & ERH-GUARD-17 (33-M2b)",
+      "status": "PROVED_v3.8_SEALED",
       "depends_on": ["S1.2", "S2.R1"]
     },
     {
       "id": "S2.R3",
       "layer": 2,
       "track": "ERH_Siegel",
-      "name": "8-Octant RHP Extinction, Cubic-Shell Rank-1 Collapse, 9/9 Unconditional Finite-Prefix Dedekind Exclusions & 6/6 Biquadratic DH Repulsion (26-M4a..31-M2a, 32-M2a..d)",
-      "set_definition": "Zero split primes -> Q1 U Q4 = empty; g(n) = 2*[chi(n)=+1]*(1+chi(a)); Cubic-Shell (D^2,D^6] rank-1 collapse (ERH-GUARD-03..11); ERH-GUARD-12..13; 9/9 unconditional X=D^2 (1/2,1) Dedekind exclusions (163..20,011), 3/9 K2 central nonvanishing, 63/63 sweep, 128-bit parity & ERH-GUARD-14 (32-M2c); 6/6 coprime biquadratic DH repulsion enclosures (full (1/2,1)^2 on 3 pairs) & ERH-GUARD-15 (6/9 continuous K2 central infeasibility, queueing K3(a=1) step-1 +0.3846, 32-M2d)",
-      "status": "PROVED_v3.7_SEALED",
+      "name": "8-Octant RHP Extinction, 13/13 Unconditional Real & Central Nonvanishing (163..100,151) & 6/6 Full Open-Square Biquadratic Closures (26-M4a..32-M2d, 33-M2a..c)",
+      "set_definition": "Zero split primes -> Q1 U Q4 = empty; g(n) = 2*[chi(n)=+1]*(1+chi(a)); ERH-GUARD-03..17; 13/13 unconditional (1/2,1) real-zero exclusions & L(1/2)>0 (163..100,151: 12/13 strip-positive + 100,003 signed 128-bit uniform >= 0.204561500; 5/13 strip-positive central incl. 10,007 +0.3846/+0.4920 & 100,151 +0.6952); 6/6 full open-square (1/2,1)^2 biquadratic closures (5/6 at D_1*D_2, (163,427) closed at 18,362,136 +0.4489) + 2 high pairs (0.7504/0.7867); 78 height sections, 456,365,269 primes @ 100,151^2 & ERH-GUARD-18 (33-M2c)",
+      "status": "PROVED_v3.8_SEALED",
       "depends_on": ["S1.2", "S2.R1"]
     }
   ],
   "hard_stop_frontier": {
     "date": "2026-12-06",
-    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-24: Astra Phase 4-6; Saito v12-v15 [incl. PROVED_EXACT Universal N>=2 Exact Prime-Count Ceiling & PROVED_EXACT Heron Book III.20 + Halley Rational Root Bracket]; and 4 pure-exact-Q ERH explicit-pole strip-positive / Dedekind / biquadratic bridges 32-M2a..d [incl. BONUS PROVED_EXACT pure-Q K3(a=1) global strip positivity theorem]) are formally proved and machine-checked in ExactFlickerTheorem v3.7.0 (Run 31, Pillar 24, Wave 0 H10 sealing PairedContinuation at 100% zero-omega, 3,509 AxiomAudit checks [395 zero-Classical.choice], 426 guardrails, 741 research files [538 zero-debt / 203 baselined], 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-25: Astra Phase 4-6; Saito v12-v16+Audit [incl. PROVED_EXACT Universal N>=2 Ceiling, Heron Book III.20+Halley Bracket, head_part_forbidden_gap, exact_cube_only_exception, & both same-owner Fibonacci-jump Lucas exclusions]; and 3 pure-exact-Q ERH Special #2 bridges 33-M2a..c [13/13 real & central nonvanishing through 100,151, 6/6 full open-square biquadratic closures]) are formally proved and machine-checked in ExactFlickerTheorem v3.8.0 (Run 32, Pillar 25, Wave 0 H11 sealing AnalyticLegacy at 100% zero-omega alongside PairedContinuation, 3,619 AxiomAudit checks [406 zero-Classical.choice], 433 guardrails, 749 research files [554 zero-debt / 195 baselined], 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
     "open_gaps": [
       {
         "id": "GAP-L1",
@@ -163,8 +163,8 @@
         "depends_on": ["S2.L3"],
         "unlocks": "END-L",
         "missing_predicate": "Uniform target-prime-free bounds on 5-window head shift h_n - h_a and coupled signed incomplete-frame Gram / hyperbola remainder tail rho(t_n - t_a) from zero-PNT block-supplied anchors P_2*P_3^2 >= 2^a*P_1*P_6^2 (equivalently forall N >= N_0, D(N) <= (2 - eta)*N)",
-        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection + universal N>=2 exact prime-count ceiling / Heron equal-mass partitions / support-safe Wick subtrees / Heron-Halley rational root brackets (31-M1a..32-M1d), what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
-        "detour_to_avoid": "Chasing fixed/polylog C_6(t) (LMT-GUARD-12), fixed-phase variance floors or withheld-D>Q G7 (LMT-GUARD-23), naive D<=Q truncation (9,699,690 / 518, 2,067, 8,215) / deg-5 negativity (LMT-GUARD-24, 28), two-param C_pven<2 (LMT-GUARD-26), or convention pooling / Dyad5 single common-cap spikes (LMT-GUARD-27)."
+        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection + head_part_forbidden_gap aggregate Selberg majorant / exact signed Wick cutoffs 1,012/1,030 / exact_cube_only_exception & same-owner Fibonacci-jump exclusions (31-M1a..33-M1d), what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
+        "detour_to_avoid": "Chasing fixed/polylog C_6(t) (LMT-GUARD-12), off-shell tiny smooth clones (LMT-GUARD-29), L1 fallback / reverse-pooling / quotient-wheel G_S/H_S (LMT-GUARD-30), centered-only wing ceilings <672 (LMT-GUARD-31), or p>13 wheel bugs / cross-owner Lucas triples (LMT-GUARD-32)."
       },
       {
         "id": "GAP-G1",
@@ -189,9 +189,9 @@
         "track": "ERH_Siegel",
         "depends_on": ["S2.R3"],
         "unlocks": "END-E",
-        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 via oriented D^4/(D^2,D^6] faces (|T_F| < C_F/3), V_{D^2}-native character resets, OR all-D explicit-pole strip-positive K3(a=1) / conductor-matched un-divided Dedekind block-Weil positivity as h ~ log D",
-        "right_question": "Does un-divided Dedekind zeta(s)L(s,chi_{-D}) with intrinsic conductor-scaled metrics and pure-Q explicit-pole strip-positive K3(a=1) (32-M2b) / higher strip-positive cones retain uniform-in-D positivity as h ~ log D, and can oriented D^4/(D^2,D^6] face control + st-1 prefixes + V_{D^2}-native resets force constant harmonic mass c_0 > 0?",
-        "detour_to_avoid": "Dividing Dedekind by zeta(2s) at h>=1/3 (R37-GUARD-W1-02), harmonic strip negative lobes / Fejer & e^{-4|u|} smoothing (ERH-GUARD-12), binary64 sqrt(2) sign rounding / K2 non-complete-monotonicity (ERH-GUARD-13), non-uniform K2 middle limits (ERH-GUARD-14), or continuous K2 square-prefix central infeasibility on 6/9 fields (ERH-GUARD-15)."
+        "missing_predicate": "exists c_0 > 0 : forall D >= 3, sum_{D^2 < p <= D^8, chi_D(p)=+1} 1/p >= c_0 via oriented D^4/(D^2,D^6] faces (|T_F| < C_F/3), V_{D^2}-native character resets, OR all-D conductor-adaptive strip-positive / periodic Dedekind positivity as h ~ log D",
+        "right_question": "Does un-divided Dedekind zeta(s)L(s,chi_{-D}) with intrinsic conductor-scaled metrics, pure-Q higher-order Laplace/hyperbolic cones (32-M2b, 33-M2a..c), and direct periodic character summation retain uniform-in-D positivity as h ~ log D, and can oriented D^4/(D^2,D^6] face control + st-1 prefixes + V_{D^2}-native resets force constant harmonic mass c_0 > 0?",
+        "detour_to_avoid": "Dividing Dedekind by zeta(2s) at h>=1/3 (R37-GUARD-W1-02), harmonic strip negative lobes (ERH-GUARD-12), binary64 sqrt(2) rounding (ERH-GUARD-13), pure-K3 vs subthreshold K2+K3 / missing K4 a^2>1 branch lock (ERH-GUARD-16), fixed USINH(1) 1.0773 attribution (ERH-GUARD-17), or strip-positive pair exclusion for inert 100,003<=250M & (163,427)@69,601 (ERH-GUARD-18)."
       }
     ]
   },
@@ -217,5 +217,5 @@
       "statement": "exists c > 0 : forall D >= 3, Z(L_{chi_D}) cap [1 - c/log(D), 1) = empty"
     }
   ],
-  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed and fortified through Pillars 20-24 in v3.7.0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 24, PairedContinuation 100% zero-omega), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
+  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed and fortified through Pillars 20-25 in v3.8.0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 25, PairedContinuation & AnalyticLegacy 100% zero-omega), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
 }

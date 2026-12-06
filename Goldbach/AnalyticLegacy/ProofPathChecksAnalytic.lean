@@ -39,13 +39,14 @@ theorem unbounded_shared_seed_cells {A : ℕ} (hA : 0<A) (i : Fin 6) (H : ℕ) :
   let k := (g+seedBase i)/60
   have hres := hmod.add_right (seedBase i)
   change (g+seedBase i)%60=(phase i+seedBase i)%60 at hres
-  have he : 60*k+2*i.val=g+seedBase i := by dsimp [k]; omega
-  refine ⟨k,g,by dsimp [k]; omega,hg,hcount,?_⟩
+  have he : 60*k+2*i.val=g+seedBase i := by
+    dsimp [k]; rw [← hr, ← hres]; exact Nat.div_add_mod (g+seedBase i) 60
+  refine ⟨k,g,by linarith [i.isLt],hg,hcount,?_⟩
   intro j hj
   have hp := (Finset.mem_filter.mp hj).2
   have := j.isLt
-  have hs : seedBase i+12*j.val+g=cellTarget k i j := by dsimp [cellTarget]; omega
-  exact ⟨lower_seed_wins hA hp hg (by omega) hs,hs⟩
+  have hs : seedBase i+12*j.val+g=cellTarget k i j := by dsimp [cellTarget]; rw [he]; ring
+  exact ⟨lower_seed_wins hA hp hg (by linarith) hs,hs⟩
 
 /-- On the existing rail-8 progression the same prime supplies the target and three neighbors. -/
 theorem unbounded_four_on_residual_family {A : ℕ} (hA : 0<A) (H : ℕ) :
@@ -55,14 +56,16 @@ theorem unbounded_four_on_residual_family {A : ℕ} (hA : 0<A) (H : ℕ) :
   obtain ⟨g,hbig,hg,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq (37777740*(H+1))
     (by norm_num : 37777740 ≠ 0) (by norm_num : Nat.Coprime 7261 37777740)
   change g%37777740=7261%37777740 at hmod
+  have hmod' : g%37777740=7261 := hmod.trans (by norm_num)
   let t := g/37777740
-  have he : g=7261+37777740*t := by dsimp [t]; omega
+  have he : g=7261+37777740*t := by dsimp [t]; rw [← hmod', Nat.mod_add_div]
   have primes : ∀ j : Fin 4, Nat.Prime (7+12*j.val) := by
     intro j; fin_cases j <;> norm_num
-  refine ⟨t,g,by dsimp [t]; omega,hg,by unfold familyTarget; omega,?_⟩
+  refine ⟨t,g,by linarith,hg,by unfold familyTarget; rw [he]; ring,?_⟩
   intro j
   have := j.isLt
-  exact ⟨lower_seed_wins hA (primes j) hg (by omega) (by omega),by omega⟩
+  have hs : 7+12*j.val+g=7268+37777740*t+12*j.val := by rw [he]; ring
+  exact ⟨lower_seed_wins hA (primes j) hg (by linarith) hs,hs⟩
 
 /-- Every synchronized midpoint phase has arbitrarily large witnessed targets with
 all FTDM winners in the interior, beyond any two fixed Extremis and midpoint windows. -/
@@ -72,17 +75,22 @@ theorem interior_winners_on_each_phase {W : ℕ} (hW : 0 < W) (h6 : 6 ∣ W) (ph
       ∀ a ∈ frameWinners W (2*M), R < a ∧ R < M-a := by
   obtain ⟨M, hm, hc, ⟨G,_⟩, hext, hmid⟩ :=
     Goldbach.AnalyticLegacy.CosetContinuationAnalytic.prime_pair_outside_both_windows
-      (W := 2*W) (by omega) phase R H
+      (W := 2*W) (by linarith) phase R H
   have hm6 : M%6 = phase%6 := hc.of_dvd (dvd_trans h6 (dvd_mul_left W 2))
-  refine ⟨M, hm, hc, by omega,
+  have hmod12 (n : ℕ) : (2 * n) % 12 = 2 * (n % 6) := by
+    have hn := Nat.div_add_mod n 6
+    have hlt : 2 * (n % 6) < 12 := by linarith [Nat.mod_lt n (by norm_num : 0 < 6)]
+    rw [show 2 * n = 12 * (n / 6) + 2 * (n % 6) by linarith, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt]
+  refine ⟨M, hm, hc, by rw [hmod12 M, hmod12 phase, hm6],
     (frameWinners_nonempty_iff_goldbach hW _).mpr ⟨G⟩, ?_⟩
   intro a h
   obtain ⟨⟨_, ha⟩, hl, hu⟩ := (mem_frameWinners hW).mp h
+  have haM : a ≤ M := by rwa [Nat.mul_div_cancel_left M Nat.zero_lt_two] at ha
   constructor
   · exact lt_of_not_ge (fun h => hext a h hu)
   · by_contra hn
-    have hh := (hmid (M-a) (by omega)).1
-    exact hh (by simpa only [show M-(M-a) = a by omega] using hl)
+    have hh := (hmid (M-a) (Nat.le_of_not_lt hn)).1
+    exact hh (by rw [Nat.sub_sub_self haM]; exact hl)
 
 theorem step165_unbounded_ftdm_examples {W : ℕ} (hW : 0 < W) (H : ℕ) :
     ∃ p, H < p ∧ p.Prime ∧ ∀ d ∈ step165Offsets,
@@ -90,7 +98,7 @@ theorem step165_unbounded_ftdm_examples {W : ℕ} (hW : 0 < W) (H : ℕ) :
       (p+d)%12 = (if d = 89 ∨ d = 1709 then 6 else 0) := by
   obtain ⟨p, hsize, hp, hphase⟩ :=
     Nat.forall_exists_prime_gt_and_modEq (H+11159) (by norm_num : 151200 ≠ 0) (Nat.coprime_one_left _)
-  exact ⟨p, by omega, hp, fun _ hd => step165_mixed_rail_winners hW hp (by omega) hphase hd⟩
+  exact ⟨p, by linarith, hp, fun _ hd => step165_mixed_rail_winners hW hp (by linarith) hphase hd⟩
 
 /-- Every fixed centered radius bound eventually misses on the 420k track,
 even at targets that have a prime pair. The multiplier exceeds any chosen K. -/
@@ -99,12 +107,12 @@ theorem fixedWindowMissesOn420 (R K : ℕ) :
       ∀ a ∈ frameWinners 210 (420*k), R < 210*k-a := by
   obtain ⟨M,hm,hphase,_,win,far⟩ :=
     interior_winners_on_each_phase (W := 210)
-      (by omega) (show 6 ∣ 210 from ⟨35,rfl⟩) 0 R (210*K)
+      (by norm_num) (show 6 ∣ 210 from ⟨35,rfl⟩) 0 R (210*K)
   have hc : M%420 = 0 := hphase
   obtain ⟨k,hk⟩ : 210 ∣ M := (show 210 ∣ 420 from ⟨2,rfl⟩).trans (Nat.dvd_of_mod_eq_zero hc)
-  have he : 2*M = 420*k := by omega
+  have he : 2*M = 420*k := by linarith
   rw [he] at win far
-  exact ⟨k,by omega,win,fun a ha => hk ▸ (far a ha).2⟩
+  exact ⟨k,by linarith,win,fun a ha => hk ▸ (far a ha).2⟩
 
 /-- Dirichlet supplies the same lower address at arbitrarily late translated cells
 exactly when its actual upper address is a unit of the stride. -/
@@ -118,14 +126,15 @@ theorem phase_iff_arbitrarily_late {A Y k D : ℕ} (hA : 0<A) (hk : Y≤k)
     obtain ⟨hal,hah,hp⟩ := mem_primeWindow.mp hw
     let g := 60*k+c-a
     obtain ⟨q,hbig,hq,he⟩ := Nat.forall_exists_prime_gt_and_modEq
-      (g+(60*D)*H) (by omega : 60*D≠0) hu
-    obtain ⟨j,hj⟩ := (Nat.modEq_iff_dvd' (show g≤q by omega)).mp he.symm
-    have heq : q=g+(60*D)*j := by omega
+      (g+(60*D)*H) (by linarith : 60*D≠0) hu
+    have hgq : g≤q := (Nat.le_add_right g ((60*D)*H)).trans hbig.le
+    obtain ⟨j,hj⟩ := (Nat.modEq_iff_dvd' hgq).mp he.symm
+    have heq : q=g+(60*D)*j := by rw [← hj, Nat.add_sub_of_le hgq]
     have hjH : H<j := by
       by_contra! h
       have := Nat.mul_le_mul_left (60*D) h
-      omega
-    refine ⟨j,hjH,(mem_placed hA (by omega : Y≤k+D*j)).mpr
+      linarith
+    refine ⟨j,hjH,(mem_placed hA (hk.trans (Nat.le_add_right k (D*j)))).mpr
       ⟨Finset.mem_Ico.mpr ⟨hal,hah⟩,hp,?_⟩⟩
     rwa [translated_upper hk hah, ←heq]
   · intro h
@@ -155,7 +164,7 @@ theorem finite_bank_all_offsets {A Y k D : ℕ} (hA : 0<A) (hk : Y≤k) (hD : 0<
     · intro a ha
       obtain ⟨j,hj,hd⟩ := Finset.mem_biUnion.mp ha
       obtain ⟨r,_,rfl⟩ := Finset.mem_image.mp hj
-      exact translated_subset_phase hA hk hD (by have := (good r).1; omega) c hd
+      exact translated_subset_phase hA hk hD (by have := (good r).1; linarith) c hd
     · intro a ha
       have hr : (c,a) ∈ rows := Finset.mem_biUnion.mpr
         ⟨c,hc,Finset.mem_image.mpr ⟨a,ha,rfl⟩⟩
@@ -171,7 +180,7 @@ theorem placed_iff_square_source_replays {A Y k c a D : ℕ} (hA : 0<A) (hk : Y�
   obtain ⟨hw,hu⟩ := Finset.mem_filter.mp ha
   obtain ⟨hal,hah,hp⟩ := mem_primeWindow.mp hw
   let g := 60*k+c-a
-  have hg : 2≤g := by dsimp [g]; omega
+  have hg : 2≤g := by dsimp [g]; exact Nat.le_sub_of_add_le (by linarith [hp.two_le])
   constructor
   · intro h p hpr hs
     have hgp := ((mem_placed hA hk).mp h).2.2
@@ -187,8 +196,8 @@ theorem placed_iff_square_source_replays {A Y k c a D : ℕ} (hA : 0<A) (hk : Y�
     change g.Prime
     by_contra hc
     let p := g.minFac
-    have hpr : p.Prime := Nat.minFac_prime (by omega)
-    have hs : p^2≤g := Nat.minFac_sq_le_self (by omega) hc
+    have hpr : p.Prime := Nat.minFac_prime (by linarith)
+    have hs : p^2≤g := Nat.minFac_sq_le_self (by linarith) hc
     have hphase := (phase_iff_arbitrarily_late hA hk (Nat.mul_pos hD hpr.pos) c a).mpr (h p hpr hs)
     have hunit := (Finset.mem_filter.mp hphase).2
     have hd : p ∣ 60*(D*p) := dvd_mul_of_dvd_right (dvd_mul_left p D) 60
@@ -207,7 +216,7 @@ theorem firstPrimeCeiling_spec (X : ℕ) : CoversReduced X (firstPrimeCeiling X)
   refine ⟨firstInClass m r,?_,?_⟩
   · exact Finset.le_sup (s := (Finset.range (X+1)) ×ˢ (Finset.range (X+1)))
       (f := fun v => firstInClass v.1 v.2) (b := (m,r))
-      (Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by lia),Finset.mem_range.mpr (by lia)⟩)
+      (Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by linarith),Finset.mem_range.mpr (by linarith)⟩)
   · rw [firstInClass,dite_eq_left ⟨hm,hunit⟩]
     exact (Nat.find_spec (Nat.forall_exists_prime_gt_and_modEq 0 hm.ne' hunit)).2
 

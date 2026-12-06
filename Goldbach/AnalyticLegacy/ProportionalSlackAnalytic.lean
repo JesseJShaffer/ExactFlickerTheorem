@@ -18,7 +18,8 @@ private theorem floorPrime_atTop : Tendsto floorPrime atTop atTop := by
   intro N
   obtain ⟨p,big,prime⟩ := Nat.exists_infinite_primes N
   filter_upwards [eventually_ge_atTop (max 3 p)] with n hn
-  exact big.trans ((floorPrime_spec (by omega : 3≤n)).2.2.2 _ prime (by omega))
+  exact big.trans ((floorPrime_spec ((le_max_left 3 p).trans hn)).2.2.2 _ prime
+    ((le_max_right 3 p).trans hn))
 
 private theorem theta_floorPrime {n : ℕ} (hn : 3≤n) :
     Chebyshev.theta (floorPrime n)=Chebyshev.theta n := by
@@ -41,7 +42,7 @@ theorem relative_predecessor_gap :
         with n hn pos
       change 0<Chebyshev.theta n/(n : ℝ) at pos
       have thetaNe : Chebyshev.theta n≠0 := by intro h; simp [h] at pos
-      have pn : (floorPrime n : ℝ)≠0 := by exact_mod_cast (by have := (floorPrime_spec hn).2.1; omega : floorPrime n≠0)
+      have pn : (floorPrime n : ℝ)≠0 := by exact_mod_cast (floorPrime_spec hn).1.pos.ne'
       change (Chebyshev.theta n/n)/(Chebyshev.theta (floorPrime n)/(floorPrime n : ℝ)) = _
       rw [theta_floorPrime hn]
       field_simp)
@@ -49,7 +50,7 @@ theorem relative_predecessor_gap :
   have diff := (tendsto_const_nhds (x := (1 : ℝ)) (f := (atTop : Filter ℕ))).sub near
   have hh := diff.congr' (f₂ := fun n : ℕ => ((n-floorPrime n : ℕ) : ℝ)/n) (by
     filter_upwards [eventually_ge_atTop 3] with n hn
-    have nn : (n : ℝ)≠0 := by exact_mod_cast (by omega : n≠0)
+    have nn : (n : ℝ)≠0 := by exact_mod_cast (Nat.lt_of_lt_of_le (Nat.succ_pos 2) hn).ne'
     rw [Nat.cast_sub (floorPrime_spec hn).2.2.1]
     change 1-(floorPrime n : ℝ)/n=((n : ℝ)-floorPrime n)/n
     field_simp)
@@ -64,18 +65,32 @@ theorem eventual_bitmap_slack_proportion {ε : ℝ} (positive : 0<ε) :
   refine ⟨K+3,?_⟩
   intro P Q s hp h3 next stop large
   let n := P+2*s
-  have hn : 3≤n := by dsimp [n]; omega
+  have hn : 3≤n := h3.trans (Nat.le_add_right P (2*s))
   have eq : floorPrime n=P := by
     have f := floorPrime_spec hn
-    apply le_antisymm _ (f.2.2.2 _ hp (by dsimp [n]; omega))
+    apply le_antisymm _ (f.2.2.2 _ hp (Nat.le_add_right P (2*s)))
     by_contra! past
-    exact next.2.2 _ past (by have := f.2.2.1; dsimp [n] at *; omega) f.1
-  have gap := small n (by dsimp [n]; omega)
+    have hlt : floorPrime n + 1 < Q + 1 := calc
+      floorPrime n + 1 ≤ n + 1 := Nat.add_le_add_right f.2.2.1 1
+      _ < n + 3 := Nat.add_lt_add_left (Nat.lt_succ_of_lt (Nat.lt_succ_self 1) : (1 : ℕ) < 3) n
+      _ = P + 3 + 2 * s := Nat.add_right_comm P (2 * s) 3
+      _ ≤ Q + 1 := stop
+    exact next.2.2 _ past (Nat.lt_of_succ_lt_succ hlt) f.1
+  have hKn3 : K + 3 ≤ n + 3 := by
+    change K + 3 ≤ P + 2 * s + 3
+    rw [Nat.add_right_comm P (2 * s) 3]
+    exact large
+  have gap := small n (Nat.le_of_add_le_add_right hKn3)
   change ((n-floorPrime n : ℕ) : ℝ)/n<ε at gap
-  have pos : (0 : ℝ)<n := by exact_mod_cast (by omega : 0<n)
+  have pos : (0 : ℝ)<n := by exact_mod_cast Nat.lt_of_lt_of_le (Nat.succ_pos 2) hn
   have room := (div_lt_iff₀ pos).mp gap
-  have bound : bitmapRemainder P s≤n-floorPrime n := by rw [eq]; unfold bitmapRemainder n; omega
-  have scale : (n : ℝ)≤((P+3+2*s : ℕ) : ℝ) := by exact_mod_cast (by dsimp [n]; omega : n≤P+3+2*s)
+  have bound : bitmapRemainder P s≤n-floorPrime n := by
+    rw [eq]
+    unfold bitmapRemainder n
+    rw [Nat.add_sub_cancel_left P (2 * s)]
+    exact Nat.mul_le_mul_left 2 (Nat.sub_le s _)
+  have scale : (n : ℝ)≤((P+3+2*s : ℕ) : ℝ) := by
+    exact_mod_cast (Nat.add_le_add_right (Nat.le_add_right P 3) (2*s) : n≤P+3+2*s)
   exact lt_of_le_of_lt (by exact_mod_cast bound) (room.trans_le (mul_le_mul_of_nonneg_left scale positive.le))
 
 /-- For a fixed number of physical wave copies m, any positive proportion
@@ -102,13 +117,17 @@ theorem eventual_shell_slack_proportion {ε : ℝ} (positive : 0 < ε) :
   refine ⟨max N 1, ?_⟩
   intro S big
   have pos : 1 ≤ S := (le_max_right _ _).trans big
-  have growth : S ≤ shellTop S := Nat.le_mul_of_pos_right S (by omega : 0 < S+2)
+  have growth : S ≤ shellTop S :=
+    Nat.le_mul_of_pos_right S (Nat.lt_of_lt_of_le (Nat.succ_pos 1) (Nat.le_add_left 2 S))
   have sample := small (shellTop S) ((le_max_left _ _).trans (big.trans growth))
   change ((shellTop S-floorPrime (shellTop S) : ℕ) : ℝ) / (shellTop S : ℝ) < ε at sample
-  have realTop : (0 : ℝ) < shellTop S := by exact_mod_cast (lt_of_lt_of_le (by omega : 0 < S) growth)
+  have realTop : (0 : ℝ) < shellTop S := by
+    exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one (pos.trans growth)
   have cap := (div_lt_iff₀ realTop).mp sample
   have cost : backwardShellSlack S * (S+2) ≤ shellTop S - floorPrime (shellTop S) :=
-    (Nat.mul_le_mul_left _ (by omega)).trans (shell_slack_cost pos)
+    (Nat.mul_le_mul_left (backwardShellSlack S)
+      (Nat.add_le_add_right (Nat.le_add_right S (floorPrime (shellTop S)).sqrt) 2)).trans
+      (shell_slack_cost pos)
   have factor : (0 : ℝ) < (S : ℝ)+2 := by positivity
   apply (mul_lt_mul_iff_of_pos_right factor).mp
   calc

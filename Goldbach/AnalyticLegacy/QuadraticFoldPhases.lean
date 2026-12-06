@@ -118,21 +118,28 @@ end Field
 target retains (p-5)/4 protected phases. -/
 theorem nonsquare_pair_floor {p : ℕ} [Fact p.Prime] (rail : p%4 = 1) (large : 13 ≤ p)
     (c : ZMod p) : (p-5)/4 ≤ (nonsquarePairs c).card := by
-  have odd : ringChar (ZMod p) ≠ 2 := by rw [ZMod.ringChar_zmod_n]; omega
-  have minus : IsSquare (-1 : ZMod p) := (ZMod.exists_sq_eq_neg_one_iff).mpr (by omega)
+  have odd : ringChar (ZMod p) ≠ 2 := by
+    rw [ZMod.ringChar_zmod_n]
+    exact Nat.ne_of_gt (by linarith)
+  have minus : IsSquare (-1 : ZMod p) :=
+    (ZMod.exists_sq_eq_neg_one_iff).mpr (by rw [rail]; norm_num)
+  apply Nat.div_le_of_le_mul
+  refine (Nat.cast_le (α := ℤ)).mp ?_
+  rw [Nat.cast_sub (by linarith : 5 ≤ p)]
+  push_cast
   by_cases zero : c = 0
   · subst c
     have mass := nonsquare_pairs_zero odd minus
     rw [ZMod.card] at mass
-    omega
+    linarith [Int.natCast_nonneg p]
   have mass := nonsquare_pairs_nonzero odd zero
   have neg : (-1 : ZMod p) ≠ 0 := neg_ne_zero.mpr one_ne_zero
   rw [ZMod.card, (quadraticChar_one_iff_isSquare neg).mpr minus] at mass
   rcases quadraticChar_dichotomy zero with pos | neg
   · rw [pos] at mass
-    omega
+    linarith
   · rw [neg] at mass
-    omega
+    linarith
 
 open Goldbach.Research.PairedContinuation.FrameShield
 
@@ -213,14 +220,14 @@ theorem clipped_phase_floor {p : ℕ} (pos : 0 < p) (C : Finset ℕ) (bounds : �
     dsimp [b,r]
     have := Nat.div_add_mod length p
     rw [Nat.mul_comm p] at this
-    omega
+    rw [Nat.add_assoc, this]
   have rle : r ≤ p := (Nat.mod_lt _ pos).le
   have startle : start ≤ b := Nat.le_add_right ..
   have full := phases_in_one_wave C bounds b
   have two : b ≤ b+r := Nat.le_add_right ..
-  rw [← Finset.Ico_union_Ico_eq_Ico two (by omega : b+r ≤ b+p), Finset.filter_union] at full
+  rw [← Finset.Ico_union_Ico_eq_Ico two (Nat.add_le_add_left rle b), Finset.filter_union] at full
   have miss := Finset.card_filter_le (Finset.Ico (b+r) (b+p)) (fun j => j%p ∈ C)
-  rw [Nat.card_Ico] at miss
+  rw [Nat.card_Ico, Nat.add_sub_add_left] at miss
   have gross := Finset.card_union_le ((Finset.Ico b (b+r)).filter (fun j => j%p ∈ C))
     ((Finset.Ico (b+r) (b+p)).filter (fun j => j%p ∈ C))
   rw [full] at gross
@@ -229,7 +236,9 @@ theorem clipped_phase_floor {p : ℕ} (pos : 0 < p) (C : Finset ℕ) (bounds : �
       (Finset.Ico_disjoint_Ico_consecutive start b (b+r)))]
   change _ ≤ ((Finset.Ico start (start+length/p*p)).filter _).card + _
   rw [phases_in_wave_blocks C bounds]
-  omega
+  refine Nat.add_le_add_left (Nat.sub_le_iff_le_add.mpr ?_) _
+  change r + C.card ≤ _
+  linarith [Nat.sub_add_cancel rle]
 
 /-- Distinct sources can shield different pairs of square centers on the
 same physical copy. Each fixed copy rail has a positive product supply. -/
@@ -238,7 +247,7 @@ theorem multi_center_copy_floor (P : Finset ℕ) {rail : ℕ} (hr : rail < 12)
     (sources : ∀ p ∈ P, p.Prime ∧ p%4=1 ∧ 13 ≤ p ∧ ¬p ∣ W) :
     (∏ p ∈ P, (p-5)/4) ≤
       (phaseBank P rail (fun p => protectedCopyPhases p E (u p) (v p) W b)).card := by
-  rw [phaseBank_card _ hr _ (fun p hp => ⟨(sources p hp).1, by have := (sources p hp).2.2.1; omega⟩)
+  rw [phaseBank_card _ hr _ (fun p hp => ⟨(sources p hp).1, by linarith [(sources p hp).2.2.1]⟩)
     (fun _ _ _ h => (mem_protectedCopyPhases.mp h).1)]
   apply Finset.prod_le_prod
   intro p hp
@@ -308,6 +317,6 @@ theorem winner_of_protected_copy {p E L U t v W b j width : ℕ} (pos : 0 < widt
   refine ⟨⟨odds.1, forbid_integral_square (p := p) ?_, heads.1⟩,
     ⟨odds.2, forbid_integral_square (p := p) ?_, heads.2⟩⟩
   · simpa only [Nat.cast_add, Nat.cast_mul] using left
-  · simpa only [Nat.cast_sub (by omega : b+W*j ≤ E), Nat.cast_add, Nat.cast_mul] using right
+  · simpa only [Nat.cast_sub (oriented.2.trans (Nat.div_le_self E 2)), Nat.cast_add, Nat.cast_mul] using right
 
 end ExactFlickerTheorem.Goldbach.AnalyticLegacy.QuadraticFoldPhases

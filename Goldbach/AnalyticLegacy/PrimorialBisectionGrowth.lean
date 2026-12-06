@@ -36,9 +36,9 @@ theorem consecutive_shell_surpluses {A B : ℕ} (pos : 1 ≤ A) (order : A ≤ B
       · rintro ⟨⟨upper,pp⟩,absent⟩
         have ne : p ≠ (b+1)^2 := fun eq => square_endpoint_composite (b+1) (eq ▸ pp)
         have lower : ¬p ≤ b^2 := fun h => absent ⟨h,pp⟩
-        exact ⟨⟨by omega,by omega⟩,pp⟩
+        exact ⟨⟨Nat.lt_of_not_ge lower, Nat.lt_of_le_of_ne upper ne⟩, pp⟩
       · rintro ⟨⟨lo,hi⟩,pp⟩
-        exact ⟨⟨hi.le,pp⟩,fun h => (by omega : ¬p ≤ b^2) h.1⟩
+        exact ⟨⟨hi.le,pp⟩,fun h => Nat.not_le_of_gt lo h.1⟩
     have sub := Nat.primesLE_mono (show b^2 ≤ (b+1)^2 by nlinarith)
     have cards := Finset.card_sdiff_add_card_eq_card sub
     rw [diff,full_shell_prime_subtraction (pos.trans ab)] at cards
@@ -56,7 +56,7 @@ private theorem square_prime_count_scaled {k : ℕ} (hk : 0 < k) :
       atTop (𝓝 ((k:ℝ)^2/2)) := by
   have mono : StrictMono (fun n : ℕ => (k*n)^2) := by
     intro a b lt
-    exact Nat.pow_lt_pow_left (Nat.mul_lt_mul_of_pos_left lt hk) (by omega)
+    exact Nat.pow_lt_pow_left (Nat.mul_lt_mul_of_pos_left lt hk) (by norm_num)
   have diag := prime_count_log_ratio.comp mono.tendsto_atTop
   have logs := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
   have small : Tendsto (fun n : ℕ => Real.log k / Real.log n) atTop (𝓝 0) :=
@@ -65,9 +65,9 @@ private theorem square_prime_count_scaled {k : ℕ} (hk : 0 < k) :
   apply (show (1:ℝ)*((k:ℝ)^2/2)/(0+1)=(k:ℝ)^2/2 by ring) ▸ scaled.congr' ?_
   filter_upwards [eventually_ge_atTop 2] with n hn
   have kp : 0 < (k:ℝ) := by exact_mod_cast hk
-  have np : (1:ℝ) < n := by exact_mod_cast (by omega : 1 < n)
+  have np : (1:ℝ) < n := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.one_lt_two hn)
   have lp := Real.log_pos np
-  have lk : 0 ≤ Real.log k := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ k))
+  have lk : 0 ≤ Real.log k := Real.log_nonneg (by exact_mod_cast (Nat.succ_le_of_lt hk : 1 ≤ k))
   have den : Real.log k/Real.log n + 1 ≠ 0 := by positivity
   change ((((k*n)^2).primeCounting : ℝ)*Real.log (((k*n)^2 : ℕ) : ℝ)/(((k*n)^2 : ℕ) : ℝ))*
     ((k:ℝ)^2/2)/(Real.log k/Real.log n+1) = _
@@ -112,11 +112,13 @@ theorem rich_shell_in_scaled_block {A B : ℕ} (pos : 0 < A) (lt : A < B) (K : �
   have cap : (∑ s ∈ Finset.Ico (A*t) (B*t), openShellSurplus s) ≤ (B*t)*K := by
     calc
       _ ≤ ∑ _s ∈ Finset.Ico (A*t) (B*t), K := Finset.sum_le_sum bounded
-      _ ≤ _ := by simp only [Finset.sum_const, Nat.card_Ico, smul_eq_mul]; gcongr; omega
+      _ ≤ _ := by
+        simp only [Finset.sum_const, Nat.card_Ico, smul_eq_mul]
+        exact Nat.mul_le_mul_right K (Nat.sub_le (B * t) (A * t))
   have realCap := (Nat.cast_le (α := ℝ)).mpr cap
   simp only [Nat.cast_mul] at realCap
-  have tp : 0 < (t:ℝ) := by exact_mod_cast (by omega : 0 < t)
-  have log0 := Real.log_nonneg (show (1:ℝ) ≤ t by exact_mod_cast (by omega : 1 ≤ t))
+  have tp : 0 < (t:ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_two ht)
+  have log0 := Real.log_nonneg (show (1:ℝ) ≤ t by exact_mod_cast (Nat.lt_of_lt_of_le Nat.one_lt_two ht).le)
   have capped := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right realCap log0)
     (sq_nonneg (t:ℝ))
   have cancel : ((B:ℝ)*t*K)*Real.log t/(t:ℝ)^2 = (B:ℝ)*K*(Real.log t/t) := by
@@ -151,8 +153,11 @@ theorem rich_shell_in_both_post_primorial_halves (K : ℕ) :
     (Nat.lt_succ_sqrt' _)
   have slack := Nat.mul_le_mul_left t t32
   have tight : u < 110*t^2 := by nlinarith only [hi,t32,slack]
-  have eleven : 11*W ≤ u := Nat.mul_le_mul_right W (by omega : 11 ≤ 2*h+1)
-  have wbound : W ≤ 10*t^2 := by omega
+  have eleven : 11*W ≤ u := Nat.mul_le_mul_right W (by linarith only [five] : 11 ≤ 2*h+1)
+  have wbound : W ≤ 10*t^2 :=
+    Nat.le_of_mul_le_mul_left
+      ((eleven.trans tight.le).trans_eq (show 110*t^2 = 11*(10*t^2) by ring))
+      (by norm_num)
   have mid : 2*((h+1)*W) = u+W := by dsimp [u]; ring
   have mk₁ : m₁ ≤ t := (le_max_left m₁ m₂).trans ((le_max_right ..).trans m_le)
   have mk₂ : m₂ ≤ t := (le_max_right m₁ m₂).trans ((le_max_right ..).trans m_le)
@@ -161,9 +166,9 @@ theorem rich_shell_in_both_post_primorial_halves (K : ℕ) :
   obtain ⟨l₁,l₂⟩ := Finset.mem_Ico.mp hl
   obtain ⟨r₁,r₂⟩ := Finset.mem_Ico.mp hr
   have llo := Nat.pow_le_pow_left l₁ 2
-  have lhi := Nat.pow_le_pow_left (show L+1 ≤ 6*t by omega) 2
+  have lhi := Nat.pow_le_pow_left (Nat.succ_le_of_lt l₂ : L+1 ≤ 6*t) 2
   have rlo := Nat.pow_le_pow_left r₁ 2
-  have rhi := Nat.pow_le_pow_left (show R+1 ≤ 9*t by omega) 2
+  have rhi := Nat.pow_le_pow_left (Nat.succ_le_of_lt r₂ : R+1 ≤ 9*t) 2
   exact ⟨L,R,by nlinarith only [wbound,llo],by nlinarith only [lo,mid,lhi],
     by nlinarith only [tight,wbound,mid,rlo],by change _ ≤ u; nlinarith only [lo,rhi],
     richL,richR⟩

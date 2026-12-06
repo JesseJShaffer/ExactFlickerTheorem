@@ -31,7 +31,9 @@ theorem earlier_tail_bilateral_prefix {z width S : ℕ} (pos : 0 < width)
   have unit {p : ℕ} (pp : p.Prime) (fresh : z < p) : W.Coprime p :=
     Nat.coprime_comm.mpr (pp.coprime_iff_not_dvd.mpr
       (fun hit => (not_le_of_gt fresh) ((prime_dvd_primorialUpTo_iff pp).mp hit)))
-  exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨above,top⟩,unit prime (by omega),unit partner (by omega)⟩
+  exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨above,top⟩,
+    unit prime (lt_of_le_of_lt earlier above),
+    unit partner (Nat.lt_sub_iff_add_lt.mpr (by linarith))⟩
 
 /-- One complete wave has phi(W) possible lower factors. The final incomplete
 wave costs at most one more full wave at any physical origin. -/
@@ -48,7 +50,8 @@ theorem clipped_tail_totient_bound {z width S : ℕ} (pos : 0 < width)
     obtain ⟨above,top⟩ := Finset.mem_Ioc.mp band
     refine Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ?_,unit⟩
     dsimp [start,L]
-    omega
+    exact ⟨Nat.succ_le_of_lt above,
+      by linarith [Nat.sub_add_cancel (show shellSourceCutoff S ≤ S by linarith)]⟩
   have Wpos : 0 < W := primorialUpTo_pos z
   exact (Finset.card_le_card sub).trans (Nat.Ico_filter_coprime_le start L Wpos.ne')
 
@@ -151,19 +154,21 @@ theorem earlier_tail_sparse_at_stage {k z S width : ℕ}
   let W := primorialUpTo z
   have wpos : 0 < W := primorialUpTo_pos z
   change max 9 (max (2*z) ((W+1)^2)) ≤ S at large
-  have nine : 9 ≤ S := by omega
-  have twice : 2*z ≤ S := by omega
-  have room : (W+1)^2 ≤ S := by omega
+  obtain ⟨nine, rest⟩ := max_le_iff.mp large
+  obtain ⟨twice, room⟩ := max_le_iff.mp rest
   let t := (2*S+3).sqrt
-  have lower : 4 ≤ t := Nat.le_sqrt.mpr (by omega)
+  have lower : 4 ≤ t := Nat.le_sqrt.mpr (by linarith)
   have square : t*t ≤ 2*S+3 := Nat.sqrt_le _
   have half := Nat.mul_le_mul_right t lower
-  have starts : z ≤ shellSourceCutoff S := by change z ≤ S+1-t; omega
+  have ht : t ≤ S+1 := by linarith
+  have hcut : S+1-t+t = S+1 := Nat.sub_add_cancel ht
+  have starts : z ≤ shellSourceCutoff S := by change z ≤ S+1-t; linarith
   let L := S-shellSourceCutoff S
   have enough : W ≤ L := by
-    have root : W+1 ≤ t := Nat.le_sqrt.mpr (by nlinarith)
+    have root : W+1 ≤ t := Nat.le_sqrt.mpr (by rw [← sq]; linarith)
     change W ≤ S-(S+1-t)
-    omega
+    have hsub : S-(S+1-t)+(S+1-t) = S := Nat.sub_add_cancel (by linarith)
+    linarith
   have count : (earlierTailSources width S).card ≤ W.totient*(L/W+1) := clipped_tail_totient_bound pos starts
   have one : 1 ≤ L/W := (Nat.one_le_div_iff wpos).mpr enough
   change 2*k*W.totient < W at sparse
@@ -172,7 +177,7 @@ theorem earlier_tail_sparse_at_stage {k z S width : ℕ}
     _ ≤ (2*k*W.totient)*(L/W) := by
       calc
         _ = (k*W.totient)*(L/W+1) := by ring
-        _ ≤ (k*W.totient)*(2*(L/W)) := Nat.mul_le_mul_left _ (by omega)
+        _ ≤ (k*W.totient)*(2*(L/W)) := Nat.mul_le_mul_left _ (by linarith)
         _ = _ := by ring
     _ < W*(L/W) := Nat.mul_lt_mul_of_pos_right sparse one
     _ ≤ L := by simpa only [Nat.mul_comm] using Nat.div_mul_le_self L W
@@ -191,13 +196,13 @@ theorem shell_prime_of_head_fraction (k : ℕ) :
   obtain ⟨N,eventual⟩ := earlier_tail_uniformly_sparse k
   refine ⟨max 4 N,?_⟩
   intro S big head
-  have large : 4 ≤ S := by omega
-  have small := eventual S (by omega) 1 Nat.one_pos
+  have large : 4 ≤ S := le_trans (le_max_left 4 N) big
+  have small := eventual S (le_trans (le_max_right 4 N) big) 1 Nat.one_pos
   have surplus : (earlierTailSources 1 S).card < (oddShellHead S).card :=
     Nat.lt_of_mul_lt_mul_left (small.trans_le head)
   have balance := shell_head_balance (width := 1) Nat.one_pos large
-  obtain ⟨p,member⟩ := Finset.card_pos.mp (show 0 < (shortShellForecast S).card by omega)
-  rw [short_shell_forecast_eq_primes (by omega)] at member
+  obtain ⟨p,member⟩ := Finset.card_pos.mp (show 0 < (shortShellForecast S).card by linarith)
+  rw [short_shell_forecast_eq_primes (by linarith)] at member
   obtain ⟨clip,prime⟩ := Finset.mem_filter.mp member
   exact ⟨p,prime,Finset.mem_Ioo.mp clip⟩
 
@@ -212,14 +217,15 @@ theorem matched_pair_of_head_fraction (k : ℕ) :
   obtain ⟨N,eventual⟩ := earlier_tail_uniformly_sparse k
   refine ⟨max 4 N,?_⟩
   intro L hl U hu D f distinct lower upper room
-  have a := eventual L (by omega) 1 Nat.one_pos
-  have b := eventual U (by omega) 1 Nat.one_pos
+  have a := eventual L (le_trans (le_max_right 4 N) hl) 1 Nat.one_pos
+  have b := eventual U (le_trans (le_max_right 4 N) hu) 1 Nat.one_pos
   have bound := (Nat.add_lt_add a b).trans_le room
   rw [← Nat.mul_add] at bound
   have strict := Nat.lt_of_mul_lt_mul_left bound
-  have paid := matched_shell_head_budget (width := 1) Nat.one_pos (by omega) (by omega)
+  have paid := matched_shell_head_budget (width := 1) Nat.one_pos
+    (le_trans (le_max_left 4 N) hl) (le_trans (le_max_left 4 N) hu)
     D f distinct lower upper
-  obtain ⟨n,hit⟩ := Finset.card_pos.mp (show 0 < (D.filter (fun a => a.Prime ∧ (f a).Prime)).card by omega)
+  obtain ⟨n,hit⟩ := Finset.card_pos.mp (show 0 < (D.filter (fun a => a.Prime ∧ (f a).Prime)).card by linarith)
   exact ⟨n,Finset.mem_filter.mp hit⟩
 
 private theorem seven_wheel_parameters : primorialUpTo 7 = 210 ∧ (210:ℕ).totient = 48 := by
@@ -228,7 +234,11 @@ private theorem seven_wheel_parameters : primorialUpTo 7 = 210 ∧ (210:ℕ).tot
     rw [mem_derivedGeneratorFinset_iff_prime]
     by_cases small : p ≤ 7
     · interval_cases p <;> norm_num
-    · simp only [Finset.mem_insert, Finset.mem_singleton]; omega
+    · simp only [Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · intro h
+        exact False.elim (small h.1)
+      · rintro (rfl | rfl | rfl | rfl) <;> exact False.elim (small (by norm_num))
   constructor
   · norm_num [primorialUpTo,generators]
   · rw [show 210=30*7 by rfl, Nat.totient_mul (by norm_num : Nat.Coprime 30 7),
