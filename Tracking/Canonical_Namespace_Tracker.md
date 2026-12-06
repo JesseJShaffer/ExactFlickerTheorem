@@ -337,3 +337,17 @@ The `159`-module canonical registry (`#001`–`#159`) above remains strictly fro
 | `34-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.SignedWickLowerTreeAndPurePrimeChainBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SignedWickLowerTreeAndPurePrimeChainBridge` | `false` |
 | `34-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ExactCubeExceptionAndGeneralizedWheelBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactCubeExceptionAndGeneralizedWheelBridge` | `false` |
 | `34-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar26Run33V39MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar26Run33V39MasterBundleBridge` | `false` |
+
+---
+
+## 10. Opt-In Research Namespace Addendum — Run 34 (`v3.10.0` / Pillar 27, `5` New Modules)
+
+The `159`-module canonical registry (`#001`–`#159`) above remains strictly frozen. The `5` opt-in research modules promoted in Run 34 (`v3.10.0`, Pillar 27) follow the identical `NS-1`–`NS-6` naming discipline under `TwinPrimesResearch` (`4` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, sealing `TwinPrimes/Research/` at `39/39` `100%` zero-debt!) and `GoldbachResearch` (`1` pure-discrete master bundle, `0 ℝ/ℂ`):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `35-M1a` | `TwinPrimesResearch` | `TwinPrimes.Research.Mod30BilateralSquareImmunityAndChiralPolignacBridge` | `ExactFlickerTheorem.TwinPrimes.Research.Mod30BilateralSquareImmunityAndChiralPolignacBridge` | `false` |
+| `35-M1b` | `TwinPrimesResearch` | `TwinPrimes.Research.NonAdditive2DGeodeAndSigned2DWickBridge` | `ExactFlickerTheorem.TwinPrimes.Research.NonAdditive2DGeodeAndSigned2DWickBridge` | `false` |
+| `35-M1c` | `TwinPrimesResearch` | `TwinPrimes.Research.WheelInteriorVoidAndJumpingChampionBridge` | `ExactFlickerTheorem.TwinPrimes.Research.WheelInteriorVoidAndJumpingChampionBridge` | `false` |
+| `35-M1d` | `TwinPrimesResearch` | `TwinPrimes.Research.GilbreathZeroTwoAbsorberBarrierBridge` | `ExactFlickerTheorem.TwinPrimes.Research.GilbreathZeroTwoAbsorberBarrierBridge` | `false` |
+| `35-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar27Run34V310MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar27Run34V310MasterBundleBridge` | `false` |

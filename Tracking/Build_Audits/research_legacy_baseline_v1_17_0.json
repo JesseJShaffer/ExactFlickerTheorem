@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-06",
-  "total_research_files": 754,
-  "baselined_files_with_debt": 178,
-  "zero_debt_files": 576,
+  "total_research_files": 759,
+  "baselined_files_with_debt": 169,
+  "zero_debt_files": 590,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -1351,78 +1351,6 @@
     },
     "RiemannHypothesis/Research/WaveZeroPvenDipoleAndWheelBackboneEngine.lean": {
       "lia": 35,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/Batch17TwinParentRefinementAndSubperiodGate4.lean": {
-      "lia": 3,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/Batch18SharedPhaseUnionAndVarianceGate4.lean": {
-      "lia": 1,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/Batch19SharedPhaseSurplusAndPvenVariance.lean": {
-      "lia": 6,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/Batch20TripleSharedPhaseAndSquareCutoffPvenBridge.lean": {
-      "lia": 23,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/Batch21ExtendedSquareCutoffAndSecantVarianceBridge.lean": {
-      "lia": 13,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/Gate4Mod210InertSmallFrechetBridge.lean": {
-      "lia": 23,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/KorialKPrimorialFrechetAndGate4Bridge.lean": {
-      "lia": 20,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/TwinPincerAndCatalanProjectionArchiveImport.lean": {
-      "lia": 19,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "TwinPrimes/Research/TwinRefinementAndCompositeGate4Bridge.lean": {
-      "lia": 8,
       "omega": 0,
       "decide": 0,
       "maxHeartbeats": 0,

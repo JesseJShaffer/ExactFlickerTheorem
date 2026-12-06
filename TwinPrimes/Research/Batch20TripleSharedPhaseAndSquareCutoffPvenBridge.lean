@@ -67,11 +67,11 @@ theorem multiConductor_sharedPhase_lcmStride_and_strictSquaredSurplus_iff :
   · intro m hquot i hi
     have hD_pos : 0 < D i := by
       have hg_pos : 0 < Nat.gcd (D i) m := by
-        by_contra h0
-        have hg0 : Nat.gcd (D i) m = 0 := by lia
-        have hq := hquot i hi
-        rw [hg0, Nat.div_zero] at hq
-        lia
+        rcases Nat.eq_zero_or_pos (Nat.gcd (D i) m) with hg0 | hpos
+        · have hq := hquot i hi
+          rw [hg0, Nat.div_zero] at hq
+          linarith
+        · exact hpos
       have hq := hquot i hi
       have hmul := Nat.mul_div_cancel' (Nat.gcd_dvd_left (D i) m)
       nlinarith
@@ -112,9 +112,9 @@ theorem multiConductor_sharedPhase_lcmStride_and_strictSquaredSurplus_iff :
       exact (Nat.mul_dvd_mul_iff_left hg_pos).mp hsub_dvd_D
     have hp_dvd_diff : p ∣ (j₁ - j₂) := hcop.dvd_of_dvd_mul_right hp_dvd_prod
     rcases Nat.eq_zero_or_pos (j₁ - j₂) with h0 | hpos
-    · lia
+    · linarith [Nat.sub_add_cancel hle]
     · have hle_p : p ≤ j₁ - j₂ := Nat.le_of_dvd hpos hp_dvd_diff
-      lia
+      exact absurd hj1 (Nat.not_lt_of_ge (hle_p.trans (Nat.sub_le j₁ j₂)))
   · intro m
     have hm1 : D₁ / p ∣ m := dvd_trans (Nat.dvd_lcm_left _ _) (Nat.dvd_lcm_left _ _)
     have hm2 : D₂ / p ∣ m := dvd_trans (Nat.dvd_lcm_right _ _) (Nat.dvd_lcm_left _ _)
@@ -125,7 +125,7 @@ theorem multiConductor_sharedPhase_lcmStride_and_strictSquaredSurplus_iff :
     · rw [← Nat.div_mul_cancel h3]; exact Nat.mul_dvd_mul_right hm3 p
   · intro p s V h1 h2 u hu
     have hres := sharedPhase_integer_surplus_iff_and_permutation_invariance.1 C X L h1 h2 u hu
-    lia
+    linarith
   · refine ⟨fun _ => 1, ?_⟩
     dsimp only
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
@@ -137,18 +137,19 @@ theorem multiConductor_sharedPhase_lcmStride_and_strictSquaredSurplus_iff :
 
 private lemma minFac_sq_le_of_comp {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ Nat.Prime n) :
     n.minFac * n.minFac ≤ n := by
-  have hp_pr := Nat.minFac_prime (by lia : n ≠ 1)
+  have hp_pr := Nat.minFac_prime (by linarith : n ≠ 1)
   have hd := Nat.minFac_dvd n
   set k := n / n.minFac
   have hmul : n.minFac * k = n := Nat.mul_div_cancel' hd
   have hk2 : 2 ≤ k := by
     by_contra hklt
-    by_cases hk0 : k = 0
-    · rw [hk0, mul_zero] at hmul; lia
-    · have hk1 : k = 1 := by lia
+    rcases Nat.eq_zero_or_pos k with hk0 | hkpos
+    · rw [hk0, mul_zero] at hmul; linarith
+    · have hk1 : k = 1 :=
+        le_antisymm (Nat.le_of_lt_succ (Nat.lt_of_not_ge hklt)) (Nat.succ_le_of_lt hkpos)
       rw [hk1, mul_one] at hmul; exact hnp (hmul ▸ hp_pr)
-  have hkm := Nat.minFac_le (by lia : 0 < k)
-  have hmk := Nat.minFac_le_of_dvd (Nat.minFac_prime (by lia : k ≠ 1)).two_le
+  have hkm := Nat.minFac_le (by linarith : 0 < k)
+  have hmk := Nat.minFac_le_of_dvd (Nat.minFac_prime (by linarith : k ≠ 1)).two_le
     (dvd_trans (Nat.minFac_dvd k) ⟨n.minFac, by rw [mul_comm, hmul]⟩)
   calc n.minFac * n.minFac ≤ n.minFac * k := Nat.mul_le_mul_left _ (hmk.trans hkm)
     _ = n := hmul
@@ -188,7 +189,7 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
       simp only [comps, Finset.mem_filter, Finset.mem_Icc] at hn
       rcases hn with ⟨⟨_, hnb⟩, hn2, hnp⟩
       obtain ⟨hy, _, hprod⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn2
-      have hpr_mf : Nat.Prime n.minFac := Nat.minFac_prime (by lia)
+      have hpr_mf : Nat.Prime n.minFac := Nat.minFac_prime (by linarith)
       have hmf2 : 2 ≤ n.minFac := hpr_mf.two_le
       have hsq : n.minFac * n.minFac ≤ n := minFac_sq_le_of_comp hn2 hnp
       have hle_sqrt : n.minFac ≤ NaturalNumbers.isqrtExec b := by
@@ -206,7 +207,7 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
       have hlay : n ∈ firstOwnerLayerFinset b (unitYV4 n) := by
         have hy_le_b : unitYV4 n ≤ b := by
           rw [hy]
-          exact le_trans (Nat.minFac_le (by lia)) hnb
+          exact le_trans (Nat.minFac_le (by linarith)) hnb
         have hy2 : 2 ≤ unitYV4 n := by rw [hy]; exact hmf2
         exact (c08_c10_ownerLayer_laws (j := 2) hy2 hy_le_b hn2).1.mpr ⟨hnb, rfl⟩
       exact ⟨hy_mem, hprod, hlay⟩
@@ -225,7 +226,7 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
         have hn' := hn
         simp only [comps, Finset.mem_filter, Finset.mem_Icc] at hn'
         obtain ⟨hy, _, _⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn'.2.1
-        have hmf_pr := Nat.minFac_prime (by lia : n ≠ 1)
+        have hmf_pr := Nat.minFac_prime (by linarith [hn'.2.1] : n ≠ 1)
         have hsq : n.minFac * n.minFac ≤ n := minFac_sq_le_of_comp hn'.2.1 hn'.2.2
         have hle_sqrt : n.minFac ≤ NaturalNumbers.isqrtExec b := by
           have hhi := (NaturalNumbers.isqrtExec_spec b).2
@@ -256,19 +257,21 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
             · exact Or.inr ⟨⟨hgt, hqb⟩, hqp⟩
           · rintro (rfl | ⟨⟨hq3, hqb⟩, hqp⟩)
             · exact ⟨⟨le_refl 2, h2_sqrt⟩, Nat.prime_two⟩
-            · exact ⟨⟨by lia, hqb⟩, hqp⟩
+            · exact ⟨⟨by linarith, hqb⟩, hqp⟩
         have h2not : 2 ∉ oddPvens := by
-          simp only [Finset.mem_filter, Finset.mem_Icc, oddPvens]; lia
+          simp only [Finset.mem_filter, Finset.mem_Icc, oddPvens]
+          rintro ⟨⟨h32, _⟩, _⟩
+          linarith
         rw [hpvens_eq, Finset.sum_insert h2not]
       · have hp_empty : pvens = ∅ := by
           ext q; simp only [Finset.mem_filter, Finset.mem_Icc, Finset.notMem_empty, pvens]
           constructor
-          · intro ⟨⟨_, hqb⟩, _⟩; lia
+          · intro ⟨⟨hq2, hqb⟩, _⟩; exact h2_sqrt (hq2.trans hqb)
           · exact False.elim
         have ho_empty : oddPvens = ∅ := by
           ext q; simp only [Finset.mem_filter, Finset.mem_Icc, Finset.notMem_empty, oddPvens]
           constructor
-          · intro ⟨⟨_, hqb⟩, _⟩; lia
+          · intro ⟨⟨hq3, hqb⟩, _⟩; exact h2_sqrt (le_trans (Nat.le_succ 2) (hq3.trans hqb))
           · exact False.elim
         have h0_eq : (comps.filter (fun n => unitYV4 n = 2)).card = 0 := by
           rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
@@ -277,11 +280,14 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
           simp only [comps, Finset.mem_filter, Finset.mem_Icc] at hmem
           obtain ⟨hy, _, _⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hmem.2.1
           have hsq : n.minFac * n.minFac ≤ n := minFac_sq_le_of_comp hmem.2.1 hmem.2.2
-          have h4_le_b : 4 ≤ b := by rw [hy] at hny; rw [hny] at hsq; lia
+          have h4_le_b : 2 * 2 ≤ b := by
+            rw [hy] at hny; rw [hny] at hsq; exact hsq.trans hmem.1.2
           have hhi := (NaturalNumbers.isqrtExec_spec b).2
-          have : (NaturalNumbers.isqrtExec b + 1) * (NaturalNumbers.isqrtExec b + 1) ≤ 2 * 2 :=
-            Nat.mul_le_mul (by lia) (by lia)
-          lia
+          have hle2 : NaturalNumbers.isqrtExec b + 1 ≤ 2 :=
+            Nat.succ_le_of_lt (Nat.lt_of_not_ge h2_sqrt)
+          have hsq_le : (NaturalNumbers.isqrtExec b + 1) * (NaturalNumbers.isqrtExec b + 1) ≤ 2 * 2 :=
+            Nat.mul_le_mul hle2 hle2
+          exact (Nat.not_lt_of_ge (hsq_le.trans h4_le_b)) hhi
         rw [hp_empty, ho_empty, Finset.sum_empty, h0_eq]
         simp
     refine ⟨(hcard_pvens.trans hsplit_sum).symm, fun q hq haq hqb => ?_⟩
@@ -293,7 +299,7 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
       · intro hp
         have hd : q ∣ q ^ 2 := ⟨q, by ring⟩
         rcases hp.eq_one_or_self_of_dvd q hd with h1 | heq
-        · lia
+        · linarith
         · nlinarith
       · obtain ⟨hy, _, _⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div (by nlinarith : 2 ≤ q ^ 2)
         rw [hy]
@@ -308,7 +314,7 @@ theorem twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law :
         ∑ r ∈ oddPvens, (comps.filter (fun n => unitYV4 n = r)).card :=
       Finset.single_le_sum (f := fun r => (comps.filter (fun n => unitYV4 n = r)).card)
         (fun _ _ => Nat.zero_le _) hq
-    exact ⟨by lia, hpos_q⟩
+    exact ⟨by rw [hcard_pvens, hsplit_sum]; linarith, hpos_q⟩
   · intro A d n hA hd
     obtain ⟨W, hWA, hWd, hWc, _⟩ := mkWaveShearQuotientWitness A hA d hd n
     refine ⟨W, hWA, hWd, hWc, ?_⟩
