@@ -241,6 +241,23 @@ theorem triangular_geode_even_majorant (d r : ℕ)
     rw [triangular_geode_at_succ d n hd, Even.neg_one_pow parity]
     simpa using triangular_core_nonneg d n hd
 
+theorem triangular_geode_named_degrees (r : ℕ) :
+    triangularGeode 3 r ≤ 6 * (if r=0 then 1 else 0) ∧
+    triangularGeode 5 r ≤ 15 * (if r=0 then 1 else 0) ∧
+    triangularGeode 7 r ≤ 28 * (if r=0 then 1 else 0) ∧
+    10 * (if r=0 then 1 else 0) ≤ triangularGeode 4 r ∧
+    21 * (if r=0 then 1 else 0) ≤ triangularGeode 6 r := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · simpa [triangularGeodeSize, Nat.choose] using
+      triangular_geode_odd_minorant 3 r (by norm_num) ⟨1,by norm_num⟩
+  · simpa [triangularGeodeSize, Nat.choose] using
+      triangular_geode_odd_minorant 5 r (by norm_num) ⟨2,by norm_num⟩
+  · simpa [triangularGeodeSize, Nat.choose] using
+      triangular_geode_odd_minorant 7 r (by norm_num) ⟨3,by norm_num⟩
+  · simpa [triangularGeodeSize, Nat.choose] using
+      triangular_geode_even_majorant 4 r (by norm_num) ⟨2,by norm_num⟩
+  · simpa [triangularGeodeSize, Nat.choose] using
+      triangular_geode_even_majorant 6 r (by norm_num) ⟨3,by norm_num⟩
 /-- Simultaneously positive rank faces remove all top intersection moments on
 the actual finite physical carrier. -/
 theorem multi_face_geode_gem_cutter {α : Type*}
@@ -288,7 +305,6 @@ theorem multi_face_depth_four (C : Finset ℕ) (rank : ℕ → ℕ)
     (by norm_num) (by norm_num) (by norm_num) cap
   norm_num [multiFaceCoeff, Finset.sum_range_succ,
     Finset.sum_Icc_succ_top] at h
-  norm_num [Nat.choose] at h
   linarith
 
 theorem multi_face_depth_eight (C : Finset ℕ) (rank : ℕ → ℕ)
@@ -304,8 +320,41 @@ theorem multi_face_depth_eight (C : Finset ℕ) (rank : ℕ → ℕ)
     (by norm_num) (by norm_num) (by norm_num) cap
   norm_num [multiFaceCoeff, Finset.sum_range_succ,
     Finset.sum_Icc_succ_top] at h
+  norm_num [Nat.choose] at h
   linarith
 
+/-- Every physical rank-two row belongs to exactly one species bank. The
+squarefree bank has the ordered three-prime representation with its third
+square beyond the actual address. -/
+theorem geode_Q2_physical_species_partition (C : Finset ℕ)
+    (carrier : ∀ x ∈ C, 2≤x) :
+    (C.filter (fun x => (actualProperSources x).card=2)).card =
+      (C.filter (fun x => (actualProperSources x).card=2 ∧
+        geodeSquareful x)).card +
+      (C.filter (fun x => (actualProperSources x).card=2 ∧
+        geodePhysicalTriprime x)).card := by
+  classical
+  let A := C.filter (fun x => (actualProperSources x).card=2 ∧ geodeSquareful x)
+  let B := C.filter (fun x => (actualProperSources x).card=2 ∧ geodePhysicalTriprime x)
+  have cover : C.filter (fun x => (actualProperSources x).card=2) = A ∪ B := by
+    ext x
+    simp only [A, B, Finset.mem_filter, Finset.mem_union]
+    constructor
+    · rintro ⟨hx,hr⟩
+      rcases geode_rank_two_squareful_or_triprime (carrier x hx) hr with hs | ht
+      · exact Or.inl ⟨hx,hr,hs⟩
+      · exact Or.inr ⟨hx,hr,ht⟩
+    · rintro (⟨hx,hr,_⟩ | ⟨hx,hr,_⟩) <;> exact ⟨hx,hr⟩
+  have disjoint : Disjoint A B := Finset.disjoint_left.mpr (by
+    intro x ha hb
+    have ha' : x ∈ C.filter (fun x => (actualProperSources x).card=2 ∧
+        geodeSquareful x) := ha
+    have hb' : x ∈ C.filter (fun x => (actualProperSources x).card=2 ∧
+        geodePhysicalTriprime x) := hb
+    obtain ⟨_,_,hs⟩ := Finset.mem_filter.mp ha'
+    obtain ⟨_,_,ht⟩ := Finset.mem_filter.mp hb'
+    exact geode_rank_two_species_disjoint x ⟨hs,ht⟩)
+  rw [cover, Finset.card_union_of_disjoint disjoint]
 /-- A strictly physical squarefree rank-two row: the third source has not
 reached its own square onset. -/
 theorem geode_106913_squarefree_rank_two :

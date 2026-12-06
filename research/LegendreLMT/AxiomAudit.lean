@@ -1,3 +1,6 @@
+import PhaseFiveFTDMDecoderAndBandReversibility
+import PhaseFiveDiscreteBandEnergyAndOddModeDetector
+import PhaseFiveMultiFaceAndTriangularGeode
 import DoubleLargeCofactor
 import PhaseTwoGeometry
 import PhaseTwoSmooth
@@ -248,3 +251,68 @@ example (k x : ℕ) : inverseAt k x = invFlickerProd (k+1) x := rfl
 #print axioms shared_status_interval
 #print axioms family_lambda_37_66
 #print axioms chiralFour_three_factors
+
+-- Phase 5 and strengthened local species-bank audit.
+#print axioms geode_shift_transform_succ
+#print axioms geode_shift_transform_closed
+#print axioms geode_weighted_shift_transform
+#print axioms multi_face_transform
+#print axioms multi_face_coeff_vanishes
+#print axioms multi_face_row
+#print axioms geode_support_eq_primeFactors
+#print axioms geode_nonproper_unique
+#print axioms geode_support_card_le_rank_add_one
+#print axioms geode_squarefree_rank_two_support_three
+#print axioms geode_squarefree_rank_two_three_factors
+#print axioms geode_squarefree_rank_two_ordered_factors
+#print axioms geode_squarefree_rank_two_physical
+#print axioms geode_squareful_iff_factorization
+#print axioms geode_rank_two_squareful_or_triprime
+#print axioms geode_physical_triprime_squarefree
+#print axioms geode_rank_two_species_disjoint
+#print axioms geode_all_arms_clear_iff
+#print axioms geode_two_arms_clear_iff
+#print axioms triangular_prefix_at_succ
+#print axioms triangular_geode_at_succ
+#print axioms triangular_geode_at_zero
+#print axioms triangular_geode_odd_minorant
+#print axioms triangular_geode_even_majorant
+#print axioms triangular_geode_named_degrees
+#print axioms multi_face_geode_gem_cutter
+#print axioms multi_face_depth_four
+#print axioms multi_face_depth_eight
+#print axioms geode_Q2_physical_species_partition
+#print axioms geode_106913_squarefree_rank_two
+#print axioms geode_106913_proper_sources
+#print axioms geode_106913_rank_two
+#print axioms band_reverse_involutive
+#print axioms band_even_odd_reconstruct
+#print axioms band_even_reversal
+#print axioms band_odd_reversal
+#print axioms band_odd_dc_zero
+#print axioms band_weight_odd_zero
+#print axioms band_weight_even_zero
+#print axioms band_energy_nonneg
+#print axioms band_cos_add
+#print axioms band_sin_add
+#print axioms band_energy_even_odd_decouple
+#print axioms band_energy_projected_decouple
+#print axioms band_odd_strict_visibility
+#print axioms band_two_sided_contraction
+#print axioms ftdm_decode_encode
+#print axioms ftdm_encode_decode
+#print axioms ftdm_wave_shear
+#print axioms ftdm_chiral_mod_four
+#print axioms ftdm_coarse_band_noninjective
+#print axioms ftdm_next_aligned_bounds
+#print axioms ftdm_cut_bounds
+#print axioms ftdm_physical_three_piece
+#print axioms ftdm_three_piece_disjoint
+#print axioms ftdm_next_aligned_dvd
+#print axioms ftdm_nonempty_middle_aligned
+#print axioms ftdm_raw_tile_zero
+#print axioms ftdm_raw_aligned_block_zero
+#print axioms ftdm_raw_aligned_interval_zero
+#print axioms ftdm_raw_discrepancy_on_slivers
+#print axioms ftdm_three_piece_moment
+#print axioms ftdm_chiral_moment_conservation

@@ -8,7 +8,7 @@ The three local modules [Geode faces](PhaseThreeGeodeFaces.lean), [shared residu
 
 The two new [shared-residue](receipt_shared_residue_gluing.json) and [pairwise](receipt_pairwise_discrepancy.json) receipts were each reproduced byte for byte in fresh interpreters. Shared-residue gluing strictly improves independent component minima but does not further improve the 1.035 dual, which already uses exact period extrema. The pairwise replay found signed totals −5, −14 and −9 on shells 1000, 2000 and 4000. The uniform common-phase signed bound required for Legendre remains open.
 
-Pause checkpoint: [PhaseThreeRankTwoSpecies.lean](PhaseThreeRankTwoSpecies.lean) contains a warning-as-error compiled converse from two proper source labels to a repeated triprime. It has not yet been added to the local Lake targets or axiom/kernel replay. See the [Phase 3 log](PhaseThreeResearchLog.md) for the exact handoff.
+The rank-two species bridge is now in the local Lake targets and axiom audit. [PhaseFiveResearchLog.md](PhaseFiveResearchLog.md) records the subsequent multi-face, triangular-Geode, odd-band, and FTDM-decoder seal, including the finite receipt and the current pointwise limitation.
 
 ## Phase 2 research log, 2026-12-04
 
@@ -48,7 +48,7 @@ The workbench is a local Lake package using the kernel's pinned dependencies. La
 lake -d research/LegendreLMT build --no-cache --wfail
 lake -d research/LegendreLMT env lean -DwarningAsError=true research/LegendreLMT/AxiomAudit.lean
 ulimit -s 131072
-for module in ShellMargin ShadowStep CofactorPhase NewtonianCardanoWitness KorialRadixWitness DoubleLargeCofactor PhaseTwoSpecies PhaseTwoGeometry PhaseTwoSmooth JointPrefixEnvelope PhaseThreeGeodeFaces PhaseThreeSharedResidue PhaseThreePairwiseBridge; do
+for module in ShellMargin ShadowStep CofactorPhase NewtonianCardanoWitness KorialRadixWitness DoubleLargeCofactor PhaseTwoSpecies PhaseTwoGeometry PhaseTwoSmooth JointPrefixEnvelope PhaseThreeGeodeFaces PhaseThreeSharedResidue PhaseThreePairwiseBridge PhaseThreeRankTwoSpecies PhaseFiveMultiFaceAndTriangularGeode PhaseFiveDiscreteBandEnergyAndOddModeDetector PhaseFiveFTDMDecoderAndBandReversibility AxiomAudit; do
   LEAN_NUM_THREADS=1 lake -d research/LegendreLMT env leanchecker "$module" || exit 1
 done
 python3 -B research/LegendreLMT/check_margin.py
@@ -61,7 +61,9 @@ python3 -B research/LegendreLMT/check_phase_two_shells.py
 python3 -B research/LegendreLMT/check_joint_prefix.py
 python3 -B research/LegendreLMT/check_shared_residue_gluing.py
 python3 -B research/LegendreLMT/check_pairwise_discrepancy.py
+python3 -B research/LegendreLMT/check_phase_five_geode_band_decoder.py
+python3 -B research/LegendreLMT/check_phase_five_geode_band_decoder.py
 python3 -B Tracking/Build_Audits/audit_nff_research_lab.py research/LegendreLMT --mode eft --json
 ~~~
 
-Each Python program emits its corresponding receipt. The shell verifier reads the saved Bareiss certificate. The verification uses Python's standard library and exact integer or rational arithmetic. The axiom audit now registers 161 public theorems and the identity with the kernel's existing inverse Flicker product by definitional equality. The final local build and replay results are recorded in [PhaseThreeResearchLog.md](PhaseThreeResearchLog.md). [Local axiom audit](AxiomAudit.lean)
+Each Python program emits its corresponding receipt. The shell verifier reads the saved Bareiss certificate. The verification uses Python's standard library and exact integer or rational arithmetic. The current local axiom audit registers 294 declarations. The final Phase 5 build and replay results are recorded in [PhaseFiveResearchLog.md](PhaseFiveResearchLog.md). [Local axiom audit](AxiomAudit.lean)

@@ -33,7 +33,18 @@ def source_bank(prime_bank_max):
 
 
 def proper_sources(n, sources):
-    return [p for p in sources if p * p <= n and n // p * p == n]
+    out = []
+    for p in sources:
+        if p * p > n:
+            break
+        # Native D_{p,1}(A,t,r): the adjacent quotient difference is its
+        # divisibility pulse after n = A*t+r is reconstructed.
+        pulse = n // p - (n - 1) // p
+        if pulse == 1:
+            quotient, rem = divmod(n, p)
+            assert rem == 0 and p * quotient == n
+            out.append(p)
+    return out
 
 
 def witness_case(sources):
@@ -118,6 +129,9 @@ def shell_case(sources):
         first = ((L + p - 1) // p) * p
         for x in range(first, U, p):
             if p * p <= x:
+                pulse = x // p - (x - 1) // p
+                quotient, rem = divmod(x, p)
+                assert pulse == 1 and rem == 0 and p * quotient == x
                 ranks[x - L] += 1
                 hit_events += 1
     assert hit_events == sum(ranks)
@@ -147,12 +161,38 @@ def shell_case(sources):
                 moments=ledger)
 
 
+def complete_tile_case():
+    # A longer physical clip exercises a nonempty aligned middle. The
+    # prescribed N=10,000 shell above is shorter than the 13# wavelength.
+    A = 30030
+    L = 100000001
+    U = L + 3 * A + 97
+    B = min(U, A * ((L + A - 1) // A))
+    C = max(B, A * (U // A))
+    assert L <= B <= C <= U and (C - B) // A >= 2
+    assert B - L < A and U - C < A
+
+    def periodic_weight(x):
+        return int(x % A == 0) - int(x % A == 15000)
+
+    assert sum(periodic_weight(r) for r in range(A)) == 0
+    parts = [sum(periodic_weight(x) for x in range(lo, hi))
+             for lo, hi in ((L, B), (B, C), (C, U))]
+    assert parts == [-1, 0, 1]
+    assert sum(parts) == sum(periodic_weight(x) for x in range(L, U))
+    return dict(anchor=A, physical_interval=[L, U], cuts=[B, C],
+                complete_tiles=(C - B) // A,
+                periodic_weights={"0": 1, "15000": -1},
+                three_piece_discrepancy=parts)
+
+
 def main():
     sources = source_bank(10001)
     shell = shell_case(sources)
     receipt = dict(evidence_class="finite_complete_carrier", all_checks_ok=True,
                    witness=witness_case(sources), gate=gate_427(),
                    band=band_case(), shell=shell,
+                   complete_tile=complete_tile_case(),
                    native_operator_receipts=dict(additive_prime_source_bank=len(sources),
                                                  proper_source_hits=shell["source_hit_events"],
                                                  quotient_slot_roundtrip=shell["physical_interval"][1] - shell["physical_interval"][0]))

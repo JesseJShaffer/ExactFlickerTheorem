@@ -1,10 +1,13 @@
 module
 
 public import PhaseThreeGeodeFaces
+public import Mathlib.Data.Nat.Squarefree
 
 namespace ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreLMT
 
 open LegendreHeadAlignedPulseAndPhaseFreeWideBridge (headClearPred)
+open Topologies.Domains.ExactExponentDomains_PrimeEx
+  (primeDivisorSupport mem_primeDivisorSupport_iff)
 
 set_option autoImplicit false
 @[expose] public section
@@ -623,6 +626,208 @@ theorem multi_face_row (d h r : ℕ)
       nlinarith
     exact r1 eq
   by_cases hr : r≤h+1 <;> simp [r0, r2, hr]
+
+theorem geode_support_eq_primeFactors {x : ℕ} (hx : 1 ≤ x) :
+    primeDivisorSupport x = x.primeFactors := by
+  ext p
+  rw [mem_primeDivisorSupport_iff hx]
+  have hn : x ≠ 0 := by linarith
+  simp [Nat.mem_primeFactors, hn]
+
+theorem geode_nonproper_unique {x p q : ℕ} (hx : 1 ≤ x)
+    (pp : p.Prime) (pq : q.Prime)
+    (pd : p ∣ x) (qd : q ∣ x)
+    (pnp : x < p*p) (qnp : x < q*q) : p=q := by
+  by_contra different
+  have cop := (Nat.coprime_primes pp pq).mpr different
+  obtain ⟨t, hprod⟩ := cop.mul_dvd_of_dvd_of_dvd pd qd
+  have tpos : 0 < t := by
+    by_contra! hz
+    have eq : t=0 := Nat.eq_zero_of_le_zero hz
+    simp [eq] at hprod
+    linarith
+  have prodle : p*q ≤ x := by
+    rw [hprod]
+    nlinarith [pp.two_le, pq.two_le]
+  rcases le_total p q with order | order
+  · have h := Nat.mul_le_mul_left p order
+    nlinarith
+  · have h := Nat.mul_le_mul_left q order
+    nlinarith
+
+theorem geode_support_card_le_rank_add_one {x : ℕ} (hx : 1 ≤ x) :
+    (primeDivisorSupport x).card ≤ (actualProperSources x).card+1 := by
+  classical
+  let bad := (primeDivisorSupport x).filter (fun p => ¬p*p≤x)
+  have cardbad : bad.card ≤ 1 := by
+    apply Finset.card_le_one_iff.mpr
+    intro p q hp hq
+    obtain ⟨hps,hpn⟩ := Finset.mem_filter.mp hp
+    obtain ⟨hqs,hqn⟩ := Finset.mem_filter.mp hq
+    obtain ⟨pp,pd⟩ := (mem_primeDivisorSupport_iff hx).mp hps
+    obtain ⟨pq,qd⟩ := (mem_primeDivisorSupport_iff hx).mp hqs
+    exact geode_nonproper_unique hx pp pq pd qd
+      (lt_of_not_ge hpn) (lt_of_not_ge hqn)
+  have partition := Finset.card_filter_add_card_filter_not
+    (s := primeDivisorSupport x) (p := fun p => p*p≤x)
+  change (actualProperSources x).card + bad.card =
+    (primeDivisorSupport x).card at partition
+  nlinarith
+
+theorem geode_squarefree_rank_two_support_three {x : ℕ}
+    (hx : 2≤x) (sq : Squarefree x)
+    (rank : (actualProperSources x).card=2) :
+    x.primeFactors.card=3 := by
+  have hx1 : 1≤x := by linarith
+  have support := geode_support_eq_primeFactors hx1
+  have lower : 2≤x.primeFactors.card := by
+    rw [← support]
+    rw [← rank]
+    exact Finset.card_filter_le _ _
+  have upper : x.primeFactors.card≤3 := by
+    have h := geode_support_card_le_rank_add_one hx1
+    rw [rank] at h
+    simpa [support] using h
+  by_cases h2 : x.primeFactors.card=2
+  · obtain ⟨p,q,pq,pp,pr,prod⟩ :=
+      (Nat.squarefree_and_primeFactors_card_eq_two_iff x).mp ⟨sq,h2⟩
+    have one : (actualProperSources x).card=1 := by
+      rw [← prod, actualProperSources_two_factors pp pr (Nat.le_of_lt pq)]
+      simp
+    linarith
+  · have more : 2 < x.primeFactors.card :=
+      lt_of_le_of_ne lower (Ne.symm h2)
+    nlinarith
+
+theorem geode_squarefree_rank_two_three_factors {x : ℕ}
+    (hx : 2≤x) (sq : Squarefree x)
+    (rank : (actualProperSources x).card=2) :
+    ∃ a b c : ℕ, a.Prime ∧ b.Prime ∧ c.Prime ∧
+      a≠b ∧ a≠c ∧ b≠c ∧ x=a*b*c := by
+  classical
+  obtain ⟨a,b,c,ab,ac,bc,S⟩ :=
+    Finset.card_eq_three.mp (geode_squarefree_rank_two_support_three hx sq rank)
+  have pa : a.Prime := Nat.prime_of_mem_primeFactors (n := x) (by rw [S]; simp)
+  have pb : b.Prime := Nat.prime_of_mem_primeFactors (n := x) (by rw [S]; simp)
+  have pc : c.Prime := Nat.prime_of_mem_primeFactors (n := x) (by rw [S]; simp)
+  have prod : x=a*b*c := by
+    rw [← Nat.prod_primeFactors_of_squarefree sq, S]
+    simp [ab, ac, bc, mul_assoc]
+  exact ⟨a,b,c,pa,pb,pc,ab,ac,bc,prod⟩
+
+theorem geode_squarefree_rank_two_ordered_factors {x : ℕ}
+    (hx : 2≤x) (sq : Squarefree x)
+    (rank : (actualProperSources x).card=2) :
+    ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧
+      p<q ∧ q<r ∧ x=p*q*r := by
+  obtain ⟨a,b,c,pa,pb,pc,ab,ac,bc,prod⟩ :=
+    geode_squarefree_rank_two_three_factors hx sq rank
+  rcases lt_or_gt_of_ne ab with hab | hba
+  · rcases lt_or_gt_of_ne bc with hbc | hcb
+    · exact ⟨a,b,c,pa,pb,pc,hab,hbc,prod⟩
+    · rcases lt_or_gt_of_ne ac with hac | hca
+      · refine ⟨a,c,b,pa,pc,pb,hac,hcb,?_⟩
+        simpa [mul_comm,mul_left_comm,mul_assoc] using prod
+      · refine ⟨c,a,b,pc,pa,pb,hca,hab,?_⟩
+        simpa [mul_comm,mul_left_comm,mul_assoc] using prod
+  · rcases lt_or_gt_of_ne ac with hac | hca
+    · refine ⟨b,a,c,pb,pa,pc,hba,hac,?_⟩
+      simpa [mul_comm,mul_left_comm,mul_assoc] using prod
+    · rcases lt_or_gt_of_ne bc with hbc | hcb
+      · refine ⟨b,c,a,pb,pc,pa,hbc,hca,?_⟩
+        simpa [mul_comm,mul_left_comm,mul_assoc] using prod
+      · refine ⟨c,b,a,pc,pb,pa,hcb,hba,?_⟩
+        simpa [mul_comm,mul_left_comm,mul_assoc] using prod
+
+theorem geode_squarefree_rank_two_physical {x : ℕ}
+    (hx : 2≤x) (sq : Squarefree x)
+    (rank : (actualProperSources x).card=2) :
+    ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧
+      p<q ∧ q<r ∧ x=p*q*r ∧
+      p*p≤x ∧ q*q≤x ∧ x<r*r := by
+  obtain ⟨p,q,r,pp,pq,pr,hpq,hqr,prod⟩ :=
+    geode_squarefree_rank_two_ordered_factors hx sq rank
+  have hx1 : 1≤x := by linarith
+  have qpr : q≤p*r := by
+    have hp1 : 1≤p := by linarith [pp.two_le]
+    have hmul := Nat.mul_le_mul_right r hp1
+    nlinarith
+  have qs : q*q≤x := by
+    rw [prod]
+    nlinarith [Nat.mul_le_mul_left q qpr]
+  have ps : p*p≤x := by
+    nlinarith [Nat.mul_le_mul hpq.le hpq.le]
+  have rs : x<r*r := by
+    by_contra! bad
+    have subset : ({p,q,r} : Finset ℕ) ⊆ actualProperSources x := by
+      intro a ha
+      simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+      rcases ha with rfl | rfl | rfl
+      · exact (mem_actualProperSources_iff hx1).mpr
+          ⟨pp,ps,⟨q*r,by rw [prod]; ring⟩⟩
+      · exact (mem_actualProperSources_iff hx1).mpr
+          ⟨pq,qs,⟨p*r,by rw [prod]; ring⟩⟩
+      · exact (mem_actualProperSources_iff hx1).mpr
+          ⟨pr,bad,⟨p*q,by rw [prod]; ring⟩⟩
+    have card : ({p,q,r} : Finset ℕ).card=3 := by
+      have pqr : p<r := lt_trans hpq hqr
+      simp [ne_of_lt hpq, ne_of_lt hqr, ne_of_lt pqr]
+    have hc := Finset.card_le_card subset
+    rw [card, rank] at hc
+    norm_num at hc
+  exact ⟨p,q,r,pp,pq,pr,hpq,hqr,prod,ps,qs,rs⟩
+
+def geodeSquareful (x : ℕ) : Prop :=
+  ∃ p : ℕ, p.Prime ∧ p*p ∣ x
+
+def geodePhysicalTriprime (x : ℕ) : Prop :=
+  ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧
+    p<q ∧ q<r ∧ x=p*q*r ∧ p*p≤x ∧ q*q≤x ∧ x<r*r
+
+theorem geode_squareful_iff_factorization (x : ℕ) :
+    geodeSquareful x ↔ ∃ p t : ℕ, p.Prime ∧ x=p*p*t := by
+  constructor
+  · rintro ⟨p,pp,⟨t,ht⟩⟩
+    exact ⟨p,t,pp,ht⟩
+  · rintro ⟨p,t,pp,ht⟩
+    exact ⟨p,pp,⟨t,ht⟩⟩
+
+noncomputable instance (x : ℕ) : Decidable (geodeSquareful x) :=
+  Classical.propDecidable _
+
+noncomputable instance (x : ℕ) : Decidable (geodePhysicalTriprime x) :=
+  Classical.propDecidable _
+
+theorem geode_rank_two_squareful_or_triprime {x : ℕ}
+    (hx : 2≤x) (rank : (actualProperSources x).card=2) :
+    geodeSquareful x ∨ geodePhysicalTriprime x := by
+  by_cases sq : Squarefree x
+  · exact Or.inr (geode_squarefree_rank_two_physical hx sq rank)
+  · left
+    rw [Nat.squarefree_iff_prime_squarefree] at sq
+    push Not at sq
+    exact sq
+
+theorem geode_physical_triprime_squarefree {x : ℕ}
+    (h : geodePhysicalTriprime x) : Squarefree x := by
+  obtain ⟨p,q,r,pp,pq,pr,hpq,hqr,prod,_,_,_⟩ := h
+  rw [prod]
+  have pqr : p≠r := ne_of_lt (lt_trans hpq hqr)
+  have qrr : q≠r := ne_of_lt hqr
+  have sqpq : Squarefree (p*q) :=
+    Nat.squarefree_mul_iff.mpr
+      ⟨(Nat.coprime_primes pp pq).mpr (ne_of_lt hpq),pp.squarefree,pq.squarefree⟩
+  have cop : (p*q).Coprime r :=
+    Nat.coprime_mul_iff_left.mpr
+      ⟨(Nat.coprime_primes pp pr).mpr pqr,
+        (Nat.coprime_primes pq pr).mpr qrr⟩
+  exact Nat.squarefree_mul_iff.mpr ⟨cop,sqpq,pr.squarefree⟩
+
+theorem geode_rank_two_species_disjoint (x : ℕ) :
+    ¬(geodeSquareful x ∧ geodePhysicalTriprime x) := by
+  rintro ⟨⟨p,pp,div⟩,trip⟩
+  exact (Nat.squarefree_iff_prime_squarefree.mp
+    (geode_physical_triprime_squarefree trip) p pp) div
 
 end
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreLMT
