@@ -39,7 +39,11 @@ theorem local_frame_half {p : ℕ} (hp : p.Prime) (odd : p ≠ 2) (t : ℕ) :
   simp_rw [tag, Finset.sum_sub_distrib] at total
   simp [Finset.sum_ite,ZMod.card] at total
   change (squares.card : ℤ)*2-(p : ℤ)-1=0 at total
-  have square_total : 2*squares.card=p+1 := by omega
+  have square_total : 2*squares.card=p+1 := by
+    have hZ : ((2 * squares.card : ℕ) : ℤ) = ((p + 1 : ℕ) : ℤ) := by
+      push_cast
+      linarith
+    exact Int.ofNat.inj hZ
   have center : (t : ZMod p)^2 ∈ squares :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _,⟨(t : ZMod p),sq _⟩⟩
   have bij : (localFramePhases p t).card = (squares.erase ((t : ZMod p)^2)).card := by
@@ -70,7 +74,8 @@ theorem local_frame_half {p : ℕ} (hp : p.Prime) (odd : p ≠ 2) (t : ℕ) :
       · rw [back]
         exact (Finset.mem_filter.mp mem).2
   rw [bij,Finset.card_erase_of_mem center]
-  omega
+  have hs1 : 1 ≤ squares.card := Nat.succ_le_of_lt (Finset.card_pos.mpr ⟨(t : ZMod p)^2, center⟩)
+  linarith [Nat.sub_add_cancel hs1, Nat.sub_add_cancel hp.one_le]
 
 /-- One residue per source, clipped to a complete physical period. -/
 noncomputable def phaseBank (P : Finset ℕ) (rail : ℕ) (C : ℕ → Finset ℕ) : Finset ℕ := by
@@ -123,9 +128,11 @@ theorem phaseBank_card (P : Finset ℕ) {rail : ℕ} (hr : rail<12) (C : ℕ →
     have Wpos : 0 < W := Nat.mul_pos (by norm_num) (Finset.prod_pos fun d hd => (ss d hd).1.pos)
     have cop12 : p.Coprime 12 := by
       rw [show 12=2*(2*3) by norm_num, Nat.coprime_mul_iff_right,Nat.coprime_mul_iff_right]
-      exact ⟨(Nat.coprime_primes ps.1 Nat.prime_two).mpr (by omega),
-        (Nat.coprime_primes ps.1 Nat.prime_two).mpr (by omega),
-        (Nat.coprime_primes ps.1 Nat.prime_three).mpr (by omega)⟩
+      have hp2 : p ≠ 2 := Nat.ne_of_gt (by linarith [ps.2])
+      have hp3 : p ≠ 3 := Nat.ne_of_gt (by linarith [ps.2])
+      exact ⟨(Nat.coprime_primes ps.1 Nat.prime_two).mpr hp2,
+        (Nat.coprime_primes ps.1 Nat.prime_two).mpr hp2,
+        (Nat.coprime_primes ps.1 Nat.prime_three).mpr hp3⟩
     have cop : p.Coprime W := Nat.coprime_mul_iff_right.mpr ⟨cop12,Nat.Coprime.prod_right
       fun d hd => (Nat.coprime_primes ps.1 (ss d hd).1).mpr (fun e => fresh (e ▸ hd))⟩
     have split : phaseBank (insert p S) rail C =
@@ -170,15 +177,16 @@ theorem shield_population (P : Finset ℕ) {rail : ℕ} (hr : rail<12) (s : ℕ)
     refine Finset.prod_congr rfl ?_
     intro p hp
     obtain ⟨prime,ge⟩ := sources p hp
-    have := local_frame_half prime (by omega) (s+m)
-    omega
+    have hhalf := local_frame_half prime (Nat.ne_of_gt (by linarith)) (s+m)
+    rw [← hhalf, Nat.mul_div_cancel_left _ Nat.zero_lt_two]
   have covered := Finset.card_biUnion_le (s := frames) (t := hit)
   simp_rw [count] at covered
   rw [Finset.sum_const,smul_eq_mul] at covered
   have split := Finset.card_sdiff_add_card_inter bank (frames.biUnion hit)
   have inc := Finset.card_le_card (Finset.inter_subset_right (s₁ := bank) (s₂ := frames.biUnion hit))
   change (∏ p ∈ P, (p-1)) ≤ (bank \ frames.biUnion hit).card + _
-  omega
+  rw [← base, ← split]
+  exact Nat.add_le_add_left (inc.trans covered) _
 
 /-- Each independent odd prime doubles the ratio of head phases to phases passing one frame. -/
 theorem head_to_frame_ratio (P : Finset ℕ) (sources : ∀ p ∈ P, p.Prime ∧ 5 ≤ p) :
@@ -187,8 +195,10 @@ theorem head_to_frame_ratio (P : Finset ℕ) (sources : ∀ p ∈ P, p.Prime ∧
          refine Finset.prod_congr rfl ?_
          intro p hp
          obtain ⟨prime,ge⟩ := sources p hp
-         have := Nat.odd_iff.mp (prime.odd_of_ne_two (by omega))
-         omega
+         have hp2 : p % 2 = 1 := Nat.odd_iff.mp (prime.odd_of_ne_two (Nat.ne_of_gt (by linarith)))
+         have hsub : p - 1 = 2 * (p / 2) := by
+           linarith [Nat.div_add_mod p 2, Nat.sub_add_cancel prime.one_le]
+         rw [hsub, Nat.mul_div_cancel_left _ Nat.zero_lt_two]
        _ = _ := by rw [Finset.prod_mul_distrib,Finset.prod_const]
 
 /-- Fewer eligible frames than the doubling factor leave a nonempty physical phase bank. -/
@@ -196,21 +206,22 @@ theorem shield_nonempty (P : Finset ℕ) {rail : ℕ} (hr : rail<12) (s : ℕ) (
     (sources : ∀ p ∈ P, p.Prime ∧ 5 ≤ p) (few : frames.card<2^P.card) :
     (shieldPhases P rail s frames).Nonempty := by
   classical
-  have halfPos : 0 < ∏ p ∈ P, ((p-1)/2) := Finset.prod_pos (fun p hp => by have := (sources p hp).2; omega)
+  have halfPos : 0 < ∏ p ∈ P, ((p-1)/2) := Finset.prod_pos fun p hp =>
+    Nat.div_pos (by linarith [(sources p hp).2, Nat.sub_add_cancel (sources p hp).1.one_le]) Nat.zero_lt_two
   have total := head_to_frame_ratio P sources
   have room := shield_population P hr s frames sources
   have loss := Nat.mul_lt_mul_of_pos_right few halfPos
-  exact Finset.card_pos.mp (by omega)
+  exact Finset.card_pos.mp (by linarith)
 
 /-- One complete physical wave, clipped at any starting address, contains a representative
 of every retained phase. This also locates a survivor inside either half of a two-wave clip. -/
 theorem lift_in_wave {a W : ℕ} (ha : a<W) (L : ℕ) : ∃ n ∈ Finset.Ico L (L+W), n%W=a := by
-  have pos : 0<W := by omega
+  have pos : 0<W := Nat.lt_of_le_of_lt (Nat.zero_le a) ha
   have rem := Nat.mod_lt L pos
   have clock := Nat.div_add_mod L W
   by_cases before : L%W ≤ a
-  · exact ⟨W*(L/W)+a,Finset.mem_Ico.mpr ⟨by omega,by omega⟩,by rw [Nat.mul_add_mod,Nat.mod_eq_of_lt ha]⟩
-  · exact ⟨W*(L/W+1)+a,Finset.mem_Ico.mpr ⟨by nlinarith,by nlinarith⟩,
+  · exact ⟨W*(L/W)+a,Finset.mem_Ico.mpr ⟨by linarith,by linarith [Nat.zero_le (L%W)]⟩,by rw [Nat.mul_add_mod,Nat.mod_eq_of_lt ha]⟩
+  · exact ⟨W*(L/W+1)+a,Finset.mem_Ico.mpr ⟨by nlinarith [Nat.zero_le a],by nlinarith [Nat.le_of_not_ge before]⟩,
       by rw [Nat.mul_add_mod,Nat.mod_eq_of_lt ha]⟩
 
 /-- Every full clock period contains each selected phase exactly once, at any starting address. -/
@@ -243,7 +254,7 @@ theorem source_hits_per_wave {d W a : ℕ} (ha : a < d) (sync : d ∣ W) (L : �
     ((Finset.Ico L (L+W)).filter (fun n => n % d = a)).card = W/d := by
   obtain ⟨k,rfl⟩ := sync
   have bounded : ∀ b ∈ ({a} : Finset ℕ), b < d := by simpa using ha
-  simpa [Nat.mul_comm k d, Nat.mul_div_cancel_left _ (show 0 < d by omega)] using
+  simpa [Nat.mul_comm k d, Nat.mul_div_cancel_left _ (Nat.lt_of_le_of_lt (Nat.zero_le a) ha)] using
     phases_in_wave_blocks {a} bounded L k
 
 /-- A shielded endpoint cannot be a difference of squares centered on any of its excluded
@@ -289,7 +300,7 @@ theorem railOffsets_blocks (rail s k : ℕ) :
     · intro ht
       exact reduce.symm.trans (Finset.mem_filter.mp ht).2
     · intro ht
-      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ (by omega)), reduce.trans ht⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ (by norm_num)), reduce.trans ht⟩
   have bounded : ∀ a ∈ frameResidues rail, a < 6 := fun _ ha =>
     Finset.mem_range.mp (Finset.mem_filter.mp ha).1
   rw [← phases_in_wave_blocks (frameResidues rail) bounded (s+1) k]
@@ -297,14 +308,14 @@ theorem railOffsets_blocks (rail s k : ℕ) :
   · intro m hm
     obtain ⟨clip,tag⟩ := Finset.mem_filter.mp hm
     obtain ⟨lo,hi⟩ := Finset.mem_Icc.mp clip
-    exact Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨by omega,by omega⟩,(phase _).mpr tag⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨by linarith,by linarith⟩,(phase _).mpr tag⟩
   · intro a _ b _ eqn
-    omega
+    linarith
   · intro n hn
     obtain ⟨clip,tag⟩ := Finset.mem_filter.mp hn
     obtain ⟨lo,hi⟩ := Finset.mem_Ico.mp clip
-    have back : s+(n-s)=n := by omega
-    refine ⟨n-s,Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega,by omega⟩,?_⟩,back⟩
+    have back : s+(n-s)=n := Nat.add_sub_of_le (by linarith)
+    refine ⟨n-s,Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by linarith,by linarith [Nat.succ_le_of_lt hi]⟩,?_⟩,back⟩
     rw [back]
     exact (phase n).mp tag
 
@@ -328,16 +339,16 @@ theorem four_rail_floor (P : Finset ℕ) (s k : ℕ) (depth : P.card = k+2)
     rw [scale,railOffsets_blocks] at pop
     simpa only [H,Nat.mul_left_comm,Nat.mul_comm,Nat.mul_assoc] using pop
   obtain ⟨c1,c5,c7,c11⟩ := frame_residue_counts
-  have h1 := bound 1 (by omega)
-  have h5 := bound 5 (by omega)
-  have h7 := bound 7 (by omega)
-  have h11 := bound 11 (by omega)
+  have h1 := bound 1 (by norm_num)
+  have h5 := bound 5 (by norm_num)
+  have h7 := bound 7 (by norm_num)
+  have h11 := bound 11 (by norm_num)
   rw [c1] at h1
   rw [c5] at h5
   rw [c7] at h7
   rw [c11] at h11
   rw [scale]
-  omega
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- On the shield, both factor addresses move away from the square diagonal. Every true
 later FTDM owner has its first offset above B and keeps its exact GPF address. -/
@@ -352,20 +363,20 @@ theorem shield_owner_frame {P : Finset ℕ} {A s q n B rail : ℕ}
   obtain ⟨clip,bitmap⟩ := Finset.mem_filter.mp hm
   have range := Finset.mem_Icc.mp clip
   have mpos : 0<m := (Nat.zero_lt_succ _).trans_le range.1
-  have eqs : q+(s-q)=s := by omega
+  have eqs : q+(s-q)=s := Nat.add_sub_of_le qs
   let r := q+2*(s-q)+2*m
-  have re : 2*(s+m)-q=r := by dsimp [r]; omega
+  have re : 2*(s+m)-q=r := Nat.sub_eq_of_eq_add (by dsimp [r]; linarith)
   have rp := ((ForwardBitmapStepping.mem_frameWinners hA).mp bitmap).2.2
   rw [re] at rp
   have residue {d : ℕ} (prime : d.Prime) (gt : 3<d) : d%2=1 ∧ d%3≠0 := by
-    refine ⟨Nat.odd_iff.mp (prime.odd_of_ne_two (by omega)),?_⟩
+    refine ⟨Nat.odd_iff.mp (prime.odd_of_ne_two (Nat.ne_of_gt (by linarith))),?_⟩
     intro div
     have := (Nat.prime_dvd_prime_iff_eq Nat.prime_three prime).mp (Nat.dvd_of_mod_eq_zero div)
-    omega
+    linarith
   have oq := residue qp large
-  have orr := residue rp (by dsimp [r]; omega)
+  have orr := residue rp (by dsimp [r]; linarith)
   have prodRail := product_rail_of_even_frame oq.1 orr.1 oq.2 orr.2
-    (show q+r=2*(s+m) by dsimp [r]; omega)
+    (show q+r=2*(s+m) by dsimp [r]; linarith)
   change q*r=n at address
   have rr := (Finset.mem_filter.mp (Finset.mem_sdiff.mp onWave).1).2.1
   rw [Nat.mod_mod_of_dvd _ (dvd_mul_right ..)] at rr
@@ -380,7 +391,7 @@ theorem shield_owner_frame {P : Finset ℕ} {A s q n B rail : ℕ}
     simp only [Nat.add_sub_cancel_left]
     ring
   have hi : 2*q*m ≤ (s-q)^2+2*s := by
-    have := (Nat.le_div_iff_mul_le (show 0<2*q by omega)).mp range.2
+    have := (Nat.le_div_iff_mul_le (Nat.mul_pos Nat.zero_lt_two qp.pos)).mp range.2
     simpa only [Nat.mul_comm m] using this
   exact ⟨m,after,address.symm,(Nat.mul_le_mul_left (2*q) after).trans hi,bitmap⟩
 
@@ -400,14 +411,14 @@ theorem frame_shield_exact_partition {A s z l h wheel B : ℕ} {P T : Finset ℕ
   obtain ⟨qi,qp⟩ := Finset.mem_filter.mp hq
   obtain ⟨zq,qs⟩ := Finset.mem_Ioc.mp qi
   rw [native_owner_eq_earlier_positions hA shell cube rough hq
-    (Nat.odd_iff.mp (qp.odd_of_ne_two (by omega)))]
+    (Nat.odd_iff.mp (qp.odd_of_ne_two (Nat.ne_of_gt (by linarith))))]
   split_ifs with cut
   · rfl
   · apply Finset.card_eq_zero.mpr
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro n hn
     obtain ⟨ht,hit⟩ := Finset.mem_inter.mp hn
-    obtain ⟨_,_,_,bound,_⟩ := shield_owner_frame hA qp (by omega) qs (phase n ht) hit
+    obtain ⟨_,_,_,bound,_⟩ := shield_owner_frame hA qp (Nat.lt_of_le_of_lt hz zq) qs (phase n ht) hit
     exact cut bound
 
 /-- A strict deficit of the remaining physical LPF owners supplies a prime in the shell. -/
@@ -418,7 +429,7 @@ theorem prime_of_frame_shield {A s z l h wheel B : ℕ} {P T : Finset ℕ}
     (room : (∑ q ∈ (bp2Primes z s).filter (fun q => 2*q*(B+1) ≤ (s-q)^2+2*s),
       (T ∩ earlierOwnerPositions A s q).card) < T.card) : ∃ n ∈ T, n.Prime := by
   have partition := frame_shield_exact_partition hA hz shell cube rough phase
-  obtain ⟨n, hn⟩ := Finset.card_pos.mp (show 0 < (primesOnSubset T).card by omega)
+  obtain ⟨n, hn⟩ := Finset.card_pos.mp (show 0 < (primesOnSubset T).card by linarith)
   exact ⟨n, (Finset.mem_filter.mp hn).1, (Finset.mem_filter.mp hn).2⟩
 
 /-- A shielded complement of a known prime summand returns a paired FTDM winner at E. -/

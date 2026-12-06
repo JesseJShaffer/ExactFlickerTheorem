@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-06",
-  "total_research_files": 732,
-  "baselined_files_with_debt": 208,
-  "zero_debt_files": 524,
+  "total_research_files": 741,
+  "baselined_files_with_debt": 203,
+  "zero_debt_files": 538,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -405,14 +405,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/CayleyShieldCensus.lean": {
-      "lia": 0,
-      "omega": 50,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/CofactorPrimalityAndBatch7Transfers.lean": {
       "lia": 37,
       "omega": 0,
@@ -456,14 +448,6 @@
     "Goldbach/Research/PairedContinuation/DualCayleyEndpointDecoder.lean": {
       "lia": 24,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/EarlierFrameCrossings.lean": {
-      "lia": 0,
-      "omega": 31,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -560,30 +544,6 @@
     "Goldbach/Research/PairedContinuation/LegendreFTDMPrimorialPincerBridge.lean": {
       "lia": 15,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/LegendrePrimorialFrameShield.lean": {
-      "lia": 0,
-      "omega": 38,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/LegendreShellFactorGeometry.lean": {
-      "lia": 0,
-      "omega": 52,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/LegendreShellReturns.lean": {
-      "lia": 0,
-      "omega": 42,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
