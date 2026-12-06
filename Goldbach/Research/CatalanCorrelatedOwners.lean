@@ -37,10 +37,18 @@ def cleanJoint (A E : ℕ) (R : Finset ℕ) (p q : ℕ) : Finset ℕ :=
   let J := rawJoint A E R p q
   J \ (earlierStrikes A J id p ∪ earlierStrikes A J (E-·) q)
 
+private theorem le_of_two_le_sub {a E : ℕ} (h : 2 ≤ E - a) : a ≤ E := by
+  by_contra hlt
+  have h0 : E - a = 0 := Nat.sub_eq_zero_of_le (Nat.le_of_lt (lt_of_not_ge hlt))
+  linarith
+
+private theorem two_le_sub_of_le_half {a E : ℕ} (h₂ : 2 ≤ a) (hm : a ≤ E / 2) : 2 ≤ E - a :=
+  Nat.le_sub_of_add_le (by linarith [Nat.mul_div_le E 2])
+
 private theorem squareStrike_no_earlier {A n p : ℕ} (hn : 2 ≤ n) (hp : p.Prime) :
     (squareStrike A p n ∧ ∀ r ∈ derivedGeneratorFinset (p-1), clockPulse A r 1 n ≠ 1) ↔
       ¬ n.Prime ∧ n.minFac = p := by
-  have hf := Nat.minFac_prime (show n ≠ 1 by omega)
+  have hf := Nat.minFac_prime (show n ≠ 1 by linarith)
   constructor
   · rintro ⟨⟨hs, hc⟩, hprev⟩
     have hd : p ∣ n := by simpa [clockPulse_eq hp.pos] using hc
@@ -48,15 +56,15 @@ private theorem squareStrike_no_earlier {A n p : ℕ} (hn : 2 ≤ n) (hp : p.Pri
     have he : n.minFac = p := by
       by_contra h
       have hm := mem_derivedGeneratorFinset_iff_prime.mpr
-        (show n.minFac ≤ p-1 ∧ n.minFac.Prime from ⟨by omega, hf⟩)
+        (show n.minFac ≤ p-1 ∧ n.minFac.Prime from ⟨Nat.le_sub_one_of_lt (lt_of_le_of_ne hl h), hf⟩)
       exact hprev n.minFac hm (by simp [clockPulse_eq hf.pos, Nat.minFac_dvd])
     refine ⟨?_, he⟩
     intro hprime
     have hpn := (Nat.prime_dvd_prime_iff_eq hp hprime).mp hd
     have hlt : p < p^2 := by nlinarith [hp.two_le]
-    omega
+    linarith
   · rintro ⟨hc, he⟩
-    have hsq := Nat.minFac_sq_le_self (show 0 < n by omega) hc
+    have hsq := Nat.minFac_sq_le_self (show 0 < n by linarith) hc
     have hd := Nat.minFac_dvd n
     rw [he] at hsq hd
     refine ⟨⟨by simpa [sq] using hsq, by simp [clockPulse_eq hp.pos, hd]⟩, ?_⟩
@@ -107,7 +115,7 @@ theorem t11_lower_le_cleanJoint (A E : ℕ) (R : Finset ℕ) (p q : ℕ) :
     (earlierStrikes_subset A J (E-·) q)
   have heq := Finset.card_sdiff_add_card_eq_card hsub
   change J.card - _ ≤ (J \ (earlierStrikes A J id p ∪ earlierStrikes A J (E-·) q)).card
-  omega
+  exact Nat.sub_le_iff_le_add.mpr (by linarith)
 
 /-- The two records received at a physical lower address and its reflected address. -/
 abbrev readPair (A E a : ℕ) := pairedRead A E (readTDMBurauState A a)
@@ -119,7 +127,7 @@ private theorem decoded_species_iff {A n : ℕ} (hn : 2 ≤ n) :
     (decodeFTDMSample A n).species14 = .P_A ↔ n.Prime := by
   change ExactSpecies.ExactSpecies_canonicalDefinitions.classify5Tuple
     (ExactRSCBridge.bandDecodedIndexedRSC5 n) = .P_A ↔ _
-  rw [(ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical (by omega : 1 ≤ n)).1]
+  rw [(ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical (by linarith : 1 ≤ n)).1]
   exact FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hn
 
 private theorem decoded_lpf {A n : ℕ} (hn : 2 ≤ n) :
@@ -149,7 +157,7 @@ theorem sum_cleanJoint_eq_ftdm_overlap {A E : ℕ} (hA : 0 < A) (R Q : Finset �
   · obtain ⟨hla, hua⟩ := hR a ha
     rw [mem_cleanJoint (hQ _ hp) (hQ _ hq) hla hua]
     simp only [L, U, key, cutoffRows, Finset.mem_filter, Finset.mem_inter, ha, true_and,
-      readPair, pairedRead_at hA (by omega : a ≤ E), decoded_species_iff hla,
+      readPair, pairedRead_at hA (le_of_two_le_sub hua), decoded_species_iff hla,
       decoded_species_iff hua, decoded_lpf hla, decoded_lpf hua, Prod.ext_iff, ne_eq]
     aesop
   · simp [cleanJoint, rawJoint, L, U, cutoffRows, ha]
@@ -173,7 +181,7 @@ theorem frameWinners_lower_of_tail {A E T : ℕ} (hA : 0 < A) (R Q : Finset ℕ)
   intro L U
   have hphys (a : ℕ) (ha : a ∈ R) : 2 ≤ a ∧ 2 ≤ E-a := by
     obtain ⟨h₂, hm⟩ := Finset.mem_Icc.mp (hR ha)
-    exact ⟨h₂, by omega⟩
+    exact ⟨h₂, two_le_sub_of_le_half h₂ hm⟩
   rw [sum_cleanJoint_eq_ftdm_overlap hA R Q hphys hQ]
   let C := L ∪ U
   have hcover : C ⊆ R := Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)
@@ -189,7 +197,8 @@ theorem frameWinners_lower_of_tail {A E T : ℕ} (hA : 0 < A) (R Q : Finset ℕ)
   change ((R \ C).filter (fun a => ¬ win a)).card ≤ T at htail
   change C.card + (L ∩ U).card = _ at hi
   change R.card - (L.card + U.card - (L ∩ U).card) - T ≤ _
-  omega
+  rw [← hi, Nat.add_sub_cancel, ← hrem, Nat.add_sub_cancel]
+  exact Nat.sub_le_iff_le_add.mpr (by linarith)
 
 theorem mem_residualRows_iff {A E a : ℕ} (hA : 0 < A) (R Q : Finset ℕ)
     (ha : 2 ≤ a) (hb : 2 ≤ E-a) :
@@ -197,7 +206,7 @@ theorem mem_residualRows_iff {A E a : ℕ} (hA : 0 < A) (R Q : Finset ℕ)
       (¬ a.Prime → a.minFac ∉ Q) ∧ (¬ (E-a).Prime → (E-a).minFac ∉ Q) ∧
       (¬ a.Prime ∨ ¬ (E-a).Prime) := by
   by_cases hl : a.Prime <;> by_cases hu : (E-a).Prime <;>
-    simp [residualRows, cutoffRows, readPair, pairedRead_at hA (by omega : a ≤ E),
+    simp [residualRows, cutoffRows, readPair, pairedRead_at hA (le_of_two_le_sub hb),
       decoded_species_iff ha, decoded_species_iff hb, decoded_lpf ha, decoded_lpf hb, hl, hu] <;>
     tauto
 
@@ -220,8 +229,8 @@ private theorem tail_owner {A H z n : ℕ} (hn : 2 ≤ n) (hb : n ≤ H) (hc : �
     (hout : n.minFac ∉ derivedGeneratorFinset z) :
     n.minFac ∈ derivedGeneratorFinset H.sqrt \ derivedGeneratorFinset z ∧
       squareStrike A n.minFac n := by
-  have hp := Nat.minFac_prime (show n ≠ 1 by omega)
-  have hs : n.minFac^2 ≤ n := by simpa [sq] using Nat.minFac_sq_le_self (by omega) hc
+  have hp := Nat.minFac_prime (show n ≠ 1 by linarith)
+  have hs : n.minFac^2 ≤ n := by simpa [sq] using Nat.minFac_sq_le_self (by linarith) hc
   have hh := Nat.le_sqrt.mpr (by simpa only [sq] using hs.trans hb)
   exact ⟨Finset.mem_sdiff.mpr ⟨mem_derivedGeneratorFinset_iff_prime.mpr ⟨hh, hp⟩, hout⟩,
     hs, by simp [clockPulse_eq hp.pos, Nat.minFac_dvd]⟩
@@ -234,7 +243,7 @@ private theorem wheel_hit_eq_seed {A n z r : ℕ} (hn : 2 ≤ n)
   by_cases hpr : n.Prime
   · exact ((Nat.prime_dvd_prime_iff_eq hp hpr).mp hd).symm
   · exact False.elim (hout hpr (mem_derivedGeneratorFinset_iff_prime.mpr
-      ⟨(Nat.minFac_le_of_dvd hp.two_le hd).trans hrz, Nat.minFac_prime (by omega)⟩))
+      ⟨(Nat.minFac_le_of_dvd hp.two_le hd).trans hrz, Nat.minFac_prime (by linarith)⟩))
 
 theorem residualRows_le_tailBudget {A E H z : ℕ} (hA : 0 < A) (R S : Finset ℕ)
     (hR : ∀ a ∈ R, (2 ≤ a ∧ a ≤ H) ∧ (2 ≤ E-a ∧ E-a ≤ H))
@@ -307,7 +316,7 @@ theorem t11_frame_floor {A E H z : ℕ} (hA : 0 < A) (R S : Finset ℕ)
   apply residualRows_le_tailBudget hA R S _ hS
   intro a ha
   obtain ⟨h₂, hm⟩ := Finset.mem_Icc.mp (hR ha)
-  exact ⟨⟨h₂, (hH a ha).1⟩, by omega, (hH a ha).2⟩
+  exact ⟨⟨h₂, (hH a ha).1⟩, two_le_sub_of_le_half h₂ hm, (hH a ha).2⟩
 
 /-- One-sided physical coverage can be calculated from the generated square-onset rays. -/
 def cutoffPulseRows (A z : ℕ) (R : Finset ℕ) (f : ℕ → ℕ) : Finset ℕ :=
@@ -324,7 +333,7 @@ theorem cutoffRows_eq_cutoffPulseRows {A z : ℕ} (R : Finset ℕ) (f : ℕ → 
     obtain ⟨he, hn⟩ := hr a haR
     rw [he, ne_eq, decoded_species_iff hn] at hc
     rw [he, decoded_lpf hn] at hm
-    have hp := Nat.minFac_prime (show f a ≠ 1 by omega)
+    have hp := Nat.minFac_prime (show f a ≠ 1 by linarith)
     have hs := ((squareStrike_no_earlier (A := A) hn hp).mpr ⟨hc, rfl⟩).1
     exact Finset.mem_biUnion.mpr ⟨_, hm, Finset.mem_filter.mpr ⟨haR, hs⟩⟩
   · intro h
@@ -337,11 +346,11 @@ theorem cutoffRows_eq_cutoffPulseRows {A z : ℕ} (R : Finset ℕ) (f : ℕ → 
       intro hprime
       have heq := (Nat.prime_dvd_prime_iff_eq hpr hprime).mp hd
       have hlt : p < p^2 := by nlinarith [hpr.two_le]
-      omega
+      linarith
     apply Finset.mem_filter.mpr
     rw [he, ne_eq, decoded_species_iff hn, decoded_lpf hn]
     exact ⟨haR, hc, mem_derivedGeneratorFinset_iff_prime.mpr
-      ⟨(Nat.minFac_le_of_dvd hpr.two_le hd).trans hpz, Nat.minFac_prime (by omega)⟩⟩
+      ⟨(Nat.minFac_le_of_dvd hpr.two_le hd).trans hpz, Nat.minFac_prime (by linarith)⟩⟩
 
 /-- Numerically cheaper evaluation of the exact oriented overlap and T11 tail.
 This calculation requests divisor pulses at candidate addresses and never queries a winner. -/
@@ -358,15 +367,15 @@ theorem pulseFloor_le_frameWinners {A E H z : ℕ} (hA : 0 < A) (R S : Finset �
   let U := cutoffRows R Q (fun a => (readPair A E a).2)
   have hphys (a : ℕ) (ha : a ∈ R) : 2 ≤ a ∧ 2 ≤ E-a := by
     obtain ⟨h₂, hm⟩ := Finset.mem_Icc.mp (hR ha)
-    exact ⟨h₂, by omega⟩
+    exact ⟨h₂, two_le_sub_of_le_half h₂ hm⟩
   have hl : L = cutoffPulseRows A z R id := cutoffRows_eq_cutoffPulseRows R id _ (by
     intro a ha
     obtain ⟨h₂, hb⟩ := hphys a ha
-    exact ⟨by simp only [readPair, pairedRead_at hA (by omega : a ≤ E), id_eq], h₂⟩)
+    exact ⟨by simp only [readPair, pairedRead_at hA (le_of_two_le_sub hb), id_eq], h₂⟩)
   have hu : U = cutoffPulseRows A z R (E-·) := cutoffRows_eq_cutoffPulseRows R _ _ (by
     intro a ha
     obtain ⟨_, hb⟩ := hphys a ha
-    exact ⟨by simp only [readPair, pairedRead_at hA (by omega : a ≤ E)], hb⟩)
+    exact ⟨by simp only [readPair, pairedRead_at hA (le_of_two_le_sub hb)], hb⟩)
   have hc : L ∪ U ⊆ R := Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)
   unfold pulseFloor
   rw [← hl, ← hu, Finset.card_sdiff_of_subset hc, Finset.card_union, ← sum_cleanJoint_eq_ftdm_overlap
@@ -387,11 +396,18 @@ theorem pulseFloor_le_catalanMass {A M H z : ℕ} (hA : 0 < A) (hM : 3 ≤ M) (R
     intro p hp
     obtain ⟨hi, hleft, hright⟩ := Finset.mem_filter.mp hp
     obtain ⟨h₂, hpm⟩ := Finset.mem_Icc.mp hi
+    rw [Nat.mul_div_cancel_left M Nat.zero_lt_two] at hpm
     have hl := (PairedFTDMWave.pulse_species_prime_iff A p h₂).mp hleft
-    have hu := (PairedFTDMWave.pulse_species_prime_iff A (2*M-p) (by omega)).mp hright
+    have hu := (PairedFTDMWave.pulse_species_prime_iff A (2*M-p)
+      (Nat.le_sub_of_add_le (by linarith))).mp hright
     have h₃ : 3 ≤ p := by
-      rcases hu.eq_two_or_odd with h | h <;> omega
-    exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨h₃, by omega⟩, hl⟩, hu⟩
+      rcases lt_or_eq_of_le h₂ with hlt | h2
+      · exact Nat.succ_le_of_lt hlt
+      · rw [← h2] at hu
+        have hd : 2 ∣ 2 * M - 2 := ⟨M - 1, by rw [Nat.mul_sub_left_distrib, mul_one]⟩
+        have heq := (Nat.prime_dvd_prime_iff_eq Nat.prime_two hu).mp hd
+        linarith [Nat.sub_add_cancel (show 2 ≤ 2 * M by linarith)]
+    exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨h₃, hpm⟩, hl⟩, hu⟩
   have hc := (pulseFloor_le_frameWinners hA R S hclip hH hS).trans (Finset.card_le_card hw)
   calc
     _ ≤ (W.card : ℚ) / (M : ℚ)^4 :=
@@ -404,7 +420,7 @@ theorem pulseFloor_le_catalanMass {A M H z : ℕ} (hA : 0 < A) (hM : 3 ≤ M) (R
       obtain ⟨hi, hpr⟩ := Finset.mem_filter.mp hl
       obtain ⟨_, hpm⟩ := Finset.mem_Icc.mp hi
       have hprod : (p : ℚ) * ((2*M-p : ℕ) : ℚ) ≤ (M : ℚ)^2 := by
-        rw [Nat.cast_sub (by omega : p ≤ 2*M), Nat.cast_mul, Nat.cast_ofNat]
+        rw [Nat.cast_sub (by linarith : p ≤ 2*M), Nat.cast_mul, Nat.cast_ofNat]
         nlinarith [sq_nonneg ((M : ℚ) - p)]
       have hpos : 0 < (p : ℚ)^2 * ((2*M-p : ℕ) : ℚ)^2 := by
         have h₁ : 0 < (p : ℚ) := by exact_mod_cast hpr.pos

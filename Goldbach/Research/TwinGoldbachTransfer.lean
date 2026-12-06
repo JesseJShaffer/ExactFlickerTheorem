@@ -54,7 +54,7 @@ theorem clippedFloor_eq_upper_tail {A H z b : ℕ} (R : Finset ℕ) (f g : ℕ �
   intro x hx
   have hlu := hsmall x hx
   have hsq := Nat.pow_le_pow_left (hfirst q hq) 2
-  have hmiss : ¬ squareStrike A q (f x) := fun h => by have := h.1; omega
+  have hmiss : ¬ squareStrike A q (f x) := fun h => not_lt_of_ge (hsq.trans h.1) hlu
   exact or_iff_right hmiss
 
 private theorem prime_misses {A n q : ℕ} (hn : n.Prime) (hq : q.Prime) :
@@ -63,12 +63,13 @@ private theorem prime_misses {A n q : ℕ} (hn : n.Prime) (hq : q.Prime) :
   have hd : q ∣ n := by simpa [clockPulse_eq hq.pos] using hh
   have he := (Nat.prime_dvd_prime_iff_eq hq hn).mp hd
   have hlt : q < q^2 := by nlinarith [hq.two_le]
-  omega
+  rw [← he] at hs
+  exact not_lt_of_ge hs hlt
 
 private theorem least_strike {A H n : ℕ} (hn : 2 ≤ n) (hb : n ≤ H) (hc : ¬ n.Prime) :
     n.minFac ∈ derivedGeneratorFinset H.sqrt ∧ squareStrike A n.minFac n := by
-  have hp := Nat.minFac_prime (show n ≠ 1 by omega)
-  have hs : n.minFac^2 ≤ n := by simpa [sq] using Nat.minFac_sq_le_self (by omega) hc
+  have hp := Nat.minFac_prime (show n ≠ 1 by linarith)
+  have hs : n.minFac^2 ≤ n := by simpa [sq] using Nat.minFac_sq_le_self (by linarith : 0 < n) hc
   have hh := Nat.le_sqrt.mpr (by simpa only [sq] using hs.trans hb)
   exact ⟨mem_derivedGeneratorFinset_iff_prime.mpr ⟨hh, hp⟩, hs,
     by simp [clockPulse_eq hp.pos, Nat.minFac_dvd]⟩
@@ -144,7 +145,15 @@ theorem clippedFloor_le_twinSurvivors (A z W lo hi : ℕ) (hlo : 2 ≤ lo) :
   intro x hx
   obtain ⟨hxlo, hxhi⟩ := Finset.mem_Icc.mp (Finset.mem_filter.mp hx).1
   dsimp
-  omega
+  exact ⟨⟨hlo.trans hxlo, hxhi.trans (Nat.le_add_right hi 2)⟩,
+    ⟨Nat.le_add_left 2 x, Nat.add_le_add_right hxhi 2⟩⟩
+
+private theorem le_of_le_half {E a : ℕ} (ha : a ≤ E / 2) : a ≤ E :=
+  ha.trans (Nat.div_le_self E 2)
+
+private theorem le_sub_of_le_half {E a : ℕ} (ha : a ≤ E / 2) : a ≤ E - a := by
+  have hm : 2 * (E / 2) ≤ E := Nat.mul_div_le E 2
+  exact Nat.le_sub_of_add_le (by linarith)
 
 /-- The count belongs to the chosen lower coordinates of the native Goldbach frame. -/
 theorem clippedFloor_le_frame_rows {A E H z : ℕ} (hA : 0 < A) (R : Finset ℕ)
@@ -153,7 +162,7 @@ theorem clippedFloor_le_frame_rows {A E H z : ℕ} (hA : 0 < A) (R : Finset ℕ)
   have hf := clippedFloor_le_pairs (A := A) (H := H) (z := z) R id (E-·) (by
     intro a ha
     obtain ⟨hl, hu⟩ := Finset.mem_Icc.mp (hR ha)
-    exact ⟨⟨hl, (hH a ha).1⟩, by omega, (hH a ha).2⟩)
+    exact ⟨⟨hl, (hH a ha).1⟩, hl.trans (le_sub_of_le_half hu), (hH a ha).2⟩)
   apply hf.trans
   apply Finset.card_le_card
   intro a ha
@@ -186,8 +195,8 @@ theorem mem_retained_iff_twin {A E a : ℕ} (hA : 0 < A) :
     a ∈ retained A E ↔ (2 ≤ a ∧ a ≤ E/2) ∧ a.Prime ∧ TwinAt (E-a) := by
   simp only [retained, carried, Finset.mem_filter, mem_frameWinners hA, TwinAt]
   by_cases ha : a ≤ E/2
-  · have hnew : a ≤ (E+2)/2 := by omega
-    simp [ha, show E+2-a = (E-a)+2 by omega]
+  · have hnew : a ≤ (E+2)/2 := ha.trans (Nat.div_le_div_right (Nat.le_add_right E 2))
+    simp [ha, show E+2-a = (E-a)+2 from Nat.sub_add_comm (le_of_le_half ha)]
     tauto
   · simp [ha]
 
@@ -195,26 +204,29 @@ theorem mem_released {A E a : ℕ} (hA : 0 < A) :
     a ∈ released A E ↔ (2 ≤ a ∧ a ≤ E/2) ∧ a.Prime ∧ ¬ (E-a).Prime ∧ ((E-a)+2).Prime := by
   simp only [released, carried, Finset.mem_filter, mem_frameWinners hA]
   by_cases ha : a ≤ E/2
-  · have hnew : a ≤ (E+2)/2 := by omega
-    simp [ha, show E+2-a = (E-a)+2 by omega]
+  · have hnew : a ≤ (E+2)/2 := ha.trans (Nat.div_le_div_right (Nat.le_add_right E 2))
+    simp [ha, show E+2-a = (E-a)+2 from Nat.sub_add_comm (le_of_le_half ha)]
     tauto
   · simp [ha]
 
 theorem mem_entrants_even {A M a : ℕ} (hA : 0 < A) :
     a ∈ entrants A (2*M) ↔ a = M+1 ∧ (M+1).Prime := by
-  simp only [entrants, Finset.mem_filter, mem_frameWinners hA]
+  have hd1 : (2 * M) / 2 = M := Nat.mul_div_cancel_left M Nat.two_pos
+  have hd2 : (2 * M + 2) / 2 = M + 1 := by
+    rw [show 2 * M + 2 = 2 * (M + 1) by ring, Nat.mul_div_cancel_left _ Nat.two_pos]
+  simp only [entrants, Finset.mem_filter, mem_frameWinners hA, hd1, hd2]
   constructor
   · rintro ⟨⟨⟨_, h₁⟩, hp, _⟩, h₂⟩
-    have he : a = M+1 := by omega
+    have he : a = M+1 := le_antisymm h₁ (Nat.succ_le_of_lt (lt_of_not_ge h₂))
     exact ⟨he, he ▸ hp⟩
   · rintro ⟨rfl, hp⟩
-    refine ⟨⟨⟨hp.two_le, by omega⟩, hp, ?_⟩, by omega⟩
-    simpa only [show 2*M+2-(M+1) = M+1 by omega] using hp
+    refine ⟨⟨⟨hp.two_le, le_rfl⟩, hp, ?_⟩, Nat.not_succ_le_self M⟩
+    simpa only [show 2*M+2-(M+1) = M+1 from Nat.sub_eq_of_eq_add (by ring)] using hp
 
 /-- Track A ET4 transport of the physical rectangle product with lower coordinate fixed. -/
 theorem rectangle_on_transfer {E a : ℕ} (h : ℕ) (ha : a ≤ E) :
     a*(E+h-a) = a*(E-a)+h*a := by
-  rw [show E+h-a = (E-a)+h by omega]
+  rw [show E+h-a = (E-a)+h from Nat.sub_add_comm ha]
   ring
 
 /-- A release crosses into order two on the moving semiprime-witness parabola. -/
@@ -222,11 +234,12 @@ theorem released_iff_rectangle_orders {A E a : ℕ} (hA : 0 < A)
     (hwin : 2 ≤ a ∧ a ≤ E/2) (hp : a.Prime) :
     a ∈ released A E ↔ bigOmega (a*(E-a)) ≠ 2 ∧ bigOmega (a*(E+2-a)) = 2 := by
   have hrect {b : ℕ} (hb : 2 ≤ b) : bigOmega (a*b) = 2 ↔ b.Prime := by
-    rw [bigOmega_mul_prime_gpf hp (by omega)]
-    exact ⟨fun h => bigOmega_eq_one_imp_prime hb (by omega),
+    rw [bigOmega_mul_prime_gpf hp (by linarith : 1 ≤ b)]
+    exact ⟨fun h => bigOmega_eq_one_imp_prime hb (by linarith),
       fun h => by rw [bigOmega_prime_eq_one h]⟩
-  rw [ne_eq, hrect (by omega : 2 ≤ E-a), hrect (by omega : 2 ≤ E+2-a),
-    show E+2-a = (E-a)+2 by omega, mem_released hA]
+  have hsub : E + 2 - a = (E - a) + 2 := Nat.sub_add_comm (le_of_le_half hwin.2)
+  have hge : 2 ≤ E - a := hwin.1.trans (le_sub_of_le_half hwin.2)
+  rw [ne_eq, hsub, hrect hge, hrect (hge.trans (Nat.le_add_right (E - a) 2)), mem_released hA]
   simp [hwin, hp]
 
 /-- Read the old upper endpoint on the borrowed quotient and divisor grid. -/
@@ -240,17 +253,24 @@ theorem released_owner_cofactor {A E a : ℕ} (hA : 0 < A) (ha : a ∈ released 
     u.lpfDivisor = (E-a).minFac ∧ u.lpfCofactor = (E-a)/(E-a).minFac ∧
       u.lpfDivisor*u.lpfCofactor = E-a ∧ u.lpfDivisor^2 ≤ E-a := by
   obtain ⟨⟨hl, hm⟩, _, hc, _⟩ := (mem_released hA).mp ha
-  obtain ⟨hf, hk, hmul⟩ := Topologies.Domains.PvenDomains.c03_unitYV4_eq_minFac_and_unitZV4_eq_div
-    (by omega : 2 ≤ E-a)
-  simp only [oldUpper, readPair, pairedRead_at hA (by omega : a ≤ E)]
+  have hge : 2 ≤ E - a := hl.trans (le_sub_of_le_half hm)
+  obtain ⟨hf, hk, hmul⟩ := Topologies.Domains.PvenDomains.c03_unitYV4_eq_minFac_and_unitZV4_eq_div hge
+  simp only [oldUpper, readPair, pairedRead_at hA (le_of_le_half hm)]
   change _ ∧ _ ∧ _ ∧ (Topologies.Domains.PvenDomains.unitYV4 (E-a))^2 ≤ E-a
-  exact ⟨hf, hk, hmul, by simpa only [hf, sq] using Nat.minFac_sq_le_self (by omega) hc⟩
+  exact ⟨hf, hk, hmul, by simpa only [hf, sq] using Nat.minFac_sq_le_self (lt_of_lt_of_le Nat.two_pos hge) hc⟩
 
 /-- A square at least four can move to a prime two places later only on the zero rail modulo three. -/
 theorem three_dvd_root_of_prime_square_add_two {t : ℕ} (ht : 2 ≤ t) (hp : (t^2+2).Prime) :
     3 ∣ t := by
   by_contra hn
-  have hr : t%3 = 1 ∨ t%3 = 2 := by omega
+  have hr : t%3 = 1 ∨ t%3 = 2 := by
+    have hlt : t % 3 < 3 := Nat.mod_lt t (Nat.succ_pos 2)
+    have hne : t % 3 ≠ 0 := fun h0 => hn (Nat.dvd_of_mod_eq_zero h0)
+    match h : t % 3 with
+    | 0 => exact False.elim (hne h)
+    | 1 => exact Or.inl rfl
+    | 2 => exact Or.inr rfl
+    | n + 3 => exact False.elim (by rw [h] at hlt; linarith)
   have hs : t^2%3 = 1 := by
     rw [Nat.pow_mod]
     rcases hr with h | h <;> rw [h]
@@ -274,9 +294,9 @@ theorem prime_even_power_release_base {p m : ℕ} (hp : p.Prime) (hm : 0 < m)
 theorem released_sqA_iff_nine {A E a : ℕ} (hA : 0 < A) (ha : a ∈ released A E) :
     (oldUpper A E a).species14 = .SQ_A ↔ E-a = 9 := by
   obtain ⟨⟨hlo, hmid⟩, _, _, hnext⟩ := (mem_released hA).mp ha
-  have hn : 1 ≤ E-a := by omega
+  have hn : 1 ≤ E-a := le_trans (by norm_num : 1 ≤ 2) (hlo.trans (le_sub_of_le_half hmid))
   have hread : (oldUpper A E a).species14 = exactSpeciesOf (E-a) := by
-    simp only [oldUpper, readPair, pairedRead_at hA (by omega : a ≤ E)]
+    simp only [oldUpper, readPair, pairedRead_at hA (le_of_le_half hmid)]
     change classify5Tuple (FTDM_Orthogonal_WaveModulator.ExactRSCBridge.bandDecodedIndexedRSC5 _) = _
     rw [(FTDM_Orthogonal_WaveModulator.ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical hn).1]
     rfl
@@ -299,17 +319,18 @@ theorem released_sqA_even_iff {A E a : ℕ} (hA : 0 < A) (hE : E%2 = 0) :
   · rintro ⟨ha, hs⟩
     have hu := (released_sqA_iff_nine hA ha).mp hs
     obtain ⟨⟨hl, hm⟩, hp, _, _⟩ := (mem_released hA).mp ha
-    refine ⟨by omega, ?_⟩
-    have hb : a ≤ 9 := by omega
-    have ho : a%2 = 1 := by omega
-    clear ha hs hu hm hE
+    have hEa : E = a + 9 := by rw [← Nat.sub_add_cancel (le_of_le_half hm), hu, Nat.add_comm 9 a]
+    refine ⟨hEa, ?_⟩
+    have hb : a ≤ 9 := (le_sub_of_le_half hm).trans (le_of_eq hu)
+    have hmod : (a + 9) % 2 = 0 := hEa ▸ hE
+    clear ha hs hu hm hE hEa
     interval_cases a <;> norm_num at *
   · rintro ⟨rfl, h⟩
     have hr : a ∈ released A (a+9) := by
       apply (mem_released hA).mpr
       rcases h with rfl | rfl | rfl <;>
         exact ⟨⟨by norm_num, by norm_num⟩, by norm_num, by norm_num, by norm_num⟩
-    exact ⟨hr, (released_sqA_iff_nine hA hr).mpr (by omega)⟩
+    exact ⟨hr, (released_sqA_iff_nine hA hr).mpr (Nat.add_sub_cancel_left a 9)⟩
 
 /-- Every destination winner is retained, released by one old owner/species
 cell, or admitted at the new midpoint. The full species label is kept as received. -/
@@ -324,7 +345,7 @@ theorem next_frame_partition (A E : ℕ) :
   have h₂ := (carried A E).card_filter_add_card_filter_not (fun a => a ∈ frameWinners A E)
   change (carried A E).card + (entrants A E).card = _ at h₁
   change (retained A E).card + N.card = _ at h₂
-  omega
+  linarith
 
 /-- The original R3 plus-two cofactor mask looks at the same moving upper
 endpoint as the Goldbach step. Earlier primes cannot divide the old product
@@ -343,7 +364,7 @@ theorem cofactor_double_strike_iff {A E q k r : ℕ} (hr : r.Prime) (hclip : q*k
     (hl : clockPulse A r 1 (E-q*k) = 1) :
     clockPulse A r 1 (q*k+2) = 1 ↔ r ∣ E+2 := by
   have hd : r ∣ E-q*k := by simpa [clockPulse_eq hr.pos] using hl
-  have he : E+2 = (E-q*k)+(q*k+2) := by omega
+  have he : E+2 = (E-q*k)+(q*k+2) := by linarith [Nat.sub_add_cancel hclip]
   simp [clockPulse_eq hr.pos, he, Nat.dvd_add_right hd]
 
 /-- When the old owner q divides E, its only possible new prime lower endpoint is q itself. -/
@@ -374,23 +395,26 @@ theorem cofactor_floor_le_released {A E H z q : ℕ} (hA : 0 < A) (hq : q.Prime)
   have hfloor : clippedFloor A H z K f g ≤ wins.card := clippedFloor_le_pairs K f g (by
     intro k hk
     obtain ⟨_, ⟨hl, _⟩, hH, huH⟩ := hK k hk
-    exact ⟨⟨hl, hH⟩, by dsimp [g]; omega, huH⟩)
+    exact ⟨⟨hl, hH⟩, Nat.le_add_left 2 (q * k), huH⟩)
   apply hfloor.trans
   apply Finset.card_le_card_of_injOn f
   · intro k h
     obtain ⟨hk, hl, hu⟩ := Finset.mem_filter.mp h
     obtain ⟨⟨h₂, hfirst⟩, ⟨hlo, hmid⟩, _, _⟩ := hK k hk
-    have hold : E-f k = q*k := by dsimp [f]; omega
+    have hqkE : q * k ≤ E := Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.two_pos hlo))
+    have hold : E-f k = q*k := Nat.sub_sub_self hqkE
     have hrel : f k ∈ released A E := (mem_released hA).mpr ⟨⟨hlo, hmid⟩, hl,
-      hold ▸ Nat.not_prime_mul hq.ne_one (by omega), hold ▸ hu⟩
+      hold ▸ Nat.not_prime_mul hq.ne_one (show k ≠ 1 by linarith), hold ▸ hu⟩
     have ho := (released_owner_cofactor hA hrel).1
     exact Finset.mem_filter.mpr ⟨hrel, ho.trans (hold ▸ minFac_on_owner_ray hq h₂ hfirst)⟩
   · intro k hk l hl heq
     have ha := (hK k (Finset.mem_filter.mp hk).1).2.1.1
     have hb := (hK l (Finset.mem_filter.mp hl).1).2.1.1
+    have hle_k : q * k ≤ E := Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.two_pos ha))
+    have hle_l : q * l ≤ E := Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.two_pos hb))
     apply Nat.eq_of_mul_eq_mul_left hq.pos
     dsimp [f] at heq
-    omega
+    rw [← Nat.sub_sub_self hle_k, ← Nat.sub_sub_self hle_l, heq]
 
 /-- Add the cofactor bounds without double counting releases from distinct owners. -/
 theorem sum_cofactor_floors_le_released {A E H z : ℕ} (hA : 0 < A) (Q : Finset ℕ)
@@ -419,7 +443,9 @@ theorem oddReleaseFloor_le_released {A E z : ℕ} (hA : 0 < A) :
   · exact fun _ hq => (mem_derivedGeneratorFinset_iff_prime.mp hq).2
   · intro q _ k hk
     obtain ⟨hb, hfirst, hwin, _⟩ := Finset.mem_filter.mp hk
-    exact ⟨⟨(Finset.mem_Icc.mp hb).1, hfirst⟩, hwin, by omega, by omega⟩
+    exact ⟨⟨(Finset.mem_Icc.mp hb).1, hfirst⟩, hwin,
+      (Nat.sub_le E (q * k)).trans (Nat.le_add_right E 2),
+      Nat.add_le_add_right (Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.two_pos hwin.1))) 2⟩
 
 /-- A positive owner-cofactor budget certifies destination winners even on a
 step with no retained twin pair. The two additional terms are exact. -/
@@ -433,7 +459,7 @@ theorem next_frame_lower_bound {A E H z : ℕ} (hA : 0 < A) (Q : Finset ℕ)
   have hpartition := next_frame_partition A E
   dsimp only at hpartition
   rw [← Finset.card_eq_sum_card_image] at hpartition
-  omega
+  linarith
 
 private def isPrimeB (n : ℕ) : Bool :=
   Nat.ble 2 n && (List.range n).all (fun d => Nat.blt d 2 || !(n % d == 0))

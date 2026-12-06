@@ -2,18 +2,18 @@
   "schema_version": "1.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-06",
-  "repo_head_committed": "88daf38 (v3.2.0 base -> v3.3.0 / Run 27 sealed)",
-  "installed_version": "v3.3.0",
+  "repo_head_committed": "27a6d05 (v3.3.0 base -> v3.4.0 / Run 28 sealed)",
+  "installed_version": "v3.4.0",
   "live_in_flight": {
-    "stage_I_sealed": "Run 27 (ExactFlickerTheorem v3.3.0: Wave 0 H6 SixRailWaveSync 50->0 omega [ProofPathChecks 20/20 zero-omega, legacy omega 42->41], 14 fresh <420L modules 28-M1a/b/c, 28-M2a1/2/3, 28-M2b1/2, 28-M2c/d, 28-M3a/b/c, 28-M4, extended ExactFlickerFrameworkV3MasterCapstone Pillar 20 + KuramaTails1To8Sealed, 2,911 AxiomAudit checks [336 zero-Classical.choice], 707 research [488 zero-debt / 219 baselined], 403 guardrails [#368 fixed, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
-    "stage_II_sealed": "Run 38 (research/Run38_KuramaTail9_CosetBisection_Dedekind_Lab/, 8 files NFF-LAW-2c+: UNCONDITIONAL PASS) + Crystal Explorer v3 (CrystalCaverns/, 19/19 SHA256SUMS OK, 61 standalone Lean theorems ported into 28-M2a1/2, 28-M1c)",
-    "astra_and_saito": "Sealed Astra Phase 4 (cyclic transport, Korial savings, shared-cofactor polytope, Gram PSD) and filtered Saito v6-v10 promoted cleanly into 28-M1a..28-M3b with ZERO touches inside research/LegendreLMT/**; Astra Phase 5 + Saito v11 + FiberSpace HPC/TrackC queued for Run 28 (v3.4.0)"
+    "stage_I_sealed": "Run 28 (ExactFlickerTheorem v3.4.0: Wave 0 H7 Goldbach/Research root 23/23 zero-omega [81->0 omega, legacy omega 41->38, 991->910 calls], 11 fresh <420L modules 29-M1a/b/c1/c2, 29-M2a/b/c/d, 29-M3a/b, 29-M4, extended ExactFlickerFrameworkV3MasterCapstone Pillar 21 + KuramaTails1To8Sealed, 3,122 AxiomAudit checks [366 zero-Classical.choice], 718 research [502 zero-debt / 216 baselined], 409 guardrails [section 4.17 #404-#409, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
+    "stage_II_sealed": "Locally Verified Saito v12 (71/71 OK) + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
+    "astra_and_saito": "Sealed Astra Phase 5 (29-M1a..c2: band energy, FTDM decoder & LMT-GUARD-17, rank-2 species partition, multi-face & triangular Geodes) and locally verified Saito v12 (29-M2a..29-M3b) promoted cleanly with ZERO touches inside research/LegendreLMT/** (paused PhaseSix* deferred); Astra Phase 6 + Saito v13+ + FiberSpace HPC/TrackC queued for Run 29 (v3.5.0)"
   },
-  "target_tracking_drop_in_version": "v3.3.0",
-  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v9.0 / v3.3.0)",
+  "target_tracking_drop_in_version": "v3.4.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v10.0 / v3.4.0)",
   "kurama_nine_tails": {
-    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-20: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles closing DRIFT-12 + Tail 9 Sweet Spot)",
-    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface -> Run 28 / Run 39)"
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_AND_v3_4_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-21: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Sealed Astra P5 + Saito v12 Smoothed Gems & Telescoped Shell)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..19 -> Run 29 / Run 39)"
   },
   "layers": [
     {
@@ -155,7 +155,7 @@
   ],
   "hard_stop_frontier": {
     "date": "2026-12-06",
-    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillar 20 Geode Lock-In, Phase-Anchored Cyclic Tiles closing DRIFT-12, Tail 9 Sweet Spot, Pure-Q >8.3176% Goldbach, and Dedekind D_kor_arch0/Cubic-Shell/Moving-Edge/Euler-Periodic-L) are formally proved and machine-checked in ExactFlickerTheorem v3.3.0 (Run 27, Pillar 20, 2,911 AxiomAudit checks [336 zero-Classical.choice], 403 guardrails, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-21: Sealed Astra Phase 5 29-M1a..c2, Saito v12 Smoothed Gems / Hyperbola Dual Split / Telescoped Shell & Dyadic Wallis-Chebyshev / Two-Scale kFlog / 20M & 50M Tail-9 Closure / 5040x Smoothed Dedekind arch0 & Positive-Shift ERH Congruence 29-M2a..29-M3b) are formally proved and machine-checked in ExactFlickerTheorem v3.4.0 (Run 28, Pillar 21, 3,122 AxiomAudit checks [366 zero-Classical.choice], 409 guardrails, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
     "open_gaps": [
       {
         "id": "GAP-L1",

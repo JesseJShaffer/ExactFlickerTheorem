@@ -240,3 +240,23 @@ structure CanonicalNamespaceStructure where
 | `#157` | 10 | `RiemannHypothesis` | `ComplexBridge` | `ComplexExactFlickerAndSmoothBridge` | `RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge` | **QUAR** |
 | `#158` | 10 | `RiemannHypothesis` | `ComplexBridge` | `ComplexFullFTDMAndAllPseudoSpeciesBridge` | `RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge` | **QUAR** |
 | `#159` | 10 | `RiemannHypothesis` | `ComplexBridge` | `FullCarrierWaveShearGRHBridge` | `RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge` | `ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge` | **QUAR** |
+
+---
+
+## 4. Opt-In Research Namespace Addendum — Run 28 (`v3.4.0` / Pillar 21, `11` New Modules)
+
+The `159`-module canonical registry (`#001`–`#159`) above remains strictly frozen. The `11` opt-in research modules promoted in Run 28 (`v3.4.0`, Pillar 21) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`10` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`) and `RiemannHypothesisResearch` (`1` quarantined `ℝ`/`ℂ` module):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `29-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PhaseFiveDiscreteBandEnergyAndOddModeBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PhaseFiveDiscreteBandEnergyAndOddModeBridge` | `false` |
+| `29-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PhaseFiveFTDMDecoderAndBandReversibilityBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PhaseFiveFTDMDecoderAndBandReversibilityBridge` | `false` |
+| `29-M1c1` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PhaseFiveRankTwoSpeciesPartitionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PhaseFiveRankTwoSpeciesPartitionBridge` | `false` |
+| `29-M1c2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PhaseFiveMultiFaceAndTriangularGeodeBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PhaseFiveMultiFaceAndTriangularGeodeBridge` | `false` |
+| `29-M2a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.FlatTopSplineEulerMaclaurinAndSmoothedGemsBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FlatTopSplineEulerMaclaurinAndSmoothedGemsBridge` | `false` |
+| `29-M2b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.SupportTruncatedGeodeAndHyperbolaDualSplitBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SupportTruncatedGeodeAndHyperbolaDualSplitBridge` | `false` |
+| `29-M2c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.TelescopedLegendreShellAndWallisChebyshevBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TelescopedLegendreShellAndWallisChebyshevBridge` | `false` |
+| `29-M2d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.TwoScaleKFlogFLogExponentLiftBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.TwoScaleKFlogFLogExponentLiftBridge` | `false` |
+| `29-M3a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Goldbach20M60060And50M120120SweetSpotBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Goldbach20M60060And50M120120SweetSpotBridge` | `false` |
+| `29-M3b` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.SmoothedDedekindArch0AndWeilKernelBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.SmoothedDedekindArch0AndWeilKernelBridge` | **QUAR** |
+| `29-M4` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar21Run28V34MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar21Run28V34MasterBundleBridge` | `false` |

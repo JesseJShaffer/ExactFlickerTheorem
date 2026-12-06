@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
   "date": "2026-12-06",
-  "total_research_files": 707,
-  "baselined_files_with_debt": 219,
-  "zero_debt_files": 488,
+  "total_research_files": 718,
+  "baselined_files_with_debt": 216,
+  "zero_debt_files": 502,
   "files": {
     "Goldbach/AnalyticLegacy/CosetContinuationAnalytic.lean": {
       "lia": 29,
@@ -77,25 +77,9 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/CatalanCorrelatedOwners.lean": {
-      "lia": 0,
-      "omega": 24,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/CosetContinuation.lean": {
       "lia": 20,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/KRootReciprocalPlacement.lean": {
-      "lia": 0,
-      "omega": 18,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,
@@ -1000,14 +984,6 @@
     "Goldbach/Research/TernaryContinuance/ThirdPrimeRails.lean": {
       "lia": 85,
       "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TwinGoldbachTransfer.lean": {
-      "lia": 0,
-      "omega": 39,
       "decide": 0,
       "maxHeartbeats": 0,
       "maxRecDepth": 0,

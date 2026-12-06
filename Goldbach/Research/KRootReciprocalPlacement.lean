@@ -38,7 +38,7 @@ private theorem owner_pow_order_le {n : ℕ} (hn : 1 ≤ n) : n.minFac ^ bigOmeg
 
 private theorem decoded_root (A n : ℕ) (hn : 2 ≤ n) :
     (decodeFTDMSample A n).lpfDivisor ^ (decodeFTDMSample A n).bigOmega ≤ n := by
-  have hn1 : 1 ≤ n := by omega
+  have hn1 : 1 ≤ n := Nat.le_of_succ_le hn
   let I := ExactRSCBridge.bandDecodedIndexedRSC5 n
   change Topologies.Domains.PvenDomains.unitYV4 n ^ (I.k + 2 * I.B + 3 * I.ell) ≤ n
   dsimp only [I]
@@ -52,14 +52,14 @@ theorem received_pair_roots {A E a : ℕ} (hA : 0 < A) (ha : 2 ≤ a) (hb : a + 
     let w := pairedRead A E (readTDMBurauState A a)
     w.1.lpfDivisor ^ w.1.bigOmega ≤ a ∧ w.2.lpfDivisor ^ w.2.bigOmega ≤ E-a := by
   dsimp only
-  rw [pairedRead_at hA (by omega)]
-  exact ⟨decoded_root A a ha, decoded_root A (E-a) (by omega)⟩
+  rw [pairedRead_at hA (Nat.le_trans (Nat.le_add_right a 2) hb)]
+  exact ⟨decoded_root A a ha, decoded_root A (E-a) (Nat.le_sub_of_add_le (by linarith))⟩
 
 /-- Peeling any active prime lowers the order by exactly one, including a repeated source. -/
 theorem reciprocal_order {n p : ℕ} (hn : 2 ≤ n) (hp : p.Prime) (hd : p ∣ n) :
     bigOmega n = bigOmega (n/p) + 1 := by
   have hprod := Nat.mul_div_cancel' hd
-  have hpos : 1 ≤ n/p := Nat.div_pos (Nat.le_of_dvd (by omega) hd) hp.pos
+  have hpos : 1 ≤ n/p := Nat.div_pos (Nat.le_of_dvd (by linarith) hd) hp.pos
   simpa only [hprod] using LimitsAndBounds.GPFownershipRules.bigOmega_mul_prime_gpf hp hpos
 
 /-- The full list of reciprocals of the prime pulses conserves the product, with
@@ -69,7 +69,8 @@ theorem pulse_reciprocal_product (A n : ℕ) (hn : 2 ≤ n) :
     (ps.map (fun p => n/p)).prod = n^(ps.length-1) := by
   rw [PairedFTDMWave.pulseFactors_eq]
   dsimp only
-  have hprod := Nat.prod_primeFactorsList (by omega : n ≠ 0)
+  have hn0 : 0 < n := by linarith
+  have hprod := Nat.prod_primeFactorsList (Nat.ne_of_gt hn0)
   have identity (xs : List ℕ) (hdiv : ∀ p ∈ xs, p ∣ n) :
       (xs.map (fun p => n/p)).prod * xs.prod = n^xs.length := by
     induction xs with
@@ -84,21 +85,28 @@ theorem pulse_reciprocal_product (A n : ℕ) (hn : 2 ≤ n) :
   have h := identity n.primeFactorsList (fun _ hp => Nat.dvd_of_mem_primeFactorsList hp)
   have hlen : 1 ≤ n.primeFactorsList.length := by
     cases hps : n.primeFactorsList with
-    | nil => simp [hps] at hprod; omega
+    | nil => simp [hps] at hprod; exfalso; linarith
     | cons => simp
   rw [hprod, ← Nat.sub_add_cancel hlen, pow_succ] at h
-  exact Nat.eq_of_mul_eq_mul_right (by omega : 0 < n) h
+  exact Nat.eq_of_mul_eq_mul_right hn0 h
 
 /-- The prefix product times the smallest allowed next factor exceeds the shell root. -/
 theorem prefix_mul_next_sq_gt {p d m k B : ℕ} (hk : 3 ≤ k) (hp : 1 ≤ p)
     (hd : p^(k-2) ≤ d) (hm : p ≤ m) (hb : B < p^(k+1)) :
     B < (d*m)^2 := by
+  have hk2 : k - 2 + 2 = k := Nat.sub_add_cancel (Nat.le_of_succ_le hk)
   have h₁ : p^(k+1) ≤ p^((k-2+1)*2) :=
-    Nat.pow_le_pow_right hp (by omega)
+    Nat.pow_le_pow_right hp (by linarith)
   have h₂ : p^(k-2+1) ≤ d*m := by
     rw [pow_succ]
     exact Nat.mul_le_mul hd hm
   exact hb.trans_le <| h₁.trans (by simpa only [pow_mul] using Nat.pow_le_pow_left h₂ 2)
+
+private theorem odd_add_two_le {x y : ℕ} (hx : Odd x) (hy : Odd y) (h : x < y) : x + 2 ≤ y := by
+  rcases hx with ⟨i, rfl⟩
+  rcases hy with ⟨j, rfl⟩
+  have hij : i + 1 ≤ j := Nat.succ_le_of_lt (by linarith)
+  linarith
 
 /-- With a fixed prefix, the penultimate odd factor identifies the final factor.
 Increasing the penultimate factor forces the final one down by at least two. -/
@@ -112,36 +120,33 @@ theorem terminal_factors_antitone {S A B d m q r u v : ℕ}
   have hS : S < d*m := by
     by_contra! h
     have h₂ := Nat.pow_le_pow_left h 2
-    omega
+    linarith only [hlo, hxA, hxB, hcut, h₂]
   have hw : B < A + 2*(d*m) := by nlinarith [hS]
   have hgap : ∀ x y : ℕ, A ≤ d*x → d*y ≤ B → x+2*m ≤ y → False := by
     intro x y hl hh hs
     have ht := Nat.mul_le_mul_left d hs
     nlinarith only [ht,hl,hh,hw]
-  rcases hq with ⟨i, hi⟩
-  rcases hr with ⟨j, hj⟩
-  rcases hu with ⟨l, hl⟩
-  rcases hv with ⟨t, ht⟩
   constructor
   · rintro rfl
     rcases lt_trichotomy r v with h|h|h
-    · have h₂ : r+2 ≤ v := by omega
+    · have h₂ : r+2 ≤ v := odd_add_two_le hr hv h
       have h₃ := Nat.mul_le_mul_left q h₂
       exact False.elim (hgap _ _ hxA hyB (by nlinarith))
     · exact h
-    · have h₂ : v+2 ≤ r := by omega
+    · have h₂ : v+2 ≤ r := odd_add_two_le hv hr h
       have h₃ := Nat.mul_le_mul_left q h₂
       exact False.elim (hgap _ _ hyA hxB (by nlinarith))
   · intro h
-    by_contra! hv
-    have h₂ : q+2 ≤ u := by omega
-    have h₃ : r ≤ v := by omega
+    by_contra! hvr
+    have h₂ : q+2 ≤ u := odd_add_two_le hq hu h
+    have h₃ : r ≤ v := Nat.le_of_not_lt fun hlt => Nat.not_le_of_gt hvr (odd_add_two_le hv hr hlt)
     have h₄ := Nat.mul_le_mul h₂ h₃
     exact hgap _ _ hxA hyB (by nlinarith)
 
 private theorem prefix_above_square {p d k B : ℕ} (hk : 5 ≤ k) (hp : 1 ≤ p)
     (hd : p^(k-2) ≤ d) (hb : B < p^(k+1)) : B < d^2 := by
-  have h : p^(k+1) ≤ p^((k-2)*2) := Nat.pow_le_pow_right hp (by omega)
+  have hk2 : k - 2 + 2 = k := Nat.sub_add_cancel (by linarith)
+  have h : p^(k+1) ≤ p^((k-2)*2) := Nat.pow_le_pow_right hp (by linarith)
   exact hb.trans_le <| h.trans (by simpa only [pow_mul] using Nat.pow_le_pow_left hd 2)
 
 /-- A prefix above the shell root occurs at most once with an odd quotient. -/
@@ -150,17 +155,15 @@ theorem one_odd_quotient {S A B d x y : ℕ} (hlo : S^2 < A) (hhi : B < (S+1)^2)
     (hxA : A ≤ d*x) (hxB : d*x ≤ B) (hyA : A ≤ d*y) (hyB : d*y ≤ B) : x=y := by
   have hS : S < d := by
     by_contra! h
-    have := Nat.pow_le_pow_left h 2
-    omega
+    have h₂ := Nat.pow_le_pow_left h 2
+    linarith only [hlo, hxA, hxB, hd, h₂]
   have hw : B < A + 2*d := by nlinarith
-  obtain ⟨i,hi⟩ := hx
-  obtain ⟨j,hj⟩ := hy
   rcases lt_trichotomy x y with h|h|h
-  · have hh : x+2 ≤ y := by omega
+  · have hh : x+2 ≤ y := odd_add_two_le hx hy h
     have := Nat.mul_le_mul_left d hh
     nlinarith
   · exact h
-  · have hh : y+2 ≤ x := by omega
+  · have hh : y+2 ≤ x := odd_add_two_le hy hx h
     have := Nat.mul_le_mul_left d hh
     nlinarith
 
@@ -178,7 +181,7 @@ theorem reflected_prefix_unique {k p E A B S a b x y : ℕ} (factors : List ℕ)
   rw [hsize] at hd
   have hxy := one_odd_quotient hlo hhi (prefix_above_square hk hp hd hband) hx hy hax hbx hay hby
   rw [hxy] at ha
-  omega
+  exact Nat.add_right_cancel (ha.trans hb.symm)
 
 end
 
