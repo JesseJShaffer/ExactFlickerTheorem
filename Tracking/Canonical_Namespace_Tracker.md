@@ -277,3 +277,18 @@ The `159`-module canonical registry (`#001`–`#159`) above remains strictly fro
 | `30-M2d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge` | `false` |
 | `30-M3a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge` | `false` |
 | `30-M4` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar22Run29V35MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar22Run29V35MasterBundleBridge` | `false` |
+
+---
+
+## 6. Opt-In Research Namespace Addendum — Run 30 (`v3.6.0` / Pillar 23, `6` New Modules)
+
+The `159`-module canonical registry (`#001`–`#159`) above remains strictly frozen. The `6` opt-in research modules promoted in Run 30 (`v3.6.0`, Pillar 23) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`5` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`) and `RiemannHypothesisResearch` (`1` strictly pure-exact-`ℚ` module, `0 ℝ/ℂ`):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `31-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.WickCenteredGeodeAndCauchySchwarzFloorBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WickCenteredGeodeAndCauchySchwarzFloorBridge` | `false` |
+| `31-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.BivariateOmegaSOSGeodeAndMultiShellWingBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BivariateOmegaSOSGeodeAndMultiShellWingBridge` | `false` |
+| `31-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PhysicalSupportBandHybridDualBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PhysicalSupportBandHybridDualBridge` | `false` |
+| `31-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.NormalizedTailStabilityAndSpeciesPriceBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.NormalizedTailStabilityAndSpeciesPriceBridge` | `false` |
+| `31-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.ConductorScaledChannelWeilAndCubicExclusionBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.ConductorScaledChannelWeilAndCubicExclusionBridge` | `false` |
+| `31-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar23Run30V36MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar23Run30V36MasterBundleBridge` | `false` |
