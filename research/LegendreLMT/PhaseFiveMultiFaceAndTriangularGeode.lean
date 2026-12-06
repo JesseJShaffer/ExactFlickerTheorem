@@ -278,6 +278,34 @@ theorem multi_face_geode_gem_cutter {α : Type*}
     intro j hj
     rw [Finset.mul_sum]
 
+theorem multi_face_depth_four (C : Finset ℕ) (rank : ℕ → ℕ)
+    (cap : ∀ x ∈ C, rank x ≤ 4) :
+    2 * geodeFaceCount C rank 0 =
+      2 * geodeMoment C rank 0 - 2 * geodeMoment C rank 1 +
+      geodeMoment C rank 2 + geodeFaceCount C rank 2 +
+      geodeFaceCount C rank 3 := by
+  have h := multi_face_geode_gem_cutter C rank 4 2
+    (by norm_num) (by norm_num) (by norm_num) cap
+  norm_num [multiFaceCoeff, Finset.sum_range_succ,
+    Finset.sum_Icc_succ_top] at h
+  norm_num [Nat.choose] at h
+  linarith
+
+theorem multi_face_depth_eight (C : Finset ℕ) (rank : ℕ → ℕ)
+    (cap : ∀ x ∈ C, rank x ≤ 8) :
+    70 * geodeFaceCount C rank 0 =
+      70 * (geodeMoment C rank 0 - geodeMoment C rank 1) +
+      55 * geodeMoment C rank 2 - 35 * geodeMoment C rank 3 +
+      17 * geodeMoment C rank 4 - 5 * geodeMoment C rank 5 +
+      15 * geodeFaceCount C rank 2 +
+      10 * geodeFaceCount C rank 3 +
+      3 * geodeFaceCount C rank 4 := by
+  have h := multi_face_geode_gem_cutter C rank 8 3
+    (by norm_num) (by norm_num) (by norm_num) cap
+  norm_num [multiFaceCoeff, Finset.sum_range_succ,
+    Finset.sum_Icc_succ_top] at h
+  linarith
+
 /-- A strictly physical squarefree rank-two row: the third source has not
 reached its own square onset. -/
 theorem geode_106913_squarefree_rank_two :
