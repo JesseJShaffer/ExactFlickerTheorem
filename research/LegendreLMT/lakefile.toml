@@ -1,5 +1,5 @@
 name = "LegendreLMT"
-defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope", "PhaseThreeGeodeFaces", "PhaseThreeSharedResidue", "PhaseThreePairwiseBridge", "PhaseThreeRankTwoSpecies", "PhaseFourCyclicTransportAndBlockTelescoping", "PhaseFourKorialEliminatorAndSavingsBank", "PhaseFourMovingHorizon", "PhaseFourPhysicalSixQ", "PhaseFourSharedCofactorAndSignedGram", "PhaseFourGramPSD"]
+defaultTargets = ["ShellMargin", "ShadowStep", "CofactorPhase", "NewtonianCardanoWitness", "KorialRadixWitness", "DoubleLargeCofactor", "PhaseTwoSpecies", "PhaseTwoGeometry", "PhaseTwoSmooth", "JointPrefixEnvelope", "PhaseThreeGeodeFaces", "PhaseThreeSharedResidue", "PhaseThreePairwiseBridge", "PhaseThreeRankTwoSpecies", "PhaseFourCyclicTransportAndBlockTelescoping", "PhaseFourKorialEliminatorAndSavingsBank", "PhaseFourMovingHorizon", "PhaseFourPhysicalSixQ", "PhaseFourSharedCofactorAndSignedGram", "PhaseFourGramPSD", "PhaseFiveMultiFaceAndTriangularGeode", "PhaseFiveDiscreteBandEnergyAndOddModeDetector", "PhaseFiveFTDMDecoderAndBandReversibility"]
 packagesDir = "/home/nothideokuze/VirtualFiles/Lake/NewMagik/packages"
 
 [[require]]
@@ -65,3 +65,12 @@ name = "PhaseFourMovingHorizon"
 
 [[lean_lib]]
 name = "PhaseFourPhysicalSixQ"
+
+[[lean_lib]]
+name = "PhaseFiveMultiFaceAndTriangularGeode"
+
+[[lean_lib]]
+name = "PhaseFiveDiscreteBandEnergyAndOddModeDetector"
+
+[[lean_lib]]
+name = "PhaseFiveFTDMDecoderAndBandReversibility"

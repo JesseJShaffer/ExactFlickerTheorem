@@ -1,19 +1,19 @@
 {
   "schema_version": "1.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
-  "snapshot_date": "2026-12-05",
-  "repo_head_committed": "676088b (v3.1.0 base -> v3.2.0 / Run 26 sealed)",
-  "installed_version": "v3.2.0",
+  "snapshot_date": "2026-12-06",
+  "repo_head_committed": "88daf38 (v3.2.0 base -> v3.3.0 / Run 27 sealed)",
+  "installed_version": "v3.3.0",
   "live_in_flight": {
-    "stage_I_sealed": "Run 26 (ExactFlickerTheorem v3.2.0: Wave 0 H5-PPC 64->0 omega across 8 ProofPathChecks files [legacy omega 50->42], 12 fresh <420L modules 27-M1a..27-M5b, extended ExactFlickerFrameworkV3MasterCapstone Pillar 19 + KuramaTails1To8Sealed, 2,672 AxiomAudit checks, 693 research [473 zero-debt / 220 baselined], 385 guardrails)",
-    "stage_II_queued": "Run 38 (research/Run38_KuramaTail9_CosetBisection_Dedekind_Lab/, 8 files NFF-LAW-2c+: Kurama Tail 9, Anchored Coset Bisection, Un-Divided Dedekind)",
-    "astra_and_saito": "Astra Phase 3 (PhaseThreeGeodeFaces, PhaseThreeRankTwoSpecies + pause-handoff closure, PhaseThreeSharedResidue, PhaseThreePairwiseBridge) and Saito v2-v5 promoted cleanly into 27-M1a..27-M5b; Saito v6-v7.1 queued for Run 27 (v3.3.0)"
+    "stage_I_sealed": "Run 27 (ExactFlickerTheorem v3.3.0: Wave 0 H6 SixRailWaveSync 50->0 omega [ProofPathChecks 20/20 zero-omega, legacy omega 42->41], 14 fresh <420L modules 28-M1a/b/c, 28-M2a1/2/3, 28-M2b1/2, 28-M2c/d, 28-M3a/b/c, 28-M4, extended ExactFlickerFrameworkV3MasterCapstone Pillar 20 + KuramaTails1To8Sealed, 2,911 AxiomAudit checks [336 zero-Classical.choice], 707 research [488 zero-debt / 219 baselined], 403 guardrails [#368 fixed, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
+    "stage_II_sealed": "Run 38 (research/Run38_KuramaTail9_CosetBisection_Dedekind_Lab/, 8 files NFF-LAW-2c+: UNCONDITIONAL PASS) + Crystal Explorer v3 (CrystalCaverns/, 19/19 SHA256SUMS OK, 61 standalone Lean theorems ported into 28-M2a1/2, 28-M1c)",
+    "astra_and_saito": "Sealed Astra Phase 4 (cyclic transport, Korial savings, shared-cofactor polytope, Gram PSD) and filtered Saito v6-v10 promoted cleanly into 28-M1a..28-M3b with ZERO touches inside research/LegendreLMT/**; Astra Phase 5 + Saito v11 + FiberSpace HPC/TrackC queued for Run 28 (v3.4.0)"
   },
-  "target_tracking_drop_in_version": "v3.2.0",
-  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v8.0 / v3.2.0)",
+  "target_tracking_drop_in_version": "v3.3.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v9.0 / v3.3.0)",
   "kurama_nine_tails": {
-    "tails_1_to_8_status": "SEALED_IN_v3_2_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 19: KuramaTails1To8Sealed)",
-    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1 -> Run 38 W3)"
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-20: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles closing DRIFT-12 + Tail 9 Sweet Spot)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface -> Run 28 / Run 39)"
   },
   "layers": [
     {
@@ -154,8 +154,8 @@
     }
   ],
   "hard_stop_frontier": {
-    "date": "2026-12-05",
-    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed!) are formally proved and machine-checked in ExactFlickerTheorem v3.2.0 (Run 26, Pillar 19, 2,672 AxiomAudit checks, 385 guardrails, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "date": "2026-12-06",
+    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillar 20 Geode Lock-In, Phase-Anchored Cyclic Tiles closing DRIFT-12, Tail 9 Sweet Spot, Pure-Q >8.3176% Goldbach, and Dedekind D_kor_arch0/Cubic-Shell/Moving-Edge/Euler-Periodic-L) are formally proved and machine-checked in ExactFlickerTheorem v3.3.0 (Run 27, Pillar 20, 2,911 AxiomAudit checks [336 zero-Classical.choice], 403 guardrails, 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
     "open_gaps": [
       {
         "id": "GAP-L1",

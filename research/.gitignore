@@ -1,11 +1,29 @@
-# Research-folder gitignore: exclude JSON receipts/dumps, oversized unpacked
-# data artifacts, archives, logs, and local build/cache directories while
-# keeping all research .lean files (plus scripts, reports, and manifests) uploadable.
+# Research-folder gitignore: exclude Markdown reports/notes, JSON receipts/dumps,
+# research metadata/provenance snapshots, oversized unpacked data artifacts,
+# archives, logs, and local build/cache directories while keeping research
+# Lean/Python/C++ source files uploadable (and leaving Tracking/** untouched).
+
+# All Markdown reports, logs, manifests, and notes under research/
+*.md
+*.MD
+*.markdown
 
 # All JSON / JSONL receipts, diagnostics, prospective dumps & local manifests
 *.json
 *.jsonl
 *.json.gz
+
+# Research metadata, checksums, provenance mirrors, and text/spec dumps
+*.txt
+SHA256SUMS*
+*.sha256
+*.sha512
+*.md5
+*.yaml
+*.yml
+*.xml
+*.pdf
+provenance/
 
 # Compressed archives and packed data dumps (at any depth under research/)
 *.zip

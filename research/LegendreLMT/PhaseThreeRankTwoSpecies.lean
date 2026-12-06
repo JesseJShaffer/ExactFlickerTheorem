@@ -362,5 +362,267 @@ theorem all_depth_actual_geode_gem_cutter
     (fun x hx => all_depth_actual_rank_cap (carrier x hx).1
       (carrier x hx).2.1 zu next (carrier x hx).2.2 window)
 
+/-- The finite signed binomial transform of a backwards shifted face. -/
+def geodeShiftTransform (d m r : ℕ) : ℤ :=
+  ∑ k ∈ Finset.range (r+1),
+    (-1 : ℤ)^k * (r.choose k : ℤ) * ((d-k).choose m : ℤ)
+
+theorem geode_shift_transform_succ (d m r : ℕ) (hdr : r+1 ≤ d) :
+    geodeShiftTransform d m (r+1) =
+      geodeShiftTransform d m r - geodeShiftTransform (d-1) m r := by
+  have h := Finset.sum_choose_succ_mul
+    (R := ℤ) (fun k _ => (-1 : ℤ)^k * ((d-k).choose m : ℤ)) r
+  have hs (k : ℕ) (hk : k ∈ Finset.range (r+1)) :
+      d-(k+1) = d-1-k := by
+    have kr : k ≤ r := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
+    have h0 : d-(k+1)+(k+1)=d := Nat.sub_add_cancel (by linarith : k+1 ≤ d)
+    have h1 : d-1-k+k=d-1 := Nat.sub_add_cancel
+      (Nat.le_sub_one_of_lt (by linarith : k < d))
+    have h2 : d-1+1=d := Nat.sub_add_cancel (by linarith : 1 ≤ d)
+    nlinarith
+  unfold geodeShiftTransform
+  calc
+    (∑ k ∈ Finset.range (r+1+1),
+        (-1 : ℤ)^k * ((r+1).choose k : ℤ) * ((d-k).choose m : ℤ)) =
+      ∑ k ∈ Finset.range (r+1+1),
+        ((r+1).choose k : ℤ) * ((-1 : ℤ)^k * ((d-k).choose m : ℤ)) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        ring
+    _ = (∑ k ∈ Finset.range (r+1),
+          (r.choose k : ℤ) * ((-1 : ℤ)^k * ((d-k).choose m : ℤ))) +
+        ∑ k ∈ Finset.range (r+1),
+          (r.choose k : ℤ) * ((-1 : ℤ)^(k+1) * ((d-(k+1)).choose m : ℤ)) := h
+    _ = _ := by
+      rw [← Finset.sum_add_distrib]
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [hs k hk, pow_succ]
+      ring
+
+theorem geode_shift_transform_closed (m r : ℕ) :
+    ∀ d, r ≤ d → geodeShiftTransform d m r =
+      if r ≤ m then ((d-r).choose (m-r) : ℤ) else 0 := by
+  induction r with
+  | zero =>
+    intro d hdr
+    simp [geodeShiftTransform]
+  | succ r ih =>
+    intro d hdr
+    have hd : r+1 ≤ d := hdr
+    have hd0 : r ≤ d := by linarith
+    have hd1 : r ≤ d-1 := Nat.le_sub_one_of_lt (by linarith : r < d)
+    rw [geode_shift_transform_succ d m r hd, ih d hd0, ih (d-1) hd1]
+    by_cases hsm : r+1 ≤ m
+    · have hm : r ≤ m := by linarith
+      simp only [hsm, hm, ↓reduceIte]
+      have e0 : d-r = d-1-r+1 := by
+        have a : d-r+r=d := Nat.sub_add_cancel hd0
+        have b : d-1-r+r=d-1 := Nat.sub_add_cancel hd1
+        have c : d-1+1=d := Nat.sub_add_cancel (by linarith : 1≤d)
+        nlinarith
+      have e1 : m-r = m-(r+1)+1 := by
+        have a : m-r+r=m := Nat.sub_add_cancel hm
+        have b : m-(r+1)+(r+1)=m := Nat.sub_add_cancel hsm
+        nlinarith
+      have e2 : d-(r+1)=d-1-r := by
+        have a : d-(r+1)+(r+1)=d := Nat.sub_add_cancel hd
+        have b : d-1-r+r=d-1 := Nat.sub_add_cancel hd1
+        have c : d-1+1=d := Nat.sub_add_cancel (by linarith : 1≤d)
+        nlinarith
+      rw [e0, e1, Nat.choose_succ_succ]
+      simp only [e2, Nat.cast_add]
+      ring
+    · by_cases hm : r ≤ m
+      · have hmr : r=m := by nlinarith
+        subst m
+        simp
+      · simp [hm, hsm]
+
+theorem geode_weighted_shift_transform (d h r : ℕ) (hdr : r ≤ d) :
+    (∑ k ∈ Finset.range (r+1),
+      (-1 : ℤ)^k * (r.choose k : ℤ) * (k : ℤ) *
+        ((d-k).choose h : ℤ)) =
+      if 1 ≤ r ∧ r ≤ h+1 then
+        -(r : ℤ) * ((d-r).choose (h+1-r) : ℤ) else 0 := by
+  cases r with
+  | zero => simp
+  | succ n =>
+    have hn : n ≤ d-1 := Nat.le_sub_one_of_lt (by linarith : n < d)
+    have hsub (k : ℕ) (hk : k ∈ Finset.range (n+1)) :
+        d-(k+1)=d-1-k := by
+      have kr : k≤n := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
+      have a : d-(k+1)+(k+1)=d := Nat.sub_add_cancel (by linarith : k+1≤d)
+      have b : d-1-k+k=d-1 := Nat.sub_add_cancel
+        (Nat.le_sub_one_of_lt (by linarith : k<d))
+      have c : d-1+1=d := Nat.sub_add_cancel (by linarith : 1≤d)
+      nlinarith
+    rw [Finset.sum_range_succ']
+    simp only [pow_zero, Nat.cast_zero, mul_zero]
+    have terms : (∑ k ∈ Finset.range (n+1),
+        (-1 : ℤ)^(k+1) * ((n+1).choose (k+1) : ℤ) * (k+1 : ℤ) *
+          ((d-(k+1)).choose h : ℤ)) =
+        -(n+1 : ℤ) * geodeShiftTransform (d-1) h n := by
+      unfold geodeShiftTransform
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k hk
+      have hm := Nat.choose_mul (n := n+1) (k := k+1) (s := 1) (by linarith : 1≤k+1)
+      simp only [Nat.choose_one_right, Nat.add_sub_cancel_right] at hm
+      have casted : ((n+1).choose (k+1) : ℤ) * (k+1 : ℤ) =
+          (n+1 : ℤ) * (n.choose k : ℤ) := by exact_mod_cast hm
+      rw [hsub k hk, pow_succ]
+      calc
+        _ = -((-1 : ℤ)^k) *
+            (((n+1).choose (k+1) : ℤ) * (k+1 : ℤ)) *
+            ((d-1-k).choose h : ℤ) := by ring
+        _ = _ := by rw [casted]; ring
+    simp only [zero_mul, add_zero]
+    simp only [Nat.cast_add, Nat.cast_one]
+    rw [terms, geode_shift_transform_closed h n (d-1) hn]
+    by_cases hrh : n+1 ≤ h+1
+    · have nh : n ≤ h := by linarith
+      have sub : d-(n+1)=d-1-n := by
+        have a : d-(n+1)+(n+1)=d := Nat.sub_add_cancel hdr
+        have b : d-1-n+n=d-1 := Nat.sub_add_cancel hn
+        have c : d-1+1=d := Nat.sub_add_cancel (by linarith : 1≤d)
+        nlinarith
+      have subh : h+1-(n+1)=h-n := by
+        have a : h+1-(n+1)+(n+1)=h+1 := Nat.sub_add_cancel hrh
+        have b : h-n+n=h := Nat.sub_add_cancel nh
+        nlinarith
+      simp [hrh, nh, sub, subh]
+    · simp [hrh, show ¬n≤h by nlinarith]
+
+def multiFaceCoeff (d h k : ℕ) : ℤ :=
+  ((d-k).choose (h+1) : ℤ) +
+    (k : ℤ) * ((d-k).choose h : ℤ)
+
+theorem multi_face_transform (d h r : ℕ) (hdr : r ≤ d) :
+    (∑ k ∈ Finset.range (r+1),
+      (-1 : ℤ)^k * (r.choose k : ℤ) * multiFaceCoeff d h k) =
+    if r=0 then (d.choose (h+1) : ℤ)
+    else if r≤h+1 then -((r-1 : ℕ) : ℤ) *
+      ((d-r).choose (h+1-r) : ℤ) else 0 := by
+  have first := geode_shift_transform_closed (h+1) r d hdr
+  have second := geode_weighted_shift_transform d h r hdr
+  have split : (∑ k ∈ Finset.range (r+1),
+      (-1 : ℤ)^k * (r.choose k : ℤ) * multiFaceCoeff d h k) =
+      geodeShiftTransform d (h+1) r +
+      (∑ k ∈ Finset.range (r+1),
+        (-1 : ℤ)^k * (r.choose k : ℤ) * (k : ℤ) *
+          ((d-k).choose h : ℤ)) := by
+    unfold geodeShiftTransform
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k hk
+    simp only [multiFaceCoeff]
+    ring
+  rw [split, first, second]
+  by_cases r0 : r=0
+  · subst r
+    simp
+  · by_cases rh : r≤h+1
+    · have rp : 1≤r := Nat.one_le_iff_ne_zero.mpr r0
+      simp only [r0, rh, rp, and_self, ↓reduceIte]
+      have cast : (r : ℤ) = ((r-1 : ℕ) : ℤ)+1 := by
+        have hr : r-1+1=r := Nat.sub_add_cancel rp
+        exact_mod_cast hr.symm
+      rw [cast]
+      ring
+    · simp [r0, rh]
+
+theorem multi_face_coeff_vanishes (d h k : ℕ)
+    (hhd : h ≤ d) (hk : d-h < k) (hkd : k ≤ d) :
+    multiFaceCoeff d h k = 0 := by
+  have hsub : d-k < h := by
+    have a : d-k+k=d := Nat.sub_add_cancel hkd
+    have b : d-h+h=d := Nat.sub_add_cancel hhd
+    nlinarith
+  have hsub1 : d-k < h+1 := by linarith
+  simp [multiFaceCoeff, Nat.choose_eq_zero_of_lt hsub,
+    Nat.choose_eq_zero_of_lt hsub1]
+
+theorem multi_face_row (d h r : ℕ)
+    (_hd : 2≤d) (_hh : 1≤h) (hhd : h<d) (hdr : r≤d) :
+    (d.choose (h+1) : ℤ) * (if r=0 then 1 else 0) =
+      (∑ k ∈ Finset.range (d-h+1),
+        (-1 : ℤ)^k * multiFaceCoeff d h k * (r.choose k : ℤ)) +
+      (∑ j ∈ Finset.Icc 2 (h+1),
+        ((j-1 : ℕ) : ℤ) * ((d-j).choose (h+1-j) : ℤ) *
+          (if r=j then 1 else 0)) := by
+  let f : ℕ → ℤ := fun k => (-1 : ℤ)^k * multiFaceCoeff d h k *
+      (r.choose k : ℤ)
+  have hle : d-h+1 ≤ d+1 := by
+    have hs := Nat.sub_le d h
+    nlinarith
+  have hsplit := Finset.sum_range_add_sum_Ico f hle
+  have htail : (∑ k ∈ Finset.Ico (d-h+1) (d+1), f k) = 0 := by
+    apply Finset.sum_eq_zero
+    intro k hk
+    have hlow : d-h < k := by have := (Finset.mem_Ico.mp hk).1; nlinarith
+    have hup : k≤d := Nat.le_of_lt_succ (Finset.mem_Ico.mp hk).2
+    simp [f, multi_face_coeff_vanishes d h k (by linarith : h≤d) hlow hup]
+  have hfull : (∑ k ∈ Finset.range (d-h+1), f k) =
+      ∑ k ∈ Finset.range (r+1), f k := by
+    have hall : (∑ k ∈ Finset.range (d-h+1), f k) =
+        ∑ k ∈ Finset.range (d+1), f k := by
+      rw [htail, add_zero] at hsplit
+      exact hsplit
+    exact hall.trans (truncated_rank_sum hdr f
+      (fun k hk => by simp [f, Nat.choose_eq_zero_of_lt hk]))
+  have hface : (∑ j ∈ Finset.Icc 2 (h+1),
+        ((j-1 : ℕ) : ℤ) * ((d-j).choose (h+1-j) : ℤ) *
+          (if r=j then 1 else 0)) =
+      if 2≤r ∧ r≤h+1 then
+        ((r-1 : ℕ) : ℤ) * ((d-r).choose (h+1-r) : ℤ) else 0 := by
+    by_cases hr : r ∈ Finset.Icc 2 (h+1)
+    · rw [Finset.sum_eq_single r]
+      · simp [Finset.mem_Icc.mp hr]
+      · intro j hj jne
+        simp [Ne.symm jne]
+      · intro hnot
+        exact False.elim (hnot hr)
+    · have hz : (∑ j ∈ Finset.Icc 2 (h+1),
+          ((j-1 : ℕ) : ℤ) * ((d-j).choose (h+1-j) : ℤ) *
+            (if r=j then 1 else 0)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        have jne : r≠j := by
+          intro eq
+          subst j
+          exact hr hj
+        simp [jne]
+      have notrange : ¬(2≤r ∧ r≤h+1) := by
+        intro hh
+        exact hr (Finset.mem_Icc.mpr hh)
+      simp [notrange]
+  have htransform := multi_face_transform d h r hdr
+  have hsum : (∑ k ∈ Finset.range (r+1), f k) =
+      if r=0 then (d.choose (h+1) : ℤ)
+      else if r≤h+1 then -((r-1 : ℕ) : ℤ) *
+        ((d-r).choose (h+1-r) : ℤ) else 0 := by
+    simpa only [f, mul_assoc, mul_left_comm, mul_comm] using htransform
+  change (d.choose (h+1) : ℤ) * (if r=0 then 1 else 0) =
+    (∑ k ∈ Finset.range (d-h+1), f k) +
+    (∑ j ∈ Finset.Icc 2 (h+1),
+      ((j-1 : ℕ) : ℤ) * ((d-j).choose (h+1-j) : ℤ) *
+        (if r=j then 1 else 0))
+  rw [hfull, hsum, hface]
+  by_cases r0 : r=0
+  · subst r
+    simp
+  by_cases r1 : r=1
+  · subst r
+    simp
+  have r2 : 2≤r := by
+    by_contra! hh
+    have eq : r=1 := by
+      have pos : 0<r := Nat.pos_of_ne_zero r0
+      nlinarith
+    exact r1 eq
+  by_cases hr : r≤h+1 <;> simp [r0, r2, hr]
+
 end
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreLMT
