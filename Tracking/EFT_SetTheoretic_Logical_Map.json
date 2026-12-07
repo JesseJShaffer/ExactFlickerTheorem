@@ -2,18 +2,18 @@
   "schema_version": "1.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-06",
-  "repo_head_committed": "7121d0d (v3.9.0 base -> v3.10.0 / Run 34 sealed)",
-  "installed_version": "v3.10.0",
+  "repo_head_committed": "2d26e6f (v3.10.0 base -> v3.11.0 / Run 35 sealed)",
+  "installed_version": "v3.11.0",
   "live_in_flight": {
-    "stage_I_sealed": "Run 34 (ExactFlickerTheorem v3.10.0: 100% ZERO-DEBT TwinPrimes/Research/ (39/39 files!) SEAL via Wave 0 H13 scrubbing ALL 9 remaining TwinPrimes/Research/ lia files 116->0 lia [0 TwinPrimes/Research/ debt + 0 built omega across all 918 built Lean files!], 5 fresh pure-discrete modules 35-M1a/b/c/d + 35-M2 [Saito_TP1 78/78 OK, 8/8 zero-query forecasts F1-F8, 15/15 blueprints: mod-30 bilateral square immunity & chiral Polignac + 0/36 PA-PA collar LP & 160 pq^2 controls, non-additive 2D P5/P7 Geodes & 178..250 (125/89) Wick ladder + 90/90 almost-prime locks, 10^9 gap-interior void & PROVED_EXACT odd_degree_rank_minorant_dual_upper_sound + gap12_quintuple_counterexample_witness + d=210 deg-11 obstruction, Gilbreath 0/2 row-248 lock & 99,991 open square-shell survival rails; ALL .olean <= 110,048 B < 108 KiB << 200 KiB, 0 R/C and 0 lia/omega across ALL 5], extended 425L ExactFlickerFrameworkV3MasterCapstone Pillar 27 + KuramaTails1To8Sealed, 3,726 AxiomAudit checks [420 zero-Classical.choice], 759 research [590 zero-debt / 169 baselined lia-only, 0 in TwinPrimes/Research/], 441 guardrails [section 4.23 #438-#441, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
-    "stage_II_sealed": "Locally Verified Saito_TP1 (78/78 OK, 8/8 zero-query forecasts) + Saito v17 (1,451/1,451 OK) + Saito v16 + Limit Audit + ERH Special #2 + Saito v15 + ERH Special #1 + Saito v12-v14 + Astra Phase 4-6 + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
-    "astra_and_saito": "Locally verified Saito_TP1 (35-M1a..d) promoted cleanly with ZERO touches inside research/** and ZERO touches inside RiemannHypothesis/**, Goldbach/AnalyticLegacy/**, or Goldbach/Research/MirroredMUR/**; Saito_v18 (closing W=30 break at N=2,575,578 & 511^2 sharpness) + Saito_v19 + FiberSpace HPC/TrackC + 169-file lia burn-down queued for Run 35+"
+    "stage_I_sealed": "Run 35 (ExactFlickerTheorem v3.11.0: 4-DIRECTORY 100% ZERO-DEBT SEAL [82/82 files across Goldbach/AnalyticLegacy/ 10/10, Goldbach/Research/ root 23/23, MirroredMUR/ 29/29, & ProofPathChecks/ 20/20, joining TwinPrimes/Research/ 39/39 for 5 entire directories = 121/121 files at 100% ZERO DEBT!] via Wave 0 H14 scrubbing ALL 13 remaining lia files 296->0 lia [0 built omega across all 923 built Lean files!], 5 fresh pure-discrete modules 36-M1a/b/c/d + 36-M2 [Saito v18 994/994 OK, 8/8 zero-query forecasts, 15/15 blueprints: PROVED_EXACT 511^2/2047^2 repeated-factor counterexamples & 42/42 invariance + W=6 kernel flows, global 32/32 decoupled BUF(1)<1 converse + 15 physical crossings + (512,6) 933-atom uniform-PSD refutation + Step-1 d<=2N horizon-leak audit, PROVED_EXACT N=131,072 s=3/2 Wick boundary clearing 4,516^3 > (2*131,072)^2 + K=9 ablation + 0/42 single-shell Chen tips, PROVED_EXACT W=30 first strict-tail failure N=2,575,578 (18,713*18,787*18,869) + 2,754,128-shell rank exhaustion + q_90>=18,500 floor refutation + chiral packing 16,253->20,123; ALL .olean <= 188,840 B < 185 KiB < 200 KiB, 0 R/C and 0 lia/omega across ALL 5], extended 471L ExactFlickerFrameworkV3MasterCapstone Pillar 28 + KuramaTails1To8Sealed, 3,783 AxiomAudit checks [428 zero-Classical.choice], 764 research [608 zero-debt / 156 baselined lia-only: 63 PairedContinuation, 9 TernaryContinuance, 84 RiemannHypothesis/Research], 445 guardrails [section 4.24 #442-#445, DRIFT-11/12 excluded, LMT-GUARD-16 strictly narrow])",
+    "stage_II_sealed": "Locally Verified Saito v18 (994/994 OK, 8/8 zero-query forecasts) + Saito_TP1 (78/78 OK) + Saito v17 (1,451/1,451 OK) + Saito v16 + Limit Audit + ERH Special #2 + Saito v15 + ERH Special #1 + Saito v12-v14 + Astra Phase 4-6 + Run 38 (UNCONDITIONAL PASS) + Crystal Explorer v3 (19/19 SHA256SUMS OK) + 5UPG-1 GeodeVault (7/7 GV1-GV7 PASS)",
+    "astra_and_saito": "Locally verified Saito v18 (36-M1a..d) promoted cleanly with ZERO touches inside research/** and ZERO touches inside RiemannHypothesis/** or TwinPrimes/**; Saito_v19 (one-sided chiral collars / prospective Selberg breach / wheeled Wick / W=210 onset) + Saito_v20 + FiberSpace HPC/TrackC + 156-file lia burn-down (63 PairedContinuation + 9 TernaryContinuance + 84 RiemannHypothesis/Research) queued for Run 36+"
   },
-  "target_tracking_drop_in_version": "v3.10.0",
-  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v14.0 / v3.8.0; untouched in pure-discrete Runs 33-34)",
+  "target_tracking_drop_in_version": "v3.11.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v14.0 / v3.8.0; untouched in pure-discrete Runs 33-35)",
   "kurama_nine_tails": {
-    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_TO_v3_10_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-27: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Astra P4-P6 + Saito v12-v17 + Saito_TP1 Twin/Polignac/Gap-Interior/Gilbreath & 99,991 Open Square-Shell Survival Rails)",
-    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..36 -> Run 35+ Saito v18/v19)"
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0_AND_EXTENDED_IN_v3_3_0_TO_v3_11_0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillars 19-28: KuramaTails1To8Sealed + Geode Lock-In + Phase-Anchored Cyclic Tiles + Astra P4-P6 + Saito v12-v18 + Saito_TP1 Twin/Polignac/Gap-Interior/Gilbreath & 99,991 Open Square-Shell Survival Rails)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS (GAP-L1, strictly narrow LMT-GUARD-16 interface + LMT-GUARD-17..40 -> Run 36+ Saito v19/v20)"
   },
   "layers": [
     {
@@ -84,27 +84,27 @@
       "id": "S2.L1",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single Square Shell, Kurama Pronic Ledger, Prospective Collars, Signed Wick 65,536 & Exact-Cube / Chiral W^pm Carrier (26-M2b..33-M1d, 34-M1a/c/d)",
-      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; d_min = 2^(Omega-omega)*P_omega# (6,678,671); PROVED_EXACT Omega=4 donor exclusions & 511^2 sharpness (34-M1a); signed Wick N=65,536 W0=3,252 (s<1.500) & K=8 reordering 8,192 lift 1,020/1,048/1,032 (34-M1c); PROVED_EXACT N=112,707 W=6 first strict-tail failure (12,702,922,231 = 2,297*2,311*2,393), 6.0B nibble slots, W=30 crossing & chiral W^pm packing 10,433->11,329 (34-M1d)",
-      "status": "PROVED_v3.9_SEALED",
+      "name": "Single Square Shell, Kurama Pronic Ledger, Prospective Collars, Reordered Signed Wick 131,072 & Exact W=30 Break N=2,575,578 / Chiral W^pm Carrier (26-M2b..34-M1d, 36-M1a/c/d)",
+      "set_definition": "I_N = (N^2, N^2+2N] = L_N (N-1) (+) {N(N+1)} (+) U_N (N); E^3|F| = C_L + C_U + 3E*H_F; PROVED_EXACT 511^2=(7*73)^2 & 2047^2=(23*89)^2 repeated-factor counterexamples vs distinct 4-prime exclusion (36-M1a); PROVED_EXACT wick_N131072_beats_s_three_halves_boundary 4,516^3 > (2*131,072)^2 clearing s=3/2 across all 6 cutoffs 4,516..4,582, K=9 ablation 21,464, M_pure(65,536)=355..357 (36-M1c); PROVED_EXACT w30_first_strict_tail_failure_N2575578_witness 6,633,606,980,839=18,713*18,787*18,869, 2,754,128-shell rank exhaustion [8,2,754,135], N=2,504,409 crossing, q_90>=18,500 floor refutation & chiral packing 16,253->20,123 mod 8 / 20,071 mod 12 (36-M1d)",
+      "status": "PROVED_v3.11_SEALED",
       "depends_on": ["S1.1", "S1.4"]
     },
     {
       "id": "S2.L2",
       "layer": 2,
       "track": "Legendre",
-      "name": "Geode Faces, Rank-Two Q_sq, PROVED_EXACT head_part_forbidden_gap & W2.3 16,473/18,411 Identifiability / Adaptive-Gram Bridge (27-M2a..33-M1d, 34-M1a..d)",
-      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq; b < P^2 exact Q; universal G_d(r) & 2D P5/P7; PROVED_EXACT universal N>=2 ceiling (31-M1c), Heron-Halley bracket (32-M1d) & head_part_forbidden_gap (33-M1b); 378 collar optima & BUF(4) Heron-3 1.847855 (34-M1a); PROVED_EXACT 16,473/18,411 divisor equivalence, 36/36 BUF(1)>1, 32,768 shared-square/adaptive-Gram compression 3.979->2.122878/2.046770 & 28/28 unrestricted Rayleigh maxima (34-M1b); 237,975 prefix scores & M_prime(64..16,384) (34-M1c); 406 lower cubes / 0 non-cube / 0 strict-upper across 449,907 pairs (34-M1d)",
-      "status": "PROVED_v3.9_SEALED",
+      "name": "Geode Faces, Rank-Two Q_sq, Shared-Square Global 32/32 Decoupled BUF(1)<1 Converse, Physical Crossings & (512,6) Uniform-PSD Refutation (27-M2a..34-M1d, 36-M1a..d)",
+      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq; b < P^2 exact Q; universal G_d(r) & 2D P5/P7; PROVED_EXACT universal N>=2 ceiling (31-M1c), Heron-Halley bracket (32-M1d), head_part_forbidden_gap (33-M1b) & 16,473/18,411 divisor equivalence (34-M1b); 168 primal/dual optima, 42/42 crimp / 36/36 F3-coupled invariance, 4 W=6 kernel flows (58,182,287,505) & 36 rational critical multipliers (36-M1a); 36/36 1-tick BUF(1) budgets (87,814 profiles vs 62,506 equalities), global 32/32 decoupled BUF(1)<1 converse (u=0.9970442/0.9866946/0.9628197), 15 physical crossings ((2048,2) 0.9932102 -> >1.0000175) / 11 <1 / 6 open & 5/6 uniform PSD minorants + (512,6) 933-atom negative-charge refutation (36-M1b); 31,458 prefix matches & 1,069,056 Wick checks (36-M1c); C=A-R+S & q_90^3<=U <-> 10*S<=C (36-M1d)",
+      "status": "PROVED_v3.11_SEALED",
       "depends_on": ["S1.2", "S1.3", "S2.L1"]
     },
     {
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Kurama Tails 6-8 + Pillars 20-26: Log-Free B_6, Phase-Anchored Cyclic Tiles, Astra P4-P6, Saito v12-v17 & LMT-GUARD-09..36 (27-M3b..33-M1d, 34-M1a..d)",
-      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2; Phase-Anchored Cyclic Zero-Mean Tile (narrow LMT-GUARD-16); bad^50 <= X^7; LMT-GUARD-17..32; LMT-GUARD-33 v16 1.999528 upper endpoint vs true BUF(4) 1.847855 & collar/tiny-donor distinction (34-M1a); LMT-GUARD-34 W2.3 16,473/18,411 underidentifiability, W2.4 -33.146229 parallelogram defect, 0/36 lambda_std gaps & 1,180-bit canary (34-M1b); LMT-GUARD-35 Geode zero gain, Richert/Chen collapse, finite 1/log N non-identification & s<3/2 vs cube-shell split (34-M1c); LMT-GUARD-36 W=6 131,072..145,000 bracket refutation via N=112,707, W=30 earliest failure open in (2,438,993, 3,500,000] within v17 scope & binary64 sqrt(2) trap (34-M1d)",
-      "status": "PROVED_v3.9_SEALED",
+      "name": "Kurama Tails 6-8 + Pillars 20-28: Log-Free B_6, Phase-Anchored Cyclic Tiles, Astra P4-P6, Saito v12-v18 & LMT-GUARD-09..40 (27-M3b..34-M1d, 36-M1a..d)",
+      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2; Phase-Anchored Cyclic Zero-Mean Tile (narrow LMT-GUARD-16); bad^50 <= X^7; LMT-GUARD-17..36; LMT-GUARD-37 511^2/2047^2 repeated-factor refutation, physical P2_sm=0 vs below-N^2 P2_sm>0, smooth log-charge asymmetry & 42/42 invariance (36-M1a); LMT-GUARD-38 all-32/32 decoupled BUF(1)<1 converse, (512,6) uniform-PSD refutation, Step-1 d<=2N horizon-leak audit & fixed-LP vs global-minimax separation (36-M1b); LMT-GUARD-39 0/42 single-shell Chen tip positivity, Richert alpha-discount collapse & finite N<=131,072 non-identifiability (36-M1c); LMT-GUARD-40 exact W=30 first failure N=2,575,578 resolving LMT-GUARD-36, q_90>=18,500 floor refutation, raw 2,417 vs conditioned 20,123 separation & binary64 sqrt(2) trap (36-M1d)",
+      "status": "PROVED_v3.11_SEALED",
       "depends_on": ["S2.L2"]
     },
     {
@@ -120,9 +120,9 @@
       "id": "S2.G2",
       "layer": 2,
       "track": "Goldbach",
-      "name": "V13 Deduplication, Anchored Coset Bisection, Two-Band >8.3176% Zero-PNT Density, 20M/50M Tail Stability & HISTORIC 100% REPO-WIDE ZERO-OMEGA (27-M2b..31-M1d, H10-H12)",
-      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri; anchored phase retention & peeled middle; pure-Q two-band >83176073/10^9 & r=12 119447/63970 (GB-GUARD-PIN-01..02); 20M/50M bilateral OMC6, conserved +365,331/103 invariant, 4-species conservation, 9/9 50M mod-12 transfer > 700, GB-GUARD-T9-01..03 (31-M1d); Wave 0 H12 scrubbing ALL 17 remaining MirroredMUR files (414->0 omega) for 0 built omega files / 0 calls across all 918 built Lean files repo-wide!",
-      "status": "PROVED_v3.9_SEALED",
+      "name": "V13 Deduplication, Anchored Coset Bisection, Two-Band >8.3176% Zero-PNT Density, 4-Directory 100% Zero-Debt Seal (H14) & HISTORIC 100% REPO-WIDE ZERO-OMEGA (27-M2b..31-M1d, H10-H12, H14)",
+      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri; anchored phase retention & peeled middle; pure-Q two-band >83176073/10^9 & r=12 119447/63970 (GB-GUARD-PIN-01..02); 20M/50M bilateral OMC6, conserved +365,331/103 invariant, 4-species conservation, 9/9 50M mod-12 transfer > 700, GB-GUARD-T9-01..03 (31-M1d); Wave 0 H12 (0 built omega repo-wide!) + Wave 0 H14 scrubbing ALL 13 remaining lia files across 4 entire directories (AnalyticLegacy 10/10, Goldbach/Research root 23/23, MirroredMUR 29/29, ProofPathChecks 20/20: 296->0 lia, joining TwinPrimes/Research 39/39 for 5 entire directories = 121/121 files at 100% ZERO DEBT!)",
+      "status": "PROVED_v3.11_SEALED",
       "depends_on": ["S2.G1"]
     },
     {
@@ -164,7 +164,7 @@
   ],
   "hard_stop_frontier": {
     "date": "2026-12-06",
-    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-27: Astra Phase 4-6; Saito v12-v17; 3 pure-exact-Q ERH Special #2 bridges 33-M2a..c; and Run 34 Saito_TP1 35-M1a..d [mod-30 bilateral square immunity & 0/36 PA-PA collars, non-additive 2D P5/P7 Geodes & 178..250 (125/89) Wick ladder, 10^9 gap-interior void & PROVED_EXACT odd_degree_rank_minorant_dual_upper_sound + gap12_quintuple_counterexample_witness, Gilbreath 0/2 row-248 lock & 99,991 open square-shell survival rails]) are formally proved and machine-checked in ExactFlickerTheorem v3.10.0 (Run 34, Pillar 27, 100% ZERO-DEBT TwinPrimes/Research/ (39/39) via Wave 0 H13 + 100% REPO-WIDE ZERO-OMEGA across all 918 built Lean files, 3,726 AxiomAudit checks [420 zero-Classical.choice], 441 guardrails, 759 research files [590 zero-debt / 169 baselined lia-only, 0 in TwinPrimes/Research/], 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
+    "summary": "All layers S0.* through S2.* (including Kurama Tails 1-8 Sealed + Pillars 20-28: Astra Phase 4-6; Saito v12-v17; 3 pure-exact-Q ERH Special #2 bridges 33-M2a..c; Run 34 Saito_TP1 35-M1a..d; and Run 35 Saito v18 36-M1a..d [PROVED_EXACT 511^2/2047^2 repeated-factor counterexamples & W=6 kernel flows, global 32/32 decoupled BUF(1)<1 converse & (512,6) uniform-PSD refutation, PROVED_EXACT N=131,072 s=3/2 Wick boundary clearing 4,516^3 > (2*131,072)^2, PROVED_EXACT W=30 first failure N=2,575,578 (18,713*18,787*18,869) + q_90>=18,500 floor refutation + chiral packing 16,253->20,123]) are formally proved and machine-checked in ExactFlickerTheorem v3.11.0 (Run 35, Pillar 28, 4-DIRECTORY 100% ZERO-DEBT SEAL [82/82 files across AnalyticLegacy, Goldbach/Research root, MirroredMUR, ProofPathChecks; total 5 zero-debt dirs = 121/121 incl. TwinPrimes/Research] via Wave 0 H14 + 100% REPO-WIDE ZERO-OMEGA across all 923 built Lean files, 3,783 AxiomAudit checks [428 zero-Classical.choice], 445 guardrails, 764 research files [608 zero-debt / 156 baselined lia-only], 0 sorryAx). Crossing to End Goals requires strictly the 4 missing bridge predicates below.",
     "open_gaps": [
       {
         "id": "GAP-L1",
@@ -172,8 +172,8 @@
         "depends_on": ["S2.L3"],
         "unlocks": "END-L",
         "missing_predicate": "Uniform target-prime-free bounds on 5-window head shift h_n - h_a and coupled signed incomplete-frame Gram / hyperbola remainder tail rho(t_n - t_a) from zero-PNT block-supplied anchors P_2*P_3^2 >= 2^a*P_1*P_6^2 (equivalently forall N >= N_0, D(N) <= (2 - eta)*N)",
-        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection + head_part_forbidden_gap / prospective collar Omega=4 exclusions / shared-square + adaptive-Gram compression / reordered signed Wick N=65,536 / chiral W^pm packing (31-M1a..34-M1d), what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
-        "detour_to_avoid": "Chasing fixed/polylog C_6(t) (LMT-GUARD-12), off-shell tiny smooth clones (LMT-GUARD-29), feasible endpoints vs true BUF(4) 1.847855 (LMT-GUARD-33), raw D<=2N underidentified Rayleigh / directionwise B_safe parallelogram defects (LMT-GUARD-34), zero-gain root-pair Geodes / single-shell Richert collapse (LMT-GUARD-35), or passing-sample W=6 onset brackets (LMT-GUARD-36)."
+        "right_question": "Starting from zero-PNT block-supplied anchors + b < P^2 exact Q + Wave-0 Anchored Coset Bisection + single-law coupled / one-sided chiral collars (36-M1a..b), branch-reordered signed Wick clearing s=3/2 at N=131,072 (36-M1c), and chiral W^pm packing (36-M1d), what target-prime-free law bounds h_n - h_a and rho(t_n - t_a) uniformly across all shells?",
+        "detour_to_avoid": "Chasing fixed/polylog C_6(t) (LMT-GUARD-12), blanket repeated-factor exclusions refuted by 511^2/2047^2 or 42/42 non-chiral invariance (LMT-GUARD-37), decoupled BUF(1) selectors (<1 across 32/32 cells) or (512,6) universal PSD minorants / leaked d>2N horizons (LMT-GUARD-38), 0/42 single-shell Chen/Richert tip subtractions (LMT-GUARD-39), or uniform q_90>=18,500 floors / conflating raw-period 2,417 with conditioned packing 20,123 (LMT-GUARD-40)."
       },
       {
         "id": "GAP-G1",
@@ -226,5 +226,5 @@
       "statement": "exists c > 0 : forall D >= 3, Z(L_{chi_D}) cap [1 - c/log(D), 1) = empty"
     }
   ],
-  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed and fortified through Pillars 20-27 in v3.10.0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 27, 100% ZERO-DEBT TwinPrimes/Research/ (39/39) + 100% REPO-WIDE ZERO-OMEGA across all 918 built Lean files!), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
+  "unifying_meta_diagnosis": "With Kurama Tails 1-8 machine-sealed and fortified through Pillars 20-28 in v3.11.0 (ExactFlickerFrameworkV3MasterCapstone.lean Pillar 28, FIVE entire research directories [121/121] at 100% ZERO DEBT + 100% REPO-WIDE ZERO-OMEGA across all 923 built Lean files!), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2) reduce to uniform all-scale control of a signed incomplete-wave / parity-phase residual on an Anchored-Coset-Bisected low-Omega (Omega in {1,2,3}) rough carrier."
 }

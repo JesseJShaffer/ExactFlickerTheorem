@@ -351,3 +351,17 @@ The `159`-module canonical registry (`#001`–`#159`) above remains strictly fro
 | `35-M1c` | `TwinPrimesResearch` | `TwinPrimes.Research.WheelInteriorVoidAndJumpingChampionBridge` | `ExactFlickerTheorem.TwinPrimes.Research.WheelInteriorVoidAndJumpingChampionBridge` | `false` |
 | `35-M1d` | `TwinPrimesResearch` | `TwinPrimes.Research.GilbreathZeroTwoAbsorberBarrierBridge` | `ExactFlickerTheorem.TwinPrimes.Research.GilbreathZeroTwoAbsorberBarrierBridge` | `false` |
 | `35-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar27Run34V310MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar27Run34V310MasterBundleBridge` | `false` |
+
+---
+
+## 11. Opt-In Research Namespace Addendum — Run 35 (`v3.11.0` / Pillar 28, `5` New Modules)
+
+The `159`-module canonical registry (`#001`–`#159`) above remains strictly frozen. The `5` opt-in research modules promoted in Run 35 (`v3.11.0`, Pillar 28) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`5` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, pairing with Wave 0 `H14` sealing `4` entire directories — `Goldbach/AnalyticLegacy/` `10/10`, `Goldbach/Research/` root `23/23`, `Goldbach/Research/MirroredMUR/` `29/29`, and `Goldbach/Research/ProofPathChecks/` `20/20` — at `100%` zero debt!):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `36-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.SpeciesLeakageParityFlowAndShiftLiftBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SpeciesLeakageParityFlowAndShiftLiftBridge` | `false` |
+| `36-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.SharedSquareHyperbolaCouplingAndMinimaxBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SharedSquareHyperbolaCouplingAndMinimaxBridge` | `false` |
+| `36-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.BranchReorderedSignedWickSoundnessBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BranchReorderedSignedWickSoundnessBridge` | `false` |
+| `36-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ChiralSplitPackingAndExactQuantileThresholdBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ChiralSplitPackingAndExactQuantileThresholdBridge` | `false` |
+| `36-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar28Run35V311MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar28Run35V311MasterBundleBridge` | `false` |

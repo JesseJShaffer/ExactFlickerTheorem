@@ -48,7 +48,7 @@ theorem window_modulus_log_le {W b R : ℕ} (hW : 0 < W) (hb : b ≤ R+3+W) :
   apply add_le_add le_rfl
   apply (Chebyshev.psi_le_const_mul_self (by positivity)).trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)
-  exact_mod_cast (show 2*b+R ≤ 3*R+6+2*W by lia)
+  exact_mod_cast (show 2*b+R ≤ 3*R+6+2*W by linarith)
 
 /-- Every midpoint coset contains arbitrarily large genuine Goldbach targets
     where all lower complements through R and both sides of the central radius
@@ -68,7 +68,7 @@ theorem prime_pair_outside_both_windows {W : ℕ} (hW : 0 < W) (M R H : ℕ) :
     dsimp [C]
     nlinarith [congrArg (· * b) (Nat.sub_add_cancel hF)]
   obtain ⟨p,hpK,hp,hmore⟩ := unbounded_prime_pairs_on_coset
-    (show 0 < 2*F by lia) C (H+3*b+R+5)
+    (show 0 < 2*F by linarith) C (H+3*b+R+5)
   obtain ⟨q,hbig,hq,hmod⟩ := hmore p
   have hpq : p < q := by simpa using hbig
   have heven : 2 ∣ p+q := (hmod.dvd_iff (dvd_mul_right 2 F)).mpr (dvd_mul_right 2 C)
@@ -83,11 +83,11 @@ theorem prime_pair_outside_both_windows {W : ℕ} (hW : 0 < W) (M R H : ℕ) :
     have hu := (Topologies.Domains.PvenDomains.c03_unitYV4_eq_minFac_and_unitZV4_eq_div
       (show 2 ≤ p*q by nlinarith [hp.two_le, hq.two_le])).1.trans
       (LimitsAndBounds.GPFownershipRules.minFac_and_gpfOf_semiprime hp hq hpq.le).1
-    rw [show 2*N-p = q by lia]
-    exact ⟨Finset.mem_Icc.mpr ⟨hp.two_le, by lia⟩, hu,
+    rw [show 2*N-p = q by rw [hsum, Nat.add_sub_cancel_left]]
+    exact ⟨Finset.mem_Icc.mpr ⟨hp.two_le, by linarith⟩, hu,
       (SemiprimeDifference.square_procession_of_prime_product hp hq hpq).1⟩
-  exact ⟨N, by lia, hclass, ⟨⟨p,q,hp,hq,hpq.le,hsum.symm⟩, hcheck⟩,
-    both_windows_composite_of_lcm_dvd hbR (by lia) ((dvd_mul_left _ W).trans hFN)⟩
+  exact ⟨N, by linarith, hclass, ⟨⟨p,q,hp,hq,hpq.le,hsum.symm⟩, hcheck⟩,
+    both_windows_composite_of_lcm_dvd hbR (by linarith) ((dvd_mul_left _ W).trans hFN)⟩
 
 private theorem negative_residue_coprime {u W : ℕ} (hW : 0 < W) (hu : u.Coprime W) :
     ((W-1)*u).Coprime W := by
@@ -111,7 +111,7 @@ theorem fixed_multiplier_prime_core_windows {A W u : ℕ} (hA : 2 ≤ A) (hW : 0
   let F := W * (ordCompl[c] L)
   let v := (F-1)*c
   have hL : 0 < L := Nat.lcmUpto_pos _
-  have hcW : ¬c ∣ W := fun h => (show W < c by lia).not_ge (Nat.le_of_dvd hW h)
+  have hcW : ¬c ∣ W := fun h => (show W < c by linarith).not_ge (Nat.le_of_dvd hW h)
   have hF : 0 < F := Nat.mul_pos hW (Nat.pos_of_dvd_of_pos (Nat.ordCompl_dvd L c) hL)
   have hWF : W ∣ F := dvd_mul_right W _
   have hcF : c.Coprime F := (hc.coprime_iff_not_dvd.mpr hcW).mul_right
@@ -128,43 +128,43 @@ theorem fixed_multiplier_prime_core_windows {A W u : ℕ} (hA : 2 ≤ A) (hW : 0
   intro s hs hsmod
   have hFs : F ∣ s+c := ((hsmod.add_right c).dvd_iff (dvd_refl F)).mpr (hvc ▸ dvd_mul_right F c)
   have hAs : A*s+b = (s+c)*A := by dsimp [b]; ring
-  have hb : c ≤ b := le_mul_of_one_le_left' (by lia : 1 ≤ A)
-  have hNs : s ≤ A*s := le_mul_of_one_le_left' (by lia : 1 ≤ A)
+  have hb : c ≤ b := le_mul_of_one_le_left' (by linarith : 1 ≤ A)
+  have hNs : s ≤ A*s := le_mul_of_one_le_left' (by linarith : 1 ≤ A)
   have hcb : c ∣ b := dvd_mul_left c A
   have hc2b : c ∣ 2*b := dvd_mul_of_dvd_right hcb 2
   have hcover (d : ℕ) (hd : 2 ≤ d) (hmax : d ≤ 2*b+R) (hcop : ¬ c ∣ d) : d ∣ A*s+b := by
-    have hdL : d ∣ L := Finset.dvd_lcm (f := id) (Finset.mem_Icc.mpr ⟨by lia,hmax⟩)
+    have hdL : d ∣ L := Finset.dvd_lcm (f := id) (Finset.mem_Icc.mpr ⟨by linarith,hmax⟩)
     have hdF := (Nat.dvd_ordCompl_of_dvd_not_dvd hdL hcop).trans (dvd_mul_left _ W)
     rw [hAs]
     exact dvd_mul_of_dvd_left (hdF.trans hFs) A
   have hnonzero (r : ℕ) (hr0 : 0 < r) (hr : r ≤ R) : ¬c ∣ r :=
-    fun h => (show r < c by lia).not_ge (Nat.le_of_dvd hr0 h)
-  have hmid : ¬ Nat.Prime (A*s) := fun hp => by
-    rcases (Nat.prime_mul_iff.mp hp) with h | h <;> lia
+    fun h => (show r < c by linarith).not_ge (Nat.le_of_dvd hr0 h)
+  have hmid : ¬ Nat.Prime (A*s) := Nat.not_prime_mul (by linarith) (by linarith)
   constructor
   · intro a ha
     rcases Nat.eq_zero_or_pos a with rfl | ha0
     · simp only [Nat.sub_zero]
-      intro hp
-      rcases (Nat.prime_mul_iff.mp hp) with h | h <;> lia
-    · apply composite_from_sum (d := 2*b+a) (by lia) (by lia)
-      have hd := hcover (2*b+a) (by lia) (by lia)
+      exact Nat.not_prime_mul (by norm_num) (by linarith)
+    · have hsub_a : 2*(A*s)-a+a = 2*(A*s) := Nat.sub_add_cancel (by linarith)
+      apply composite_from_sum (d := 2*b+a) (by linarith) (by linarith)
+      have hd := hcover (2*b+a) (by linarith) (by linarith)
         (fun h => hnonzero a ha0 ha ((Nat.dvd_add_right hc2b).mp h))
-      simpa only [show 2*(A*s)-a+(2*b+a) = (A*s+b)*2 by lia] using dvd_mul_of_dvd_left hd 2
+      simpa only [show 2*(A*s)-a+(2*b+a) = (A*s+b)*2 by linarith] using dvd_mul_of_dvd_left hd 2
   · intro r hr
     rcases Nat.eq_zero_or_pos r with rfl | hr0
     · simpa using And.intro hmid hmid
     · constructor
-      · apply composite_from_sum (d := b+r) (by lia) (by lia)
-        have hd := hcover (b+r) (by lia) (by lia)
+      · have hsub_r : A*s-r+r = A*s := Nat.sub_add_cancel (by linarith)
+        apply composite_from_sum (d := b+r) (by linarith) (by linarith)
+        have hd := hcover (b+r) (by linarith) (by linarith)
           (fun h => hnonzero r hr0 hr ((Nat.dvd_add_right hcb).mp h))
-        simpa only [show A*s-r+(b+r) = A*s+b by lia] using hd
-      · apply composite_from_sum (d := b-r) (by lia) (by lia)
-        have hdiff : b-r+r = b := by lia
+        simpa only [show A*s-r+(b+r) = A*s+b by linarith] using hd
+      · have hdiff : b-r+r = b := Nat.sub_add_cancel (by linarith)
+        apply composite_from_sum (d := b-r) (by linarith) (by linarith)
         have hdSum : c ∣ b-r+r := by simpa only [hdiff] using hcb
-        have hd := hcover (b-r) (by lia) (by lia)
+        have hd := hcover (b-r) (by linarith) (by linarith)
           (fun h => hnonzero r hr0 hr ((Nat.dvd_add_right h).mp hdSum))
-        simpa only [show A*s+r+(b-r) = A*s+b by lia] using hd
+        simpa only [show A*s+r+(b-r) = A*s+b by linarith] using hd
 
 end
 end ExactFlickerTheorem.Goldbach.AnalyticLegacy.CosetContinuationAnalytic

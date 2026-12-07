@@ -28,7 +28,8 @@ private theorem bounds {E Z a q r x : ℕ} (h : Row E Z a q r) (hx : x=q ∨ x=r
       exact Nat.mul_le_mul_left q hr
     · rw [heq]
       exact Nat.mul_le_mul_right r hq
-  refine ⟨hp,by lia,by lia,?_⟩
+  refine ⟨hp, (Nat.le_div_iff_mul_le Nat.zero_lt_two).mpr (by linarith),
+    Nat.le_sub_of_add_le (by linarith), ?_⟩
   intro hd
   rw [← he,Nat.dvd_add_left div] at hd
   have hxa := (Nat.prime_dvd_prime_iff_eq hp h.input).mp hd
@@ -48,7 +49,7 @@ theorem transfer_iff {A E Z a q r x : ℕ} (hA : 0<A) (h : Row E Z a q r) (hx : 
     by_contra hc
     let g := E-x
     have hh : g.minFac ∈ squareStrikes g := mem_squareStrikes.mpr
-      ⟨Nat.minFac_prime (by dsimp [g]; lia),Nat.minFac_sq_le_self (by dsimp [g]; lia) hc,
+      ⟨Nat.minFac_prime (by dsimp [g]; linarith), Nat.minFac_sq_le_self (by dsimp [g]; linarith) hc,
         Nat.minFac_dvd g⟩
     rw [show squareStrikes g=∅ from hs] at hh
     exact Finset.notMem_empty _ hh
@@ -62,18 +63,19 @@ theorem failed_transfer_owner {A E Z a q r x : ℕ} (hA : 0<A) (h : Row E Z a q 
   obtain ⟨hp,hle,h2,hxE⟩ := bounds h hx
   have hc : ¬(E-x).Prime := fun hg => miss ((mem_frameWinners hA).mpr ⟨⟨hp.two_le,hle⟩,hp,hg⟩)
   let p := (E-x).minFac
-  have pp : p.Prime := Nat.minFac_prime (by lia)
+  have pp : p.Prime := Nat.minFac_prime (by linarith)
   have pd : p∣E-x := Nat.minFac_dvd _
   have hh : p∈squareStrikes (E-x) := mem_squareStrikes.mpr
-    ⟨pp,Nat.minFac_sq_le_self (by lia) hc,pd⟩
+    ⟨pp, Nat.minFac_sq_le_self (by linarith) hc, pd⟩
+  have hxle : x ≤ E := hle.trans (Nat.div_le_self E 2)
   have hne : p≠x := by
     intro he
     apply hxE
     rw [he] at pd
-    simpa [Nat.sub_add_cancel (show x≤E by lia)] using dvd_add pd (dvd_refl x)
+    simpa [Nat.sub_add_cancel hxle] using dvd_add pd (dvd_refl x)
   refine ⟨hh,?_,hne⟩
   intro hE
-  have hd : p∣x := by simpa [show E-(E-x)=x by lia] using Nat.dvd_sub hE pd
+  have hd : p∣x := by simpa [Nat.sub_sub_self hxle] using Nat.dvd_sub hE pd
   exact hne ((Nat.prime_dvd_prime_iff_eq pp hp).mp hd)
 
 /-- A source shared by two failed transfers is restricted to one physical
@@ -82,11 +84,14 @@ theorem shared_source_spacing {E p x y : ℕ} (hle : x≤y) (hE : y≤E)
     (hx : p∈squareStrikes (E-x)) (hy : p∈squareStrikes (E-y)) :
     p∣y-x := by
   have hd := Nat.dvd_sub (mem_squareStrikes.mp hx).2.2 (mem_squareStrikes.mp hy).2.2
-  rwa [show E-x-(E-y)=y-x by lia] at hd
+  have hdiff : E - x - (E - y) = y - x :=
+    Nat.sub_eq_of_eq_add (by
+      linarith [Nat.sub_add_cancel hle, Nat.sub_add_cancel (hle.trans hE), Nat.sub_add_cancel hE])
+  rwa [hdiff] at hd
 
 private theorem nonzero_mod_three {p : ℕ} (hp : p.Prime) (h : 3<p) :
     p%3=1 ∨ p%3=2 := by
-  have h0 : ¬3∣p := fun hd => (show 3≠p by lia) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp hd)
+  have h0 : ¬3∣p := fun hd => (Nat.ne_of_lt h) ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp hd)
   rw [Nat.dvd_iff_mod_eq_zero] at h0
   have hlt := Nat.mod_lt p (by norm_num : 0 < 3)
   generalize hr : p % 3 = r at h0 hlt
@@ -124,10 +129,10 @@ theorem six_rail_transfers {E Z a q r : ℕ} (h : Row E Z a q r) (ha : 3<a) (hq 
         interval_cases u <;> interval_cases v <;> (first | (norm_num at hm; done) | rfl)
     simp only [clearsThree,equiv]
   dsimp only
-  rw [clear q (by lia),clear r (by lia)]
+  rw [clear q (hlq.trans (Nat.div_le_self E 2)), clear r (hlr.trans (Nat.div_le_self E 2))]
   rcases nonzero_mod_three h.input ha with hac|hac <;>
     rcases nonzero_mod_three h.least hq with hqc|hqc <;>
-    rcases nonzero_mod_three h.greatest (by lia) with hrc|hrc
+    rcases nonzero_mod_three h.greatest (hq.trans hr) with hrc|hrc
   all_goals
     rw [hac] at eq3
     rw [hqc, hrc] at eq3 ⊢
@@ -192,7 +197,7 @@ theorem received_cube_square_count {A E z : ℕ} (hA : 0<A) (X : Finset ℕ)
       obtain ⟨hpr,hle,_⟩ := valid x hx
       exact ⟨hx,⟨hpr.two_le,hle⟩,hpr,hp⟩
     · rintro ⟨hx,⟨_,hle⟩,_,hp⟩
-      exact ⟨⟨hx,by rw [hp.minFac_eq]; lia⟩,hp⟩
+      exact ⟨⟨hx, by rw [hp.minFac_eq]; exact Nat.lt_sub_iff_add_lt.mpr (by linarith [Nat.mul_div_le E 2])⟩, hp⟩
   rw [←hg]
   apply offset_timing_lower_zero_slack_identity R hcube
   intro x hx

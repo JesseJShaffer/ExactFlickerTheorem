@@ -20,8 +20,8 @@ structure PredecessorWindows (A G D : ℕ) : Prop where
 theorem PredecessorWindows.small {A G D n : ℕ} (w : PredecessorWindows A G D)
     (three : 3 ≤ n) (bound : n ≤ A) : n-floorPrime n ≤ G := by
   obtain ⟨p,le,prime,gap⟩ := w.initial n three bound
-  have := (floorPrime_spec three).2.2.2 p prime le
-  lia
+  have hfp := floorPrime_spec three
+  linarith [hfp.2.2.2 p prime le, Nat.sub_add_cancel hfp.2.2.1]
 
 theorem PredecessorWindows.large {A G D n : ℕ} (w : PredecessorWindows A G D)
     (three : 3 ≤ n) (above : A < n) : D*(n-floorPrime n) < n := by
@@ -33,10 +33,10 @@ theorem PredecessorWindows.large {A G D n : ℕ} (w : PredecessorWindows A G D)
 theorem step_anchor_predecessor {P Q s : ℕ} (hp : P.Prime) (h3 : 3 ≤ P)
     (next : IsNextPrimeAboveCutoff P Q) (stop : P+3+2*s ≤ Q+1) :
     floorPrime (P+2*s) = P := by
-  obtain ⟨prime,_,le,best⟩ := floorPrime_spec (n := P+2*s) (by lia)
-  refine le_antisymm ?_ (best P hp (by lia))
+  obtain ⟨prime,_,le,best⟩ := floorPrime_spec (n := P+2*s) (h3.trans (Nat.le_add_right P (2 * s)))
+  refine le_antisymm ?_ (best P hp (Nat.le_add_right P (2 * s)))
   by_contra! after
-  exact next.2.2 _ after (by lia) prime
+  exact next.2.2 _ after (by linarith) prime
 
 /-- Two consecutive applications of the same one-prime window control the
 optimal two-prime slack, retaining both small-argument branches. -/
@@ -52,22 +52,22 @@ theorem two_predecessor_windows {A G D P Q s : ℕ} (w : PredecessorWindows A G 
   intro n c X
   have anchor := step_anchor_predecessor hp h3 next stop
   have best : X ≤ c-floorPrime c := (anchor_remainder_bound hp h3 next stop).1
-  have n3 : 3 ≤ n := by dsimp [n]; lia
-  have c3 : 3 ≤ c := by dsimp [c]; lia
-  have offset : n-floorPrime n = c-3 := by dsimp [n,c]; rw [anchor]; lia
+  have n3 : 3 ≤ n := h3.trans (Nat.le_add_right P (2 * s))
+  have c3 : 3 ≤ c := Nat.le_add_right 3 (2 * s)
+  have offset : n-floorPrime n = c-3 := by dsimp [n,c]; rw [anchor]; simp only [Nat.add_sub_cancel_left]
   have first (h : A < n) : D*(c-3) < n := offset ▸ w.large n3 h
   refine ⟨best, fun h => ?_,first, fun h => best.trans (w.small c3 h), fun hn hc => ?_⟩
   · have small := w.small n3 h
-    lia
+    linarith [Nat.sub_add_cancel c3]
   · have second := (Nat.mul_le_mul_left D best).trans_lt (w.large c3 hc)
     have both := Nat.mul_le_mul_left D second.le
     have eq : D*c = D*(c-3)+3*D := by
       calc
-        D*c = D*((c-3)+3) := congrArg (D*·) (by lia)
+        D*c = D*((c-3)+3) := congrArg (D*·) (Nat.sub_add_cancel c3).symm
         _ = _ := by ring
     rw [← Nat.mul_assoc, ← sq] at both
     have := first hn
-    lia
+    linarith
 
 private def primeLadder (gap last a : ℕ) : List ℕ → Prop
   | [] => last ≤ a+gap
@@ -79,14 +79,15 @@ private theorem prime_ladder_gap {gap last n : ℕ} (three : 3 ≤ n) (stop : n 
   induction xs generalizing a with
   | nil =>
     change last ≤ a+gap at ladder
-    have := (floorPrime_spec three).2.2.2 a prime start
-    lia
+    have hfp := floorPrime_spec three
+    linarith [hfp.2.2.2 a prime start, Nat.sub_add_cancel hfp.2.2.1]
   | cons b bs ih =>
     obtain ⟨bp,spacing,rest⟩ := ladder
     by_cases next : b ≤ n
     · exact ih rest bp next
-    · have := (floorPrime_spec three).2.2.2 a prime start
-      lia
+    · have hfp := floorPrime_spec three
+      linarith [hfp.2.2.2 a prime start, Nat.sub_add_cancel hfp.2.2.1,
+        show n + 1 ≤ b from Nat.succ_le_of_lt (lt_of_not_ge next)]
 
 /-- The small offset anchors have spacing at most fourteen. At an odd
 address the possible integer slack is even. -/
@@ -98,7 +99,7 @@ theorem odd_predecessor_through_535 {n : ℕ} (three : 3 ≤ n) (stop : n ≤ 53
      479,491,503,509,523] (by norm_num [primeLadder]) Nat.prime_three three
   have fp := floorPrime_spec three
   have hfp3 : 3 ≤ floorPrime n := fp.2.2.2 3 Nat.prime_three three
-  have parity := fp.1.eq_two_or_odd.resolve_left (by lia : floorPrime n ≠ 2)
+  have parity := fp.1.eq_two_or_odd.resolve_left (by linarith : floorPrime n ≠ 2)
   have hdiff_even : (n - floorPrime n) % 2 = 0 := by
     have hsub := Nat.sub_add_cancel fp.2.2.1
     have hm : ((n - floorPrime n) % 2 + (floorPrime n) % 2) % 2 = n % 2 := by
@@ -109,7 +110,7 @@ theorem odd_predecessor_through_535 {n : ℕ} (three : 3 ≤ n) (stop : n ≤ 53
     interval_cases r <;> simp_all
   have hne13 : n - floorPrime n ≠ 13 := by
     intro h13; rw [h13] at hdiff_even; norm_num at hdiff_even
-  lia
+  exact Nat.le_of_lt_succ (lt_of_le_of_ne gap hne13)
 
 /-- Every shift of every prime step with gap at most 534 has an even
 correction in {0,2,4,6,8,10,12}, without an analytic input. -/
@@ -117,7 +118,8 @@ theorem bitmap_slack_on_short_steps {P Q s : ℕ} (hp : P.Prime) (h3 : 3 ≤ P)
     (next : IsNextPrimeAboveCutoff P Q) (stop : P+3+2*s ≤ Q+1) (gap : Q-P ≤ 534) :
     bitmapRemainder P s ≤ 12 := by
   exact (anchor_remainder_bound hp h3 next stop).1.trans
-    (odd_predecessor_through_535 (n := 3+2*s) (by lia) (by lia)
+    (odd_predecessor_through_535 (n := 3+2*s) (Nat.le_add_right 3 (2 * s))
+      (by linarith [Nat.sub_add_cancel (le_of_lt next.2.1)])
       (by rw [show 3 + 2 * s = 2 * (s + 1) + 1 by ring, Nat.mul_add_mod]))
 
 /-- Ramaré–Saouter, Theorem 3, above the threshold together with the
@@ -146,28 +148,30 @@ theorem explicit_bitmap_slack {P Q s : ℕ} (w : RamareSaouterWindows)
     have clip : 3+2*s ≤ 535 := by
       by_cases old : P+2*s ≤ 10726905041
       · have := small old
-        lia
-      · have := large (by lia)
-        lia
-    exact best.trans (odd_predecessor_through_535 (by lia) clip
+        linarith
+      · have hl := large (lt_of_not_ge old)
+        rw [Nat.add_sub_cancel_left] at hl
+        linarith
+    exact best.trans (odd_predecessor_through_535 (Nat.le_add_right 3 (2 * s)) clip
       (by rw [show 3 + 2 * s = 2 * (s + 1) + 1 by ring, Nat.mul_add_mod]))
   have bound : X ≤ 380 ∨ 801682596000000*X < E+84941997 := by
     by_cases medium : 3+2*s ≤ 10726905041
-    · have := initial medium
+    · have hle : X ≤ 381 := initial medium
       have hne381 : X ≠ 381 := by intro h381; rw [h381] at even; norm_num at even
-      exact Or.inl (by lia)
-    · have far : 10726905041 < P+2*s := by lia
-      have := twice far (by lia)
-      exact Or.inr (by lia)
+      exact Or.inl (Nat.le_of_lt_succ (lt_of_le_of_ne hle hne381))
+    · have hmed : 10726905041 < 3+2*s := lt_of_not_ge medium
+      have far : 10726905041 < P+2*s := by linarith
+      have := twice far hmed
+      exact Or.inr (by linarith)
   refine ⟨close,bound,?_⟩
   by_cases covered : E ≤ 223093290
   · have zero := (stage23_previous_bitmap hp h3 next stop covered).2
     change X=0 at zero
-    lia
+    linarith
   by_cases short : E ≤ 15063048003
   · have := close short
-    lia
-  rcases bound with smallX | tinyX <;> lia
+    linarith [lt_of_not_ge covered]
+  rcases bound with smallX | tinyX <;> linarith [lt_of_not_ge short]
 
 /-- Ordinary positive prime summands at every even target, including 4. -/
 theorem even_pair_with_explicit_slack (w : RamareSaouterWindows) {E : ℕ}
@@ -180,7 +184,8 @@ theorem even_pair_with_explicit_slack (w : RamareSaouterWindows) {E : ℕ}
     exact ⟨2,2,0,by norm_num⟩
   have hge6 : 6 ≤ E := by
     have hne5 : E ≠ 5 := by intro h5; rw [h5] at even; norm_num at even
-    lia
+    have hge5 : 5 ≤ E := Nat.succ_le_of_lt (lt_of_le_of_ne low (Ne.symm four))
+    exact Nat.succ_le_of_lt (lt_of_le_of_ne hge5 (Ne.symm hne5))
   obtain ⟨P,⟨hp,h3,Q,s,next,rfl,stop⟩,_⟩ :=
     ForwardBitmapStepping.unique_step hge6 even
   obtain ⟨a,b,pa,pb,order,sum⟩ := (bitmap_remainder_optimal hp h3 next stop).1
@@ -199,12 +204,12 @@ theorem square_shell_from_explicit_windows (w : RamareSaouterWindows) {S : ℕ}
   refine ⟨_,prime,?_,by nlinarith⟩
   by_cases initial : n ≤ 10726905041
   · have gap := w.small three initial
-    lia
+    linarith [Nat.sub_add_cancel le]
   · have gap := w.large three (lt_of_not_ge initial)
     have cap : n ≤ 2*S*28314000 := by
       change S*(S+2) ≤ _
       nlinarith [Nat.mul_le_mul_left S high]
-    lia
+    linarith [Nat.sub_add_cancel le]
 
 private def squareOffsets : ℕ → List ℕ → Prop
   | _, [] => True
@@ -229,13 +234,14 @@ private theorem prime_of_square_offsets (hs : List ℕ) {start S : ℕ}
     (valid : squareOffsets start hs) (lo : start ≤ S) (hi : S < start+hs.length) :
     ∃ p, p.Prime ∧ S^2 < p ∧ p < (S+1)^2 := by
   induction hs generalizing start with
-  | nil => simp at hi; lia
+  | nil => simp at hi; linarith
   | cons h hs ih =>
     obtain ⟨positive,inside,prime,tail⟩ := valid
     by_cases first : S=start
     · subst S
       exact ⟨_,prime,by nlinarith,by nlinarith⟩
-    · exact ih tail (by lia) (by simp only [List.length_cons] at hi; lia)
+    · exact ih tail (Nat.succ_le_of_lt (lt_of_le_of_ne lo (Ne.symm first)))
+        (by simp only [List.length_cons] at hi; linarith)
 
 private def sqOff0 : List ℕ :=
   [1,1,2,1,4,1,4,3,2,1,6,5,4,1,2,1,4,7,6,1,2,3,12,1,
@@ -265,10 +271,10 @@ theorem initial_square_shells {S : ℕ} (lo : 1 ≤ S) (hi : S ≤ 190) :
   by_cases h1 : S < 49
   · exact prime_of_square_offsets sqOff0 (squareOffsetsBool_sound sqOff0 1 sqOff0_ok) lo (by simpa [sqOff0] using h1)
   · by_cases h2 : S < 97
-    · exact prime_of_square_offsets sqOff1 (squareOffsetsBool_sound sqOff1 49 sqOff1_ok) (by lia) (by simpa [sqOff1] using h2)
+    · exact prime_of_square_offsets sqOff1 (squareOffsetsBool_sound sqOff1 49 sqOff1_ok) (Nat.le_of_not_lt h1) (by simpa [sqOff1] using h2)
     · by_cases h3 : S < 145
-      · exact prime_of_square_offsets sqOff2 (squareOffsetsBool_sound sqOff2 97 sqOff2_ok) (by lia) (by simpa [sqOff2] using h3)
-      · exact prime_of_square_offsets sqOff3 (squareOffsetsBool_sound sqOff3 145 sqOff3_ok) (by lia) (by simp [sqOff3]; lia)
+      · exact prime_of_square_offsets sqOff2 (squareOffsetsBool_sound sqOff2 97 sqOff2_ok) (Nat.le_of_not_lt h2) (by simpa [sqOff2] using h3)
+      · exact prime_of_square_offsets sqOff3 (squareOffsetsBool_sound sqOff3 145 sqOff3_ok) (Nat.le_of_not_lt h3) (by simp [sqOff3]; linarith)
 
 /-- All-index bound for the number of shells to step backwards. The square
 cost counts both sides of the factorization of a difference of squares. -/
@@ -278,23 +284,23 @@ theorem explicit_backward_shell_slack (w : RamareSaouterWindows) {S : ℕ} (pos 
   · have witness : ∃ p, p.Prime ∧ S^2 < p ∧ p < (S+1)^2 := by
       by_cases small : S ≤ 190
       · exact initial_square_shells pos small
-      · exact square_shell_from_explicit_windows w (by lia) early
-    rw [(zero_shell_slack_iff pos).mpr witness]
-    lia
+      · exact square_shell_from_explicit_windows w (Nat.succ_le_of_lt (lt_of_not_ge small)) early
+    rw [(zero_shell_slack_iff pos).mpr witness, Nat.mul_zero]
+    exact Nat.zero_le S
   let n := shellTop S
   let t := (floorPrime n).sqrt
   let d := backwardShellSlack S
   have eq : d+t=S := Nat.sub_add_cancel (last_occupied_square_shell pos).2.1
   have high : 10726905041 < n := by dsimp [n,shellTop]; nlinarith
-  have gap := w.large (n := n) (by lia) high
+  have gap := w.large (n := n) (by linarith) high
   have cost : d*(S+t+2) ≤ n-floorPrime n := shell_slack_cost pos
   have total := (Nat.mul_le_mul_left 28314000 cost).trans_lt gap
   have coarse : 28314000*d < S := by
     apply Nat.lt_of_mul_lt_mul_right (a := S+2)
     calc
-      28314000*d*(S+2) ≤ 28314000*(d*(S+t+2)) := by rw [Nat.mul_assoc]; gcongr; lia
+      28314000*d*(S+2) ≤ 28314000*(d*(S+t+2)) := by rw [Nat.mul_assoc]; gcongr; linarith
       _ < S*(S+2) := total
-  have weight : 56627999*(S+1) ≤ 28314000*(S+t+2) := by lia
+  have weight : 56627999*(S+1) ≤ 28314000*(S+t+2) := by linarith
   have strict : 56627999*d < S+1 := by
     apply Nat.lt_of_mul_lt_mul_right (a := S+1)
     calc

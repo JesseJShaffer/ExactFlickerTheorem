@@ -63,13 +63,20 @@ private theorem composite_from_sum {d n : ℕ} (hd : 2 ≤ d) (hlt : d < n)
 theorem exists_window_shift {W : ℕ} (hW : 0 < W) (M R : ℕ) :
     ∃ b : ℕ, R+3 ≤ b ∧ b ≤ R+3+W ∧ W ∣ M+b := by
   let s := M+R+3
-  refine ⟨R+3+(W-s%W), by lia, by lia, ?_⟩
+  refine ⟨R+3+(W-s%W), Nat.le_add_right (R+3) (W-s%W),
+    Nat.add_le_add_left (Nat.sub_le W (s%W)) (R+3), ?_⟩
   have hmod := Nat.mod_lt s hW
   have heq : M+(R+3+(W-s%W)) = W*(s/W+1) := by
-    have hdiv := Nat.mod_add_div s W
-    dsimp [s] at *
-    rw [Nat.mul_add, Nat.mul_one]
-    lia
+    have hdiv : W * (s / W) + s % W = s := Nat.div_add_mod s W
+    have hsub : s % W + (W - s % W) = W := Nat.add_sub_of_le (Nat.le_of_lt hmod)
+    calc
+      M + (R + 3 + (W - s % W)) = s + (W - s % W) :=
+        (Nat.add_assoc M (R + 3) (W - s % W)).symm.trans
+          (congrArg (· + (W - s % W)) (Nat.add_assoc M R 3).symm)
+      _ = W * (s / W) + s % W + (W - s % W) := congrArg (· + (W - s % W)) hdiv.symm
+      _ = W * (s / W) + (s % W + (W - s % W)) := Nat.add_assoc _ _ _
+      _ = W * (s / W) + W := congrArg (W * (s / W) + ·) hsub
+      _ = W * (s / W + 1) := by rw [Nat.mul_add, Nat.mul_one]
   exact ⟨s/W+1, heq⟩
 
 /-- All sufficiently large midpoints in the indicated progression have both
@@ -82,15 +89,18 @@ theorem both_windows_composite_of_lcm_dvd {N b R : ℕ} (hbR : R+3 ≤ b)
     (Finset.dvd_lcm (f := id) (Finset.mem_Icc.mpr ⟨hlo, hhi⟩)).trans hf
   constructor
   · intro a ha
-    apply composite_from_sum (d := 2*b+a) (by lia) (by lia)
-    have h := dvd_mul_of_dvd_left (hcover (2*b+a) (by lia) (by lia)) 2
-    simpa only [show 2*N-a+(2*b+a) = (N+b)*2 by lia] using h
+    have haN : 2*N-a+a = 2*N := Nat.sub_add_cancel (by linarith)
+    apply composite_from_sum (d := 2*b+a) (by linarith) (by linarith)
+    have h := dvd_mul_of_dvd_left (hcover (2*b+a) (by linarith) (by linarith)) 2
+    simpa only [show 2*N-a+(2*b+a) = (N+b)*2 by linarith] using h
   · intro r hr
     constructor
-    · apply composite_from_sum (d := b+r) (by lia) (by lia)
-      simpa only [show N-r+(b+r) = N+b by lia] using hcover (b+r) (by lia) (by lia)
-    · apply composite_from_sum (d := b-r) (by lia) (by lia)
-      simpa only [show N+r+(b-r) = N+b by lia] using hcover (b-r) (by lia) (by lia)
+    · have hrN : N-r+r = N := Nat.sub_add_cancel (by linarith)
+      apply composite_from_sum (d := b+r) (by linarith) (by linarith)
+      simpa only [show N-r+(b+r) = N+b by linarith] using hcover (b+r) (by linarith) (by linarith)
+    · have hrb : b-r+r = b := Nat.sub_add_cancel (by linarith)
+      apply composite_from_sum (d := b-r) (by linarith) (by linarith)
+      simpa only [show N+r+(b-r) = N+b by linarith] using hcover (b-r) (by linarith) (by linarith)
 
 open OtherLocalLawsAndLimits (isPrimeSqrtExec isPrimeSqrtExec_eq_true_iff_prime)
 
@@ -113,7 +123,7 @@ private theorem windowTree740648_sound :
     simp only [windowTree740648, Bool.and_eq_true] at h
     rcases lt_or_ge i (s + 2 ^ d) with hlt | hge
     · exact windowTree740648_sound d s i h.1 hlo hlt
-    · exact windowTree740648_sound d (s + 2 ^ d) i h.2 hge (by rw [pow_succ] at hhi; lia)
+    · exact windowTree740648_sound d (s + 2 ^ d) i h.2 hge (by rw [pow_succ] at hhi; linarith)
 
 private theorem windows_740648_chunk0 : windowTree740648 4 0 = true := rfl
 private theorem windows_740648_chunk1 : windowTree740648 4 16 = true := rfl
@@ -134,7 +144,8 @@ theorem prime_core_pair_at_740648 :
       · exact windowTree740648_sound 4 0 i windows_740648_chunk0 (Nat.zero_le i) h16
       · rcases lt_or_ge i 32 with h32 | h32
         · exact windowTree740648_sound 4 16 i windows_740648_chunk1 h16 h32
-        · exact windowTree740648_sound 3 32 i windows_740648_chunk2 h32 (by lia)
+        · exact windowTree740648_sound 3 32 i windows_740648_chunk2 h32
+            (by change i < 40; linarith)
     have hble : Nat.ble i 35 = true := Nat.ble_eq_true_of_le hi
     simp only [windowTripleComp740648, hble, ↓reduceIte, Bool.and_eq_true, Bool.not_eq_true'] at htri
     have hcomp {n : ℕ} (hf : isPrimeSqrtExec n = false) : ¬ Nat.Prime n :=
