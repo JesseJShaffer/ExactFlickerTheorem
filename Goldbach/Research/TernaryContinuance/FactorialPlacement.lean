@@ -20,9 +20,9 @@ theorem gpf_final_phase {u p D : ℕ} (hp : p.Prime) (hD : 1 ≤ D) (ht : depth 
     rcases eq_or_lt_of_le hD with e | h
     · rw [← e]
       exact one_dvd _
-    · exact (depth_spec h).2.2.1.trans (Nat.factorial_dvd_factorial (by lia))
+    · exact (depth_spec h).2.2.1.trans (Nat.factorial_dvd_factorial (Nat.le_sub_one_of_lt ht))
   have hpD : p.Coprime D := hp.coprime_iff_not_dvd.mpr (fun hd =>
-    (show ¬ p ≤ p - 1 by lia [hp.two_le]) (hp.dvd_factorial.mp (hd.trans hdf)))
+    (Nat.not_le_of_gt (Nat.sub_lt hp.pos Nat.zero_lt_one)) (hp.dvd_factorial.mp (hd.trans hdf)))
   have hdepth : depth (p * D) = p := by
     rcases eq_or_lt_of_le hD with e | h
     · simpa [← e] using depth_prime hp
@@ -53,30 +53,31 @@ theorem rough_composite_depth {p n : ℕ} (hp : 5 ≤ p) (hn : 2 ≤ n) (hr : p 
     (hc : ¬ n.Prime) (hhi : p ^ 3 ≤ n) : depth n ≤ n / p := by
   let q := n.minFac
   let r := n / q
-  have hq : 2 ≤ q := (Nat.minFac_prime (by lia : n ≠ 1)).two_le
+  have hq : 2 ≤ q := (Nat.minFac_prime (by linarith : n ≠ 1)).two_le
   have hprod : q * r = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
-  have hqr : q ≤ r := Nat.minFac_le_div (by lia) hc
-  have hrdiv : r ≤ n / p := Nat.div_le_div_left hr (by lia)
-  apply ((depth_spec hn).2.2.2 _ (by lia : 1 ≤ n / p)).mpr
+  have hqr : q ≤ r := Nat.minFac_le_div (by linarith) hc
+  have hrdiv : r ≤ n / p := Nat.div_le_div_left hr (by linarith)
+  apply ((depth_spec hn).2.2.2 _ ((by norm_num : 1 ≤ 2).trans (hq.trans (hqr.trans hrdiv)))).mpr
   rw [← hprod]
   rcases lt_or_eq_of_le hqr with h | h
-  · have hqf := Nat.dvd_factorial (by lia : 0 < q) (by lia : q ≤ r - 1)
+  · have hqf := Nat.dvd_factorial (by linarith : 0 < q) (Nat.le_sub_one_of_lt h)
+    have hr₁ : 1 ≤ r := (by norm_num : 1 ≤ 2).trans (hq.trans hqr)
     have hrf : r.factorial = r * (r - 1).factorial := by
-      conv_lhs => rw [← Nat.sub_add_cancel (by lia : 1 ≤ r), Nat.factorial_succ]
-      rw [Nat.sub_add_cancel (by lia : 1 ≤ r)]
+      conv_lhs => rw [← Nat.sub_add_cancel hr₁, Nat.factorial_succ]
+      rw [Nat.sub_add_cancel hr₁]
     have hd : q * r ∣ r.factorial := by rw [hrf, Nat.mul_comm r]; exact Nat.mul_dvd_mul_right hqf r
     exact hd.trans (Nat.factorial_dvd_factorial (by simpa only [hprod] using hrdiv))
   · have bound : 2 * p ≤ q := by
       by_contra! hlt
       have hsq := Nat.mul_self_lt_mul_self hlt
-      have h₄ := Nat.mul_le_mul_right (p * p) (by lia : 4 ≤ p)
+      have h₄ := Nat.mul_le_mul_right (p * p) (by linarith : 4 ≤ p)
       rw [← hprod, ← h] at hhi
       nlinarith only [hsq, h₄, hhi]
     have period : q + q ≤ n / p := by
-      apply (Nat.le_div_iff_mul_le (by lia : 0 < p)).mpr
+      apply (Nat.le_div_iff_mul_le (by linarith : 0 < p)).mpr
       rw [← hprod, ← h]
       nlinarith only [Nat.mul_le_mul_left q bound]
-    have qf := Nat.dvd_factorial (by lia : 0 < q) (le_refl q)
+    have qf := Nat.dvd_factorial (by linarith : 0 < q) (le_refl q)
     have both := (Nat.mul_dvd_mul qf qf).trans (Nat.factorial_mul_factorial_dvd_factorial_add q q)
     rw [← h]
     have hqq : q * q = n := by simpa only [← h] using hprod
@@ -89,32 +90,34 @@ theorem k_band_prime_iff {p k n : ℕ} (hp : 5 ≤ p) (hk : 3 ≤ k) (hr : p ≤
     n.Prime ↔ factRem 1 n (p ^ (k - 1) - 1) ≠ 0 := by
   rcases eq_or_lt_of_le hk with rfl | h
   · simpa [pow_two] using cube_shell_factorial hp hr (by simpa [pow_two] using hlo) hhi
-  have pos : 0 < p := by lia
-  have hcube : p ^ 3 ≤ n := (Nat.pow_le_pow_right pos (by lia : 3 ≤ k - 1)).trans hlo
+  have pos : 0 < p := by linarith
+  have hk3 : 3 ≤ k - 1 := Nat.le_sub_one_of_lt h
+  have hcube : p ^ 3 ≤ n := (Nat.pow_le_pow_right pos hk3).trans hlo
   have lower : 2 ≤ p ^ (k - 1) :=
-    (show 2 ≤ p ^ 1 by simpa using (show 2 ≤ p by lia)).trans
-      (Nat.pow_le_pow_right pos (by lia))
+    (show 2 ≤ p ^ 1 by simpa using (show 2 ≤ p by linarith)).trans
+      (Nat.pow_le_pow_right pos (by linarith))
   have hu : n / p < p ^ (k - 1) := by
     apply (Nat.div_lt_iff_lt_mul pos).mpr
-    rwa [← pow_succ, Nat.sub_add_cancel (by lia : 1 ≤ k)]
+    rwa [← pow_succ, Nat.sub_add_cancel (by linarith : 1 ≤ k)]
   rw [ne_eq, remainder_zero_iff (Nat.coprime_one_left n)]
   constructor
   · intro pn hd
-    have := pn.dvd_factorial.mp hd
-    lia
+    linarith only [pn.dvd_factorial.mp hd, hlo, Nat.sub_add_cancel (by linarith : 1 ≤ p ^ (k - 1))]
   · intro hd
     by_contra hc
-    have ht := rough_composite_depth hp (by lia) hr hc hcube
-    exact hd ((depth_spec (by lia : 2 ≤ n)).2.2.1.trans (Nat.factorial_dvd_factorial (by lia)))
+    have hn2 : 2 ≤ n := lower.trans hlo
+    have ht := rough_composite_depth hp hn2 hr hc hcube
+    exact hd ((depth_spec hn2).2.2.1.trans
+      (Nat.factorial_dvd_factorial (Nat.le_sub_one_of_lt (lt_of_le_of_lt ht hu))))
 
 /-- The identical arbitrary-order separator on the native physical FTDM address. -/
 theorem k_band_receiver {A p k n : ℕ} (hp : 5 ≤ p) (hk : 3 ≤ k) (hr : p ≤ n.minFac)
     (hlo : p ^ (k - 1) ≤ n) (hhi : n < p ^ k) :
     ExactSpecies.ExactSpecies_canonicalDefinitions.classify5Tuple (PairedFTDMWave.pulseRSC A n) = .P_A ↔
       factRem 1 n (p ^ (k - 1) - 1) ≠ 0 := by
-  have h₁ := Nat.pow_le_pow_right (by lia : 0 < p) (by lia : 1 ≤ k - 1)
+  have h₁ := Nat.pow_le_pow_right (by linarith : 0 < p) (Nat.le_sub_one_of_lt (by linarith : 1 < k))
   rw [pow_one] at h₁
-  exact (PairedFTDMWave.pulse_species_prime_iff A n (by lia)).trans (k_band_prime_iff hp hk hr hlo hhi)
+  exact (PairedFTDMWave.pulse_species_prime_iff A n (by linarith)).trans (k_band_prime_iff hp hk hr hlo hhi)
 
 /-- All FD-11 readings at E=p+q and W=pq. -/
 theorem full_witness {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hlt : p < q) :
@@ -124,8 +127,9 @@ theorem full_witness {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hlt : p < q) :
     ∀ k, p < k → k ≤ q → factDigit (p + q) (p * q) k = factDigit 1 q k := by
   have hc := (Nat.coprime_primes hp hq).mpr hlt.ne
   have hs : (p + q).Coprime (p * q) := by simpa [Nat.coprime_mul_iff_right] using And.intro hc.symm hc
-  have hlp := hp.coprime_factorial_of_lt (by lia [hp.two_le] : p - 1 < p)
-  have hlq := hq.coprime_factorial_of_lt (by lia : p - 1 < q)
+  have hpm : p - 1 < p := Nat.sub_lt hp.pos Nat.zero_lt_one
+  have hlp := hp.coprime_factorial_of_lt hpm
+  have hlq := hq.coprime_factorial_of_lt (lt_trans hpm hlt)
   have hf : p.factorial = p * (p - 1).factorial := by
     conv_lhs => rw [← Nat.sub_add_cancel hp.pos, Nat.factorial_succ]
     rw [Nat.sub_add_cancel hp.pos]

@@ -1,0 +1,35 @@
+Ran find 03 scripts and Archive subfolder
+Ran list pullback_gap_pipeline and Archive contents
+Analyzed 03b_stepback_merit20_ratchet.py:L1-228
+Analyzed 03_primorial_shear_record_hunter.py:L1-800
+Analyzed 03_primorial_shear_record_hunter.py:L801-857
+Ran diff current 03, 03b, 03c scripts against Archive_e_00-3c backups
+Analyzed 03c_burau_tensor_state_planner.py:L1-192
+Ran verify 2-opt bipartite-floor lock counts at corridor_radius=550
+
+Comparing your current [`03_primorial_shear_record_hunter.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py) and [`03b_stepback_merit20_ratchet.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py) against the archived backups in [`Python/pullback_gap_pipeline/Archive/`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/pullback_gap_pipeline/Archive) *(note: the backups on disk have prefix `Archive_e_00-3c_` rather than `Archive_3_00-3c_`)*:
+
+### What Was Applied Correctly
+- **2-Opt Swap Hill-Climber (`bipartite-floor`):** Replaced cleanly in [`select_burau_tensor_locks()`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py#L248-L291).
+- **`PRIMES_LADDER` & `--target-top-p` CLI Flag:** Added accurately in [`03b_stepback_merit20_ratchet.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L20-L24) and [lines 100–105](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L100-L105).
+
+---
+
+### 4 Bugs / Omissions to Fix Before Running
+
+1. **`NameError` + Unreplaced `args.base_locks` in [`03b_stepback_merit20_ratchet.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L120-L174):**
+   - **Loop placement ([lines 120–124](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L120-L124)):** `if args.target_top_p > p_m:` was pasted **above** `for step_idx, p_m in enumerate(...):` instead of indented **inside** the top of that `for` loop, so running the script immediately raises `NameError: name 'p_m' is not defined`.
+   - **Loop body still uses `args.base_locks`:** Replace `args.base_locks` with `stage_locks` at [line 125](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L125), [line 132](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L132), [line 159](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L159), and [line 168](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L168).
+   - **Escalation boost ([lines 184–206](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L184-L206)):** When `--target-top-p 61` steps down to `23#..13#` (`stage_locks = 9..12`), `args.max_locks` (`8`) would shrink the lock count on a boost probe instead of keeping $M \cdot Q_{\text{lock}} = 61\#$. Use `boost_locks = stage_locks if args.target_top_p > p_m else max(stage_locks, args.max_locks)` in place of `args.max_locks`.
+
+2. **Leftover Unconditional Overwrite on [Line 838 of `03_primorial_shear_record_hunter.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py#L825-L838):**
+   - The original `out_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")` is still sitting on [line 838](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py#L838) right after your new `if/else` guard, so `out_file` still gets overwritten unconditionally. Delete line 838.
+   - Also, in [`run_single_stage()`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L72) of `03b_stepback_merit20_ratchet.py`, reading `primorial_shear_p{p_m}_d{odd_divisor}_s{shear_locks}_{tensor_mode}.json` first (falling back to `primorial_shear_p{p_m}_d{odd_divisor}_s{shear_locks}.json`) ensures `03b` reads the exact run it just launched rather than an older preserved `out_file`.
+
+3. **Default `corridor_radius` Still `360` Instead of `550` in [`03_primorial_shear_record_hunter.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py):**
+   - Section 3.A.1 specifies widening default `corridor_radius` to `550`; it is still `360` at [line 222](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py#L222), [line 349](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py#L349), and [line 705](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py#L705).
+
+4. **Double-Counted `13` and `17` in [`estimate_ln_base()`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L27-L34):**
+   - Now that `PRIMES_LADDER` starts at `13` (`13, 17, 19, ...`), [line 29](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py#L29) (`+ sum(math.log(p) for p in (2, 3, 5, 7, 11, 13, 17))`) counts `13` and `17` twice—change that tuple to `(2, 3, 5, 7, 11)`.
+
+Would you like me to apply these fixes directly to [`03_primorial_shear_record_hunter.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03_primorial_shear_record_hunter.py) and [`03b_stepback_merit20_ratchet.py`](file:///home/nothideokuze/Github/Lean/ES_Zeros/Python/03b_stepback_merit20_ratchet.py) (leaving everything in `Archive/` untouched)?

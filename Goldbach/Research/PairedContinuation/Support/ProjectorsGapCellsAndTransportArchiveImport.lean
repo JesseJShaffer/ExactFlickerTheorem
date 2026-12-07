@@ -129,14 +129,17 @@ theorem f0296_f0320_square_divisor_signature {n : ℕ} (hn : n ≠ 0) :
       intro p
       have hle := (Nat.factorization_le_iff_dvd (pow_ne_zero 2 hd_ne) hn).mpr hd2 p
       rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul] at hle
-      rw [hfac_m p]; lia
+      have h1 : (2 * d.factorization p) / 2 ≤ n.factorization p / 2 := Nat.div_le_div_right hle
+      rw [Nat.mul_div_cancel_left (d.factorization p) (by norm_num : 0 < 2)] at h1
+      rw [hfac_m p]; exact h1
     · intro ⟨hdm, _⟩
       have hd_ne : d ≠ 0 := fun h0 => hm_ne (zero_dvd_iff.mp (h0 ▸ hdm))
       have hd2 : d ^ 2 ∣ n := by
         refine (Nat.factorization_le_iff_dvd (pow_ne_zero 2 hd_ne) hn).mp fun p => ?_
         have hle := (Nat.factorization_le_iff_dvd hd_ne hm_ne).mpr hdm p
         rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
-        rw [hfac_m p] at hle; lia
+        rw [hfac_m p] at hle
+        exact le_trans (Nat.mul_le_mul_left 2 hle) (Nat.mul_div_le (n.factorization p) 2)
       have hd_dvd : d ∣ n := dvd_trans (dvd_pow_self d (by norm_num)) hd2
       exact ⟨⟨hd_dvd, hn⟩, hd2⟩
   rw [hset_eq, Nat.card_divisors hm_ne]
@@ -144,8 +147,9 @@ theorem f0296_f0320_square_divisor_signature {n : ℕ} (hn : n ≠ 0) :
     intro p hp
     have hpos : 0 < m.factorization p := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp (Nat.support_factorization m ▸ hp))
     rw [hfac_m p] at hpos
-    have hn_pos : 0 < n.factorization p := by lia
-    exact Nat.support_factorization n ▸ Finsupp.mem_support_iff.mpr (by lia)
+    have hn_pos : 0 < n.factorization p := by
+      linarith [Nat.mul_div_le (n.factorization p) 2]
+    exact Nat.support_factorization n ▸ Finsupp.mem_support_iff.mpr (Nat.ne_of_gt hn_pos)
   rw [← Finset.prod_subset hsub]
   · refine Finset.prod_congr rfl fun p _ => by rw [hfac_m p]
   · intro p _ hnpm
@@ -166,6 +170,9 @@ theorem f0324_square_gated_cell_card (p H : ℕ) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) 
     (squareGatedCell p H ℓ).card = (p + H) / ℓ - (max (p + 1) (ℓ ^ 2) - 1) / ℓ := by
   set A := max (p + 1) (ℓ ^ 2)
   set B := p + H
+  have hℓ_pos : 0 < ℓ := by linarith
+  have hA1 : 1 ≤ A := le_trans (by linarith [Nat.zero_le p] : 1 ≤ p + 1) (le_max_left (p + 1) (ℓ ^ 2))
+  have hA_sub : A - 1 + 1 = A := Nat.sub_add_cancel hA1
   unfold squareGatedCell
   have hbij : ((Finset.Icc A B).filter fun m => ℓ ∣ m).card =
       (Finset.Ioc ((A - 1) / ℓ) (B / ℓ)).card := by
@@ -179,7 +186,7 @@ theorem f0324_square_gated_cell_card (p H : ℕ) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) 
       have hge : m / ℓ ≤ (A - 1) / ℓ := Nat.le_of_not_lt hle
       have : m ≤ ℓ * ((A - 1) / ℓ) := by rw [← hmul]; exact Nat.mul_le_mul_left ℓ hge
       have hle2 : ℓ * ((A - 1) / ℓ) ≤ A - 1 := Nat.mul_div_le (A - 1) ℓ
-      lia
+      linarith
     · intro m₁ hm₁ m₂ hm₂ heq
       have h1 := Nat.mul_div_cancel' (Finset.mem_filter.mp hm₁).2
       have h2 := Nat.mul_div_cancel' (Finset.mem_filter.mp hm₂).2
@@ -193,12 +200,14 @@ theorem f0324_square_gated_cell_card (p H : ℕ) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) 
         have h1 : (A - 1) / ℓ + 1 ≤ k := hlo
         have h2 : A - 1 < ℓ * ((A - 1) / ℓ + 1) := by
           have := Nat.div_add_mod (A - 1) ℓ
-          have := Nat.mod_lt (A - 1) (by lia : 0 < ℓ)
+          have := Nat.mod_lt (A - 1) hℓ_pos
           nlinarith
+        have h2' : A - 1 + 1 ≤ ℓ * ((A - 1) / ℓ + 1) := h2
+        rw [hA_sub] at h2'
         have h3 : ℓ * ((A - 1) / ℓ + 1) ≤ ℓ * k := Nat.mul_le_mul_left ℓ h1
-        lia
+        exact le_trans h2' h3
       exact ⟨ℓ * k, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hlo_m, hhi_m⟩, dvd_mul_right ℓ k⟩,
-        Nat.mul_div_cancel_left k (by lia)⟩
+        Nat.mul_div_cancel_left k hℓ_pos⟩
   rw [hbij, Nat.card_Ioc]
 
 /-- **`F0324` Gap-Union Cover Equivalence:**
@@ -213,11 +222,12 @@ theorem f0324_gap_union_cover_iff {p H : ℕ} (hp : 1 ≤ p) :
     obtain ⟨ℓ, _, hmC⟩ := Finset.mem_biUnion.mp hm
     obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp (Finset.mem_filter.mp hmC).1
     exact Finset.mem_Icc.mpr ⟨le_trans (le_max_left _ _) hlo, hhi⟩
-  have hI_card : I.card = H := by unfold I; rw [Nat.card_Icc]; lia
+  have hI_card : I.card = H := by
+    unfold I; rw [Nat.card_Icc, Nat.add_right_comm p H 1, Nat.add_sub_cancel_left]
   have hcomp_iff : ∀ m ∈ I, m ∈ U ↔ ¬ m.Prime := by
     intro m hm
     obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp hm
-    have hm2 : 2 ≤ m := by lia
+    have hm2 : 2 ≤ m := by linarith
     constructor
     · intro hmU hpr
       obtain ⟨ℓ, hℓI, hmC⟩ := Finset.mem_biUnion.mp hmU
@@ -225,12 +235,12 @@ theorem f0324_gap_union_cover_iff {p H : ℕ} (hp : 1 ≤ p) :
       obtain ⟨hmC_Icc, hℓm⟩ := Finset.mem_filter.mp hmC
       have hℓ_sq : ℓ ^ 2 ≤ m := le_trans (le_max_right _ _) (Finset.mem_Icc.mp hmC_Icc).1
       rcases hpr.eq_one_or_self_of_dvd ℓ hℓm with h1 | heq
-      · lia
+      · linarith
       · rw [heq] at hℓ_sq; nlinarith
     · intro hnp
       set ℓ := m.minFac
-      have hℓ_pr : ℓ.Prime := Nat.minFac_prime (by lia)
-      have hℓ_sq : ℓ ^ 2 ≤ m := Nat.minFac_sq_le_self (by lia) hnp
+      have hℓ_pr : ℓ.Prime := Nat.minFac_prime (by intro h; linarith)
+      have hℓ_sq : ℓ ^ 2 ≤ m := Nat.minFac_sq_le_self (by linarith) hnp
       have hℓ_le : ℓ ≤ Nat.sqrt (p + H) := Nat.le_sqrt.mpr (by rw [← sq]; exact le_trans hℓ_sq hhi)
       refine Finset.mem_biUnion.mpr ⟨ℓ, Finset.mem_Icc.mpr ⟨hℓ_pr.two_le, hℓ_le⟩, ?_⟩
       exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨max_le hlo hℓ_sq, hhi⟩, Nat.minFac_dvd m⟩
@@ -238,19 +248,19 @@ theorem f0324_gap_union_cover_iff {p H : ℕ} (hp : 1 ≤ p) :
   · intro hlt
     have hdiff_ne : (I \ U).Nonempty := by
       have hcard := Finset.card_sdiff_add_card_eq_card hsub
-      exact Finset.card_pos.mp (by lia)
+      exact Finset.card_pos.mp (by linarith)
     obtain ⟨q, hq⟩ := hdiff_ne
     obtain ⟨hqI, hqU⟩ := Finset.mem_sdiff.mp hq
     have hq_pr : q.Prime := by
       by_contra hnp; exact hqU ((hcomp_iff q hqI).mpr hnp)
     obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp hqI
-    exact ⟨q, hq_pr, by lia, hhi⟩
+    exact ⟨q, hq_pr, by linarith, hhi⟩
   · rintro ⟨q, hq_pr, hlo, hhi⟩
-    have hqI : q ∈ I := Finset.mem_Icc.mpr ⟨by lia, hhi⟩
+    have hqI : q ∈ I := Finset.mem_Icc.mpr ⟨Nat.succ_le_of_lt hlo, hhi⟩
     have hqU : q ∉ U := fun h => (hcomp_iff q hqI).mp h hq_pr
     have hssub : U ⊂ I := Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun heq => hqU (heq ▸ hqI)⟩
     have := Finset.card_lt_card hssub
-    lia
+    linarith
 
 /-- **Brocard / Oppermann Exact Open-Shell Classifier:**
     If `p₂` lower-bounds all primes `> p₁` and `p₁ < m < p₂^2` (`m ≥ 2`), then
@@ -262,17 +272,17 @@ theorem brocard_open_shell_prime_iff_coprime {p₁ p₂ m : ℕ}
   constructor
   · intro hm q hq hqp hqm
     have heq : q = m := (Nat.prime_dvd_prime_iff_eq hq hm).mp hqm
-    lia
+    linarith
   · intro hclear
     by_contra hnp
     set q := m.minFac
-    have hq_pr : q.Prime := Nat.minFac_prime (by lia)
-    have hq_sq : q ^ 2 ≤ m := Nat.minFac_sq_le_self (by lia) hnp
+    have hq_pr : q.Prime := Nat.minFac_prime (by intro h; linarith)
+    have hq_sq : q ^ 2 ≤ m := Nat.minFac_sq_le_self (by linarith) hnp
     by_cases hle : q ≤ p₁
     · exact hclear q hq_pr hle (Nat.minFac_dvd m)
     · have hp2_le : p₂ ≤ q := hnext q hq_pr (Nat.lt_of_not_ge hle)
       have : p₂ ^ 2 ≤ q ^ 2 := Nat.pow_le_pow_left hp2_le 2
-      lia
+      linarith
 
 /-- **Grimm Large-Owner Injection:**
     Any integer `p > k` divides at most one entry of any length-`k` consecutive block `[a, a + k)`. -/
@@ -281,13 +291,15 @@ theorem grimm_large_owner_unique_slot {a k p i j : ℕ}
   by_contra hne
   rcases lt_or_gt_of_ne hne with hlt | hgt
   · have hsub : p ∣ (a + j) - (a + i) := Nat.dvd_sub hdj hdi
-    have hpos : 0 < (a + j) - (a + i) := by lia
+    have hcancel : (a + j) - (a + i) + (a + i) = a + j := Nat.sub_add_cancel (by linarith)
+    have hpos : 0 < (a + j) - (a + i) := by linarith
     have hle : p ≤ (a + j) - (a + i) := Nat.le_of_dvd hpos hsub
-    lia
+    linarith [Nat.zero_le i]
   · have hsub : p ∣ (a + i) - (a + j) := Nat.dvd_sub hdi hdj
-    have hpos : 0 < (a + i) - (a + j) := by lia
+    have hcancel : (a + i) - (a + j) + (a + j) = a + i := Nat.sub_add_cancel (by linarith)
+    have hpos : 0 < (a + i) - (a + j) := by linarith
     have hle : p ≤ (a + i) - (a + j) := Nat.le_of_dvd hpos hsub
-    lia
+    linarith [Nat.zero_le j]
 
 /-- **`S14` Exact Slack-Adjusted Signed Transport Conservation (Telescoping over `T` Steps):** -/
 theorem s14_slack_adjusted_signed_transport_telescope
@@ -300,9 +312,9 @@ theorem s14_slack_adjusted_signed_transport_telescope
   induction T with
   | zero => simp
   | succ r ih =>
-    rw [Finset.sum_range_succ, ← ih (fun k hk => hstep k (by lia))]
-    have hr := hstep r (by lia)
-    have hadd : M₀ + (r + 1) = M₀ + r + 1 := by lia
+    rw [Finset.sum_range_succ, ← ih (fun k hk => hstep k (Nat.lt_succ_of_lt hk))]
+    have hr := hstep r (Nat.lt_succ_self r)
+    have hadd : M₀ + (r + 1) = M₀ + r + 1 := (Nat.add_assoc M₀ r 1).symm
     rw [hadd]; linarith
 
 

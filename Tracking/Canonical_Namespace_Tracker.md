@@ -365,3 +365,17 @@ The `159`-module canonical registry (`#001`–`#159`) above remains strictly fro
 | `36-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.BranchReorderedSignedWickSoundnessBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.BranchReorderedSignedWickSoundnessBridge` | `false` |
 | `36-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ChiralSplitPackingAndExactQuantileThresholdBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ChiralSplitPackingAndExactQuantileThresholdBridge` | `false` |
 | `36-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar28Run35V311MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar28Run35V311MasterBundleBridge` | `false` |
+
+---
+
+## 12. Opt-In Research Namespace Addendum — Run 36 (`v3.12.0` / Pillar 29, `5` New Modules)
+
+The `159`-module canonical registry (`#001`–`#159`) above remains strictly frozen. The `5` opt-in research modules promoted in Run 36 (`v3.12.0`, Pillar 29 — bundling `Saito v19 + v20` + Native Flicker universal theorems into `4` thematic leaves + `1` master bundle) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`5` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, pairing with Wave 0 `H15` sealing `TernaryContinuance/` `10/10` and `PairedContinuation/Support/` `4/4` at `100%` zero debt → `7/9` entire research directories = `135/135` files at `0` debt!):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `37-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ChiralCatalanLaneSplitAndFiveUPSpeciesTomographyBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ChiralCatalanLaneSplitAndFiveUPSpeciesTomographyBridge` | `false` |
+| `37-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.FactorialSixAnchorAndChiralPackingPrimeFloorBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialSixAnchorAndChiralPackingPrimeFloorBridge` | `false` |
+| `37-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PureGeodeQuotientAndCatalanChiralWickChainBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PureGeodeQuotientAndCatalanChiralWickChainBridge` | `false` |
+| `37-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.FiveWheelQuantileScalingAndPureGeodeSafeSuffixBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FiveWheelQuantileScalingAndPureGeodeSafeSuffixBridge` | `false` |
+| `37-M2` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar29Run36V312MasterBundleBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar29Run36V312MasterBundleBridge` | `false` |

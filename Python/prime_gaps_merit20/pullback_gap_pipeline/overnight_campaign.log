@@ -1,0 +1,627 @@
+=== [OVERNIGHT CAMPAIGN START: Fri Nov 13 02:47:03 AM MST 2026] ===
+[Mode B | Primorial 19#//1 + 8 Locks (bipartite-floor) | 20d base] Scanned 3,145,728 multipliers in 180270.95 ms:
+  Merit=18.4352 | Gap g= 1080 | 26d [BLS-CERTIFIED] | X=2856087315484334069 (-239..+841)
+  Merit=18.2539 | Gap g= 1062 | 26d [BLS-CERTIFIED] | X=1906492882272174308 (-821..+241)
+  Merit=17.5304 | Gap g= 1022 | 26d [BLS-CERTIFIED] | X=2148288647717042747 (-643..+379)
+  Merit=17.4136 | Gap g= 1040 | 26d [TORUS-PRP] | X=8930208477376257927 (-421..+619)
+  Merit=16.8743 | Gap g= 1008 | 26d [TORUS-PRP] | X=9039812343875382501 (-181..+827)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s8.json
+[Mode B | Primorial 19#//1 + 8 Locks (resonant-corridor) | 20d base] Scanned 3,145,728 multipliers in 171806.45 ms:
+  Merit=18.2221 | Gap g= 1076 | 26d [BLS-CERTIFIED] | X=4549009607790418668 (-199..+877)
+  Merit=17.2766 | Gap g= 1014 | 26d [BLS-CERTIFIED] | X=3183497026038634443 (-751..+263)
+  Merit=17.2028 | Gap g=  988 | 25d [BLS-CERTIFIED] | X=903224567136946713 (-719..+269)
+  Merit=16.8938 | Gap g= 1006 | 26d [TORUS-PRP] | X=7496635288290663074 (-953..+53)
+  Merit=15.6563 | Gap g=  930 | 26d [TORUS-PRP] | X=6467097430411708815 (-313..+617)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s8.json
+[Mode B | Primorial 19#//1 + 7 Locks (resonant-corridor) | 18d base] Scanned 3,145,728 multipliers in 156877.2 ms:
+  Merit=18.1165 | Gap g=  994 | 24d [BLS-CERTIFIED] | X=69464681204562769 (-563..+431)
+  Merit=16.9855 | Gap g=  938 | 24d [BLS-CERTIFIED] | X=99199165739913597 (-787..+151)
+  Merit=15.4613 | Gap g=  846 | 24d [BLS-CERTIFIED] | X=59799636144072262 (-809..+37)
+  Merit=14.9241 | Gap g=  820 | 24d [TORUS-PRP] | X=75069675787598582 (-509..+311)
+  Merit=14.8431 | Gap g=  826 | 25d [TORUS-PRP] | X=151780071469754080 (-269..+557)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s7.json
+[Mode B | Primorial 19#//1 + 7 Locks (bipartite-floor) | 17d base] Scanned 3,145,728 multipliers in 151116.83 ms:
+  Merit=16.2124 | Gap g=  888 | 24d [BLS-CERTIFIED] | X=63211618006229058 (-317..+571)
+  Merit=15.9624 | Gap g=  860 | 24d [BLS-CERTIFIED] | X=25798119097833904 (137..+997)
+  Merit=15.7239 | Gap g=  856 | 24d [BLS-CERTIFIED] | X=45283394610077590 (-239..+617)
+  Merit=14.7927 | Gap g=  810 | 24d [TORUS-PRP] | X=62205829028380384 (-499..+311)
+  Merit=14.7635 | Gap g=  794 | 24d [TORUS-PRP] | X=23447960596902107 (-223..+571)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s7.json
+[Mode B | Primorial 19#//1 + 9 Locks (resonant-corridor) | 22d base] Scanned 3,145,728 multipliers in 249972.06 ms:
+  Merit=19.1609 | Gap g= 1210 | 28d [BLS-CERTIFIED] | X=274638931545917095533 (-1187..+23)
+  Merit=17.9396 | Gap g= 1144 | 28d [BLS-CERTIFIED] | X=510440912351849302162 (-167..+977)
+  Merit=16.4176 | Gap g= 1050 | 28d [BLS-CERTIFIED] | X=615002177837477566593 (-331..+719)
+  Merit=16.1592 | Gap g= 1028 | 28d [TORUS-PRP] | X=438209417589584465010 (-787..+241)
+  Merit=16.1398 | Gap g= 1020 | 28d [TORUS-PRP] | X=288187688998236734580 (-421..+599)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s9.json
+[Mode B | Primorial 19#//1 + 9 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 262338.46 ms:
+  Merit=17.7975 | Gap g= 1118 | 28d [BLS-CERTIFIED] | X=197120916544683416480 (-547..+571)
+  Merit=16.6128 | Gap g= 1056 | 28d [BLS-CERTIFIED] | X=416258573893261414911 (-43..+1013)
+  Merit=16.4447 | Gap g= 1046 | 28d [BLS-CERTIFIED] | X=433960824665138814817 (-373..+673)
+  Merit=16.1874 | Gap g= 1024 | 28d [TORUS-PRP] | X=306417279387457494572 (-41..+983)
+  Merit=15.8660 | Gap g= 1010 | 28d [TORUS-PRP] | X=456624748600216269813 (-787..+223)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s9.json
+[Mode B | Primorial 19#//1 + 8 Locks (bipartite-floor) | 20d base] Scanned 15,728,640 multipliers in 277200.44 ms:
+  Merit=22.0343 | Gap g= 1344 | 27d [BLS-CERTIFIED] | X=31866075792823988903 (-503..+841)
+  Merit=21.1105 | Gap g= 1290 | 27d [BLS-CERTIFIED] | X=35615655580818441039 (-719..+571)
+  Merit=18.5184 | Gap g= 1132 | 27d [BLS-CERTIFIED] | X=36389652672398872312 (-701..+431)
+  Merit=15.9772 | Gap g=  984 | 27d [TORUS-PRP] | X=57608866479862322359 (-311..+673)
+  Merit=15.5807 | Gap g=  952 | 27d [TORUS-PRP] | X=35408677572363653771 (-269..+683)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s8.json
+[Mode B | Primorial 19#//1 + 8 Locks (resonant-corridor) | 20d base] Scanned 15,728,640 multipliers in 259629.75 ms:
+  Merit=17.6445 | Gap g= 1084 | 27d [BLS-CERTIFIED] | X=49466583817656532756 (-821..+263)
+  Merit=16.8172 | Gap g= 1026 | 27d [BLS-CERTIFIED] | X=32293339188386994517 (-409..+617)
+  Merit=16.5393 | Gap g=  994 | 27d [BLS-CERTIFIED] | X=13000995758477969055 (-713..+281)
+  Merit=16.4504 | Gap g= 1008 | 27d [TORUS-PRP] | X=42134850514593395628 (23..+1031)
+  Merit=16.2038 | Gap g=  992 | 27d [TORUS-PRP] | X=39888354270206933799 (-661..+331)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s8.json
+[Mode B | Primorial 19#//1 + 7 Locks (resonant-corridor) | 18d base] Scanned 15,728,640 multipliers in 221518.61 ms:
+  Merit=16.1154 | Gap g=  924 | 25d [BLS-CERTIFIED] | X=820632404233580228 (-661..+263)
+  Merit=15.7301 | Gap g=  896 | 25d [BLS-CERTIFIED] | X=563721087216471062 (-67..+829)
+  Merit=15.5536 | Gap g=  894 | 25d [BLS-CERTIFIED] | X=945991581687552917 (-727..+167)
+  Merit=15.3761 | Gap g=  886 | 26d [TORUS-PRP] | X=1091879605695830610 (-383..+503)
+  Merit=15.2092 | Gap g=  872 | 25d [TORUS-PRP] | X=818500823849100103 (-271..+601)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s7.json
+[Mode B | Primorial 19#//1 + 9 Locks (resonant-corridor) | 22d base] Scanned 15,728,640 multipliers in 304819.58 ms:
+  Merit=17.4966 | Gap g= 1150 | 29d [BLS-CERTIFIED] | X=3615294421205335985039 (-101..+1049)
+  Merit=17.4848 | Gap g= 1130 | 29d [BLS-CERTIFIED] | X=1204000357281723946496 (-601..+529)
+  Merit=16.5242 | Gap g= 1082 | 29d [BLS-CERTIFIED] | X=2823574130410024981138 (-271..+811)
+  Merit=16.3282 | Gap g= 1060 | 29d [TORUS-PRP] | X=1610698378735640663467 (-503..+557)
+  Merit=16.2960 | Gap g= 1056 | 29d [TORUS-PRP] | X=1432149309089986775304 (-227..+829)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s9.json
+[Mode B | Primorial 19#//1 + 10 Locks (resonant-corridor) | 24d base] Scanned 12,582,912 multipliers in 286639.45 ms:
+  Merit=18.6814 | Gap g= 1296 | 31d [BLS-CERTIFIED] | X=138632465061468648023943 (-613..+683)
+  Merit=17.2726 | Gap g= 1198 | 31d [BLS-CERTIFIED] | X=136506889828767191071471 (-317..+881)
+  Merit=16.8161 | Gap g= 1166 | 31d [BLS-CERTIFIED] | X=133817719866050589355552 (-1069..+97)
+  Merit=16.6312 | Gap g= 1146 | 30d [TORUS-PRP] | X=86883854512923661276071 (-647..+499)
+  Merit=16.5755 | Gap g= 1140 | 30d [TORUS-PRP] | X=76286377567405564737773 (-683..+457)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s10.json
+[Mode B | Primorial 29#//1 + 8 Locks (resonant-corridor) | 23d base] Scanned 12,582,912 multipliers in 288546.31 ms:
+  Merit=18.9517 | Gap g= 1300 | 30d [BLS-CERTIFIED] | X=95433371767239241643 (-1163..+137)
+  Merit=17.0106 | Gap g= 1180 | 31d [BLS-CERTIFIED] | X=206745903571224495681 (-1091..+89)
+  Merit=16.2930 | Gap g= 1126 | 31d [BLS-CERTIFIED] | X=159541998718793692775 (-677..+449)
+  Merit=15.5644 | Gap g= 1084 | 31d [TORUS-PRP] | X=272864064011671461816 (-653..+431)
+  Merit=14.7528 | Gap g= 1012 | 30d [TORUS-PRP] | X=95587811813355738574 (-1049..+-37)
+Saved report -> pullback_gap_pipeline/primorial_shear_p29_d1_s8.json
+[Mode B | Primorial 37#//1 + 4 Locks (bipartite-floor) | 19d base] Scanned 3,145,728 multipliers in 71839.66 ms:
+  Merit=15.7282 | Gap g=  906 | 26d [BLS-CERTIFIED] | X=1400958381263 (-307..+599)
+  Merit=15.3964 | Gap g=  906 | 26d [BLS-CERTIFIED] | X=4848504468721 (-839..+67)
+  Merit=13.2325 | Gap g=  778 | 26d [BLS-CERTIFIED] | X=4610829290761 (103..+881)
+  Merit=13.2091 | Gap g=  786 | 26d [TORUS-PRP] | X=9377231076082 (-367..+419)
+  Merit=13.0461 | Gap g=  762 | 26d [TORUS-PRP] | X=3133216059948 (-719..+43)
+Saved report -> pullback_gap_pipeline/primorial_shear_p37_d1_s4.json
+[Mode B | Primorial 37#//1 + 4 Locks (resonant-corridor) | 20d base] Scanned 6,291,456 multipliers in 123040.62 ms:
+  Merit=15.6703 | Gap g=  890 | 25d [BLS-CERTIFIED] | X=624485328154 (-349..+541)
+  Merit=14.4133 | Gap g=  852 | 26d [BLS-CERTIFIED] | X=6331803266991 (-41..+811)
+  Merit=14.1791 | Gap g=  850 | 27d [BLS-CERTIFIED] | X=14603509896986 (-251..+599)
+  Merit=14.1032 | Gap g=  836 | 26d [TORUS-PRP] | X=7471300281501 (-373..+463)
+  Merit=13.3728 | Gap g=  810 | 27d [TORUS-PRP] | X=27232001919126 (-53..+757)
+Saved report -> pullback_gap_pipeline/primorial_shear_p37_d1_s4.json
+[Mode B | Primorial 31#//1 + 5 Locks (bipartite-floor) | 20d base] Scanned 3,145,728 multipliers in 69555.83 ms:
+  Merit=16.0682 | Gap g=  928 | 26d [BLS-CERTIFIED] | X=60242415839136 (-881..+47)
+  Merit=14.3166 | Gap g=  834 | 26d [BLS-CERTIFIED] | X=99336311208368 (-271..+563)
+  Merit=13.7025 | Gap g=  800 | 26d [BLS-CERTIFIED] | X=113060414656449 (-43..+757)
+  Merit=13.4931 | Gap g=  798 | 26d [TORUS-PRP] | X=241242933147351 (-641..+157)
+  Merit=12.6759 | Gap g=  754 | 26d [TORUS-PRP] | X=339496990955947 (-641..+113)
+Saved report -> pullback_gap_pipeline/primorial_shear_p31_d1_s5.json
+[Mode B | Primorial 31#//1 + 5 Locks (resonant-corridor) | 20d base] Scanned 6,291,456 multipliers in 123422.35 ms:
+  Merit=15.1639 | Gap g=  912 | 27d [BLS-CERTIFIED] | X=656787511659929 (-463..+449)
+  Merit=14.3148 | Gap g=  812 | 25d [BLS-CERTIFIED] | X=21521461335169 (-433..+379)
+  Merit=14.2429 | Gap g=  852 | 26d [BLS-CERTIFIED] | X=475228027303474 (-569..+283)
+  Merit=14.0342 | Gap g=  846 | 27d [TORUS-PRP] | X=754495276673123 (-37..+809)
+  Merit=13.8791 | Gap g=  828 | 26d [TORUS-PRP] | X=404565167961520 (109..+937)
+Saved report -> pullback_gap_pipeline/primorial_shear_p31_d1_s5.json
+[Mode B | Primorial 29#//1 + 6 Locks (bipartite-floor) | 20d base] Scanned 3,145,728 multipliers in 73055.57 ms:
+  Merit=14.9833 | Gap g=  864 | 26d [BLS-CERTIFIED] | X=1707292102106948 (-491..+373)
+  Merit=14.4348 | Gap g=  812 | 25d [BLS-CERTIFIED] | X=416277108947852 (-79..+733)
+  Merit=14.4078 | Gap g=  852 | 26d [BLS-CERTIFIED] | X=7430421166967720 (-43..+809)
+  Merit=14.0426 | Gap g=  814 | 26d [TORUS-PRP] | X=2310487093058096 (-257..+557)
+  Merit=13.3300 | Gap g=  796 | 26d [TORUS-PRP] | X=13271078253414424 (-227..+569)
+Saved report -> pullback_gap_pipeline/primorial_shear_p29_d1_s6.json
+[Mode B | Primorial 23#//1 + 7 Locks (bipartite-floor) | 20d base] Scanned 3,145,728 multipliers in 85942.17 ms:
+  Merit=14.3673 | Gap g=  852 | 26d [BLS-CERTIFIED] | X=254528675709289682 (-541..+311)
+  Merit=13.9945 | Gap g=  832 | 26d [BLS-CERTIFIED] | X=295933275859777442 (-389..+443)
+  Merit=13.7752 | Gap g=  810 | 26d [BLS-CERTIFIED] | X=154402407494682628 (-151..+659)
+  Merit=13.5960 | Gap g=  810 | 26d [TORUS-PRP] | X=335148299550853471 (-739..+71)
+  Merit=13.4773 | Gap g=  772 | 25d [TORUS-PRP] | X=33765786864293100 (-269..+503)
+Saved report -> pullback_gap_pipeline/primorial_shear_p23_d1_s7.json
+[Mode B | Primorial 19#//1 + 8 Locks (bipartite-floor) | 20d base] Scanned 3,145,728 multipliers in 92249.44 ms:
+  Merit=18.4352 | Gap g= 1080 | 26d [BLS-CERTIFIED] | X=2856087315484334069 (-239..+841)
+  Merit=18.2539 | Gap g= 1062 | 26d [BLS-CERTIFIED] | X=1906492882272174308 (-821..+241)
+  Merit=17.5304 | Gap g= 1022 | 26d [BLS-CERTIFIED] | X=2148288647717042747 (-643..+379)
+  Merit=17.4136 | Gap g= 1040 | 26d [TORUS-PRP] | X=8930208477376257927 (-421..+619)
+  Merit=16.8743 | Gap g= 1008 | 26d [TORUS-PRP] | X=9039812343875382501 (-181..+827)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s8.json
+[Mode B | Primorial 19#//1 + 8 Locks (resonant-corridor) | 20d base] Scanned 6,291,456 multipliers in 131051.43 ms:
+  Merit=18.2221 | Gap g= 1076 | 26d [BLS-CERTIFIED] | X=4549009607790418668 (-199..+877)
+  Merit=16.8938 | Gap g= 1006 | 26d [BLS-CERTIFIED] | X=7496635288290663074 (-953..+53)
+  Merit=16.5393 | Gap g=  994 | 27d [BLS-CERTIFIED] | X=13000995758477969055 (-713..+281)
+  Merit=15.6563 | Gap g=  930 | 26d [TORUS-PRP] | X=6467097430411708815 (-313..+617)
+  Merit=15.6065 | Gap g=  942 | 27d [TORUS-PRP] | X=16865276251469466554 (-439..+503)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s8.json
+[Mode B | Primorial 17#//1 + 9 Locks (bipartite-floor) | 20d base] Scanned 3,145,728 multipliers in 92364.11 ms:
+  Merit=16.6619 | Gap g=  984 | 26d [BLS-CERTIFIED] | X=87103617225055344626 (-547..+437)
+  Merit=16.1525 | Gap g=  962 | 26d [BLS-CERTIFIED] | X=143696119900172286555 (-601..+361)
+  Merit=15.5514 | Gap g=  930 | 26d [BLS-CERTIFIED] | X=183429537394765954830 (-577..+353)
+  Merit=14.8389 | Gap g=  884 | 26d [TORUS-PRP] | X=145956250271536047370 (-463..+421)
+  Merit=14.4190 | Gap g=  826 | 25d [TORUS-PRP] | X=14820364521419070589 (-173..+653)
+Saved report -> pullback_gap_pipeline/primorial_shear_p17_d1_s9.json
+[Mode B | Primorial 17#//1 + 9 Locks (resonant-corridor) | 20d base] Scanned 6,291,456 multipliers in 133465.79 ms:
+  Merit=16.8741 | Gap g= 1010 | 26d [BLS-CERTIFIED] | X=193539606477514730305 (-739..+271)
+  Merit=16.2168 | Gap g=  972 | 27d [BLS-CERTIFIED] | X=210220332548940691497 (-1019..+-47)
+  Merit=15.9816 | Gap g=  960 | 27d [BLS-CERTIFIED] | X=239670715422979069640 (-877..+83)
+  Merit=15.4552 | Gap g=  934 | 27d [TORUS-PRP] | X=344881332244463069661 (43..+977)
+  Merit=14.7919 | Gap g=  890 | 27d [TORUS-PRP] | X=264664801701503779799 (-37..+853)
+Saved report -> pullback_gap_pipeline/primorial_shear_p17_d1_s9.json
+[Mode B | Primorial 13#//1 + 10 Locks (bipartite-floor) | 19d base] Scanned 3,145,728 multipliers in 91251.01 ms:
+  Merit=16.9021 | Gap g= 1002 | 26d [BLS-CERTIFIED] | X=1855734017283932923387 (-499..+503)
+  Merit=16.6308 | Gap g=  978 | 26d [BLS-CERTIFIED] | X=1152904266439763553129 (-811..+167)
+  Merit=16.2739 | Gap g=  968 | 26d [BLS-CERTIFIED] | X=2264743691863574386868 (-307..+661)
+  Merit=14.6247 | Gap g=  858 | 26d [TORUS-PRP] | X=1003693019164946103575 (-527..+331)
+  Merit=14.5001 | Gap g=  866 | 26d [TORUS-PRP] | X=2885241052225260336429 (-667..+199)
+Saved report -> pullback_gap_pipeline/primorial_shear_p13_d1_s10.json
+[Mode B | Primorial 13#//1 + 10 Locks (resonant-corridor) | 20d base] Scanned 6,291,456 multipliers in 130450.59 ms:
+  Merit=18.3985 | Gap g= 1108 | 27d [BLS-CERTIFIED] | X=4749061731801148911172 (-629..+479)
+  Merit=18.0072 | Gap g= 1080 | 27d [BLS-CERTIFIED] | X=3712695020844692684519 (-701..+379)
+  Merit=17.9944 | Gap g= 1050 | 26d [BLS-CERTIFIED] | X=731382805996121851283 (-389..+661)
+  Merit=17.0956 | Gap g= 1010 | 26d [TORUS-PRP] | X=1514974633892321961761 (-619..+391)
+  Merit=15.9782 | Gap g=  950 | 26d [TORUS-PRP] | X=2207682537213455982462 (-619..+331)
+Saved report -> pullback_gap_pipeline/primorial_shear_p13_d1_s10.json
+
+>>> [STEP-BACK PROBE] p=37# // 1 | locks=4 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=37# // 1 | locks=4 | Floor=84 | Best Gap=906 (26d) | Merit=15.7282
+    [ESCALATE] Merit 15.7282 >= 15.0: probing 4 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=37# // 1 | locks=4 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=980 | probe=480
+    [STEP BACK] Merit 15.7282 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=31# // 1 | locks=5 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=31# // 1 | locks=5 | Floor=80 | Best Gap=928 (26d) | Merit=16.0682
+    [ESCALATE] Merit 16.0682 >= 15.0: probing 5 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=31# // 1 | locks=5 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=980 | probe=480
+    [STEP BACK] Merit 16.0682 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=29# // 1 | locks=6 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=29# // 1 | locks=6 | Floor=80 | Best Gap=864 (26d) | Merit=14.9833
+    [STEP BACK] Merit 14.9833 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=23# // 1 | locks=7 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=23# // 1 | locks=7 | Floor=72 | Best Gap=852 (26d) | Merit=14.3673
+    [STEP BACK] Merit 14.3673 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=19# // 1 | locks=8 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=19# // 1 | locks=8 | Floor=72 | Best Gap=1080 (26d) | Merit=18.4352
+    [ESCALATE] Merit 18.4352 >= 15.0: probing 8 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=19# // 1 | locks=8 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=980 | probe=480
+    [STEP BACK] Merit 18.4352 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=17# // 1 | locks=9 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=17# // 1 | locks=9 | Floor=60 | Best Gap=984 (26d) | Merit=16.6619
+    [ESCALATE] Merit 16.6619 >= 15.0: probing 9 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=17# // 1 | locks=9 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=980 | probe=480
+    [STEP BACK] Merit 16.6619 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=13# // 1 | locks=10 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=980 | probe=480
+    [STAGE RESULT] p=13# // 1 | locks=10 | Floor=60 | Best Gap=1002 (26d) | Merit=16.9021
+    [ESCALATE] Merit 16.9021 >= 15.0: probing 10 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=13# // 1 | locks=10 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=980 | probe=480
+    [STEP BACK] Merit 16.9021 < 22.0 -> stepping down primorial ladder...
+
+=== RATCHET COMPLETE | Global Best Merit: 18.4352 | Saved -> pullback_gap_pipeline/stepback_ratchet_p37_to_p13_d1_top53.json ===
+[Mode B | Primorial 37#//1 + 5 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 105399.41 ms:
+  Merit=13.9822 | Gap g=  872 | 28d [BLS-CERTIFIED] | X=163773301544792 (47..+919)
+  Merit=13.2169 | Gap g=  826 | 28d [BLS-CERTIFIED] | X=186700326659087 (-269..+557)
+  Merit=12.8830 | Gap g=  822 | 28d [BLS-CERTIFIED] | X=691419021213674 (-181..+641)
+  Merit=12.7485 | Gap g=  814 | 28d [TORUS-PRP] | X=723787363399955 (-173..+641)
+  Merit=12.6627 | Gap g=  808 | 28d [TORUS-PRP] | X=694387084418559 (-239..+569)
+Saved report -> pullback_gap_pipeline/primorial_shear_p37_d1_s5.json
+[Mode B | Primorial 31#//1 + 6 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 121524.47 ms:
+  Merit=15.7472 | Gap g=  992 | 28d [BLS-CERTIFIED] | X=11385517295047104 (-829..+163)
+  Merit=14.5165 | Gap g=  914 | 28d [BLS-CERTIFIED] | X=11021491792275435 (-733..+181)
+  Merit=14.4156 | Gap g=  918 | 28d [BLS-CERTIFIED] | X=22598779760135064 (-521..+397)
+  Merit=13.9916 | Gap g=  882 | 28d [TORUS-PRP] | X=11879953872433690 (-839..+43)
+  Merit=13.9673 | Gap g=  882 | 28d [TORUS-PRP] | X=13253752047927551 (-283..+599)
+Saved report -> pullback_gap_pipeline/primorial_shear_p31_d1_s6.json
+[Mode B | Primorial 31#//1 + 6 Locks (resonant-corridor) | 21d base] Scanned 6,291,456 multipliers in 170590.71 ms:
+  Merit=16.3221 | Gap g= 1052 | 28d [BLS-CERTIFIED] | X=48886399694721239 (-829..+223)
+  Merit=15.5618 | Gap g=  990 | 28d [BLS-CERTIFIED] | X=21205783886835886 (-233..+757)
+  Merit=15.4222 | Gap g=  996 | 29d [BLS-CERTIFIED] | X=55655370081015257 (-563..+433)
+  Merit=14.8259 | Gap g=  940 | 28d [TORUS-PRP] | X=17102940079267768 (-257..+683)
+  Merit=13.9429 | Gap g=  856 | 27d [TORUS-PRP] | X=2293541660592196 (-677..+179)
+Saved report -> pullback_gap_pipeline/primorial_shear_p31_d1_s6.json
+[Mode B | Primorial 29#//1 + 7 Locks (bipartite-floor) | 21d base] Scanned 3,145,728 multipliers in 124924.19 ms:
+  Merit=14.5259 | Gap g=  926 | 28d [BLS-CERTIFIED] | X=749358744659552439 (-349..+577)
+  Merit=14.3483 | Gap g=  906 | 28d [BLS-CERTIFIED] | X=409251187097092911 (-293..+613)
+  Merit=14.1492 | Gap g=  900 | 28d [BLS-CERTIFIED] | X=651142639251118146 (-157..+743)
+  Merit=14.0842 | Gap g=  888 | 28d [TORUS-PRP] | X=372526209027420763 (-827..+61)
+  Merit=13.6055 | Gap g=  858 | 28d [TORUS-PRP] | X=377496497873091279 (-227..+631)
+Saved report -> pullback_gap_pipeline/primorial_shear_p29_d1_s7.json
+[Mode B | Primorial 23#//1 + 8 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 135347.29 ms:
+  Merit=17.0942 | Gap g= 1078 | 28d [BLS-CERTIFIED] | X=10943344752189665569 (-899..+179)
+  Merit=16.1698 | Gap g= 1020 | 28d [BLS-CERTIFIED] | X=11146374394367753946 (-911..+109)
+  Merit=14.7347 | Gap g=  936 | 28d [BLS-CERTIFIED] | X=17354494597134795378 (-853..+83)
+  Merit=14.5155 | Gap g=  928 | 28d [TORUS-PRP] | X=26105428125437961206 (-47..+881)
+  Merit=14.2300 | Gap g=  906 | 28d [TORUS-PRP] | X=20058347480513496559 (-967..+-61)
+Saved report -> pullback_gap_pipeline/primorial_shear_p23_d1_s8.json
+[Mode B | Primorial 23#//1 + 8 Locks (resonant-corridor) | 22d base] Scanned 6,291,456 multipliers in 166486.27 ms:
+  Merit=15.5727 | Gap g=  978 | 28d [BLS-CERTIFIED] | X=8437711232141787971 (-137..+841)
+  Merit=15.2861 | Gap g=  980 | 28d [BLS-CERTIFIED] | X=31213789717190099360 (-193..+787)
+  Merit=15.1954 | Gap g=  980 | 29d [BLS-CERTIFIED] | X=45766103290204929247 (29..+1009)
+  Merit=15.1895 | Gap g=  980 | 29d [TORUS-PRP] | X=46938231672706004986 (-193..+787)
+  Merit=14.8580 | Gap g=  942 | 28d [TORUS-PRP] | X=15338624733172669366 (-373..+569)
+Saved report -> pullback_gap_pipeline/primorial_shear_p23_d1_s8.json
+[Mode B | Primorial 19#//1 + 9 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 136995.22 ms:
+  Merit=17.7975 | Gap g= 1118 | 28d [BLS-CERTIFIED] | X=197120916544683416480 (-547..+571)
+  Merit=16.1874 | Gap g= 1024 | 28d [BLS-CERTIFIED] | X=306417279387457494572 (-41..+983)
+  Merit=15.8660 | Gap g= 1010 | 28d [BLS-CERTIFIED] | X=456624748600216269813 (-787..+223)
+  Merit=15.3460 | Gap g=  972 | 28d [TORUS-PRP] | X=331875043576715595850 (-331..+641)
+  Merit=15.3120 | Gap g=  952 | 28d [TORUS-PRP] | X=103467997543183631136 (-389..+563)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s9.json
+[Mode B | Primorial 19#//1 + 9 Locks (resonant-corridor) | 22d base] Scanned 6,291,456 multipliers in 182970.21 ms:
+  Merit=19.1609 | Gap g= 1210 | 28d [BLS-CERTIFIED] | X=274638931545917095533 (-1187..+23)
+  Merit=17.9396 | Gap g= 1144 | 28d [BLS-CERTIFIED] | X=510440912351849302162 (-167..+977)
+  Merit=17.4848 | Gap g= 1130 | 29d [BLS-CERTIFIED] | X=1204000357281723946496 (-601..+529)
+  Merit=16.1891 | Gap g= 1038 | 28d [TORUS-PRP] | X=722649473199442165728 (-797..+241)
+  Merit=16.1398 | Gap g= 1020 | 28d [TORUS-PRP] | X=288187688998236734580 (-421..+599)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s9.json
+[Mode B | Primorial 17#//1 + 10 Locks (bipartite-floor) | 21d base] Scanned 3,145,728 multipliers in 135111.32 ms:
+  Merit=19.3108 | Gap g= 1230 | 28d [BLS-CERTIFIED] | X=9001308007864295745810 (-589..+641)
+  Merit=17.4784 | Gap g= 1118 | 28d [BLS-CERTIFIED] | X=11788039371794095828224 (-937..+181)
+  Merit=16.8416 | Gap g= 1062 | 28d [BLS-CERTIFIED] | X=4761966245298177305579 (-1009..+53)
+  Merit=16.0423 | Gap g= 1026 | 28d [TORUS-PRP] | X=11687910904361822722879 (-569..+457)
+  Merit=15.9599 | Gap g= 1020 | 28d [TORUS-PRP] | X=11165069688620588184196 (-373..+647)
+Saved report -> pullback_gap_pipeline/primorial_shear_p17_d1_s10.json
+[Mode B | Primorial 17#//1 + 10 Locks (resonant-corridor) | 21d base] Scanned 6,291,456 multipliers in 179605.01 ms:
+  Merit=20.3075 | Gap g= 1310 | 29d [BLS-CERTIFIED] | X=20302842404409348475971 (-601..+709)
+  Merit=18.1692 | Gap g= 1154 | 28d [BLS-CERTIFIED] | X=7511900542346170611758 (-577..+577)
+  Merit=17.0346 | Gap g= 1086 | 28d [BLS-CERTIFIED] | X=9536578377123942033248 (-409..+677)
+  Merit=16.8922 | Gap g= 1086 | 28d [TORUS-PRP] | X=16320806510173890247809 (-383..+703)
+  Merit=16.3588 | Gap g= 1050 | 28d [TORUS-PRP] | X=14707327685697163807408 (-61..+989)
+Saved report -> pullback_gap_pipeline/primorial_shear_p17_d1_s10.json
+[Mode B | Primorial 13#//1 + 11 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 108896.61 ms:
+  Merit=15.3802 | Gap g=  976 | 28d [BLS-CERTIFIED] | X=120771477383370330164135 (-779..+197)
+  Merit=15.3557 | Gap g=  876 | 25d [BLS-CERTIFIED] | X=198524488746544190134 (-229..+647)
+  Merit=15.2872 | Gap g=  966 | 28d [BLS-CERTIFIED] | X=92372953694227859486658 (-659..+307)
+  Merit=15.2174 | Gap g=  966 | 28d [TORUS-PRP] | X=123427870370623009950007 (-353..+613)
+  Merit=15.0767 | Gap g=  952 | 28d [TORUS-PRP] | X=88204988068066067080634 (-101..+851)
+Saved report -> pullback_gap_pipeline/primorial_shear_p13_d1_s11.json
+[Mode B | Primorial 13#//1 + 11 Locks (resonant-corridor) | 22d base] Scanned 6,291,456 multipliers in 170631.37 ms:
+  Merit=16.4482 | Gap g= 1060 | 28d [BLS-CERTIFIED] | X=323884007792627903678658 (-1013..+47)
+  Merit=16.2838 | Gap g= 1040 | 28d [BLS-CERTIFIED] | X=181776651200146441098825 (-691..+349)
+  Merit=16.1375 | Gap g= 1036 | 28d [BLS-CERTIFIED] | X=253164331473296244990530 (-437..+599)
+  Merit=15.9965 | Gap g= 1032 | 29d [TORUS-PRP] | X=347179949377713109359618 (29..+1061)
+  Merit=15.7314 | Gap g= 1000 | 28d [TORUS-PRP] | X=134700844529261226569203 (-731..+269)
+Saved report -> pullback_gap_pipeline/primorial_shear_p13_d1_s11.json
+
+>>> [STEP-BACK PROBE] p=37# // 1 | locks=5 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=37# // 1 | locks=5 | Floor=84 | Best Gap=872 (28d) | Merit=13.9822
+    [STEP BACK] Merit 13.9822 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=31# // 1 | locks=6 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=31# // 1 | locks=6 | Floor=84 | Best Gap=992 (28d) | Merit=15.7472
+    [ESCALATE] Merit 15.7472 >= 15.0: probing 6 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=31# // 1 | locks=6 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1050 | probe=480
+    [STEP BACK] Merit 15.7472 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=29# // 1 | locks=7 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=29# // 1 | locks=7 | Floor=80 | Best Gap=926 (28d) | Merit=14.5259
+    [STEP BACK] Merit 14.5259 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=23# // 1 | locks=8 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=23# // 1 | locks=8 | Floor=80 | Best Gap=1078 (28d) | Merit=17.0942
+    [ESCALATE] Merit 17.0942 >= 15.0: probing 8 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=23# // 1 | locks=8 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1050 | probe=480
+    [STEP BACK] Merit 17.0942 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=19# // 1 | locks=9 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=19# // 1 | locks=9 | Floor=72 | Best Gap=1118 (28d) | Merit=17.7975
+    [ESCALATE] Merit 17.7975 >= 15.0: probing 9 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=19# // 1 | locks=9 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1050 | probe=480
+    [STEP BACK] Merit 17.7975 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=17# // 1 | locks=10 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=17# // 1 | locks=10 | Floor=72 | Best Gap=1230 (28d) | Merit=19.3108
+    [ESCALATE] Merit 19.3108 >= 15.0: probing 10 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=17# // 1 | locks=10 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1050 | probe=480
+    [STEP BACK] Merit 19.3108 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=13# // 1 | locks=11 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1050 | probe=480
+    [STAGE RESULT] p=13# // 1 | locks=11 | Floor=60 | Best Gap=976 (28d) | Merit=15.3802
+    [ESCALATE] Merit 15.3802 >= 15.0: probing 11 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=13# // 1 | locks=11 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1050 | probe=480
+    [STEP BACK] Merit 15.3802 < 22.0 -> stepping down primorial ladder...
+
+=== RATCHET COMPLETE | Global Best Merit: 20.3075 | Saved -> pullback_gap_pipeline/stepback_ratchet_p37_to_p13_d1_top59.json ===
+[Mode B | Primorial 37#//1 + 6 Locks (bipartite-floor) | 22d base] Scanned 3,145,728 multipliers in 132098.17 ms:
+  Merit=14.4344 | Gap g=  980 | 30d [BLS-CERTIFIED] | X=41232976363609465 (-337..+643)
+  Merit=14.2426 | Gap g=  966 | 30d [BLS-CERTIFIED] | X=38490661118186297 (-523..+443)
+  Merit=14.0013 | Gap g=  948 | 30d [BLS-CERTIFIED] | X=34256560771993001 (-71..+877)
+  Merit=13.5346 | Gap g=  896 | 29d [TORUS-PRP] | X=7588878993369587 (-457..+439)
+  Merit=13.3573 | Gap g=  884 | 29d [TORUS-PRP] | X=7439438112205602 (-211..+673)
+Saved report -> pullback_gap_pipeline/primorial_shear_p37_d1_s6.json
+[Mode B | Primorial 31#//1 + 7 Locks (bipartite-floor) | 23d base] Scanned 3,145,728 multipliers in 116513.36 ms:
+  Merit=13.7693 | Gap g=  926 | 30d [BLS-CERTIFIED] | X=802553540866493140 (-307..+619)
+  Merit=13.6452 | Gap g=  910 | 29d [BLS-CERTIFIED] | X=457939644582961662 (-479..+431)
+  Merit=13.3597 | Gap g=  860 | 28d [BLS-CERTIFIED] | X=45137130760533605 (47..+907)
+  Merit=13.0948 | Gap g=  872 | 29d [TORUS-PRP] | X=415024459383225926 (-211..+661)
+  Merit=12.9793 | Gap g=  870 | 30d [TORUS-PRP] | X=643301735458823397 (-421..+449)
+Saved report -> pullback_gap_pipeline/primorial_shear_p31_d1_s7.json
+[Mode B | Primorial 29#//1 + 8 Locks (bipartite-floor) | 24d base] Scanned 3,145,728 multipliers in 113267.44 ms:
+  Merit=14.1968 | Gap g=  950 | 30d [BLS-CERTIFIED] | X=17805272741068791313 (-193..+757)
+  Merit=14.0736 | Gap g=  954 | 30d [BLS-CERTIFIED] | X=42502047191585327425 (-157..+797)
+  Merit=13.7380 | Gap g=  922 | 30d [BLS-CERTIFIED] | X=21677441292550032772 (-359..+563)
+  Merit=13.6821 | Gap g=  928 | 30d [TORUS-PRP] | X=44214792560396474749 (-131..+797)
+  Merit=13.4184 | Gap g=  912 | 30d [TORUS-PRP] | X=50888491583361075374 (-773..+139)
+Saved report -> pullback_gap_pipeline/primorial_shear_p29_d1_s8.json
+[Mode B | Primorial 23#//1 + 9 Locks (bipartite-floor) | 23d base] Scanned 3,145,728 multipliers in 129713.43 ms:
+  Merit=14.7923 | Gap g= 1002 | 30d [BLS-CERTIFIED] | X=1173922390556365643200 (-691..+311)
+  Merit=14.7909 | Gap g=  990 | 30d [BLS-CERTIFIED] | X=525028786031971241187 (-349..+641)
+  Merit=13.9838 | Gap g=  926 | 29d [BLS-CERTIFIED] | X=257140080557326967479 (-73..+853)
+  Merit=13.8976 | Gap g=  942 | 30d [TORUS-PRP] | X=1226252240125246675856 (-1009..+-67)
+  Merit=13.7903 | Gap g=  906 | 29d [TORUS-PRP] | X=152772691702882474243 (-683..+223)
+Saved report -> pullback_gap_pipeline/primorial_shear_p23_d1_s9.json
+[Mode B | Primorial 19#//1 + 10 Locks (bipartite-floor) | 23d base] Scanned 3,145,728 multipliers in 139066.89 ms:
+  Merit=17.3141 | Gap g= 1168 | 30d [BLS-CERTIFIED] | X=20445112822576696901746 (-899..+269)
+  Merit=17.1440 | Gap g= 1152 | 30d [BLS-CERTIFIED] | X=15700319686055795702010 (-713..+439)
+  Merit=16.1010 | Gap g= 1080 | 30d [BLS-CERTIFIED] | X=13936209776882900237957 (-593..+487)
+  Merit=15.8324 | Gap g= 1074 | 30d [TORUS-PRP] | X=29781288244930817917497 (-113..+961)
+  Merit=15.6297 | Gap g= 1058 | 30d [TORUS-PRP] | X=25785471863481642492781 (-331..+727)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s10.json
+[Mode B | Primorial 19#//1 + 10 Locks (resonant-corridor) | 24d base] Scanned 6,291,456 multipliers in 194536.74 ms:
+  Merit=16.1693 | Gap g= 1104 | 30d [BLS-CERTIFIED] | X=46328782585139032131299 (-601..+503)
+  Merit=15.6400 | Gap g= 1040 | 29d [BLS-CERTIFIED] | X=7800542845465680528621 (-103..+937)
+  Merit=15.4690 | Gap g= 1038 | 30d [BLS-CERTIFIED] | X=14294850880772464389529 (-907..+131)
+  Merit=15.2841 | Gap g= 1038 | 30d [TORUS-PRP] | X=32194693992601916093893 (-421..+617)
+  Merit=15.1991 | Gap g= 1020 | 30d [TORUS-PRP] | X=14403775365914313045993 (-937..+83)
+Saved report -> pullback_gap_pipeline/primorial_shear_p19_d1_s10.json
+[Mode B | Primorial 17#//1 + 11 Locks (bipartite-floor) | 23d base] Scanned 3,145,728 multipliers in 120626.75 ms:
+  Merit=17.1883 | Gap g= 1162 | 30d [BLS-CERTIFIED] | X=448790022544137332501339 (-929..+233)
+  Merit=15.6529 | Gap g= 1046 | 30d [BLS-CERTIFIED] | X=205855276582147221219016 (-547..+499)
+  Merit=15.5810 | Gap g= 1058 | 30d [BLS-CERTIFIED] | X=605408643696174261674762 (-271..+787)
+  Merit=15.5533 | Gap g= 1040 | 30d [TORUS-PRP] | X=214685620625454515747511 (-619..+421)
+  Merit=15.3591 | Gap g= 1044 | 30d [TORUS-PRP] | X=649006213012946009602713 (-437..+607)
+Saved report -> pullback_gap_pipeline/primorial_shear_p17_d1_s11.json
+[Mode B | Primorial 17#//1 + 11 Locks (resonant-corridor) | 23d base] Scanned 6,291,456 multipliers in 189514.32 ms:
+  Merit=17.4470 | Gap g= 1170 | 30d [BLS-CERTIFIED] | X=260538714695145703863519 (-821..+349)
+  Merit=17.0268 | Gap g= 1170 | 30d [BLS-CERTIFIED] | X=1363503480476031884520809 (-599..+571)
+  Merit=15.8999 | Gap g= 1090 | 30d [BLS-CERTIFIED] | X=1160403729500197063185608 (-1031..+59)
+  Merit=15.7873 | Gap g= 1082 | 30d [TORUS-PRP] | X=1139651329697938236780629 (-883..+199)
+  Merit=15.7525 | Gap g= 1080 | 30d [TORUS-PRP] | X=1168252822095372044589836 (-347..+733)
+Saved report -> pullback_gap_pipeline/primorial_shear_p17_d1_s11.json
+[Mode B | Primorial 13#//1 + 12 Locks (bipartite-floor) | 23d base] Scanned 3,145,728 multipliers in 120151.9 ms:
+  Merit=15.4223 | Gap g= 1048 | 30d [BLS-CERTIFIED] | X=10819353412784487008792578 (-491..+557)
+  Merit=15.0190 | Gap g= 1020 | 30d [BLS-CERTIFIED] | X=10401278723557925537331000 (-577..+443)
+  Merit=14.9737 | Gap g= 1008 | 30d [BLS-CERTIFIED] | X=5732048961887060391349699 (-307..+701)
+  Merit=14.9266 | Gap g= 1000 | 30d [TORUS-PRP] | X=4147585649815703062627688 (-257..+743)
+  Merit=14.8356 | Gap g=  996 | 30d [TORUS-PRP] | X=4777654303858311539451568 (-269..+727)
+Saved report -> pullback_gap_pipeline/primorial_shear_p13_d1_s12.json
+[Mode B | Primorial 13#//1 + 12 Locks (resonant-corridor) | 22d base] Scanned 6,291,456 multipliers in 188843.51 ms:
+  Merit=18.2269 | Gap g= 1230 | 30d [BLS-CERTIFIED] | X=6758255791892826341552969 (-863..+367)
+  Merit=17.9795 | Gap g= 1218 | 30d [BLS-CERTIFIED] | X=8773760740447262995338438 (-859..+359)
+  Merit=16.5796 | Gap g= 1140 | 30d [BLS-CERTIFIED] | X=24220199220589598869781780 (-599..+541)
+  Merit=16.5075 | Gap g= 1120 | 30d [TORUS-PRP] | X=9736068360868091718139403 (-173..+947)
+  Merit=16.4959 | Gap g= 1128 | 30d [TORUS-PRP] | X=16589037494625697742619239 (-487..+641)
+Saved report -> pullback_gap_pipeline/primorial_shear_p13_d1_s12.json
+
+>>> [STEP-BACK PROBE] p=37# // 1 | locks=6 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=37# // 1 | locks=6 | Floor=92 | Best Gap=980 (30d) | Merit=14.4344
+    [STEP BACK] Merit 14.4344 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=31# // 1 | locks=7 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=31# // 1 | locks=7 | Floor=84 | Best Gap=926 (30d) | Merit=13.7693
+    [STEP BACK] Merit 13.7693 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=29# // 1 | locks=8 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=29# // 1 | locks=8 | Floor=84 | Best Gap=950 (30d) | Merit=14.1968
+    [STEP BACK] Merit 14.1968 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=23# // 1 | locks=9 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=23# // 1 | locks=9 | Floor=80 | Best Gap=1002 (30d) | Merit=14.7923
+    [STEP BACK] Merit 14.7923 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=19# // 1 | locks=10 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=19# // 1 | locks=10 | Floor=80 | Best Gap=1168 (30d) | Merit=17.3141
+    [ESCALATE] Merit 17.3141 >= 15.0: probing 10 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=19# // 1 | locks=10 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1120 | probe=480
+    [STEP BACK] Merit 17.3141 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=17# // 1 | locks=11 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=17# // 1 | locks=11 | Floor=72 | Best Gap=1162 (30d) | Merit=17.1883
+    [ESCALATE] Merit 17.1883 >= 15.0: probing 11 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=17# // 1 | locks=11 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1120 | probe=480
+    [STEP BACK] Merit 17.1883 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=13# // 1 | locks=12 (bipartite-floor, W=1234) | mult=3,145,728 | batch=16384 | radius=1120 | probe=480
+    [STAGE RESULT] p=13# // 1 | locks=12 | Floor=72 | Best Gap=1048 (30d) | Merit=15.4223
+    [ESCALATE] Merit 15.4223 >= 15.0: probing 12 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=13# // 1 | locks=12 (resonant-corridor, W=1234) | mult=6,291,456 | batch=16384 | radius=1120 | probe=480
+    [STEP BACK] Merit 15.4223 < 22.0 -> stepping down primorial ladder...
+
+=== RATCHET COMPLETE | Global Best Merit: 18.2269 | Saved -> pullback_gap_pipeline/stepback_ratchet_p37_to_p13_d1_top61.json ===
+[Mode B | Primorial 89#//1 + 6 Locks (bipartite-floor) | 46d base] Scanned 3,145,728 multipliers in 98059.81 ms:
+  Merit=16.5979 | Gap g= 2020 | 53d [BLS-CERTIFIED] | X=3009827602338657876 (-113..+1907)
+  Merit=13.6525 | Gap g= 1660 | 53d [BLS-CERTIFIED] | X=2688098145560570196 (-1493..+167)
+  Merit=13.0556 | Gap g= 1582 | 53d [BLS-CERTIFIED] | X=1774729336582781141 (-293..+1289)
+  Merit=12.3208 | Gap g= 1502 | 53d [TORUS-PRP] | X=3696062755880230021 (-1399..+103)
+  Merit=12.1180 | Gap g= 1472 | 53d [TORUS-PRP] | X=2391607534808997678 (-409..+1063)
+Saved report -> pullback_gap_pipeline/primorial_shear_p89_d1_s6.json
+[Mode B | Primorial 89#//1 + 8 Locks (resonant-corridor) | 50d base] Scanned 6,291,456 multipliers in 218207.46 ms:
+  Merit=15.2047 | Gap g= 1998 | 58d [BLS-CERTIFIED] | X=49323650056903572919877 (-257..+1741)
+  Merit=15.0062 | Gap g= 1986 | 58d [BLS-CERTIFIED] | X=126156723159377810071312 (-1637..+349)
+  Merit=14.8264 | Gap g= 1956 | 58d [BLS-CERTIFIED] | X=82974155145388967867174 (-937..+1019)
+  Merit=13.6524 | Gap g= 1802 | 58d [TORUS-PRP] | X=88553400122917073235873 (-379..+1423)
+  Merit=13.2517 | Gap g= 1732 | 57d [TORUS-PRP] | X=24347643714862794885614 (-131..+1601)
+Saved report -> pullback_gap_pipeline/primorial_shear_p89_d1_s8.json
+[Mode B | Primorial 83#//1 + 6 Locks (bipartite-floor) | 45d base] Scanned 3,145,728 multipliers in 84793.59 ms:
+  Merit=13.1819 | Gap g= 1518 | 51d [BLS-CERTIFIED] | X=385469248046431475 (-761..+757)
+  Merit=12.6316 | Gap g= 1480 | 51d [BLS-CERTIFIED] | X=2871623581610324640 (-449..+1031)
+  Merit=12.5079 | Gap g= 1434 | 50d [BLS-CERTIFIED] | X=231326411958808918 (-1277..+157)
+  Merit=12.5049 | Gap g= 1420 | 50d [TORUS-PRP] | X=77592078844624791 (-593..+827)
+  Merit=12.1943 | Gap g= 1424 | 51d [TORUS-PRP] | X=1942364159963148987 (-487..+937)
+Saved report -> pullback_gap_pipeline/primorial_shear_p83_d1_s6.json
+[Mode B | Primorial 79#//1 + 6 Locks (bipartite-floor) | 43d base] Scanned 3,145,728 multipliers in 85216.68 ms:
+  Merit=13.7587 | Gap g= 1548 | 49d [BLS-CERTIFIED] | X=2265487470781512401 (-977..+571)
+  Merit=12.2273 | Gap g= 1372 | 49d [BLS-CERTIFIED] | X=1673570179373162369 (-599..+773)
+  Merit=11.8510 | Gap g= 1326 | 49d [BLS-CERTIFIED] | X=1217452143554787496 (-349..+977)
+  Merit=11.8456 | Gap g= 1332 | 49d [TORUS-PRP] | X=2124729569512239719 (-719..+613)
+  Merit=11.7131 | Gap g= 1316 | 49d [TORUS-PRP] | X=1935276124627372430 (-1213..+103)
+Saved report -> pullback_gap_pipeline/primorial_shear_p79_d1_s6.json
+[Mode B | Primorial 73#//1 + 6 Locks (bipartite-floor) | 40d base] Scanned 3,145,728 multipliers in 82452.41 ms:
+  Merit=14.1250 | Gap g= 1500 | 47d [BLS-CERTIFIED] | X=323512711550226353 (-251..+1249)
+  Merit=13.5299 | Gap g= 1458 | 47d [BLS-CERTIFIED] | X=1550018345011210322 (-389..+1069)
+  Merit=13.3558 | Gap g= 1440 | 47d [BLS-CERTIFIED] | X=1641173755599636007 (-421..+1019)
+  Merit=12.7725 | Gap g= 1356 | 47d [TORUS-PRP] | X=314105970190754071 (-569..+787)
+  Merit=12.7190 | Gap g= 1366 | 47d [TORUS-PRP] | X=1077842210224923633 (-1229..+137)
+Saved report -> pullback_gap_pipeline/primorial_shear_p73_d1_s6.json
+[Mode B | Primorial 71#//1 + 6 Locks (bipartite-floor) | 39d base] Scanned 3,145,728 multipliers in 87902.08 ms:
+  Merit=15.4366 | Gap g= 1590 | 45d [BLS-CERTIFIED] | X=969546750514691649 (-1481..+109)
+  Merit=15.0412 | Gap g= 1550 | 45d [BLS-CERTIFIED] | X=1017723904530988378 (-811..+739)
+  Merit=12.9190 | Gap g= 1314 | 45d [BLS-CERTIFIED] | X=266603037706032556 (-487..+827)
+  Merit=12.8789 | Gap g= 1302 | 44d [TORUS-PRP] | X=144053109081122653 (-383..+919)
+  Merit=12.7453 | Gap g= 1316 | 45d [TORUS-PRP] | X=1247383516679035749 (-769..+547)
+Saved report -> pullback_gap_pipeline/primorial_shear_p71_d1_s6.json
+[Mode B | Primorial 71#//1 + 8 Locks (resonant-corridor) | 42d base] Scanned 6,291,456 multipliers in 165616.56 ms:
+  Merit=15.3968 | Gap g= 1744 | 50d [BLS-CERTIFIED] | X=27928422956961157746471 (-1187..+557)
+  Merit=14.2023 | Gap g= 1602 | 49d [BLS-CERTIFIED] | X=17425270408521400428054 (-859..+743)
+  Merit=13.5823 | Gap g= 1534 | 50d [BLS-CERTIFIED] | X=20092864324451102423512 (-167..+1367)
+  Merit=13.4847 | Gap g= 1522 | 50d [TORUS-PRP] | X=18692509300798234286473 (-659..+863)
+  Merit=13.2501 | Gap g= 1484 | 49d [TORUS-PRP] | X=7834078353210117892509 (-997..+487)
+Saved report -> pullback_gap_pipeline/primorial_shear_p71_d1_s8.json
+[Mode B | Primorial 67#//1 + 6 Locks (bipartite-floor) | 37d base] Scanned 3,145,728 multipliers in 82805.95 ms:
+  Merit=15.6850 | Gap g= 1546 | 43d [BLS-CERTIFIED] | X=815093958455703866 (-1277..+269)
+  Merit=12.8042 | Gap g= 1260 | 43d [BLS-CERTIFIED] | X=694003195896550045 (-1021..+239)
+  Merit=12.5062 | Gap g= 1212 | 43d [BLS-CERTIFIED] | X=155984046499125875 (-571..+641)
+  Merit=12.2386 | Gap g= 1188 | 43d [TORUS-PRP] | X=182571514713885458 (-701..+487)
+  Merit=12.1727 | Gap g= 1194 | 43d [TORUS-PRP] | X=505581043891132985 (-373..+821)
+Saved report -> pullback_gap_pipeline/primorial_shear_p67_d1_s6.json
+[Mode B | Primorial 67#//1 + 8 Locks (resonant-corridor) | 41d base] Scanned 6,291,456 multipliers in 171880.69 ms:
+  Merit=12.7958 | Gap g= 1368 | 47d [BLS-CERTIFIED] | X=3429474313599446795169 (-167..+1201)
+  Merit=12.7872 | Gap g= 1380 | 47d [BLS-CERTIFIED] | X=9420435408231848712847 (-1069..+311)
+  Merit=12.5607 | Gap g= 1356 | 47d [BLS-CERTIFIED] | X=9755583505713128679230 (-1229..+127)
+  Merit=12.4702 | Gap g= 1328 | 47d [TORUS-PRP] | X=2260751882030974103196 (-331..+997)
+  Merit=12.2804 | Gap g= 1334 | 48d [TORUS-PRP] | X=19123065463250495795214 (-397..+937)
+Saved report -> pullback_gap_pipeline/primorial_shear_p67_d1_s8.json
+[Mode B | Primorial 61#//1 + 6 Locks (bipartite-floor) | 35d base] Scanned 3,145,728 multipliers in 79462.79 ms:
+  Merit=13.0936 | Gap g= 1228 | 41d [BLS-CERTIFIED] | X=458776863680872946 (79..+1307)
+  Merit=12.3816 | Gap g= 1160 | 41d [BLS-CERTIFIED] | X=415460981257136961 (-547..+613)
+  Merit=12.0767 | Gap g= 1108 | 40d [BLS-CERTIFIED] | X=59702914076266378 (-1019..+89)
+  Merit=12.0130 | Gap g= 1108 | 41d [TORUS-PRP] | X=97063052653123246 (-617..+491)
+  Merit=12.0046 | Gap g= 1124 | 41d [TORUS-PRP] | X=392840341037320442 (-547..+577)
+Saved report -> pullback_gap_pipeline/primorial_shear_p61_d1_s6.json
+[Mode B | Primorial 59#//1 + 6 Locks (bipartite-floor) | 33d base] Scanned 3,145,728 multipliers in 93276.26 ms:
+  Merit=13.3573 | Gap g= 1196 | 39d [BLS-CERTIFIED] | X=400193821043508504 (-1423..+-227)
+  Merit=13.1941 | Gap g= 1158 | 39d [BLS-CERTIFIED] | X=67990964289780697 (-449..+709)
+  Merit=12.9340 | Gap g= 1134 | 39d [BLS-CERTIFIED] | X=62118701741093531 (-521..+613)
+  Merit=12.5203 | Gap g= 1116 | 39d [TORUS-PRP] | X=267237590941151203 (-97..+1019)
+  Merit=12.4016 | Gap g= 1108 | 39d [TORUS-PRP] | X=329255950515615679 (-509..+599)
+Saved report -> pullback_gap_pipeline/primorial_shear_p59_d1_s6.json
+[Mode B | Primorial 53#//1 + 6 Locks (bipartite-floor) | 31d base] Scanned 3,145,728 multipliers in 104124.65 ms:
+  Merit=12.7883 | Gap g= 1086 | 37d [BLS-CERTIFIED] | X=233210820563402843 (-479..+607)
+  Merit=12.7518 | Gap g= 1084 | 37d [BLS-CERTIFIED] | X=254289653180388095 (-257..+827)
+  Merit=12.7372 | Gap g= 1080 | 37d [BLS-CERTIFIED] | X=204676021802935595 (-193..+887)
+  Merit=12.2639 | Gap g= 1030 | 37d [TORUS-PRP] | X=91553486586526560 (-89..+941)
+  Merit=12.2326 | Gap g= 1038 | 37d [TORUS-PRP] | X=218352895552784058 (-727..+311)
+Saved report -> pullback_gap_pipeline/primorial_shear_p53_d1_s6.json
+[Mode B | Primorial 47#//1 + 6 Locks (bipartite-floor) | 29d base] Scanned 3,145,728 multipliers in 100510.21 ms:
+  Merit=13.6479 | Gap g= 1072 | 35d [BLS-CERTIFIED] | X=21070945953531111 (-569..+503)
+  Merit=13.4608 | Gap g= 1086 | 36d [BLS-CERTIFIED] | X=177682117754498056 (-1013..+73)
+  Merit=12.6039 | Gap g= 1004 | 35d [BLS-CERTIFIED] | X=64015937868132089 (-811..+193)
+  Merit=12.3367 | Gap g=  986 | 35d [TORUS-PRP] | X=83528024559985246 (-547..+439)
+  Merit=12.3080 | Gap g=  986 | 35d [TORUS-PRP] | X=100637424223673412 (-919..+67)
+Saved report -> pullback_gap_pipeline/primorial_shear_p47_d1_s6.json
+[Mode B | Primorial 43#//1 + 6 Locks (bipartite-floor) | 26d base] Scanned 3,145,728 multipliers in 138425.96 ms:
+  Merit=15.5984 | Gap g= 1186 | 34d [BLS-CERTIFIED] | X=80207367822031532 (-1097..+89)
+  Merit=15.4505 | Gap g= 1150 | 33d [BLS-CERTIFIED] | X=16156570854280066 (-683..+467)
+  Merit=15.4271 | Gap g= 1178 | 34d [BLS-CERTIFIED] | X=111109187824433767 (-967..+211)
+  Merit=14.2030 | Gap g= 1082 | 34d [TORUS-PRP] | X=92958145500042324 (-439..+643)
+  Merit=13.4561 | Gap g= 1028 | 34d [TORUS-PRP] | X=115351585782436468 (-571..+457)
+Saved report -> pullback_gap_pipeline/primorial_shear_p43_d1_s6.json
+[Mode B | Primorial 43#//1 + 8 Locks (resonant-corridor) | 31d base] Scanned 6,291,456 multipliers in 175054.37 ms:
+  Merit=15.6276 | Gap g= 1324 | 37d [BLS-CERTIFIED] | X=476071447074913223285 (-647..+677)
+  Merit=15.4170 | Gap g= 1308 | 37d [BLS-CERTIFIED] | X=536430379581776998221 (-709..+599)
+  Merit=14.7029 | Gap g= 1248 | 37d [BLS-CERTIFIED] | X=557979622289613448299 (-97..+1151)
+  Merit=14.2418 | Gap g= 1210 | 37d [TORUS-PRP] | X=604611605045826948312 (-389..+821)
+  Merit=13.6318 | Gap g= 1162 | 38d [TORUS-PRP] | X=800582609112377637409 (-563..+599)
+Saved report -> pullback_gap_pipeline/primorial_shear_p43_d1_s8.json
+[Mode B | Primorial 41#//1 + 6 Locks (bipartite-floor) | 25d base] Scanned 3,145,728 multipliers in 122162.94 ms:
+  Merit=14.0509 | Gap g=  954 | 30d [BLS-CERTIFIED] | X=1008570316370107 (-127..+827)
+  Merit=13.7849 | Gap g=  990 | 32d [BLS-CERTIFIED] | X=50902553881287654 (-113..+877)
+  Merit=13.6748 | Gap g=  988 | 32d [BLS-CERTIFIED] | X=78414946429062338 (-107..+881)
+  Merit=13.5812 | Gap g=  978 | 32d [TORUS-PRP] | X=61799511698185667 (-167..+811)
+  Merit=13.1119 | Gap g=  942 | 32d [TORUS-PRP] | X=52210714687148446 (127..+1069)
+Saved report -> pullback_gap_pipeline/primorial_shear_p41_d1_s6.json
+
+>>> [STEP-BACK PROBE] p=89# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=89# // 1 | locks=6 | Floor=204 | Best Gap=2020 (53d) | Merit=16.5979
+    [ESCALATE] Merit 16.5979 >= 14.5: probing 8 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=89# // 1 | locks=8 (resonant-corridor, W=1400) | mult=6,291,456 | batch=16384 | radius=1150 | probe=480
+    [STEP BACK] Merit 16.5979 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=83# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=83# // 1 | locks=6 | Floor=200 | Best Gap=1518 (51d) | Merit=13.1819
+    [STEP BACK] Merit 13.1819 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=79# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=79# // 1 | locks=6 | Floor=192 | Best Gap=1548 (49d) | Merit=13.7587
+    [STEP BACK] Merit 13.7587 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=73# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=73# // 1 | locks=6 | Floor=176 | Best Gap=1500 (47d) | Merit=14.1250
+    [STEP BACK] Merit 14.1250 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=71# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=71# // 1 | locks=6 | Floor=164 | Best Gap=1590 (45d) | Merit=15.4366
+    [ESCALATE] Merit 15.4366 >= 14.5: probing 8 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=71# // 1 | locks=8 (resonant-corridor, W=1400) | mult=6,291,456 | batch=16384 | radius=1150 | probe=480
+    [STEP BACK] Merit 15.4366 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=67# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=67# // 1 | locks=6 | Floor=156 | Best Gap=1546 (43d) | Merit=15.6850
+    [ESCALATE] Merit 15.6850 >= 14.5: probing 8 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=67# // 1 | locks=8 (resonant-corridor, W=1400) | mult=6,291,456 | batch=16384 | radius=1150 | probe=480
+    [STEP BACK] Merit 15.6850 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=61# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=61# // 1 | locks=6 | Floor=144 | Best Gap=1228 (41d) | Merit=13.0936
+    [STEP BACK] Merit 13.0936 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=59# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=59# // 1 | locks=6 | Floor=140 | Best Gap=1196 (39d) | Merit=13.3573
+    [STEP BACK] Merit 13.3573 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=53# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=53# // 1 | locks=6 | Floor=132 | Best Gap=1086 (37d) | Merit=12.7883
+    [STEP BACK] Merit 12.7883 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=47# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=47# // 1 | locks=6 | Floor=120 | Best Gap=1072 (35d) | Merit=13.6479
+    [STEP BACK] Merit 13.6479 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=43# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=43# // 1 | locks=6 | Floor=116 | Best Gap=1186 (34d) | Merit=15.5984
+    [ESCALATE] Merit 15.5984 >= 14.5: probing 8 locks (resonant-corridor) & 6,291,456 multipliers...
+
+>>> [STEP-BACK PROBE] p=43# // 1 | locks=8 (resonant-corridor, W=1400) | mult=6,291,456 | batch=16384 | radius=1150 | probe=480
+    [STEP BACK] Merit 15.5984 < 22.0 -> stepping down primorial ladder...
+
+>>> [STEP-BACK PROBE] p=41# // 1 | locks=6 (bipartite-floor, W=1400) | mult=3,145,728 | batch=16384 | radius=1150 | probe=480
+    [STAGE RESULT] p=41# // 1 | locks=6 | Floor=104 | Best Gap=954 (30d) | Merit=14.0509
+    [STEP BACK] Merit 14.0509 < 22.0 -> stepping down primorial ladder...
+
+=== RATCHET COMPLETE | Global Best Merit: 16.5979 | Saved -> pullback_gap_pipeline/stepback_ratchet_p89_to_p41_d1.json ===
+=== [OVERNIGHT CAMPAIGN COMPLETE: Fri Nov 13 05:18:51 AM MST 2026] ===

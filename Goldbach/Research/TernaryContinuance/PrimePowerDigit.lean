@@ -27,7 +27,7 @@ private theorem wilson_blocks {p : ℕ} (hp : p.Prime) (j : ℕ) :
     let a := (j + 1) * p
     have ha : 0 < a := Nat.mul_pos (Nat.succ_pos _) hp.pos
     have hlen : (j + 1 + 1) * p - 1 = a + (p - 1) := by
-      dsimp [a]; rw [Nat.add_mul]; lia [hp.pos]
+      dsimp [a]; rw [Nat.add_mul, Nat.one_mul, Nat.add_sub_assoc hp.pos]
     have hf : a.factorial = a * (a - 1).factorial := by
       conv_lhs => rw [← Nat.sub_add_cancel ha, Nat.factorial_succ]
       rw [Nat.sub_add_cancel ha]
@@ -49,39 +49,41 @@ the last digit retains the signed Wilson block product modulo p. -/
 theorem prime_power_depth_digit {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hkp : k ≤ p) :
     depth (p ^ k) = k * p ∧ factDigit 1 (p ^ k) (k * p) =
       k * (((if k % 2 = 0 then 1 else p - 1) * (k - 1).factorial) % p) := by
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by lia : k ≠ 0)
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.one_le_iff_ne_zero.mp hk)
   obtain ⟨b, hfactor, hunit⟩ := wilson_blocks hp j
   have : Fact p.Prime := ⟨hp⟩
   have : NeZero p := ⟨hp.ne_zero⟩
   let t := (j + 1) * p
   have ht : 2 ≤ t := by
     exact hp.two_le.trans (by simpa [t] using Nat.mul_le_mul_right p (Nat.succ_pos j))
+  have ht1 : 1 ≤ t := Nat.le_trans (Nat.le_succ 1) ht
   have hv : 2 ≤ p ^ (j + 1) := hp.two_le.trans (by
     rw [pow_succ]; simpa using Nat.mul_le_mul_right p (Nat.pow_pos hp.pos (n := j)))
   have hu : (b : ZMod p) ≠ 0 := by
     rw [hunit]
     exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
-      (fun h => (show ¬p ≤ j by lia) (hp.dvd_factorial.mp ((ZMod.natCast_eq_zero_iff ..).mp h)))
+      (fun h => (Nat.not_succ_le_self j) (hkp.trans (hp.dvd_factorial.mp ((ZMod.natCast_eq_zero_iff ..).mp h))))
   have hrem : factRem 1 (p ^ (j + 1)) (t - 1) = p ^ j * (b % p) := by
     rw [factRem_eq, Nat.mul_one, hfactor, pow_succ, Nat.mul_mod_mul_left]
   have hb : b % p ≠ 0 := fun h => hu ((ZMod.natCast_eq_zero_iff ..).mpr (Nat.dvd_of_mod_eq_zero h))
   have htprod : t.factorial = t * (t - 1).factorial := by
-    conv_lhs => rw [← Nat.sub_add_cancel (by lia : 1 ≤ t), Nat.factorial_succ]
-    rw [Nat.sub_add_cancel (by lia : 1 ≤ t)]
+    conv_lhs => rw [← Nat.sub_add_cancel ht1, Nat.factorial_succ]
+    rw [Nat.sub_add_cancel ht1]
   have hd : p ^ (j + 1) ∣ t.factorial := by
     refine ⟨(j + 1) * b, ?_⟩
     rw [htprod, hfactor, pow_succ]; dsimp [t]; ac_rfl
   have spec := depth_spec hv
   have hdepth : depth (p ^ (j + 1)) = t := by
-    apply le_antisymm ((spec.2.2.2 _ (by lia)).mpr hd)
+    apply le_antisymm ((spec.2.2.2 _ ht1).mpr hd)
     by_contra! hlt
     have hz := (remainder_zero_iff (Nat.coprime_one_left _)).mpr
-      ((spec.2.2.2 (t - 1) (by lia)).mp (by lia))
+      ((spec.2.2.2 (t - 1) (Nat.le_sub_one_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) ht))).mp
+        (Nat.le_sub_one_of_lt hlt))
     exact (Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hb) (hrem.symm.trans hz)
   have hsign : ((if (j + 1) % 2 = 0 then 1 else p - 1 : ℕ) : ZMod p) = (-1) ^ (j + 1) := by
     split_ifs with h
     · rw [(Nat.even_iff.mpr h).neg_one_pow, Nat.cast_one]
-    · have hodd : Odd (j + 1) := Nat.odd_iff.mpr (by lia)
+    · have hodd : Odd (j + 1) := Nat.odd_iff.mpr ((Nat.mod_two_eq_zero_or_one (j + 1)).resolve_left h)
       rw [hodd.neg_one_pow, Nat.cast_sub hp.pos]
       simp
   have hval : b % p = ((if (j + 1) % 2 = 0 then 1 else p - 1) * j.factorial) % p := by

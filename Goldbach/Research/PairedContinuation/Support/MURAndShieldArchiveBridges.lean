@@ -45,15 +45,27 @@ theorem fixedLeg_no_shared_large_prime_owner {E a b q : ℕ}
     (hlt : a < b) (hbE : b ≤ E) (hpar : a % 2 = b % 2)
     (hq_odd : q % 2 = 1) (ha : q ∣ (E - a)) (hb : q ∣ (E - b)) :
     2 * q ∣ (b - a) ∧ 2 * q ≤ b - a := by
-  have hq_pos : 0 < q := by lia
-  have hsub : (E - a) - (E - b) = b - a := by lia
+  have hsub : (E - a) - (E - b) = b - a := by
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt hlt)
+    obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le hbE
+    rw [he, hd, Nat.add_sub_cancel_left (a + d) e, Nat.add_sub_cancel_left a d,
+        Nat.add_assoc a d e, Nat.add_sub_cancel_left a (d + e), Nat.add_sub_cancel d e]
   have hq_dvd : q ∣ (b - a) := hsub ▸ Nat.dvd_sub ha hb
-  have h2_dvd : 2 ∣ (b - a) := Nat.dvd_of_mod_eq_zero (by lia)
+  have h2_dvd : 2 ∣ (b - a) := by
+    refine ⟨b / 2 - a / 2, ?_⟩
+    calc b - a = (2 * (b / 2) + b % 2) - (2 * (a / 2) + a % 2) := by
+            rw [Nat.div_add_mod b 2, Nat.div_add_mod a 2]
+      _ = (2 * (b / 2) + b % 2) - (2 * (a / 2) + b % 2) := by rw [hpar]
+      _ = 2 * (b / 2) - 2 * (a / 2) := Nat.add_sub_add_right (2 * (b / 2)) (b % 2) (2 * (a / 2))
+      _ = 2 * (b / 2 - a / 2) := (Nat.mul_sub_left_distrib 2 (b / 2) (a / 2)).symm
   have hcop : Nat.Coprime 2 q := by
     rw [Nat.Prime.coprime_iff_not_dvd Nat.prime_two]
-    intro h2; have := Nat.mod_eq_zero_of_dvd h2; lia
+    intro h2
+    have h0 : q % 2 = 0 := Nat.mod_eq_zero_of_dvd h2
+    rw [hq_odd] at h0
+    exact Nat.one_ne_zero h0
   have h2q_dvd : 2 * q ∣ (b - a) := hcop.mul_dvd_of_dvd_of_dvd h2_dvd hq_dvd
-  have hpos_ba : 0 < b - a := by lia
+  have hpos_ba : 0 < b - a := Nat.sub_pos_of_lt hlt
   exact ⟨h2q_dvd, Nat.le_of_dvd hpos_ba h2q_dvd⟩
 
 /-- **`Step 23` Diameter-to-Owner Injection & Prime-Complement Margin Bound:**
@@ -69,6 +81,7 @@ theorem fixedLeg_prime_complement_lower_bound {E q_min : ℕ} (A Q_pool : Finset
     (hcover : ∀ a ∈ A, ¬ (E - a).Prime → (E - a).minFac ∈ Q_pool) :
     A.card ≤ (A.filter (fun a => (E - a).Prime)).card + Q_pool.card ∧
     (Q_pool.card < A.card → HasGoldbachPair E) := by
+  have _ := hE_lo
   set A_pr := A.filter (fun a => (E - a).Prime)
   set A_cp := A.filter (fun a => ¬ (E - a).Prime)
   have hdisj : Disjoint A_pr A_cp := by
@@ -96,25 +109,25 @@ theorem fixedLeg_prime_complement_lower_bound {E q_min : ℕ} (A Q_pool : Finset
     have hqb : q ∣ (E - b) := by
       have : q = (E - b).minFac := heq
       rw [this]; exact Nat.minFac_dvd (E - b)
-    have ha_info := hA_pr a haA
-    have hb_info := hA_pr b hbA
-    have haE : a ≤ E := by have := Nat.mul_div_le E 2; lia
-    have hbE : b ≤ E := by have := Nat.mul_div_le E 2; lia
+    obtain ⟨_, ha_odd, _, ha_half⟩ := hA_pr a haA
+    obtain ⟨_, hb_odd, _, hb_half⟩ := hA_pr b hbA
+    have haE : a ≤ E := Nat.le_trans ha_half (Nat.div_le_self E 2)
+    have hbE : b ≤ E := Nat.le_trans hb_half (Nat.div_le_self E 2)
     rcases lt_trichotomy a b with hlt | rfl | hgt
-    · have hle := (fixedLeg_no_shared_large_prime_owner hlt hbE (by lia) hq_odd hqa hqb).2
+    · have hle := (fixedLeg_no_shared_large_prime_owner hlt hbE (ha_odd.trans hb_odd.symm) hq_odd hqa hqb).2
       have hlt' := hdiam a haA b hbA hlt
-      lia
+      exact False.elim (Nat.lt_irrefl _ (Nat.lt_of_le_of_lt (Nat.le_trans (Nat.mul_le_mul_left 2 hq_ge) hle) hlt'))
     · rfl
-    · have hle := (fixedLeg_no_shared_large_prime_owner hgt haE (by lia) hq_odd hqb hqa).2
+    · have hle := (fixedLeg_no_shared_large_prime_owner hgt haE (hb_odd.trans ha_odd.symm) hq_odd hqb hqa).2
       have hlt' := hdiam b hbA a haA hgt
-      lia
+      exact False.elim (Nat.lt_irrefl _ (Nat.lt_of_le_of_lt (Nat.le_trans (Nat.mul_le_mul_left 2 hq_ge) hle) hlt'))
   have hmaps : Set.MapsTo (fun a => (E - a).minFac) (A_cp : Set ℕ) (Q_pool : Set ℕ) := by
     intro a ha
     obtain ⟨haA, ha_np⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp ha)
     exact Finset.mem_coe.mpr (hcover a haA ha_np)
   have hcp_le : A_cp.card ≤ Q_pool.card := Finset.card_le_card_of_injOn _ hmaps hinj
-  refine ⟨by lia, fun hlt => ?_⟩
-  have hpos : 0 < A_pr.card := by lia
+  refine ⟨by linarith, fun hlt => ?_⟩
+  have hpos : 0 < A_pr.card := by linarith
   obtain ⟨a, ha⟩ := Finset.card_pos.mp hpos
   obtain ⟨haA, hcomp_pr⟩ := Finset.mem_filter.mp ha
   obtain ⟨ha_pr, _, ha2, haM⟩ := hA_pr a haA
@@ -160,8 +173,8 @@ private theorem prime_not_dvd_factorialExec {q : ℕ} (hq_pr : q.Prime) :
     rw [hrec] at hd
     rcases hq_pr.dvd_mul.mp hd with hle | hfac
     · have := Nat.le_of_dvd (Nat.succ_pos k) hle
-      lia
-    · exact prime_not_dvd_factorialExec hq_pr k (by lia) hfac
+      linarith
+    · exact prime_not_dvd_factorialExec hq_pr k (Nat.lt_of_succ_lt hlt) hfac
 
 /-- **`5UP MUR HPC Flicker` §8 Same-Owner Return Divisibility Theorem:**
     For factorial anchor `A = N!` and external prime `q > N`, if `q` divides the same Prefix slot `u`
@@ -173,8 +186,9 @@ theorem same_owner_wave_return_dvd {N q j h u : ℕ}
     q ∣ h := by
   have hsub_eq : ((j + h) * factorialExec N + u) - (j * factorialExec N + u) =
       h * factorialExec N := by
-    have : (j + h) * factorialExec N + u = j * factorialExec N + u + h * factorialExec N := by ring
-    lia
+    have h_eq : (j + h) * factorialExec N + u =
+        (j * factorialExec N + u) + h * factorialExec N := by ring
+    rw [h_eq, Nat.add_sub_cancel_left]
   have hq_mul : q ∣ h * factorialExec N := hsub_eq ▸ Nat.dvd_sub h2 h1
   rcases hq_pr.dvd_mul.mp hq_mul with hqh | hqA
   · exact hqh
@@ -201,7 +215,7 @@ theorem square_frontier_integer_envelope (j A : ℕ) :
   refine ⟨hle, ?_⟩
   rw [hdiff]
   have hle2 : s₁ * s₁ ≤ s₀ * s₀ + A + 2 * s₀ := by nlinarith
-  lia
+  exact Nat.sub_le_iff_le_add.mpr (by linarith)
 
 -- ============================================================================
 -- Section 4: Deterministic Finite-`Q` Discrepancy & Cyclic Max-Gap (`Deterministic MUR`)
@@ -280,7 +294,7 @@ theorem cyclic_max_gap_forces_survivor {g : ℕ → ℕ} {L G : ℕ}
     exact hmul (n / L) (n % L)
   intro s
   obtain ⟨d, hd, hhit⟩ := hgap (s % L) (Nat.mod_lt s hL)
-  refine ⟨s + d, Finset.mem_Ico.mpr ⟨Nat.le_add_right s d, by lia⟩, ?_⟩
+  refine ⟨s + d, Finset.mem_Ico.mpr ⟨Nat.le_add_right s d, Nat.add_lt_add_left hd s⟩, ?_⟩
   rw [hmod (s + d), ← hhit, hmod (s % L + d)]
   congr 1
   rw [Nat.add_mod (s % L) d, Nat.mod_mod, ← Nat.add_mod]
@@ -303,7 +317,10 @@ theorem vertical_shield_prime_power_period (p A j : ℕ) :
   set T := p ^ (j - α)
   have hord : p ^ α ∣ A := Nat.ordProj_dvd A p
   have hpow : p ^ j ∣ T * A := by
-    have hle : j ≤ (j - α) + α := by lia
+    have hle : j ≤ (j - α) + α := by
+      rcases le_or_gt α j with h | h
+      · exact le_of_eq (Nat.sub_add_cancel h).symm
+      · exact Nat.le_trans (Nat.le_of_lt h) (Nat.le_add_left α (j - α))
     have hd1 : p ^ j ∣ p ^ ((j - α) + α) := Nat.pow_dvd_pow p hle
     have hd2 : p ^ ((j - α) + α) ∣ T * A := by
       rw [pow_add]
@@ -358,7 +375,7 @@ private theorem fibNat_pos_succ : ∀ k : ℕ, 0 < fibNat (k + 1)
 
 theorem fibNat_pos {n : ℕ} (hn : 0 < n) : 0 < fibNat n := by
   cases n with
-  | zero => lia
+  | zero => exact False.elim (Nat.lt_irrefl 0 hn)
   | succ k => exact fibNat_pos_succ k
 
 /-- Consecutive Fibonacci numbers are coprime (`Nat.Coprime (fibNat n) (fibNat (n + 1))`). -/

@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
-  "date": "2026-12-06",
-  "total_research_files": 764,
-  "baselined_files_with_debt": 156,
-  "zero_debt_files": 608,
+  "date": "2026-12-07",
+  "total_research_files": 769,
+  "baselined_files_with_debt": 143,
+  "zero_debt_files": 626,
   "files": {
     "Goldbach/Research/PairedContinuation/AllKReciprocityNewtonSpeciesAndCollapsingOnset.lean": {
       "lia": 66,
@@ -429,38 +429,6 @@
       "maxRecDepth": 0,
       "lines_gt_900": 0
     },
-    "Goldbach/Research/PairedContinuation/Support/MURAndShieldArchiveBridges.lean": {
-      "lia": 20,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/Support/ProjectorsGapCellsAndTransportArchiveImport.lean": {
-      "lia": 28,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/Support/SecantAndSemiprimeArchiveBridges.lean": {
-      "lia": 39,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/PairedContinuation/Support/SingularSeriesAndCoprimeCapacityArchiveImport.lean": {
-      "lia": 69,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
     "Goldbach/Research/PairedContinuation/TilePlacementBurauGateAndMomentFloor.lean": {
       "lia": 25,
       "omega": 0,
@@ -503,78 +471,6 @@
     },
     "Goldbach/Research/PairedContinuation/WorkedTile.lean": {
       "lia": 1,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/EulerCarrier.lean": {
-      "lia": 1,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/FactorialDecimalSignature.lean": {
-      "lia": 8,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/FactorialDigits.lean": {
-      "lia": 26,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/FactorialPlacement.lean": {
-      "lia": 27,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/FactorialShell.lean": {
-      "lia": 10,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/PeanoOffset.lean": {
-      "lia": 31,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/PrimePowerDigit.lean": {
-      "lia": 9,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/PrimeTranslate.lean": {
-      "lia": 5,
-      "omega": 0,
-      "decide": 0,
-      "maxHeartbeats": 0,
-      "maxRecDepth": 0,
-      "lines_gt_900": 0
-    },
-    "Goldbach/Research/TernaryContinuance/ThirdPrimeRails.lean": {
-      "lia": 85,
       "omega": 0,
       "decide": 0,
       "maxHeartbeats": 0,
