@@ -182,6 +182,7 @@ OP_RECEIPTS: Dict[str, int] = {
     "weil_arch_moment_boole_cells": 0,
     "weil_prime_moment_3layer_accumulations": 0,
     "grh49b_pole_annihilation_checks": 0,
+    "grh49b_arch_tail_bound_evals": 0,
     "grh50b_toeplitz_lipschitz_circle_checks": 0,
     "bareiss_integer_eliminations": 0,
     "self_audit_checks": 0,
@@ -3180,19 +3181,96 @@ def verify_grh49b_pole_annihilation_and_symbol(hf_tp: Tuple[int, int]) -> Dict[s
     }
 
 
-def certify_grh50b3_toeplitz_lipschitz_circle(lags_hi: Sequence[Tuple[int, int]], n: int, j_angles: int = 256) -> Dict[str, Any]:
-    """Certify GRH50b.3 `toeplitz_symbol_discreteCircle_lipschitz_and_cayley085_enclosure`:
-      lmin = m_grid - (2*pi / J) * sum_{r=1}^{n-1} r * |a_r| > 0  ==>  T_n is strictly PD!
+def compute_grh49b_arch_tail_bound_hi(
+    kind: str, delta_cell_tp: Tuple[int, int], s_cells: int, m_lags: int, lag_m_minus_1_hi: Tuple[int, int]
+) -> Tuple[int, int]:
+    """100% rigorous pure-integer analytic upper bound T_tail_hi >= 2 * sum_{r=m_lags}^{inf} |D_r| at HI_SCALE!
+
+    Proof (closing R41-BLOCK-W2-01):
+      For r >= m_lags with m_lags*delta > S = s_cells*Delta (delta = 2*Delta, h_f = Delta):
+        D_r = -int_{-S}^{S} (e^{-(r*delta+x)/2} / (1 - e^{-2*(r*delta+x)})) * R_f(x) dx.
+      Writing e^{-u/2}/(1 - e^{-2u}) = e^{-u/2} + e^{-5u/2}/(1 - e^{-2u}) and applying exact
+      GRH49b bilateral pole annihilation int_{-S}^{S} e^{-x/2} R_f(x) dx == 0 identically:
+        D_r = -int_{-S}^{S} (e^{-5*(r*delta+x)/2} / (1 - e^{-2*(r*delta+x)})) * R_f(x) dx.
+      Since u -> e^{-5u/2}/(1 - e^{-2u}) is strictly positive and strictly decreasing on (0, inf)
+      and u = r*delta + x >= r*delta - S >= u_0 = m_lags*delta - S > 0:
+        |D_r| <= L1(R_f) * e^{-5*(r*delta - S)/2} / (1 - e^{-2*u_0}),
+      where by triangle inequality on the 5-tap nonnegative base autocorrelation Phi >= 0:
+        L1(R_f) <= (sum |c_k|) * int Phi = (2*cosh(h_f/2) + 2)^2 * Delta^2 * int(base_auto).
+      Summing the exact geometric series over r >= m_lags yields:
+        2 * sum_{r=m_lags}^{inf} |D_r| <= 2 * L1(R_f) * e^{-5*u_0/2} / ((1 - e^{-2*u_0}) * (1 - e^{-5*delta/2})).
+    Also cross-checks that |D_{m_lags - 1}| <= single_lag_bound(m_lags - 1) as an active runtime assertion!
+    Returns `(t_tail_hi, single_lag_m_minus_1_ub_hi)` at HI_SCALE.
     """
+    OP_RECEIPTS["grh49b_arch_tail_bound_evals"] += 1
+    assert 2 * m_lags > s_cells, "m_lags*delta must strictly exceed autocorrelation support S!"
+
+    # Verify exact rational integral of base_auto directly from polynomial tables (zero quadrature!)
+    if kind == "cubicBSpline":
+        raw_int, denom, phi_num, phi_den = B7_RAW_INT, 5040, 1, 1
+    elif kind == "fejerTent":
+        raw_int, denom, phi_num, phi_den = B3_RAW_INT, 6, 1, 1
+    elif kind == "sonine":
+        raw_int, denom, phi_num, phi_den = SONINE_RAW_INT, 30, 16, 9
+    else:
+        raise ValueError(f"Unknown GRH49b generator: {kind}")
+
+    int_check = FP_ZERO
+    for coeffs in raw_int.values():
+        for k_deg, c_k in enumerate(coeffs):
+            if c_k != 0:
+                int_check = fp_add(int_check, FractionPair(c_k, denom * (k_deg + 1)))
+    assert fp_eq(int_check, FractionPair(phi_num, phi_den)), f"Base auto integral mismatch for {kind}!"
+
+    # L1(R_f) upper bound: (2*cosh(Delta/2) + 2)^2 * Delta^2 * (phi_num / phi_den)
+    al = tp_scale_rat(tp_cosh_hi(tp_scale_rat(delta_cell_tp, 1, 2), HI_SCALE), 2, 1)
+    al_p2 = tp_add(al, (2 * HI_SCALE, 2 * HI_SCALE))
+    al_p2_sq = tp_mul(al_p2, al_p2, HI_SCALE)
+    d2 = tp_mul(delta_cell_tp, delta_cell_tp, HI_SCALE)
+    l1_rf_tp = tp_scale_rat(tp_mul(al_p2_sq, d2, HI_SCALE), phi_num, phi_den)
+
+    # Geometric tail starting at r = m_lags: u_0 = (2*m_lags - s_cells) * Delta, delta = 2 * Delta
+    u0_tp = tp_scale_rat(delta_cell_tp, 2 * m_lags - s_cells, 1)
+    delta_full_tp = tp_scale_rat(delta_cell_tp, 2, 1)
+    assert u0_tp[0] > 0 and delta_full_tp[0] > 0
+
+    num_exp = tp_exp_neg_hi(tp_scale_rat(u0_tp, 5, 2), HI_SCALE)
+    den1 = tp_sub((HI_SCALE, HI_SCALE), tp_exp_neg_hi(tp_scale_rat(u0_tp, 2, 1), HI_SCALE))
+    den2 = tp_sub((HI_SCALE, HI_SCALE), tp_exp_neg_hi(tp_scale_rat(delta_full_tp, 5, 2), HI_SCALE))
+    assert den1[0] > 0 and den2[0] > 0
+    t_tail_tp = tp_scale_rat(
+        tp_div(tp_mul(l1_rf_tp, num_exp, HI_SCALE), tp_mul(den1, den2, HI_SCALE), HI_SCALE),
+        2,
+        1,
+    )
+    t_tail_hi = t_tail_tp[1] + 10
+
+    # Active sanity cross-check on boundary lag r = m_lags - 1: |D_{M-1}| <= single_lag_bound(M - 1)
+    u_prev_tp = tp_scale_rat(delta_cell_tp, 2 * (m_lags - 1) - s_cells, 1)
+    assert u_prev_tp[0] > 0
+    prev_exp = tp_exp_neg_hi(tp_scale_rat(u_prev_tp, 5, 2), HI_SCALE)
+    prev_den = tp_sub((HI_SCALE, HI_SCALE), tp_exp_neg_hi(tp_scale_rat(u_prev_tp, 2, 1), HI_SCALE))
+    prev_ub_hi = tp_div(tp_mul(l1_rf_tp, prev_exp, HI_SCALE), prev_den, HI_SCALE)[1] + 10
+    obs_prev_abs_hi = max(abs(lag_m_minus_1_hi[0]), abs(lag_m_minus_1_hi[1]))
+    assert obs_prev_abs_hi <= prev_ub_hi, f"Tail single-lag bound violated at r={m_lags - 1}: {obs_prev_abs_hi} > {prev_ub_hi}"
+    return t_tail_hi, prev_ub_hi
+
+
+def certify_grh50b3_toeplitz_lipschitz_circle(
+    lags_hi: Sequence[Tuple[int, int]], n: int, j_angles: int = 256, tail_lag_bound_hi: int = 0
+) -> Dict[str, Any]:
+    """Certify true all-dimension GRH50b.3 `toeplitz_symbol_discreteCircle_lipschitz_and_cayley085_enclosure`:
+      inf_theta S_inf(theta) >= m_grid - (2*pi / J) * sum_{r=1}^{n-1} r * |a_r| - T_tail_hi > 0
+      ==> T_N is strictly PD for EVERY dimension N >= 1 (with T_tail_hi >= 2 * sum_{r=n}^{inf} |a_r|)!
+    """
+    assert tail_lag_bound_hi >= 0
     a0_lo = lags_hi[0][0]
-    # Compute Lipschitz sum L_sum = sum_{r=1}^{n-1} r * max(|lo_r|, |hi_r|)
     lip_sum_hi = 0
     for r in range(1, n):
         m_abs = max(abs(lags_hi[r][0]), abs(lags_hi[r][1]))
         lip_sum_hi += r * m_abs
     lip_margin_hi = tp_scale_rat(tp_mul(TWO_PI_HI, (lip_sum_hi, lip_sum_hi), HI_SCALE), 1, j_angles)[1]
 
-    # Precompute cos(2*pi*q / J) for q = 0..J-1 (only compute 0..J//2 by even symmetry)
     cos_tab: List[Tuple[int, int]] = [(0, 0)] * j_angles
     for q in range(j_angles // 2 + 1):
         c_q = tp_cos_any_hi(tp_scale_rat(TWO_PI_HI, q, j_angles))
@@ -3212,13 +3290,20 @@ def certify_grh50b3_toeplitz_lipschitz_circle(lags_hi: Sequence[Tuple[int, int]]
         OP_RECEIPTS["grh50b_toeplitz_lipschitz_circle_checks"] += 1
 
     assert m_grid_lo is not None
-    lmin_lo = m_grid_lo - lip_margin_hi
+    lmin_trunc_lo = m_grid_lo - lip_margin_hi
+    lmin_all_dim_lo = lmin_trunc_lo - tail_lag_bound_hi
     return {
         "J_angles": j_angles,
+        "truncation_lags_M": n,
         "m_grid_lo_dec": fp_fmt(FractionPair(m_grid_lo, HI_SCALE), 6),
         "lipschitz_deduction_hi_dec": fp_fmt(FractionPair(lip_margin_hi, HI_SCALE), 6),
-        "certified_lmin_lo_dec": fp_fmt(FractionPair(lmin_lo, HI_SCALE), 6),
-        "grh50b3_circle_enclosure_certifies_PD": lmin_lo > 0,
+        "certified_lmin_trunc_lo_dec": fp_fmt(FractionPair(lmin_trunc_lo, HI_SCALE), 6),
+        "tail_lag_bound_hi_dec": fp_fmt(FractionPair(tail_lag_bound_hi, HI_SCALE), 8),
+        "lmin_all_dim_lo_dec": fp_fmt(FractionPair(lmin_all_dim_lo, HI_SCALE), 6),
+        "lmin_all_dim_lo_ticks_1e18": lmin_all_dim_lo,
+        "certified_lmin_lo_dec": fp_fmt(FractionPair(lmin_all_dim_lo, HI_SCALE), 6),
+        "grh50b3_circle_enclosure_certifies_PD": lmin_all_dim_lo > 0,
+        "grh50b3_all_dim_circle_enclosure_certifies_PD": lmin_all_dim_lo > 0,
     }
 
 
@@ -3336,6 +3421,10 @@ def run_sub_W2C(
     max_rho_label = ""
     min_mu_tested_rp: Optional[RationalPincer] = None
     min_mu_label = ""
+    max_d_tail_bound_hi = 0
+    max_d_tail_label = ""
+    min_d_lmin_all_dim_lo: Optional[int] = None
+    min_d_lmin_all_dim_label = ""
 
     for b_val in GRH49B_ANCHOR_LADDER:
         ln_b = tp_ln_nat_hi(b_val)
@@ -3355,12 +3444,28 @@ def run_sub_W2C(
                 all_support_zero_tail = False
             lags = assemble_weil_lags_hi(rows, s_cells, deg, delta_cell, 2, 24, g_bank, p_bank_3l)
 
-            # GRH50b.3 discrete-circle Lipschitz Toeplitz symbol certificate at dim = 24
-            circ_d = certify_grh50b3_toeplitz_lipschitz_circle(lags["D"], 24, j_angles=256)
-            circ_g = certify_grh50b3_toeplitz_lipschitz_circle(lags["G"], 24, j_angles=256)
-            if not circ_d["grh50b3_circle_enclosure_certifies_PD"]:
+            # True all-dimension GRH50b.3 discrete-circle Lipschitz certificate (R41-BLOCK-W2-01 closed!):
+            #   - For D: deduct exact certified exponential tail bound T_tail >= 2 * sum_{r=24}^{inf} |D_r|!
+            #   - For G: finite bandwidth G_r == 0 identically for r >= support_lags = s_cells // 2 (asserted!), so T_tail == 0!
+            d_tail_hi, d_lag23_ub_hi = compute_grh49b_arch_tail_bound_hi(kind, delta_cell, s_cells, 24, lags["D"][23])
+            circ_d = certify_grh50b3_toeplitz_lipschitz_circle(lags["D"], 24, j_angles=256, tail_lag_bound_hi=d_tail_hi)
+            circ_d["lag23_obs_abs_hi_dec"] = fp_fmt(FractionPair(max(abs(lags["D"][23][0]), abs(lags["D"][23][1])), HI_SCALE), 10)
+            circ_d["lag23_analytic_ub_hi_dec"] = fp_fmt(FractionPair(d_lag23_ub_hi, HI_SCALE), 10)
+            support_lags_g = s_cells // 2
+            assert 24 >= support_lags_g and all(lags["G"][r_z] == (0, 0) for r_z in range(support_lags_g, 24))
+            circ_g = certify_grh50b3_toeplitz_lipschitz_circle(lags["G"], 24, j_angles=256, tail_lag_bound_hi=0)
+            circ_g["finite_bandwidth_support_lags"] = support_lags_g
+            circ_g["exact_zero_tail_asserted"] = True
+            if d_tail_hi > max_d_tail_bound_hi:
+                max_d_tail_bound_hi = d_tail_hi
+                max_d_tail_label = f"{lbl} @ B={b_val}"
+            lmin_d_inf_lo = circ_d["lmin_all_dim_lo_ticks_1e18"]
+            if min_d_lmin_all_dim_lo is None or lmin_d_inf_lo < min_d_lmin_all_dim_lo:
+                min_d_lmin_all_dim_lo = lmin_d_inf_lo
+                min_d_lmin_all_dim_label = f"{lbl} @ B={b_val}"
+            if not circ_d["grh50b3_all_dim_circle_enclosure_certifies_PD"]:
                 all_18_circle_D_pd = False
-            if not circ_g["grh50b3_circle_enclosure_certifies_PD"]:
+            if not circ_g["grh50b3_all_dim_circle_enclosure_certifies_PD"]:
                 all_18_circle_G_pd = False
 
             # Direct (1, 2, 2, 1) test at B = 360,360
@@ -3485,6 +3590,13 @@ def run_sub_W2C(
         "all_90_frames_grh50b_mu_W_over_G_positive": all_90_mu_pos,
         "all_18_grh50b3_circle_D_PD_certified": all_18_circle_D_pd,
         "all_18_grh50b3_circle_G_PD_certified": all_18_circle_G_pd,
+        "r41_block_w2_01_all_dim_D_tail_closure": {
+            "max_T_tail_hi_dec": fp_fmt(FractionPair(max_d_tail_bound_hi, HI_SCALE), 8),
+            "max_T_tail_at": max_d_tail_label,
+            "min_lmin_all_dim_lo_dec": fp_fmt(FractionPair(min_d_lmin_all_dim_lo if min_d_lmin_all_dim_lo is not None else 0, HI_SCALE), 6),
+            "min_lmin_all_dim_at": min_d_lmin_all_dim_label,
+            "all_18_frames_strictly_positive_after_tail_deduction": all_18_circle_D_pd and all_18_circle_G_pd,
+        },
         "min_grh50b_mu_tested": f"{min_mu_tested_rp.bracket_str(6)} ({min_mu_label})",
         "max_two_sided_rho_tested": f"{max_rho_tested_rp.bracket_str(6)} ({max_rho_label})",
         "max_two_sided_rho_exceeds_1": fp_gt(max_rho_tested_rp.lo, FP_ONE),
@@ -3795,10 +3907,13 @@ def main() -> int:
         ),
         (
             "R41-GUARD-W2-04 (Finite-Horizon Certification vs. All-Dimension/All-B Uniform Closure Boundary): "
-            "GRH50b.3 discrete-circle Lipschitz enclosures certify all-dimension D > 0 and G > 0 at each fixed anchor B, "
-            "and exact integer Bareiss certifies W > 0 on all 90/90 GRH49b frames and 42/42 Basis A frames, yet an "
-            "all-dimension & all-B uniform lower bound inf_{n, B} lambda_min(W, G) > 0 remains OPEN pending symbolic "
-            "prime-phase control across unbounded lcmAnchor ladders (all_dim_uniform_operator_bound_proved = False)."
+            "GRH50b.3 discrete-circle Lipschitz enclosures WITH certified analytic exponential lag-tail deduction "
+            f"(max T_tail_hi = {sub_w2c['r41_block_w2_01_all_dim_D_tail_closure']['max_T_tail_hi_dec']}, "
+            f"min lmin_all_dim_lo = {sub_w2c['r41_block_w2_01_all_dim_D_tail_closure']['min_lmin_all_dim_lo_dec']} > 0 "
+            "on 18/18 frames; exact T_tail = 0 on finite-bandwidth G) rigorously certify all-dimension D > 0 and G > 0 "
+            "at each fixed anchor B, and exact integer Bareiss certifies W > 0 on all 90/90 GRH49b frames and 42/42 "
+            "Basis A frames, yet an all-dimension & all-B uniform lower bound inf_{n, B} lambda_min(W, G) > 0 remains "
+            "OPEN pending symbolic prime-phase control across unbounded lcmAnchor ladders (all_dim_uniform_operator_bound_proved = False)."
         ),
     ]
 

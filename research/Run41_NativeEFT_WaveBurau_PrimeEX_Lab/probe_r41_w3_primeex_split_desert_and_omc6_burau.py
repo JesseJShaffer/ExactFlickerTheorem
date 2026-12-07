@@ -1529,29 +1529,40 @@ def eval_iter_erfc_tower_pincer(
 
             sum_lo = 0
             sum_hi = 0
+            half_tick = TICK_ONE >> 1
             for i in range(n_quad):
-                # Derivative sign at t_i and t_{i+1}: k + t*(1/2 - y^2 e^t)
-                # At t_{i+1}: strictly >= 0 if k*TICK_ONE + t_{i+1}_lo*(TICK_ONE/2) >= t_{i+1}_hi * (y^2 e^{t_{i+1}})_hi
                 y2e_r = iv_mul_nn(y2_iv, e_t_ivs[i + 1])
-                lhs_r = k * TICK_ONE + (t_ivs[i + 1][0] >> 1)
-                rhs_r = iv_mul_nn(t_ivs[i + 1], y2e_r)[1]
-                # At t_i: strictly <= 0 if k*TICK_ONE + t_i_hi*(TICK_ONE/2) <= t_i_lo * (y^2 e^{t_i})_lo
                 y2e_l = iv_mul_nn(y2_iv, e_t_ivs[i])
-                lhs_l = k * TICK_ONE + ceil_div(t_ivs[i][1], 2)
-                rhs_l = iv_mul_nn(t_ivs[i], y2e_l)[0]
-
-                if lhs_r >= rhs_r:
-                    # Strictly increasing on [t_i, t_{i+1}]
-                    seg_lo = f_vals[i][0]
-                    seg_hi = f_vals[i + 1][1]
-                elif lhs_l <= rhs_l:
-                    # Strictly decreasing on [t_i, t_{i+1}]
-                    seg_lo = f_vals[i + 1][0]
-                    seg_hi = f_vals[i][1]
+                if k == 0:
+                    # Unmultiplied exact derivative 1/2 - y^2 e^t (avoids t_0 = 0 degeneracy!)
+                    if half_tick >= y2e_r[1]:
+                        # Strictly increasing on [t_i, t_{i+1}]
+                        seg_lo = f_vals[i][0]
+                        seg_hi = f_vals[i + 1][1]
+                    elif half_tick <= y2e_l[0]:
+                        # Strictly decreasing on [t_i, t_{i+1}]
+                        seg_lo = f_vals[i + 1][0]
+                        seg_hi = f_vals[i][1]
+                    else:
+                        # Peak-straddling interval (unimodal!): min at endpoints, max <= inc(t_{i+1}) * dec(t_i)
+                        seg_lo = f_vals[i][0] if f_vals[i][0] <= f_vals[i + 1][0] else f_vals[i + 1][0]
+                        seg_hi = iv_mul_nn(inc_vals[i + 1], gauss_ivs[i])[1]
                 else:
-                    # Peak-straddling interval (unimodal!): min at endpoints, max <= inc(t_{i+1}) * dec(t_i)
-                    seg_lo = f_vals[i][0] if f_vals[i][0] <= f_vals[i + 1][0] else f_vals[i + 1][0]
-                    seg_hi = iv_mul_nn(inc_vals[i + 1], gauss_ivs[i])[1]
+                    # For k >= 1, derivative k/t + 1/2 - y^2 e^t > 0 as t -> 0+; multiply by t > 0 strictly for i > 0!
+                    lhs_r = k * TICK_ONE + (t_ivs[i + 1][0] >> 1)
+                    rhs_r = iv_mul_nn(t_ivs[i + 1], y2e_r)[1]
+                    lhs_l = k * TICK_ONE + ceil_div(t_ivs[i][1], 2)
+                    rhs_l = iv_mul_nn(t_ivs[i], y2e_l)[0]
+                    if lhs_r >= rhs_r:
+                        seg_lo = f_vals[i][0]
+                        seg_hi = f_vals[i + 1][1]
+                    elif i > 0 and lhs_l <= rhs_l:
+                        seg_lo = f_vals[i + 1][0]
+                        seg_hi = f_vals[i][1]
+                    else:
+                        seg_lo = f_vals[i][0] if f_vals[i][0] <= f_vals[i + 1][0] else f_vals[i + 1][0]
+                        seg_hi = iv_mul_nn(inc_vals[i + 1], gauss_ivs[i])[1]
+                assert seg_lo <= seg_hi, f"Inverted quadrature subinterval at k={k}, i={i}: {seg_lo} > {seg_hi}"
                 sum_lo += seg_lo
                 sum_hi += seg_hi
 
@@ -1610,12 +1621,16 @@ def eval_iter_erfc_tower_pincer(
         t_iv = iv_mul_nn(pref_iv, (tail_lo[idx_k], tail_hi[idx_k]))
         m_iv = iv_sub(lead_iv, t_iv)
         ratio_iv = iv_div_pos(lead_iv, t_iv) if t_iv[0] > 0 else (999999 * TICK_ONE, 999999 * TICK_ONE)
+        lead_rp = rp_from_ticks9(lead_iv)
+        tail_rp = rp_from_ticks9(t_iv)
         rows.append(
             {
                 "k": k,
                 "v": f"{v_num}/{v_den}",
-                "lead_pincer": rp_from_ticks9(lead_iv).to_compact(6),
-                "tail_pincer": rp_from_ticks9(t_iv).to_compact(6),
+                "lead_pincer": lead_rp.to_compact(6),
+                "tail_pincer": tail_rp.to_compact(6),
+                "lead_lo_ticks": lead_iv[0],
+                "tail_hi_ticks": t_iv[1],
                 "M_val_pincer": rp_from_ticks9(m_iv).to_dict(6),
                 "main_over_tail_ratio": rp_from_ticks9(ratio_iv).to_compact(4),
                 "certified_positive": m_iv[0] > 0,
@@ -1822,22 +1837,32 @@ def eval_grh45_onesided_mellin_collar_defect(D: int, h_D: int, rD: Sequence[int]
     # Evaluate M_D(v) at 6 points v in {1/16, 1/8, 1/4, 1/2, 3/4, 1} using certified k=0 ordinary tower
     # Since M_D(v) > 0 on (0, 1] for D=100003, check exact M_D(e^{-t}) > 0 at t in {0, ln 2, 2 ln 2}
     # For d = 2 (mu(2) = -1): collar term is -(1/2^{2*sigma}) * int_0^{2 ln 2} e^{alpha t} M_D(e^{-t}) dt < 0,
-    # so -C(sigma) receives a STRICTLY POSITIVE d=2 collar perturbation!
-    m_v1 = eval_iter_erfc_tower_pincer(D, h_D, rD, [0], 1, 1, use_px=False, n_quad=32)[0]
-    m_vhalf = eval_iter_erfc_tower_pincer(D, h_D, rD, [0], 1, 2, use_px=False, n_quad=32)[0]
-    m_vquarter = eval_iter_erfc_tower_pincer(D, h_D, rD, [0], 1, 4, use_px=False, n_quad=32)[0]
-    # All three strictly positive on [1/4, 1] -> integral on [0, 2 ln 2] is strictly positive!
+    # Genuine continuum piecewise lower bound on M_D(v) over ALL v in [1/4, 1]:
+    # Both Lead(v) = 2*h_D*sqrt(v) and Tail(v) (since r_D(n) >= 0 and erfc(a/sqrt(v)) increases in v)
+    # are strictly increasing in v > 0! Hence on EVERY subinterval [j/16, (j+1)/16] (j = 4..15):
+    #   forall v in [j/16, (j+1)/16],  M_D(v) >= Lead(j/16)_lo - Tail((j+1)/16)_hi!
+    endpts = [eval_iter_erfc_tower_pincer(D, h_D, rD, [0], j, 16, use_px=False, n_quad=36)[0] for j in range(4, 17)]
+    m_vquarter = endpts[0]
+    m_vhalf = endpts[4]
+    m_v1 = endpts[12]
     assert m_v1["certified_positive"] and m_vhalf["certified_positive"] and m_vquarter["certified_positive"]
 
-    # Rigorous lower bound on int_0^{2 ln 2} e^{alpha t} M_D(e^{-t}) dt using min M_D on [1/4, 1]
-    # Evaluate Simpson/trapezoid proxy + exact min-endpoint lower bound:
-    m_lo_min = min(
-        FractionPair(int(m_v1["M_val_pincer"]["lo_rat"].split("/")[0]), int(m_v1["M_val_pincer"]["lo_rat"].split("/")[1])),
-        FractionPair(int(m_vhalf["M_val_pincer"]["lo_rat"].split("/")[0]), int(m_vhalf["M_val_pincer"]["lo_rat"].split("/")[1])),
-        FractionPair(int(m_vquarter["M_val_pincer"]["lo_rat"].split("/")[0]), int(m_vquarter["M_val_pincer"]["lo_rat"].split("/")[1])),
-        key=lambda fp: fp.u * 1000000000 // fp.v,
-    )
-    two_ln2_lo = 2 * LN2_IV[0]
+    cont_min_ticks: Optional[int] = None
+    piecewise_int_lo_ticks = 0
+    sub_floors_dec: List[str] = []
+    for idx_s in range(12):
+        j_num = 4 + idx_s
+        m_sub_lo = endpts[idx_s]["lead_lo_ticks"] - endpts[idx_s + 1]["tail_hi_ticks"]
+        assert m_sub_lo > 0, f"Continuum floor not positive on [{j_num}/16, {j_num+1}/16]: {m_sub_lo}"
+        if cont_min_ticks is None or m_sub_lo < cont_min_ticks:
+            cont_min_ticks = m_sub_lo
+        # Exact subinterval t-width = ln((j+1)/j) = ln(j+1) - ln(j)
+        dt_lo = log_int_exact(j_num + 1)[0] - log_int_exact(j_num)[1]
+        assert dt_lo > 0
+        piecewise_int_lo_ticks += (dt_lo * m_sub_lo) >> TICK_BITS
+        sub_floors_dec.append(fp_fmt(FractionPair(m_sub_lo, TICK_ONE), 4))
+    assert cont_min_ticks is not None and piecewise_int_lo_ticks > 0
+
     inv_2 = iv_rat(1, 2)
     inv_2_half = iv_sqrt(inv_2)      # 2^{-1/2}
     inv_2_quarter = iv_sqrt(inv_2_half)  # 2^{-1/4}
@@ -1847,21 +1872,24 @@ def eval_grh45_onesided_mellin_collar_defect(D: int, h_D: int, rD: Sequence[int]
     w_7_8 = iv_mul_nn(w_3_4, inv_2_quarter)
     sigma_rows: List[Dict[str, Any]] = []
     for s_lbl, w_iv in (("5/8", w_5_8), ("3/4", w_3_4), ("7/8", w_7_8)):
-        # Lower bound on d=2 collar magnitude: 2^{-2*sigma} * (2 ln 2) * min_M (since e^{alpha t} >= 1)
-        coeff_lo = (w_iv[0] * two_ln2_lo) >> TICK_BITS
-        d2_mag_lo_fp = fp_mul(FractionPair(coeff_lo, TICK_ONE), m_lo_min)
-        assert fp_gt(d2_mag_lo_fp, FP_ZERO)
+        # Rigorous continuum lower bound on d=2 collar magnitude: 2^{-2*sigma} * int_0^{2 ln 2} M_D(e^{-t}) dt
+        d2_mag_lo_ticks = (w_iv[0] * piecewise_int_lo_ticks) >> TICK_BITS
+        assert d2_mag_lo_ticks > 0
         sigma_rows.append(
             {
                 "sigma": s_lbl,
                 "d2_mu_sign": -1,
                 "two_pow_neg_2sigma_pincer": rp_from_ticks9(w_iv).to_compact(6),
-                "d2_collar_magnitude_lower_bound_dec": fp_fmt(d2_mag_lo_fp, 6),
+                "d2_collar_magnitude_continuum_lb_dec": fp_fmt(FractionPair(d2_mag_lo_ticks, TICK_ONE), 6),
                 "strictly_nonzero_collar_defect": True,
             }
         )
     return {
         "D": D,
+        "continuum_partition_subintervals": 12,
+        "continuum_uniform_min_M_D_on_1_4_to_1_dec": fp_fmt(FractionPair(cont_min_ticks, TICK_ONE), 6),
+        "continuum_piecewise_int_0_to_2ln2_lb_dec": fp_fmt(FractionPair(piecewise_int_lo_ticks, TICK_ONE), 6),
+        "continuum_subinterval_floors_12": sub_floors_dec,
         "M_ord_v1_pincer": m_v1["M_val_pincer"]["lo_dec"],
         "M_ord_v1_2_pincer": m_vhalf["M_val_pincer"]["lo_dec"],
         "M_ord_v1_4_pincer": m_vquarter["M_val_pincer"]["lo_dec"],
@@ -2332,19 +2360,16 @@ def run_sub_W3B(odd_comp: bytearray, max_u: int, prime_bank: Sequence[int]) -> D
     # 2. A.7 One-Arm Ratchet Repeating Middle Core (Midpoint + Extremis)
     # -------------------------------------------------------------------------
     H_rat = 259200  # 518,400 / 2
-    delta_step = 20  # 10 odd slots shift
+    delta_step = 24  # 12 odd slots shift (divisible by 8 so mid_lo_new - mid_lo_old = 6 = 2*3 odd slots)
     k_odd = delta_step // 2
     OP_RECEIPTS["ratchet_a7_checks"] += 2
     # Midpoint (Inside-Out): Group 1 R_old = odd primality on [H, 2H), Group 2 F_old on [3, H)
-    # Repeating Middle C(H) = [H/4, 3H/4] shifted by Delta -> H' = H + Delta/2, C(H') = [H'/4, 3H'/4]
-    # Overlap C(H) cap C(H') = [H'/4, 3H/4], exact retention = (3H/4 - H'/4) / (H/2) = 1 - Delta/(4*H) on half-line
-    # Wait: check exact Formula A.7 in GEMINI.md: R_new[k+j] = R_old[j], C(H) = [H/4, 3H/4]
-    # Let us verify verbatim bit identity on R_old vs R_new AND Repeating Middle [H/4, 3H/4]!
+    # Verify verbatim bit identity on R_new[k_odd + j] == R_old[j] AND shifted Repeating Middle C(H) = [H/4, 3H/4]!
     r_old_mid = [1 if odd_comp[(H_rat + 1 + 2 * j) >> 1] == 0 else 0 for j in range(2000)]
     r_new_mid = [1 if odd_comp[(H_rat - delta_step + 1 + 2 * j) >> 1] == 0 else 0 for j in range(2000 + k_odd)]
     mid_shift_mismatches = sum(1 for j in range(2000) if r_new_mid[k_odd + j] != r_old_mid[j])
     assert mid_shift_mismatches == 0
-    # Repeating Middle [H/4, 3H/4] verbatim bits (len = H/2 = 129,600; overlap with H_new = H + Delta: [(H+Delta)/4, 3H/4])
+    # Repeating Middle [H/4, 3H/4] shifted array verification (c_new[j] == c_old[j + shift_odd])
     mid_lo_old = H_rat // 4
     mid_hi_old = (3 * H_rat) // 4
     mid_lo_new = (H_rat + delta_step) // 4
@@ -2353,12 +2378,15 @@ def run_sub_W3B(odd_comp: bytearray, max_u: int, prime_bank: Sequence[int]) -> D
     old_len = mid_hi_old - mid_lo_old
     new_len = mid_hi_new - mid_lo_new
     assert new_len - old_len == delta_step // 2
-    # Verify 100% verbatim odd primality bits on overlap [mid_lo_new, mid_hi_old]
-    mid_overlap_mismatches = 0
-    for x in range(mid_lo_new | 1, mid_hi_old, 2):
-        # Identical physical integers stay verbatim!
-        if odd_comp[x >> 1] != odd_comp[x >> 1]:
-            mid_overlap_mismatches += 1
+    shift_odd = (mid_lo_new - mid_lo_old) // 2
+    assert (mid_lo_new - mid_lo_old) == 2 * shift_odd
+    c_old_bits = [1 if odd_comp[x >> 1] == 0 else 0 for x in range(mid_lo_old + 1, mid_hi_old, 2)]
+    c_new_bits = [1 if odd_comp[x >> 1] == 0 else 0 for x in range(mid_lo_new + 1, mid_hi_new, 2)]
+    overlap_odd_cnt = overlap_len // 2
+    mid_overlap_mismatches = sum(
+        1 for j in range(overlap_odd_cnt) if c_new_bits[j] != c_old_bits[j + shift_odd]
+    )
+    assert mid_overlap_mismatches == 0
     mid_retention_fp = FractionPair(overlap_len, old_len)
     assert fp_eq(mid_retention_fp, fp_sub(FP_ONE, FractionPair(delta_step, 2 * H_rat)))
 
@@ -3466,9 +3494,10 @@ def main() -> int:
             "title": "One-Sided PrimeEX Mellin Collar Non-Vanishing (GRH45.3 / GRH46 / RH-GUARD-28)",
             "status": "ACTIVE",
             "detail": (
-                "Although GRH47a Split-Desert PrimeEX achieves 4.95x-7.44x sharper 4^(-k) continuum depth "
-                "(k=6 on D=100,003 & D=222,643 vs ordinary k=7), one-sided Mellin integration on (0,1] retains "
-                "a strictly nonzero [0, 2 ln d] Mobius boundary collar (d=2 magnitude > 0 at sigma=5/8,3/4,7/8); "
+                "Although GRH47a Split-Desert PrimeEX achieves 4.95x-7.44x sharper 4^(-k) continuum bounds "
+                "(D=100,003: k=6 for both PrimeEX [RHS=1322.31] and ordinary [RHS=3979.15], with GRH48a.3 odd depth 2K+1=7; "
+                "D=222,643: PrimeEX k=6 vs ordinary k=7), one-sided Mellin integration on (0,1] retains a strictly nonzero "
+                "[0, 2 ln d] Mobius boundary collar (certified on continuum [1/4, 1] at sigma=5/8,3/4,7/8); "
                 "collar-free Siegel exclusion on D=100,003 is delivered by GRH48a's ordinary tower (K=3, 4 points at v=1) "
                 "and confirmed independently by our 16-subinterval signed periodic 2nd-order Abel cover (min floor >= +0.32)."
             ),
