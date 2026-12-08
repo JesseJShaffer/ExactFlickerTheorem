@@ -1,6 +1,6 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.16.0` / `167`-Module Spine)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.17.0` / `168`-Module Spine)
 
-- **Version:** `v3.16.0` (Pillar 33 — Canonical `#166` Additive Semantic Hardening + New Stage-6 `#167` `MinimalAnchorValuationLockAndMirroredGramBridge` + Run 44, Saito `v29` & Factorial-Bisected Exponent Tail Receiver Lean 4.36 Consolidation [`167` Canonical Modules = `152` Pure Discrete / `15` Quarantined `ℝ`/`ℂ`])
+- **Version:** `v3.17.0` (Pillar 34 — New Canonical Stage-6 `#168` `PromotedConditionalResidualAndAllDegreeBonferroniBridge` + Run 45 & Saito `v30` Lean 4.36 Consolidation [`168` Canonical Modules = `153` Pure Discrete / `15` Quarantined `ℝ`/`ℂ`])
 - **Date:** `2026-12-08`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#167`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#168`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..167
+  moduleIndex        : Nat           -- 1..168
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -248,6 +248,7 @@ structure CanonicalNamespaceStructure where
 | `#165` | 6 | `LimitsAndBounds` | `PrimeGaps` | `PhysicalSupportAndPointwiseFlicker` | `LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker` | `false` |
 | `#166` | 6 | `LimitsAndBounds` | `PrimeGaps` | `FAPAPrimorialContinuationAndValuationBridge` | `LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge` | `false` |
 | `#167` | 6 | `LimitsAndBounds` | `PrimeGaps` | `MinimalAnchorValuationLockAndMirroredGramBridge` | `LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge` | `false` |
+| `#168` | 6 | `LimitsAndBounds` | `PrimeGaps` | `PromotedConditionalResidualAndAllDegreeBonferroniBridge` | `LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge` | `false` |
 
 ---
 
@@ -440,3 +441,16 @@ Paired with additive semantic hardening of canonical Stage-6 `#166` (`LimitsAndB
 | `41-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.NonnegativeSplitBonferroniAndPriority7ObstructionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.NonnegativeSplitBonferroniAndPriority7ObstructionBridge` | `false` |
 | `41-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar33Run44SaitoV29V316MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar33Run44SaitoV29V316MasterBundle` | `false` |
 | `41-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.OneSidedFejerWeilAndQuotientFirstPrimeEXBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.OneSidedFejerWeilAndQuotientFirstPrimeEXBridge` | `false` |
+
+---
+
+## 17. Opt-In Research Namespace Addendum — Run 45 + Saito `v30` (`v3.17.0` / Pillar 34, `4` New Research Modules + `#168` Canonical)
+
+Paired with new canonical Stage-6 `#168` (`LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge`, `500`L, `36` public theorems: universal all-degree factorial-scaled Bonferroni & `kFlex` exact selector, promoted conditional residual & prefix-difference overlap receiver, explicit bank-relative vs. physical `PA–PA` completeness separation + `x = 35` counterexample, promoted prefix inheritance, 3-branch mirrored joint pulse, and K-orial vs. power-primorial disambiguation), the `4` opt-in research modules promoted in `v3.17.0` (Pillar 34 — consolidating `Run 45` and `Saito v30`) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`3` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, `0 Classical`) and `RiemannHypothesisResearch` (`1` strictly pure-`ℕ`/`ℤ`/`ℚ` module, `0 ℝ/ℂ`, `0 Classical`):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `42-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.NonSingletonMacroStripAndPrefixSufficiencyBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.NonSingletonMacroStripAndPrefixSufficiencyBridge` | `false` |
+| `42-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.KFlexRankAdaptiveBilateralAndSameArmLPFBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.KFlexRankAdaptiveBilateralAndSameArmLPFBridge` | `false` |
+| `42-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar34Run45SaitoV30V317MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar34Run45SaitoV30V317MasterBundle` | `false` |
+| `42-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.WaveSegmentFejerSlidingWindowAndPoleCancelledWeilBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.WaveSegmentFejerSlidingWindowAndPoleCancelledWeilBridge` | `false` |

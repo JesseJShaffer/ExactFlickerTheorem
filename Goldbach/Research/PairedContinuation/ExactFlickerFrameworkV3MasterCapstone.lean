@@ -17,9 +17,10 @@ public import Goldbach.Research.PairedContinuation.Pillar30Run40V313MasterBundle
 public import Goldbach.Research.PairedContinuation.Pillar31Run41Run42V314MasterBundle
 public import Goldbach.Research.PairedContinuation.Pillar32Run43SaitoV28V315MasterBundle
 public import Goldbach.Research.PairedContinuation.Pillar33Run44SaitoV29V316MasterBundle
+public import Goldbach.Research.PairedContinuation.Pillar34Run45SaitoV30V317MasterBundle
 
 /-!
-# ExactFlickerTheorem `v3.16.0` Continuation Master Capstone (Pillars 1–33 & Kurama Tails 1–8)
+# ExactFlickerTheorem `v3.17.0` Continuation Master Capstone (Pillars 1–34 & Kurama Tails 1–8)
 
 Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` analytic imports, `0` forbidden tokens) continuation capstone
 importing the frozen `875`-line `v1–v3.0.0` capstone `ExactFlickerFrameworkMasterCapstone`
@@ -80,6 +81,7 @@ open Pillar30Run40V313MasterBundle
 open Pillar31Run41Run42V314MasterBundle
 open Pillar32Run43SaitoV28V315MasterBundle
 open Pillar33Run44SaitoV29V316MasterBundle
+open Pillar34Run45SaitoV30V317MasterBundle
 
 set_option autoImplicit false
 @[expose] public section
@@ -702,6 +704,47 @@ theorem exactFlickerTheorem_v3_16_0_master_capstone :
     ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32⟩
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
     h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, pillar33_run44_saito_v29_v316_master_bridge⟩
+
+/-- **Pillar 34 (`Run 45 + Saito v30` / `v3.17.0`) Master Bridge:** pure-discrete
+    (`ℕ`/`ℤ`/`ℚ`, zero continuous imports) consolidation (new canonical Stage-6 `#168` +
+    `42-M1a` + `42-M1b` + `42-M3`): universal all-degree factorial-scaled Bonferroni & `kFlex`
+    exact selector, promoted conditional residual & prefix-difference overlap credit receiver,
+    explicit bank-relative vs. physical `PA–PA` completeness separation (`x = 35` counterexample),
+    physically complete `MacroStripCertificate` & `45-PREFIX` horizon ladder `m(1..15)`, and
+    physical product-horizon arm rank ceiling & per-source cofactor-adaptive rank contraction. -/
+def Pillar34Run45SaitoV30V317MasterBridge : Prop := Pillar34MasterBundle
+
+/-- Unconditional proof of `Pillar34Run45SaitoV30V317MasterBridge`. -/
+theorem pillar34_run45_saito_v30_v317_master_bridge : Pillar34Run45SaitoV30V317MasterBridge :=
+  pillar34_run45_saito_v30_v317_master_bundle
+
+/-- **ExactFlickerTheorem `v3.17.0` Master Capstone (Pillars 1–34 & Kurama Tails 1–8 Sealed):**
+    combines the `v3.16.0` Pillars `1–33` + `KuramaTails1To8Sealed` master capstone with Pillar `34`
+    (`Run 45 + Saito v30` / `v3.17.0`), 100% pure discrete (`ℕ`/`ℤ`/`ℚ`), zero forbidden tokens,
+    and zero edits to Pillars `1–33`. -/
+theorem exactFlickerTheorem_v3_17_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge ∧
+    Pillar14Run21SingleSumUnifiedLadderSelbergAndReversePlacementBridge ∧
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge ∧
+    Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge ∧ Pillar17Run24V3MasterBridge ∧
+    Pillar18Run25V31MasterBridge ∧ Pillar19Run26V32MasterBridge ∧ KuramaTails1To8Sealed ∧
+    Pillar20Run27V33MasterBridge ∧ Pillar21Run28V34MasterBridge ∧ Pillar22Run29V35MasterBridge ∧
+    Pillar23Run30V36MasterBridge ∧ Pillar24Run31V37MasterBridge ∧
+    Pillar25Run32V38MasterBridge ∧ Pillar26Run33V39MasterBridge ∧
+    Pillar27Run34V310MasterBridge ∧ Pillar28Run35V311MasterBridge ∧
+    Pillar29Run36V312MasterBridge ∧ Pillar30Run40V313MasterBridge ∧
+    Pillar31Run41Run42V314MasterBridge ∧ Pillar32Run43SaitoV28V315MasterBridge ∧
+    Pillar33Run44SaitoV29V316MasterBridge ∧ Pillar34Run45SaitoV30V317MasterBridge := by
+  rcases exactFlickerTheorem_v3_16_0_master_capstone with
+    ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
+    h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, pillar34_run45_saito_v30_v317_master_bridge⟩
 
 end
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone
