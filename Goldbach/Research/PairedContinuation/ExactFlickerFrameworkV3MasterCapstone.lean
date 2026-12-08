@@ -14,9 +14,10 @@ public import Goldbach.Research.PairedContinuation.Pillar27Run34V310MasterBundle
 public import Goldbach.Research.PairedContinuation.Pillar28Run35V311MasterBundleBridge
 public import Goldbach.Research.PairedContinuation.Pillar29Run36V312MasterBundleBridge
 public import Goldbach.Research.PairedContinuation.Pillar30Run40V313MasterBundle
+public import Goldbach.Research.PairedContinuation.Pillar31Run41Run42V314MasterBundle
 
 /-!
-# ExactFlickerTheorem `v3.13.0` Continuation Master Capstone (Pillars 1–30 & Kurama Tails 1–8)
+# ExactFlickerTheorem `v3.14.0` Continuation Master Capstone (Pillars 1–31 & Kurama Tails 1–8)
 
 Pure-discrete (`ℕ`/`ℤ`/`ℚ`, `0` analytic imports, `0` forbidden tokens) continuation capstone
 importing the frozen `875`-line `v1–v3.0.0` capstone `ExactFlickerFrameworkMasterCapstone`
@@ -44,7 +45,11 @@ Catalan & wave-segment consolidation — exact bilateral `G2` `(2, 2)` residual 
 tail chiral barycentric bounds & `668,737,431 / 10^9 < 1` uniform `η`-lock, concrete threshold
 witnesses `N = 63,113`, `396,438`, `1,475,884`, `3,387,171` & `23#` cofactor ladder `< 1 / 2`,
 and certified guardrails `R40A-GUARD-W1-01..04`, `R40A-GUARD-W2-01..03`, `R40A-GUARD-W3-01..04`,
-`V24-GUARD-W1-1..4`).
+`V24-GUARD-W1-1..4`), and `Pillar31Run41Run42V314MasterBundle` (`39-M3`, Run `41 + 42` / `v3.14.0`
+Pillar 31: canonical `#165` physical support, pointwise square-onset flicker, `C_coupled` & sharp
+Burau cap, `39-M1a` open square-shell partition, `#161`-wired all-rank `U_6`, `S08` zero-cap OMC6,
+and `39-M1b` `FG1`–`FG5` marked Fuss–Catalan, universal odd bilateral Geode `P_{2m+1} ≤ 0`, and
+all-order cototient prime-power boundary equivalence).
 -/
 
 namespace ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone
@@ -63,6 +68,7 @@ open Pillar27Run34V310MasterBundleBridge
 open Pillar28Run35V311MasterBundleBridge
 open Pillar29Run36V312MasterBundleBridge
 open Pillar30Run40V313MasterBundle
+open Pillar31Run41Run42V314MasterBundle
 
 set_option autoImplicit false
 @[expose] public section
@@ -558,6 +564,46 @@ theorem exactFlickerTheorem_v3_13_0_master_capstone :
     ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29⟩
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
     h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, pillar30_run40_v313_master_bridge⟩
+
+/-- **Pillar 31 (`Run 41 + Run 42` / `v3.14.0`) Master Bridge:** pure-discrete (`ℕ`/`ℤ`/`ℚ`, zero
+    continuous imports) consolidation (`#165` + `39-M1a` + `39-M1b` + `39-M3`): wave-segment
+    congruence duality, pointwise square-onset flicker, masked physical tail & `C_coupled`, sharp
+    local pure-`ℕ` Burau descent, all-`N` open square-shell disjoint partition, `#161`-wired
+    all-rank `U_6(r)`, bilateral `S08` & zero-cap OMC6 receipts, `FG1`–`FG5` marked Fuss–Catalan
+    recurrence, unconditional all-`m` odd bilateral Geode `P_{2m+1}(a, b) ≤ 0`, all-order cototient
+    prime-power boundary equivalence, and certified `R41`/`R42` `W1` & `W_SET` guardrails. -/
+def Pillar31Run41Run42V314MasterBridge : Prop := Pillar31MasterBundle
+
+/-- Unconditional proof of `Pillar31Run41Run42V314MasterBridge`. -/
+theorem pillar31_run41_run42_v314_master_bridge : Pillar31Run41Run42V314MasterBridge :=
+  pillar31_run41_run42_v314_master_bundle
+
+/-- **ExactFlickerTheorem `v3.14.0` Master Capstone (Pillars 1–31 & Kurama Tails 1–8 Sealed):**
+    combines the `v3.13.0` Pillars `1–30` + `KuramaTails1To8Sealed` master capstone with Pillar `31`
+    (`Run 41 + Run 42` / `v3.14.0`), 100% pure discrete (`ℕ`/`ℤ`/`ℚ`), zero forbidden tokens, and
+    zero edits to Pillars `1–30`. -/
+theorem exactFlickerTheorem_v3_14_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge ∧
+    Pillar14Run21SingleSumUnifiedLadderSelbergAndReversePlacementBridge ∧
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge ∧
+    Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge ∧ Pillar17Run24V3MasterBridge ∧
+    Pillar18Run25V31MasterBridge ∧ Pillar19Run26V32MasterBridge ∧ KuramaTails1To8Sealed ∧
+    Pillar20Run27V33MasterBridge ∧ Pillar21Run28V34MasterBridge ∧ Pillar22Run29V35MasterBridge ∧
+    Pillar23Run30V36MasterBridge ∧ Pillar24Run31V37MasterBridge ∧
+    Pillar25Run32V38MasterBridge ∧ Pillar26Run33V39MasterBridge ∧
+    Pillar27Run34V310MasterBridge ∧ Pillar28Run35V311MasterBridge ∧
+    Pillar29Run36V312MasterBridge ∧ Pillar30Run40V313MasterBridge ∧
+    Pillar31Run41Run42V314MasterBridge := by
+  rcases exactFlickerTheorem_v3_13_0_master_capstone with
+    ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
+    h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, pillar31_run41_run42_v314_master_bridge⟩
 
 end
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone

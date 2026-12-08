@@ -595,9 +595,21 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Mathlib.Data.Finset.Card",
         "Mathlib.Data.Nat.Prime.Basic",
     ], False),
+    # v3.14.0 (Pillar 31) Canonical Stage-6 Promotion (#165) — Physical Support, Pointwise Flicker, C_coupled & Sharp Burau Cap
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker", [
+        "LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
 ]
 
 # Backward-compatibility aliases
+MODULES_165 = MODULES_145
 MODULES_164 = MODULES_145
 MODULES_163 = MODULES_145
 MODULES_159 = MODULES_145
@@ -1170,12 +1182,12 @@ def run_audit(
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 164:
-        errors.append(f"Expected 164 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 165:
+        errors.append(f"Expected 165 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_164, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_165, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -1447,7 +1459,7 @@ def run_audit(
         if priv_imps:
             errors.append(
                 f"{mod}: undeclared private `import` lines forbidden: {priv_imps} "
-                f"(all imports must be declared `public import`s in MODULES_164)"
+                f"(all imports must be declared `public import`s in MODULES_165)"
             )
         if re.search(r"(?m)^\s*(?:public\s+)?import\s+ExactFlickerTheorem\.", masked):
             errors.append(f"{mod}: NS-1 violation (`import ExactFlickerTheorem.*` forbidden)")
@@ -1668,13 +1680,13 @@ def run_audit(
         )
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_164:
+    for _, stg_name, _, _, _ in MODULES_165:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_164 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_164 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_164 if s == 11 and not q)
-    main_backbone_count = sum(1 for s, *_ in MODULES_164 if s <= 8)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_165 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_165 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_165 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_165 if s <= 8)
     today_iso = utc_today_iso()
 
     report: Dict[str, object] = {
@@ -1782,7 +1794,7 @@ def run_audit(
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
                 "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
                 "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (149 discrete / 15 quarantined)",
+                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (150 discrete / 15 quarantined)",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -1798,7 +1810,7 @@ def run_audit(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 164-module DAG, 4-wall quarantine & research debt ratchet (v1.17.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 165-module DAG, 4-wall quarantine & research debt ratchet (v1.17.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",

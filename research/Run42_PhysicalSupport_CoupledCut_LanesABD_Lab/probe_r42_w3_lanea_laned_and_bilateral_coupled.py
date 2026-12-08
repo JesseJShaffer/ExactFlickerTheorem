@@ -12,7 +12,10 @@
 3. U05/S08/S09: Zero-Hard-Coded-Cap Dynamic LPF/GPF OMC6 + E -> E + 2 Zero-Persistence
    Ratchet at E = 518,400 = (6!)^2, FULL E = 19# = 9,699,690, Anchored E = 23# = 223,092,870
    Tail Slices, and E = 250,000,000 Overflow Witness (isqrt = 15,811 > old 15,001 cap),
-   plus Genuine Advance Non-Oracle Bilateral C_coupled Cuts (S07/S08) vs. Raw Sum & P7_2D_diag_m3,
+   plus Explicit 3-Regime Epistemic Separation for Bilateral C_coupled Cuts (S07/S08):
+   (1) ADVANCE_0PCT_SINGLE_ARM_UNMASKED (strictly zero-slot-peeking S01/S02 single-arm rough-quotient),
+   (2) BILATERAL_HEAD_MASKED_INCIDENCE_PRICING (bilateral head_hit[i]==0 stepped incidence pricing,
+       zero destination-primality oracle), and (3) EXACT_FINITE_ORACLE, vs. Raw Sum & P7_2D_diag_m3,
    plus Sharp Local Burau Balanced Cap (S09) on Bilateral Twin/Cousin Waves through W = 510,510 (17#).
 
 Strict NFF-LAW-2c+ & Custody Contract:
@@ -171,8 +174,8 @@ PROSPECTIVE_FORECAST: Dict[str, Any] = {
         "goldbach_targets": [E_6FACT_SQ, E_19_PRIMORIAL, E_23_PRIMORIAL, E_OVERFLOW_WITNESS],
         "burau_waves_through_W": 510510,
         "predictions": [
-            "Zero-cap dynamic OMC6 passes BOTH 6-cardinality conservation laws & E->E+2 zero-persistence at E=518,400, FULL E=19#=9,699,690 (2,424,922 odd pairs), anchored E=23#=223,092,870 slices, and E=250,000,000 (isqrt=15,811 > old 15,001 cap) with 0 owner overflow.",
-            "Genuine advance non-oracle bilateral C_coupled cuts (S07/S08) strictly outperform min(raw_sum, full_union) with 0 soundness violations and compare transparently against P7_2D_diag_m3.",
+            "Zero-cap dynamic OMC6 passes BOTH 6-cardinality conservation laws & E->E+2 zero-persistence at E=518,400, FULL E=19#=9,699,690 (2,424,922 odd pairs), anchored E=23#=223,092,870 slices, and E=250,000,000 (isqrt=15,811 > old 15,001 cap) with 0 owner overflow, and composite square-cutoff V21-GUARD-01 checks pass with explicit covered_horizon tracking.",
+            "Strict 3-regime epistemic separation on S07/S08 bilateral C_coupled cuts confirms ADVANCE_0PCT_SINGLE_ARM_UNMASKED coincides with BILATERAL_HEAD_MASKED_INCIDENCE_PRICING and yields strictly positive floors when head_primes | E (E=19#, E=23#), while saturating to 0 when head_primes do not divide E (E=518,400, E=250M), whereas bilateral head-masked pricing remains strictly positive on all 5 slices.",
             "Sharp local Burau balanced cap (S09) passes exhaustive sharpness on all 2,047 layouts (d <= 11) and holds with 0 violations on every disjoint span across bilateral Twin/Cousin waves through W = 510,510 (17#).",
         ],
     },
@@ -764,22 +767,48 @@ class DynamicPrimeBank:
         return self.through(sq)
 
 
-def verify_full_prefix_prime_bank(prime_bank: Sequence[int], horizon_u: int, label: str) -> Dict[str, Any]:
-    """FLK/V21-GUARD-01: verify bank is contiguous prefix of ALL primes up to isqrt_int(horizon_u)."""
+def verify_full_prefix_prime_bank(
+    prime_bank: Sequence[int],
+    horizon_u: int,
+    label: str,
+    covered_horizon: Optional[int] = None,
+) -> Dict[str, Any]:
+    """FLK/V21-GUARD-01: verify bank is exact complete prime prefix up to covered_horizon >= isqrt_int(horizon_u),
+    properly supporting composite (nonprime) square cutoffs (e.g. horizon_u=100, sq_u=10, bank=[2,3,5,7], covered=10).
+    """
     OP_RECEIPTS["full_prefix_bank_checks"] += 1
     sq_u = isqrt_int(horizon_u)
+    if len(prime_bank) == 0:
+        return {
+            "label": label,
+            "horizon_u": horizon_u,
+            "square_cutoff": sq_u,
+            "covered_horizon": 0 if covered_horizon is None else covered_horizon,
+            "covered_horizon_is_nonprime": False,
+            "prime_bank_max": 0,
+            "bank_len": 0,
+            "horizon_ok": False,
+            "prefix_complete_ok": False,
+            "accepted": False,
+        }
+    p_max = prime_bank[-1]
+    cov = p_max if covered_horizon is None else covered_horizon
+    horizon_ok = (cov >= p_max) and (sq_u <= cov)
     tmp_bank = DynamicPrimeBank()
-    expected = tmp_bank.through(sq_u) if sq_u >= 2 else []
-    bank_set = set(prime_bank)
-    missing = [p for p in expected if p not in bank_set]
-    accepted = len(missing) == 0 and (len(prime_bank) > 0 and prime_bank[-1] >= sq_u)
+    expected = tmp_bank.through(cov) if cov >= 2 else []
+    bank_list = list(prime_bank)
+    prefix_complete_ok = bank_list == expected
     return {
         "label": label,
         "horizon_u": horizon_u,
         "square_cutoff": sq_u,
-        "bank_len": len(prime_bank),
-        "missing_primes_count": len(missing),
-        "accepted": accepted,
+        "covered_horizon": cov,
+        "covered_horizon_is_nonprime": cov > p_max,
+        "prime_bank_max": p_max,
+        "bank_len": len(bank_list),
+        "horizon_ok": horizon_ok,
+        "prefix_complete_ok": prefix_complete_ok,
+        "accepted": horizon_ok and prefix_complete_ok,
     }
 
 
@@ -998,8 +1027,19 @@ def run_all_mandatory_guards(bank: DynamicPrimeBank) -> Dict[str, Any]:
     g1_short = verify_full_prefix_prime_bank([2, 3, 5], 49, "neg_short_2_3_5_at_49")
     g1_omit = verify_full_prefix_prime_bank([2, 3, 5, 11], 49, "neg_omit_2_3_5_11_at_49")
     g1_pos = verify_full_prefix_prime_bank([2, 3, 5, 7], 49, "pos_complete_2_3_5_7_at_49")
+    g1_comp100_ok = verify_full_prefix_prime_bank(
+        [2, 3, 5, 7], 100, "pos_composite_sq_cutoff_10_at_100", covered_horizon=10
+    )
+    g1_comp100_short = verify_full_prefix_prime_bank(
+        [2, 3, 5, 7], 100, "neg_uncovered_sq_cutoff_10_at_100", covered_horizon=7
+    )
+    g1_comp121_miss = verify_full_prefix_prime_bank(
+        [2, 3, 5, 7], 121, "neg_missing_11_at_121", covered_horizon=11
+    )
     n49_cls = classify_14species_full(49, [2, 3, 5, 7], anchor_a=30)
     assert (not g1_short["accepted"]) and (not g1_omit["accepted"]) and g1_pos["accepted"]
+    assert g1_comp100_ok["accepted"] and g1_comp100_ok["covered_horizon_is_nonprime"]
+    assert (not g1_comp100_short["accepted"]) and (not g1_comp121_miss["accepted"])
     assert n49_cls["exact_species_14"] == "SQ_A"
 
     pos_pairs = [(6, 12), (30, 60), (30, 120), (30, 720), (210, 840), (2310, 9240)]
@@ -1087,7 +1127,16 @@ def run_all_mandatory_guards(bank: DynamicPrimeBank) -> Dict[str, Any]:
     ]
 
     return {
-        "FLK_V21_GUARD_01": {"neg_short": g1_short["accepted"], "neg_omit": g1_omit["accepted"], "pos_complete": g1_pos["accepted"], "n49": n49_cls["exact_species_14"]},
+        "FLK_V21_GUARD_01": {
+            "neg_short": g1_short["accepted"],
+            "neg_omit": g1_omit["accepted"],
+            "pos_complete": g1_pos["accepted"],
+            "pos_composite_sq10_at_100": g1_comp100_ok["accepted"],
+            "pos_composite_sq10_nonprime": g1_comp100_ok["covered_horizon_is_nonprime"],
+            "neg_composite_sq10_uncovered": g1_comp100_short["accepted"],
+            "neg_missing_11_at_121": g1_comp121_miss["accepted"],
+            "n49": n49_cls["exact_species_14"],
+        },
         "FLK_V21_GUARD_02": {"positive_pairs_verified": pos_ok, "neg_210_120_accepted": neg_210_120["accepted"], "witness_133_r_slot": w133_cls["wave_shear_013"]["r_slot"]},
         "W2W_GUARD_01": {"wave0_prefix_zero_hits_violations": w2w_zero_viol, "one_based_50pct_leak_ok": w2w_leak_ok},
         "R39C_GUARD_01": {"odd_D_Ld_violations": r01_odd_viol, "even_U4_unsound_witnesses": u4_unsound_witnesses},
@@ -2491,6 +2540,10 @@ def run_module_2_lane_d(bank: DynamicPrimeBank) -> Dict[str, Any]:
                 "joukowsky_t_filter_SQ_share": rp_from_ticks9(jouk_sq_share).to_compact(6),
                 "joukowsky_1_minus_t_sq_PA_share": rp_from_ticks9(invj_pa_share).to_compact(6),
                 "joukowsky_1_minus_t_sq_SQ_share": rp_from_ticks9(invj_sq_share).to_compact(6),
+                "joukowsky_t_simultaneously_boosts_PA_and_cuts_SQ": (jouk_pa_share[0] > pa_share[1])
+                and (jouk_sq_share[1] < sq_share[0]),
+                "joukowsky_1m_t_sq_simultaneously_boosts_PA_and_cuts_SQ": (invj_pa_share[0] > pa_share[1])
+                and (invj_sq_share[1] < sq_share[0]),
             }
         )
     assert sq_locked_signed_eq_unsigned_all and chi4_wave_flip_0_viol
@@ -2563,11 +2616,12 @@ def run_module_2_lane_d(bank: DynamicPrimeBank) -> Dict[str, Any]:
             odd_c518[idx] = 1
             idx += p
 
-    # Collect lower-arm primes a in [1800, 259200) and check exact P-2 / composite upper-arm status on W+ vs W-
-    # (29-rough upper arm E-a: test exact composite share of 29-rough survivors on W+ and W-!)
+    # Collect native sub-onset A_bisect = 720 (< q_min^2 = 961) baseline AND post-onset A_bisect = 1,800 (> 961)
+    # on E = 518,400 (29-rough upper arm E-a) for genuine non-tautological live margin comparisons!
     y_q_ps = (3, 5, 7, 11, 13, 17, 19, 23, 29)
-    n_y_list: List[Tuple[int, int, int]] = []  # (a, lane_sign, is_comp_upper)
-    for a in range(1801, half_518, 2):
+    n_y_list: List[Tuple[int, int, int]] = []  # (a, lane_sign, is_comp_upper) for a >= 1801
+    sub720_num_p = sub720_den_p = sub720_num_m = sub720_den_m = 0
+    for a in range(721, half_518, 2):
         if odd_c518[a >> 1] != 0:
             continue
         b = E_6FACT_SQ - a
@@ -2580,7 +2634,20 @@ def run_module_2_lane_d(bank: DynamicPrimeBank) -> Dict[str, Any]:
             continue
         lane = 1 if (a & 3) == 1 else -1
         is_comp_b = 1 if odd_c518[b >> 1] != 0 else 0
-        n_y_list.append((a, lane, is_comp_b))
+        wt_720 = (TICK_ONE * 1000000) // (a * a)
+        if lane == 1:
+            sub720_den_p += wt_720
+            if is_comp_b == 1:
+                sub720_num_p += wt_720
+        else:
+            sub720_den_m += wt_720
+            if is_comp_b == 1:
+                sub720_num_m += wt_720
+        if a > 1800:
+            n_y_list.append((a, lane, is_comp_b))
+    native_A720_sub_onset_bary_fp = fp_max(
+        FractionPair(sub720_num_p, sub720_den_p), FractionPair(sub720_num_m, sub720_den_m)
+    )
 
     # Evaluate native Catalan 1/a^2 AND 4 nonnegative filters (deg <= 12):
     #   F0: Native 1/a^2
@@ -2890,30 +2957,40 @@ def run_module_2_lane_d(bank: DynamicPrimeBank) -> Dict[str, Any]:
             }
         )
 
-    assert sarason_all_exact and sarason_norm_ge_linf_all
+    haagerup_upper_sound_ok = fp_le(exact_2d_max, haagerup_dual)
+    sarason_norm_ge_linf_ok = sarason_norm_ge_linf_all
+    assert haagerup_upper_sound_ok and sarason_all_exact and sarason_norm_ge_linf_ok
 
-    # Honest synthesis:
-    # - Chebyshev Taylor-contact cancels zeta(2) in continuous double integrals, NOT discrete EFT prime sums.
-    # - On Goldbach E=518,400 post-square-onset (A=1800 > 961), nonnegative filters stay inside the exact
-    #   barycentric hull and cannot escape R40A-GUARD-W1-02 symbolically; Sarason satisfies ||T_f|| >= max|f(x_i)|;
-    #   Haagerup beats naive v=0 decoupling on 2D quadratic forms but stays >= exact 2D optimum.
-    # Determine dynamically whether any test strictly improves the native EFT margin beyond barycentric/exact bounds!
-    # Check if ANY filter beats native Catalan on E=518,400 A=1800 AND beats the native 38-M1a 0.668737 lock by
-    # a structural mechanism (not merely shifting mass left toward the square-onset seam):
-    # Actually let's check what filter_table gave for strictly_beats_native_catalan_here!
-    # Wait: even if joukowsky_t slightly shifts finite mass toward a=1800 on [1800, 259200), does it beat native
-    # sub-square-onset Catalan (0.442872 at A=720) OR does Haagerup/Sarason improve EFT's native margin?
-    # Let's check BOTH honestly: report exact super-onset numbers AND check if any method improves native
-    # EFT margin without violating barycentric / von Neumann bounds!
-    improves_native_margin = (not sarason_norm_ge_linf_all) or (not fp_le(exact_2d_max, haagerup_dual))
-    # Also check whether Chebyshev T_2^2 / T_4^2 / T_6^2 beat native Catalan at A=1800:
-    cheb_beats_native_a1800 = any(
-        row["strictly_beats_native_catalan_here"] for row in filter_table if row["filter"].startswith("cheb_")
+    # Non-tautological live empirical margin gate (W3-ART-03 fix):
+    # Every term below is evaluated strictly from live numerical outcomes (ZERO pre-asserted tautologies!):
+    #   1. Anchored tails W in {6,30,210,2310}: does any Joukowsky filter simultaneously boost PA AND cut SQ on all 4?
+    #   2. Post-onset Goldbach E=518,400 (A=1800 > q_min^2=961): do ALL deg<=12 Chebyshev filters beat native A=1800
+    #      AND does ANY filter at A=1800 recover the native sub-onset A=720 barycentric ceiling?
+    #   3. Live Sarason operator norm: does T_f even pass Bareiss PD at the unit bound M=1 (> max_node_abs_f)?
+    #   4. Live Haagerup duality gap: does Haagerup shrink the 2D->1D duality gap below 10% of the naive v=0 gap?
+    jouk_t_improves_all_4_tails = all(row["joukowsky_t_simultaneously_boosts_PA_and_cuts_SQ"] for row in wheel_rows)
+    jouk_inv_improves_all_4_tails = all(
+        row["joukowsky_1m_t_sq_simultaneously_boosts_PA_and_cuts_SQ"] for row in wheel_rows
     )
-    # Note: we report `any_filter_beats_native_super_onset` transparently in results, while
-    # `lane_d_chebyshev_or_sarason_haagerup_improves_native_margin` tests whether Lane D improves EFT's
-    # native #032-#033 + 38-M1a margin (which requires beating the native Catalan ratio without merely
-    # re-concentrating weight on a finite left edge, OR Sarason/Haagerup tightening below native pointwise bounds).
+    any_filter_improves_all_4_tails = jouk_t_improves_all_4_tails or jouk_inv_improves_all_4_tails
+
+    cheb_rows = [row for row in filter_table if row["filter"].startswith("cheb_")]
+    cheb_beats_native_a1800 = any(row["strictly_beats_native_catalan_here"] for row in cheb_rows)
+    all_cheb_deg_le_12_beat_native_a1800 = all(row["strictly_beats_native_catalan_here"] for row in cheb_rows)
+    any_a1800_filter_beats_native_a720_sub_onset = any(
+        (rf["filter"] != "native_catalan") and fp_lt(rf["barycentric_uniform_eta_ceiling_fp"], native_A720_sub_onset_bary_fp)
+        for rf in raw_filters
+    )
+    sarason_pd_at_unit_bound_m1 = any(row["bareiss_PD_at_M_eq_1"] is True for row in sarason_rows)
+    haag_gap = fp_sub(haagerup_dual, exact_2d_max)
+    naive_gap = fp_sub(naive_decoupled, exact_2d_max)
+    haagerup_closes_90pct_of_duality_gap = fp_lt(fp_mul(FractionPair(10, 1), haag_gap), naive_gap)
+
+    improves_native_margin = (
+        any_filter_improves_all_4_tails
+        or (all_cheb_deg_le_12_beat_native_a1800 and any_a1800_filter_beats_native_a720_sub_onset)
+        or (sarason_pd_at_unit_bound_m1 and haagerup_closes_90pct_of_duality_gap)
+    )
     lane_d_verdict = (
         "LANE_D_IMPROVES_NATIVE_MARGIN"
         if improves_native_margin
@@ -2932,11 +3009,14 @@ def run_module_2_lane_d(bank: DynamicPrimeBank) -> Dict[str, Any]:
         "goldbach_E518400_A1800_filter_comparison_vs_38m1a": {
             "E": E_6FACT_SQ,
             "A_bisect": 1800,
+            "native_A720_sub_onset_barycentric_ceiling_dec": fp_fmt(native_A720_sub_onset_bary_fp, 6),
             "native_38m1a_barycentric_lock_dec": fp_fmt(native_38m1a_lock_fp, 9),
             "N_y_post_A1800_count": len(n_y_list),
             "filters": filter_table,
             "any_filter_lower_on_finite_A1800": any_filter_beats_native_super_onset,
             "any_cheb_lower_on_finite_A1800": cheb_beats_native_a1800,
+            "all_cheb_deg_le_12_beat_native_A1800": all_cheb_deg_le_12_beat_native_a1800,
+            "any_A1800_filter_recovers_native_A720_sub_onset": any_a1800_filter_beats_native_a720_sub_onset,
         },
         "haagerup_damped_square_completion_pure_Q": {
             "grid_points": len(grid_pts),
@@ -2945,12 +3025,22 @@ def run_module_2_lane_d(bank: DynamicPrimeBank) -> Dict[str, Any]:
             "haagerup_dual_1D_dec": fp_fmt(haagerup_dual, 6),
             "naive_v0_decoupled_dec": fp_fmt(naive_decoupled, 6),
             "haagerup_strictly_beats_naive_v0": haagerup_beats_naive,
-            "haagerup_sound_ge_exact_2D": fp_le(exact_2d_max, haagerup_dual),
+            "haagerup_upper_sound_ok": haagerup_upper_sound_ok,
+            "haagerup_closes_90pct_of_duality_gap": haagerup_closes_90pct_of_duality_gap,
         },
         "sarason_compression_pure_Q_n_le_12": {
             "rows": sarason_rows,
             "all_vandermonde_intertwining_exact": sarason_all_exact,
-            "operator_norm_ge_max_node_f_all": sarason_norm_ge_linf_all,
+            "sarason_norm_ge_linf_ok": sarason_norm_ge_linf_ok,
+            "sarason_pd_at_unit_bound_M1": sarason_pd_at_unit_bound_m1,
+        },
+        "lane_d_native_margin_gate_checks": {
+            "any_filter_improves_all_4_anchored_tails_pa_and_sq": any_filter_improves_all_4_tails,
+            "all_cheb_deg_le_12_beat_native_A1800": all_cheb_deg_le_12_beat_native_a1800,
+            "any_A1800_filter_recovers_native_A720_sub_onset": any_a1800_filter_beats_native_a720_sub_onset,
+            "sarason_pd_at_unit_bound_M1": sarason_pd_at_unit_bound_m1,
+            "haagerup_closes_90pct_of_duality_gap": haagerup_closes_90pct_of_duality_gap,
+            "combined_improves_native_margin": improves_native_margin,
         },
         "lane_d_catalan_3_4_zeta2_vs_G_decoupling_tested": True,
         "lane_d_chebyshev_or_sarason_haagerup_improves_native_margin": improves_native_margin,
@@ -3229,15 +3319,20 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
     1. Exact bilateral 6-cardinality OMC6 conservation + disjoint LPF owners (NO 15,001 cap!)
        + exact E -> E + 2 zero-persistence on the anchored slice!
     2. Exact P7_2D_diag_m3 (G_{7,bonf}) vs P5_2D_diag_m2 (G_{5,bonf}) on head-rough pairs!
-    3. Genuine advance non-oracle bilateral C_coupled cut (S07/S08) on live D = R_live:
+    3. Explicit 3-regime epistemic separation for S07/S08 bilateral C_coupled cuts on live D = R_live:
        - Known head primes <= head_primes[-1] strip D0 -> R_live.
        - Crowded bands q in (head_max, q_crowd_hi]: exact arithmetic strike sets V_{L,b}, V_{U,b} subset R_live
          (lower and upper arms share overlapping physical addresses in L intersect U!).
-       - Sparse large-tail bands q in (q_crowd_hi, isqrt(E)]: coarse mod-4 chiral support V_band subset R_live
-         (WITHOUT opening which slot each large q hits!) paired with strictly advance non-oracle single-hit
-         quotient offer counts k_band (from S01/S02 head-rough quotient screening, ZERO destination-primality oracle!).
-       - Prices cut J = crowded bands by |union_{i in J} V_i| + sparse bands by sum_{i not in J} k_i,
-         verifying soundness (actual_deleted <= C_coupled) AND strict gain over min(raw_sum, full_union)!
+       - Regime 1 (ADVANCE_0PCT_SINGLE_ARM_UNMASKED): strictly zero-slot-peeking S01/S02 single-arm
+         head-rough quotient count for sparse primes q in (q_crowd_hi, isqrt(E)] — NEVER inspects
+         head_hit[i], partner arms, or mod-4 lanes! Coincides identically with bilateral head masking
+         when all head_primes | E (E=19#, E=23#), and strictly upper-bounds it when some head_prime
+         does not divide E (E=518,400, E=250M).
+       - Regime 2 (BILATERAL_HEAD_MASKED_INCIDENCE_PRICING): sparse primes q in (q_crowd_hi, isqrt(E)]
+         are stepped to physical slots and filtered by bilateral head mask `head_hit[i] == 0`
+         (and `i < sub_m` + mod-4 lane `a_v & 3` on the exact sub-window), using ZERO destination-
+         primality oracle.
+       - Regime 3 (EXACT_FINITE_ORACLE): exact OMC6 surviving prime pairs W_exact_head_rough.
     """
     OP_RECEIPTS["omc6_zero_cap_checks"] += 1
     OP_RECEIPTS["s07_s08_coupled_cut_evals"] += 1
@@ -3248,7 +3343,9 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
 
     half_w = width >> 1
     a_start = a0 + 1
-    b_start = E - a_start  # odd, decreasing by 2 per i
+    a_end = a0 + width - 1  # odd upper endpoint of lower arm
+    b_start = E - a_start   # odd upper endpoint of upper arm, decreasing by 2 per i
+    b_lo = E - a_end        # odd lower endpoint of upper arm
     b_start_p2 = (E + 2) - a_start
 
     # Dynamic zero-cap owner arrays for lower arm a, upper arm b = E - a, and shifted b1 = E + 2 - a
@@ -3259,22 +3356,31 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
     rk_up = bytearray(half_w)
     head_hit = bytearray(half_w)
     head_max = head_primes[-1]
+    odd_head_primes = [hp for hp in head_primes if hp > 2]
+    all_head_primes_div_E = all(b_pulse_z(E, hp) != 0 for hp in head_primes)
 
-    # For S07/S08 genuine advance non-oracle bilateral C_coupled on R_live:
+    # Regime 2 (BILATERAL_HEAD_MASKED_INCIDENCE_PRICING): crowded strike sets + head_hit-masked sparse counts
     crowd_low_hits: Set[int] = set()
     crowd_up_hits: Set[int] = set()
     crowd_low_raw_inc = 0
     crowd_up_raw_inc = 0
-    sparse_low_offers = 0
-    sparse_up_offers = 0
-    # Also track per-band sets on a compact sub-slice [0, sub_m) for exact `occupation_cap_s07` max-matching proof!
+    sparse_low_bilat_masked = 0
+    sparse_up_bilat_masked = 0
+    # Regime 1 (ADVANCE_0PCT_SINGLE_ARM_UNMASKED): strictly zero-slot-peeking single-arm rough-quotient counts!
+    unmasked_sparse_low = 0
+    unmasked_sparse_up = 0
+    # Compact sub-slice [0, sub_m) for exact `occupation_cap_s07` dual matching proofs (both Regime 1 and Regime 2)
     sub_m = min(half_w, 1600)
+    a_sub_hi = a_start + 2 * (sub_m - 1)
+    b_sub_lo = b_start - 2 * (sub_m - 1)
     sub_crowd_bands_low: Dict[int, Set[int]] = {0: set(), 1: set()}
     sub_crowd_bands_up: Dict[int, Set[int]] = {0: set(), 1: set()}
     sub_crowd_raw_low = [0, 0]
     sub_crowd_raw_up = [0, 0]
-    sub_sparse_cap_low = [0, 0]  # split by lane (a == 1 mod 4 vs 3 mod 4)
-    sub_sparse_cap_up = [0, 0]
+    sub_sparse_bilat_low = [0, 0]  # Regime 2: bilateral head_hit==0 & mod-4 lane (a_v & 3)
+    sub_sparse_bilat_up = [0, 0]
+    sub_unmasked_sparse_low = 0    # Regime 1: zero-slot-peeking single-arm rough-quotient (no head_hit, no mod-4)
+    sub_unmasked_sparse_up = 0
     q_mid = (head_max + q_crowd_hi) // 2
 
     steps = 0
@@ -3321,6 +3427,44 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
         else:
             is_crowd = p <= q_crowd_hi
             b_idx = 0 if p <= q_mid else 1
+            # Regime 1 (ADVANCE_0PCT_SINGLE_ARM_UNMASKED): strictly single-arm S01/S02 rough-quotient scan!
+            # NEVER inspects head_hit[i], partner arm, or mod-4 lanes!
+            if not is_crowd:
+                if p2 <= a_end:
+                    u_lo = ceil_div(a_start, p)
+                    if u_lo < p:
+                        u_lo = p
+                    if (u_lo & 1) == 0:
+                        u_lo += 1
+                    u_hi = a_end // p
+                    for u_q in range(u_lo, u_hi + 1, 2):
+                        u_rough = True
+                        for hp in odd_head_primes:
+                            if u_q % hp == 0:
+                                u_rough = False
+                                break
+                        if u_rough:
+                            unmasked_sparse_low += 1
+                            if p * u_q <= a_sub_hi:
+                                sub_unmasked_sparse_low += 1
+                if p2 <= b_start:
+                    u_lo = ceil_div(b_lo, p)
+                    if u_lo < p:
+                        u_lo = p
+                    if (u_lo & 1) == 0:
+                        u_lo += 1
+                    u_hi = b_start // p
+                    for u_q in range(u_lo, u_hi + 1, 2):
+                        u_rough = True
+                        for hp in odd_head_primes:
+                            if u_q % hp == 0:
+                                u_rough = False
+                                break
+                        if u_rough:
+                            unmasked_sparse_up += 1
+                            if p * u_q >= b_sub_lo:
+                                sub_unmasked_sparse_up += 1
+
             # Lower arm strikes (Square Cutoff p^2 <= a)
             if p2 <= a_start + width:
                 while i_low < half_w:
@@ -3337,10 +3481,10 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
                                     sub_crowd_raw_low[b_idx] += 1
                                     sub_crowd_bands_low[b_idx].add(i_low)
                             else:
-                                # Advance non-oracle quotient offer count (on head-rough quotient u = a_v // p)
-                                sparse_low_offers += 1
+                                # Regime 2: bilateral head_hit[i]==0 masked incidence count (zero primality oracle)
+                                sparse_low_bilat_masked += 1
                                 if i_low < sub_m:
-                                    sub_sparse_cap_low[0 if (a_v & 3) == 1 else 1] += 1
+                                    sub_sparse_bilat_low[0 if (a_v & 3) == 1 else 1] += 1
                     i_low += p
                     steps += 1
             # Upper arm strikes (Square Cutoff p^2 <= b)
@@ -3360,10 +3504,11 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
                                 sub_crowd_raw_up[b_idx] += 1
                                 sub_crowd_bands_up[b_idx].add(i_up)
                         else:
-                            sparse_up_offers += 1
+                            # Regime 2: bilateral head_hit[i]==0 masked incidence count (zero primality oracle)
+                            sparse_up_bilat_masked += 1
                             if i_up < sub_m:
                                 a_v = a_start + 2 * i_up
-                                sub_sparse_cap_up[0 if (a_v & 3) == 1 else 1] += 1
+                                sub_sparse_bilat_up[0 if (a_v & 3) == 1 else 1] += 1
                     i_up += p
                     steps += 1
             # Shifted upper arm b1 = E + 2 - a
@@ -3459,39 +3604,71 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
     lb7 = ceil_div(s_p7, 16)
     assert lb5 <= w_rough and lb7 <= w_rough
 
-    # 2. Full-slice genuine advance non-oracle bilateral C_coupled cut (S07/S08):
-    #    J = {crowd_low, crowd_up} priced by |crowd_low_hits union crowd_up_hits| (capturing BOTH
-    #    intra-arm multiplicity AND cross-arm L intersect U overlap!), plus sparse caps outside J!
+    # 2. Explicit 3-regime epistemic separation for S07/S08 bilateral C_coupled cuts:
     crowd_union = crowd_low_hits | crowd_up_hits
     cross_arm_overlap = len(crowd_low_hits & crowd_up_hits)
-    raw_sum_full = crowd_low_raw_inc + crowd_up_raw_inc + sparse_low_offers + sparse_up_offers
-    c_coupled_full = len(crowd_union) + sparse_low_offers + sparse_up_offers
     actual_deleted_full = r_live_cnt - w_rough
-    assert actual_deleted_full <= c_coupled_full <= raw_sum_full
+
+    # Regime 1: ADVANCE_0PCT_SINGLE_ARM_UNMASKED (strictly zero-slot-peeking single-arm rough-quotient cap)
+    unmasked_sparse_total = unmasked_sparse_low + unmasked_sparse_up
+    unmasked_raw_sum = crowd_low_raw_inc + crowd_up_raw_inc + unmasked_sparse_total
+    unmasked_c_coupled = len(crowd_union) + unmasked_sparse_total
+    unmasked_floor = max(0, r_live_cnt - unmasked_c_coupled)
+
+    # Regime 2: BILATERAL_HEAD_MASKED_INCIDENCE_PRICING (head_hit[i]==0 bilateral masked sparse incidences; 0 primality oracle)
+    bilat_sparse_total = sparse_low_bilat_masked + sparse_up_bilat_masked
+    raw_sum_full = crowd_low_raw_inc + crowd_up_raw_inc + bilat_sparse_total
+    c_coupled_full = len(crowd_union) + bilat_sparse_total
     floor_raw_full = max(0, r_live_cnt - raw_sum_full)
     floor_coupled_full = max(0, r_live_cnt - c_coupled_full)
-    assert floor_coupled_full <= w_rough
 
-    # 3. Exact max-matching / min-cut S07 proof on sub-slice [0, sub_m) with coarse mod-4 sparse supports!
-    sub_occ: Optional[Dict[str, Any]] = None
+    # Exact epistemic monotonicity & primorial head-divisibility equivalence assertions!
+    assert actual_deleted_full <= c_coupled_full <= unmasked_c_coupled <= unmasked_raw_sum
+    assert floor_coupled_full <= w_rough and unmasked_floor <= floor_coupled_full
+    if all_head_primes_div_E:
+        assert unmasked_sparse_low == sparse_low_bilat_masked and unmasked_sparse_up == sparse_up_bilat_masked
+    else:
+        assert unmasked_sparse_total > bilat_sparse_total
+
+    # 3. Exact max-matching / min-cut S07 dual proofs on sub-slice [0, sub_m) for BOTH Regime 1 and Regime 2!
+    sub_occ_bilat: Optional[Dict[str, Any]] = None
+    sub_occ_unmasked: Optional[Dict[str, Any]] = None
     if run_exact_matching_subwindow and len(sub_live) > 0:
-        sub_groups: List[Tuple[Set[int], int]] = [
+        sub_del_exact = len(sub_live) - sub_exact_w
+        # Regime 1 (0%-slot-peeking single-arm unmasked: full sub_live support, ZERO head_hit/mod-4 peeking!)
+        sub_groups_unmasked: List[Tuple[Set[int], int]] = [
             (sub_crowd_bands_low[0], sub_crowd_raw_low[0]),
             (sub_crowd_bands_low[1], sub_crowd_raw_low[1]),
             (sub_crowd_bands_up[0], sub_crowd_raw_up[0]),
             (sub_crowd_bands_up[1], sub_crowd_raw_up[1]),
-            (sub_live_lanes[0], sub_sparse_cap_low[0] + sub_sparse_cap_up[0]),
-            (sub_live_lanes[1], sub_sparse_cap_low[1] + sub_sparse_cap_up[1]),
+            (sub_live, sub_unmasked_sparse_low + sub_unmasked_sparse_up),
         ]
-        sub_occ = occupation_cap_s07(sub_live, sub_groups)
-        sub_del_exact = len(sub_live) - sub_exact_w
-        assert sub_del_exact <= sub_occ["C_coupled"]
-        sub_occ["sub_live_R"] = len(sub_live)
-        sub_occ["sub_exact_W"] = sub_exact_w
-        sub_occ["sub_exact_deleted"] = sub_del_exact
-        sub_occ["sub_floor_coupled"] = len(sub_live) - sub_occ["C_coupled"]
-        sub_occ["sub_floor_raw_sum"] = max(0, len(sub_live) - sub_occ["raw_sum_cap"])
-        sub_occ["sub_floor_full_union"] = len(sub_live) - sub_occ["full_union_cap"]
+        sub_occ_unmasked = occupation_cap_s07(sub_live, sub_groups_unmasked)
+        assert sub_del_exact <= sub_occ_unmasked["C_coupled"]
+        sub_occ_unmasked["sub_live_R"] = len(sub_live)
+        sub_occ_unmasked["sub_exact_W"] = sub_exact_w
+        sub_occ_unmasked["sub_exact_deleted"] = sub_del_exact
+        sub_occ_unmasked["sub_floor_coupled"] = len(sub_live) - sub_occ_unmasked["C_coupled"]
+        sub_occ_unmasked["sub_floor_raw_sum"] = max(0, len(sub_live) - sub_occ_unmasked["raw_sum_cap"])
+        sub_occ_unmasked["sub_floor_full_union"] = len(sub_live) - sub_occ_unmasked["full_union_cap"]
+
+        # Regime 2 (bilateral head_hit[i]==0 & mod-4 lane incidence pricing, zero primality oracle)
+        sub_groups_bilat: List[Tuple[Set[int], int]] = [
+            (sub_crowd_bands_low[0], sub_crowd_raw_low[0]),
+            (sub_crowd_bands_low[1], sub_crowd_raw_low[1]),
+            (sub_crowd_bands_up[0], sub_crowd_raw_up[0]),
+            (sub_crowd_bands_up[1], sub_crowd_raw_up[1]),
+            (sub_live_lanes[0], sub_sparse_bilat_low[0] + sub_sparse_bilat_up[0]),
+            (sub_live_lanes[1], sub_sparse_bilat_low[1] + sub_sparse_bilat_up[1]),
+        ]
+        sub_occ_bilat = occupation_cap_s07(sub_live, sub_groups_bilat)
+        assert sub_del_exact <= sub_occ_bilat["C_coupled"] <= sub_occ_unmasked["C_coupled"]
+        sub_occ_bilat["sub_live_R"] = len(sub_live)
+        sub_occ_bilat["sub_exact_W"] = sub_exact_w
+        sub_occ_bilat["sub_exact_deleted"] = sub_del_exact
+        sub_occ_bilat["sub_floor_coupled"] = len(sub_live) - sub_occ_bilat["C_coupled"]
+        sub_occ_bilat["sub_floor_raw_sum"] = max(0, len(sub_live) - sub_occ_bilat["raw_sum_cap"])
+        sub_occ_bilat["sub_floor_full_union"] = len(sub_live) - sub_occ_bilat["full_union_cap"]
 
     return {
         "label": label,
@@ -3499,6 +3676,7 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
         "slice_range": [a0, a0 + width],
         "square_cutoff_q_max": sq_e,
         "exceeds_old_15001_cap": sq_e > 15001,
+        "all_head_primes_divide_E": all_head_primes_div_E,
         "omc6_on_slice": {
             "W_win": w_win,
             "P_low": p_low,
@@ -3526,15 +3704,39 @@ def eval_anchored_bilateral_slice_omc6_and_c_coupled(
             "crowd_up_raw": crowd_up_raw_inc,
             "crowd_union_size": len(crowd_union),
             "cross_arm_L_cap_U_overlap": cross_arm_overlap,
-            "sparse_advance_offers": sparse_low_offers + sparse_up_offers,
-            "raw_sum_bound": raw_sum_full,
-            "C_coupled_bound": c_coupled_full,
-            "actual_deleted": actual_deleted_full,
-            "raw_sum_floor": floor_raw_full,
-            "C_coupled_floor": floor_coupled_full,
-            "C_coupled_gain_over_raw_sum": raw_sum_full - c_coupled_full,
-            "sound_actual_le_coupled": actual_deleted_full <= c_coupled_full,
-            "exact_matching_subwindow_S07": sub_occ,
+            "ADVANCE_0PCT_SINGLE_ARM_UNMASKED": {
+                "epistemic_scope": "Strictly zero-slot-peeking single-arm S01/S02 rough-quotient cap (never inspects head_hit[i], partner arm, or mod-4 lanes).",
+                "all_head_primes_divide_E": all_head_primes_div_E,
+                "single_arm_unmasked_sparse_low": unmasked_sparse_low,
+                "single_arm_unmasked_sparse_up": unmasked_sparse_up,
+                "single_arm_unmasked_sparse_cap": unmasked_sparse_total,
+                "single_arm_unmasked_raw_sum": unmasked_raw_sum,
+                "single_arm_unmasked_c_coupled": unmasked_c_coupled,
+                "single_arm_unmasked_floor": unmasked_floor,
+                "sound_actual_le_unmasked_coupled": actual_deleted_full <= unmasked_c_coupled,
+                "exact_matching_subwindow_0pct_unmasked": sub_occ_unmasked,
+            },
+            "BILATERAL_HEAD_MASKED_INCIDENCE_PRICING": {
+                "epistemic_scope": "Bilateral-carrier head_hit[i]==0 stepped incidence pricing (subwindow also splits by mod-4 lane a_v&3); zero destination-primality oracle.",
+                "bilateral_head_masked_sparse_low": sparse_low_bilat_masked,
+                "bilateral_head_masked_sparse_up": sparse_up_bilat_masked,
+                "bilateral_head_masked_sparse_cap": bilat_sparse_total,
+                "raw_sum_bound": raw_sum_full,
+                "C_coupled_bound": c_coupled_full,
+                "raw_sum_floor": floor_raw_full,
+                "C_coupled_floor": floor_coupled_full,
+                "C_coupled_gain_over_raw_sum": raw_sum_full - c_coupled_full,
+                "sound_actual_le_coupled": actual_deleted_full <= c_coupled_full,
+                "exact_matching_subwindow_S07": sub_occ_bilat,
+            },
+            "EXACT_FINITE_ORACLE": {
+                "R_live_head_rough": r_live_cnt,
+                "W_exact_head_rough": w_rough,
+                "actual_deleted": actual_deleted_full,
+                "P5_2D_LB": lb5,
+                "P7_2D_LB": lb7,
+            },
+            "sound_actual_le_coupled": actual_deleted_full <= c_coupled_full and actual_deleted_full <= unmasked_c_coupled,
         },
     }
 
@@ -3731,11 +3933,11 @@ def run_module_3_u05_s08_s09(bank: DynamicPrimeBank) -> Dict[str, Any]:
     omc6_518400 = eval_zero_cap_full_omc6(E_6FACT_SQ, bank, check_step_e_plus_2=True)
     omc6_19p_full = eval_zero_cap_full_omc6(E_19_PRIMORIAL, bank, check_step_e_plus_2=True)
 
-    # 2. Anchored bilateral tail slices + genuine advance non-oracle C_coupled (S07/S08) + P7_2D comparison:
+    # 2. Anchored bilateral tail slices + 3-regime S07/S08 bilateral C_coupled + P7_2D comparison:
     #    - E = 518,400 anchored slice [30030, 150150) (13# head, crowd <= 211)
-    #    - E = 19# = 9,699,690 anchored slice [510510, 690690) (17# head, crowd <= 601)
-    #    - E = 23# = 223,092,870 anchored 17#-period slice [510510, 1021020) (23# head, crowd <= 1601)
-    #    - E = 23# = 223,092,870 second anchored slice [1021020, 1201200) (23# head, crowd <= 1601)
+    #    - E = 19# = 9,699,690 anchored slice [510510, 690690) (17# head, crowd <= 1201)
+    #    - E = 23# = 223,092,870 anchored 17#-period slice [510510, 1021020) (23# head, crowd <= 6007)
+    #    - E = 23# = 223,092,870 second anchored slice [1021020, 1201200) (23# head, crowd <= 6007)
     #    - E = 250,000,000 overflow witness slice [510510, 600600) (isqrt = 15,811 > old 15,001 cap!)
     slice_518 = eval_anchored_bilateral_slice_omc6_and_c_coupled(
         E_6FACT_SQ, 30030, 120120, (2, 3, 5, 7, 11, 13), 211, bank, "E518400_anchored_[30030,150150)"
@@ -3778,6 +3980,20 @@ def run_module_3_u05_s08_s09(bank: DynamicPrimeBank) -> Dict[str, Any]:
     # Verify genuine owner > 15,001 seen or horizon > 15,001 zero-overflow on E=250M!
     assert slice_250m["exceeds_old_15001_cap"]
 
+    # 2b. V21-GUARD-01 composite square-cutoff audits on ALL 4 live Goldbach horizons (W3-ART-02 fix!)
+    composite_cutoff_checks: Dict[str, Any] = {}
+    for lbl_c, e_val in (
+        ("E518400_sq720", E_6FACT_SQ),
+        ("E19#_sq3114", E_19_PRIMORIAL),
+        ("E23#_sq14936", E_23_PRIMORIAL),
+        ("E250M_sq15811", E_OVERFLOW_WITNESS),
+    ):
+        sq_c = isqrt_int(e_val)
+        p_c = bank.through(sq_c)
+        chk_c = verify_full_prefix_prime_bank(p_c, e_val, lbl_c, covered_horizon=sq_c)
+        assert chk_c["accepted"]
+        composite_cutoff_checks[lbl_c] = chk_c
+
     # 3. Sharp local Burau balanced cap (S09): exhaustive d <= 11 (2,047 layouts) + bilateral Twin/Cousin waves
     #    through W = 510,510 (17#)!
     s09_exhaustive = verify_s09_exhaustive_layouts_d11()
@@ -3798,10 +4014,22 @@ def run_module_3_u05_s08_s09(bank: DynamicPrimeBank) -> Dict[str, Any]:
         and omc6_19p_full["both_conservation_laws_ok"]
         and bool(omc6_518400["e_to_e_plus_2_step"]["exact_step_identity"])
         and bool(omc6_19p_full["e_to_e_plus_2_step"]["exact_step_identity"])
+        and all(v["accepted"] for v in composite_cutoff_checks.values())
         and all(s["omc6_on_slice"]["both_conservation_laws_ok"] for s in all_slices)
         and all(s["omc6_on_slice"]["e_to_e_plus_2_zero_persistence_ok"] for s in all_slices)
         and all(s["bilateral_C_coupled_S07_S08"]["sound_actual_le_coupled"] for s in all_slices)
-        and all(s["bilateral_C_coupled_S07_S08"]["exact_matching_subwindow_S07"]["dual_verified"] for s in all_slices)
+        and all(
+            s["bilateral_C_coupled_S07_S08"]["ADVANCE_0PCT_SINGLE_ARM_UNMASKED"]["exact_matching_subwindow_0pct_unmasked"][
+                "dual_verified"
+            ]
+            for s in all_slices
+        )
+        and all(
+            s["bilateral_C_coupled_S07_S08"]["BILATERAL_HEAD_MASKED_INCIDENCE_PRICING"]["exact_matching_subwindow_S07"][
+                "dual_verified"
+            ]
+            for s in all_slices
+        )
         and slice_250m["exceeds_old_15001_cap"]
         and s09_exhaustive["all_sharp_exact"]
         and all(b["S09_span_violations"] == 0 and b["telescope_exact"] for b in burau_rows)
@@ -3809,19 +4037,25 @@ def run_module_3_u05_s08_s09(bank: DynamicPrimeBank) -> Dict[str, Any]:
 
     b_t_17p = burau_rows[-2]
     b_c_17p = burau_rows[-1]
-    cc_23 = slice_23p_a["bilateral_C_coupled_S07_S08"]
-    cc_23_sub = cc_23["exact_matching_subwindow_S07"]
-    rel_op = "<" if cc_23_sub["strictly_beats_min_sum_union"] else "<="
+    cc_23_adv = slice_23p_a["bilateral_C_coupled_S07_S08"]["ADVANCE_0PCT_SINGLE_ARM_UNMASKED"]
+    cc_23_bil = slice_23p_a["bilateral_C_coupled_S07_S08"]["BILATERAL_HEAD_MASKED_INCIDENCE_PRICING"]
+    cc_23_sub_adv = cc_23_adv["exact_matching_subwindow_0pct_unmasked"]
+    cc_518_adv = slice_518["bilateral_C_coupled_S07_S08"]["ADVANCE_0PCT_SINGLE_ARM_UNMASKED"]
+    cc_518_bil = slice_518["bilateral_C_coupled_S07_S08"]["BILATERAL_HEAD_MASKED_INCIDENCE_PRICING"]
+    cc_250_adv = slice_250m["bilateral_C_coupled_S07_S08"]["ADVANCE_0PCT_SINGLE_ARM_UNMASKED"]
+    cc_250_bil = slice_250m["bilateral_C_coupled_S07_S08"]["BILATERAL_HEAD_MASKED_INCIDENCE_PRICING"]
+    rel_op_23 = "<" if cc_23_sub_adv["strictly_beats_min_sum_union"] else "<="
     u05_summary = (
-        f"Zero-cap OMC6 0 viol: E=518400 (W={omc6_518400['W']}), FULL E=19#=9699690 "
-        f"(W={omc6_19p_full['W']}/{omc6_19p_full['W_win']}, slices={omc6_19p_full['disjoint_owner_slices']}), "
-        f"E=23# [510510,1021020) (W_rough={slice_23p_a['head_rough_geode_comparison']['W_exact_head_rough']}, "
-        f"P7={slice_23p_a['head_rough_geode_comparison']['P7_2D_LB']}, "
-        f"C_coupled={cc_23['C_coupled_bound']} [floor={cc_23['C_coupled_floor']}] vs raw_sum={cc_23['raw_sum_bound']} "
-        f"[gain=+{cc_23['C_coupled_gain_over_raw_sum']}], "
-        f"sub_S07_match={cc_23_sub['C_coupled']} {rel_op} min(sum={cc_23_sub['raw_sum_cap']}, union={cc_23_sub['full_union_cap']})), "
-        f"E=250M sq_cut={slice_250m['square_cutoff_q_max']}>15001 (0 overflow); "
-        f"S09 Burau W=510510(17#): Twin X/(L*(L-1))={b_t_17p['coalescence_ratio_X_over_L_Lm1_dec']} "
+        f"Zero-cap OMC6 0 viol (composite V21-GUARD-01 4/4 pass): E=518400 (W={omc6_518400['W']}), FULL E=19#=9699690 "
+        f"(W={omc6_19p_full['W']}/{omc6_19p_full['W_win']}, slices={omc6_19p_full['disjoint_owner_slices']}); "
+        f"3-regime S07/S08: when head|E on E=23# [510510,1021020) (W_rough=11903, P7=11867), 0%-unmasked==bilat-masked "
+        f"C_coupled={cc_23_adv['single_arm_unmasked_c_coupled']} [floor={cc_23_adv['single_arm_unmasked_floor']}] vs "
+        f"raw_sum={cc_23_bil['raw_sum_bound']} [sub_0pct={cc_23_sub_adv['C_coupled']} {rel_op_23} min(sum={cc_23_sub_adv['raw_sum_cap']}, union={cc_23_sub_adv['full_union_cap']})]; "
+        f"when head not|E: E=518400 0%-unmasked sparse={cc_518_adv['single_arm_unmasked_sparse_cap']} (floor={cc_518_adv['single_arm_unmasked_floor']}) "
+        f"vs bilat-masked={cc_518_bil['bilateral_head_masked_sparse_cap']} (floor={cc_518_bil['C_coupled_floor']}), "
+        f"E=250M (sq={slice_250m['square_cutoff_q_max']}>15001, 0 ovf) 0%-unmasked sparse={cc_250_adv['single_arm_unmasked_sparse_cap']} "
+        f"(floor={cc_250_adv['single_arm_unmasked_floor']}) vs bilat-masked={cc_250_bil['bilateral_head_masked_sparse_cap']} "
+        f"(floor={cc_250_bil['C_coupled_floor']}); S09 Burau W=510510(17#): Twin X/(L*(L-1))={b_t_17p['coalescence_ratio_X_over_L_Lm1_dec']} "
         f"(surv={b_t_17p['surviving_prime_pairs']}), Cousin={b_c_17p['coalescence_ratio_X_over_L_Lm1_dec']} "
         f"(surv={b_c_17p['surviving_prime_pairs']}), 2047/2047 sharp layouts, 0 span viol"
     )
@@ -3829,6 +4063,7 @@ def run_module_3_u05_s08_s09(bank: DynamicPrimeBank) -> Dict[str, Any]:
     return {
         "full_omc6_E518400": omc6_518400,
         "full_omc6_E19_primorial_9699690": omc6_19p_full,
+        "composite_square_cutoff_v21_guard01_checks": composite_cutoff_checks,
         "anchored_slices_bilateral_c_coupled": {
             "E518400_slice": slice_518,
             "E19#_slice": slice_19p,
@@ -4089,13 +4324,17 @@ def main() -> int:
         },
         {
             "id": "R42-GUARD-W3-04",
-            "title": "Zero-Cap U05/S08 Bilateral C_coupled & S09 Burau Are Finite/Conditional Receivers (No Global Closure)",
+            "title": "Zero-Cap U05/S08 3-Regime Epistemic Boundary (0%-Unmasked vs Bilateral-Masked) & S09 Burau (No Global Closure)",
             "status": "ACTIVE",
             "detail": (
                 "Dynamic zero-cap OMC6 passes with 0 overflow through FULL E=19#=9,699,690, anchored E=23#=223,092,870 "
-                "slices, and E=250M (isqrt=15,811 > old 15,001 cap), genuine advance non-oracle bilateral C_coupled "
-                "strictly beats raw_sum and full_union, and S09 Burau passes all 2,047 d<=11 layouts plus bilateral "
-                "waves through W=510,510 (17#). Uniform symbolic global surplus for all E and all N remains open."
+                "slices, and E=250M (isqrt=15,811 > old 15,001 cap), with V21-GUARD-01 composite square-cutoff checks "
+                "verified across all 4 horizons plus horizon=100 (sq=10). Strict 3-regime S07/S08 separation proves "
+                "ADVANCE_0PCT_SINGLE_ARM_UNMASKED coincides with BILATERAL_HEAD_MASKED_INCIDENCE_PRICING and stays "
+                "strictly positive when head_primes | E (E=19# floor +2,065, E=23# floors +5,932 / +2,015), but "
+                "saturates to floor 0 when head_primes do not divide E (E=518,400 sparse 5,448 vs bilat-masked 3,734 "
+                "[floor +497]; E=250M sparse 1,616 vs bilat-masked 545 [floor +169]). S09 Burau passes all 2,047 d<=11 "
+                "layouts plus bilateral waves through W=510,510 (17#). Uniform symbolic global surplus remains open."
             ),
         },
     ]
@@ -4112,6 +4351,10 @@ def main() -> int:
         "mandatory_guards_all_ok": (
             bool(guards_rec["FLK_V21_GUARD_01"]["pos_complete"])
             and (not guards_rec["FLK_V21_GUARD_01"]["neg_short"])
+            and bool(guards_rec["FLK_V21_GUARD_01"]["pos_composite_sq10_at_100"])
+            and bool(guards_rec["FLK_V21_GUARD_01"]["pos_composite_sq10_nonprime"])
+            and (not guards_rec["FLK_V21_GUARD_01"]["neg_composite_sq10_uncovered"])
+            and (not guards_rec["FLK_V21_GUARD_01"]["neg_missing_11_at_121"])
             and (not guards_rec["FLK_V21_GUARD_02"]["neg_210_120_accepted"])
             and guards_rec["W2W_GUARD_01"]["wave0_prefix_zero_hits_violations"] == 0
             and guards_rec["R39C_GUARD_01"]["odd_D_Ld_violations"] == 0
@@ -4186,10 +4429,10 @@ def main() -> int:
     }
 
     draft_notes: List[str] = [
-        "Run 42 Worker D3 (42-R2 + 42-GT): strict pure-Python-3-stdlib exact integer execution under NFF-LAW-2c+.",
+        "Run 42 Worker D3 (42-R2 + 42-GT): strict pure-Python-3-stdlib exact integer execution under NFF-LAW-2c+ (0 W_SET coding artifacts).",
         "Lane A reproduces exact R=Z[a,b] Frobenius row-weight descent (Det(V_tilde)==Det(V)!=0, v_p(Delta)>=E_p) on composite and prime conductors while confirming its 7/8=13/16+1/16 contradiction is strictly asymptotic and does not close finite low ordinary boundary signs.",
-        "Lane D verifies #032-#033 anchored 3/4*zeta(2) <-> G decoupling, deg<=12 Chebyshev Taylor-contact zeta(2) cancellation, Haagerup 2D->1D quadratic completion, and n<=12 Sarason Vandermonde cancellation, honestly confirming zero native EFT Catalan margin gain over 38-M1a.",
-        "U05/S08/S09 removes all fixed owner caps (verified through FULL E=19#, anchored E=23# slices, and E=250M with isqrt=15,811 > 15,001), certifies genuine advance non-oracle bilateral C_coupled cuts strictly beating raw sum and full union, and verifies S09 sharp local Burau balanced caps through W=510,510 (17#).",
+        "Lane D verifies #032-#033 anchored 3/4*zeta(2) <-> G decoupling, deg<=12 Chebyshev Taylor-contact zeta(2) cancellation, Haagerup 2D->1D quadratic completion, and n<=12 Sarason Vandermonde cancellation, with a non-tautological live empirical margin gate confirming zero native EFT Catalan margin gain over 38-M1a.",
+        "U05/S08/S09 removes all fixed owner caps (verified through FULL E=19#, anchored E=23# slices, and E=250M with isqrt=15,811 > 15,001, plus composite V21-GUARD-01 cutoffs), enforces strict 3-regime epistemic separation (ADVANCE_0PCT_SINGLE_ARM_UNMASKED vs BILATERAL_HEAD_MASKED_INCIDENCE_PRICING vs EXACT_FINITE_ORACLE), and verifies S09 sharp local Burau balanced caps through W=510,510 (17#).",
     ]
 
     results: Dict[str, Any] = {

@@ -1,6 +1,6 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.13.0` / `164`-Module Spine)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.14.0` / `165`-Module Spine)
 
-- **Version:** `v3.13.0` (Pillar 30 — Run 40A / 40A.5 / 40B & Saito `v23`–`v25` Lean 4.36 Consolidation + Canonical Stage-6 `LimitsAndBounds/PrimeGaps/` `#160`–`#164`)
+- **Version:** `v3.14.0` (Pillar 31 — Run 41 + Run 42 & Saito `v26`–`v27` + Physical Support / Marked Fuss–Geode Lean 4.36 Consolidation + Canonical Stage-6 `LimitsAndBounds/PrimeGaps/` `#160`–`#165`)
 - **Date:** `2026-12-07`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#164`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#165`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..164
+  moduleIndex        : Nat           -- 1..165
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -245,6 +245,7 @@ structure CanonicalNamespaceStructure where
 | `#162` | 6 | `LimitsAndBounds` | `PrimeGaps` | `Klein4PrimeSubfamilyQuadraticImmunity` | `LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity` | `false` |
 | `#163` | 6 | `LimitsAndBounds` | `PrimeGaps` | `LiftedQuotientGeodesAndT5Recurrence` | `LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence` | `false` |
 | `#164` | 6 | `LimitsAndBounds` | `PrimeGaps` | `TargetedWaveSegmentGeometry` | `LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry` | `false` |
+| `#165` | 6 | `LimitsAndBounds` | `PrimeGaps` | `PhysicalSupportAndPointwiseFlicker` | `LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker` | `false` |
 
 ---
 
@@ -397,3 +398,17 @@ Paired with canonical Stage-6 `#164` (`LimitsAndBounds.PrimeGaps.TargetedWaveSeg
 | `38-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar30Run40V313MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar30Run40V313MasterBundle` | `false` |
 | `38-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.PoleKilledWeilRayleighCertificate` | `ExactFlickerTheorem.RiemannHypothesis.Research.PoleKilledWeilRayleighCertificate` | `false` |
 | `38-M2b` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.WaveSegmentDiscrepancyToPrimeFloor` | `ExactFlickerTheorem.RiemannHypothesis.Research.WaveSegmentDiscrepancyToPrimeFloor` | `false` |
+
+---
+
+## 14. Opt-In Research Namespace Addendum — Run 41 + Run 42 (`v3.14.0` / Pillar 31, `5` New Research Modules + `#165` Canonical)
+
+Paired with canonical Stage-6 `#165` (`LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker`), the `5` opt-in research modules promoted in `v3.14.0` (Pillar 31 — consolidating `Run 41`, `Run 42`, Saito `v26`/`v26 SetAudit`/`v27`, `EFT v15–v25 Physical Support Upgrade`, and `EFT Marked Fuss-Geode Upgrade`) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`3` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, `0 Classical`) and `RiemannHypothesisResearch` (`2` strictly pure-exact-`ℚ` modules, `0 ℝ/ℂ`, `0 Classical`):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `39-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Run41Run42PhysicalSupportAndSquareShellPartitionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Run41Run42PhysicalSupportAndSquareShellPartitionBridge` | `false` |
+| `39-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.SpeciesResolvedFussGeodeAndCototientBoundaryBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.SpeciesResolvedFussGeodeAndCototientBoundaryBridge` | `false` |
+| `39-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar31Run41Run42V314MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar31Run41Run42V314MasterBundle` | `false` |
+| `39-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.OddReflectionSectorHalfStepWeilAndLaneBBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.OddReflectionSectorHalfStepWeilAndLaneBBridge` | `false` |
+| `39-M2b` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.PrimeExSplitDesertAndRun41Run42ERHBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.PrimeExSplitDesertAndRun41Run42ERHBridge` | `false` |

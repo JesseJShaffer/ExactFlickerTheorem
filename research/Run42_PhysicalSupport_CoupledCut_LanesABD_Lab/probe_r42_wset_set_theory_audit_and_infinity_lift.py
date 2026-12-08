@@ -786,14 +786,21 @@ def _audit_verify_full_prefix_func(tree: ast.AST, py_name: str) -> Dict[str, Any
 def _audit_w3_bilateral_sparse_slot_peeking(
     tree: ast.AST, w3_receipt: Dict[str, Any], bank: DynamicPrimeBankSet
 ) -> Dict[str, Any]:
-    """Forensic AST + independent live-slice check of W3's bilateral S07/S08 C_coupled sparse band."""
+    """Forensic AST + independent ALL-5-slice live check of W3's 3-regime S07/S08 bilateral C_coupled."""
     fn = _find_funcdef(tree, "eval_anchored_bilateral_slice_omc6_and_c_coupled")
     assert fn is not None
     doc = ast.get_docstring(fn) or ""
     claims_no_slot_opening = "WITHOUT opening which slot" in doc
 
-    # AST walk: locate `if head_hit[...] == 0:` blocks and detect sparse counter increments inside them!
-    sparse_vars = {"sparse_low_offers", "sparse_up_offers", "sub_sparse_cap_low", "sub_sparse_cap_up"}
+    # AST walk: inside ANY `if head_hit[...] == 0:` block, verify ZERO Regime-1 unmasked (or legacy) sparse vars!
+    legacy_sparse_vars = {"sparse_low_offers", "sparse_up_offers", "sub_sparse_cap_low", "sub_sparse_cap_up"}
+    regime1_unmasked_vars = {
+        "unmasked_sparse_low",
+        "unmasked_sparse_up",
+        "sub_unmasked_sparse_low",
+        "sub_unmasked_sparse_up",
+    }
+    forbidden_in_head_hit = legacy_sparse_vars | regime1_unmasked_vars
     hit_lines: List[Tuple[str, int]] = []
     for node in ast.walk(fn):
         if isinstance(node, ast.If):
@@ -806,28 +813,42 @@ def _audit_w3_bilateral_sparse_slot_peeking(
                             t_name = sub.target.id
                         elif isinstance(sub.target, ast.Subscript) and isinstance(sub.target.value, ast.Name):
                             t_name = sub.target.value.id
-                        if t_name in sparse_vars:
+                        if t_name in forbidden_in_head_hit:
                             hit_lines.append((t_name, sub.lineno))
     hit_lines.sort(key=lambda t: t[1])
 
-    # Check whether W3 receipt includes a 0%-enumeration saturation control
+    # Check 3-regime epistemic separation on ALL 5 W3 anchored slices
     slices_map = w3_receipt["results"]["module_3_u05_bilateral_coupled_and_burau"]["anchored_slices_bilateral_c_coupled"]
-    has_0pct_control = any("0pct" in json.dumps(v).lower() for v in slices_map.values())
+    expected_slice_keys = (
+        "E518400_slice",
+        "E19#_slice",
+        "E23#_slice_17#_period",
+        "E23#_slice2",
+        "E250M_overflow_witness",
+    )
+    has_full_3_regime_sep = all(
+        ("ADVANCE_0PCT_SINGLE_ARM_UNMASKED" in slices_map[k]["bilateral_C_coupled_S07_S08"])
+        and ("BILATERAL_HEAD_MASKED_INCIDENCE_PRICING" in slices_map[k]["bilateral_C_coupled_S07_S08"])
+        and ("EXACT_FINITE_ORACLE" in slices_map[k]["bilateral_C_coupled_S07_S08"])
+        for k in expected_slice_keys
+    )
 
-    # Independently measure true single-arm S01/S02 head-rough quotient screen vs W3's bilaterally slot-masked count
+    # Independently reconstruct BOTH single-arm S01/S02 rough-quotient counts AND bilateral head-masked counts
+    # across ALL 5 W3 slices using our standalone DynamicPrimeBankSet!
     slice_comparisons: List[Dict[str, Any]] = []
-    any_strict_bilateral_drop = False
-    for key_s in ("E518400_slice", "E23#_slice_17#_period", "E250M_overflow_witness"):
+    unmasked_mismatches = 0
+    bilat_mismatches = 0
+    monotonicity_violations = 0
+    for key_s in expected_slice_keys:
         s_rec = slices_map[key_s]
         e_val = int(s_rec["E"])
         a0, a1 = int(s_rec["slice_range"][0]), int(s_rec["slice_range"][1])
         width = a1 - a0
         head_max = int(s_rec["head_rough_geode_comparison"]["head_max"])
-        q_crowd_hi = int(s_rec["bilateral_C_coupled_S07_S08"]["q_crowd_hi"])
-        w3_sparse = int(s_rec["bilateral_C_coupled_S07_S08"]["sparse_advance_offers"])
-        w3_crowd_u = int(s_rec["bilateral_C_coupled_S07_S08"]["crowd_union_size"])
+        cc_blk = s_rec["bilateral_C_coupled_S07_S08"]
+        q_crowd_hi = int(cc_blk["q_crowd_hi"])
+        w3_crowd_u = int(cc_blk["crowd_union_size"])
         w3_r_live = int(s_rec["head_rough_geode_comparison"]["R_live_head_rough"])
-        w3_floor = int(s_rec["bilateral_C_coupled_S07_S08"]["C_coupled_floor"])
 
         sq_e = isqrt_int(e_val + 2)
         odd_head = [p for p in bank.through(head_max) if p >= 3]
@@ -836,7 +857,25 @@ def _audit_w3_bilateral_sparse_slot_peeking(
         b_start = e_val - a_start
         half_w = width // 2
 
+        # Build independent bilateral head_hit mask via explicit set/bytearray
+        indep_head_hit = bytearray(half_w)
+        for hp in odd_head:
+            ra = a_start % hp
+            fa = a_start if ra == 0 else a_start + (hp - ra)
+            if (fa & 1) == 0:
+                fa += hp
+            ii = (fa - a_start) // 2
+            while ii < half_w:
+                indep_head_hit[ii] = 1
+                ii += hp
+            rb = b_start % hp
+            jj = (rb // 2) if ((rb & 1) == 0) else ((rb + hp) // 2)
+            while jj < half_w:
+                indep_head_hit[jj] = 1
+                jj += hp
+
         single_arm_quot_offers = 0
+        indep_bilat_masked_offers = 0
         unmasked_sparse_hits = 0
         for p in sparse_ps:
             p2 = p * p
@@ -853,6 +892,8 @@ def _audit_w3_bilateral_sparse_slot_peeking(
                         u_q = av // p
                         if all(u_q % hp != 0 for hp in odd_head):
                             single_arm_quot_offers += 1
+                        if indep_head_hit[i_lo] == 0:
+                            indep_bilat_masked_offers += 1
                     i_lo += p
             if p2 <= b_start:
                 rem_b = b_start % p
@@ -865,12 +906,40 @@ def _audit_w3_bilateral_sparse_slot_peeking(
                     u_q = bv // p
                     if all(u_q % hp != 0 for hp in odd_head):
                         single_arm_quot_offers += 1
+                    if indep_head_hit[i_up] == 0:
+                        indep_bilat_masked_offers += 1
                     i_up += p
 
         head_divides_e = all(b_pulse_z(e_val, hp) == 1 for hp in odd_head)
         single_arm_floor = max(0, w3_r_live - (w3_crowd_u + single_arm_quot_offers))
-        if w3_sparse < single_arm_quot_offers:
-            any_strict_bilateral_drop = True
+        indep_bilat_floor = max(0, w3_r_live - (w3_crowd_u + indep_bilat_masked_offers))
+
+        if has_full_3_regime_sep:
+            r1 = cc_blk["ADVANCE_0PCT_SINGLE_ARM_UNMASKED"]
+            r2 = cc_blk["BILATERAL_HEAD_MASKED_INCIDENCE_PRICING"]
+            r3 = cc_blk["EXACT_FINITE_ORACLE"]
+            w3_r1_sparse = int(r1["single_arm_unmasked_sparse_cap"])
+            w3_r1_floor = int(r1["single_arm_unmasked_floor"])
+            w3_r2_sparse = int(r2["bilateral_head_masked_sparse_cap"])
+            w3_r2_floor = int(r2["C_coupled_floor"])
+            w3_actual_del = int(r3["actual_deleted"])
+            if w3_r1_sparse != single_arm_quot_offers or w3_r1_floor != single_arm_floor:
+                unmasked_mismatches += 1
+            if w3_r2_sparse != indep_bilat_masked_offers or w3_r2_floor != indep_bilat_floor:
+                bilat_mismatches += 1
+            if not (w3_actual_del <= int(r2["C_coupled_bound"]) <= int(r1["single_arm_unmasked_c_coupled"])):
+                monotonicity_violations += 1
+            if head_divides_e and (w3_r1_sparse != w3_r2_sparse):
+                monotonicity_violations += 1
+            if (not head_divides_e) and (not (w3_r1_sparse > w3_r2_sparse)):
+                monotonicity_violations += 1
+        else:
+            w3_r1_sparse = -1
+            w3_r1_floor = -1
+            w3_r2_sparse = int(cc_blk.get("sparse_advance_offers", -1))
+            w3_r2_floor = int(cc_blk.get("C_coupled_floor", -1))
+            unmasked_mismatches += 1
+
         slice_comparisons.append(
             {
                 "slice": key_s,
@@ -878,70 +947,100 @@ def _audit_w3_bilateral_sparse_slot_peeking(
                 "head_primes_divide_E": head_divides_e,
                 "sparse_primes_count": len(sparse_ps),
                 "unmasked_sparse_hits": unmasked_sparse_hits,
-                "single_arm_s01_s02_quotient_offers": single_arm_quot_offers,
-                "w3_bilaterally_masked_sparse_offers": w3_sparse,
-                "w3_reported_floor": w3_floor,
-                "single_arm_quotient_floor": single_arm_floor,
+                "indep_single_arm_unmasked_sparse_cap": single_arm_quot_offers,
+                "w3_single_arm_unmasked_sparse_cap": w3_r1_sparse,
+                "indep_single_arm_unmasked_floor": single_arm_floor,
+                "w3_single_arm_unmasked_floor": w3_r1_floor,
+                "indep_bilateral_head_masked_sparse_cap": indep_bilat_masked_offers,
+                "w3_bilateral_head_masked_sparse_cap": w3_r2_sparse,
+                "indep_bilateral_head_masked_floor": indep_bilat_floor,
+                "w3_bilateral_head_masked_floor": w3_r2_floor,
             }
         )
 
-    artifact_found = (len(hit_lines) > 0) and (claims_no_slot_opening or any_strict_bilateral_drop or (not has_0pct_control))
+    artifact_found = (
+        claims_no_slot_opening
+        or (len(hit_lines) > 0)
+        or (not has_full_3_regime_sep)
+        or (unmasked_mismatches > 0)
+        or (bilat_mismatches > 0)
+        or (monotonicity_violations > 0)
+    )
     return {
         "function": fn.name,
         "func_lineno": fn.lineno,
         "docstring_claims_without_opening_slots": claims_no_slot_opening,
-        "sparse_increments_inside_head_hit_mask": [{"var": v, "line": ln} for v, ln in hit_lines],
-        "has_0pct_enum_control": has_0pct_control,
-        "any_strict_bilateral_slot_masking_reduction": any_strict_bilateral_drop,
+        "forbidden_sparse_increments_inside_head_hit_mask": [{"var": v, "line": ln} for v, ln in hit_lines],
+        "has_full_3_regime_epistemic_separation": has_full_3_regime_sep,
+        "unmasked_5slice_mismatches": unmasked_mismatches,
+        "bilat_masked_5slice_mismatches": bilat_mismatches,
+        "monotonicity_violations": monotonicity_violations,
         "slice_comparisons": slice_comparisons,
         "artifact_found": artifact_found,
     }
 
 
-def _audit_w3_lane_d_tautological_gate(tree: ast.AST) -> Dict[str, Any]:
-    """AST-check whether `improves_native_margin` in W3 Lane D is tautologically False via prior asserts."""
+def _audit_w3_lane_d_tautological_gate(tree: ast.AST, w3_receipt: Dict[str, Any]) -> Dict[str, Any]:
+    """AST + receipt audit verifying `improves_native_margin` in W3 Lane D is live and non-tautological."""
     fn = _find_funcdef(tree, "run_module_2_lane_d")
     assert fn is not None
     assign_node: Optional[ast.Assign] = None
+    local_defs: Dict[str, Set[str]] = {}
     for node in ast.walk(fn):
-        if (
-            isinstance(node, ast.Assign)
-            and len(node.targets) == 1
-            and isinstance(node.targets[0], ast.Name)
-            and node.targets[0].id == "improves_native_margin"
-        ):
-            assign_node = node
-            break
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            t_id = node.targets[0].id
+            if t_id == "improves_native_margin":
+                assign_node = node
+            else:
+                local_defs[t_id] = _expr_var_names(node.value)
     if assign_node is None:
-        return {"found": False, "artifact_found": False}
+        return {"found": False, "artifact_found": True}
 
     rhs_names = _expr_var_names(assign_node.value)
-    # Check if every disjunct's predicate is already unconditionally asserted BEFORE assign_node.lineno!
+    # Expand 2 levels of local boolean helper definitions to inspect true live dependencies
+    expanded: Set[str] = set(rhs_names)
+    for _ in range(2):
+        add_s: Set[str] = set()
+        for nm in expanded:
+            if nm in local_defs:
+                add_s |= local_defs[nm]
+        expanded |= add_s
+
     prior_assert_dumps: List[Tuple[int, str]] = []
+    prior_assert_vars: Set[str] = set()
     for node in ast.walk(fn):
         if isinstance(node, ast.Assert) and node.lineno < assign_node.lineno:
             prior_assert_dumps.append((node.lineno, ast.dump(node.test)))
+            prior_assert_vars |= _expr_var_names(node.test)
 
     sarason_asserted_lines = [ln for ln, d in prior_assert_dumps if "sarason_norm_ge_linf_all" in d]
     haagerup_asserted_lines = [
         ln for ln, d in prior_assert_dumps if ("exact_2d_max" in d and "haagerup_dual" in d)
     ]
-    reads_filter_table = any(tok in rhs_names for tok in ("filter_table", "any_filter_beats_native_super_onset", "cheb_beats_native_a1800"))
-    only_prior_asserted = (
-        ("sarason_norm_ge_linf_all" in rhs_names)
-        and ("haagerup_dual" in rhs_names)
-        and (len(sarason_asserted_lines) > 0)
-        and (len(haagerup_asserted_lines) > 0)
-        and (not reads_filter_table)
+    reads_live_filters = any(
+        tok in expanded for tok in ("filter_table", "raw_filters", "wheel_rows", "cheb_rows", "native_A720_sub_onset_bary_fp")
     )
+    direct_rhs_all_prior_asserted = len(rhs_names) > 0 and all(
+        (nm in prior_assert_vars) or nm in ("fp_le", "fp_lt", "fp_gt", "fp_eq") for nm in rhs_names
+    )
+    gate_checks = w3_receipt["results"]["module_2_lane_d_catalan_and_filters"].get("lane_d_native_margin_gate_checks")
+    receipt_gate_ok = (
+        isinstance(gate_checks, dict)
+        and len(gate_checks) >= 6
+        and gate_checks.get("combined_improves_native_margin")
+        == w3_receipt["results"]["module_2_lane_d_catalan_and_filters"]["lane_d_chebyshev_or_sarason_haagerup_improves_native_margin"]
+    )
+    artifact_found = direct_rhs_all_prior_asserted or (not reads_live_filters) or (not receipt_gate_ok)
     return {
         "found": True,
         "assign_lineno": assign_node.lineno,
         "rhs_names": sorted(rhs_names),
         "prior_sarason_assert_lines": sarason_asserted_lines,
         "prior_haagerup_assert_lines": haagerup_asserted_lines,
-        "reads_filter_table": reads_filter_table,
-        "artifact_found": only_prior_asserted,
+        "reads_live_filters_and_empirical_gates": reads_live_filters,
+        "direct_rhs_all_prior_asserted_tautology": direct_rhs_all_prior_asserted,
+        "receipt_lane_d_native_margin_gate_checks_ok": receipt_gate_ok,
+        "artifact_found": artifact_found,
     }
 
 
@@ -1072,8 +1171,27 @@ def run_part_1_forensic_audit(
     bank.ensure_horizon(20000)
     w1_s07_audit = _audit_w1_s07_advance_hygiene(trees["W1"], receipts["W1"])
     w3_s07_audit = _audit_w3_bilateral_sparse_slot_peeking(trees["W3"], receipts["W3"], bank)
-    w3_laned_gate_audit = _audit_w3_lane_d_tautological_gate(trees["W3"])
+    w3_laned_gate_audit = _audit_w3_lane_d_tautological_gate(trees["W3"], receipts["W3"])
     w2_s10_tail_audit = _audit_w2_odd_dim_and_tail_deduction(trees["W2"], receipts["W2"])
+
+    # Also verify W3's V21-GUARD-01 composite square-cutoff controls in receipt
+    w3_v21_g1 = receipts["W3"]["results"]["mandatory_guards"]["FLK_V21_GUARD_01"]
+    w3_comp_checks = receipts["W3"]["results"]["module_3_u05_bilateral_coupled_and_burau"].get(
+        "composite_square_cutoff_v21_guard01_checks", {}
+    )
+    w3_composite_v21_receipt_ok = (
+        bool(w3_v21_g1.get("pos_composite_sq10_at_100"))
+        and bool(w3_v21_g1.get("pos_composite_sq10_nonprime"))
+        and (w3_v21_g1.get("neg_composite_sq10_uncovered") is False)
+        and (w3_v21_g1.get("neg_missing_11_at_121") is False)
+        and len(w3_comp_checks) == 4
+        and all(bool(v.get("accepted")) for v in w3_comp_checks.values())
+    )
+    if not w3_composite_v21_receipt_ok:
+        vfp_w3["artifact_found"] = True
+        vfp_w3["composite_receipt_controls_ok"] = False
+    else:
+        vfp_w3["composite_receipt_controls_ok"] = True
 
     # Class 2: Owner-array caps check (W3 E=250M)
     w3_e250m = receipts["W3"]["results"]["module_3_u05_bilateral_coupled_and_burau"]["anchored_slices_bilateral_c_coupled"]["E250M_overflow_witness"]
@@ -1164,17 +1282,17 @@ def run_part_1_forensic_audit(
             }
         )
     if vfp_w3["artifact_found"]:
+        bad_lns = vfp_w3.get("prime_bank_last_gte_cutoff_lines") or [vfp_w3.get("lineno", 0)]
         detected_coding_artifacts.append(
             {
                 "id": "W3-ART-02",
                 "worker": "W3",
                 "file": WORKER_FILES["W3"][0],
-                "lines": f"L{vfp_w3['lineno']}-L{vfp_w3['prime_bank_last_gte_cutoff_lines'][0]}",
+                "lines": f"L{vfp_w3['lineno']}-L{bad_lns[0]}",
                 "artifact_class": "hardcoded_prime_ceilings_and_composite_cutoff_guards",
                 "severity": "MEDIUM",
                 "cause": (
-                    f"{vfp_w3['detail']} Masked in W3 only because W3 invoked it solely at horizon_u=49 "
-                    "(isqrt=7 prime) and never on composite cutoffs like E=518400 (720) or E=250M (15811)."
+                    f"{vfp_w3['detail']} Composite square-cutoff receipt controls ok={vfp_w3.get('composite_receipt_controls_ok')}."
                 ),
             }
         )
@@ -1251,24 +1369,24 @@ def run_part_1_forensic_audit(
             }
         )
     if w3_s07_audit["artifact_found"]:
-        lines_str = ",".join(f"L{x['line']}" for x in w3_s07_audit["sparse_increments_inside_head_hit_mask"])
+        lines_str = ",".join(
+            f"L{x['line']}" for x in w3_s07_audit["forbidden_sparse_increments_inside_head_hit_mask"]
+        )
         detected_coding_artifacts.append(
             {
                 "id": "W3-ART-01",
                 "worker": "W3",
                 "file": WORKER_FILES["W3"][0],
-                "lines": f"L3236-L3238, {lines_str}",
+                "lines": f"L{w3_s07_audit['func_lineno']}, {lines_str or '3-regime-check'}",
                 "artifact_class": "oracle_vs_advance_s07_c_coupled_and_epistemic_hygiene",
                 "severity": "HIGH",
                 "cause": (
-                    "While W3 has 0 destination-primality peeking (soundness actual_deleted <= C_coupled holds), "
-                    "eval_anchored_bilateral_slice_omc6_and_c_coupled docstring claims the sparse band "
-                    "q in (q_crowd_hi, isqrt(E)] is priced 'WITHOUT opening which slot each large q hits!' via "
-                    "'S01/S02 head-rough quotient screening', yet the code iterates 100% of primes up to isqrt(E), "
-                    "steps every sparse prime to its exact slot i_low/i_up, filters by bilateral partner mask "
-                    "`head_hit[i] == 0` (and `i < sub_m` + `a_v & 3` lane), and omits any 0%-enumeration control. "
-                    "On E=518,400 and E=250M (where head_primes !| E), true single-arm S01/S02 quotient screening "
-                    "gives 5,448 (vs W3's 3,734) and 1,616 (vs W3's 545), dropping C_coupled_floor from +497 and +169 to 0."
+                    f"W3 S07/S08 3-regime audit failed: claims_no_slot_opening={w3_s07_audit['docstring_claims_without_opening_slots']}, "
+                    f"forbidden_head_hit_increments={len(w3_s07_audit['forbidden_sparse_increments_inside_head_hit_mask'])}, "
+                    f"has_3_regime={w3_s07_audit['has_full_3_regime_epistemic_separation']}, "
+                    f"unmasked_mismatches={w3_s07_audit['unmasked_5slice_mismatches']}, "
+                    f"bilat_mismatches={w3_s07_audit['bilat_masked_5slice_mismatches']}, "
+                    f"monotonicity_viols={w3_s07_audit['monotonicity_violations']}."
                 ),
             }
         )
@@ -1278,24 +1396,16 @@ def run_part_1_forensic_audit(
                 "id": "W3-ART-03",
                 "worker": "W3",
                 "file": WORKER_FILES["W3"][0],
-                "lines": (
-                    f"L{w3_laned_gate_audit['assign_lineno']} "
-                    f"(prior asserts L{w3_laned_gate_audit['prior_haagerup_assert_lines'][0]}, "
-                    f"L{w3_laned_gate_audit['prior_sarason_assert_lines'][0]})"
-                ),
+                "lines": f"L{w3_laned_gate_audit.get('assign_lineno', 0)}",
                 "artifact_class": "oracle_vs_advance_s07_c_coupled_and_epistemic_hygiene",
                 "severity": "MEDIUM",
                 "cause": (
-                    "Dead tautological gate in run_module_2_lane_d: `improves_native_margin` is computed strictly from "
-                    "`not sarason_norm_ge_linf_all or not fp_le(exact_2d_max, haagerup_dual)`, BOTH of which are "
-                    "already unconditionally asserted earlier in the function, so the boolean can never evaluate True "
-                    "without crashing first and never inspects `filter_table` (scientific conclusion remains valid, "
-                    "but the programmatic gate predicate is a tautology)."
+                    f"Lane D improves_native_margin gate failed non-tautology/live-filter audit: {w3_laned_gate_audit}."
                 ),
             }
         )
 
-    # Explicit inventory of finite cutoffs & parameters across W1-W3
+    # Explicit inventory of finite cutoffs & parameters across W1-W3 (100% dynamically classified)
     finite_cutoffs_inventory: List[Dict[str, str]] = [
         {
             "worker": "W1",
@@ -1334,38 +1444,50 @@ def run_part_1_forensic_audit(
         },
         {
             "worker": "W3",
-            "location": "L72-L87, L3059, L3245",
+            "location": "L72-L87, L3175, L3340",
             "parameter": "FUND_SCAN=[100k,1M], E in {518400, 19#, 23#, 250M}, sq_e=isqrt_int(E+2)=15811",
             "classification": "DYNAMIC_FROM_ISQRT_AND_BENCHMARK_HORIZON",
             "verdict": "CLEAN (zero fixed 15,001 cap; max_owner_prime_seen=15,767 > 15,001 on E=250M)",
         },
         {
             "worker": "W3",
-            "location": "L1632, L1682",
+            "location": "L1658, L1708",
             "parameter": "small_ps = bank.through(281) in fundamental scan [100k,1M]",
             "classification": "VERIFIED_SCAN_HORIZON",
             "verdict": "CLEAN (strictly guarded by `assert p_split > 0` on all 273,576 discriminants; max p_split=79 <= 281)",
         },
         {
             "worker": "W3",
-            "location": "L775",
-            "parameter": "prime_bank[-1] >= sq_u in verify_full_prefix_prime_bank",
-            "classification": "CODING_ARTIFACT",
-            "verdict": "ARTIFACT W3-ART-02 (fails V21-GUARD-01 when isqrt(horizon_u) is composite)",
+            "location": f"L{vfp_w3['lineno']}",
+            "parameter": "verify_full_prefix_prime_bank(..., covered_horizon=...)",
+            "classification": "CODING_ARTIFACT" if vfp_w3["artifact_found"] else "VERIFIED_COMPOSITE_CUTOFF_GUARD",
+            "verdict": (
+                "ARTIFACT W3-ART-02 (composite cutoff guard failed)"
+                if vfp_w3["artifact_found"]
+                else "CLEAN (W3-ART-02 remediated: tracks covered_horizon; passes horizon=100 sq=10 & 4/4 live Goldbach horizons)"
+            ),
         },
         {
             "worker": "W3",
-            "location": "L3236-L3238, L3332-L3366",
-            "parameter": "q_crowd_hi in {211, 1201, 6007, 6521} + head_hit[i]==0 on sparse primes p > q_crowd_hi",
-            "classification": "CODING_ARTIFACT",
-            "verdict": "ARTIFACT W3-ART-01 (bilateral slot-peeking on sparse band contradicting docstring + no 0%-enum control)",
+            "location": f"L{w3_s07_audit['func_lineno']}",
+            "parameter": "q_crowd_hi in {211, 1201, 6007, 6521} with 3-regime ADVANCE_0PCT_SINGLE_ARM_UNMASKED vs BILATERAL_HEAD_MASKED_INCIDENCE_PRICING",
+            "classification": "CODING_ARTIFACT" if w3_s07_audit["artifact_found"] else "EXPLICIT_3_REGIME_EPISTEMIC_SPLIT",
+            "verdict": (
+                "ARTIFACT W3-ART-01 (3-regime S07/S08 separation or slot-peeking audit failed)"
+                if w3_s07_audit["artifact_found"]
+                else "CLEAN (W3-ART-01 remediated: Regime 1 strictly zero-slot-peeking single-arm rough-quotient matching indep 5-slice counts 5448/3924/8257/2881/1616; Regime 2 honestly labeled bilateral head-masked)"
+            ),
         },
         {
             "worker": "W3",
-            "location": "L2754, L2875, L2893, L2908",
-            "parameter": "improves_native_margin in run_module_2_lane_d",
-            "classification": "CODING_ARTIFACT",
-            "verdict": "ARTIFACT W3-ART-03 (dead tautological gate over two already-asserted inequalities)",
+            "location": f"L{w3_laned_gate_audit.get('assign_lineno', 0)}",
+            "parameter": "improves_native_margin & lane_d_native_margin_gate_checks in run_module_2_lane_d",
+            "classification": "CODING_ARTIFACT" if w3_laned_gate_audit["artifact_found"] else "LIVE_NON_TAUTOLOGICAL_EMPIRICAL_GATE",
+            "verdict": (
+                "ARTIFACT W3-ART-03 (Lane D gate tautology or missing live checks)"
+                if w3_laned_gate_audit["artifact_found"]
+                else "CLEAN (W3-ART-03 remediated: live 6-check empirical gate over anchored tails, A=1800 vs A=720 filters, Sarason M=1, and Haagerup 90% gap)"
+            ),
         },
     ]
 
@@ -1823,20 +1945,36 @@ def _independent_s07_check(w1_receipt: Dict[str, Any], w3_receipt: Dict[str, Any
         if int(asym["C_coupled_optimal"]) > int(asym["C_coupled_witness_J_non1"]):
             w1_sound_viols += 1
 
-    # Verify actual_losses <= C_coupled(J) across ALL W3 anchored slices (5 full + 5 sub = 10 cuts)
+    # Verify actual_losses <= C_coupled(J) across ALL W3 anchored slices (5 slices x 4 cuts = 20 cuts:
+    # BOTH ADVANCE_0PCT_SINGLE_ARM_UNMASKED and BILATERAL_HEAD_MASKED_INCIDENCE_PRICING full + subwindow!)
     w3_cuts_checked = 0
     w3_sound_viols = 0
     w3_slices = w3_receipt["results"]["module_3_u05_bilateral_coupled_and_burau"]["anchored_slices_bilateral_c_coupled"]
     for s_rec in w3_slices.values():
         cc = s_rec["bilateral_C_coupled_S07_S08"]
+        r1 = cc["ADVANCE_0PCT_SINGLE_ARM_UNMASKED"]
+        r2 = cc["BILATERAL_HEAD_MASKED_INCIDENCE_PRICING"]
+        r3 = cc["EXACT_FINITE_ORACLE"]
+        actual_del = int(r3["actual_deleted"])
+        # Regime 1 full + subwindow
         w3_cuts_checked += 1
         OP_RECEIPTS["part2_s07_support_cuts_verified"] += 1
-        if int(cc["actual_deleted"]) > int(cc["C_coupled_bound"]):
+        if actual_del > int(r1["single_arm_unmasked_c_coupled"]):
             w3_sound_viols += 1
-        sub = cc["exact_matching_subwindow_S07"]
+        sub_r1 = r1["exact_matching_subwindow_0pct_unmasked"]
         w3_cuts_checked += 1
         OP_RECEIPTS["part2_s07_support_cuts_verified"] += 1
-        if int(sub["sub_exact_deleted"]) > int(sub["C_coupled"]):
+        if int(sub_r1["sub_exact_deleted"]) > int(sub_r1["C_coupled"]):
+            w3_sound_viols += 1
+        # Regime 2 full + subwindow + monotonicity R2 <= R1
+        w3_cuts_checked += 1
+        OP_RECEIPTS["part2_s07_support_cuts_verified"] += 1
+        if actual_del > int(r2["C_coupled_bound"]) or int(r2["C_coupled_bound"]) > int(r1["single_arm_unmasked_c_coupled"]):
+            w3_sound_viols += 1
+        sub_r2 = r2["exact_matching_subwindow_S07"]
+        w3_cuts_checked += 1
+        OP_RECEIPTS["part2_s07_support_cuts_verified"] += 1
+        if int(sub_r2["sub_exact_deleted"]) > int(sub_r2["C_coupled"]) or int(sub_r2["C_coupled"]) > int(sub_r1["C_coupled"]):
             w3_sound_viols += 1
 
     discrepancies += w1_sound_viols + w3_sound_viols
@@ -2102,7 +2240,7 @@ def _independent_w3_deserts_and_extras(
 
 
 def run_part_2_independent_reconstruction(
-    bank: DynamicPrimeBankSet, receipts: Dict[str, Dict[str, Any]]
+    bank: DynamicPrimeBankSet, receipts: Dict[str, Dict[str, Any]], w3_s07_audit: Dict[str, Any]
 ) -> Dict[str, Any]:
     s02 = _independent_s02_check(bank, receipts["W1"])
     s05 = _independent_s05_check(bank, receipts["W1"])
@@ -2112,6 +2250,11 @@ def run_part_2_independent_reconstruction(
     s10 = _independent_s10_check(receipts["W2"])
     extras = _independent_w3_deserts_and_extras(bank, receipts["W2"], receipts["W3"])
 
+    w3_3regime_5slice_disc = (
+        int(w3_s07_audit["unmasked_5slice_mismatches"])
+        + int(w3_s07_audit["bilat_masked_5slice_mismatches"])
+        + int(w3_s07_audit["monotonicity_violations"])
+    )
     total_disc = (
         s02["discrepancies"]
         + s05["discrepancies"]
@@ -2120,6 +2263,7 @@ def run_part_2_independent_reconstruction(
         + s09["discrepancies"]
         + s10["discrepancies"]
         + extras["discrepancies"]
+        + w3_3regime_5slice_disc
     )
     return {
         "total_discrepancies": total_disc,
@@ -2128,6 +2272,10 @@ def run_part_2_independent_reconstruction(
         "s05_open_square_shell_partition": s05,
         "s06_all_rank_u6": s06,
         "s07_c_coupled_4096_and_live_cuts": s07,
+        "s07_w3_5slice_unmasked_and_bilat_cross_check": {
+            "discrepancies": w3_3regime_5slice_disc,
+            "slices": w3_s07_audit["slice_comparisons"],
+        },
         "s09_burau_2047_layouts": s09,
         "s10_odd_dim_reflection_congruence": s10,
         "w2_w3_cross_reconstructions": extras,
@@ -2310,7 +2458,7 @@ def run_part_3_intensional_lift_to_infinity() -> Dict[str, Any]:
 
     artifact_cleared_needs_symbolic_bound: List[str] = [
         "Masked Physical Tail Positivity (|R cap U_h| < |R| for ALL N): S02 off-carrier debit and v15 ghost artifacts are completely cleared, but proving |R cap F| < |R| symbolically for all N >= 1 without enumerating tail primes remains open.",
-        "0%-Enumerative Advance S07 C_coupled(J) < |R| Uniformly for ALL N: W1's ~87.5%-unenumerated quadratic-norm cuts clear partial-enum sharpness, while 0%-enumeration saturates at |R| without an advance sub-linear cap k_1 < |R^*| on the 1 mod 24 tail channel (and W3's bilateral C_coupled must replace slot-masked sparse offers with a genuine unenumerated advance producer).",
+        "0%-Enumerative Advance S07 C_coupled(J) < |R| Uniformly for ALL N: W1's ~87.5%-unenumerated quadratic-norm cuts clear partial-enum sharpness while 0%-enumeration saturates at |R| without an advance sub-linear cap k_1 < |R^*| on the 1 mod 24 tail channel; W3's 3-regime bilateral C_coupled cleanly separates zero-slot-peeking single-arm rough-quotient cuts (positive when head_primes | E on E=19#/23#, saturating to floor 0 when head_primes !| E on E=518,400/250M) from bilateral head-masked pricing, leaving uniform all-E/all-N advance closure open.",
         "GRH47a / GRH48a Low Ordinary Boundary Signs for ALL Negative Fundamental -D: Prime-only conductor filter artifact is cleared (composite D=111,763 & D=289,963 audited), but closing finite low-k ordinary boundary signs (e.g., D=991,027 k=1 < 0 while even k=0,2,4,6,8 > 0) uniformly for all -D remains open.",
         "Uniform All-E Goldbach W(E) > 0 & Bilateral Twin/Cousin Prime Floor: Fixed 15,001 owner-array cap artifact is cleared (verified through E=250M, isqrt=15,811) and S09 local Burau tiling removes circular final-endpoint dependence, yet a uniform all-scale advance kill producer certifying W(E) > 0 / Twin floor > 0 for all E, N remains open.",
     ]
@@ -2409,7 +2557,8 @@ def main() -> int:
     custody_rec = fingerprint_custody(worker_input_hashes)
 
     # 6. Part 2 — Independent Exact Dynamic Set Reconstruction (0 Discrepancies Check)
-    part2 = run_part_2_independent_reconstruction(bank, receipts)
+    w3_s07_aud = part1["artifact_audit_table"]["class_7_oracle_vs_advance_s07_c_coupled"]["W3"]["details"]
+    part2 = run_part_2_independent_reconstruction(bank, receipts, w3_s07_aud)
     t3_ns = time.perf_counter_ns()
     print(
         f"[R42-WSET] Part 2 (Independent Set Reconstruction) in {_fmt_ns_elapsed(t3_ns - t2_ns)} | "
@@ -2463,25 +2612,37 @@ def main() -> int:
         w_set_verdict = "R42-WSET_REJECT_RECONSTRUCTION_OR_LIFT_FAILURE"
         overall_gate_verdict = w_set_verdict
 
-    # Structured guardrails
+    # Structured guardrails (100% dynamically driven by live audit count!)
+    if art_cnt == 0:
+        g1_title = "All Three Workers (W1, W2, W3) Clear All 7 Artifact Classes with 0 Remaining Coding Artifacts"
+        g1_status = "CLEARED_0_ARTIFACTS"
+        g1_detail = (
+            "Programmatic AST + live receipt audit across W1-W3 yields coding_artifacts_remaining_in_w1_w3 = 0 "
+            "(W1=0, W2=0, W3=0). W1 passes dynamic isqrt sizing, named U_997 control separation, full primitive "
+            "Gaussian vs G_N(8) separation, S02 R & U_h masking, and S07 0%-enum vs 87.5%-unenumerated separation. "
+            "W2 passes dynamic anchor sizing, S10 odd-dim center e_m inclusion, and analytic GRH49b T_tail_hi deduction. "
+            "W3 remediated all 3 previously flagged artifacts cleanly: W3-ART-01 (strict 3-regime S07/S08 separation "
+            "with zero-slot-peeking ADVANCE_0PCT_SINGLE_ARM_UNMASKED matching independent 5-slice counts 5448/3924/8257/2881/1616 "
+            "vs BILATERAL_HEAD_MASKED_INCIDENCE_PRICING 3734/3924/8257/2881/545), W3-ART-02 (verify_full_prefix_prime_bank "
+            "covered_horizon composite square-cutoff guard verified at horizon=100 sq=10 & all 4 live Goldbach horizons), "
+            "and W3-ART-03 (live non-tautological 6-check Lane D native margin gate)."
+        )
+    else:
+        art_ids = ", ".join(a["id"] for a in part1["detected_coding_artifacts"])
+        g1_title = f"Coding Artifacts Flagged Across W1-W3 ({art_cnt} Remaining: {art_ids})"
+        g1_status = "ACTIVE_ACTION_REQUIRED"
+        g1_detail = (
+            f"Programmatic AST + live receipt audit across W1-W3 yields coding_artifacts_remaining_in_w1_w3 = {art_cnt} "
+            f"(W1={part1['artifacts_by_worker']['W1']}, W2={part1['artifacts_by_worker']['W2']}, "
+            f"W3={part1['artifacts_by_worker']['W3']}): {art_ids}. See results.part_1_forensic_ast_and_receipt_audit.detected_coding_artifacts."
+        )
+
     guardrails_list: List[Dict[str, str]] = [
         {
             "id": "R42-GUARD-WSET-01",
-            "title": "W1 & W2 Clear All 7 Artifact Classes; W3 Flagged for 3 Verifiable Coding Artifacts",
-            "status": "ACTIVE_ACTION_REQUIRED_ON_W3" if art_cnt > 0 else "CLEARED",
-            "detail": (
-                f"Programmatic AST + live receipt audit across W1-W3 yields coding_artifacts_remaining_in_w1_w3 = {art_cnt} "
-                f"(W1={part1['artifacts_by_worker']['W1']}, W2={part1['artifacts_by_worker']['W2']}, "
-                f"W3={part1['artifacts_by_worker']['W3']}). W1 and W2 pass all 7 classes with 0 coding artifacts "
-                "(W1 U_997 is a legitimate named control, full primitive Gaussian cleanly separated from G_N(8), "
-                "S07 transparently separates 0%-enum saturation vs 87.5%-unenumerated advance cuts; W2 includes "
-                "odd-dim center e_m and deducts analytic T_tail_hi). W3 passes zero-cap owner arrays (E=250M, "
-                "isqrt=15,811 > 15,001), composite conductors (111,763 & 289,963), and NFF-LAW-2c+ AST hygiene, "
-                "but has 3 genuine coding artifacts: W3-ART-01 (bilateral head_hit[i]==0 slot-peeking on sparse "
-                "band p > q_crowd_hi contradicting docstring + missing 0%-enum control), W3-ART-02 "
-                "(verify_full_prefix_prime_bank L775 prime_bank[-1] >= sq_u fails composite cutoffs), and "
-                "W3-ART-03 (dead tautological improves_native_margin predicate at L2908)."
-            ),
+            "title": g1_title,
+            "status": g1_status,
+            "detail": g1_detail,
         },
         {
             "id": "R42-GUARD-WSET-02",
@@ -2491,9 +2652,10 @@ def main() -> int:
                 f"Fresh standalone pure-addition DynamicPrimeBankSet (78,498 primes <= 1,000,000, ZERO W1-W3 imports) "
                 f"and explicit Python set operations confirm 0 discrepancies across S02 (11 scales through N=1,000,000), "
                 f"S05 (7 scales through N=32,768), S06 (r=0..1,024), S07 (4,096 graphs with 168 strict beats + "
-                f"150 live W1/W3 receipt cuts), S09 (2,047 Burau layouts), S10 (3x3 det=-35 + odd dims 5, 7, 15), "
-                f"composite inert deserts (111,763 & 289,963, first split 47), 273,576 fundamental discriminants, "
-                f"W(518,400)=6,301, and 36,294 Eisenstein norm-ball elements."
+                f"160 live W1/W3 receipt cuts + all 5 W3 ADVANCE_0PCT_SINGLE_ARM_UNMASKED counts 5448/3924/8257/2881/1616 "
+                f"and BILATERAL_HEAD_MASKED counts 3734/3924/8257/2881/545), S09 (2,047 Burau layouts), S10 (3x3 det=-35 + "
+                f"odd dims 5, 7, 15), composite inert deserts (111,763 & 289,963, first split 47), 273,576 fundamental "
+                f"discriminants, W(518,400)=6,301, and 36,294 Eisenstein norm-ball elements."
             ),
         },
         {
@@ -2526,7 +2688,11 @@ def main() -> int:
     draft_notes: List[str] = [
         "Run 42 Worker W_SET (42-SET): strictly read-only audit of W1-W3 scripts & receipts; ZERO edits to W1-W3.",
         "All arithmetic is pure Python 3 stdlib arbitrary-precision integer arithmetic under NFF-LAW-2c+ (0 math, 0 **, 0 pow, 0 /, 0 float, 0 gcd/lcm, 0 stepped slices, 0 timing fields in JSON).",
-        "W3 coding artifacts (W3-ART-01, W3-ART-02, W3-ART-03) are detected programmatically via AST + live slice verification and reported honestly for coordinator dispatch without altering W3.",
+        (
+            "Post-remediation full-strictness re-audit confirms coding_artifacts_remaining_in_w1_w3 == 0 (all 3 prior W3 artifacts W3-ART-01, W3-ART-02, W3-ART-03 cleanly resolved with 0 regressions and 0 discrepancies across all 5 W3 single-arm unmasked & bilateral-masked slices)."
+            if art_cnt == 0
+            else f"Full-strictness audit dynamically flagged {art_cnt} remaining coding artifact(s) across W1-W3 without altering W1-W3."
+        ),
     ]
 
     results: Dict[str, Any] = {
