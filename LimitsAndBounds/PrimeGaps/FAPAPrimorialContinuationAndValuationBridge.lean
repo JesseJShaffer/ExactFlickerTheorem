@@ -543,5 +543,74 @@ theorem fourth_power_M1_minus_Amiss_eq_Q_plus_two_T (R : Finset ℕ) (q0 U : ℕ
     | Decidable.isFalse hx => simp [hx]
   exact ⟨h1, by rw [add_assoc ((R.card : ℤ) - (M_1 : ℤ)), ← h1, ← hpart]; ring⟩
 
+/-! ## Section 4: Saito `v29` Hardened `P_{n+1}#` Certificate, Native First-Owner & Loophole Exclusions -/
+
+/-- Physically hardened `P_{n+1}#` continuance certificate enforcing exact witness-phase equality,
+    `W ∣ A`, complete preceding-prime prefix, native LPF first-ownership, and actual set-difference turnover. -/
+abbrev HardenedPnPlusOneContinuanceCertificate (A W q : ℕ) : Type :=
+  { C : StrictPnPlusOneContinuanceCertificate A W q //
+    C.1.1.2.1 = C.1.1.2.2.1.t_wave % q ∧
+    W ∣ A ∧
+    (∀ p : ℕ, p.Prime → p < q → p ∣ W) ∧
+    (A * C.1.1.2.2.1.t_wave + C.1.1.1).minFac = q ∧
+    C.1.2.2.2.1 ⊆ C.1.2.1 ∧
+    Disjoint (C.1.2.1 \ C.1.2.2.2.1) C.1.2.2.2.2.1 ∧
+    Disjoint ((C.1.2.1 \ C.1.2.2.2.1) ∪ C.1.2.2.2.2.1) C.1.2.2.2.2.2 ∧
+    C.1.2.2.1 = (C.1.2.1 \ C.1.2.2.2.1) ∪ C.1.2.2.2.2.1 ∪ C.1.2.2.2.2.2 }
+
+/-- Forgetful projection from the hardened `P_{n+1}#` certificate to `StrictPnPlusOneContinuanceCertificate`. -/
+def HardenedPnPlusOneContinuanceCertificate.toStrict {A W q : ℕ}
+    (H : HardenedPnPlusOneContinuanceCertificate A W q) :
+    StrictPnPlusOneContinuanceCertificate A W q := H.1
+
+/-- Forgetful projection from the hardened `P_{n+1}#` certificate to the legacy `PnPlusOneContinuanceCertificate`. -/
+noncomputable def HardenedPnPlusOneContinuanceCertificate.toLegacy {A W q : ℕ}
+    (H : HardenedPnPlusOneContinuanceCertificate A W q) :
+    PrimorialProgressionPnPlusOneRules.PnPlusOneContinuanceCertificate A W q :=
+  StrictPnPlusOneContinuanceCertificate.toLegacy H.1
+
+/-- Derived physical witness-phase, native LPF first-ownership, and turnover cardinality identity
+    proved directly from the set-difference transition `next = (curr \ loss) ∪ gain ∪ diag`. -/
+theorem hardened_phase_lpf_and_turnover_exact {A W q : ℕ}
+    (H : HardenedPnPlusOneContinuanceCertificate A W q) :
+    H.1.1.1.2.1 = H.1.1.1.2.2.1.t_wave % q ∧
+    (A * H.1.1.1.2.2.1.t_wave + H.1.1.1.1).minFac = q ∧
+    H.1.1.2.2.1.card + H.1.1.2.2.2.1.card =
+      H.1.1.2.1.card + H.1.1.2.2.2.2.1.card + H.1.1.2.2.2.2.2.card := by
+  obtain ⟨hphase, _, _, hmin, hsub, hd1, hd2, hnext⟩ := H.2
+  refine ⟨hphase, hmin, ?_⟩
+  rw [hnext, Finset.card_union_of_disjoint hd2, Finset.card_union_of_disjoint hd1,
+    Finset.card_sdiff_of_subset hsub]
+  calc _ = (H.1.1.2.1.card - H.1.1.2.2.2.1.card + H.1.1.2.2.2.1.card) + H.1.1.2.2.2.2.1.card + H.1.1.2.2.2.2.2.card := by ring
+    _ = H.1.1.2.1.card + H.1.1.2.2.2.2.1.card + H.1.1.2.2.2.2.2.card := by rw [Nat.sub_add_cancel (Finset.card_le_card hsub)]
+
+/-- Native constructive LPF first-ownership theorem: when `W ∣ A`, `W` absorbs every prime `< q`,
+    and `Nat.Coprime r W`, any prime `q ∣ A * t + r` (with `2 ≤ A * t + r`) is the exact least prime factor. -/
+theorem primorial_first_owner_minFac_eq {A W q t r : ℕ}
+    (hWA : W ∣ A) (hpref : ∀ p : ℕ, p.Prime → p < q → p ∣ W)
+    (hcop : Nat.Coprime r W) (hq : q.Prime) (hdvd : q ∣ A * t + r) (h2 : 2 ≤ A * t + r) :
+    (A * t + r).minFac = q := by
+  have hp := Nat.minFac_prime (Nat.ne_of_gt (lt_of_lt_of_le (Nat.lt_succ_self 1) h2))
+  refine le_antisymm (Nat.minFac_le_of_dvd hq.two_le hdvd)
+    ((Nat.lt_or_ge (A * t + r).minFac q).elim (fun hlt => ?_) id)
+  have hpW : (A * t + r).minFac ∣ W := hpref _ hp hlt
+  have hpr : (A * t + r).minFac ∣ r :=
+    (Nat.dvd_add_right (dvd_trans hpW (dvd_trans hWA (dvd_mul_right A t)))).mp
+      (Nat.minFac_dvd (A * t + r))
+  exact False.elim (hp.not_dvd_one (hcop.gcd_eq_one ▸ Nat.dvd_gcd hpr hpW))
+
+/-- Concrete Saito `v29` loophole-exclusion witness separating phase mismatch (`A = 120, t = 6, r = 1, q = 7`)
+    and non-`W ∣ A` smaller-LPF capture (`A = 8, t = 13, r = 1, x = 105, minFac = 3 ≠ 7`). -/
+theorem hardened_loophole_exclusions :
+    120 * 6 + 1 = 721 ∧ 721 = 7 * 103 ∧ 6 % 7 ≠ 0 ∧
+    8 * 13 + 1 = 105 ∧ (105 : ℕ).minFac = 3 ∧ (105 : ℕ).minFac ≠ 7 := by
+  have h105 : (105 : ℕ).minFac = 3 := by
+    have hp : (105 : ℕ).minFac.Prime := Nat.minFac_prime (show (105 : ℕ) ≠ 1 by norm_num)
+    refine le_antisymm (Nat.minFac_le_of_dvd (Nat.le_succ 2) ⟨35, rfl⟩)
+      ((eq_or_lt_of_le hp.two_le).elim (fun h2 => False.elim ?_) Nat.succ_le_of_lt)
+    have h2d : (2 : ℕ) ∣ 105 := by rw [h2]; exact Nat.minFac_dvd 105
+    exact Nat.one_ne_zero ((show (105 : ℕ) % 2 = 1 from rfl).symm.trans (Nat.mod_eq_zero_of_dvd h2d))
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, h105, by rw [h105]; norm_num⟩
+
 end
 end ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge

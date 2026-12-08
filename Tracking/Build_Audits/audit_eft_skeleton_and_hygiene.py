@@ -609,7 +609,7 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Mathlib.Tactic.NormNum",
         "Mathlib.Tactic.Ring",
     ], False),
-    # v3.15.0 (Pillar 32) Canonical Stage-6 Promotion (#166) — FAPA Primorial Continuation, 44-VAL Shells, Shadow Clock & 4th-Power Law
+    # v3.15.0 (Pillar 32) + v3.16.0 (Pillar 33 additive certificate hardening) Canonical Stage-6 (#166)
     (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge", [
         "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
         "LimitsAndBounds.PrimorialProgressionPnPlusOneRules",
@@ -621,9 +621,23 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Mathlib.Data.Nat.Totient",
         "Mathlib.Tactic.Ring",
     ], False),
+    # v3.16.0 (Pillar 33) Canonical Stage-6 Promotion (#167) — Minimal Valuation-Lock Anchor, Mirrored Bilateral Gram & Telescoping Tail
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge", [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
 ]
 
 # Backward-compatibility aliases
+MODULES_167 = MODULES_145
 MODULES_166 = MODULES_145
 MODULES_165 = MODULES_145
 MODULES_164 = MODULES_145
@@ -1198,12 +1212,12 @@ def run_audit(
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 166:
-        errors.append(f"Expected 166 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 167:
+        errors.append(f"Expected 167 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_166, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_167, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -1475,7 +1489,7 @@ def run_audit(
         if priv_imps:
             errors.append(
                 f"{mod}: undeclared private `import` lines forbidden: {priv_imps} "
-                f"(all imports must be declared `public import`s in MODULES_166)"
+                f"(all imports must be declared `public import`s in MODULES_167)"
             )
         if re.search(r"(?m)^\s*(?:public\s+)?import\s+ExactFlickerTheorem\.", masked):
             errors.append(f"{mod}: NS-1 violation (`import ExactFlickerTheorem.*` forbidden)")
@@ -1696,13 +1710,13 @@ def run_audit(
         )
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_166:
+    for _, stg_name, _, _, _ in MODULES_167:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_166 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_166 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_166 if s == 11 and not q)
-    main_backbone_count = sum(1 for s, *_ in MODULES_166 if s <= 8)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_167 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_167 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_167 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_167 if s <= 8)
     today_iso = utc_today_iso()
 
     report: Dict[str, object] = {
@@ -1826,7 +1840,7 @@ def run_audit(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 166-module DAG, 4-wall quarantine & research debt ratchet (v1.18.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 167-module DAG, 4-wall quarantine & research debt ratchet (v1.18.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",

@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.15.0` / `166`-Module Spine)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.16.0` / `167`-Module Spine)
 
-- **Version:** `v3.15.0` (Pillar 32 — Canonical `#165` Additive Hardening + New Stage-6 `#166` `FAPAPrimorialContinuationAndValuationBridge` + Run 43 & Saito `v28` Lean 4.36 Consolidation [`166` Canonical Modules = `151` Pure Discrete / `15` Quarantined `ℝ`/`ℂ`])
-- **Date:** `2026-12-07`
+- **Version:** `v3.16.0` (Pillar 33 — Canonical `#166` Additive Semantic Hardening + New Stage-6 `#167` `MinimalAnchorValuationLockAndMirroredGramBridge` + Run 44, Saito `v29` & Factorial-Bisected Exponent Tail Receiver Lean 4.36 Consolidation [`167` Canonical Modules = `152` Pure Discrete / `15` Quarantined `ℝ`/`ℂ`])
+- **Date:** `2026-12-08`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#166`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#167`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..166
+  moduleIndex        : Nat           -- 1..167
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -247,6 +247,7 @@ structure CanonicalNamespaceStructure where
 | `#164` | 6 | `LimitsAndBounds` | `PrimeGaps` | `TargetedWaveSegmentGeometry` | `LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry` | `false` |
 | `#165` | 6 | `LimitsAndBounds` | `PrimeGaps` | `PhysicalSupportAndPointwiseFlicker` | `LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker` | `false` |
 | `#166` | 6 | `LimitsAndBounds` | `PrimeGaps` | `FAPAPrimorialContinuationAndValuationBridge` | `LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge` | `false` |
+| `#167` | 6 | `LimitsAndBounds` | `PrimeGaps` | `MinimalAnchorValuationLockAndMirroredGramBridge` | `LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge` | `false` |
 
 ---
 
@@ -426,3 +427,16 @@ Paired with additive hardening of canonical Stage-6 `#165` (`LimitsAndBounds.Pri
 | `40-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.MultiSlopeHyperbolaSignedFTDMAndGaloisObstructionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.MultiSlopeHyperbolaSignedFTDMAndGaloisObstructionBridge` | `false` |
 | `40-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar32Run43SaitoV28V315MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar32Run43SaitoV28V315MasterBundle` | `false` |
 | `40-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.SpeciesResolvedSpectralContourMellinAndEvenKERHBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.SpeciesResolvedSpectralContourMellinAndEvenKERHBridge` | `false` |
+
+---
+
+## 16. Opt-In Research Namespace Addendum — Run 44 + Saito `v29` + Tail Receiver (`v3.16.0` / Pillar 33, `4` New Research Modules + `#166` Semantic Hardening + `#167` Canonical)
+
+Paired with additive semantic hardening of canonical Stage-6 `#166` (`LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge`, `547 → 616`L, `+3` public theorems binding witness phase `phase = t_wave % q`, `W ∣ A`, complete prime prefix, native LPF first-ownership, set-difference turnover, and Saito `v29` loophole exclusions while preserving lines `1–545` verbatim) and new canonical Stage-6 `#167` (`LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge`, `454`L, `22` public theorems), the `4` opt-in research modules promoted in `v3.16.0` (Pillar 33 — consolidating `Run 44`, `Saito v29`, and the Factorial-Bisected Exponent Tail Receiver addendum) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`3` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, `0 Classical`) and `RiemannHypothesisResearch` (`1` strictly pure-`ℕ`/`ℤ`/`ℚ` module, `0 ℝ/ℂ`, `0 Classical`):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `41-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.HeadOnlyRationalSlopeLatticeAndGridNewtonBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HeadOnlyRationalSlopeLatticeAndGridNewtonBridge` | `false` |
+| `41-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.NonnegativeSplitBonferroniAndPriority7ObstructionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.NonnegativeSplitBonferroniAndPriority7ObstructionBridge` | `false` |
+| `41-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar33Run44SaitoV29V316MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar33Run44SaitoV29V316MasterBundle` | `false` |
+| `41-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.OneSidedFejerWeilAndQuotientFirstPrimeEXBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.OneSidedFejerWeilAndQuotientFirstPrimeEXBridge` | `false` |
