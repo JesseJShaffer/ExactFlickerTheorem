@@ -613,4 +613,130 @@ theorem hardened_loophole_exclusions :
   exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, h105, by rw [h105]; norm_num⟩
 
 end
+
+public section
+
+/-! ## Section 5: `LS-G06` Disjoint Turnover Hardening, Native Carrier Binding & Typed Transitions (`Pillar 35`) -/
+
+def DerivedTurnover (curr next : Finset ℕ) : Finset ℕ × Finset ℕ × Finset ℕ := (curr ∩ next, curr \ next, next \ curr)
+
+theorem derivedTurnover_laws (curr next : Finset ℕ) :
+    Disjoint (curr \ next) (next \ curr) ∧ next = (curr ∩ next) ∪ (next \ curr) ∧
+    curr = (curr ∩ next) ∪ (curr \ next) ∧ curr.card + (next \ curr).card = next.card + (curr \ next).card ∧
+    ((next.card : ℤ) - (curr.card : ℤ)) = ((next \ curr).card : ℤ) - ((curr \ next).card : ℤ) := by
+  have hdisj_lf : Disjoint (curr \ next) (next \ curr) :=
+    Finset.disjoint_left.mpr fun x h1 h2 => (Finset.mem_sdiff.mp h1).2 (Finset.mem_sdiff.mp h2).1
+  have hdisj_rf : Disjoint (curr ∩ next) (next \ curr) :=
+    Finset.disjoint_left.mpr fun x h1 h2 => (Finset.mem_sdiff.mp h2).2 (Finset.mem_inter.mp h1).1
+  have hdisj_rl : Disjoint (curr ∩ next) (curr \ next) :=
+    Finset.disjoint_left.mpr fun x h1 h2 => (Finset.mem_sdiff.mp h2).2 (Finset.mem_inter.mp h1).2
+  have hnext : next = (curr ∩ next) ∪ (next \ curr) := by
+    ext x; simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
+    exact ⟨fun hx => if hc : x ∈ curr then Or.inl ⟨hc, hx⟩ else Or.inr ⟨hx, hc⟩, fun h => h.elim And.right And.left⟩
+  have hcurr : curr = (curr ∩ next) ∪ (curr \ next) := by
+    ext x; simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
+    exact ⟨fun hx => if hn : x ∈ next then Or.inl ⟨hx, hn⟩ else Or.inr ⟨hx, hn⟩, fun h => h.elim And.left And.left⟩
+  have hcard_next : next.card = (curr ∩ next).card + (next \ curr).card := by
+    conv_lhs => rw [hnext]; exact Finset.card_union_of_disjoint hdisj_rf
+  have hcard_curr : curr.card = (curr ∩ next).card + (curr \ next).card := by
+    conv_lhs => rw [hcurr]; exact Finset.card_union_of_disjoint hdisj_rl
+  have hnat : curr.card + (next \ curr).card = next.card + (curr \ next).card := by rw [hcard_curr, hcard_next]; ring
+  have hint : ((next.card : ℤ) - (curr.card : ℤ)) = ((next \ curr).card : ℤ) - ((curr \ next).card : ℤ) := by
+    have hz : ((curr.card : ℤ) + ((next \ curr).card : ℤ)) = (next.card : ℤ) + ((curr \ next).card : ℤ) := by exact_mod_cast hnat
+    linarith
+  exact ⟨hdisj_lf, hnext, hcurr, hnat, hint⟩
+
+abbrev StrictlyDisjointTurnoverCertificate (A W q : ℕ) : Type :=
+  { H : HardenedPnPlusOneContinuanceCertificate A W q //
+    Disjoint H.1.1.2.2.2.1 (H.1.1.2.2.2.2.1 ∪ H.1.1.2.2.2.2.2) }
+
+def StrictlyDisjointTurnoverCertificate.toHardened {A W q : ℕ}
+    (S : StrictlyDisjointTurnoverCertificate A W q) : HardenedPnPlusOneContinuanceCertificate A W q := S.1
+
+noncomputable def hardenedTurnoverTuple {A W q : ℕ} (H : HardenedPnPlusOneContinuanceCertificate A W q) :
+    Finset ℕ × Finset ℕ × Finset ℕ × Finset ℕ × Finset ℕ × ℕ :=
+  (H.1.1.2.1, H.1.1.2.2.1, H.1.1.2.2.2.1, H.1.1.2.2.2.2.1, H.1.1.2.2.2.2.2, A * H.1.1.1.2.2.1.t_wave + H.1.1.1.1)
+
+theorem strictlyDisjointTurnover_exact_sdiff {A W q : ℕ} (S : StrictlyDisjointTurnoverCertificate A W q) :
+    let t := hardenedTurnoverTuple S.toHardened
+    t.2.2.1 = t.1 \ t.2.1 ∧ t.2.2.2.1 ∪ t.2.2.2.2.1 = t.2.1 \ t.1 ∧ t.1 \ t.2.2.1 = t.1 ∩ t.2.1 := by
+  dsimp only [StrictlyDisjointTurnoverCertificate.toHardened, hardenedTurnoverTuple]
+  obtain ⟨_, _, _, _, hsub, hd1, hd2, hnext⟩ := S.1.2
+  have hdisj := S.2
+  set curr := S.1.1.1.2.1; set next := S.1.1.1.2.2.1
+  set loss := S.1.1.1.2.2.2.1; set gain := S.1.1.1.2.2.2.2.1; set diag := S.1.1.1.2.2.2.2.2
+  have hloss : loss = curr \ next := by
+    ext x; simp only [Finset.mem_sdiff]
+    refine ⟨fun hx => ⟨hsub hx, fun hxn => ?_⟩, fun ⟨hxc, hxnn⟩ => ?_⟩
+    · rw [hnext] at hxn
+      rcases Finset.mem_union.mp hxn with h1 | hd
+      · rcases Finset.mem_union.mp h1 with hcl | hg
+        · exact (Finset.mem_sdiff.mp hcl).2 hx
+        · exact Finset.disjoint_left.mp hdisj hx (Finset.mem_union_left diag hg)
+      · exact Finset.disjoint_left.mp hdisj hx (Finset.mem_union_right gain hd)
+    · exact if hxl : x ∈ loss then hxl else False.elim (hxnn (by
+        rw [hnext]; exact Finset.mem_union_left diag (Finset.mem_union_left gain (Finset.mem_sdiff.mpr ⟨hxc, hxl⟩))))
+  have hfresh : gain ∪ diag = next \ curr := by
+    ext x; simp only [Finset.mem_union, Finset.mem_sdiff]
+    refine ⟨fun hgd => ⟨?_, fun hxc => ?_⟩, fun ⟨hxn, hxnc⟩ => ?_⟩
+    · rw [hnext]; exact hgd.elim (fun hg => Finset.mem_union_left diag (Finset.mem_union_right _ hg)) (Finset.mem_union_right _)
+    · exact if hxl : x ∈ loss then Finset.disjoint_left.mp hdisj hxl (Finset.mem_union.mpr hgd)
+      else hgd.elim (fun hg => Finset.disjoint_left.mp hd1 (Finset.mem_sdiff.mpr ⟨hxc, hxl⟩) hg)
+        (fun hd => Finset.disjoint_left.mp hd2 (Finset.mem_union_left gain (Finset.mem_sdiff.mpr ⟨hxc, hxl⟩)) hd)
+    · rw [hnext] at hxn
+      rcases Finset.mem_union.mp hxn with h1 | hd
+      · rcases Finset.mem_union.mp h1 with hcl | hg
+        · exact False.elim (hxnc (Finset.mem_sdiff.mp hcl).1)
+        · exact Or.inl hg
+      · exact Or.inr hd
+  have hret : curr \ loss = curr ∩ next := by
+    ext x; simp only [Finset.mem_sdiff, Finset.mem_inter]
+    refine ⟨fun ⟨hxc, hxnl⟩ => ⟨hxc, by rw [hnext]; exact Finset.mem_union_left diag (Finset.mem_union_left gain (Finset.mem_sdiff.mpr ⟨hxc, hxnl⟩))⟩,
+      fun ⟨hxc, hxn⟩ => ⟨hxc, fun hxl => (Finset.mem_sdiff.mp (hloss ▸ hxl)).2 hxn⟩⟩
+  exact ⟨hloss, hfresh, hret⟩
+
+abbrev NativeBoundTurnoverCertificate (A W q : ℕ) (nativeBefore nativeAfter : Finset ℕ) : Type :=
+  { S : StrictlyDisjointTurnoverCertificate A W q //
+    let t := hardenedTurnoverTuple S.toHardened
+    t.1 = nativeBefore ∧ t.2.1 = nativeAfter ∧ t.2.2.2.2.2 ∈ nativeBefore ∪ nativeAfter ∧
+    Disjoint t.2.2.2.1 t.2.2.2.2.1 ∧ t.2.2.2.1 ∪ t.2.2.2.2.1 = nativeAfter \ nativeBefore }
+
+theorem nativeBoundTurnover_conservation {A W q : ℕ} {nativeBefore nativeAfter : Finset ℕ}
+    (N : NativeBoundTurnoverCertificate A W q nativeBefore nativeAfter) :
+    let t := hardenedTurnoverTuple N.1.toHardened
+    t.2.2.1 = nativeBefore \ nativeAfter ∧ t.2.2.2.1 ∪ t.2.2.2.2.1 = nativeAfter \ nativeBefore ∧
+    nativeBefore.card + (nativeAfter \ nativeBefore).card = nativeAfter.card + (nativeBefore \ nativeAfter).card := by
+  obtain ⟨hloss, _, _⟩ := strictlyDisjointTurnover_exact_sdiff N.1
+  obtain ⟨hCurr, hNext, _, _, hGDU⟩ := N.2
+  exact ⟨by rw [hloss, hCurr, hNext], hGDU, (derivedTurnover_laws nativeBefore nativeAfter).2.2.2.1⟩
+
+def FixedCarrierPrefixPromotion (curr next : Finset ℕ) : Prop := next ⊆ curr
+def PrimorialFrameExpansion (curr next : Finset ℕ) : Prop := curr ⊆ next
+def MirroredTargetStep (E nextE : ℕ) (curr next : Finset ℕ) : Prop :=
+  nextE = E + 2 ∧ (∀ x ∈ curr, x ≤ E) ∧ (∀ x ∈ next, x ≤ nextE)
+
+theorem typed_turnover_transitions_conservation {E nextE : ℕ} {curr next : Finset ℕ} :
+    (FixedCarrierPrefixPromotion curr next → next \ curr = ∅ ∧ curr.card = next.card + (curr \ next).card) ∧
+    (PrimorialFrameExpansion curr next → curr \ next = ∅ ∧ next.card = curr.card + (next \ curr).card) ∧
+    (MirroredTargetStep E nextE curr next →
+      ((next.card : ℤ) - (curr.card : ℤ)) = ((next \ curr).card : ℤ) - ((curr \ next).card : ℤ)) := by
+  have hcons := (derivedTurnover_laws curr next).2.2.2
+  refine ⟨fun hT => ?_, fun hT => ?_, fun _ => hcons.2⟩
+  · have hemp : next \ curr = ∅ := Finset.sdiff_eq_empty_iff_subset.mpr hT
+    exact ⟨hemp, by have h := hcons.1; rw [hemp, Finset.card_empty, Nat.add_zero] at h; exact h⟩
+  · have hemp : curr \ next = ∅ := Finset.sdiff_eq_empty_iff_subset.mpr hT
+    exact ⟨hemp, by have h := hcons.1; rw [hemp, Finset.card_empty, Nat.add_zero] at h; exact h.symm⟩
+
+theorem ls_g06_reentry_negative_control_721 :
+    let s : Finset ℕ := {721}; let d : Finset ℕ := ∅
+    (s ⊆ s) ∧ Disjoint (s \ s) s ∧ Disjoint ((s \ s) ∪ s) d ∧
+    (s = (s \ s) ∪ s ∪ d) ∧ (s \ s = ∅) ∧ (s \ s = ∅) ∧ ¬ Disjoint s (s ∪ d) := by
+  dsimp only
+  refine ⟨Finset.Subset.refl _, ?_, Finset.disjoint_empty_right _, ?_, Finset.sdiff_self _, Finset.sdiff_self _, ?_⟩
+  · rw [Finset.sdiff_self]; exact Finset.disjoint_empty_left _
+  · rw [Finset.sdiff_self, Finset.empty_union, Finset.union_empty]
+  · intro hdisj; exact Finset.disjoint_left.mp hdisj (Finset.mem_singleton_self 721)
+      (Finset.mem_union_left ∅ (Finset.mem_singleton_self 721))
+
+end
 end ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge

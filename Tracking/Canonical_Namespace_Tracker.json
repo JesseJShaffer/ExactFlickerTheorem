@@ -1,9 +1,9 @@
 {
   "version": "1.17.0",
-  "date": "2026-12-01",
+  "date": "2026-12-09",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 159,
+  "total_modules": 169,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -1920,6 +1920,126 @@
       "canonicalNamespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge",
       "relDiskPath": "RiemannHypothesis/ComplexBridge/FullCarrierWaveShearGRHBridge.lean",
       "quarantinedRC": true
+    },
+    {
+      "moduleIndex": 160,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "QuotientRayJointBlockFloor",
+      "importPath": "LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/QuotientRayJointBlockFloor.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 161,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "WavePrefixCausalConesAndNestedSubwaves",
+      "importPath": "LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/WavePrefixCausalConesAndNestedSubwaves.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 162,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "Klein4PrimeSubfamilyQuadraticImmunity",
+      "importPath": "LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/Klein4PrimeSubfamilyQuadraticImmunity.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 163,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "LiftedQuotientGeodesAndT5Recurrence",
+      "importPath": "LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/LiftedQuotientGeodesAndT5Recurrence.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 164,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "TargetedWaveSegmentGeometry",
+      "importPath": "LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/TargetedWaveSegmentGeometry.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 165,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "PhysicalSupportAndPointwiseFlicker",
+      "importPath": "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/PhysicalSupportAndPointwiseFlicker.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 166,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "FAPAPrimorialContinuationAndValuationBridge",
+      "importPath": "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/FAPAPrimorialContinuationAndValuationBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 167,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "MinimalAnchorValuationLockAndMirroredGramBridge",
+      "importPath": "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/MinimalAnchorValuationLockAndMirroredGramBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 168,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+      "importPath": "LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/PromotedConditionalResidualAndAllDegreeBonferroniBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 169,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+      "importPath": "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge.lean",
+      "quarantinedRC": false
     }
   ]
 }

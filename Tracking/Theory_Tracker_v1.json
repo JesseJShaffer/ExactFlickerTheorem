@@ -1,10 +1,10 @@
 {
   "version": "1.17.0",
-  "date": "2026-12-01",
+  "date": "2026-12-09",
   "toolchain": "leanprover/lean4:v4.36.0",
   "default_targets_staged_empty": false,
-  "total_modules": 159,
-  "active_lean_modules": 159,
+  "total_modules": 169,
+  "active_lean_modules": 169,
   "canonical_classical_discrete_files": 25,
   "opt_in_stage10_libs": [
     "RiemannHypothesisDiscrete",
@@ -25,7 +25,7 @@
     "ExactSpecies": 17,
     "FlickerWaveform": 17,
     "FTDM_Orthogonal_WaveModulator": 19,
-    "LimitsAndBounds": 18,
+    "LimitsAndBounds": 28,
     "Operations": 21,
     "Goldbach": 17,
     "TwinPrimes": 6,
@@ -36,7 +36,7 @@
     "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
     "LAW-2: GUARD-44 / PREF-1 No CRT-Alone \u2014 Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
     "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-    "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (144 discrete / 15 quarantined)",
+    "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (150 discrete / 15 quarantined)",
     "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module"
   ],
   "pinned_baseline_sha256": {
