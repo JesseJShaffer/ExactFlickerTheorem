@@ -1,7 +1,7 @@
-# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.19.0` / `170`-Module Spine)
+# `ExactFlickerTheorem` — Canonical Namespace Tracker & Naming Structure (`v3.20.0` / `172`-Module Spine)
 
-- **Version:** `v3.19.0` (Pillar 36 — New Canonical Stage-6 `#170` `Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge` + Run 47, Saito `v32`, Historical Recovery, `FirstIncidenceWaveLab v1/v2`, `KuramaTails1To8HardenedV2`, & Non-Invasive `OMCReconciliationView` Lean 4.36 Consolidation [`170` Canonical Modules = `155` Pure Discrete / `15` Quarantined `ℝ`/`ℂ`])
-- **Date:** `2026-12-08`
+- **Version:** `v3.20.0` (Pillar 37 Option A Pure-Discrete — New Canonical Stage-2 `#171` `RecursivePrimeWaveBankPromotion` + Stage-6 `#172` `QuadraticStripCapacitatedCutAndWaveHandoffCore` + Run 48A/48B, Saito `v33A/v33B`, & `Section 9 R1` Lean 4.36 Consolidation [`172` Canonical Modules = `157` Pure Discrete / `15` Quarantined `ℝ`/`ℂ`])
+- **Date:** `2026-12-09`
 - **Toolchain:** `leanprover/lean4:v4.36.0` (`module` + `@[expose] public section` + `set_option autoImplicit false`)
 - **Enforcing Verifier:** [audit_eft_skeleton_and_hygiene.py](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py) (Step 5 `.lean` check, Step 6 Specsheet check, & Step 8 `Canonical_Namespace_Tracker.json` parity check)
 - **Companion Ledgers:** [00_Master_Specsheet_Index.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Specsheets/00_Master_Specsheet_Index.md), [Crosswalk_Ledger_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.md), [Theory_Tracker_v1.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Theory_Tracker_v1.md), [v1_to_v1_5_Change_Ledger.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/v1_to_v1_5_Change_Ledger.md)
@@ -10,12 +10,12 @@
 
 ## 1. Formal `NamespaceStructure` Specification
 
-Every module (`#001`–`#170`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
+Every module (`#001`–`#172`) in `ExactFlickerTheorem/` is governed by a deterministic 4-part `NamespaceStructure` mapping filesystem paths, `public import` targets, and Lean 4 namespaces 1-to-1 with zero aliases:
 
 ```lean
 /-- Canonical documentation schema for the ExactFlickerTheorem 4-level namespace hierarchy. -/
 structure CanonicalNamespaceStructure where
-  moduleIndex        : Nat           -- 1..170
+  moduleIndex        : Nat           -- 1..172
   stageNumber        : Nat           -- 1..8 (Main Backbone), 9 (TwinPrimes), 10 (Opt-In RH), or 11 (Opt-In LegendreClosure)
   kernelRoot         : String        -- Always "ExactFlickerTheorem"
   domainLib          : String        -- One of the 11 domain folders (9 defaultTargets + opt-in RH & LegendreClosure)
@@ -63,21 +63,21 @@ structure CanonicalNamespaceStructure where
 | Stage | `domainLib` (`[[lean_lib]]`) | Root Modules | Canonical `subpackage`s (Count) | Total | Quarantined `ℝ`/`ℂ` |
 | :---: | :--- | :---: | :--- | :---: | :--- |
 | **1** | `Topologies` | `14` | `Domains` (`5`) | `19` | `#004` `Domains.RealNumbers`, `#015` `ComplexExtensionTopology` |
-| **2** | `PrimePulseGenerator` | `6` | *(none)* | `6` | *(none)* |
+| **2** | `PrimePulseGenerator` | `7` | *(none)* | `7` | *(none)* |
 | **3** | `ExactSpecies` | `11` | `PrimeEX` (`4`), `Catalan` (`2`) | `17` | *(none)* |
 | **4** | `FlickerWaveform` | `12` | `Evolution` (`5`) | `17` | *(none)* |
 | **5** | `FTDM_Orthogonal_WaveModulator` | `15` | `Experimental` (`4`) | `19` | *(none)* |
-| **6** | `LimitsAndBounds` | `11` | `Shield_AntiShield` (`3`), `PrimeGaps` (`11`) | `25` | *(none)* |
+| **6** | `LimitsAndBounds` | `11` | `Shield_AntiShield` (`3`), `PrimeGaps` (`16`) | `30` | *(none)* |
 | **7** | `Operations` | `1` | `ReciprocityRules` (`4`), `OMC` (`10`), `MUR` (`6`) | `21` | `#085` `ReciprocityRules.ComplexReciprocalRules` |
 | **8** | `Goldbach` | `11` | `limits` (`6`) | `17` | *(none)* |
 | **9** | `TwinPrimes` *(Activated)* | `6` | *(none)* | `6` | *(none)* |
 | **10** | `RiemannHypothesis` *(Opt-In: `RiemannHypothesisDiscrete` + `RiemannHypothesisComplexBridge`)* | `1` | `ComplexBridge` (`12`) | `13` | `#120`–`#123`, `#141`, `#144`–`#145`, `#148`, `#152`, `#157`–`#159` `ComplexBridge.*` *(Strictly Quarantined)* |
 | **11** | `LegendreClosure` *(Opt-In Pure Discrete: `LegendreClosure`)* | `6` | *(none)* | `6` | *(none — `6/6` pure discrete `ℕ`/`ℤ`/`ℚ`)* |
-| **Total** | **`11` Domain Folders** | **`94`** | **`12` Subpackages (`72` modules)** | **`166`** | **`15` Quarantined (`3` legacy + `12` opt-in) / `151` Discrete** |
+| **Total** | **`11` Domain Folders** | **`95`** | **`12` Subpackages (`77` modules)** | **`172`** | **`15` Quarantined (`3` legacy + `12` opt-in) / `157` Discrete** |
 
 ---
 
-## 3. Complete `166`-Module Canonical Namespace Registry (`#001` – `#166`)
+## 3. Complete `172`-Module Canonical Namespace Registry (`#001` – `#172`)
 
 | `#` | Stage | `domainLib` | `subpackage` | `moduleStem` | `public import` Path | Canonical `namespace` | `ℝ/ℂ`? |
 | ---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -251,6 +251,8 @@ structure CanonicalNamespaceStructure where
 | `#168` | 6 | `LimitsAndBounds` | `PrimeGaps` | `PromotedConditionalResidualAndAllDegreeBonferroniBridge` | `LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge` | `false` |
 | `#169` | 6 | `LimitsAndBounds` | `PrimeGaps` | `MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge` | `LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge` | `false` |
 | `#170` | 6 | `LimitsAndBounds` | `PrimeGaps` | `Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge` | `LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge` | `false` |
+| `#171` | 2 | `PrimePulseGenerator` | `—` | `RecursivePrimeWaveBankPromotion` | `PrimePulseGenerator.RecursivePrimeWaveBankPromotion` | `ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion` | `false` |
+| `#172` | 6 | `LimitsAndBounds` | `PrimeGaps` | `QuadraticStripCapacitatedCutAndWaveHandoffCore` | `LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore` | `ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore` | `false` |
 
 ---
 
@@ -484,3 +486,17 @@ Paired with new canonical Stage-6 `#170` (`LimitsAndBounds.PrimeGaps.Sharp4WMaxi
 | `44-M1d` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.OMCReconciliationViewAndModularFiberAcyclicityBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OMCReconciliationViewAndModularFiberAcyclicityBridge` | `false` |
 | `44-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar36Run47SaitoV32V319MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar36Run47SaitoV32V319MasterBundle` | `false` |
 | `44-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.All10BWeilAllKDilationAndDiscreteAbelERHBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.All10BWeilAllKDilationAndDiscreteAbelERHBridge` | `false` |
+
+---
+
+## 20. Opt-In Research Namespace Addendum — Run 48A / Run 48B + Saito `v33A/v33B` + `Section 9 R1` (`v3.20.0` / Pillar 37 Option A Pure-Discrete, `5` New Research Modules + `#171` & `#172` Canonical)
+
+Paired with new canonical Stage-2 `#171` (`PrimePulseGenerator.RecursivePrimeWaveBankPromotion`, `546`L, constructive recursive `generatedStage` from prime-2 seed, `extendBankLead` square-frontier soundness, primorial/factorial promotion, and staggered `(p², pq, p³)` species-birth register) and new canonical Stage-6 `#172` (`LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore`, `618`L, signed 2D quadratic strip, capacitated physical-edge fiber cut, bipartite 2-core Euler balance `e ≥ β₁ + 3κ`, simultaneous Pven frame-intersection, and 5UP prime-gap Rounds 1–3 core), the `5` opt-in research modules promoted in `v3.20.0` (Pillar 37 Option A Pure-Discrete) follow the identical `NS-1`–`NS-6` naming discipline under `GoldbachResearch` (`4` pure-discrete `LAW-4` modules, `0 ℝ/ℂ`, `0 Classical`) and `RiemannHypothesisResearch` (`1` strictly pure-`ℕ`/`ℤ`/`ℚ` module, `0 ℝ/ℂ`, `0 Classical`):
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `45-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PrimeWavePulseContinuanceAndRankExtinctionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimeWavePulseContinuanceAndRankExtinctionBridge` | `false` |
+| `45-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.KuramaTail9PeelToCutMultiplicityAndG8SealBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.KuramaTail9PeelToCutMultiplicityAndG8SealBridge` | `false` |
+| `45-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ZeroDiscoveryGoldbach4WOverlapAndFLogPLogIntegerSandwichBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ZeroDiscoveryGoldbach4WOverlapAndFLogPLogIntegerSandwichBridge` | `false` |
+| `45-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar37Run48SaitoV33V320MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar37Run48SaitoV33V320MasterBundle` | `false` |
+| `45-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.CertifiedBoolePeanoWeilAndERHDepthSignGuardBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedBoolePeanoWeilAndERHDepthSignGuardBridge` | `false` |

@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 170,
+  "total_modules": 172,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -2051,6 +2051,30 @@
       "importPath": "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
       "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
       "relDiskPath": "LimitsAndBounds/PrimeGaps/Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 171,
+      "stageNumber": 2,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "PrimePulseGenerator",
+      "subpackage": null,
+      "moduleStem": "RecursivePrimeWaveBankPromotion",
+      "importPath": "PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+      "canonicalNamespace": "ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+      "relDiskPath": "PrimePulseGenerator/RecursivePrimeWaveBankPromotion.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 172,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "QuadraticStripCapacitatedCutAndWaveHandoffCore",
+      "importPath": "LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/QuadraticStripCapacitatedCutAndWaveHandoffCore.lean",
       "quarantinedRC": false
     }
   ]

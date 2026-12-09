@@ -686,9 +686,41 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Mathlib.Tactic.NormNum",
         "Mathlib.Tactic.Ring",
     ], False),
+    # v3.20.0 (Pillar 37) Canonical Stage-2 Promotion (#171) — Constructive Recursive Prime Wave Bank Generator
+    (2, "PrimePulseGenerator", "PrimePulseGenerator.RecursivePrimeWaveBankPromotion", [
+        "Topologies.Domains.PvenDomains",
+        "Topologies.ModularTopologies",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.20.0 (Pillar 37) Canonical Stage-6 Promotion (#172) — 2D Quadratic Strip, Capacitated Fiber Cut & 5UP Wave Handoff Core
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore", [
+        "PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+        "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
 ]
 
 # Backward-compatibility aliases
+MODULES_172 = MODULES_145
 MODULES_170 = MODULES_145
 MODULES_169 = MODULES_145
 MODULES_168 = MODULES_145
@@ -1267,12 +1299,12 @@ def run_audit(
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 170:
-        errors.append(f"Expected 170 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 172:
+        errors.append(f"Expected 172 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_170, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_172, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -1765,17 +1797,17 @@ def run_audit(
         )
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_170:
+    for _, stg_name, _, _, _ in MODULES_172:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_170 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_170 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_170 if s == 11 and not q)
-    main_backbone_count = sum(1 for s, *_ in MODULES_170 if s <= 8)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_172 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_172 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_172 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_172 if s <= 8)
     today_iso = utc_today_iso()
 
     report: Dict[str, object] = {
-        "version": "1.21.0",
+        "version": "1.22.0",
         "date": today_iso,
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
@@ -1895,7 +1927,7 @@ def run_audit(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 170-module DAG, 4-wall quarantine & research debt ratchet (v1.21.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 172-module DAG, 4-wall quarantine & research debt ratchet (v1.22.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",

@@ -248,3 +248,26 @@ All four syntheses on the **5UP Native Prime Generator**, **PrimeEX (`PEX1`–`P
 | **3. Lighthouse Monopole/Dipole Screening & `Re(s) > -1` Quadrupole Continuation** | `#121` (`ComplexBridge.LighthouseQuadrupoleContinuation`) | **QUARANTINED** (`RiemannHypothesisComplexBridge`) | `lighthouse_mirror_dipole_sum_zero`, `screenedWaveBlock_quadrupole_decay`, `screenedWaveBlock_summable_of_neg_one_lt_re`, `signedLighthouseWaveBlock_summable_of_pos_re`, `multipole_tail_telescoping_bound` |
 | **4. OFM Pure-Sine Wave, Branch-Cut-Free `K_cosh` Absorber & Global `completedRiemannZeta₀` Bridge** | `#122` (`ComplexBridge.ClockToThetaMellinAbsorber`) | **QUARANTINED** (`RiemannHypothesisComplexBridge`) | `spectralAbsorberA_critical_line_and_siegel_window`, `absorberCoshKernel_eq_cosh`, `parityThetaKernel_principal_eq_jacobiTheta`, `ofmWave_odd_eq_pure_sine`, `odd_theta_eq_neg_I_deriv_ofmWave`, `completedAbsorbers_entire`, `completedXiAbsorber_eq_completedRiemannZeta₀`, `completedXiAbsorber_eq_completedRiemannZeta` |
 | **5. Unconditional Real-Interval `ζ(σ) ≠ 0`, `completedCharAbsorber = completedLFunction` Bridge, `GRHTarget`, Turán–Jensen & Heath-Brown Dichotomy** | `#123` (`ComplexBridge.SpectralPositivityAndSiegelGate`) | **QUARANTINED** (`RiemannHypothesisComplexBridge`) | `GeneralizedRiemannHypothesisTarget`, `grh_implies_riemannHypothesisTarget`, `dirichlet_LFunction_ne_zero_of_one_le_re`, `primitive_dirichlet_LFunction_zero_symm_one_sub`, `completedCharAbsorber_even_eq_completedLFunction`, `completedCharAbsorber_odd_eq_completedLFunction`, `dirichlet_LFunction_nonzero_on_real_critical_interval_of_charAbsorber_positivity`, `principalSiegelZeroParityInterface`, `siegelZeroParityInterface_of_parityBypass`, `siegelZeroParityInterface_of_charAbsorber_positivity`, `jensenPoly_deg2_hyperbolic_iff_turan`, `allJensenHyperbolic_imp_turan_inequality`, `singleSourcePrimePowerEnergy_satisfies_weilPositivityContract` |
+
+---
+
+## 13. Pillar 37 (`v3.20.0`) Canonical Promotions (`#171`–`#172`) & Opt-In Addendum
+
+> **Maintenance Policy (`LEGACY_SPECSHEET_CAP = 152`):** Per the `v1.16.0` decoupled specsheet policy enforced by `audit_eft_skeleton_and_hygiene.py`, `Stage*_Specsheet.md` files remain frozen at `#001`–`#152`. Canonical modules `#153`–`#172` (total **`172`** canonical modules: **`157` pure discrete / `15` quarantined `ℝ`/`ℂ`**) and opt-in research modules are indexed via [Canonical_Namespace_Tracker.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md) and `AxiomAudit.lean`.
+
+### Pillar 37 Canonical Modules (`#171`–`#172`: Stage 2 `6 → 7`, Stage 6 `29 → 30`)
+
+| `#` | Stage | Canonical Module | Quarantine Wall | Key Exported Declarations |
+|---:|:---:|---|---|---|
+| `#171` | 2 (`6 → 7`) | `PrimePulseGenerator.RecursivePrimeWaveBankPromotion` | `quarantined_rc: false` (`0` `ℝ/ℂ`) | `minDiv`, `genPrimeAt`, `genPrimorial`, `GeneratedStageState`, `generatedStage`, `extendBankLead`, `generatedBank_square_extension_exact`, `generatedStage_invariant`, `generatedHead_next_minimal_survivor`, `fullBankLead_square_frontier`, `primorialPromotion_with_old_complete_bank`, `factorialPromotion_with_old_complete_bank`, `generatedBank_promotion_preserves_old_state`, `first_p_owned_composite_eq_sq`, `first_p_owned_mixed_semiprime_eq_mul`, `first_p_owned_after_sq_eq_min_mul_cube` |
+| `#172` | 6 (`29 → 30`) | `LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore` | `quarantined_rc: false` (`0` `ℝ/ℂ`) | `genPrimeAt_eq_nativePrimeAt`, `quadratic_strip`, `quadratic_strip_clip`, `unique_odd_short_cell_quotient`, `physical_residue_cut_card_bound`, `fixed_fiber_cycle_rank_floor`, `leaf_removal_balance`, `isolated_edge_removal_balance`, `bipartite_twocore_edge_lower_bound`, `peel_residual_cut`, `source_multiplicity_balance`, `waveInterval`, `waveIsDead`, `translatedCoset`, `dead_forces_slot_phase`, `selected_slot_band_live`, `disjoint_subset_deficiency_survivor_rank`, `live_frame_to_legendre`, `pnPlusOne_cyclic_gap_max_transition`, `staggered_wave_gap_ceiling`, `coset_rank_gap_global_ceiling`, `antitone_cofactor_odd_packing`, `post_cubic_prime_index_packing`, `post_cubic_prime_index_packing_strict_mix`, `wave_to_wave_handoff_legendre`, `square_phase_displacement_placement`, `sq_gap_le_4p_implies_legendre`, `pronic_frame_endpoints`, `unit_shifted_frame_legendre_and_oppermann` |
+
+### Pillar 37 Opt-In Pure-Discrete Research Modules (`5` Modules, `ℝ/ℂ? = false`)
+
+| ID | Library | `public import` Path | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :---: |
+| `45-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PrimeWavePulseContinuanceAndRankExtinctionBridge` | `false` |
+| `45-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.KuramaTail9PeelToCutMultiplicityAndG8SealBridge` | `false` |
+| `45-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ZeroDiscoveryGoldbach4WOverlapAndFLogPLogIntegerSandwichBridge` | `false` |
+| `45-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar37Run48SaitoV33V320MasterBundle` | `false` |
+| `45-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.CertifiedBoolePeanoWeilAndERHDepthSignGuardBridge` | `false` |

@@ -1,10 +1,10 @@
 {
-  "version": "1.21.0",
+  "version": "1.22.0",
   "date": "2026-12-09",
   "kernel_root": "/home/nothideokuze/NewMagik/ExactFlickerTheorem",
   "passed": true,
-  "total_crosswalk_modules": 170,
-  "main_backbone_modules": 145,
+  "total_crosswalk_modules": 172,
+  "main_backbone_modules": 147,
   "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
   "rh_complex_quarantined_modules": 12,
@@ -26,7 +26,7 @@
     "Topologies.ComplexExtensionTopology",
     "Topologies.Domains.RealNumbers"
   ],
-  "active_lean_modules": 170,
+  "active_lean_modules": 172,
   "active_domain_libs": [
     "Topologies",
     "PrimePulseGenerator",
@@ -62,11 +62,11 @@
   "specsheets_verified_modules": 152,
   "stage_counts": {
     "Topologies": 19,
-    "PrimePulseGenerator": 6,
+    "PrimePulseGenerator": 7,
     "ExactSpecies": 17,
     "FlickerWaveform": 17,
     "FTDM_Orthogonal_WaveModulator": 19,
-    "LimitsAndBounds": 29,
+    "LimitsAndBounds": 30,
     "Operations": 21,
     "Goldbach": 17,
     "TwinPrimes": 6,
@@ -85,8 +85,8 @@
   "axiom_audit_check": {
     "path": "Tracking/Build_Audits/AxiomAudit.lean",
     "exists": true,
-    "total_print_axioms": 4806,
-    "unique_print_axioms": 4806,
+    "total_print_axioms": 5036,
+    "unique_print_axioms": 5036,
     "duplicates": {},
     "passed": true
   },
@@ -95,8 +95,8 @@
   "lines_gt_900": 0,
   "pure_discrete_classical_violations": [],
   "research_audit": {
-    "files_scanned": 800,
-    "zero_debt_files": 657,
+    "files_scanned": 805,
+    "zero_debt_files": 662,
     "baselined_legacy_files": 143,
     "baseline_path": "Tracking/Build_Audits/research_legacy_baseline_v1_17_0.json",
     "lines_gt_900": 0,

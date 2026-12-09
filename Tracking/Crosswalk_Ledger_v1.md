@@ -239,3 +239,26 @@
 | `Step235`, `Step250.commonPredecessorTarget` (`2 ∣ W_s` lock), `Step252a` (`2 ∣ W_s` & coupled `L_aux(3) = ∅` / per-cell sum stall), `Step252c` ($M = 18{,}754$ `297 > 274` step bug) | **Superseded Detours & Interface Traps (`GUARD-11`, `GUARD-19`, `GUARD-25`, `GUARD-26`, `GUARD-34`):** Replaced by pre-clipped odd-wheel Fubini, transpose-first Lucas caps, decoupled `(L_up d, L_low)`, and `|H_3(M) ∩ {r1, r2}| < |H_3(M)|`. |
 | `Step254b`, `Step254c` (`Step254CrossoverContract`), `P10_UnconditionalGoldbachCapstone` | **Circular Full-Screen Premise & Conditional Wrapper (`RV-01/02`, `GUARD-37`, `GUARD-38`, `GUARD-44`):** `slack = 0` full-screen cap equals `|S_sub|` at countercases, and 1D CRT-only sieving is barred by `GUARD-44`. |
 | `Step21_PrimorialLock*` / `PrimorialLockedRouteA/B` above $M = 288$ | **Dead Primorial-Above-$M$ Predecessor Shifts (`GUARD-03`):** $M - P_n\# < 0$ for all $M \ge 289$; only realizable sub-midpoint anchors $W_k \ll M$ enter `PrimorialProgressionPnPlusOneRules` and `MURVariableWindowRules`. |
+
+---
+
+## Pillar 37 (`v3.20.0`) Canonical & Opt-In Research Addendum (`170 → 172` Canonical Modules)
+
+> **Note:** Sections 0–10 above record the frozen `v1.9.0` (`123`-module) baseline crosswalk; canonical promotions `#124`–`#172` are tracked in [Canonical_Namespace_Tracker.md](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md) and [Crosswalk_Ledger_v1.json](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/Tracking/Crosswalk_Ledger_v1.json). Under **Pillar 37 (`v3.20.0` Option A Pure-Discrete)**, canonical totals advance `170 → 172` (`157` pure discrete / `15` quarantined `ℝ`/`ℂ`): Stage 2 `PrimePulseGenerator/` `6 → 7` (`#171`) and Stage 6 `LimitsAndBounds/` `29 → 30` (`#172`).
+
+### Canonical Promotions (`#171`–`#172`)
+
+| `#` | Stage | Module | Direct `public import` Targets | `ℝ/ℂ`? | Core Exports & Invariants |
+|---:|:---:|:---|:---|:---:|:---|
+| `#171` | 2 (`PrimePulseGenerator/`, `6 → 7`) | `PrimePulseGenerator.RecursivePrimeWaveBankPromotion` | `Topologies.Domains.PvenDomains`, `Topologies.ModularTopologies`, `PrimePulseGenerator.FactorialPrimorialGeneratorSource`, `PrimePulseGenerator.PrimeWavePulseGeneratorSource`, pure-`ℕ` Mathlib (`Finset.Basic`, `Group.Finset`, `Finset.Card`, `Factorial.Basic`, `GCD.Basic`, `Prime.Basic`, `Linarith`, `NormNum`, `Ring`) | `false` | Constructive recursive `generatedStage` from prime-2 seed (`PG-REC-01`), `extendBankLead`, `generatedHead_next_minimal_survivor`, `fullBankLead_square_frontier`, `primorialPromotion_with_old_complete_bank`, `factorialPromotion_with_old_complete_bank`, staggered `(p², pq, p³)` species-birth register (`R2-PF02`) |
+| `#172` | 6 (`LimitsAndBounds/PrimeGaps/`, `29 → 30`) | `LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore` | `PrimePulseGenerator.RecursivePrimeWaveBankPromotion`, `FlickerWaveform.EuclideanAnchorBridge`, `LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves`, `LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge`, pure-`ℕ`/`ℤ` Mathlib (`Finset.Basic`, `Group.Finset`, `Finset.Card`, `Int.GCD`, `Prime.Basic`, `Linarith`, `NormNum`, `Ring`) | `false` | Signed 2D `quadratic_strip` / `quadratic_strip_clip` (`PF37-R1-SIGNED`), `unique_odd_short_cell_quotient`, `physical_residue_cut_card_bound`, `bipartite_twocore_edge_lower_bound` (`e ≥ β₁ + 3κ`, `R2-PF06`), `dead_forces_slot_phase`, `live_frame_to_legendre`, `pnPlusOne_cyclic_gap_max_transition`, `post_cubic_prime_index_packing`, `wave_to_wave_handoff_legendre`, `unit_shifted_frame_legendre_and_oppermann` |
+
+### Opt-In Pure-Discrete Research Modules (`5` New Modules — `0 ℝ/ℂ`, `LAW-4` Clean)
+
+| ID | Library | `public import` Path | Full `namespace` | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :--- | :---: |
+| `45-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.PrimeWavePulseContinuanceAndRankExtinctionBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimeWavePulseContinuanceAndRankExtinctionBridge` | `false` |
+| `45-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.KuramaTail9PeelToCutMultiplicityAndG8SealBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.KuramaTail9PeelToCutMultiplicityAndG8SealBridge` | `false` |
+| `45-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ZeroDiscoveryGoldbach4WOverlapAndFLogPLogIntegerSandwichBridge` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ZeroDiscoveryGoldbach4WOverlapAndFLogPLogIntegerSandwichBridge` | `false` |
+| `45-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar37Run48SaitoV33V320MasterBundle` | `ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Pillar37Run48SaitoV33V320MasterBundle` | `false` |
+| `45-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.CertifiedBoolePeanoWeilAndERHDepthSignGuardBridge` | `ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedBoolePeanoWeilAndERHDepthSignGuardBridge` | `false` |
