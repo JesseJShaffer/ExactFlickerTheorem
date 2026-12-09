@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "schema": "CanonicalNamespaceStructure",
   "kernel_root": "ExactFlickerTheorem",
-  "total_modules": 169,
+  "total_modules": 170,
   "rules": [
     "NS-1: public import omits `ExactFlickerTheorem.`; namespace/end always prefix `ExactFlickerTheorem.`",
     "NS-2: Cross-domain resolves via `<DomainLib>.*`; sibling subpackage requires `<Subpackage>.<Stem>.*`",
@@ -2039,6 +2039,18 @@
       "importPath": "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
       "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
       "relDiskPath": "LimitsAndBounds/PrimeGaps/MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge.lean",
+      "quarantinedRC": false
+    },
+    {
+      "moduleIndex": 170,
+      "stageNumber": 6,
+      "kernelRoot": "ExactFlickerTheorem",
+      "domainLib": "LimitsAndBounds",
+      "subpackage": "PrimeGaps",
+      "moduleStem": "Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+      "importPath": "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+      "canonicalNamespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+      "relDiskPath": "LimitsAndBounds/PrimeGaps/Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.lean",
       "quarantinedRC": false
     }
   ]

@@ -665,9 +665,31 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Mathlib.Tactic.NormNum",
         "Mathlib.Tactic.Ring",
     ], False),
+    # v3.19.0 (Pillar 36) Canonical Stage-6 Promotion (#170) — Sharp 4W Maximal Square Invariance, Marked-Owner Acyclicity & O(D) Linear Gram
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge", [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "FlickerWaveform.PrefixCoset_Definition",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
 ]
 
 # Backward-compatibility aliases
+MODULES_170 = MODULES_145
 MODULES_169 = MODULES_145
 MODULES_168 = MODULES_145
 MODULES_167 = MODULES_145
@@ -1245,12 +1267,12 @@ def run_audit(
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 169:
-        errors.append(f"Expected 169 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 170:
+        errors.append(f"Expected 170 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_169, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_170, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -1743,17 +1765,17 @@ def run_audit(
         )
 
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_169:
+    for _, stg_name, _, _, _ in MODULES_170:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_169 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_169 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_169 if s == 11 and not q)
-    main_backbone_count = sum(1 for s, *_ in MODULES_169 if s <= 8)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_170 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_170 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_170 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_170 if s <= 8)
     today_iso = utc_today_iso()
 
     report: Dict[str, object] = {
-        "version": "1.20.0",
+        "version": "1.21.0",
         "date": today_iso,
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
@@ -1873,7 +1895,7 @@ def run_audit(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 169-module DAG, 4-wall quarantine & research debt ratchet (v1.20.0)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 170-module DAG, 4-wall quarantine & research debt ratchet (v1.21.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",
