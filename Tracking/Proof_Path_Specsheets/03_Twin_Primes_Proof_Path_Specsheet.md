@@ -1,4 +1,4 @@
-# `03` — Twin Primes Proof-Path Specsheet (`v3.26` Verified)
+# `03` — Twin Primes Proof-Path Specsheet (`v3.28.0` Sealed)
 
 **Index:** [00_Proof_Path_Index.md](00_Proof_Path_Index.md) · **Shared Backbone:** [01_Shared_EFT_Backbone_Specsheet.md](01_Shared_EFT_Backbone_Specsheet.md)  
 **Cross-References:** [02_Legendre](02_Legendre_Proof_Path_Specsheet.md) *(`TwinShellBoundary`, `#049` Burau, why Twin Primes' quadratic frame `(p_n, p_{n+1}²)` beats Legendre's linear `2N` shell)* · [04_Goldbach](04_Goldbach_Proof_Path_Specsheet.md) *(bilateral `6k ± 1` vs. Mod-12 rails `A1–A3`, `100%` `6k - 1` / `5/6`-rail square immunity, `p5_2d_diag_m2`)* · PrimeGaps (`allgaps_cache.sqlite` Polignac generalized twins)
@@ -42,8 +42,11 @@
 
 ## 4. Verified Closure Ledger (Tier A vs. Tier B)
 
-### Tier A — Already Proved & Axiom-Audited in Lean (`v3.21`)
-- Canonical `#115–#118`, `#142`, `#149` + `39/39` zero-debt research modules; `100%` `6k - 1` lower-rail square immunity; `#019` exact 2-copy prime-wave erasure; `#024` `x²`-absorber twin separation; Mod-30 bilateral square immunity; `P5/P7` non-additive 2D Geodes; `TwinShellBoundary`; zero `p > 2` diagonal collisions; `R8` independent-loss closure receiver.
+### Tier A — Already Proved & Axiom-Audited in Lean (`v3.28.0`)
+- **Pre-`v3.28` Core:** Canonical `#115–#118`, `#142`, `#149` + `39` prior zero-debt research modules; `100%` `6k - 1` lower-rail square immunity; `#019` exact 2-copy prime-wave erasure; `#024` `x²`-absorber twin separation; Mod-30 bilateral square immunity; `P5/P7` non-additive 2D Geodes; `TwinShellBoundary`; zero `p > 2` diagonal collisions; `R8` independent-loss closure receiver.
+- **Promoted in `v3.28.0` (`41/41` Zero-Debt Pure-Discrete, Wired into `ExactFlickerFrameworkV4MasterCapstone.lean`):**
+  - [TwinQuasiHarmonicAndMod210AutomatonExtinctionBridge.lean](../../TwinPrimes/Research/TwinQuasiHarmonicAndMod210AutomatonExtinctionBridge.lean) (`590`L): progressive prime ownership frame `(p_n, p_{n+1}²)` zero-external-obstruction, `M1–M4` quasi-harmonic non-obstruction (`W_twin + δ_min⁻¹ < 7 W_twin`), `±6⁻¹ mod p` 2-state automaton (`a_p, b_p` spans, `L_j ∩ R_j = ∅`), Mod-5 hard-core (`P_n(1,1) = P_n(1,3) = 0`) & `Mod-5 × Mod-7` (`mod 210`) multi-order arc extinction (`42/48` classes `mod 210`), and exact `#049` deficit cascade.
+  - [TwinPhiBetaSuperSolutionAndTier1ClosureBridge.lean](../../TwinPrimes/Research/TwinPhiBetaSuperSolutionAndTier1ClosureBridge.lean) (`599`L): `HM2` exact Tier-1 `M_Markov2 - M_indep` identity (`R_span < 1`), **5-line `Φ_β(θ)` discrete super-solution** (`phiBeta_discrete_super_solution_exact_and_pos`), `T1` restoring drag, and uniform-`λ` (`v3.27-GUARD-TWIN-01`) `#118` closure receiver waiting strictly for `Cov ≤ +β(M - 1)²`.
 
 ### Tier B — Exact Algebra / Bit-Exact C++17 & Python Verified (`v3.22–v3.26`, Ready for Lean Promotion)
 - **All 4 Harmonic Requirements Fail Unconditionally `∀ n ≥ 4` (`v3.25`):** `K_n = 0`, `ϕ_n = 0`, maximal `lcm = P_n#/6`, `W_twin + δ_min⁻¹ < 7 W_twin` (`5.201` at `37`, `6.057` at `41`), and linear-wave impossibility `B_1/W = 0.0507 → 0`.
@@ -94,9 +97,8 @@
 
 ---
 
-## 7. Next-Build Additive Lean Promotion Blueprint (`LAW-1`–`LAW-5`)
+## 7. `v3.28.0` Promoted Lean Modules (`LAW-1`–`LAW-5` — **COMPILED & AXIOM-AUDITED**)
 
-All leaf modules strictly `< 480`L under `TwinPrimes/Research/` (`0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`):
-1. `TwinQuasiHarmonicFourMechanismAndM4FareyBridge.lean` — formalize all 4 harmonic non-obstruction theorems (`M1–M4`), exact `W_twin + δ_min⁻¹ < 7 W_twin` (`∀ n ≥ 4`), linear-wave void impossibility `B_1/W → 0`, and `p_n` ownership-frame zero-external-obstruction theorem.
-2. `TwinResidueSpanAutomatonAndMod210ArcExtinctionBridge.lean` — formalize the exact `±6⁻¹ mod p` 2-state automaton (`a_p, b_p` span thresholds `∀ c ≥ 1, p ≥ 5`), pointwise `L_j ∩ R_j = ∅` disjointness for `d_{j-1} + d_j < a_p`, exact `#049` `α_n / β3 / γ4` rational deficit cascade, Mod-5 hard-core `P_n(1, 1) = P_n(1, 3) = 0`, and unconditional `Mod-5 × Mod-7` (`mod 210`) multi-order extinction (`50% c=3`, `58.33% c=4`, `87.50% c=5`).
-3. `TwinPhiBetaSuperSolutionAndTier1ClosureBridge.lean` — formalize `HM2`'s exact Tier-1 `M_Markov2 - M_indep` identity (`R_span < 1`), **Bridge 1's 5-line `Φ_β(θ)` Discrete Super-Solution Theorem**, `T1`'s direct 4-line master identity + `∀ λ ∈ [0, θ_0/μ_n]` induction hook waiting strictly for `Cov ≤ +β(M - 1)²`.
+Both Twin Primes pure-discrete modules compiled cleanly under `TwinPrimes/Research/` (`41/41` zero-debt, `0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`, wired into `ExactFlickerFrameworkV4MasterCapstone.lean`):
+1. [TwinQuasiHarmonicAndMod210AutomatonExtinctionBridge.lean](../../TwinPrimes/Research/TwinQuasiHarmonicAndMod210AutomatonExtinctionBridge.lean) (`590`L) — progressive ownership frame, `M1–M4` quasi-harmonic & Farey non-obstruction, `±6⁻¹ mod p` 2-state automaton (`L_j ∩ R_j = ∅`), Mod-5 hard-core, `Mod-5 × Mod-7` (`mod 210`) extinction, and `#049` deficit cascade.
+2. [TwinPhiBetaSuperSolutionAndTier1ClosureBridge.lean](../../TwinPrimes/Research/TwinPhiBetaSuperSolutionAndTier1ClosureBridge.lean) (`599`L) — `HM2` Tier-1 `R_span < 1`, **5-line `Φ_β(θ)` discrete super-solution**, `T1` restoring drag, and uniform-`λ` `#118` closure receiver.

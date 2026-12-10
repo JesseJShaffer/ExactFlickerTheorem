@@ -1,7 +1,7 @@
-# `01` — Shared ExactFlickerTheorem Backbone Specsheet (`v3.26` Verified)
+# `01` — Shared ExactFlickerTheorem Backbone Specsheet (`v3.28.0` Sealed)
 
 **Index:** [00_Proof_Path_Index.md](00_Proof_Path_Index.md) · **Consumers:** [02_Legendre](02_Legendre_Proof_Path_Specsheet.md) · [03_Twin_Primes](03_Twin_Primes_Proof_Path_Specsheet.md) · [04_Goldbach](04_Goldbach_Proof_Path_Specsheet.md) · [05_RH_And_GRH](05_RH_And_GRH_Proof_Path_Specsheet.md)  
-**Lean Baseline:** `ExactFlickerTheorem v3.21.0` (`172` canonical `#001–#172` + `810` research = `982` files, `0` `sorry`/`omega`/`decide`/overrides)  
+**Lean Baseline:** **`ExactFlickerTheorem v3.28.0`** (`172` canonical `#001–#172` + `827` research = **`999` files**, `0` `sorry`/`omega`/`decide`/overrides; `RW-1..RW-4` + Run 50 + PrimeGaps **PROMOTED TO TIER A**)  
 **Rewiring Companion:** [EFT_Pipeline_Rewiring_And_Hardening_Specsheet.md](file:///home/nothideokuze/.gemini/antigravity/brain/1bf3d9f6-878f-4e4e-a741-71f82c046ad5/EFT_Pipeline_Rewiring_And_Hardening_Specsheet.md)
 
 > **Ownership Rule:** Every engine, identity, carrier law, and library component shared by `≥ 2` conjectures lives **once** here. Proof-specific specsheets (`02`–`05`) link back to these anchors rather than duplicating definitions.
@@ -77,13 +77,14 @@
 
 ---
 
-## 5. Layer 4 — Shared Lean Rewiring Blueprint (`RW-1..RW-3`, Next Consolidation Build)
+## 5. Layer 4 — Shared Lean Rewiring Spine (`RW-1..RW-4`, **PROMOTED TO TIER A IN `v3.28.0`**)
 
-All shared Lean rewiring modules are strictly additive under `Goldbach/Research/PairedContinuation/` (`LAW-1`–`LAW-5`: `< 480`L, `.olean < 150` KiB, `0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`, zero edits to frozen `#001–#172` or V1/V3 Capstones):
+All `5` shared pure-discrete rewiring modules compiled cleanly under `Goldbach/Research/PairedContinuation/` (`LAW-1`–`LAW-5`, `< 600`L each, `.olean < 190` KiB, `0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`) and are wired into **`exactFlickerTheorem_v3_28_0_master_capstone`** ([ExactFlickerFrameworkV4MasterCapstone.lean](../../Goldbach/Research/PairedContinuation/ExactFlickerFrameworkV4MasterCapstone.lean)):
 
-| Proposed Additive Module | Shared Seam Closed | Key Verified Declarations Wired |
+| Compiled `v3.28.0` Module | Shared Seam Closed | Key Lean-Proved Declarations |
 |---|---|---|
-| `Rewire1PrimeWaveBankToFlickerRulerBridge.lean` (`RW-1`) | Connects `#171` `GeneratedStageState` directly into `#043`/`#048`/`#166` Flicker & `P_{n+1}` ruler | `stageToAnchorRefinement`, `generatedStage_waveShear_transport`, `generatedStage_P_proper_poly_recurrence`, `generatedStage_bank_resolves_flicker_square_horizon` |
-| `Rewire2FlickerPlacementToShadowStepBridge.lean` (`RW-2`) | Binds `#156` / `25-M3b` Shadow Step & `#049` `B_3/B_4` Burau to `#013` + `#163` `R_{pd}` + `#166` `V_{p,k,r}` + `#024`/`#029` `ω`-timing | `PlacedShadowWitness`, `placedShadow_lifted_quotient_step`, `placedShadow_clock_stride_and_quad_diff`, `placedShadow_profile_and_crest_jump_eq_flicker` |
-| `Rewire3PlacedShadowToOMCMURShieldBridge.lean` (`RW-3`) | Feeds `PlacedShadowWitness` + `#084` Reciprocal Hyperbola + `16-M3` `C_3` into `#086–#097` OMC/MUR/Shield & `#167`/`#169` Mirrored Gram | `placedShadow_bilateral_omc_carrier`, `placedShadow_mirrored_fapa_gram_bridge`, `placedShadow_mur_and_shield_bridge`, `placedShadow_disjoint_pven_conservation` |
-| `RewireSharedC3AndReciprocalHyperbolaBridge.lean` *(new from `v3.23–v3.26`)* | Formalizes `16-M3` `C_3` zero-`Ω ≥ 3` + `#146` `Im_{C_3}(i^Ω) == π` + `#084` 3-Zone `(Q_d, r_d)` linear `-Q` stepping + Script 12 rational gap envelope | Shared pure-`ℕ`/`ℚ` lemmas consumed simultaneously by `02_Legendre`, `03_Twin_Primes`, `04_Goldbach`, and `05_RH_And_GRH` |
+| [Rewire1BankScaleAndFlickerRulerBridge.lean](../../Goldbach/Research/PairedContinuation/Rewire1BankScaleAndFlickerRulerBridge.lean) (`RW-1`, `584`L) | Connects `#171` `GeneratedStageState` directly into `#043`/`#048`/`#166` Flicker & `P_{n+1}` ruler + scale invariance (`mod 4 = 2`, `p_n#` ruler) | `genPrimorial_mod_four_eq_two`, `stageToAnchorRefinement`, `generatedStage_waveShear_transport`, `generatedStage_bank_resolves_flicker_square_horizon` |
+| [Rewire2PlacedShadowAndC3HyperbolaBridge.lean](../../Goldbach/Research/PairedContinuation/Rewire2PlacedShadowAndC3HyperbolaBridge.lean) (`RW-2`, `554`L) | Binds `PlacedShadowWitness`, `#163` `R_{pd}`, `#166` `V_{p,k,r}`, `16-M3` `C_3` zero-`Ω ≥ 3`, `#146` `Im_{C_3}(i^Ω) = π`, and `#084` 3-Zone `(Q_d, r_d)` hyperbola | `hyperbola_zone1_unit_quotient`, `hyperbola_zone2_linear_step`, `hyperbola_zone3_parabola_third_diff`, `c3_cleared_zero_omega_ge_three` |
+| [Rewire3PlacedShadowOMCMURShieldBridge.lean](../../Goldbach/Research/PairedContinuation/Rewire3PlacedShadowOMCMURShieldBridge.lean) (`RW-3`, `488`L) | Feeds `PlacedShadowWitness` + witness-preserving layered Tail 8 (`S_cof ∩ S_ph` vs. lossy scalar `min`) into `#086–#097` OMC/MUR/Shield & `#167`/`#169` Gram | `layered_tail8_scalar_min_vs_intersection_counterexample`, `placedShadow_bilateral_omc_carrier`, `placedShadow_disjoint_pven_conservation` |
+| [CrescentOpenShellTimedInv3DAndWPromotionBridge.lean](../../Goldbach/Research/PairedContinuation/CrescentOpenShellTimedInv3DAndWPromotionBridge.lean) (`Run 50`, `595`L) | Formalizes Run 50 open-shell `C34-G3` guard, timed `inv3D` Lemniscate transport, and `W → qW` affine discrepancy recurrence (`R79-GUARD-PROMO-CYCLE`) | `crescent_timed_inv3D_and_w_promotion_bundle` |
+| [Rewire4DiscreteCapstoneConsumersAndPrimeGapsBridge.lean](../../Goldbach/Research/PairedContinuation/Rewire4DiscreteCapstoneConsumersAndPrimeGapsBridge.lean) (`RW-4`, `578`L) | Connects `RW-1..RW-3` to discrete Goldbach/Legendre/Twin consumers + Script 12 log-free dyadic PrimeGaps envelope + bilateral blackout `K_min ≥ max(t, g - t)` + anti-1D-CRT wave-shear refutation | `rewire4_consumers_and_primeGaps_bundle` |

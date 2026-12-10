@@ -2,26 +2,38 @@ module
 
 public import Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone
 public import Goldbach.Research.PairedContinuation.Pillar38Run49BormaR76V321MasterBundle
+public import Goldbach.Research.PairedContinuation.Rewire1BankScaleAndFlickerRulerBridge
+public import Goldbach.Research.PairedContinuation.Rewire2PlacedShadowAndC3HyperbolaBridge
+public import Goldbach.Research.PairedContinuation.Rewire3PlacedShadowOMCMURShieldBridge
+public import Goldbach.Research.PairedContinuation.CrescentOpenShellTimedInv3DAndWPromotionBridge
+public import Goldbach.Research.PairedContinuation.Rewire4DiscreteCapstoneConsumersAndPrimeGapsBridge
+public import Goldbach.Research.PairedContinuation.LegendreReciprocalWallKq2MultiShellAndSmoothnessBridge
+public import Goldbach.Research.PairedContinuation.LegendreLiveWaveSelfQRAndContiguousRelayBridge
+public import TwinPrimes.Research.TwinQuasiHarmonicAndMod210AutomatonExtinctionBridge
+public import TwinPrimes.Research.TwinPhiBetaSuperSolutionAndTier1ClosureBridge
+public import Goldbach.Research.PairedContinuation.GoldbachThreeMURSixRailAndJ1ZeroPersistenceBridge
+public import Goldbach.Research.PairedContinuation.GoldbachExtremisSliverZone2AndClampedOverlapBridge
 
 /-!
-# ExactFlickerTheorem `v3.21.0` Continuation Master Capstone (Pillars 1–38 & Kurama Tails 1–8)
+# ExactFlickerTheorem `v3.28.0` Continuation Master Capstone (Pillars 1–38, Kurama Tails 1–8 & `v3.28` Consolidation)
 
 100% pure-discrete (`ℕ`/`ℤ`/`ℚ`, zero analytic or Stage-10 `RiemannHypothesis.*` imports,
 zero forbidden tokens) V4 rollover capstone importing the frozen `884`-line `v3.20.0` capstone
 `ExactFlickerFrameworkV3MasterCapstone` (Pillars `1–37` + `KuramaTails1To8Sealed`, strictly
-untouched) alongside `Pillar38Run49BormaR76V321MasterBundle` (`46-M3`, Run 49 + Borma Rounds
-7.5 / 7.5.1 / 7.6 / `v3.21.0` Pillar 38: multiplicity-credited `MacroStripCertificateV2`,
-two-pass peeling preserving `PF-03` parallel edges, `P38-PF01` curved-band guardrail,
-least-source star debits & `20-M2` `overlapCredit` cross-link, `R75-GUARD-SPAN-ALIAS`,
-cofactor-stride locking, frozen-prefix `O(1)` folding, signed both-lobe tilted strip &
-`R75-GUARD-AXIS-BOX`, variable-window deletion monotonicity, Route-2 symbolic coupled-Pven &
-compressed subwave Legendre placement, `P37-D` dyadic Newtonian jet isolated from `Skill G8`,
-partner-general bilateral core & `#168` `physicalPAPASet` / `#086` OMC embedding, disjoint
-semiprime LPF pairs under `U < p0^3` for Goldbach/Twin/Polignac, pure-`ℕ` collision split,
-block-partitioned & pointwise Bonferroni-2, target-divisor diagonal credit with `257 ∣ 9999870`,
-M3 overlap floors, and strictly separated Run 49 vs. Borma R7.5–7.6 receipts with explicit
-`false` open-closure flags).
--/
+untouched), `Pillar38Run49BormaR76V321MasterBundle` (`v3.21.0`), and all `11` pure-discrete
+`v3.28.0` consolidation modules:
+- Shared Rewiring Spine (`RW-1..RW-4`, Run 50 timed `inv3D` & `W`-promotion, PrimeGaps dyadic envelope
+  and anti-1D-CRT wave-shear refutation);
+- Legendre Pure-Discrete (`T3-1a/1b/1c` reciprocal wall, `2k ≤ m` multi-shell injectivity, `z = √N`
+  dual razor, `17-M3` Fuss–Catalan contraction, `self-QR` half-shell, `#172` contiguous relay);
+- Twin Primes Pure-Discrete (progressive ownership frame, `M1–M4` quasi-harmonic laws, `±6⁻¹ mod p`
+  two-state automaton, Mod-5/30/210 arc extinction, `#049` deficit cascade, `HM2` Tier-1 identity,
+  `Φ_β(θ)` discrete super-solution, `T1` restoring drag & uniform-`λ` `#118` closure receiver);
+- Goldbach Pure-Discrete (3 shared MUR arrangements across 6 even rails, `5/6`-rail square immunity,
+  `E_R8` square cap, `P_5# = 2310` self-clearing, `J1` `E ↦ E + 12` zero-persistence & K-orial Fubini,
+  Zone-2 extinction, `#169` rank-1 Gram collapse, clamped `ρ_eff` box monotonicity, and `A.7` Extremis
+  `L_cd = 0` sliver receiver).
+Global unconditional Goldbach, Legendre, and Twin Primes remain honestly open (`false`). -/
 
 namespace ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV4MasterCapstone
 
@@ -48,6 +60,17 @@ open Pillar36Run47SaitoV32V319MasterBundle
 open Pillar37Run48SaitoV33V320MasterBundle
 open ExactFlickerFrameworkV3MasterCapstone
 open Pillar38Run49BormaR76V321MasterBundle
+open Rewire1BankScaleAndFlickerRulerBridge
+open Rewire2PlacedShadowAndC3HyperbolaBridge
+open Rewire3PlacedShadowOMCMURShieldBridge
+open CrescentOpenShellTimedInv3DAndWPromotionBridge
+open Rewire4DiscreteCapstoneConsumersAndPrimeGapsBridge
+open LegendreReciprocalWallKq2MultiShellAndSmoothnessBridge
+open LegendreLiveWaveSelfQRAndContiguousRelayBridge
+open ExactFlickerTheorem.TwinPrimes.Research.TwinQuasiHarmonicAndMod210AutomatonExtinctionBridge
+open ExactFlickerTheorem.TwinPrimes.Research.TwinPhiBetaSuperSolutionAndTier1ClosureBridge
+open GoldbachThreeMURSixRailAndJ1ZeroPersistenceBridge
+open GoldbachExtremisSliverZone2AndClampedOverlapBridge
 
 set_option autoImplicit false
 @[expose] public section
@@ -92,6 +115,74 @@ theorem exactFlickerTheorem_v3_21_0_master_capstone :
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
     h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37,
     pillar38_run49_borma_r76_v321_master_bridge⟩
+
+/-- **`v3.28.0` Pure-Discrete Consolidation Bridge:** directly packages the `11` pure-discrete `v3.28.0`
+    modules (`RW-1..RW-4`, Run 50 timed `inv3D`/`W`-promotion, Legendre reciprocal wall & live-wave
+    `self-QR` relay, Twin quasi-harmonic Mod-210 & `Φ_β` super-solution, and Goldbach 3-MUR/6-rail/
+    `J1`/Extremis sliver) with zero new `*MasterBundle*` files and zero analytic imports. -/
+def V328DiscreteConsolidationBridge : Prop :=
+  (∀ n : ℕ, PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n % 4 = 2) ∧
+  (∀ N d : ℕ, N / 2 < d → d ≤ N → N / d = 1 ∧ N % d = N - d) ∧
+  (let R : Finset ℕ := {0, 1}
+   let O_cof : Finset ℕ := {0, 1}
+   let O_ph : Finset ℕ := {1, 2}
+   R.card - (O_cof ∩ O_ph).card = 1 ∧ R.card - min O_cof.card O_ph.card = 0) ∧
+  CrescentTimedInv3DAndWPromotionBundle ∧
+  Rewire4ConsumersAndPrimeGapsBundle ∧
+  (∀ N q : ℕ, 1 ≤ N → 1 ≤ q → (legendreShellHi N * (q - 1) ≤ N ^ 2 * q ↔ q ≤ N / 2 + 1)) ∧
+  (∀ N ∈ Finset.Icc 3 9, ∃ p : ℕ, Nat.Prime p ∧ N ^ 2 < p ∧ p < (N + 1) ^ 2) ∧
+  (((List.range 210).filter (fun r => Nat.gcd r 210 == 1 && isPrimaryC5ExtinctMod210 r)).length = 42) ∧
+  (∀ β p θ : ℚ, 0 < β → 5 ≤ p → 0 < θ → (1 + β) * θ < 1 → 0 < deltaPhiBeta β p θ) ∧
+  (2 * 3 * 5 * 7 * 11 = 2310 ∧ PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo 12 = 2310) ∧
+  (∀ E : ℕ, 50 ≤ E → (extremisP0 E) ^ 2 ≤ E / 2 ∧
+    BilateralM3CompulsoryOverlapDisjointSemiprimeAndBonferroniBridge.genCompMinus (extremisCarrierV E) E (icbrtNat E) = ∅)
+
+/-- Unconditional pure-discrete proof of `V328DiscreteConsolidationBridge`. -/
+theorem v3_28_0_discrete_consolidation_bridge : V328DiscreteConsolidationBridge :=
+  ⟨genPrimorial_mod_four_eq_two,
+   fun _ _ hgt hle => ⟨(hyperbola_zone1_unit_quotient hgt hle).1, (hyperbola_zone1_unit_quotient hgt hle).2.1⟩,
+   ⟨layered_tail8_scalar_min_vs_intersection_counterexample.2.2.2.2.2.1,
+    layered_tail8_scalar_min_vs_intersection_counterexample.2.2.2.2.2.2.1⟩,
+   crescent_timed_inv3D_and_w_promotion_bundle,
+   rewire4_consumers_and_primeGaps_bundle,
+   fun _ _ hN hq => reciprocal_wall_cross_mul_iff hN hq,
+   compact_two_stage_relay_legendre_3_to_9,
+   mod30_and_mod210_multiorder_arc_extinction.2.2.2.2.2.1,
+   fun β p θ hβ hp hθ hdom => (phiBeta_discrete_super_solution_exact_and_pos β p θ hβ hp hθ hdom).2.2.2,
+   ⟨primorial5_exact_self_clearing_certificate.1, primorial5_exact_self_clearing_certificate.2.2.1⟩,
+   fun E hE => ⟨extremisP0_sq_le_half_of_ge_50 hE, (extremis_lower_prime_and_Lcd_eq_zero E).2.2⟩⟩
+
+/-- **ExactFlickerTheorem `v3.28.0` Master Capstone (Pillars 1–38, Kurama Tails 1–8 & `v3.28.0` Consolidation):**
+    strictly extends `exactFlickerTheorem_v3_21_0_master_capstone` with all `11` pure-discrete `v3.28.0`
+    bridge modules, 100% pure discrete (`ℕ`/`ℤ`/`ℚ`), zero forbidden tokens, and zero edits to frozen `#001–#172`. -/
+theorem exactFlickerTheorem_v3_28_0_master_capstone :
+    Pillar1PulseAndWaveShear ∧ Pillar2DisjointLPFAndOMC ∧ Pillar3WaveSumKorialMod12 ∧
+    Pillar4ExactFlickerInfinity ∧ Pillar5ComplexOMCCayley3DC ∧ Pillar6OppermannM4Parseval ∧
+    Pillar7Run12BEisensteinKorialShadowBomb ∧ Pillar8Run14BDiscreteBreakthroughs ∧
+    Pillar9Run16AdditiveGPFAndFourRailTwinBridge ∧ Pillar10Run17HalfSumCardanoKFlexpAndKlein4Bridge ∧
+    Pillar11Run18LegendreHeadAlignedAndHigherDegreeBypassBridge ∧
+    Pillar12Run19LegendreSpeciesHigherBandAndRationalScalingBridge ∧
+    Pillar13Run20CenteredPhaseBonferroniAndAdaptiveDepthBridge ∧
+    Pillar14Run21SingleSumUnifiedLadderSelbergAndReversePlacementBridge ∧
+    Pillar15Run22TripleFiberCardanoGoldbachAndGrowingSelbergBridge ∧
+    Pillar16Run23ThreePairCardanoGroupAndEightOctantBridge ∧ Pillar17Run24V3MasterBridge ∧
+    Pillar18Run25V31MasterBridge ∧ Pillar19Run26V32MasterBridge ∧ KuramaTails1To8Sealed ∧
+    Pillar20Run27V33MasterBridge ∧ Pillar21Run28V34MasterBridge ∧ Pillar22Run29V35MasterBridge ∧
+    Pillar23Run30V36MasterBridge ∧ Pillar24Run31V37MasterBridge ∧
+    Pillar25Run32V38MasterBridge ∧ Pillar26Run33V39MasterBridge ∧
+    Pillar27Run34V310MasterBridge ∧ Pillar28Run35V311MasterBridge ∧
+    Pillar29Run36V312MasterBridge ∧ Pillar30Run40V313MasterBridge ∧
+    Pillar31Run41Run42V314MasterBridge ∧ Pillar32Run43SaitoV28V315MasterBridge ∧
+    Pillar33Run44SaitoV29V316MasterBridge ∧ Pillar34Run45SaitoV30V317MasterBridge ∧
+    Pillar35Run46SaitoV31V318MasterBridge ∧ Pillar36Run47SaitoV32V319MasterBridge ∧
+    Pillar37Run48SaitoV33V320MasterBridge ∧ Pillar38Run49BormaR76V321MasterBridge ∧
+    V328DiscreteConsolidationBridge := by
+  rcases exactFlickerTheorem_v3_21_0_master_capstone with
+    ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
+     h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, hkt,
+    h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38,
+    v3_28_0_discrete_consolidation_bridge⟩
 
 end
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV4MasterCapstone

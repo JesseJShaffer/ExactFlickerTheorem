@@ -1,4 +1,4 @@
-# `04` — Goldbach's Conjecture Proof-Path Specsheet (`v3.26` Verified)
+# `04` — Goldbach's Conjecture Proof-Path Specsheet (`v3.28.0` Sealed)
 
 **Index:** [00_Proof_Path_Index.md](00_Proof_Path_Index.md) · **Shared Backbone:** [01_Shared_EFT_Backbone_Specsheet.md](01_Shared_EFT_Backbone_Specsheet.md)  
 **Cross-References:** [02_Legendre](02_Legendre_Proof_Path_Specsheet.md) *(shared `16-M3` `C_3` `59.06%` constant, `24-M1` Dusart/Abel, `#084` Zone-2 / linear `-Q` geometry, bilateral radius blackout `K_min ≥ max(t, g-t)`)* · [03_Twin_Primes](03_Twin_Primes_Proof_Path_Specsheet.md) *(`5/6`-rail vs. `6k - 1` square immunity, `0` unshielded diagonal collisions)* · [05_RH_And_GRH](05_RH_And_GRH_Proof_Path_Specsheet.md) *(Legendre-symbol `(E/p)` modulation `P_sq(E)`, `#084` `omcDefect`)*
@@ -41,9 +41,11 @@
 
 ## 4. Verified Closure Ledger (Tier A vs. Tier B)
 
-### Tier A — Already Proved & Axiom-Audited in Lean (`v3.21`)
-- Contiguous verification: Binary Goldbach through **`223,093,290`** and Ternary through **`319,093,301`** (`Stage23DonorWindow.lean`).
-- Full pure-`ℕ` `PA-PA` OMC 6-cardinality conservation (`#086`), 5-term MUR conservation (`#087–#096`), constructive Overcoming Selberg Parity (`#097`), One-Arm Midpoint/Extremis Ratchets (`J1`), `E04/E10` `8/8` square immunity, progressive `4 W_N` square extinction (`E02/E08`), `E ↦ E + 2` zero-persistence, `#113` 5 closure capstones, semiprime disjointness (`U < p_0³`) + exact Bonferroni-2 bilateral overlap $\binom{ab}{2} = a\binom{b}{2} + b\binom{a}{2} + 2\binom{a}{2}\binom{b}{2}$, and Chebyshev-free `fLog`/`pLog` integer sandwich.
+### Tier A — Already Proved & Axiom-Audited in Lean (`v3.28.0`)
+- **Pre-`v3.28` Core:** Binary Goldbach through **`223,093,290`** & Ternary through **`319,093,301`** (`Stage23DonorWindow.lean`); full pure-`ℕ` `PA-PA` OMC 6-cardinality conservation (`#086`), 5-term MUR conservation (`#087–#096`), constructive Overcoming Selberg Parity (`#097`), One-Arm Midpoint/Extremis Ratchets (`J1`), `E04/E10` `8/8` square immunity, progressive `4 W_N` square extinction (`E02/E08`), `E ↦ E + 2` zero-persistence, `#113` 5 closure capstones, semiprime disjointness (`U < p_0³`) + exact Bonferroni-2 bilateral overlap $\binom{ab}{2} = a\binom{b}{2} + b\binom{a}{2} + 2\binom{a}{2}\binom{b}{2}$, and Chebyshev-free `fLog`/`pLog` integer sandwich.
+- **Promoted in `v3.28.0` (Pure-Discrete, Wired into `ExactFlickerFrameworkV4MasterCapstone.lean`):**
+  - [GoldbachThreeMURSixRailAndJ1ZeroPersistenceBridge.lean](../../Goldbach/Research/PairedContinuation/GoldbachThreeMURSixRailAndJ1ZeroPersistenceBridge.lean) (`573`L): 6-rail → **3 shared MUR Step Arrangements (`A1, A2, A3`)** collapse, `5/6`-rail square immunity (`R1`-only squares) + `E_R8` square cap, `P_5# = 2310` exact self-clearing (`primorial5_exact_self_clearing_certificate`), `J1` `E ↦ E + 12` all-pairs zero-persistence (`K ≤ C_3`), and `#069` K-orial Fubini step identity.
+  - [GoldbachExtremisSliverZone2AndClampedOverlapBridge.lean](../../Goldbach/Research/PairedContinuation/GoldbachExtremisSliverZone2AndClampedOverlapBridge.lean) (`532`L): `#084` bilateral residual-0 disjointness, Zone-2 lower extinction (`Q_q < 2q ⇒ L_z2 = 0`), `#169` Rank-1 `S_c` Gram, `p_0³ > E` disjoint `P2-P2` Disk/AM-GM laws + clamped `ρ_eff = min(ρ, 1)` 2D box monotonicity (`v3.27-GUARD-GB-01`), and **`A.7` Extremis `L_cd = 0` sliver (`p_0² ≤ E/2 ∀ E ≥ 50` via Bertrand → unconditional `Bdry_ext == 0` + `κ_U^{ext} < 1/λ_U^{ext} ⇒ W(E) ≥ 1`)** (`extremis_lower_prime_and_Lcd_eq_zero`).
 
 ### Tier B — Exact Algebra / Bit-Exact C++17 & Python Verified (`v3.22–v3.26`, Ready for Lean Promotion)
 - **Full `100M` 6-Rail Reciprocal Closure (`v3.25–v3.26` Bridge 3 + `T4` Pass 2: `48 + 46` targets, `18/18` bit-exact parity `1M/5M/10M`, hard unshielded `ResidualMidpoint` evens avoiding `5..47` incl. `2^23` & `2^26`):**
@@ -83,8 +85,8 @@
 
 ---
 
-## 7. Next-Build Additive Lean Promotion Blueprint (`LAW-1`–`LAW-5`)
+## 7. `v3.28.0` Promoted Lean Modules (`LAW-1`–`LAW-5` — **COMPILED & AXIOM-AUDITED**)
 
-All leaf modules strictly `< 480`L under `Goldbach/Research/PairedContinuation/` (`0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`):
-1. `GoldbachThreeMURSixRailSquareImmunityBridge.lean` — formalize the 6-rail → **3 shared MUR Step Arrangements (`A1, A2, A3`)** collapse + 1-line `#030` `5/6`-rail square immunity (`R1`-only squares) + `E_R8` square ceiling + `J1` `+12` all-pairs zero-persistence (`K ≤ C_3`) & `#069` K-orial Fubini.
-2. `GoldbachReciprocalZone2ExtinctionAndRank1GramBridge.lean` — formalize `#084` bilateral residual-0 disjointness, Zone-2 lower extinction (`Q_q < 2q ⇒ L_z2 = 0`), `#169` Rank-1 `S_c` Gram, `p_0³ > E` disjoint `P2-P2` Disk/AM-GM laws + clamped `ρ_eff = min(ρ, 1)` receiver, AND the **`A.7` Extremis `L_cd = 0` sliver (`p_0² ≤ E/2 ∀ E ≥ 50` via Bertrand → unconditional `Bdry_ext == 0` + `κ_U^{ext} < 1/λ_U^{ext} ⇒ W(E) ≥ 1`)** feeding `#113` directly.
+Both Goldbach pure-discrete modules compiled cleanly under `Goldbach/Research/PairedContinuation/` (`0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`, wired into `ExactFlickerFrameworkV4MasterCapstone.lean`):
+1. [GoldbachThreeMURSixRailAndJ1ZeroPersistenceBridge.lean](../../Goldbach/Research/PairedContinuation/GoldbachThreeMURSixRailAndJ1ZeroPersistenceBridge.lean) (`573`L) — 3 shared MUR arrangements (`A1–A3`) across 6 rails, `5/6`-rail square immunity + `E_R8` cap, `P_5# = 2310` self-clearing, `J1` `+12` zero-persistence, and `#069` K-orial Fubini.
+2. [GoldbachExtremisSliverZone2AndClampedOverlapBridge.lean](../../Goldbach/Research/PairedContinuation/GoldbachExtremisSliverZone2AndClampedOverlapBridge.lean) (`532`L) — `#084` bilateral disjointness, Zone-2 extinction, `#169` Rank-1 Gram, Disk/AM-GM + clamped `ρ_eff` receiver, and **`A.7` Extremis `L_cd = 0` sliver (`p_0² ≤ E/2 ∀ E ≥ 50`)**.

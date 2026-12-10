@@ -1,4 +1,4 @@
-# `02` — Legendre's Conjecture Proof-Path Specsheet (`v3.26` Verified)
+# `02` — Legendre's Conjecture Proof-Path Specsheet (`v3.28.0` Sealed)
 
 **Index:** [00_Proof_Path_Index.md](00_Proof_Path_Index.md) · **Shared Backbone:** [01_Shared_EFT_Backbone_Specsheet.md](01_Shared_EFT_Backbone_Specsheet.md)  
 **Cross-References:** [04_Goldbach](04_Goldbach_Proof_Path_Specsheet.md) *(shared `16-M3` `C_3` `59.06%` majority, `#084` linear `-Q` / Zone-2 geometry, `24-M1` Abel/Dusart, near-owner `2(N+1)` return)* · [03_Twin_Primes](03_Twin_Primes_Proof_Path_Specsheet.md) *(`#049` `B_3/B_4` Burau, `TwinShellBoundary`, `QR` vs. quadratic frame)* · [05_RH_And_GRH](05_RH_And_GRH_Proof_Path_Specsheet.md) *(`#146` `i^Ω` rotor, `GRH33` density-1 `L²`)*
@@ -41,8 +41,11 @@
 
 ## 4. Verified Closure Ledger (Tier A vs. Tier B)
 
-### Tier A — Already Proved & Axiom-Audited in Lean (`v3.21`)
-- Zero odd squares inside `(N², (N+1)²)`, exact disjoint LPF/GPF shell partition, `#128` three-band Gate `G6`, `#171` Recursive Prime Wave Bank Promotion, `#172.live_frame_to_legendre` (`L(A, δ) > A ⇒ Legendre`), `∀ N ≥ 1` zero-slack fourth-root bipartite identity, `100%` consecutive-shell edge zero-persistence, `#049` `B_3/B_4` Squier `LDL` unitarity, and density-1 almost-all Legendre shells via `GRH33` (`SmoothedLegendreL2VarianceAndPairCorrelation.lean`, see [05_RH_And_GRH](05_RH_And_GRH_Proof_Path_Specsheet.md)).
+### Tier A — Already Proved & Axiom-Audited in Lean (`v3.28.0`)
+- **Pre-`v3.28` Core:** Zero odd squares inside `(N², (N+1)²)`, exact disjoint LPF/GPF shell partition, `#128` three-band Gate `G6`, `#171` Recursive Prime Wave Bank Promotion, `#172.live_frame_to_legendre` (`L(A, δ) > A ⇒ Legendre`), `∀ N ≥ 1` zero-slack fourth-root bipartite identity, `100%` consecutive-shell edge zero-persistence, `#049` `B_3/B_4` Squier `LDL` unitarity, and density-1 almost-all Legendre shells via `GRH33` (`SmoothedLegendreL2VarianceAndPairCorrelation.lean`, see [05_RH_And_GRH](05_RH_And_GRH_Proof_Path_Specsheet.md)).
+- **Promoted in `v3.28.0` (Pure-Discrete, Wired into `ExactFlickerFrameworkV4MasterCapstone.lean`):**
+  - [LegendreReciprocalWallKq2MultiShellAndSmoothnessBridge.lean](../../Goldbach/Research/PairedContinuation/LegendreReciprocalWallKq2MultiShellAndSmoothnessBridge.lean) (`573`L): exact cross-multiplied `#084` wall `hi·(q - 1) ≤ N²·q ↔ q ≤ N/2 + 1` (`reciprocal_wall_cross_mul_iff`), `K_max ≤ C_3 ∀ N ≥ 2`, prime-free 1-line `K_q = 2` bound `Pure_P2(q) ≤ #{odd u ∈ I_q}`, `2k ≤ m` multi-shell cofactor injectivity (`m = 12, k = 6`; `m = 30, k = 15`), `z = √N` dual razor, and `17-M3` Fuss–Catalan contraction.
+  - [LegendreLiveWaveSelfQRAndContiguousRelayBridge.lean](../../Goldbach/Research/PairedContinuation/LegendreLiveWaveSelfQRAndContiguousRelayBridge.lean) (`467`L): universal `self-QR` edge-cut (`q ∣ (N² + a) ⇒ -a ∈ QR(q)`), `v3.26-GUARD-02` `≥ 4`-wave non-singleton guard, `#172` square-anchored displacement `D_□ = 1`, and compact 2-stage `#172` contiguous relay (`compact_two_stage_relay_legendre_3_to_9`).
 
 ### Tier B — Exact Algebra / Bit-Exact Python Verified (`v3.22–v3.26`, Ready for Lean Promotion)
 - **Coupled Live-Wave Clears `L(A, QR) > A` on `7/7` Widths (`v3.26` Bridge 2 + `T3` Pass 2):**
@@ -87,8 +90,8 @@
 
 ---
 
-## 7. Next-Build Additive Lean Promotion Blueprint (`LAW-1`–`LAW-5`)
+## 7. `v3.28.0` Promoted Lean Modules (`LAW-1`–`LAW-5` — **COMPILED & AXIOM-AUDITED**)
 
-All leaf modules strictly `< 480`L under `Goldbach/Research/PairedContinuation/` (`0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`):
-1. `LegendreLiveWaveSelfQRAndContiguousRelayBridge.lean` — formalize the universal `self-QR` edge-cut (`q | (N² + a) ⇒ (-a) mod q ∈ QR(q)`), `#172` square-anchored displacement `D_□ = 1`, `v3.26-GUARD-02` `≥ 4`-wave non-singleton certificate, and the `#172.live_frame_to_legendre` contiguous relay `N ∈ [15, 438]`.
-2. `LegendreReciprocalWallKq2PointwiseAndSmoothnessBridge.lean` — formalize the pre-Lean audited pure-`ℕ` theorems from `v3.27`: cross-multiplied `#084` wall `hi * (q - 1) ≤ N² * q ↔ q ≤ N // 2 + 1` (`∀ N ≥ 1, q ≥ 1`) + one-way floor corollary, `K_max ≤ C_3 ∀ N ≥ 2` (`K_max < C_3 ∀ N ≥ 11`), prime-free 1-line `Finset.card_le_card` `K_q = 2` bound `Pure_P2(q) ≤ #{odd u ∈ I_q}` (`∀ N ≥ 2, 2N < 3q, q ≤ N`), `16-M3` `C_3` zero-`Ω ≥ 3`, and `17-M3` Fuss–Catalan contraction.
+Both Legendre pure-discrete modules compiled cleanly under `Goldbach/Research/PairedContinuation/` (`0` `ℝ`/`ℂ`/`Classical`/`sorry`/`omega`/`decide`, wired into `ExactFlickerFrameworkV4MasterCapstone.lean`):
+1. [LegendreReciprocalWallKq2MultiShellAndSmoothnessBridge.lean](../../Goldbach/Research/PairedContinuation/LegendreReciprocalWallKq2MultiShellAndSmoothnessBridge.lean) (`573`L) — cross-multiplied `#084` wall, `K_max ≤ C_3`, prime-free `K_q = 2`, `2k ≤ m` multi-shell injectivity, `z = √N` dual razor, `17-M3` Fuss–Catalan contraction.
+2. [LegendreLiveWaveSelfQRAndContiguousRelayBridge.lean](../../Goldbach/Research/PairedContinuation/LegendreLiveWaveSelfQRAndContiguousRelayBridge.lean) (`467`L) — universal `self-QR` edge-cut, `#172` `D_□ = 1`, `v3.26-GUARD-02` `≥ 4`-wave non-singleton lock, and compact `#172` contiguous relay.

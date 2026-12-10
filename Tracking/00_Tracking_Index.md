@@ -1,6 +1,6 @@
-# `ExactFlickerTheorem/Tracking` — Clean Master Directory (`v3.21`, `2026-12-09`)
+# `ExactFlickerTheorem/Tracking` — Clean Master Directory (`v3.28.0`, `2026-12-10`)
 
-**Baseline:** `ExactFlickerTheorem v3.21` (`172` canonical + `810` research = `982` Lean files, `5,119` `AxiomAudit.lean` checks, `0` `omega`/`decide`/`maxHeartbeats`/`maxRecDepth` repo-wide)  
+**Baseline:** `ExactFlickerTheorem v3.28.0` (`172` canonical + `827` research [`684` zero-debt, `143` baselined] = **`999` Lean files**, `5,160` `AxiomAudit.lean` checks, `0` `omega`/`decide`/`maxHeartbeats`/`maxRecDepth` repo-wide)  
 **Three-Sweep Cleanup (`2026-12-09`):** Archived **`73`** stale snapshots/logs + **`4`** full verbatim changelog backups losslessly into `Tracking/Archive/`, leaving **`13`** crisp root files (`~520 KB` total, down from `86` files / `4.5 MB`) — zero stale `v1.9.0` snapshots and zero duplicated changelogs.
 
 ---
@@ -10,15 +10,15 @@
 | File | Role | Plain-English Focus |
 |---|---|---|
 | [**4_Burner_Stove_Tracker.md**](4_Burner_Stove_Tracker.md) | **START HERE — Live 4-Burner Stove Clock & Anti-Drift Card** | Plain-English status across **Goldbach**, **Legendre**, **Twin Primes**, and **GRH** + mandatory 8-line Pre-Launch Accountability Card (`GEMINI.md §1.6`) |
-| [**Proof_Path_Specsheets/00_Proof_Path_Index.md**](Proof_Path_Specsheets/00_Proof_Path_Index.md) | **Modular Proof-Path Specsheets (`01` Shared + `02`–`05` Proofs)** | Shared EFT backbone (`01`) + cross-referenced proof-specific blueprints for **Legendre (`02`)**, **Twin Primes (`03`)**, **Goldbach (`04`)**, and **Direct RH & ERH/GRH (`05`)**, populated through `v3.26-research` with exact Lean hooks & `v3.27` isolated lemmas |
-| [**Closures.MD**](Closures.MD) | **Verified Mathematical Closures & Open Frontier (`17 KB`)** | What is unconditionally proved in Lean across all 4 conjectures + the exact 4 remaining open gaps (replaces archived `PROVED_VS_OPEN_SPEC_v2_0_0.md` and `543 KB` changelog) |
-| [**Master_Guardrail_Registry.md**](Master_Guardrail_Registry.md) | **Active Mathematical Guardrails Handbook (`13 KB`)** | Permanent architectural & mathematical obstructions across the 4 conjectures (replaces `532 KB` raw log) |
+| [**Proof_Path_Specsheets/00_Proof_Path_Index.md**](Proof_Path_Specsheets/00_Proof_Path_Index.md) | **Modular Proof-Path Specsheets (`01` Shared + `02`–`05` Proofs)** | Shared EFT backbone (`01`) + cross-referenced proof-specific blueprints for **Legendre (`02`)**, **Twin Primes (`03`)**, **Goldbach (`04`)**, and **Direct RH & ERH/GRH (`05`)**, synced to **`v3.28.0` Lean Build** (`17` new modules promoted to Tier A) |
+| [**Closures.MD**](Closures.MD) | **Verified Mathematical Closures & Open Frontier (`< 25 KB`)** | What is unconditionally proved in Lean (`v3.28.0`) across all 4 conjectures + the exact 4 remaining open gaps (replaces archived `PROVED_VS_OPEN_SPEC_v2_0_0.md` and `543 KB` changelog) |
+| [**Master_Guardrail_Registry.md**](Master_Guardrail_Registry.md) | **Active Mathematical Guardrails Handbook (`< 25 KB`)** | Permanent architectural & mathematical obstructions across the 4 conjectures (`v3.28.0` Lean-enforced tags, replaces `532 KB` raw log) |
 | [EFT_SetTheoretic_Logical_Map.md](EFT_SetTheoretic_Logical_Map.md) & [JSON](EFT_SetTheoretic_Logical_Map.json) | **Logical Dependency Map (`v3.21`)** | Bottom-up dependency graph from Layer 0 (`#001–#020`) through all 4 conjectures to the Hard Stop line |
 | [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) | **Burner 1 — Goldbach Workbench & Verbatim `Appendix A.1`–`A.10`** | Ranked `G1–G6` + `J1`/`J2`/`J-ESC` routes + Jesse's verbatim uncollapsed operational formulas (`A.1`–`A.10`) |
 | [Legendre_Unconditional_Theory_Tracker.md](Legendre_Unconditional_Theory_Tracker.md) | **Burner 2 — Legendre Workbench** | Canonical `#124–#128`, `#143`, `#160–#172` (`R_{pd}`, FAPA Gram, Prime Wave Generator), Projected Shadow Band, and Lanes `L1–L5` |
 | [Conversation_Segments_Index.md](Conversation_Segments_Index.md) | **Conversation PDF Digest (`104` files)** | Static index of Jesse's `_a_NOTES/Conversations/` PDFs mapped to kernel stages and formulas |
 
-*(Burner 3 — **Twin Primes** [`39/39` zero-debt compiled modules in `TwinPrimes/Research/`] and Burner 4 — **GRH / ERH** [`405` compiled modules in `RiemannHypothesis/Research/`] are tracked live in [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md) and [Closures.MD](Closures.MD).)*
+*(Burner 3 — **Twin Primes** [`41/41` zero-debt compiled modules in `TwinPrimes/Research/`] and Burner 4 — **Direct RH & ERH / GRH** [`411` compiled modules in `RiemannHypothesis/Research/`] are tracked live in [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md), [Closures.MD](Closures.MD), and [Proof_Path_Specsheets/00_Proof_Path_Index.md](Proof_Path_Specsheets/00_Proof_Path_Index.md).)*
 
 ---
 
