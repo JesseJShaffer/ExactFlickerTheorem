@@ -271,3 +271,17 @@ All four syntheses on the **5UP Native Prime Generator**, **PrimeEX (`PEX1`–`P
 | `45-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ZeroDiscoveryGoldbach4WOverlapAndFLogPLogIntegerSandwichBridge` | `false` |
 | `45-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar37Run48SaitoV33V320MasterBundle` | `false` |
 | `45-M2a` | `RiemannHypothesisResearch` | `RiemannHypothesis.Research.CertifiedBoolePeanoWeilAndERHDepthSignGuardBridge` | `false` |
+
+---
+
+## 14. Pillar 38 (`v3.21.0`) Opt-In Pure-Discrete Research Modules (`5` Modules, `ℝ/ℂ? = false`)
+
+> **Frozen Canonical & V3 Boundary:** Canonical modules remain unchanged at **`172`** (`157` pure discrete / `15` quarantined `ℝ`/`ℂ`, `#001`–`#172`), `Stage*_Specsheet.md` files remain frozen at `#001`–`#152`, and `Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV3MasterCapstone` remains frozen verbatim at `884`L (`v3.20.0`), rolled over additively to `ExactFlickerFrameworkV4MasterCapstone` (`46-CAP`).
+
+| ID | Library | `public import` Path | `ℝ/ℂ`? |
+| :--- | :--- | :--- | :---: |
+| `46-M1a` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.KuramaTails1To8MultiplicityTwoPassAndP38BandSplitBridge` | `false` |
+| `46-M1b` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.FlickerCosetStrideLockTiltedStripAndRoute2CoupledPvenBridge` | `false` |
+| `46-M1c` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.BilateralM3CompulsoryOverlapDisjointSemiprimeAndBonferroniBridge` | `false` |
+| `46-M3` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.Pillar38Run49BormaR76V321MasterBundle` | `false` |
+| `46-CAP` | `GoldbachResearch` | `Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV4MasterCapstone` | `false` |

@@ -85,8 +85,8 @@
   "axiom_audit_check": {
     "path": "Tracking/Build_Audits/AxiomAudit.lean",
     "exists": true,
-    "total_print_axioms": 5036,
-    "unique_print_axioms": 5036,
+    "total_print_axioms": 5119,
+    "unique_print_axioms": 5119,
     "duplicates": {},
     "passed": true
   },
@@ -95,8 +95,8 @@
   "lines_gt_900": 0,
   "pure_discrete_classical_violations": [],
   "research_audit": {
-    "files_scanned": 805,
-    "zero_debt_files": 662,
+    "files_scanned": 810,
+    "zero_debt_files": 667,
     "baselined_legacy_files": 143,
     "baseline_path": "Tracking/Build_Audits/research_legacy_baseline_v1_17_0.json",
     "lines_gt_900": 0,
