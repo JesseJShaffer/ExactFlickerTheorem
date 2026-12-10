@@ -1,7 +1,7 @@
-# `01` — Shared ExactFlickerTheorem Backbone Specsheet (`v3.28.0` Sealed)
+# `01` — Shared ExactFlickerTheorem Backbone Specsheet (`v3.29.0` Sealed)
 
 **Index:** [00_Proof_Path_Index.md](00_Proof_Path_Index.md) · **Consumers:** [02_Legendre](02_Legendre_Proof_Path_Specsheet.md) · [03_Twin_Primes](03_Twin_Primes_Proof_Path_Specsheet.md) · [04_Goldbach](04_Goldbach_Proof_Path_Specsheet.md) · [05_RH_And_GRH](05_RH_And_GRH_Proof_Path_Specsheet.md)  
-**Lean Baseline:** **`ExactFlickerTheorem v3.28.0`** (`172` canonical `#001–#172` + `827` research = **`999` files**, `0` `sorry`/`omega`/`decide`/overrides; `RW-1..RW-4` + Run 50 + PrimeGaps **PROMOTED TO TIER A**)  
+**Lean Baseline:** **`ExactFlickerTheorem v3.29.0`** (`172` canonical `#001–#172` + `834` research = **`1,006` files**, `0` `sorry`/`omega`/`decide`/overrides; `exactFlickerTheorem_v3_29_0_master_capstone` sealed)  
 **Rewiring Companion:** [EFT_Pipeline_Rewiring_And_Hardening_Specsheet.md](file:///home/nothideokuze/.gemini/antigravity/brain/1bf3d9f6-878f-4e4e-a741-71f82c046ad5/EFT_Pipeline_Rewiring_And_Hardening_Specsheet.md)
 
 > **Ownership Rule:** Every engine, identity, carrier law, and library component shared by `≥ 2` conjectures lives **once** here. Proof-specific specsheets (`02`–`05`) link back to these anchors rather than duplicating definitions.
@@ -20,8 +20,8 @@
   2. **Disjoint Pvens `q > 2` & Chiral Split `W^±`:** Never regress to bare odd-number counting or rough-count `|HeadRough| - ∑ cap(q)` scoreboards (`R50-DRIFT-RETIRE-HEADROUGH`).
   3. **Square Cutoff Only (`q ≤ ⌊√U⌋`):** Sole primary composite boundary; zero CubeShell prime-sieve proxies.
 
-### 1.2 Tier B (Verified `v3.22–v3.26` Infrastructure)
-- **Canonical Python Kernel Library ([`Python/eft_kernel_lib/`](../../Python/eft_kernel_lib/__init__.py)):** `20` pure-Python stdlib files, `75+` `@lean_spec` anchors, `9` native engines (`flicker_engine`, `inverse_flicker_wave`, `species_filters`, `newtonian_transforms`, `shadow_wave_burau`, `omc_mur_shield`, `semiprime_witness_secant`, `cubic_polynomial_solvers`, `native_erh_euler_catalan`), **`664 / 664`** parity checks in `0.075 s`, `0` NFF violations.
+### 1.2 Tier B (Verified `v3.22–v3.29-research` Infrastructure)
+- **Canonical Python Kernel Library ([`Python/eft_kernel_lib/`](../../Python/eft_kernel_lib/__init__.py)):** `22` pure-Python stdlib files, `100+` `@lean_spec` anchors, **`10` native engines** (the 9 original engines + `v328_receiver_primitives.py` syncing `v3.28.0` compiled Lean receivers plus `v3.29` Golden-Ratio `midpoint_injective_2c_odd_exact` & non-tautological `fuss_catalan_17m3_rho_shell_exact`), **`831 / 831`** Stage-0 + **`664 / 664`** core parity checks, **`0` NFF violations**.
 - **Disk-Backed Precomputed Spaces (Read-Only, Outside `.git`):** `/home/nothideokuze/NewMagik/EFT_Precomputed_Space/` (`2.6 GB`):
   - **Space #1 (5UP–19UP Coordinate Grid, `N = 10,000,000`):** `664,579` primes built in `4` `#171` bank-lead jumps (`6.88 s`, `0` sieves), `142,725,365` verified internal zero events, `prime_bank.bin` + `cardinal_spine.bin` (certifying zero-sieve shells up to `x = 10^{12}`!).
   - **Space #2 (Lemniscate `inv3D` + `!0` / `#146` `NativeOmegaV4` + `#085` Crescent + Cornacchia `ℤ[i]`/`ℤ[ω]` + `allgaps_cache.sqlite`)** + external C++17 compiled helpers under `EFT_Precomputed_Space/bin/`.

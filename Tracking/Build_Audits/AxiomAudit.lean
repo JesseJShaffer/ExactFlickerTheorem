@@ -404,6 +404,13 @@ import RiemannHypothesis.Research.DirectRHUnifiedAbelSaddleRingAndQuarterTurnBri
 import RiemannHypothesis.Research.ERHSixSectorDominanceAdaptiveSAndDeuringHeilbronnKStarBridge
 import RiemannHypothesis.Research.Crescent085PencilBeltramiHNFAndFLogBooleBridge
 import RiemannHypothesis.Research.WeilBSplineLDLTQuartetExcessAndGRHCapstoneBridge
+import Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge
+import Goldbach.Research.PairedContinuation.LegendreB4BurauUnionCapAndFiveStageRelayBridge
+import Goldbach.Research.PairedContinuation.GoldbachExtremisWeightedGramCSAndSignedOMCBridge
+import TwinPrimes.Research.TwinBBGKYLinearLimitMod35AndWOrthRepulsionBridge
+import RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge
+import RiemannHypothesis.Research.GRH19bUnconditionalTailD5To10DischargeBridge
+import RiemannHypothesis.Research.DirectRHBackwardAbel2SquarefreeRingAndVPoleWeilBridge
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -6254,3 +6261,41 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.WeilBSplineLDLTQuartetExcessAndGRHCapstoneBridge.ldlt_rat_lifts_to_real_posDef
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.WeilBSplineLDLTQuartetExcessAndGRHCapstoneBridge.freqModBSpline_quartet_height_invariant_excess
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.WeilBSplineLDLTQuartetExcessAndGRHCapstoneBridge.rw4_direct_grh_v328_capstone_bridge
+-- ============================================================================
+-- PART 3R: v3.29.0 COMBINED CONSOLIDATION & ROUND-2 DISCHARGE BUILD (7 NEW MODULES + B2 POLISH + V4 CAPSTONE: 32 FLAGSHIP CHECKS)
+-- ============================================================================
+-- V4 Master Capstone v3.29.0 (2)
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV4MasterCapstone.v3_29_0_discrete_consolidation_bridge
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ExactFlickerFrameworkV4MasterCapstone.exactFlickerTheorem_v3_29_0_master_capstone
+-- Pure-Discrete Legendre, Goldbach & Twin Primes v3.29.0 + Round-2 B3 (16)
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge.goldenRatio_2c_odd_midpoint_injectivity
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge.goldenRatio_2c_odd_covers_all_pure_P2_mid
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge.transition_band_at_most_one_odd_int
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge.fussCatalan_legacy_2arg_amgm_tautology
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge.fussCatalanRhoShell_falsifiable_and_contractive
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreGoldenRatio2cOddAndFussCatalanShellBridge.legendre_v329_goldenRatio_and_fussCatalan_bundle
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreB4BurauUnionCapAndFiveStageRelayBridge.v326_five_stage_relay_legendre_15_to_434
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreB4BurauUnionCapAndFiveStageRelayBridge.legendre_unconditional_1_to_434
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreB4BurauUnionCapAndFiveStageRelayBridge.zero_mask_monotonicity_b4_union_cap
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.LegendreB4BurauUnionCapAndFiveStageRelayBridge.localized_b4_burau_and_disjoint_hk_wave_live
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachExtremisWeightedGramCSAndSignedOMCBridge.extremis_mirroredGram_zero_zero_identity
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachExtremisWeightedGramCSAndSignedOMCBridge.adversarial_gpf_dbl_ext_witness_9740646
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachExtremisWeightedGramCSAndSignedOMCBridge.binary_goldbach_from_extremis_gram_cs_above_30030
+#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachExtremisWeightedGramCSAndSignedOMCBridge.goldbach_v329_extremis_gram_cs_and_omc_bundle
+#print axioms ExactFlickerTheorem.TwinPrimes.Research.TwinBBGKYLinearLimitMod35AndWOrthRepulsionBridge.bbgky_N3_one_step_opens_N4_and_cancels_2Meps
+#print axioms ExactFlickerTheorem.TwinPrimes.Research.TwinBBGKYLinearLimitMod35AndWOrthRepulsionBridge.twin_v329_bbgky_linear_mod35_and_worth_bundle
+-- Analytic GRH19b All-d, Round-2 B1 95-Box Tail, Direct RH Abel-2, #148 Ring & V_pole LDL^T (14)
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge.hermiteProbIntPoly_third_ode_all_deg
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge.hermiteProbPoly_comp_add_C
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge.tschirnhaus_two_param_cancellation
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge.laguerre_mixture_canonical_jensen_identity
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge.grh19b_fact_ceiling_table_d64_certified
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUniversalAllDegreeLaguerreHermiteODEBridge.grh19b_v329_universal_all_deg_bundle
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUnconditionalTailD5To10DischargeBridge.grh19b_95box_total_count
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUnconditionalTailD5To10DischargeBridge.grh19b_95box_all_18_contiguous_and_sub_million_ppm
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUnconditionalTailD5To10DischargeBridge.flagship_unconditional_tail_of_95box_partition
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bUnconditionalTailD5To10DischargeBridge.grh19b_v329_b1_95box_tail_discharge_bundle
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.DirectRHBackwardAbel2SquarefreeRingAndVPoleWeilBridge.backward_abel2_summation_by_parts_exact
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.DirectRHBackwardAbel2SquarefreeRingAndVPoleWeilBridge.squarefree_absorbed_abel_saddle_ring_exact
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.DirectRHBackwardAbel2SquarefreeRingAndVPoleWeilBridge.weilBSpline3x3_vPole_posDef_vs_unproj_negPivot
+#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.DirectRHBackwardAbel2SquarefreeRingAndVPoleWeilBridge.direct_rh_v329_abel2_sqfree_and_vpole_bundle

@@ -30,7 +30,7 @@ open ExactFlickerTheorem.RiemannHypothesis.Research.LogConcaveKernelConcentratio
 open ExactFlickerTheorem.RiemannHypothesis.Research.AllDegreeGORZFlagshipTheorems
 open ExactFlickerTheorem.RiemannHypothesis.Research.GRH19bCanonicalLinearLaplaceAndIVTBoxEngine
 
-@[expose] public section
+public section
 
 /-!
 # `GRH19b` Flagship Explicit Cubic-Tail Receiver, `O(log n)` Mode Bound & `H_5..H_10` IVT Balls
@@ -81,13 +81,11 @@ theorem mode_le_half_log_n {L : ℝ → ℝ} {c_lo u : ℝ} {n : ℕ}
     2 ≤ Real.log ((12 / c_lo) * (n : ℝ)) := by
   have he2u : (1 / 2 : ℝ) * Real.exp (2 * u) ≤ Real.exp (2 * u) - 1 := by
     have h1 := Real.exp_le_exp.mpr (show (2 : ℝ) ≤ 2 * u by linarith)
-    have h2 := Real.add_one_le_exp (2 : ℝ); linarith
+    linarith [Real.add_one_le_exp (2 : ℝ)]
   have h1' : (c_lo / 4) * Real.exp (2 * u) ≤ -deriv L u := by
-    have h1 := hL1_lo u (by linarith)
-    have hmul := mul_le_mul_of_nonneg_left he2u (by positivity : 0 ≤ c_lo / 2)
-    linarith
+    have h1 := hL1_lo u (by linarith); linarith [mul_le_mul_of_nonneg_left he2u (by positivity : 0 ≤ c_lo / 2)]
   have h2' : (c_lo / 4) * Real.exp (2 * u) * u ≤ 2 * (n : ℝ) + 1 := by
-    have hmul := mul_le_mul_of_nonneg_right h1' (by linarith : 0 ≤ u); linarith
+    linarith [mul_le_mul_of_nonneg_right h1' (by linarith : 0 ≤ u)]
   have h3' : (c_lo / 4) * Real.exp (2 * u) ≤ (c_lo / 4) * Real.exp (2 * u) * u := by
     have hnn : 0 ≤ (c_lo / 4) * Real.exp (2 * u) := by positivity
     nlinarith
@@ -95,8 +93,7 @@ theorem mode_le_half_log_n {L : ℝ → ℝ} {c_lo u : ℝ} {n : ℕ}
   have hexp_ub : Real.exp (2 * u) ≤ (12 / c_lo) * (n : ℝ) := by
     rw [div_mul_eq_mul_div, le_div_iff₀ hc_lo]; linarith
   have hlog := Real.log_le_log (Real.exp_pos (2 * u)) hexp_ub
-  rw [Real.log_exp] at hlog
-  exact ⟨by linarith, by linarith⟩
+  rw [Real.log_exp] at hlog; exact ⟨by linarith, by linarith⟩
 
 /-- **Upgraded Outer-Tail Exponential Decay (`exp(-c * n / log n)`):**
     From `u ≤ (1/2) log((12 / c_lo) * n)` (`1 ≤ u`), the window-boundary curvature exponent
@@ -255,30 +252,46 @@ theorem chi12_mode_le_half_log_n_and_logspace_convex :
 -- SECTION 2: VERIFIED PURE-INTEGER IVT BALLS & HYPERBOLICITY FOR `H_5..H_10`
 -- ============================================================================
 
+end
+
+private def hermiteIntCoeffAux : ℕ → ℕ → ℤ
+  | 0, 0 => 1 | 0, _ + 1 => 0 | 1, 0 => 0 | 1, 1 => 1 | 1, _ + 2 => 0
+  | d + 2, 0 => -((d + 1 : ℕ) : ℤ) * hermiteIntCoeffAux d 0
+  | d + 2, j + 1 => hermiteIntCoeffAux (d + 1) j - ((d + 1 : ℕ) : ℤ) * hermiteIntCoeffAux d (j + 1)
+
+private def buildBoxAuxImpl (f : ℕ → ℤ × ℤ) (s : ℕ) : ℕ → List (ℤ × ℤ)
+  | 0 => [] | m + 1 => f s :: buildBoxAuxImpl f (s + 1) m
+
+private theorem buildBoxAuxImpl_getD (f : ℕ → ℤ × ℤ) :
+    ∀ (m s k : ℕ), k < m → (buildBoxAuxImpl f s m).getD k (0, 0) = f (s + k)
+  | 0, _, _, hk => absurd hk (Nat.not_lt_zero _)
+  | _ + 1, s, 0, _ => by change f s = f (s + 0); rw [Nat.add_zero]
+  | m + 1, s, k + 1, hk => by
+    change (buildBoxAuxImpl f (s + 1) m).getD k (0, 0) = f (s + (k + 1))
+    rw [buildBoxAuxImpl_getD f m (s + 1) k (Nat.lt_of_succ_lt_succ hk), show s + 1 + k = s + (k + 1) by ring]
+
+public section
+
 /-- Exact computable integer coefficients of `hermiteProbPoly d`. -/
-def hermiteIntCoeff : ℕ → ℕ → ℤ
-  | 0, 0 => 1
-  | 0, _ + 1 => 0
-  | 1, 0 => 0
-  | 1, 1 => 1
-  | 1, _ + 2 => 0
-  | d + 2, 0 => -((d + 1 : ℕ) : ℤ) * hermiteIntCoeff d 0
-  | d + 2, j + 1 => hermiteIntCoeff (d + 1) j - ((d + 1 : ℕ) : ℤ) * hermiteIntCoeff d (j + 1)
+def hermiteIntCoeff (d j : ℕ) : ℤ := hermiteIntCoeffAux d j
 
 theorem hermiteProbPoly_coeff_eq_int (d j : ℕ) :
     (hermiteProbPoly d).coeff j = (hermiteIntCoeff d j : ℝ) := by
+  change (hermiteProbPoly d).coeff j = (hermiteIntCoeffAux d j : ℝ)
   induction d using Nat.strong_induction_on generalizing j with
   | ind n ih =>
     match n with
     | 0 =>
       cases j with
-      | zero => simp only [hermiteProbPoly, Polynomial.coeff_one, ↓reduceIte, hermiteIntCoeff, Int.cast_one]
-      | succ m => simp only [hermiteProbPoly, Polynomial.coeff_one, Nat.succ_ne_zero, ↓reduceIte, hermiteIntCoeff, Int.cast_zero]
+      | zero => change (1 : Polynomial ℝ).coeff 0 = (1 : ℤ); simp only [Polynomial.coeff_one, ↓reduceIte, Int.cast_one]
+      | succ m => change (1 : Polynomial ℝ).coeff (m + 1) = (0 : ℤ); simp only [Polynomial.coeff_one, Nat.succ_ne_zero, ↓reduceIte, Int.cast_zero]
     | 1 =>
       match j with
-      | 0 => simp only [hermiteProbPoly, Polynomial.coeff_X, show (1 : ℕ) ≠ 0 by norm_num, ↓reduceIte, hermiteIntCoeff, Int.cast_zero]
-      | 1 => simp only [hermiteProbPoly, Polynomial.coeff_X, ↓reduceIte, hermiteIntCoeff, Int.cast_one]
-      | m + 2 => simp only [hermiteProbPoly, Polynomial.coeff_X, show (1 : ℕ) ≠ m + 2 by linarith, ↓reduceIte, hermiteIntCoeff, Int.cast_zero]
+      | 0 => change (Polynomial.X : Polynomial ℝ).coeff 0 = (0 : ℤ); rw [Polynomial.coeff_X_zero, Int.cast_zero]
+      | 1 => change (Polynomial.X : Polynomial ℝ).coeff 1 = (1 : ℤ); rw [Polynomial.coeff_X_one, Int.cast_one]
+      | m + 2 =>
+        have hne : m + 2 ≠ 1 := by linarith
+        change (Polynomial.X : Polynomial ℝ).coeff (m + 2) = (0 : ℤ); simp only [Polynomial.coeff_X, hne.symm, ↓reduceIte, Int.cast_zero]
     | k + 2 =>
       have hrec : hermiteProbPoly (k + 2) = Polynomial.X * hermiteProbPoly (k + 1) -
           Polynomial.C ((k + 1 : ℕ) : ℝ) * hermiteProbPoly k := rfl
@@ -286,31 +299,19 @@ theorem hermiteProbPoly_coeff_eq_int (d j : ℕ) :
       cases j with
       | zero =>
         rw [Polynomial.coeff_X_mul_zero, ih k (Nat.lt_succ_of_lt (Nat.lt_succ_self k)) 0]
-        show 0 - ((k + 1 : ℕ) : ℝ) * (hermiteIntCoeff k 0 : ℝ) =
-          ((-((k + 1 : ℕ) : ℤ) * hermiteIntCoeff k 0 : ℤ) : ℝ)
+        show 0 - ((k + 1 : ℕ) : ℝ) * (hermiteIntCoeffAux k 0 : ℝ) = ((-((k + 1 : ℕ) : ℤ) * hermiteIntCoeffAux k 0 : ℤ) : ℝ)
         push_cast; ring
       | succ m =>
-        rw [Polynomial.coeff_X_mul, ih (k + 1) (Nat.lt_succ_self (k + 1)) m,
-          ih k (Nat.lt_succ_of_lt (Nat.lt_succ_self k)) (m + 1)]
-        show (hermiteIntCoeff (k + 1) m : ℝ) - ((k + 1 : ℕ) : ℝ) * (hermiteIntCoeff k (m + 1) : ℝ) =
-          ((hermiteIntCoeff (k + 1) m - ((k + 1 : ℕ) : ℤ) * hermiteIntCoeff k (m + 1) : ℤ) : ℝ)
+        rw [Polynomial.coeff_X_mul, ih (k + 1) (Nat.lt_succ_self (k + 1)) m, ih k (Nat.lt_succ_of_lt (Nat.lt_succ_self k)) (m + 1)]
+        show (hermiteIntCoeffAux (k + 1) m : ℝ) - ((k + 1 : ℕ) : ℝ) * (hermiteIntCoeffAux k (m + 1) : ℝ) =
+          ((hermiteIntCoeffAux (k + 1) m - ((k + 1 : ℕ) : ℤ) * hermiteIntCoeffAux k (m + 1) : ℤ) : ℝ)
         push_cast; ring
 
-def buildBoxAux (f : ℕ → ℤ × ℤ) (s : ℕ) : ℕ → List (ℤ × ℤ)
-  | 0 => []
-  | m + 1 => f s :: buildBoxAux f (s + 1) m
-
-private theorem buildBoxAux_getD (f : ℕ → ℤ × ℤ) :
-    ∀ (m s k : ℕ), k < m → (buildBoxAux f s m).getD k (0, 0) = f (s + k)
-  | 0, _, _, hk => absurd hk (Nat.not_lt_zero _)
-  | _ + 1, s, 0, _ => by simp only [buildBoxAux, List.getD_cons_zero, Nat.add_zero]
-  | m + 1, s, k + 1, hk => by
-    simp only [buildBoxAux, List.getD_cons_succ]
-    rw [buildBoxAux_getD f m (s + 1) k (Nat.lt_of_succ_lt_succ hk), show s + 1 + k = s + (k + 1) by ring]
+def buildBoxAux (f : ℕ → ℤ × ℤ) (s : ℕ) (m : ℕ) : List (ℤ × ℤ) := buildBoxAuxImpl f s m
 
 /-- Scaled integer box `[S * H_d[k] - 1, S * H_d[k] + 1]` encoding the `L_∞` perturbation ball `‖P - H_d‖_∞ ≤ 1 / S`. -/
 def hermitePerturbBox (d S : ℕ) : List (ℤ × ℤ) :=
-  buildBoxAux (fun k => (hermiteIntCoeff d k * (S : ℤ) - 1, hermiteIntCoeff d k * (S : ℤ) + 1)) 0 (d + 1)
+  buildBoxAuxImpl (fun k => (hermiteIntCoeffAux d k * (S : ℤ) - 1, hermiteIntCoeffAux d k * (S : ℤ) + 1)) 0 (d + 1)
 
 theorem isHyperbolicRealPoly_of_hermitePerturbBox {P : Polynomial ℝ} {d S Q : ℕ} {pNodes : List ℤ}
     (hS : 0 < S) (hdeg : P.natDegree ≤ d)
@@ -319,73 +320,73 @@ theorem isHyperbolicRealPoly_of_hermitePerturbBox {P : Polynomial ℝ} {d S Q : 
   have hSR : (0 : ℝ) < (S : ℝ) := Nat.cast_pos.mpr hS
   refine isHyperbolicRealPoly_of_checkPolyBoxIVT hS hdeg (fun k hk => ?_) hchk
   have hget : (hermitePerturbBox d S).getD k (0, 0) =
-      (hermiteIntCoeff d k * (S : ℤ) - 1, hermiteIntCoeff d k * (S : ℤ) + 1) := by
+      (hermiteIntCoeffAux d k * (S : ℤ) - 1, hermiteIntCoeffAux d k * (S : ℤ) + 1) := by
     unfold hermitePerturbBox
-    simpa only [Nat.zero_add] using buildBoxAux_getD
-      (fun j => (hermiteIntCoeff d j * (S : ℤ) - 1, hermiteIntCoeff d j * (S : ℤ) + 1)) (d + 1) 0 k (Nat.lt_succ_of_le hk)
-  have hab := abs_le.mp (herr k hk)
-  rw [hermiteProbPoly_coeff_eq_int d k] at hab
+    simpa only [Nat.zero_add] using buildBoxAuxImpl_getD
+      (fun j => (hermiteIntCoeffAux d j * (S : ℤ) - 1, hermiteIntCoeffAux d j * (S : ℤ) + 1)) (d + 1) 0 k (Nat.lt_succ_of_le hk)
+  have hab := abs_le.mp (herr k hk); rw [hermiteProbPoly_coeff_eq_int d k] at hab; dsimp only [hermiteIntCoeff] at hab
   rw [hget]; dsimp only
-  have hlo : ((hermiteIntCoeff d k * (S : ℤ) - 1 : ℤ) : ℝ) / (S : ℝ) = (hermiteIntCoeff d k : ℝ) - 1 / (S : ℝ) := by
+  have hlo : ((hermiteIntCoeffAux d k * (S : ℤ) - 1 : ℤ) : ℝ) / (S : ℝ) = (hermiteIntCoeffAux d k : ℝ) - 1 / (S : ℝ) := by
     push_cast; rw [sub_div, mul_div_cancel_right₀ _ hSR.ne']
-  have hhi : ((hermiteIntCoeff d k * (S : ℤ) + 1 : ℤ) : ℝ) / (S : ℝ) = (hermiteIntCoeff d k : ℝ) + 1 / (S : ℝ) := by
+  have hhi : ((hermiteIntCoeffAux d k * (S : ℤ) + 1 : ℤ) : ℝ) / (S : ℝ) = (hermiteIntCoeffAux d k : ℝ) + 1 / (S : ℝ) := by
     push_cast; rw [add_div, mul_div_cancel_right₀ _ hSR.ne']
   rw [hlo, hhi]; exact ⟨by linarith, by linarith⟩
 
 /-- Explicit verified perturbation-ball scale `S_d` (`ε_d = 1 / S_d`) for `d ∈ {5, 6, 7, 8, 9, 10}`. -/
-def hermiteBallScale : ℕ → ℕ
-  | 5 => 5 | 6 => 7 | 7 => 11 | 8 => 18 | 9 => 34 | 10 => 35 | _ => 1
+def hermiteBallScale (d : ℕ) : ℕ :=
+  if d == 5 then 5 else if d == 6 then 7 else if d == 7 then 11
+  else if d == 8 then 18 else if d == 9 then 34 else if d == 10 then 35 else 1
 
 /-- Explicit verified uniform `L_∞` perturbation-ball radius `ε_d = 1 / S_d > 0` around `H_d`. -/
 noncomputable def hermiteBallEps (d : ℕ) : ℝ := 1 / (hermiteBallScale d : ℝ)
 
 theorem hermiteBallEps_pos (d : ℕ) : 0 < hermiteBallEps d := by
-  match d with
-  | 5 | 6 | 7 | 8 | 9 | 10 => dsimp only [hermiteBallEps, hermiteBallScale]; norm_num
-  | 0 | 1 | 2 | 3 | 4 | _ + 11 => dsimp only [hermiteBallEps, hermiteBallScale]; norm_num
+  unfold hermiteBallEps hermiteBallScale; repeat' split_ifs <;> norm_num
 
-private theorem hermitePerturbBox_d5 : hermitePerturbBox 5 5 =
-    [(-1, 1), (74, 76), (-1, 1), (-51, -49), (-1, 1), (4, 6)] := rfl
-private theorem hermitePerturbBox_d6 : hermitePerturbBox 6 7 =
-    [(-106, -104), (-1, 1), (314, 316), (-1, 1), (-106, -104), (-1, 1), (6, 8)] := rfl
-private theorem hermitePerturbBox_d7 : hermitePerturbBox 7 11 =
-    [(-1, 1), (-1156, -1154), (-1, 1), (1154, 1156), (-1, 1), (-232, -230), (-1, 1), (10, 12)] := rfl
-private theorem hermitePerturbBox_d8 : hermitePerturbBox 8 18 =
-    [(1889, 1891), (-1, 1), (-7561, -7559), (-1, 1), (3779, 3781), (-1, 1), (-505, -503), (-1, 1), (17, 19)] := rfl
-private theorem hermitePerturbBox_d9 : hermitePerturbBox 9 34 =
-    [(-1, 1), (32129, 32131), (-1, 1), (-42841, -42839), (-1, 1), (12851, 12853), (-1, 1), (-1225, -1223), (-1, 1), (33, 35)] := rfl
-private theorem hermitePerturbBox_d10 : hermitePerturbBox 10 35 =
-    [(-33076, -33074), (-1, 1), (165374, 165376), (-1, 1), (-110251, -110249), (-1, 1), (22049, 22051), (-1, 1), (-1576, -1574), (-1, 1), (34, 36)] := rfl
+end
+
+private def hermiteBallSpecList : List (ℕ × ℕ × List ℤ) := [
+  (5, 5, [-16, -9, -3, 3, 9, 16]), (6, 7, [-18, -11, -5, 0, 5, 11, 18]),
+  (7, 11, [-20, -13, -8, -2, 2, 8, 13, 20]), (8, 18, [-22, -15, -9, -5, 0, 5, 9, 15, 22]),
+  (9, 34, [-24, -17, -11, -7, -2, 2, 7, 11, 17, 24]), (10, 35, [-26, -18, -13, -8, -4, 0, 4, 8, 13, 18, 26])
+]
+
+private def hermiteBallSpecOk (entry : ℕ × ℕ × List ℤ) : Bool :=
+  Nat.blt 0 entry.2.1 && checkPolyBoxIVT entry.1 (hermitePerturbBox entry.1 entry.2.1) entry.2.2 4
+
+private theorem hermiteBallSpecList_all_ok : hermiteBallSpecList.all hermiteBallSpecOk = true := rfl
+
+private theorem hermite_perturb_ball_of_mem_spec {P : Polynomial ℝ} {d S : ℕ} {pNodes : List ℤ}
+    (hmem : (d, S, pNodes) ∈ hermiteBallSpecList) (hdeg : P.natDegree ≤ d)
+    (herr : ∀ k ≤ d, |P.coeff k - (hermiteProbPoly d).coeff k| ≤ 1 / (S : ℝ)) : IsHyperbolicRealPoly P := by
+  obtain ⟨hS, hchk⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hermiteBallSpecList_all_ok _ hmem)
+  exact isHyperbolicRealPoly_of_hermitePerturbBox (Nat.le_of_ble_eq_true hS) hdeg herr hchk
+
+public section
 
 theorem hermite_d5_perturb_ball_hyperbolic {P : Polynomial ℝ} (hdeg : P.natDegree ≤ 5)
     (herr : ∀ k ≤ 5, |P.coeff k - (hermiteProbPoly 5).coeff k| ≤ 1 / (5 : ℝ)) : IsHyperbolicRealPoly P :=
-  isHyperbolicRealPoly_of_hermitePerturbBox (S := 5) (Q := 4) (pNodes := [-16, -9, -3, 3, 9, 16])
-    (by norm_num) hdeg herr (by rw [hermitePerturbBox_d5]; rfl)
+  hermite_perturb_ball_of_mem_spec (List.Mem.head _) hdeg herr
 
 theorem hermite_d6_perturb_ball_hyperbolic {P : Polynomial ℝ} (hdeg : P.natDegree ≤ 6)
     (herr : ∀ k ≤ 6, |P.coeff k - (hermiteProbPoly 6).coeff k| ≤ 1 / (7 : ℝ)) : IsHyperbolicRealPoly P :=
-  isHyperbolicRealPoly_of_hermitePerturbBox (S := 7) (Q := 4) (pNodes := [-18, -11, -5, 0, 5, 11, 18])
-    (by norm_num) hdeg herr (by rw [hermitePerturbBox_d6]; rfl)
+  hermite_perturb_ball_of_mem_spec (List.Mem.tail _ (List.Mem.head _)) hdeg herr
 
 theorem hermite_d7_perturb_ball_hyperbolic {P : Polynomial ℝ} (hdeg : P.natDegree ≤ 7)
     (herr : ∀ k ≤ 7, |P.coeff k - (hermiteProbPoly 7).coeff k| ≤ 1 / (11 : ℝ)) : IsHyperbolicRealPoly P :=
-  isHyperbolicRealPoly_of_hermitePerturbBox (S := 11) (Q := 4) (pNodes := [-20, -13, -8, -2, 2, 8, 13, 20])
-    (by norm_num) hdeg herr (by rw [hermitePerturbBox_d7]; rfl)
+  hermite_perturb_ball_of_mem_spec (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))) hdeg herr
 
 theorem hermite_d8_perturb_ball_hyperbolic {P : Polynomial ℝ} (hdeg : P.natDegree ≤ 8)
     (herr : ∀ k ≤ 8, |P.coeff k - (hermiteProbPoly 8).coeff k| ≤ 1 / (18 : ℝ)) : IsHyperbolicRealPoly P :=
-  isHyperbolicRealPoly_of_hermitePerturbBox (S := 18) (Q := 4) (pNodes := [-22, -15, -9, -5, 0, 5, 9, 15, 22])
-    (by norm_num) hdeg herr (by rw [hermitePerturbBox_d8]; rfl)
+  hermite_perturb_ball_of_mem_spec (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))) hdeg herr
 
 theorem hermite_d9_perturb_ball_hyperbolic {P : Polynomial ℝ} (hdeg : P.natDegree ≤ 9)
     (herr : ∀ k ≤ 9, |P.coeff k - (hermiteProbPoly 9).coeff k| ≤ 1 / (34 : ℝ)) : IsHyperbolicRealPoly P :=
-  isHyperbolicRealPoly_of_hermitePerturbBox (S := 34) (Q := 4) (pNodes := [-24, -17, -11, -7, -2, 2, 7, 11, 17, 24])
-    (by norm_num) hdeg herr (by rw [hermitePerturbBox_d9]; rfl)
+  hermite_perturb_ball_of_mem_spec (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))) hdeg herr
 
 theorem hermite_d10_perturb_ball_hyperbolic {P : Polynomial ℝ} (hdeg : P.natDegree ≤ 10)
     (herr : ∀ k ≤ 10, |P.coeff k - (hermiteProbPoly 10).coeff k| ≤ 1 / (35 : ℝ)) : IsHyperbolicRealPoly P :=
-  isHyperbolicRealPoly_of_hermitePerturbBox (S := 35) (Q := 4) (pNodes := [-26, -18, -13, -8, -4, 0, 4, 8, 13, 18, 26])
-    (by norm_num) hdeg herr (by rw [hermitePerturbBox_d10]; rfl)
+  hermite_perturb_ball_of_mem_spec (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))) hdeg herr
 
 /-- **Unified Uniform Perturbation-Ball Hyperbolicity (`∀ d ∈ {5, 6, 7, 8, 9, 10}`):**
     Any real polynomial `P` of degree `≤ d` within `hermiteBallEps d` of `hermiteProbPoly d`
@@ -394,14 +395,20 @@ theorem hermite_d5_to_d10_perturb_ball_hyperbolic {d : ℕ} {P : Polynomial ℝ}
     (hd5 : 5 ≤ d) (hd10 : d ≤ 10) (hdeg : P.natDegree ≤ d)
     (herr : ∀ k ≤ d, |P.coeff k - (hermiteProbPoly d).coeff k| ≤ hermiteBallEps d) :
     IsHyperbolicRealPoly P := by
-  match d with
-  | 0 | 1 | 2 | 3 | 4 | _ + 11 => exfalso; linarith
-  | 5 => exact hermite_d5_perturb_ball_hyperbolic hdeg (by simpa [hermiteBallEps, hermiteBallScale] using herr)
-  | 6 => exact hermite_d6_perturb_ball_hyperbolic hdeg (by simpa [hermiteBallEps, hermiteBallScale] using herr)
-  | 7 => exact hermite_d7_perturb_ball_hyperbolic hdeg (by simpa [hermiteBallEps, hermiteBallScale] using herr)
-  | 8 => exact hermite_d8_perturb_ball_hyperbolic hdeg (by simpa [hermiteBallEps, hermiteBallScale] using herr)
-  | 9 => exact hermite_d9_perturb_ball_hyperbolic hdeg (by simpa [hermiteBallEps, hermiteBallScale] using herr)
-  | 10 => exact hermite_d10_perturb_ball_hyperbolic hdeg (by simpa [hermiteBallEps, hermiteBallScale] using herr)
+  have hcases : d = 5 ∨ d = 6 ∨ d = 7 ∨ d = 8 ∨ d = 9 ∨ d = 10 := by
+    rcases Nat.eq_or_lt_of_le hd5 with rfl | h5; · exact Or.inl rfl
+    rcases Nat.eq_or_lt_of_le h5 with rfl | h6; · exact Or.inr (Or.inl rfl)
+    rcases Nat.eq_or_lt_of_le h6 with rfl | h7; · exact Or.inr (Or.inr (Or.inl rfl))
+    rcases Nat.eq_or_lt_of_le h7 with rfl | h8; · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+    rcases Nat.eq_or_lt_of_le h8 with rfl | h9; · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Nat.le_antisymm hd10 h9)))))
+  rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hermite_d5_perturb_ball_hyperbolic hdeg fun k hk => by have h := herr k hk; change _ ≤ 1 / ((5 : ℕ) : ℝ) at h; simpa using h
+  · exact hermite_d6_perturb_ball_hyperbolic hdeg fun k hk => by have h := herr k hk; change _ ≤ 1 / ((7 : ℕ) : ℝ) at h; simpa using h
+  · exact hermite_d7_perturb_ball_hyperbolic hdeg fun k hk => by have h := herr k hk; change _ ≤ 1 / ((11 : ℕ) : ℝ) at h; simpa using h
+  · exact hermite_d8_perturb_ball_hyperbolic hdeg fun k hk => by have h := herr k hk; change _ ≤ 1 / ((18 : ℕ) : ℝ) at h; simpa using h
+  · exact hermite_d9_perturb_ball_hyperbolic hdeg fun k hk => by have h := herr k hk; change _ ≤ 1 / ((34 : ℕ) : ℝ) at h; simpa using h
+  · exact hermite_d10_perturb_ball_hyperbolic hdeg fun k hk => by have h := herr k hk; change _ ≤ 1 / ((35 : ℕ) : ℝ) at h; simpa using h
 
 /-- Direct pure-integer IVT certification that `hermiteProbPoly d` is hyperbolic for all `d ∈ {5..10}`. -/
 theorem hermiteProbPoly_d5_to_d10_hyperbolic {d : ℕ} (hd5 : 5 ≤ d) (hd10 : d ≤ 10) :
@@ -413,6 +420,8 @@ theorem hermiteProbPoly_d5_to_d10_hyperbolic {d : ℕ} (hd5 : 5 ≤ d) (hd10 : d
 -- SECTION 3: CANONICAL `(A_n^*, δ_*)` RESCALING, `18/18` TABLE & FLAGSHIP WIRING
 -- ============================================================================
 
+end
+
 private theorem natDegree_finset_sum_le' {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℝ) (B : ℕ)
     (hB : ∀ i ∈ s, (f i).natDegree ≤ B) : (∑ i ∈ s, f i).natDegree ≤ B := by
   induction s using Finset.cons_induction with
@@ -421,6 +430,8 @@ private theorem natDegree_finset_sum_le' {ι : Type*} (s : Finset ι) (f : ι �
     rw [Finset.sum_cons]
     exact (Polynomial.natDegree_add_le _ _).trans (max_le (hB a (Finset.mem_cons_self _ _))
       (ih fun i hi => hB i (Finset.mem_cons_of_mem hi)))
+
+public section
 
 /-- Canonical linear-integral rescaled Jensen polynomial `G^*_{n,d}(X; A, δ) =
     δ^{-d} ∑_{k=0}^d C(d,k) (γ(n+k) / (γ(n) A^k)) (δ X - 1)^k`. -/
@@ -453,13 +464,9 @@ theorem isHyperbolicRealPoly_of_canonicalRescaled {γ : ℕ → ℝ} {d n : ℕ}
     unfold canonicalRescaledJensenPoly jensenPoly
     rw [map_sum, map_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [map_mul, map_pow, map_sub, map_one, Polynomial.aeval_C, Polynomial.aeval_X,
-      Complex.coe_algebraMap, hlin]
+    simp only [map_mul, map_pow, map_sub, map_one, Polynomial.aeval_C, Polynomial.aeval_X, Complex.coe_algebraMap, hlin]
     rw [mul_pow]; push_cast
-    have hA_ne : ((A : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hA.ne'
-    have hγ_ne : ((γ n : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hγ.ne'
-    have hδ_ne : ((δ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hδ.ne'
-    field_simp [hA_ne, hγ_ne, hδ_ne]
+    field_simp [Complex.ofReal_ne_zero.mpr hA.ne', Complex.ofReal_ne_zero.mpr hγ.ne', Complex.ofReal_ne_zero.mpr hδ.ne']
   have hw_im : w.im = 0 := hhyp w (by rw [haev, hz, mul_zero])
   dsimp only [w] at hw_im
   simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.add_im, Complex.one_im,
@@ -477,8 +484,7 @@ theorem isHyperbolicRealPoly_of_rescaledJensenPoly {γ A : ℕ → ℝ} {d n : �
     unfold canonicalRescaledJensenPoly rescaledJensenPoly
     refine Finset.sum_congr rfl fun k _ => ?_
     have hpow : 1 / (1 / Real.sqrt (n : ℝ)) ^ d = (n : ℝ) ^ ((d : ℝ) / 2) := by
-      rw [one_div_pow, one_div_one_div, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
-        ← Real.rpow_mul (Nat.cast_nonneg n)]; congr 1; ring
+      rw [one_div_pow, one_div_one_div, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg n)]; congr 1; ring
     rw [hpow]
   exact isHyperbolicRealPoly_of_canonicalRescaled hγ hA (one_div_pos.mpr hsn) (heq.symm ▸ hhyp)
 
@@ -486,10 +492,8 @@ theorem isHyperbolicRealPoly_of_rescaledJensenPoly {γ A : ℕ → ℝ} {d n : �
 inductive FlagshipKernel | xi | chi4 | chi12 deriving DecidableEq
 
 /-- Canonical Jensen Taylor sequence `γ(n)` for each flagship kernel. -/
-noncomputable def flagshipGamma : FlagshipKernel → ℕ → ℝ
-  | .xi => xiPolyaJensenGamma
-  | .chi4 => charPolyaJensenGamma 4 chi4Z .odd1
-  | .chi12 => charPolyaJensenGamma 12 chi12Z .even0
+@[expose] noncomputable def flagshipGamma (K : FlagshipKernel) : ℕ → ℝ :=
+  FlagshipKernel.casesOn K xiPolyaJensenGamma (charPolyaJensenGamma 4 chi4Z .odd1) (charPolyaJensenGamma 12 chi12Z .even0)
 
 theorem flagshipGamma_pos (K : FlagshipKernel) (n : ℕ) : 0 < flagshipGamma K n := by
   cases K with
@@ -500,17 +504,10 @@ theorem flagshipGamma_pos (K : FlagshipKernel) (n : ℕ) : 0 < flagshipGamma K n
 /-- Exact `T2` Pass-2 certified cubic-tail parameter entry for `(kernel, d ∈ {5..10})`. -/
 structure GRH19bTailCertEntry where
   kernel : FlagshipKernel
-  deg : ℕ
-  n0Herm : ℕ
-  n0Tight : ℕ
-  nInfSingleBox : ℕ
-  boxCount : ℕ
-  minUniformQShift : ℕ
-  sWinNum : ℕ
-  sWinDen : ℕ
+  (deg n0Herm n0Tight nInfSingleBox boxCount minUniformQShift sWinNum sWinDen : ℕ)
 
 /-- Complete `18/18` `T2` Pass-2 parameter table (`ξ, χ_{-4}, χ_{+12} × d = 5..10`, `Q_max = 2^11 = 2048`). -/
-def grh19b_T2_pass2_table_18 : List GRH19bTailCertEntry := [
+@[expose] def grh19b_T2_pass2_table_18 : List GRH19bTailCertEntry := [
   ⟨.xi, 5, 28, 300, 687, 5, 5, 11, 2⟩,      ⟨.xi, 6, 80, 461, 1051, 6, 5, 11, 2⟩,
   ⟨.xi, 7, 173, 716, 1600, 6, 8, 6, 1⟩,     ⟨.xi, 8, 322, 1099, 2341, 5, 8, 6, 1⟩,
   ⟨.xi, 9, 539, 1714, 3381, 6, 6, 13, 2⟩,   ⟨.xi, 10, 839, 2601, 4939, 5, 10, 7, 1⟩,
@@ -529,20 +526,26 @@ def grh19b_T2_entry_valid (e : GRH19bTailCertEntry) : Bool :=
 
 theorem grh19b_T2_table_length : grh19b_T2_pass2_table_18.length = 18 := rfl
 
-theorem grh19b_T2_table_all_valid : grh19b_T2_pass2_table_18.all grh19b_T2_entry_valid = true := rfl
+end
+
+private theorem grh19b_T2_table_all_valid_aux :
+    grh19b_T2_pass2_table_18.all grh19b_T2_entry_valid = true := rfl
+
+public section
+
+theorem grh19b_T2_table_all_valid : grh19b_T2_pass2_table_18.all grh19b_T2_entry_valid = true :=
+  grh19b_T2_table_all_valid_aux
 
 theorem grh19b_T2_table_bounds (e : GRH19bTailCertEntry) (he : e ∈ grh19b_T2_pass2_table_18) :
     5 ≤ e.deg ∧ e.deg ≤ 10 ∧ e.n0Herm < e.n0Tight ∧ e.n0Tight < e.nInfSingleBox ∧
     4 ≤ e.boxCount ∧ e.boxCount ≤ 6 ∧ 2 ^ e.minUniformQShift ≤ 2048 ∧ 0 < e.sWinDen := by
-  have hv := List.all_eq_true.mp grh19b_T2_table_all_valid e he
-  unfold grh19b_T2_entry_valid at hv
+  have hv := List.all_eq_true.mp grh19b_T2_table_all_valid e he; unfold grh19b_T2_entry_valid at hv
   obtain ⟨hv, h8⟩ := Bool.and_eq_true_iff.mp hv; obtain ⟨hv, h7⟩ := Bool.and_eq_true_iff.mp hv
   obtain ⟨hv, h6⟩ := Bool.and_eq_true_iff.mp hv; obtain ⟨hv, h5⟩ := Bool.and_eq_true_iff.mp hv
   obtain ⟨hv, h4⟩ := Bool.and_eq_true_iff.mp hv; obtain ⟨hv, h3⟩ := Bool.and_eq_true_iff.mp hv
   obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp hv
-  exact ⟨Nat.le_of_ble_eq_true h1, Nat.le_of_ble_eq_true h2, Nat.le_of_ble_eq_true h3,
-    Nat.le_of_ble_eq_true h4, Nat.le_of_ble_eq_true h5, Nat.le_of_ble_eq_true h6,
-    Nat.le_of_ble_eq_true h7, Nat.le_of_ble_eq_true h8⟩
+  exact ⟨Nat.le_of_ble_eq_true h1, Nat.le_of_ble_eq_true h2, Nat.le_of_ble_eq_true h3, Nat.le_of_ble_eq_true h4,
+    Nat.le_of_ble_eq_true h5, Nat.le_of_ble_eq_true h6, Nat.le_of_ble_eq_true h7, Nat.le_of_ble_eq_true h8⟩
 
 /-- **Canonical Hermite-Ball Flagship Receiver (`d ∈ {5..10}`):**
     Any flagship kernel `K ∈ {ξ, χ_{-4}, χ_{+12}}` and shift `n` whose canonical rescaled Jensen polynomial
