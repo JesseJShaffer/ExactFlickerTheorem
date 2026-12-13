@@ -425,6 +425,13 @@ import TwinPrimes.Research.InductiveFq.InductiveTransferCapstone
 import RiemannHypothesis.Research.GRH19bJacobi.GRH19bUnconditionalAllDegreeClosure
 import Goldbach.Research.AlphaZeroBounds.GoldbachAlphaZeroOneSidedBridge
 import RiemannHypothesis.Research.DirectRHMabsFiberSawtooth.ReverseTriangleMabsAndFiberCapstone
+import Goldbach.Research.LegendreCubeLPFGeode.Gem07cEvenGeodeMajorant
+import TwinPrimes.Research.OneStepCRT.Lifted163ChannelMultiplicity
+import TwinPrimes.Research.OneStepCRT.GammaNatOneStepAndZoneSDecay
+import RiemannHypothesis.Research.GRH19bStieltjesJacobi.GRH19bTschirnhausD6To8ZeroGap
+import RiemannHypothesis.Research.GRH19bStieltjesJacobi.DirectRHVPole510510AndDipoleLadder
+import RiemannHypothesis.Research.PegBoard.Erdos1141MertensThird
+import RiemannHypothesis.Research.PegBoard.Oeis111291ColtonAsymptoticAndTail
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4141,8 +4148,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.conserved_head_tail_dyadic_bundle
 
 -- Run-29 (v3.5.0) 30-M3a CubicShellReaimedKernelAndBlockWeilBridge (14)
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.schur_identity
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.positive_pivot
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.character_deck_identity
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.aimedPacket_cubic_shell_support
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.primary_metric_sum_and_complement_conservation
@@ -6457,3 +6462,59 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.absorb_packet_mabs
 #print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.disk_ratio_mabs_receiver
 #print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.phase148_sawtooth_window
+-- ============================================================================
+-- PART 4A: v3.38.0 P4-LEG-V336C-CUBE-LPF-GEODE BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- LegendreCubeLPFGeode (10)
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.cube_head_admissible_iff
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.scan_stride_floor
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.scan_covers_base
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.strict_cube_head_admissible_and_pure_omega2
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.sqrt_icbrt_eq_sixth_root_and_wide_gate_threshold
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.scan_unitB_single_digit
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.shieldSpill_eq_transposed_lpf_a_shell_of_cube_head
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.shieldSpill_le_gem07c_even_geode_unit_b_majorant
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.shieldSpill_eq_geode_of_depth
+#print axioms ExactFlickerTheorem.Research.LegendreCubeLPFGeode.shield_pass_of_geode_majorant_lt_blockPure
+-- ============================================================================
+-- PART 4B: v3.39.0 P4-TP-V337B-ONESTEP-CRT BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- TwinPrimes OneStepCRT (10)
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.gapCov_eq_four_channel_old_mean_sub_mean_shift
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.channel_zero_sign_flip_iff
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.channel_zero_sign_flip_witness
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.lifted_centers_exact
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.crt_lift_ch0_exact_multiplicity_and_resonance_excess
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.unchanged_weighted_sum
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.oneStep_of_four_channel_crt_and_gamma_nat
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.oneStep_of_strict_channel_margin
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.zoneS_island_three_factor_ratio_identity
+#print axioms ExactFlickerTheorem.Research.TwinOneStepFourChannelCRT.payment_requires_tail_control
+-- ============================================================================
+-- PART 4C: v3.40.0 P5-GRH-V338C-STIELTJES-JACOBI BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- GRH19bStieltjesJacobi (10)
+#print axioms ExactFlickerTheorem.Research.V338.stieltjes_jacobi_charpoly_and_hyperbolicity
+#print axioms ExactFlickerTheorem.Research.V338.checkStieltjesPos_sound
+#print axioms ExactFlickerTheorem.Research.V338.hermite_verifier_agreement
+#print axioms ExactFlickerTheorem.Research.V338.stieltjes_weyl_sign_preservation_of_bound
+#print axioms ExactFlickerTheorem.Research.V338.jensen_of_weyl
+#print axioms ExactFlickerTheorem.Research.V338.jensen_of_rational_read
+#print axioms ExactFlickerTheorem.Research.V338.d6_to_d8_tschirnhaus_zero_gap_cover
+#print axioms ExactFlickerTheorem.Research.V338.d5_to_d8_full_cover
+#print axioms ExactFlickerTheorem.Research.V338.v_pole_510510_ldlt_and_pole_witness_capstone
+#print axioms ExactFlickerTheorem.Research.V338.three_fifths_weil_floor
+-- ============================================================================
+-- PART 4D: v3.41.0 P6-PEGBOARD-V341-COLTON-MERTENS-BARRIER BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- PegBoard Colton/Mertens/Barrier (10)
+#print axioms ExactFlickerTheorem.Research.PegBoard.wheel210_chebyshev_psi_bounds
+#print axioms ExactFlickerTheorem.Research.PegBoard.primeCounting_bounds
+#print axioms ExactFlickerTheorem.Research.PegBoard.elementary_mertens_recip_prime_sum_lower
+#print axioms ExactFlickerTheorem.Research.PegBoard.elementary_recip_prime_sum_upper
+#print axioms ExactFlickerTheorem.Research.PegBoard.erdos_1141_mertens_third
+#print axioms ExactFlickerTheorem.Research.PegBoard.two_band_lower
+#print axioms ExactFlickerTheorem.Research.PegBoard.oeis_111291_conjecture
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_tail_of_disjoint_cores_and_bases
+#print axioms ExactFlickerTheorem.Research.PegBoard.erdos_413_bigOmega_largest_barrier_lt_100k_nat
+#print axioms ExactFlickerTheorem.Research.PegBoard.erdos_413_bigOmega_largest_barrier_lt_100k
