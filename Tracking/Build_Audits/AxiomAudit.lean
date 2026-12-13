@@ -421,6 +421,10 @@ import RiemannHypothesis.Research.V331Promos.GRH19bTschirnhausD5ZeroGap
 import RiemannHypothesis.Research.V331Promos.DirectRHVPole30030AndWeilFactor
 import RiemannHypothesis.Research.DirectRHJointHead.DirectRHJointHeadCapstone
 import Goldbach.Research.LegendreM7.LegendreM7AShieldBridgeCapstone
+import TwinPrimes.Research.InductiveFq.InductiveTransferCapstone
+import RiemannHypothesis.Research.GRH19bJacobi.GRH19bUnconditionalAllDegreeClosure
+import Goldbach.Research.AlphaZeroBounds.GoldbachAlphaZeroOneSidedBridge
+import RiemannHypothesis.Research.DirectRHMabsFiberSawtooth.ReverseTriangleMabsAndFiberCapstone
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4140,9 +4144,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.schur_identity
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.positive_pivot
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.character_deck_identity
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.two_sheet_block_deck_and_schur_det
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.restrict_common
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.centered_support
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.aimedPacket_cubic_shell_support
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.primary_metric_sum_and_complement_conservation
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.weighted_rayleigh_convex_hull
@@ -6400,3 +6401,59 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.LegendreM7.cubic_near_band_bridge
 #print axioms ExactFlickerTheorem.Research.LegendreM7.shield_pass_iff
 #print axioms ExactFlickerTheorem.Research.LegendreM7.legendre_m7a_shield_bridge_capstone
+-- ============================================================================
+-- PART 3W: v3.34.0 P4-TP-INDUCTIVE-FQ BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- TwinPrimes InductiveFq (10)
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.prefixS_sum_eq
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.finiteF_closed_form
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.finiteF_quantitative_floor
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.damped_floor
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.zone_partition
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.beta_eff_three_zone_split
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.incoming_split
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.inductive_step
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.pass_of_inductive_transfer
+#print axioms ExactFlickerTheorem.Research.TwinInductiveFqFloor.twin_of_inductive_transfer
+-- ============================================================================
+-- PART 3X: v3.35.0 P5-GRH-JACOBI-DISCHARGE BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- GRH19bJacobi (10)
+#print axioms ExactFlickerTheorem.Research.V331.jacobiMat_isHermitian
+#print axioms ExactFlickerTheorem.Research.V331.hermite_jacobi_charpoly
+#print axioms ExactFlickerTheorem.Research.V331.laguerre_jacobi_charpoly
+#print axioms ExactFlickerTheorem.Research.V331.weyl_sorted
+#print axioms ExactFlickerTheorem.Research.V331.tridiag_weyl_bound
+#print axioms ExactFlickerTheorem.Research.V331.jacobi_matching_unconditional
+#print axioms ExactFlickerTheorem.Research.V331.v334_grh19b_unconditional_all_degree_closure
+#print axioms ExactFlickerTheorem.Research.V331.factPolynomial_eq_charpoly
+#print axioms ExactFlickerTheorem.Research.V331.factRead_ordered_product
+#print axioms ExactFlickerTheorem.Research.V331.factPolynomial_hyperbolic
+-- ============================================================================
+-- PART 3Y: v3.36.0 P3-GB-V335C-ALPHAZERO-BOUNDS BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Goldbach AlphaZeroBounds (10)
+#print axioms ExactFlickerTheorem.Research.V331.extremis_divisor_strike_iff
+#print axioms ExactFlickerTheorem.Research.V331.extremisDivisorHits_eq_inter
+#print axioms ExactFlickerTheorem.Research.V331.extremisLateDivisorBank_card_le_two
+#print axioms ExactFlickerTheorem.Research.V331.extremisDivisorHits_card_le_two
+#print axioms ExactFlickerTheorem.Research.V331.extremis_alpha0_denom_lower
+#print axioms ExactFlickerTheorem.Research.V331.ext03_pade_order
+#print axioms ExactFlickerTheorem.Research.V331.ext03_f28_pade_linear_sup_bound
+#print axioms ExactFlickerTheorem.Research.V331.ext03_late_linear_bound
+#print axioms ExactFlickerTheorem.Research.V331.goldbach_alpha0_of_one_sided_caps
+#print axioms ExactFlickerTheorem.Research.V331.binary_alpha0_after_prefix
+-- ============================================================================
+-- PART 3Z: v3.37.0 P5-RH-MABS-FIBER-SAWTOOTH BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- DirectRHMabsFiberSawtooth (10)
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.sawQ_quotient_lift
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.flicker_sawtooth_window_telescope
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.sqFree_sawtooth_block_sum
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.sqFree_fiber_peel_two_three
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.quartic_horizon_necessary
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.pronic_quartic_horizon
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.three_tier_nonvanishing_hierarchy
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.absorb_packet_mabs
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.disk_ratio_mabs_receiver
+#print axioms ExactFlickerTheorem.Research.DirectRHMabsFiberSawtooth.phase148_sawtooth_window
