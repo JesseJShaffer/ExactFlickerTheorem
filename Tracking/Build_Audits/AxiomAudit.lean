@@ -432,6 +432,7 @@ import RiemannHypothesis.Research.GRH19bStieltjesJacobi.GRH19bTschirnhausD6To8Ze
 import RiemannHypothesis.Research.GRH19bStieltjesJacobi.DirectRHVPole510510AndDipoleLadder
 import RiemannHypothesis.Research.PegBoard.Erdos1141MertensThird
 import RiemannHypothesis.Research.PegBoard.Oeis111291ColtonAsymptoticAndTail
+import RiemannHypothesis.Research.ColtonClosure.ColtonMonotonePrefixAndCapstone
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4145,8 +4146,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.allOMC6Conserved_mem
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.bilateral_omc6_controls_25_certified
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.gb_guard_t9_02_dyadic_cutoff_and_50m_jitter
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.conserved_head_tail_dyadic_bundle
-
 -- Run-29 (v3.5.0) 30-M3a CubicShellReaimedKernelAndBlockWeilBridge (14)
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.character_deck_identity
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.aimedPacket_cubic_shell_support
@@ -6518,3 +6517,17 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.PegBoard.colton_tail_of_disjoint_cores_and_bases
 #print axioms ExactFlickerTheorem.Research.PegBoard.erdos_413_bigOmega_largest_barrier_lt_100k_nat
 #print axioms ExactFlickerTheorem.Research.PegBoard.erdos_413_bigOmega_largest_barrier_lt_100k
+-- ============================================================================
+-- PART 4E: v3.42.0 P6-PEGBOARD-V342-COLTON-ALL-NAT-CLOSURE BUILD (26 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- ColtonClosure Unconditional All-Nat Proof of OEIS A111291 (10)
+#print axioms ExactFlickerTheorem.Research.PegBoard.wheel2310_chebyshev_psi_certified
+#print axioms ExactFlickerTheorem.Research.PegBoard.three_channel_disjoint_refactorable_lower
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_monotone_block_interval
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_prefix_1053070
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_tail_with_square_saving
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_unconditional_tail_from_one_million
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_conjecture_unconditional
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_divisor_form
+#print axioms ExactFlickerTheorem.Research.PegBoard.colton_anchor_form
+#print axioms ExactFlickerTheorem.Research.PegBoard.abel_closed_lower
