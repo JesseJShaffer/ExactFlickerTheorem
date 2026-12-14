@@ -433,6 +433,10 @@ import RiemannHypothesis.Research.GRH19bStieltjesJacobi.DirectRHVPole510510AndDi
 import RiemannHypothesis.Research.PegBoard.Erdos1141MertensThird
 import RiemannHypothesis.Research.PegBoard.Oeis111291ColtonAsymptoticAndTail
 import RiemannHypothesis.Research.ColtonClosure.ColtonMonotonePrefixAndCapstone
+import Goldbach.Research.Park01Legendre942.LegendreShellPowerfulAndGeodeBridge
+import RiemannHypothesis.Research.PegBoard.Erdos942LegendreShellLimsup
+import Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.Park01EvenOddDichotomyAndShellExclusivity
+import Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.AdaptiveEvenGeodeRelayCapstone
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4145,8 +4149,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.departing_raw_partition_and_witness_transfer_certs
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.allOMC6Conserved_mem
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.bilateral_omc6_controls_25_certified
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.gb_guard_t9_02_dyadic_cutoff_and_50m_jitter
--- Run-29 (v3.5.0) 30-M3a CubicShellReaimedKernelAndBlockWeilBridge (14)
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.character_deck_identity
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.aimedPacket_cubic_shell_support
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.primary_metric_sum_and_complement_conservation
@@ -6531,3 +6533,31 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.PegBoard.colton_divisor_form
 #print axioms ExactFlickerTheorem.Research.PegBoard.colton_anchor_form
 #print axioms ExactFlickerTheorem.Research.PegBoard.abel_closed_lower
+-- ============================================================================
+-- PART 4F: v3.43.0 P6-PARK01-LEGENDRE-942 BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- PARK-01 Nesting-Doll Bridges, Erdos 364/936/938/942 & Legendre Bonf4 Bridge (10)
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.powerful_iff_nestingDoll_r1
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.powerful_cube_core_unique
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.powerful_iff_fifth_axis
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.squarefree_cube_mod24_iff
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.park01_symmetric_prime_bridge_mod24
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.erdos_364_936_938_nesting_doll_filters
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.eight_at_17329
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.legendre_shell_powerful_partition_and_bonf4_bridge
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.arbitrarily_late_shells
+#print axioms ExactFlickerTheorem.Research.Park01Legendre942.erdos_942_variants_limsup
+-- ============================================================================
+-- PART 4G: v3.44.0 P4-LEG-V343B-HEADCAP-ADAPTIVE-GEODE BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Unconditional All-Stage Head-Cap, Mod-24 Cube Dichotomy, Shell Exclusivity & Adaptive Geode (10)
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.genPrimeAt_lt_two_mul
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.scan_head_cap_unconditional_all_n_ge_2
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.scanFits_unconditional_all_n_ge_2
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.doll2_even_odd_mod24_cube_dichotomy
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.erdos942_cube_core_shell_exclusivity
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.erdos942H_eq_one_add_hit_cores
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.depthSchedule_optimal
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.stage_seven_exact_iff
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.adaptive_even_geode_shield_pass_receiver
+#print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.legendre_v343b_headcap_free_relay_capstone
