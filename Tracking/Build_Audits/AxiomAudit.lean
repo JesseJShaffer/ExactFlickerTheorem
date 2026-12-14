@@ -437,6 +437,10 @@ import Goldbach.Research.Park01Legendre942.LegendreShellPowerfulAndGeodeBridge
 import RiemannHypothesis.Research.PegBoard.Erdos942LegendreShellLimsup
 import Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.Park01EvenOddDichotomyAndShellExclusivity
 import Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.AdaptiveEvenGeodeRelayCapstone
+import Goldbach.Research.GoldbachO1GreedyDualOffDiag.PureRatSelbergQuadFormMajorant
+import RiemannHypothesis.Research.GRH19bAsym4WeylAndFejerB1.GRH19bTschirnhausD9To10AndAsym4Tail
+import RiemannHypothesis.Research.GRH19bAsym4WeylAndFejerB1.StieltjesWeylUniformCubicBound
+import RiemannHypothesis.Research.GRH19bAsym4WeylAndFejerB1.DirectRHVPole19PrimorialAndFejerB1
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4147,7 +4151,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.departing_raw_partition_card
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.conserved_20m_455_and_all_offsets_invariant
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.departing_raw_partition_and_witness_transfer_certs
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.allOMC6Conserved_mem
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.bilateral_omc6_controls_25_certified
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.character_deck_identity
 #print axioms ExactFlickerTheorem.RiemannHypothesis.Research.CubicShellReaimedKernelAndBlockWeilBridge.aimedPacket_cubic_shell_support
@@ -6561,3 +6564,31 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.stage_seven_exact_iff
 #print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.adaptive_even_geode_shield_pass_receiver
 #print axioms ExactFlickerTheorem.Research.LegendreHeadCapAndAdaptiveGeode.legendre_v343b_headcap_free_relay_capstone
+-- ============================================================================
+-- PART 4H: v3.45.0 P3-GB-V339B-O1-GREEDY-DUAL-OFFDIAG BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Zero-Sieve O1 Top-Band, Greedy Conservation Dual LP, Off-Diag Geode & Pure-Rat Selberg (10)
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.extremis_double_hit_unique_pair
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.extremis_gpf_dbl_card_le_choose_top_band
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.extremis_linearZero_le_sqrt_div_s
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.linearZero_decay_of_sqrt_supply
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.greedy_conservation_dual_linear_and_sq_bounds
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.greedy_joint_after_prefix
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.ordered_pairs_no_reuse
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.extremis_w5_depth_le_8
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.extremis_even_geode_linear_and_offdiag_pair_majorant
+#print axioms ExactFlickerTheorem.Research.GoldbachO1GreedyDualOffDiag.quad_form_2d_upper_majorant_pure_rat
+-- ============================================================================
+-- PART 4I: v3.46.0 P5-GRH-V345B-ASYM4-WEYL-FEJER-CAPSTONE BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- 4th-Order Exp + 36-Box Tail, d=5..10 Zero-Gap Cover, Universal alpha=3 Weyl, 19# Fejer B1 & Gaussian Tail (10)
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.exp_negative_fourth_order
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.compressed_36box_tail_partition
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.d9_to_d10_tschirnhaus_and_asym4_36box_cover
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.d5_to_d10_full_zero_gap_cover
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.uniform_all_degree_weyl_cubic_threshold
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.diag_sharpness_alpha_three
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.jensen_of_uniform_cubic_weyl
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.three_fifths_weil_floor_19primorial
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.v_pole_19primorial_and_fejer_b1_compact_capstone
+#print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.gaussian_prime_tail_envelope
