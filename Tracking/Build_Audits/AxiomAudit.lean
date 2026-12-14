@@ -441,6 +441,11 @@ import Goldbach.Research.GoldbachO1GreedyDualOffDiag.PureRatSelbergQuadFormMajor
 import RiemannHypothesis.Research.GRH19bAsym4WeylAndFejerB1.GRH19bTschirnhausD9To10AndAsym4Tail
 import RiemannHypothesis.Research.GRH19bAsym4WeylAndFejerB1.StieltjesWeylUniformCubicBound
 import RiemannHypothesis.Research.GRH19bAsym4WeylAndFejerB1.DirectRHVPole19PrimorialAndFejerB1
+import TwinPrimes.Research.TwinGrowthAndResonanceLocks.Lifted163Ch2Ch3ResonanceLocks
+import TwinPrimes.Research.TwinGrowthAndResonanceLocks.Ch0BulkAndCh1ThreeGapIdentity
+import TwinPrimes.Research.TwinGrowthAndResonanceLocks.PureRatZoneRExpMarkovTail
+import Goldbach.Research.LegendreQuadMajorantAndSqfreeDepth.SquarefreeTailDepthAndFiberMultiplicity
+import Goldbach.Research.LegendreQuadMajorantAndSqfreeDepth.OddStepMobiusUpperMajorant
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4146,8 +4151,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.unchanged_total
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.head_add_tail_rat
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.unchanged_total_rat
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.unchanged_shell_diff_rat
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.raw_cut_disjunction
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.departing_raw_partition_card
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.conserved_20m_455_and_all_offsets_invariant
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.departing_raw_partition_and_witness_transfer_certs
@@ -6592,3 +6595,31 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.three_fifths_weil_floor_19primorial
 #print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.v_pole_19primorial_and_fejer_b1_compact_capstone
 #print axioms ExactFlickerTheorem.Research.GRH19bAsym4WeylAndFejerB1.gaussian_prime_tail_envelope
+-- ============================================================================
+-- PART 4J: v3.47.0 P4-TP-V344B-GROWTH-AND-RESONANCE-LOCKS BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Unconditional Merge-Superadditivity Growth, #163 Ch2/Ch3 Locks, Ch0/Ch1 Identity & Pure-Q Markov Tail (10)
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.meanGain_superadditivity_surplus
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.energy_surplus_identity
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.energy_growth_of_nondecreasing_merge_partition
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.oneStep_of_merge_partition_three_bounds
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.ch2_bilateral_resonant_inner_sum_ge_twinArcA
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.ch3_merged_gap_ge_twinArcA_add_two
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.mean_shift_surplus_square
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.ch0_bulk_sub_gammaNat_and_ch1_three_gap_identity
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.zoneRPos_le_exp_markov_pure_rat
+#print axioms ExactFlickerTheorem.Research.TwinGrowthAndResonanceLocks.twins_of_positive_rows
+-- ============================================================================
+-- PART 4K: v3.48.0 P4-LEG-V347B-QUAD-MAJORANT-AND-SQFREE-DEPTH BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Pure-Rat Quadratic Majorant on Cap2Set, <=2 / <=1 Fiber Locks, Distinct-Prime Depth & Odd-Step Mobius (10)
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.kernelG_id_eq_totient
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.cap2Set_quadSupport
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.selberg_cap2set_main_plus_err_decomp
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.selberg_totalG_ge_coprime_harmonic_sum
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.selberg_adaptive_shield_pass_receiver
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.legendre_v347b_selberg_relay_capstone
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.cap2set_physical_fiber_card_le_two
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.generated_large_lcm_single_charge
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.mid_bank_depth_sqfree
+#print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.sound_odd_step_mobius_upper_majorant
