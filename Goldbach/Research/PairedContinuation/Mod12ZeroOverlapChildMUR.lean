@@ -759,17 +759,5 @@ theorem conditional_binary_goldbach_of_mod12_mur_above_223093290
   let pkg := extract_peano_minimal_counterexample_above_223093290 ⟨E, h4, hEven, hno⟩
   exact pkg.h_no_pair (goldbach_of_mod12GeneralizedMURCert (h_escape pkg))
 
-#print axioms midpoint_vz_zero_squares_on_E10_E02
-#print axioms subcubic_zRough_sqFree_is_strict_pureP2
-#print axioms midpoint_vz_strict_pureP2_exact_identity
-#print axioms goldbach_of_midpoint_strict_P2_margin
-#print axioms halfSqrt_child_envelope_bounds
-#print axioms childVb_zero_overlap_exact_identity
-#print axioms threeven_childVb_signed_owner3_split
-#print axioms interior_childVb_single_ray_and_E04_sqFree
-#print axioms goldbach_of_unfoldingFreeWaveMatchingCert
-#print axioms goldbach_prefix_through_223093290
-#print axioms peano_min_counterexample_composite_bitmap_step
-#print axioms conditional_binary_goldbach_of_mod12_mur_above_223093290
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12ZeroOverlapChildMUR

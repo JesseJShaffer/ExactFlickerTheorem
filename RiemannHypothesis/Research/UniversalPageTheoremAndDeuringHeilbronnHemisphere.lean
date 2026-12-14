@@ -824,23 +824,5 @@ theorem concrete_real_primitive_page_pairs :
 
 end
 
-#print axioms mul_apply_natCast_split
-#print axioms four_char_product_re_eq_and_nonneg
-#print axioms dirichlet_four_char_logDeriv_nonneg
-#print axioms ne_one_of_isPrimitive_two_le
-#print axioms mul_ne_one_of_distinct_real_primitive
-#print axioms dirichlet_char_mod_two_eq_one
-#print axioms dirichlet_char_mod_three_unique_nontrivial
-#print axioms twelve_le_mul_of_distinct_primitive
-#print axioms twelve_fifths_lt_log_twelve
-#print axioms universal_page_two_conductor_siegel_uniqueness
-#print axioms universal_page_two_conductor_siegel_uniqueness_one_div_385
-#print axioms universal_page_two_conductor_siegel_uniqueness_one_div_660
-#print axioms page_radius_dominates_off_axis_disk
-#print axioms page_window_pairwise_uniqueness
-#print axioms page_window_at_most_one_exceptional_real_char
-#print axioms page_window_hemisphere_transfer
-#print axioms rh_guard_22b_imprimitive_lift_pole
-#print axioms concrete_real_primitive_page_pairs
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UniversalPageTheoremAndDeuringHeilbronnHemisphere

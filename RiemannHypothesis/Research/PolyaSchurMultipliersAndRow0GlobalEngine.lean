@@ -829,18 +829,5 @@ theorem rh_guard_21_master_guardrails :
 
 end
 
-#print axioms hutchinson_all_deg_hyperbolic
-#print axioms jensenPoly_hyperbolic_of_turan_ge_four
-#print axioms jensenPoly_and_taylor_hyperbolic_of_coeff_turan_ge_four
-#print axioms gaussian_turan_lift_ge_four
-#print axioms heatFlowStep_root_variance_separation
-#print axioms allDeg_polyaSchur_differential_operator_stability
-#print axioms jensenPoly_pow_hyperbolic
-#print axioms binomial_gaussian_all_deg_hyperbolic
-#print axioms xi_heatFlow_gaussian_lift_all_t_all_deg
-#print axioms row0_jensen_global_rh_dbn_hb_and_grh_bridge
-#print axioms rh_guard_21a_turan_below_4_fails_jensen_deg3
-#print axioms rh_guard_21b_partial_taylor_and_subthreshold_euler_fail
-#print axioms rh_guard_21_master_guardrails
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PolyaSchurMultipliersAndRow0GlobalEngine

@@ -1,56 +1,48 @@
-# `ExactFlickerTheorem/Tracking` — Master Directory & Cleanup Index
+# `ExactFlickerTheorem/Tracking` — Clean Master Directory (`v3.28.0`, `2026-12-10`)
 
-**Updated:** `2026-11-28`  
-**Purpose:** Single entry point into `Tracking/` so you never have to dig through `62` historical files to find current verified truth or active workbenches. All historical files remain in place so zero cross-links break and `audit_eft_skeleton_and_hygiene.py --strict-mathlib` stays 100% green.
+**Baseline:** `ExactFlickerTheorem v3.28.0` (`172` canonical + `827` research [`684` zero-debt, `143` baselined] = **`999` Lean files**, `5,160` `AxiomAudit.lean` checks, `0` `omega`/`decide`/`maxHeartbeats`/`maxRecDepth` repo-wide)  
+**Three-Sweep Cleanup (`2026-12-09`):** Archived **`73`** stale snapshots/logs + **`4`** full verbatim changelog backups losslessly into `Tracking/Archive/`, leaving **`13`** crisp root files (`~520 KB` total, down from `86` files / `4.5 MB`) — zero stale `v1.9.0` snapshots and zero duplicated changelogs.
 
 ---
 
-## Tier 1 — Live Active Truth & Workbenches (Start Here)
+## Tier 1 — Live Front Doors & Active Workbenches (`10` Entries)
 
-| File | Role | Current Baseline (`2026-11-28`) |
+| File | Role | Plain-English Focus |
 |---|---|---|
-| [Closures.MD](Closures.MD) | Master verified closure statement & honest open-frontier ledger across all conjectures | Canonical **`152/152`** (`v1.15.2`, `100%` `< 900`L) & **`15/15` `[[lean_lib]]` green (`9,260`-job unified tri-lib build)**, **`GRH36`–`GRH61c`** (`GRH61a` `483`L distinct-char DH `C_self=0`, `GRH61b` `537`L Pven `#010`/`#013` dipole & hybrid `SD2/2^k`, `GRH61c` `254`L `ProjRatHemisphereBridge` `#085` `u=1-1/s` & `1/2500` ball; Phase I `GRH58a`–`GRH60d` `46` mods; **`GRH57a`** `5` mods; **`GRH57b`** `8` mods), **`G2.27`–`G2.64`** (`G2.63` `433`L Batch 24 Legendre Gate `G6` hybrid ceiling/zero-loss rigidity; `G2.64` `387`L `ProjRatCayleyEscapeBridge` `J-ESC` pure-`ℤ` projective-circle Cayley bridge; `G2.61` `694`L, `G2.62` `745`L), & **`R13a→R24`** (`R24` `431`L Batch 24 Twin `p`-rough ramification spike & `B` sign-flip; `R23` `645`L) |
-| [Slack_Ledger_v1.md](Slack_Ledger_v1.md) | **Verification, Scaling & 3-Way `(A)/(B)/(C)` Epistemic Slack Ledger (`GRH36`–`GRH61c`, `G2.47`–`G2.64`, `R13a→R24`)** | Synced with `9,260`-job tri-lib build & `152/152` `--strict-mathlib` audit PASS; records `GRH42`–`GRH61c` (`278` `RH/Research`), **`G2.49`–`G2.64`** (`433`L `G2.63`, `387`L `G2.64` pure discrete), **`R14`–`R24`** (`431`L `R24` pure discrete), `#010`/`#013` compliance, `#085` `u(s) = 1 - 1/s` chart alignment, & `RH-GUARD-31`..`39`/`Q1`–`Q3` obstructions |
-| [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) | **Active Goldbach Unconditional Scaffolding** (`A1`–`A4`, Jesse's protected `J1`/`J2`, quarantined `J-ESC`, & full uncollapsed Formula Addendum **`Appendix A.1`–`A.15`** incl. `G2.27`–`G2.64` + **`GB-GUARD-01`–`21`, `TP-GUARD-01`–`03`, `LEG-GUARD-03`–`05`**) | Active workbench — synced through **`G2.63`–`G2.64`** (`433`L + `387`L, `5/5` + `21/21` clean in `PairedContinuation`, `66` new core modules, `114/200` `Goldbach/Research/` clean) + Batch 22 `20!`–`22!` (`360/360`, min `6` at `22!+8`) |
-| [Legendre_Unconditional_Theory_Tracker.md](Legendre_Unconditional_Theory_Tracker.md) | **Active Legendre Projected Closure Workbench** (`#124`–`#128`, `#143`, `GRH11`, `GRH14`, **`GRH27`**, **`GRH28`**, **`GRH33`**, **`GRH38`**, **`GRH41`–`GRH61b`**, `G2.33`–`G2.63`) | Active workbench — synced through `GRH61b` & **`G2.63`** (`Batch24LegendreTriprimeCeilingAndZeroLossRigidity` `433`L `5/5` clean; `G2.61` `694`L `3/3` clean discharging `G2.60`) |
-| [Conversation_Segments_Index.md](Conversation_Segments_Index.md) | **Catalog of all `97` files (`~91 MB`) in `_a_NOTES/Conversations/`** mapped cleanly to `Appendix A.1`–`A.10` & canonical kernel | All Nov 22–23 segments reconciled; enforced on every turn via [GEMINI.md](../../GEMINI.md) & `.agents/skills/eft-framework/SKILL.md` |
-| [Goldbach_Proof_Path_Scoreboard.md](Goldbach_Proof_Path_Scoreboard.md) | Goldbach theorem register (`K1`–`K5`, `G1`–`G6`, `G2.27`–`G2.54`) and rank history | Synced through **`G2.53`** (`213`L, `3/3` clean) & **`G2.54`** (`177`L, `3/3` clean) |
-| [GRH_Stage10_Research_Running_Log.md](GRH_Stage10_Research_Running_Log.md) | Authoritative Stage 10 RH/GRH build & probe log (`GRH1`–`GRH61c`) | **`278` modules `< 900`L (`163,397`L, max `898`L), `0` overrides** (`9,260`-job unified build PASS across `GRH1`–`GRH61c`) |
-| [GRH_AttackPlan.md](GRH_AttackPlan.md) | Stage 10 strategic roadmap | Active |
-| [TwinPrimes_Closure_Plan_2026-11-21.md](TwinPrimes_Closure_Plan_2026-11-21.md) & [Three_Conjecture_Research_Priorities_2026-11-21.md](Three_Conjecture_Research_Priorities_2026-11-21.md) | Cross-conjecture priorities & Twin Primes plan | Reference |
+| [**4_Burner_Stove_Tracker.md**](4_Burner_Stove_Tracker.md) | **START HERE — Live 4-Burner Stove Clock & Anti-Drift Card** | Plain-English status across **Goldbach**, **Legendre**, **Twin Primes**, and **GRH** + mandatory 8-line Pre-Launch Accountability Card (`GEMINI.md §1.6`) |
+| [**Proof_Path_Specsheets/00_Proof_Path_Index.md**](Proof_Path_Specsheets/00_Proof_Path_Index.md) | **Modular Proof-Path Specsheets (`01` Shared + `02`–`05` Proofs)** | Shared EFT backbone (`01`) + cross-referenced proof-specific blueprints for **Legendre (`02`)**, **Twin Primes (`03`)**, **Goldbach (`04`)**, and **Direct RH & ERH/GRH (`05`)**, synced to **`v3.28.0` Lean Build** (`17` new modules promoted to Tier A) |
+| [**Closures.MD**](Closures.MD) | **Verified Mathematical Closures & Open Frontier (`< 25 KB`)** | What is unconditionally proved in Lean (`v3.28.0`) across all 4 conjectures + the exact 4 remaining open gaps (replaces archived `PROVED_VS_OPEN_SPEC_v2_0_0.md` and `543 KB` changelog) |
+| [**Master_Guardrail_Registry.md**](Master_Guardrail_Registry.md) | **Active Mathematical Guardrails Handbook (`< 25 KB`)** | Permanent architectural & mathematical obstructions across the 4 conjectures (`v3.28.0` Lean-enforced tags, replaces `532 KB` raw log) |
+| [EFT_SetTheoretic_Logical_Map.md](EFT_SetTheoretic_Logical_Map.md) & [JSON](EFT_SetTheoretic_Logical_Map.json) | **Logical Dependency Map (`v3.21`)** | Bottom-up dependency graph from Layer 0 (`#001–#020`) through all 4 conjectures to the Hard Stop line |
+| [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) | **Burner 1 — Goldbach Workbench & Verbatim `Appendix A.1`–`A.10`** | Ranked `G1–G6` + `J1`/`J2`/`J-ESC` routes + Jesse's verbatim uncollapsed operational formulas (`A.1`–`A.10`) |
+| [Legendre_Unconditional_Theory_Tracker.md](Legendre_Unconditional_Theory_Tracker.md) | **Burner 2 — Legendre Workbench** | Canonical `#124–#128`, `#143`, `#160–#172` (`R_{pd}`, FAPA Gram, Prime Wave Generator), Projected Shadow Band, and Lanes `L1–L5` |
+| [Conversation_Segments_Index.md](Conversation_Segments_Index.md) | **Conversation PDF Digest (`104` files)** | Static index of Jesse's `_a_NOTES/Conversations/` PDFs mapped to kernel stages and formulas |
+
+*(Burner 3 — **Twin Primes** [`41/41` zero-debt compiled modules in `TwinPrimes/Research/`] and Burner 4 — **Direct RH & ERH / GRH** [`411` compiled modules in `RiemannHypothesis/Research/`] are tracked live in [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md), [Closures.MD](Closures.MD), and [Proof_Path_Specsheets/00_Proof_Path_Index.md](Proof_Path_Specsheets/00_Proof_Path_Index.md).)*
 
 ---
 
-## Tier 2 — Canonical Audited Kernel Registries (`audit_eft_skeleton_and_hygiene.py` Inputs)
+## Tier 2 — Automated Audit-Script Registries (`4` Files + `2` Dirs — Do Not Move)
 
-Do **not** rename or delete these files — they are verified directly by `Build_Audits/audit_eft_skeleton_and_hygiene.py --strict-mathlib`:
+Required or auto-generated directly by `Tracking/Build_Audits/audit_eft_skeleton_and_hygiene.py --strict-mathlib`:
 
-- [Canonical_Namespace_Tracker.md](Canonical_Namespace_Tracker.md) / [Canonical_Namespace_Tracker.json](Canonical_Namespace_Tracker.json) (`152/152` canonical modules, `v1.15.2`, `100%` `< 900`L)
-- [Crosswalk_Ledger_v1.md](Crosswalk_Ledger_v1.md) / [Crosswalk_Ledger_v1.json](Crosswalk_Ledger_v1.json)
-- [Theory_Tracker_v1.md](Theory_Tracker_v1.md) / [Theory_Tracker_v1.json](Theory_Tracker_v1.json) (kernel laws `LAW 1–5`, signal-flow spine)
-- [Outstanding_Hypotheses_Tracker.md](Outstanding_Hypotheses_Tracker.md) / [Outstanding_Hypotheses_Tracker.json](Outstanding_Hypotheses_Tracker.json) (`v1.9.1` snapshot + `2026-11-22` pointer)
-- [ES_Zeros_Allow_And_Quarantine_Ledger.md](ES_Zeros_Allow_And_Quarantine_Ledger.md) & [FiberSpace_Module_Triage_Ledger.md](FiberSpace_Module_Triage_Ledger.md) (legacy quarantine triage)
-- [Specsheets/00_Master_Specsheet_Index.md](Specsheets/00_Master_Specsheet_Index.md) (`13` specsheets covering `152/152` modules)
-- [Build_Audits/audit_eft_skeleton_and_hygiene.py](Build_Audits/audit_eft_skeleton_and_hygiene.py) & `Build_Audits/Stage*_Build_And_Axioms.md` (`123` audit scripts, logs, CSVs, and receipts)
+- [Canonical_Namespace_Tracker.md](Canonical_Namespace_Tracker.md) & [JSON](Canonical_Namespace_Tracker.json) (**read & validated by audit script** — live `172/172` canonical modules `#001–#172`)
+- [Crosswalk_Ledger_v1.json](Crosswalk_Ledger_v1.json) & [Theory_Tracker_v1.json](Theory_Tracker_v1.json) (auto-generated by `--write-json`)
+- [Specsheets/00_Master_Specsheet_Index.md](Specsheets/00_Master_Specsheet_Index.md) (`13` declaration-level specsheets covering `#001–#152`)
+- [Build_Audits/](Build_Audits/) (`AxiomAudit.lean`, `audit_eft_skeleton_and_hygiene.py`, `audit_nff_research_lab.py`, `research_legacy_baseline_v1_17_0.json`, `baseline_audit_v1.json`)
 
 ---
 
-## Tier 3 — Historical Research Logs, Spec Sheets & Dated Reviews (Frozen Reference Only)
+## Tier 3 — Lossless Historical Archives (`Tracking/Archive/`)
 
-These `43` files are kept intact on disk for historical auditability and link integrity from `Goldbach_Proof_Path_Scoreboard.md`, but **new work goes into Tier 1 only** (never spawn new sprawling dated review files):
+Everything removed or trimmed from the root remains preserved verbatim inside `Tracking/Archive/`:
 
-- **Goldbach Research History (`28` files):** `Goldbach_Spec_sheet_v01.md` / `v02.md` / `v03.md`, `Goldbach_Research_Change_Log.md`, `Goldbach_Python_Research_Log.md`, `Goldbach_MUR_*.md` (`4` files), `Goldbach_*_2026-11-20/21/22.md` (`18` dated review logs), `Goldbach_GSR_Species_Census_2026-11-21.csv`.
-- **Legendre Dated Reviews (`4` files):** `Legendre_FTDM_Spatial_Margins_2026-11-22.md`, `Legendre_Goldbach_Ordered_Void_Transfer_2026-11-22.md`, `Legendre_Shallow_Void_Review_2026-11-21.md`, `Legendre_Shell_Factor_Geometry_2026-11-21.md`.
-- **Legacy Kernel Transition Ledgers & Inventories (`11` files):** `v1_to_v1_5_Change_Ledger.md`, `v1_5_Stage03_04_Review_Change_Ledger.md`, `Kernel_Status_Update_2026-11-20.md`, `Astra_Deferred_Goldbach_Patch_v1_13_1.md`, `GRH_ComplexReciprocalRules_Handoff_Note.md`, `ES_Zeros_ESRH_*` (`2`), `FiberSpace_ESRH_*` (`2`).
-
----
-
-## Lean-and-Mean Source Health Snapshot (`2026-11-28`)
-
-| Layer | Files | Lines | Executable `sorry`/`admit`/`axiom` | `LAW-5` Clean (`<900`L, `0` forbidden, `0` overrides) |
-|---|---:|---:|---:|---:|
-| **Canonical Kernel (`#001`–`#152`, `v1.15.2`)** | `152` | `~57.2k` | **`0`** | **`152/152` (`100%`)** *(`#123` split into `#123` `565`L + `#152` `652`L; `0` warnings!)* |
-| **`RiemannHypothesis/Research/` (`GRH1`–`GRH61c`)** | `280` | `164,490` | **`0`** | `279/280` *(`280/280` `< 900`L, max `898`L; Phase I `46` modules + Phase III `GRH61a`–`GRH61c` incl. `DistinctCharDeuringHeilbronnAndPvenDipoleEngine` `838`L & `OffsetAwareLaguerreIBPAndGuard40Bridge` `255`L; `0` word-boundary forbidden tokens & axioms clean)* |
-| **`Goldbach/Research/` — New Lean-and-Mean Core (`G2.27`–`G2.64`, incl. `4` `Support/`)** | `67` | `37,789` | **`0`** | **`67/67` (`100%`)** |
-| **`Goldbach/Research/` — All Opt-In Files (incl. promoted `OffsetTimingReciprocalWave` & `SignedPvenFoldLedger`)** | `201` | `67,859` | **`0`** | `115/201` *(`86` legacy files kept at stable paths for transitive imports & `5UP_v12`–`v39` cross-links, quarantined from new proof core)* |
-| **`TwinPrimes/Research/` (incl. `R13a→R24`: `R23` `645`L & `R24` `TwinPrimesPRoughRamificationSpikeAndBSignLaw` `310`L + `Batch24TwinRamificationSpikeAndBilinearSignFlip` `431`L)** | `30` | `17,231` | **`0`** | `23/30` *(all new modules `< 900`L, `0` word-boundary forbidden tokens & `LAW-4` pure discrete)* |
+- **Full Verbatim Changelogs & Tracker Backups (`Archive/` root — `9` files):**
+  - `Closures_Full_Changelog_v1.15_to_v3.21_2026-12-09.md` (`543 KB`) & `Closures_v1.15.2_Archive_2026-11-28.md`
+  - `Master_Guardrail_Registry_Full_675_Log_v3.21_2026-12-09.md` (`532 KB`)
+  - `Goldbach_Unconditional_Theory_Tracker_Full_A1ToA45_Backup_2026-12-09.md` (`293 KB`) & `Goldbach_Unconditional_Theory_Tracker_PreRun8_Archive_2026-11-30.md`
+  - `Legendre_Unconditional_Theory_Tracker_Full_v3.20_Backup_2026-12-09.md` (`221 KB`)
+  - `GRH_Stage10_Research_Running_Log_Runs30To48B_Archive_2026-12-09.md` (`54 KB`), `GRH_Stage10_Research_Running_Log_Runs8To29_Archive_2026-12-06.md`, & `GRH_Stage10_Research_Running_Log_PreRun8_Archive_2026-11-30.md`
+- **`Archive/Legacy_Prompts_And_Plans/` (`18` files):** November Codex prompts (`Batch 14–23`), legacy attack plans, and external repo deep-dives.
+- **`Archive/Legacy_Goldbach_And_Legendre_Reviews/` (`39` files):** `Goldbach_Proof_Path_Scoreboard_Full_v3.12_Archive_2026-12-09.md`, November dated review logs, early Goldbach spec sheets (`v01–v03`), CSV census, `Slack_Ledger_v1.md`, `Continuance_Research_Ledger.md`.
+- **`Archive/Legacy_Kernel_Triage_And_Snapshots/` (`15` files):** `Theory_Tracker_v1_Snapshot_v1.9.0.md`, `Crosswalk_Ledger_v1_Snapshot_v1.9.0_plus_P37.md`, `PROVED_VS_OPEN_SPEC_v2_0_0.md`, `ES_Zeros` / `FiberSpace` triage & CSV inventories, `Outstanding_Hypotheses_Tracker`, early `v1` change ledgers.

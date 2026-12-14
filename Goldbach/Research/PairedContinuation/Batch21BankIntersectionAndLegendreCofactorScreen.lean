@@ -336,7 +336,5 @@ theorem legendre_chiralLaneMassFloor_guardedCofactor2zScreen_and_abelTelescope :
 
 end
 
-#print axioms goldbach_bankIntersection_tilingIndependence_and_subHalf_equivalence
-#print axioms legendre_chiralLaneMassFloor_guardedCofactor2zScreen_and_abelTelescope
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch21BankIntersectionAndLegendreCofactorScreen

@@ -67,11 +67,5 @@ theorem murReflectInt_dipole_odd_cancellation (M r : ℤ) (m : ℕ) :
 
 end
 
-#print axioms murReflectInt_involutive
-#print axioms murReflectInt_midpoint_conservation
-#print axioms murReflectInt_nat_window_compat
-#print axioms murReflectInt_zero_origin
-#print axioms murReflectInt_origin_signedQR_carry
-#print axioms murReflectInt_dipole_odd_cancellation
 
 end ExactFlickerTheorem.Operations.MUR.SignedMURReflection

@@ -70,15 +70,15 @@ private lemma prime_dvd_210_lt_11 {p : ℕ} (hp : Nat.Prime p) (hdvd : p ∣ 210
   rw [h210] at hdvd
   rcases hp.dvd_mul.mp hdvd with h2 | hrem1
   · have hEq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2)).mp h2
-    lia
+    rw [hEq]; norm_num
   · rcases hp.dvd_mul.mp hrem1 with h3 | hrem2
     · have hEq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3)).mp h3
-      lia
+      rw [hEq]; norm_num
     · rcases hp.dvd_mul.mp hrem2 with h5 | h7
       · have hEq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5)).mp h5
-        lia
+        rw [hEq]; norm_num
       · have hEq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)).mp h7
-        lia
+        rw [hEq]; norm_num
 
 private lemma coprime_210_of_rough_mod {q n x : ℕ} (hq11 : 11 ≤ q)
     (hx : x = n % 210 ∨ x = n % 210 + 2)
@@ -105,7 +105,8 @@ private lemma coprime_210_of_rough_mod {q n x : ℕ} (hq11 : 11 ≤ q)
   · have hp_dvd_n : p ∣ n := by rw [← hmod_add]; exact dvd_add hp_dvd_mul hp_dvd_x
     exact (hrough p hp_lt_q hp_pr).1 hp_dvd_n
   · have hp_dvd_n2 : p ∣ n + 2 := by
-      have hadd2 : 210 * (n / 210) + (n % 210 + 2) = n + 2 := by lia
+      have hadd2 : 210 * (n / 210) + (n % 210 + 2) = n + 2 := by
+        rw [← Nat.add_assoc, hmod_add]
       rw [← hadd2]
       exact dvd_add hp_dvd_mul hp_dvd_x
     exact (hrough p hp_lt_q hp_pr).2 hp_dvd_n2
@@ -208,7 +209,7 @@ theorem gate4_korial3_mod210_fifteen_class_inertSmall_partition_and_pigeonhole
         InertSmall_cls_lo c + InertSmall_cls_hi c < (S_cls c).card + (S_cls_both c).card →
         ∃ n ∈ S_cls c, Nat.Prime n ∧ Nat.Prime (n + 2) := by
     intro hnosplit c _ hlt
-    have hq2 : 2 ≤ q := by lia
+    have hq2 : 2 ≤ q := Nat.le_trans (by norm_num : (2 : ℕ) ≤ 11) hq11
     have h13 := gate3b_gate4_korial3_origin_pinned_twin_survival_bridge
       (S_cls c) (gap := 2) hχ hq2 hhi le_rfl (fun n hn => hS n (Finset.mem_filter.mp hn).1)
     exact (h13.2 hnosplit).2.2 hlt
@@ -216,17 +217,23 @@ theorem gate4_korial3_mod210_fifteen_class_inertSmall_partition_and_pigeonhole
     by_contra hno
     have hall : ∀ c ∈ mod210TwinAdmissible, 15 * (S_cls c).card < S_mm.card := fun c hc => by
       by_contra hle
-      exact hno ⟨c, hc, by lia⟩
+      exact hno ⟨c, hc, Nat.le_of_not_lt hle⟩
     have h11 : 11 ∈ mod210TwinAdmissible :=
       mem_mod210TwinAdmissible_of_rough11 (q := 11) le_rfl fun ℓ hℓ hp =>
-        ⟨fun hd => by have heq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)).mp hd; lia,
-         fun hd => by have heq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13)).mp hd; lia⟩
+        ⟨fun hd => (by
+          have heq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)).mp hd
+          rw [heq] at hℓ
+          norm_num at hℓ),
+         fun hd => (by
+          have heq := (Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13)).mp hd
+          rw [heq] at hℓ
+          norm_num at hℓ)⟩
     have hsum_lt : (∑ c ∈ mod210TwinAdmissible, 15 * (S_cls c).card) <
         ∑ _c ∈ mod210TwinAdmissible, S_mm.card :=
       Finset.sum_lt_sum (fun c hc => le_of_lt (hall c hc)) ⟨11, h11, hall 11 h11⟩
     rw [← Finset.mul_sum, ← hcard_Smm, Finset.sum_const, mod210TwinAdmissible_card_eq_15,
       smul_eq_mul] at hsum_lt
-    lia
+    exact lt_irrefl _ hsum_lt
   exact ⟨mod210TwinAdmissible_card_eq_15, hmem_adm, hcard_Smm, hcard_both,
     hcard_lo, hcard_hi, hper_cls, hpig⟩
 
@@ -246,31 +253,36 @@ private lemma korial3_rough_single_squarefree {χ : ℕ → ℤ} {q u : ℕ}
     intro hdz
     rw [hdz, zero_mul] at hd
     have huz : u = 0 := zero_dvd_iff.mp hd
-    lia
+    rw [huz] at hu_pos
+    norm_num at hu_pos
   set p := d.minFac
   have hp_pr : Nat.Prime p := Nat.minFac_prime hd1
   have hp_dvd_d : p ∣ d := Nat.minFac_dvd d
   have hp2_dvd_u : p ^ 2 ∣ u := dvd_trans (by rw [sq]; exact mul_dvd_mul hp_dvd_d hp_dvd_d) hd
   have hqp : q ≤ p := by
     by_contra hlt
-    exact hrough p (by lia) hp_pr (dvd_trans (dvd_pow_self p (by norm_num : 2 ≠ 0)) hp2_dvd_u)
+    exact hrough p (not_le.mp hlt) hp_pr
+      (dvd_trans (dvd_pow_self p (by norm_num : 2 ≠ 0)) hp2_dvd_u)
   set m := u / p ^ 2
   have hmul : p ^ 2 * m = u := Nat.mul_div_cancel' hp2_dvd_u
   have hp_pos : 1 ≤ p := hp_pr.one_le
-  have hm_pos : 1 ≤ m := Nat.div_pos (Nat.le_of_dvd (by lia) hp2_dvd_u) (pow_pos hp_pos 2)
+  have hm_pos : 1 ≤ m :=
+    Nat.div_pos (Nat.le_of_dvd (lt_of_lt_of_le (by norm_num : (0 : ℕ) < 4) hu_pos) hp2_dvd_u)
+      (pow_pos hp_pos 2)
   have hq2_le_p2 : q ^ 2 ≤ p ^ 2 := Nat.pow_le_pow_left hqp 2
   have hm_lt_q : m < q := by
     by_contra hge
-    have hle1 : q ^ 2 * q ≤ p ^ 2 * m := Nat.mul_le_mul hq2_le_p2 (by lia)
+    have hle1 : q ^ 2 * q ≤ p ^ 2 * m := Nat.mul_le_mul hq2_le_p2 (Nat.le_of_not_lt hge)
     have hq3 : q ^ 2 * q = q ^ 3 := by ring
-    lia
+    rw [hq3, hmul] at hle1
+    exact lt_irrefl _ (lt_of_lt_of_le hu3 hle1)
   rcases eq_or_lt_of_le hm_pos with hm1 | hm2
   · rw [← hm1, mul_one, sq] at hmul
     have hχsq : χ p * χ p = -1 := by rw [← hχ.2.1 p p, hmul]; exact hχu
     rcases hχ.2.2 p with h | h | h <;> rw [h] at hχsq <;> norm_num at hχsq
   · set ℓ := m.minFac
-    have hℓ_pr : Nat.Prime ℓ := Nat.minFac_prime (by lia)
-    have hℓ_le_m : ℓ ≤ m := Nat.minFac_le (by lia)
+    have hℓ_pr : Nat.Prime ℓ := Nat.minFac_prime (Nat.ne_of_gt hm2)
+    have hℓ_le_m : ℓ ≤ m := Nat.minFac_le (Nat.lt_trans Nat.zero_lt_one hm2)
     have hℓ_dvd_u : ℓ ∣ u := dvd_trans (Nat.minFac_dvd m) (by rw [← hmul]; exact dvd_mul_left m (p ^ 2))
     exact hrough ℓ (lt_of_le_of_lt hℓ_le_m hm_lt_q) hℓ_pr hℓ_dvd_u
 
@@ -286,9 +298,14 @@ theorem korial3_rough_carrier_squarefree
   intro n hn
   obtain ⟨hlo, hle, hχ1, hχ2, hrough⟩ := hS n hn
   have hsf1 : Squarefree n :=
-    korial3_rough_single_squarefree hχ hq2 hlo (by lia) hχ1 (fun ℓ hlt hp => (hrough ℓ hlt hp).1)
+    korial3_rough_single_squarefree hχ hq2 hlo
+      (lt_of_le_of_lt (Nat.le_trans hle (Nat.le_add_right hi 2)) hhi)
+      hχ1 (fun ℓ hlt hp => (hrough ℓ hlt hp).1)
   have hsf2 : Squarefree (n + 2) :=
-    korial3_rough_single_squarefree hχ hq2 (by lia) (by lia) hχ2 (fun ℓ hlt hp => (hrough ℓ hlt hp).2)
+    korial3_rough_single_squarefree hχ hq2
+      (Nat.le_trans hlo (Nat.le_add_right n 2))
+      (lt_of_le_of_lt (Nat.add_le_add_right hle 2) hhi)
+      hχ2 (fun ℓ hlt hp => (hrough ℓ hlt hp).2)
   exact ⟨hsf1, hsf2⟩
 
 /-- **Korial-3 Square Immunity × `Model-B` `(-1)` Invariance × Mod-`210` Fréchet & Chernoff Weld (`R15.3`):**
@@ -332,7 +349,7 @@ theorem gate4_korial3_square_immunity_modelB_and_chernoff_mod210_weld
           (D * ∏ q ∈ Q_sel, q) * (∏ q ∈ Q₂, q) *
             ((∏ q ∈ Q₂, q) - (∏ q ∈ Q₂, (q - 2))) ^
               (m * (charFTDMLiveChannels D χP Q_sel step b₁ b₂).card))) := by
-  have hq2 : 2 ≤ q := by lia
+  have hq2 : 2 ≤ q := Nat.le_trans (by norm_num : (2 : ℕ) ≤ 11) hq11
   have hsf := korial3_rough_carrier_squarefree S_mm hχD hq2 hhi hS
   have hzero : ∀ n ∈ S_mm, Squarefree n ∧ Squarefree (n + 2) ∧
       (indexedRSC5Of n).B + (indexedRSC5Of n).ell +
@@ -341,8 +358,10 @@ theorem gate4_korial3_square_immunity_modelB_and_chernoff_mod210_weld
     obtain ⟨hsf1, hsf2⟩ := hsf n hn
     have hlo : 1 ≤ n := by have := (hS n hn).1; nlinarith
     have h1 := (indexedRSC5Of_B_add_ell_eq_zero_iff_squarefree hlo).mpr hsf1
-    have h2 := (indexedRSC5Of_B_add_ell_eq_zero_iff_squarefree (by lia)).mpr hsf2
-    exact ⟨hsf1, hsf2, by lia⟩
+    have h2 :=
+      (indexedRSC5Of_B_add_ell_eq_zero_iff_squarefree (Nat.le_trans hlo (Nat.le_add_right n 2))).mpr
+        hsf2
+    exact ⟨hsf1, hsf2, by rw [h1, Nat.zero_add, h2]⟩
   have hmb : (∑ n ∈ S_mm, twinModelBRankWeight (-1) w n) + ∑ n ∈ S_mm, w n =
       2 * ∑ n ∈ S_mm, w n := by
     unfold twinModelBRankWeight
@@ -359,10 +378,5 @@ theorem gate4_korial3_square_immunity_modelB_and_chernoff_mod210_weld
     Q_sel Q₂ hχP hD7 hD34 hb hcop_sD hgap_D hdisj hD_sel hD_Q₂ hQsel hQ₂
   exact ⟨hzero, hmb, hpig, ⟨hfr.1, hfr.2.1, mod210TwinAdmissible_card_eq_15⟩, hw.2⟩
 
-#print axioms mod210TwinAdmissible_card_eq_15
-#print axioms mem_mod210TwinAdmissible_of_rough11
-#print axioms gate4_korial3_mod210_fifteen_class_inertSmall_partition_and_pigeonhole
-#print axioms korial3_rough_carrier_squarefree
-#print axioms gate4_korial3_square_immunity_modelB_and_chernoff_mod210_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Gate4Mod210InertSmallFrechetBridge

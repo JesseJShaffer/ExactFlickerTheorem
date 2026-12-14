@@ -542,8 +542,5 @@ theorem chi12BLFunction_quad_upper {M y0 y : ℝ} (hM : 0 < M) (hy0 : 0 < y0) (h
 
 end
 
-#print axioms chi12_logDeriv2_sandwich
-#print axioms chi12BLFunction_deriv2_le
-#print axioms chi12BLFunction_quad_upper
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12LogDerivAndBLEnvelope

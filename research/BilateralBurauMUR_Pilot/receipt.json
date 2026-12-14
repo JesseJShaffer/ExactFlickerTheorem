@@ -1,0 +1,314 @@
+{
+  "braid": {
+    "input": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "left_then_right": [
+      2,
+      1,
+      -2,
+      3
+    ],
+    "right_then_left": [
+      3,
+      -2,
+      1,
+      2
+    ]
+  },
+  "examples": {
+    "disjoint_arms": {
+      "bounds": [
+        300,
+        330
+      ],
+      "lower_prime_slots": [
+        307,
+        311,
+        313,
+        317
+      ],
+      "target": 842,
+      "upper_prime_slots": [
+        301,
+        319,
+        321
+      ]
+    },
+    "factorial_exhaustion": {
+      "bounds": [
+        210,
+        420
+      ],
+      "composite_upper_slots": 209,
+      "target": "420!",
+      "winners": 0
+    },
+    "one_winner": {
+      "bounds": [
+        300,
+        330
+      ],
+      "energy": 458,
+      "lower": 317,
+      "target": 840
+    }
+  },
+  "open_parent": [
+    210,
+    420
+  ],
+  "parent_ledger": {
+    "E00": {
+      "W_minus": 517,
+      "W_plus": 536,
+      "both_composite": 11119,
+      "missed_lower_primes": 1397,
+      "prime_lower": 2450,
+      "prime_upper": 2114,
+      "rows": 14630,
+      "winners": 1053
+    },
+    "E02": {
+      "W_minus": 244,
+      "W_plus": 258,
+      "both_composite": 10568,
+      "missed_lower_primes": 1948,
+      "prime_lower": 2450,
+      "prime_upper": 2114,
+      "rows": 14630,
+      "winners": 502
+    },
+    "E04": {
+      "W_minus": 291,
+      "W_plus": 260,
+      "both_composite": 10617,
+      "missed_lower_primes": 1899,
+      "prime_lower": 2450,
+      "prime_upper": 2114,
+      "rows": 14630,
+      "winners": 551
+    },
+    "E06": {
+      "W_minus": 508,
+      "W_plus": 549,
+      "both_composite": 11126,
+      "missed_lower_primes": 1393,
+      "prime_lower": 2450,
+      "prime_upper": 2111,
+      "rows": 14630,
+      "winners": 1057
+    },
+    "E08": {
+      "W_minus": 228,
+      "W_plus": 277,
+      "both_composite": 10577,
+      "missed_lower_primes": 1945,
+      "prime_lower": 2450,
+      "prime_upper": 2108,
+      "rows": 14630,
+      "winners": 505
+    },
+    "E10": {
+      "W_minus": 262,
+      "W_plus": 292,
+      "both_composite": 10626,
+      "missed_lower_primes": 1896,
+      "prime_lower": 2450,
+      "prime_upper": 2108,
+      "rows": 14630,
+      "winners": 554
+    }
+  },
+  "per_rail": {
+    "wave_210_width_210": {
+      "E00": {
+        "empty": 0,
+        "moment_floor_sum": 723,
+        "positive_source_floor": 70,
+        "source_floor_sum": 869,
+        "tiles": 70,
+        "winners": 1053
+      },
+      "E02": {
+        "empty": 0,
+        "moment_floor_sum": 358,
+        "positive_source_floor": 70,
+        "source_floor_sum": 396,
+        "tiles": 70,
+        "winners": 502
+      },
+      "E04": {
+        "empty": 0,
+        "moment_floor_sum": 398,
+        "positive_source_floor": 70,
+        "source_floor_sum": 471,
+        "tiles": 70,
+        "winners": 551
+      },
+      "E06": {
+        "empty": 0,
+        "moment_floor_sum": 706,
+        "positive_source_floor": 70,
+        "source_floor_sum": 875,
+        "tiles": 70,
+        "winners": 1057
+      },
+      "E08": {
+        "empty": 0,
+        "moment_floor_sum": 363,
+        "positive_source_floor": 70,
+        "source_floor_sum": 397,
+        "tiles": 70,
+        "winners": 505
+      },
+      "E10": {
+        "empty": 0,
+        "moment_floor_sum": 385,
+        "positive_source_floor": 70,
+        "source_floor_sum": 471,
+        "tiles": 70,
+        "winners": 554
+      }
+    },
+    "wave_30_width_210": {
+      "E00": {
+        "empty": 0,
+        "moment_floor_sum": 723,
+        "positive_source_floor": 69,
+        "source_floor_sum": 490,
+        "tiles": 70,
+        "winners": 1053
+      },
+      "E02": {
+        "empty": 0,
+        "moment_floor_sum": 358,
+        "positive_source_floor": 57,
+        "source_floor_sum": 201,
+        "tiles": 70,
+        "winners": 502
+      },
+      "E04": {
+        "empty": 0,
+        "moment_floor_sum": 398,
+        "positive_source_floor": 69,
+        "source_floor_sum": 293,
+        "tiles": 70,
+        "winners": 551
+      },
+      "E06": {
+        "empty": 0,
+        "moment_floor_sum": 706,
+        "positive_source_floor": 68,
+        "source_floor_sum": 489,
+        "tiles": 70,
+        "winners": 1057
+      },
+      "E08": {
+        "empty": 0,
+        "moment_floor_sum": 363,
+        "positive_source_floor": 59,
+        "source_floor_sum": 206,
+        "tiles": 70,
+        "winners": 505
+      },
+      "E10": {
+        "empty": 0,
+        "moment_floor_sum": 385,
+        "positive_source_floor": 69,
+        "source_floor_sum": 291,
+        "tiles": 70,
+        "winners": 554
+      }
+    },
+    "wave_30_width_30": {
+      "E00": {
+        "empty": 21,
+        "moment_floor_sum": 879,
+        "positive_source_floor": 314,
+        "source_floor_sum": 584,
+        "tiles": 490,
+        "winners": 1053
+      },
+      "E02": {
+        "empty": 120,
+        "moment_floor_sum": 480,
+        "positive_source_floor": 235,
+        "source_floor_sum": 317,
+        "tiles": 490,
+        "winners": 502
+      },
+      "E04": {
+        "empty": 100,
+        "moment_floor_sum": 498,
+        "positive_source_floor": 269,
+        "source_floor_sum": 397,
+        "tiles": 490,
+        "winners": 551
+      },
+      "E06": {
+        "empty": 18,
+        "moment_floor_sum": 868,
+        "positive_source_floor": 316,
+        "source_floor_sum": 583,
+        "tiles": 490,
+        "winners": 1057
+      },
+      "E08": {
+        "empty": 119,
+        "moment_floor_sum": 480,
+        "positive_source_floor": 227,
+        "source_floor_sum": 307,
+        "tiles": 490,
+        "winners": 505
+      },
+      "E10": {
+        "empty": 116,
+        "moment_floor_sum": 498,
+        "positive_source_floor": 282,
+        "source_floor_sum": 406,
+        "tiles": 490,
+        "winners": 554
+      }
+    }
+  },
+  "promotion_of_7": {
+    "balance_30_at_that_target": -2,
+    "first_target_at_minimum": 1172,
+    "minimum_210_balance": 1,
+    "nonpositive_to_positive": 29,
+    "overlap_credit_at_that_target": 3
+  },
+  "target_range": [
+    840,
+    1678,
+    2
+  ],
+  "totals": {
+    "wave_210_width_210": {
+      "moment_floor_sum": 2933,
+      "positive_source_floor": 420,
+      "source_floor_sum": 3479,
+      "tiles": 420,
+      "winners": 4222
+    },
+    "wave_30_width_210": {
+      "moment_floor_sum": 2933,
+      "positive_source_floor": 391,
+      "source_floor_sum": 1970,
+      "tiles": 420,
+      "winners": 4222
+    },
+    "wave_30_width_30": {
+      "empty": 494,
+      "moment_floor_sum": 3703,
+      "positive_source_floor": 1643,
+      "source_floor_sum": 2594,
+      "tiles": 2940,
+      "winners": 4222
+    }
+  }
+}

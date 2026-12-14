@@ -561,8 +561,5 @@ theorem herglotz_interval_iff {k : ℕ} (hk : 1 ≤ k) {P B : ℝ[X]}
 
 end
 
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzAndLaguerreIBPPrelims.herglotz_partial_fraction_identity
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzAndLaguerreIBPPrelims.herglotz_uhp_im_identity_and_iff
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzAndLaguerreIBPPrelims.herglotz_interval_iff
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzAndLaguerreIBPPrelims

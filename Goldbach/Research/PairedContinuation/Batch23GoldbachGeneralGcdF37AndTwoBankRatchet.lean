@@ -77,19 +77,46 @@ theorem goldbach_generalGcd_f37_period_and_waveBorrow_conservation :
       by_cases hlt : F % A < a % A
       · simp only [hlt, ↓reduceIte]
         have hq : a / A + 1 ≤ F / A := by
-          by_contra hle; have hmul_le := Nat.mul_le_mul_left A (by lia : F / A ≤ a / A); lia
+          by_contra hle; have hmul_le := Nat.mul_le_mul_left A (Nat.le_of_lt_succ (Nat.lt_of_not_le hle)); linarith
         have hmul : A * (F / A - a / A - 1) + A * (a / A) + A = A * (F / A) := by
           calc A * (F / A - a / A - 1) + A * (a / A) + A = A * ((F / A - a / A - 1) + a / A + 1) := by ring
-            _ = A * (F / A) := by congr 1; lia
-        lia
+            _ = A * (F / A) := by congr 1; rw [Nat.sub_sub, Nat.add_assoc, Nat.sub_add_cancel hq]
+        apply Nat.sub_eq_of_eq_add
+        have hle_rem : a % A ≤ A + F % A := ha_lt.le.trans (Nat.le_add_right _ _)
+        have hsub_rem : A + F % A - a % A + a % A = A + F % A := Nat.sub_add_cancel hle_rem
+        calc F = A * (F / A) + F % A := hF_eq.symm
+          _ = (A * (F / A - a / A - 1) + A * (a / A) + A) + F % A := by rw [hmul]
+          _ = A * (F / A - a / A - 1) + (A + F % A) + A * (a / A) := by ring
+          _ = A * (F / A - a / A - 1) + (A + F % A - a % A + a % A) + A * (a / A) := by rw [hsub_rem]
+          _ = A * (F / A - a / A - 1) + (A + F % A - a % A) + (A * (a / A) + a % A) := by ring
+          _ = A * (F / A - a / A - 1) + (A + F % A - a % A) + a := by rw [ha_eq]
       · simp only [hlt, ↓reduceIte]
+        have hle_rem : a % A ≤ F % A := Nat.le_of_not_lt hlt
         have hq : a / A ≤ F / A := by
-          by_contra hle; have hmul_le := Nat.mul_le_mul_left A (by lia : F / A + 1 ≤ a / A)
-          rw [mul_add, mul_one] at hmul_le; lia
+          by_contra hle; have hmul_le := Nat.mul_le_mul_left A (Nat.succ_le_of_lt (Nat.lt_of_not_le hle))
+          rw [Nat.succ_eq_add_one, mul_add, mul_one] at hmul_le
+          have hlt_Fa : F < a := by
+            calc F = A * (F / A) + F % A := hF_eq.symm
+              _ < A * (F / A) + A := Nat.add_lt_add_left hF_lt _
+              _ ≤ A * (a / A) := hmul_le
+              _ ≤ A * (a / A) + a % A := Nat.le_add_right _ _
+              _ = a := ha_eq
+          exact Nat.not_le_of_lt hlt_Fa haF
         have hmul : A * (F / A - a / A) + A * (a / A) = A * (F / A) := by
           rw [← mul_add, Nat.sub_add_cancel hq]
-        lia
-    have hrem_lt : (if F % A < a % A then A + F % A - a % A else F % A - a % A) < A := by split_ifs <;> lia
+        apply Nat.sub_eq_of_eq_add
+        have hsub_rem : F % A - a % A + a % A = F % A := Nat.sub_add_cancel hle_rem
+        calc F = A * (F / A) + F % A := hF_eq.symm
+          _ = A * (F / A - a / A) + A * (a / A) + F % A := by rw [hmul]
+          _ = A * (F / A - a / A) + A * (a / A) + (F % A - a % A + a % A) := by rw [hsub_rem]
+          _ = A * (F / A - a / A) + (F % A - a % A) + (A * (a / A) + a % A) := by ring
+          _ = A * (F / A - a / A) + (F % A - a % A) + a := by rw [ha_eq]
+    have hrem_lt : (if F % A < a % A then A + F % A - a % A else F % A - a % A) < A := by
+      by_cases hlt : F % A < a % A
+      · simp only [hlt, ↓reduceIte]
+        exact Nat.sub_lt_left_of_lt_add (ha_lt.le.trans (Nat.le_add_right _ _))
+          (by rw [Nat.add_comm A (F % A)]; exact Nat.add_lt_add_right hlt A)
+      · simp only [hlt, ↓reduceIte]; exact lt_of_le_of_lt (Nat.sub_le _ _) hF_lt
     exact ⟨hdiv, by conv_lhs => rw [hrecon, Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hrem_lt], hrecon⟩
   · intro g T
     have hg_pos : 0 < g := Nat.gcd_pos_of_pos_right A hm
@@ -134,7 +161,7 @@ theorem goldbach_generalGcd_f37_period_and_waveBorrow_conservation :
       fun _ _ h1 hm' => by change _ % T = _ % T at hm'; exact (hchar _).mpr ⟨((hchar _).mp h1).1, hm'.symm.trans ((hchar _).mp h1).2⟩⟩
   · have hT : clockPeriod A m = 1 := by unfold clockPeriod; rw [Nat.gcd_eq_right hmA, Nat.div_self hm]
     have hph : clockPhaseNat A m ((r : ℤ) - (E : ℤ)) = 0 := by
-      have hlt := clockPhaseNat_lt_period (A := A) ((r : ℤ) - (E : ℤ)) hm; rw [hT] at hlt; lia
+      have hlt := clockPhaseNat_lt_period (A := A) ((r : ℤ) - (E : ℤ)) hm; rw [hT] at hlt; exact Nat.lt_one_iff.mp hlt
     refine ⟨hT, hph, fun t => ?_⟩
     change (A * t + r) % m = E % m ↔ r % m = E % m
     rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (dvd_mul_of_dvd_left hmA t), zero_add, Nat.mod_mod]
@@ -200,7 +227,7 @@ theorem goldbach_allM_wheel_cancellation_and_singularSeries_ratio :
       · have h2M_ne : (2 * M : ZMod p.1) ≠ 0 := fun h0 => by
           rw [h2M_cast, ZMod.natCast_eq_zero_iff] at h0
           rcases (hP p.1 p.2).1.dvd_mul.mp h0 with h2 | hM
-          · have hp2 := Nat.le_of_dvd (by norm_num) h2; have hp3 := (hP p.1 p.2).2; lia
+          · have hp2 := Nat.le_of_dvd (by norm_num) h2; have hp3 := (hP p.1 p.2).2; linarith
           · exact hpM hM
         let eSub : { x : ZMod p.1 // x ≠ 0 ∧ x ≠ (2 * M : ZMod p.1) } ≃
             { x : ZMod p.1 // x ∉ ({0, (2 * M : ZMod p.1)} : Finset (ZMod p.1)) } :=
@@ -225,12 +252,12 @@ theorem goldbach_allM_wheel_cancellation_and_singularSeries_ratio :
         ((if p ∣ M then p - 1 else p - 2 : ℕ) : ℚ) / ((p - 1 : ℕ) : ℚ)) = 1 :=
       Finset.prod_eq_one fun p hp => by
         have hp3 : 3 ≤ p := (hP p (Finset.mem_filter.mp hp).1).2
-        simp [(Finset.mem_filter.mp hp).2, div_self (by exact_mod_cast (by lia : p - 1 ≠ 0) : ((p - 1 : ℕ) : ℚ) ≠ 0)]
+        simp [(Finset.mem_filter.mp hp).2, div_self (by exact_mod_cast Nat.sub_ne_zero_of_lt (by linarith : 1 < p) : ((p - 1 : ℕ) : ℚ) ≠ 0)]
     rw [h1, one_mul]; exact Finset.prod_congr rfl fun p hp => by simp [(Finset.mem_filter.mp hp).2]
   · have hf_pos : ∀ p : ℕ, 3 ≤ p → (0 : ℚ) < ((p - 2 : ℕ) : ℚ) / ((p - 1 : ℕ) : ℚ) ∧
         ((p - 2 : ℕ) : ℚ) / ((p - 1 : ℕ) : ℚ) ≤ 1 := fun p hp =>
-      ⟨div_pos (by exact_mod_cast (by lia : 0 < p - 2)) (by exact_mod_cast (by lia : 0 < p - 1)),
-       (div_le_one (by exact_mod_cast (by lia : 0 < p - 1))).mpr (by exact_mod_cast (by lia : p - 2 ≤ p - 1))⟩
+      ⟨div_pos (by exact_mod_cast Nat.sub_pos_of_lt (by linarith : 2 < p)) (by exact_mod_cast Nat.sub_pos_of_lt (by linarith : 1 < p)),
+       (div_le_one (by exact_mod_cast Nat.sub_pos_of_lt (by linarith : 1 < p))).mpr (by exact_mod_cast Nat.sub_le_sub_left (by norm_num : 1 ≤ 2) p)⟩
     have hsing_eq : (singularSeriesOdd P_M)⁻¹ = goldbachRailFactor P_M := by
       unfold singularSeriesOdd goldbachRailFactor; rw [← Finset.prod_inv_distrib]; exact Finset.prod_congr rfl fun _ _ => inv_div _ _
     have hfil_eq : P_s.filter (fun p => ¬ p ∣ M) = P_s \ P_M := by
@@ -266,7 +293,7 @@ private lemma prime_unit_and_sqUnit_card {q : ℕ} (hq : Nat.Prime q) (hq3 : 3 �
     let eSub : { y : ZMod q // IsUnit y } ≃ { y : ZMod q // y ∉ ({0} : Finset (ZMod q)) } :=
       Equiv.subtypeEquivRight fun y => by simp [isUnit_iff_ne_zero]
     rw [Fintype.card_congr eSub, Fintype.card_subtype_compl, Fintype.card_coe, Finset.card_singleton, ZMod.card]
-  have hodd : Odd q := Nat.odd_iff.mpr (hq.eq_two_or_odd.resolve_left (by lia))
+  have hodd : Odd q := Nat.odd_iff.mpr (hq.eq_two_or_odd.resolve_left (by linarith))
   let sqMap : { y : ZMod q // IsUnit y } → { y : ZMod q // IsUnit y ∧ IsSquare y } :=
     fun y => ⟨y.1 * y.1, y.2.mul y.2, ⟨y.1, rfl⟩⟩
   have hfiber : ∀ z : { y : ZMod q // IsUnit y ∧ IsSquare y }, Nonempty ({ y // sqMap y = z } ≃ Bool) := by
@@ -336,9 +363,10 @@ private lemma crt_unit1Mod6_step {M q : ℕ} (hM : 0 < M) (h6M : 6 ∣ M)
       left_inv := fun x => Subtype.ext (e.symm_apply_apply x.1)
       right_inv := fun _ => Prod.ext (Subtype.ext (congrArg Prod.fst (e.apply_symm_apply _))) (Subtype.ext (congrArg Prod.snd (e.apply_symm_apply _))) }
   obtain ⟨hUq, hSQq⟩ := prime_unit_and_sqUnit_card hq hq3
-  have hodd_q : q % 2 = 1 := hq.eq_two_or_odd.resolve_left (by lia)
+  have hodd_q : q % 2 = 1 := hq.eq_two_or_odd.resolve_left (by linarith)
+  have h2dvd_q : 2 ∣ q - 1 := ⟨q / 2, Nat.sub_eq_of_eq_add (by have := Nat.div_add_mod q 2; linarith)⟩
   have hSQq_val : Nat.card { b : ZMod q // IsUnit b ∧ IsSquare b } = (q - 1) / 2 :=
-    Nat.eq_of_mul_eq_mul_left (by norm_num) (hSQq.trans (Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero (by lia))).symm)
+    Nat.eq_of_mul_eq_mul_left (by norm_num) (hSQq.trans (Nat.mul_div_cancel' h2dvd_q).symm)
   rw [Nat.card_congr heqU, Nat.card_prod, hUq, Nat.card_congr heqSQ, Nat.card_prod, hSQq_val]
   exact ⟨mul_comm _ _, mul_comm _ _⟩
 
@@ -346,38 +374,57 @@ private lemma mod24_unit1Mod6_counts :
     Nat.card { x : ZMod 24 // isUnit1Mod6 24 x } = 4 ∧ Nat.card { x : ZMod 24 // isSqUnit1Mod6 24 x } = 1 := by
   have h_mem : ∀ x : ZMod 24, x.val % 6 = 1 → x = 1 ∨ x = 7 ∨ x = 13 ∨ x = 19 := fun x hx => by
     have hlt := ZMod.val_lt x; have hdm := Nat.div_add_mod x.val 6; have hxv : x = (x.val : ZMod 24) := (ZMod.natCast_zmod_val x).symm
-    rcases (by lia : x.val / 6 = 0 ∨ x.val / 6 = 1 ∨ x.val / 6 = 2 ∨ x.val / 6 = 3) with h | h | h | h
-    · left; rw [hxv, show x.val = 1 by lia]; rfl
-    · right; left; rw [hxv, show x.val = 7 by lia]; rfl
-    · right; right; left; rw [hxv, show x.val = 13 by lia]; rfl
-    · right; right; right; rw [hxv, show x.val = 19 by lia]; rfl
+    have hq_lt : x.val / 6 < 4 := Nat.div_lt_of_lt_mul (by linarith)
+    rcases Nat.eq_or_lt_of_le (Nat.zero_le (x.val / 6)) with h0 | hpos
+    · left; rw [hxv, show x.val = 1 by linarith]; rfl
+    · rcases Nat.eq_or_lt_of_le hpos with h1 | hgt1
+      · right; left; rw [hxv, show x.val = 7 by linarith]; rfl
+      · rcases Nat.eq_or_lt_of_le hgt1 with h2 | hgt2
+        · right; right; left; rw [hxv, show x.val = 13 by linarith]; rfl
+        · right; right; right; rw [hxv, show x.val = 19 by linarith]; rfl
   let fU : Fin 4 → { x : ZMod 24 // isUnit1Mod6 24 x } := fun i => match i with
     | ⟨0, _⟩ => ⟨1, isUnit_one, rfl⟩ | ⟨1, _⟩ => ⟨7, ⟨⟨7, 7, rfl, rfl⟩, rfl⟩, rfl⟩
     | ⟨2, _⟩ => ⟨13, ⟨⟨13, 13, rfl, rfl⟩, rfl⟩, rfl⟩ | ⟨3, _⟩ => ⟨19, ⟨⟨19, 19, rfl, rfl⟩, rfl⟩, rfl⟩
   have hfU_bij : Function.Bijective fU := by
+    have hlt4 : ∀ k : ℕ, k < 4 → k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := fun k hk => by
+      rcases k with _ | _ | _ | _ | k
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inr (Or.inr (Or.inr rfl))
+      · exact False.elim (not_lt_of_ge (Nat.le_add_left 4 k) hk)
     refine ⟨fun ⟨i, hi⟩ ⟨j, hj⟩ hij => ?_, fun ⟨x, _, hx6⟩ => ?_⟩
     · have hv := congrArg (fun z : { x : ZMod 24 // isUnit1Mod6 24 x } => z.1.val) hij
-      rcases (by lia : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) with rfl | rfl | rfl | rfl <;>
-        rcases (by lia : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3) with rfl | rfl | rfl | rfl <;>
+      rcases hlt4 i hi with rfl | rfl | rfl | rfl <;>
+        rcases hlt4 j hj with rfl | rfl | rfl | rfl <;>
         (try exact rfl) <;>
         (try exact False.elim ((by norm_num : (1 : ℕ) ≠ 7) (show (1 : ℕ) = 7 from hv))) <;> (try exact False.elim ((by norm_num : (1 : ℕ) ≠ 13) (show (1 : ℕ) = 13 from hv))) <;> (try exact False.elim ((by norm_num : (1 : ℕ) ≠ 19) (show (1 : ℕ) = 19 from hv))) <;>
         (try exact False.elim ((by norm_num : (7 : ℕ) ≠ 1) (show (7 : ℕ) = 1 from hv))) <;> (try exact False.elim ((by norm_num : (7 : ℕ) ≠ 13) (show (7 : ℕ) = 13 from hv))) <;> (try exact False.elim ((by norm_num : (7 : ℕ) ≠ 19) (show (7 : ℕ) = 19 from hv))) <;>
         (try exact False.elim ((by norm_num : (13 : ℕ) ≠ 1) (show (13 : ℕ) = 1 from hv))) <;> (try exact False.elim ((by norm_num : (13 : ℕ) ≠ 7) (show (13 : ℕ) = 7 from hv))) <;> (try exact False.elim ((by norm_num : (13 : ℕ) ≠ 19) (show (13 : ℕ) = 19 from hv))) <;>
         (try exact False.elim ((by norm_num : (19 : ℕ) ≠ 1) (show (19 : ℕ) = 1 from hv))) <;> (try exact False.elim ((by norm_num : (19 : ℕ) ≠ 7) (show (19 : ℕ) = 7 from hv))); exact False.elim ((by norm_num : (19 : ℕ) ≠ 13) (show (19 : ℕ) = 13 from hv))
     · rcases h_mem x hx6 with rfl | rfl | rfl | rfl
-      · exact ⟨⟨0, by lia⟩, rfl⟩
-      · exact ⟨⟨1, by lia⟩, rfl⟩
-      · exact ⟨⟨2, by lia⟩, rfl⟩
-      · exact ⟨⟨3, by lia⟩, rfl⟩
+      · exact ⟨⟨0, by norm_num⟩, rfl⟩
+      · exact ⟨⟨1, by norm_num⟩, rfl⟩
+      · exact ⟨⟨2, by norm_num⟩, rfl⟩
+      · exact ⟨⟨3, by norm_num⟩, rfl⟩
   have hnot_sq : ∀ r : ℕ, (r % 8 = 3 ∨ r % 8 = 5 ∨ r % 8 = 7) → ¬ IsSquare (r : ZMod 24) := by
     rintro r hr ⟨t, ht⟩
     have ht_eq : ((t.val * t.val : ℕ) : ZMod 24) = (r : ZMod 24) := by push_cast; rw [ZMod.natCast_zmod_val, ← ht]
     have hmod8 : (t.val * t.val) % 8 = r % 8 := by
       rw [← Nat.mod_mod_of_dvd (t.val * t.val) (⟨3, rfl⟩ : 8 ∣ 24),
         (ZMod.natCast_eq_natCast_iff' _ _ 24).mp ht_eq, Nat.mod_mod_of_dvd r (⟨3, rfl⟩ : 8 ∣ 24)]
-    rw [Nat.mul_mod] at hmod8; have hlt8 := Nat.mod_lt t.val (by lia : 0 < 8)
+    rw [Nat.mul_mod] at hmod8; have hlt8 := Nat.mod_lt t.val (by norm_num : 0 < 8)
     generalize hk : t.val % 8 = k at hlt8 hmod8
-    interval_cases k <;> rcases hr with h3 | h5 | h7 <;> lia
+    rcases k with _ | _ | _ | _ | _ | _ | _ | _ | k
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · rcases hr with h3 | h5 | h7 <;> [rw [h3] at hmod8; rw [h5] at hmod8; rw [h7] at hmod8] <;> norm_num at hmod8
+    · exact absurd hlt8 (not_lt_of_ge (Nat.le_add_left 8 k))
   let : Unique { x : ZMod 24 // isSqUnit1Mod6 24 x } :=
     { default := ⟨1, isUnit_one, rfl, ⟨1, rfl⟩⟩
       uniq := fun ⟨x, _, hx6, hxsq⟩ => by
@@ -404,8 +451,9 @@ theorem progressive_4WN_unit1Mod6_squareExtinction_halving :
       0 < U_P ∧ 2 ^ (P.card + 2) * SQ_P = U_P ∧ (SQ_P : ℚ) / (U_P : ℚ) = 1 / ((2 : ℚ) ^ (P.card + 2))) := by
   refine ⟨fun M q hM h6M hq hq3 hqM => ?_, fun P hP => ?_⟩
   · dsimp only; obtain ⟨hU, hSQ⟩ := crt_unit1Mod6_step hM h6M hq hq3 hqM
-    have hodd : q % 2 = 1 := hq.eq_two_or_odd.resolve_left (by lia)
-    have h2div : 2 * ((q - 1) / 2) = q - 1 := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero (by lia))
+    have hodd : q % 2 = 1 := hq.eq_two_or_odd.resolve_left (by linarith)
+    have h2dvd : 2 ∣ q - 1 := ⟨q / 2, Nat.sub_eq_of_eq_add (by have := Nat.div_add_mod q 2; linarith)⟩
+    have h2div : 2 * ((q - 1) / 2) = q - 1 := Nat.mul_div_cancel' h2dvd
     have hbal : 2 * Nat.card { x : ZMod (M * q) // isSqUnit1Mod6 (M * q) x } *
           Nat.card { x : ZMod M // isUnit1Mod6 M x } =
         Nat.card { x : ZMod (M * q) // isUnit1Mod6 (M * q) x } *
@@ -414,7 +462,7 @@ theorem progressive_4WN_unit1Mod6_squareExtinction_halving :
     refine ⟨hU, hSQ, hbal, fun hpos => ?_⟩
     have hU_ne : (Nat.card { x : ZMod M // isUnit1Mod6 M x } : ℚ) ≠ 0 := by exact_mod_cast hpos.ne'
     have hUMq_ne : (Nat.card { x : ZMod (M * q) // isUnit1Mod6 (M * q) x } : ℚ) ≠ 0 := by
-      rw [hU]; exact_mod_cast (Nat.mul_pos (by lia : 0 < q - 1) hpos).ne'
+      rw [hU]; exact_mod_cast (Nat.mul_pos (Nat.sub_pos_of_lt (by linarith : 1 < q)) hpos).ne'
     have hbalQ : 2 * (Nat.card { x : ZMod (M * q) // isSqUnit1Mod6 (M * q) x } : ℚ) *
           (Nat.card { x : ZMod M // isUnit1Mod6 M x } : ℚ) =
         (Nat.card { x : ZMod (M * q) // isUnit1Mod6 (M * q) x } : ℚ) *
@@ -432,20 +480,22 @@ theorem progressive_4WN_unit1Mod6_squareExtinction_halving :
       have h6Ms : 6 ∣ 4 * (6 * ∏ p ∈ s, p) := ⟨4 * ∏ p ∈ s, p, by ring⟩
       have hq_ndvd : ¬ q ∣ 4 * (6 * ∏ p ∈ s, p) := fun hdvd => by
         rcases hq_pr.dvd_mul.mp hdvd with h4 | h6p
-        · have : q ≤ 4 := Nat.le_of_dvd (by lia) h4; lia
+        · have : q ≤ 4 := Nat.le_of_dvd (by norm_num) h4; linarith
         · rcases hq_pr.dvd_mul.mp h6p with h6 | hp
-          · have hq_le6 : q ≤ 6 := Nat.le_of_dvd (by lia) h6
-            rcases (by lia : q = 5 ∨ q = 6) with rfl | rfl
+          · have hq_le6 : q ≤ 6 := Nat.le_of_dvd (by norm_num) h6
+            rcases Nat.eq_or_lt_of_le hq5 with rfl | hq6
             · exact absurd h6 (by norm_num)
-            · exact absurd hq_pr (by norm_num)
+            · have : q = 6 := by linarith
+              subst this; exact absurd hq_pr (by norm_num)
           · obtain ⟨p, hps, hqp⟩ := (hq_pr.prime.dvd_finsetProd_iff id).mp hp
             exact hqs (((Nat.prime_dvd_prime_iff_eq hq_pr (hs p hps).1).mp hqp) ▸ hps)
       have hM_ins : 4 * (6 * ∏ p ∈ insert q s, p) = (4 * (6 * ∏ p ∈ s, p)) * q := by rw [Finset.prod_insert hqs]; ring
-      obtain ⟨hU_step, hSQ_step⟩ := crt_unit1Mod6_step hMs_pos h6Ms hq_pr (by lia) hq_ndvd
+      obtain ⟨hU_step, hSQ_step⟩ := crt_unit1Mod6_step hMs_pos h6Ms hq_pr (by linarith) hq_ndvd
       dsimp only; rw [hM_ins, hU_step, hSQ_step, Finset.card_insert_of_notMem hqs]
-      have hU_ins_pos := Nat.mul_pos (by lia : 0 < q - 1) hU_pos
-      have hodd : q % 2 = 1 := hq_pr.eq_two_or_odd.resolve_left (by lia)
-      have h2div : 2 * ((q - 1) / 2) = q - 1 := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero (by lia))
+      have hU_ins_pos := Nat.mul_pos (Nat.sub_pos_of_lt (by linarith : 1 < q)) hU_pos
+      have hodd : q % 2 = 1 := hq_pr.eq_two_or_odd.resolve_left (by linarith)
+      have h2dvd : 2 ∣ q - 1 := ⟨q / 2, Nat.sub_eq_of_eq_add (by have := Nat.div_add_mod q 2; linarith)⟩
+      have h2div : 2 * ((q - 1) / 2) = q - 1 := Nat.mul_div_cancel' h2dvd
       have hpow_ins : 2 ^ (s.card + 1 + 2) * (((q - 1) / 2) * Nat.card { x : ZMod (4 * (6 * ∏ p ∈ s, p)) // isSqUnit1Mod6 _ x }) =
           (q - 1) * Nat.card { x : ZMod (4 * (6 * ∏ p ∈ s, p)) // isUnit1Mod6 _ x } := by
         rw [show s.card + 1 + 2 = (s.card + 2) + 1 by ring, pow_succ]
@@ -480,8 +530,8 @@ private lemma upperFirstOwnerCount_dichotomy {E a : ℕ} (haE : a ≤ E) (h2 : 2
       have hq2 : 2 ≤ q := (Finset.mem_Icc.mp hq).1
       have hsq := Nat.le_sqrt.mp (Finset.mem_Icc.mp hq).2
       rcases hpr.eq_one_or_self_of_dvd q hfo.2.1 with rfl | rfl
-      · lia
-      · have : 2 * n ≤ n * n := Nat.mul_le_mul_right n h2; lia
+      · linarith
+      · have : 2 * n ≤ n * n := Nat.mul_le_mul_right n h2; linarith
     rw [hempty, Finset.card_empty]; simp [hpr]
   · have hsing : (Finset.Icc 2 (Nat.sqrt n)).filter (fun q => IsFirstOwner n q) = {n.minFac} := by
       ext q; simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_singleton]
@@ -489,11 +539,11 @@ private lemma upperFirstOwnerCount_dichotomy {E a : ℕ} (haE : a ≤ E) (h2 : 2
       · rintro ⟨⟨hq2, _⟩, hfo⟩
         have hle1 : n.minFac ≤ q := Nat.minFac_le_of_dvd hq2 hfo.2.1
         have hle2 : q ≤ n.minFac := by
-          by_contra hlt; exact hfo.2.2 n.minFac (Nat.minFac_prime (by lia)).two_le (by lia) (Nat.minFac_dvd n)
-        lia
-      · rintro rfl; have hp_mf : n.minFac.Prime := Nat.minFac_prime (by lia)
-        exact ⟨⟨hp_mf.two_le, Nat.le_sqrt.mpr (by rw [← sq]; exact Nat.minFac_sq_le_self (by lia) hpr)⟩,
-          ⟨hp_mf.two_le, Nat.minFac_dvd n, fun j hj hlt hd => by have := Nat.minFac_le_of_dvd hj hd; lia⟩⟩
+          by_contra hlt; exact hfo.2.2 n.minFac (Nat.minFac_prime (by linarith)).two_le (Nat.lt_of_not_le hlt) (Nat.minFac_dvd n)
+        exact le_antisymm hle2 hle1
+      · rintro rfl; have hp_mf : n.minFac.Prime := Nat.minFac_prime (by linarith)
+        exact ⟨⟨hp_mf.two_le, Nat.le_sqrt.mpr (by rw [← sq]; exact Nat.minFac_sq_le_self (by linarith) hpr)⟩,
+          ⟨hp_mf.two_le, Nat.minFac_dvd n, fun j hj hlt hd => by have := Nat.minFac_le_of_dvd hj hd; linarith⟩⟩
     rw [hsing, Finset.card_singleton]; simp [hpr]
 
 /-- **Two-Bank (`Held ∪ Released`) Ratchet Completeness, Coarse-Reserve `iff`,
@@ -523,22 +573,23 @@ theorem goldbach_twoBank_ratchet_coarseReserve_iff_refinement_and_chiralVoid_col
     fun Buckets h v => ?_, fun Buckets Sub h_c v_c h_f v_f hhc hvc => ?_, fun E P_E u hPE => ?_, fun s_L s_U hsL hsU => ?_⟩
   · have hcop : Nat.Coprime (E - a) d := by
       unfold Nat.Coprime; set g := Nat.gcd (E - a) d
-      have hg_F : g ∣ E + d - a := by rw [show E + d - a = (E - a) + d by lia]; exact dvd_add (Nat.gcd_dvd_left _ _) (Nat.gcd_dvd_right _ _)
+      have hg_F : g ∣ E + d - a := by rw [Nat.sub_add_comm haE]; exact dvd_add (Nat.gcd_dvd_left _ _) (Nat.gcd_dvd_right _ _)
       rcases hF_pr.eq_one_or_self_of_dvd g hg_F with h1 | hF
       · exact h1
-      · exfalso; have := hpd (E + d - a) hF_pr (hF ▸ Nat.gcd_dvd_right _ _); lia
+      · exfalso; exact lt_irrefl _ (hpd (E + d - a) hF_pr (hF ▸ Nat.gcd_dvd_right _ _))
     refine ⟨hcop, ?_, fun ⟨h1, h2⟩ => h2.2.1 h1.2⟩
     by_cases hEa : Nat.Prime (E - a)
     · exact Or.inl ⟨ha_pr, hEa⟩
     · exact Or.inr ⟨ha_pr, hEa, hcop⟩
   · have h1 := Finset.card_sdiff_add_card_inter W_old Exit
-    rw [Finset.inter_eq_right.mpr hEx] at h1; rw [hEq, Finset.card_union_of_disjoint hDisj]; lia
+    rw [Finset.inter_eq_right.mpr hEx] at h1; rw [hEq, Finset.card_union_of_disjoint hDisj]; linarith
   · exact ⟨fun hpos => by
         by_contra hnone
         have h0 : ∑ b ∈ Buckets, (h b - v b) = 0 := Finset.sum_eq_zero fun b hb => by
-          have : ¬ v b < h b := fun hlt => hnone ⟨b, hb, hlt⟩; lia
-        lia,
-      fun ⟨b, hb, hlt⟩ => Finset.sum_pos' (fun _ _ => Nat.zero_le _) ⟨b, hb, by lia⟩⟩
+          have : ¬ v b < h b := fun hlt => hnone ⟨b, hb, hlt⟩
+          exact Nat.sub_eq_zero_of_le (Nat.le_of_not_lt this)
+        linarith,
+      fun ⟨b, hb, hlt⟩ => Finset.sum_pos' (fun _ _ => Nat.zero_le _) ⟨b, hb, Nat.sub_pos_of_lt hlt⟩⟩
   · refine Finset.sum_le_sum fun b hb => ?_
     have h1 := hhc b hb; have h2 := hvc b hb
     have hZ : ((∑ s ∈ Sub b, h_f s : ℕ) : ℤ) - ((∑ s ∈ Sub b, v_f s : ℕ) : ℤ) ≤
@@ -547,9 +598,14 @@ theorem goldbach_twoBank_ratchet_coarseReserve_iff_refinement_and_chiralVoid_col
       refine Finset.sum_le_sum fun s _ => ?_
       by_cases hle : v_f s ≤ h_f s
       · rw [Nat.cast_sub hle]
-      · have h0 : h_f s - v_f s = 0 := by lia
-        rw [h0, Nat.cast_zero]; lia
-    lia
+      · have h0 : h_f s - v_f s = 0 := Nat.sub_eq_zero_of_le (Nat.le_of_lt (Nat.lt_of_not_le hle))
+        have hleZ : (h_f s : ℤ) ≤ (v_f s : ℤ) := by exact_mod_cast Nat.le_of_lt (Nat.lt_of_not_le hle)
+        rw [h0, Nat.cast_zero]; linarith
+    refine Nat.sub_le_iff_le_add.mpr ?_
+    have h1Z : (h_c b : ℤ) ≤ ((∑ s ∈ Sub b, h_f s : ℕ) : ℤ) := by exact_mod_cast h1
+    have h2Z : ((∑ s ∈ Sub b, v_f s : ℕ) : ℤ) ≤ (v_c b : ℤ) := by exact_mod_cast h2
+    have hleZ : (h_c b : ℤ) ≤ ((∑ s ∈ Sub b, (h_f s - v_f s) : ℕ) : ℤ) + (v_c b : ℤ) := by linarith
+    exact_mod_cast hleZ
   · refine ⟨fun a ha => (upperFirstOwnerCount_dichotomy (hPE a ha).1 (hPE a ha).2).2.2, ?_⟩
     have h0 : ∑ a ∈ P_E.filter (fun a => Nat.Prime (E - a)), chiralSign4Z a * u ^ upperFirstOwnerCount E a =
         ∑ a ∈ P_E.filter (fun a => Nat.Prime (E - a)), chiralSign4Z a :=
@@ -586,11 +642,13 @@ private lemma powModAux_eq : ∀ (k a e m : ℕ), e ≤ k → powModAux k a e m 
     · simp only [beq_false_of_ne he, Bool.false_eq_true, ↓reduceIte]
       have hpow_sq : ((a * a) % m) ^ (e / 2) % m = (a ^ (2 * (e / 2))) % m := by
         rw [← Nat.pow_mod, ← pow_two, ← pow_mul]
-      rw [powModAux_eq k ((a * a) % m) (e / 2) m (by lia), hpow_sq]
+      rw [powModAux_eq k ((a * a) % m) (e / 2) m (Nat.le_of_lt_succ ((Nat.div_lt_self (Nat.pos_of_ne_zero he) (by norm_num : 1 < 2)).trans_le h)), hpow_sq]
       by_cases hev : e % 2 = 0
-      · simp only [beq_iff_eq.mpr hev, ↓reduceIte]; rw [show 2 * (e / 2) = e by lia]
+      · simp only [beq_iff_eq.mpr hev, ↓reduceIte]; rw [show 2 * (e / 2) = e from Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hev)]
       · simp only [beq_false_of_ne hev, Bool.false_eq_true, ↓reduceIte]
-        rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod, ← pow_succ', show 2 * (e / 2) + 1 = e by lia]
+        have hdiv := Nat.div_add_mod e 2
+        have hmod1 : e % 2 = 1 := (Nat.mod_two_eq_zero_or_one e).resolve_left hev
+        rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod, ← pow_succ', show 2 * (e / 2) + 1 = e by linarith]
 
 theorem powMod_eq_pow_mod (a e m : ℕ) : powMod a e m = (a ^ e) % m :=
   powModAux_eq e a e m le_rfl
@@ -631,10 +689,10 @@ private lemma verifyFactors_sound : ∀ (factors : List (LucasCert × ℕ)),
 
 private lemma sizeOf_mem_list_lt {α : Type*} [SizeOf α] {a : α} : ∀ {l : List α}, a ∈ l → sizeOf a < sizeOf l
   | [], h => by cases h
-  | _ :: _, h => by
+  | x :: xs, h => by
     rcases List.mem_cons.mp h with rfl | hmem
-    · simp; lia
-    · have := sizeOf_mem_list_lt hmem; simp; lia
+    · have hxs0 := Nat.zero_le (sizeOf xs); simp; linarith
+    · have := sizeOf_mem_list_lt hmem; have hx0 := Nat.zero_le (sizeOf x); simp; linarith
 
 private lemma lucasCert_verify_prime_aux : ∀ (n : ℕ) (cert : LucasCert),
     sizeOf cert ≤ n → cert.verify = true → Nat.Prime cert.target := by
@@ -647,8 +705,12 @@ private lemma lucasCert_verify_prime_aux : ∀ (n : ℕ) (cert : LucasCert),
       simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff, beq_eq_false_iff_ne,
         beq_iff_eq, List.all_eq_true] at h
       obtain ⟨⟨⟨⟨⟨hp0, hp1_ne⟩, hprod⟩, hvf⟩, hfermat⟩, hord⟩ := h
-      have hp1 : 1 < p := by lia
-      have : NeZero p := ⟨by lia⟩
+      have hp1 : 1 < p := by
+        rcases p with _ | _ | p
+        · exact absurd rfl hp0
+        · exact absurd rfl hp1_ne
+        · exact Nat.succ_lt_succ (Nat.succ_pos _)
+      have : NeZero p := ⟨hp0⟩
       have hsub_pr : ∀ ce ∈ factors, Nat.Prime ce.1.target := by
         have aux : ∀ (fs : List (LucasCert × ℕ)), (∀ x ∈ fs, x ∈ factors) → verifyFactors fs = true → ∀ x ∈ fs, Nat.Prime x.1.target := by
           intro fs hmem_fs hfs x hx; induction fs with
@@ -657,7 +719,9 @@ private lemma lucasCert_verify_prime_aux : ∀ (n : ℕ) (cert : LucasCert),
             rcases y with ⟨yc, ye⟩; simp only [verifyFactors, Bool.and_eq_true] at hfs
             rcases List.mem_cons.mp hx with rfl | hmem_ys
             · have hm := sizeOf_mem_list_lt (hmem_fs (yc, ye) (List.mem_cons_self ..))
-              exact ih (sizeOf yc) (by simp at hsz hm; lia) yc le_rfl hfs.1.2
+              have hp0' := Nat.zero_le (sizeOf p); have hg0 := Nat.zero_le (sizeOf g)
+              have hye0 := Nat.zero_le (sizeOf ye)
+              exact ih (sizeOf yc) (by simp at hsz hm; linarith) yc le_rfl hfs.1.2
             · exact ihy (fun z hz => hmem_fs z (List.mem_cons_of_mem _ hz)) hfs.2 hmem_ys
         exact aux factors (fun _ hx => hx) hvf
       have ha : (g : ZMod p) ^ (p - 1) = 1 := by
@@ -701,16 +765,36 @@ theorem goldbach_batch23_guard21_stockLoss_vs_cellSaturation :
       (164 : ℚ) / 375 < 15 / 22 ∧ (165 : ℚ) / 379 < 15 / 23 ∧
       min 38 (min 3 (min 44 (min 7 (min 58 5)))) = 3 ∧ 0 < 3) := by
   refine ⟨⟨{0, 1, 2}, fun b => Finset.Ico (8 * b) (8 * b + 8), Finset.range 24, Finset.range 16,
-      fun b₁ _ b₂ _ hne => by dsimp only [Function.onFun]; rw [Finset.disjoint_left]; intro x h1 h2; simp only [Finset.mem_Ico] at h1 h2; lia,
-      fun x hx => by simp only [Finset.mem_range] at hx; exact Finset.mem_biUnion.mpr ⟨x / 8, by simp only [Finset.mem_insert, Finset.mem_singleton]; lia, Finset.mem_Ico.mpr ⟨by lia, by lia⟩⟩,
+      fun b₁ _ b₂ _ hne => by
+        dsimp only [Function.onFun]; rw [Finset.disjoint_left]; intro x h1 h2
+        simp only [Finset.mem_Ico] at h1 h2
+        rcases lt_or_gt_of_ne hne with hlt | hlt
+        · have : 8 * b₁ + 8 ≤ 8 * b₂ := by linarith
+          linarith
+        · have : 8 * b₂ + 8 ≤ 8 * b₁ := by linarith
+          linarith,
+      fun x hx => by
+        simp only [Finset.mem_range] at hx
+        refine Finset.mem_biUnion.mpr ⟨x / 8, ?_, Finset.mem_Ico.mpr ⟨Nat.mul_div_le x 8, ?_⟩⟩
+        · simp only [Finset.mem_insert, Finset.mem_singleton]
+          have hq : x / 8 < 3 := Nat.div_lt_of_lt_mul (by linarith)
+          rcases Nat.eq_or_lt_of_le (Nat.zero_le (x / 8)) with h0 | hpos
+          · exact Or.inl h0.symm
+          · rcases Nat.eq_or_lt_of_le hpos with h1 | _
+            · exact Or.inr (Or.inl h1.symm)
+            · exact Or.inr (Or.inr (by linarith))
+        · have := Nat.div_add_mod x 8; have := Nat.mod_lt x (by norm_num : 0 < 8); linarith,
       fun b hb => by
         rcases (by simpa using hb : b = 0 ∨ b = 1 ∨ b = 2) with rfl | rfl | rfl
         · exact ⟨0, Finset.mem_inter.mpr ⟨Finset.mem_range.mpr (by norm_num), Finset.mem_Ico.mpr ⟨le_rfl, by norm_num⟩⟩⟩
         · exact ⟨8, Finset.mem_inter.mpr ⟨Finset.mem_range.mpr (by norm_num), Finset.mem_Ico.mpr ⟨le_rfl, by norm_num⟩⟩⟩
         · exact ⟨16, Finset.mem_inter.mpr ⟨Finset.mem_range.mpr (by norm_num), Finset.mem_Ico.mpr ⟨le_rfl, by norm_num⟩⟩⟩,
       rfl, Finset.card_range 24,
-      by rw [show Finset.range 24 ∩ Finset.range 16 = Finset.range 16 from by ext x; simp only [Finset.mem_inter, Finset.mem_range]; lia, Finset.card_range],
-      by rw [show Finset.range 24 \ Finset.range 16 = Finset.Ico 16 24 from by ext x; simp only [Finset.mem_sdiff, Finset.mem_range, Finset.mem_Ico]; lia, Nat.card_Ico], ?_⟩, by norm_num⟩
+      by rw [show Finset.range 24 ∩ Finset.range 16 = Finset.range 16 from by
+        ext x; simp only [Finset.mem_inter, Finset.mem_range]; exact ⟨fun h => h.2, fun h => ⟨by linarith, h⟩⟩, Finset.card_range],
+      by rw [show Finset.range 24 \ Finset.range 16 = Finset.Ico 16 24 from by
+        ext x; simp only [Finset.mem_sdiff, Finset.mem_range, Finset.mem_Ico]
+        exact ⟨fun ⟨h24, h16⟩ => ⟨Nat.le_of_not_lt h16, h24⟩, fun ⟨h16, h24⟩ => ⟨h24, Nat.not_lt_of_ge h16⟩⟩, Nat.card_Ico], ?_⟩, by norm_num⟩
   dsimp only
   have hsat_eq : ({0, 1, 2} : Finset ℕ).filter (fun b =>
       (Finset.range 24 ∩ Finset.Ico (8 * b) (8 * b + 8)).card =
@@ -721,25 +805,25 @@ theorem goldbach_batch23_guard21_stockLoss_vs_cellSaturation :
       · exact Or.inl rfl
       · exact Or.inr rfl
       · exfalso
-        rw [show Finset.range 24 ∩ Finset.Ico 16 24 = Finset.Ico 16 24 from by ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico]; lia,
-          show Finset.Ico 16 24 ∩ Finset.range 16 = ∅ from by ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico, Finset.notMem_empty]; lia,
-          Nat.card_Ico, Finset.card_empty] at heq; lia
+        rw [show Finset.range 24 ∩ Finset.Ico 16 24 = Finset.Ico 16 24 from by
+            ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico]; exact ⟨fun h => h.2, fun h => ⟨by linarith, h⟩⟩,
+          show Finset.Ico 16 24 ∩ Finset.range 16 = ∅ from by
+            ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico, Finset.notMem_empty]
+            exact ⟨fun ⟨⟨h1, _⟩, h2⟩ => absurd h2 (not_lt_of_ge h1), False.elim⟩,
+          Nat.card_Ico, Finset.card_empty] at heq; linarith
     · rintro (rfl | rfl)
-      · exact ⟨Or.inl rfl, congrArg Finset.card (by ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico]; lia)⟩
-      · exact ⟨Or.inr (Or.inl rfl), congrArg Finset.card (by ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico]; lia)⟩
+      · exact ⟨Or.inl rfl, congrArg Finset.card (by
+          ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico]
+          exact ⟨fun h => ⟨h, by linarith⟩, fun h => h.1⟩)⟩
+      · exact ⟨Or.inr (Or.inl rfl), congrArg Finset.card (by
+          ext x; simp only [Finset.mem_inter, Finset.mem_range, Finset.mem_Ico]
+          exact ⟨fun h => ⟨h, by linarith⟩, fun h => h.1⟩)⟩
   rw [hsat_eq, show ({0, 1} : Finset ℕ).card = 2 from rfl, show ({0, 1, 2} : Finset ℕ).card = 3 from rfl,
     Finset.card_range 24, show (Finset.range 24 ∩ Finset.range 16).card = 16 from by
-      rw [show Finset.range 24 ∩ Finset.range 16 = Finset.range 16 from by ext x; simp only [Finset.mem_inter, Finset.mem_range]; lia, Finset.card_range]]
+      rw [show Finset.range 24 ∩ Finset.range 16 = Finset.range 16 from by
+        ext x; simp only [Finset.mem_inter, Finset.mem_range]; exact ⟨fun h => h.2, fun h => ⟨by linarith, h⟩⟩, Finset.card_range]]
   norm_num
 
 end
-
-#print axioms goldbach_generalGcd_f37_period_and_waveBorrow_conservation
-#print axioms goldbach_allM_wheel_cancellation_and_singularSeries_ratio
-#print axioms progressive_4WN_unit1Mod6_squareExtinction_halving
-#print axioms goldbach_twoBank_ratchet_coarseReserve_iff_refinement_and_chiralVoid_collapse
-#print axioms lucasCert_verify_prime
-#print axioms prime_727_via_lucasCert
-#print axioms goldbach_batch23_guard21_stockLoss_vs_cellSaturation
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch23GoldbachGeneralGcdF37AndTwoBankRatchet

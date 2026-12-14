@@ -639,15 +639,5 @@ theorem disjoint_pair_partition_groupedVeto_and_twin_floor {T : Finset ℕ} {z c
   refine ⟨hLcrt_le, ?_⟩
   linarith
 
-#print axioms dyadic_head_block_index_iff
-#print axioms dyadic_subtiling_coarsening_iff
-#print axioms block_occupancy_and_grouped_union_bounds
-#print axioms maxStep_anchoredTile_le_blockGapCeiling
-#print axioms two_mul_le_balanced_split
-#print axioms deleteEnergyGainNat_le_balanced_split_of_blocks
-#print axioms batch12_stagewise_block_survival_receivers
-#print axioms groupedVeto_exact_and_sound
-#print axioms groupedVeto_mono_insert
-#print axioms disjoint_pair_partition_groupedVeto_and_twin_floor
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch12BlockOccupancyAndGroupedVetoTransfers

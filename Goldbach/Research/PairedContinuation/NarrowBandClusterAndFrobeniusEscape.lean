@@ -613,11 +613,5 @@ theorem ternary_tight_interval_inherited_escape {E p q lo hi u v w : ℕ}
     have hpw : p ∣ (E - w) := by by_contra hnpw; exact hnqw (h3 hnpw)
     exact hvw (hat_most_one p v w hp_odd hwp hv_odd hw_odd hv_lo hv_hi hw_lo hw_hi hvE hwE hpv hpw)
 
-#print axioms narrow_band_disjoint_support_and_antitone_center_drop
-#print axioms primitive_donor_at_most_one_of_two_sq_gt
-#print axioms cluster_jensen_high_order_moment_escape
-#print axioms frobenius_inherited_pair_escape
-#print axioms maximal_neighbor_inherited_strike_forces_earlier_source
-#print axioms ternary_tight_interval_inherited_escape
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.NarrowBandClusterAndFrobeniusEscape

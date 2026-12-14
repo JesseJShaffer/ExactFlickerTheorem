@@ -443,9 +443,5 @@ theorem jensenPoly_row0_hyperbolic_of_signAlt36 {γ M : ℕ → ℝ} {d : ℕ}
 
 end
 
-#print axioms jensenPoly_ne_zero_and_natDegree
-#print axioms isHyperbolicRealPoly_of_strict_sign_alternation
-#print axioms jensenPoly_deg1_hyperbolic
-#print axioms jensenPoly_row0_hyperbolic_of_signAlt36
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HigherDegJensenHyperbolicityBridge

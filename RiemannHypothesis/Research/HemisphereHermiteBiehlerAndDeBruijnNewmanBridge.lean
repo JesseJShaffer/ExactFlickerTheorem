@@ -815,11 +815,5 @@ theorem hemisphere_hb_deBruijnNewman_dirichlet_grh_web :
 
 end
 
-#print axioms hermiteBiehler_forAllPosDelta_implies_allZerosReal
-#print axioms hyperbolicPoly_shift_strictHB
-#print axioms allJensenHyperbolic_implies_xiZ_hermiteBiehler
-#print axioms offlineZero_refutes_hb_and_schurPick
-#print axioms hemisphere_hb_deBruijnNewman_polya_li_weil_riemann_web
-#print axioms hemisphere_hb_deBruijnNewman_dirichlet_grh_web
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HemisphereHermiteBiehlerAndDeBruijnNewmanBridge

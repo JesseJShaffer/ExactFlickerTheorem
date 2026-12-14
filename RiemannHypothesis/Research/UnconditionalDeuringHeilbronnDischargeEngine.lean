@@ -457,12 +457,5 @@ end
 
 end
 
-#print axioms unconditional_deuring_heilbronn_distinct_chars
-#print axioms unconditional_deuring_heilbronn_self_repulsion
-#print axioms linnik_turan_repulsion_unconditional
-#print axioms dhContractUnconditional_beats_bc10e
-#print axioms unconditional_deuring_heilbronn_strip_hypothesis
-#print axioms unconditional_deuring_heilbronn_window_hemisphere_widening
-#print axioms q1_dh_obs_self_exclusion_and_power_sum_barrier
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UnconditionalDeuringHeilbronnDischargeEngine

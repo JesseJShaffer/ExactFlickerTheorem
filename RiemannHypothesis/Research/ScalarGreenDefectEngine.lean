@@ -402,6 +402,5 @@ theorem scalarGreenDefect_blaschke_identity_and_real_zeros_iff :
 
 end
 
-#print axioms scalarGreenDefect_blaschke_identity_and_real_zeros_iff
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ScalarGreenDefectEngine

@@ -94,49 +94,10 @@ structure FTDMLocalWindowSet (A lo hi : ℕ) where
   primeRailFiber : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail → Finset ℕ
   deconstruction : FTDMWaveform.FTDMWindowDeconstruction (Finset.Icc lo hi)
   sampleAt : ℕ → FTDMCodedSample A
+  h_carrier : carrier = Finset.Icc lo hi
+  h_pos : ∀ n ∈ carrier, 2 ≤ n
   h_disj : Disjoint primeSet compositeSet
   h_union : primeSet ∪ compositeSet = Finset.Icc lo hi
-
-def buildFTDMLocalWindowSet (A lo hi : ℕ) (_hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi :=
-  let C := Finset.Icc lo hi
-  let P_set := C.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
-  let Comp_set := C.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
-  { carrier := C
-    activeChannels := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter
-      (fun q => Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)
-    primeSet := P_set
-    compositeSet := Comp_set
-    lpfFiber := fun q => Comp_set.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
-    gpfFiber := fun g => Comp_set.filter (fun n => FlickerWaveform.ExactFlicker.gpfMaxPrime n = g)
-    speciesFiber := fun sp => C.filter
-      (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
-    pseudo9Fiber := fun ps => C.filter
-      (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = ps)
-    primeRailFiber := fun rail => P_set.filter
-      (fun n => ExactSpecies.FourRailPrimeSpecies.mod12PrimeRailOf n = some rail)
-    deconstruction := FTDMWaveform.buildFTDMWindowDeconstruction C
-    sampleAt := decodeFTDMSample A
-    h_disj := Finset.disjoint_filter.mpr (fun _ _ h1 h2 => by simp [h1] at h2)
-    h_union := by
-      ext n; simp only [C, P_set, Comp_set, Finset.mem_union, Finset.mem_filter]
-      by_cases hd : Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅ <;> simp [hd] }
-
-/-- **Composable Structure-Preserving Sub-Carrier (`ScopedFTDMCarrier`, `v1.5.5`):**
-    Retains all FTDM fibers, active LPF channels, and `decodeFTDMSample` invariants across Stage 6–8 scoping filters! -/
-structure ScopedFTDMCarrier (A : ℕ) where
-  carrier : Finset ℕ
-  h_pos : ∀ n ∈ carrier, 2 ≤ n
-  activeChannels : Finset ℕ
-  primeSet : Finset ℕ
-  compositeSet : Finset ℕ
-  lpfFiber : ℕ → Finset ℕ
-  gpfFiber : ℕ → Finset ℕ
-  speciesFiber : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 → Finset ℕ
-  pseudo9Fiber : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9 → Finset ℕ
-  primeRailFiber : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail → Finset ℕ
-  sampleAt : ℕ → FTDMCodedSample A
-  h_disj : Disjoint primeSet compositeSet
-  h_union : primeSet ∪ compositeSet = carrier
   h_prime : primeSet = carrier.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
   h_comp : compositeSet = carrier.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
   h_act : ∀ n ∈ compositeSet, Topologies.Domains.PvenDomains.unitYV4 n ∈ activeChannels
@@ -175,23 +136,31 @@ theorem composite_unitYV4_mem_window_channels {lo hi n : ℕ} (hlo : 2 ≤ lo)
   exact ⟨⟨hm_pr.two_le, hm_le_hi⟩,
     (Topologies.Domains.PvenDomains.c04_prime_iff_unit_terminal hm_pr.two_le).1.mp hm_pr⟩
 
-/-- Promotes a `buildFTDMLocalWindowSet A lo hi hlo` window into a composable `ScopedFTDMCarrier A`. -/
-def FTDMLocalWindowSet.toScopedCarrier {A lo hi : ℕ}
-    (_L : FTDMLocalWindowSet A lo hi) (hlo : 2 ≤ lo) : ScopedFTDMCarrier A :=
-  let W := buildFTDMLocalWindowSet A lo hi hlo
-  { carrier := W.carrier
+def buildFTDMLocalWindowSet (A lo hi : ℕ) (hlo : 2 ≤ lo) : FTDMLocalWindowSet A lo hi :=
+  let C := Finset.Icc lo hi
+  let P_set := C.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+  let Comp_set := C.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
+  { carrier := C
+    activeChannels := (Finset.Icc 2 (Topologies.Domains.NaturalNumbers.isqrtExec hi)).filter
+      (fun q => Topologies.Domains.PvenDomains.detectionZeroSupport q == ∅)
+    primeSet := P_set
+    compositeSet := Comp_set
+    lpfFiber := fun q => Comp_set.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
+    gpfFiber := fun g => Comp_set.filter (fun n => FlickerWaveform.ExactFlicker.gpfMaxPrime n = g)
+    speciesFiber := fun sp => C.filter
+      (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
+    pseudo9Fiber := fun ps => C.filter
+      (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = ps)
+    primeRailFiber := fun rail => P_set.filter
+      (fun n => ExactSpecies.FourRailPrimeSpecies.mod12PrimeRailOf n = some rail)
+    deconstruction := FTDMWaveform.buildFTDMWindowDeconstruction C
+    sampleAt := decodeFTDMSample A
+    h_carrier := rfl
     h_pos := fun _ hn => hlo.trans (Finset.mem_Icc.mp hn).1
-    activeChannels := W.activeChannels
-    primeSet := W.primeSet
-    compositeSet := W.compositeSet
-    lpfFiber := W.lpfFiber
-    gpfFiber := W.gpfFiber
-    speciesFiber := W.speciesFiber
-    pseudo9Fiber := W.pseudo9Fiber
-    primeRailFiber := W.primeRailFiber
-    sampleAt := W.sampleAt
-    h_disj := W.h_disj
-    h_union := W.h_union
+    h_disj := Finset.disjoint_filter.mpr (fun _ _ h1 h2 => by simp [h1] at h2)
+    h_union := by
+      ext n; simp only [C, P_set, Comp_set, Finset.mem_union, Finset.mem_filter]
+      by_cases hd : Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅ <;> simp [hd]
     h_prime := rfl
     h_comp := rfl
     h_act := fun _ hn => composite_unitYV4_mem_window_channels hlo hn
@@ -201,6 +170,61 @@ def FTDMLocalWindowSet.toScopedCarrier {A lo hi : ℕ}
     h_pseudo9 := fun _ => rfl
     h_primeRail := fun _ => rfl
     h_sample := rfl }
+
+/-- **Composable Structure-Preserving Sub-Carrier (`ScopedFTDMCarrier`, `v1.5.5`):**
+    Retains all FTDM fibers, active LPF channels, and `decodeFTDMSample` invariants across Stage 6–8 scoping filters! -/
+structure ScopedFTDMCarrier (A : ℕ) where
+  carrier : Finset ℕ
+  h_pos : ∀ n ∈ carrier, 2 ≤ n
+  activeChannels : Finset ℕ
+  primeSet : Finset ℕ
+  compositeSet : Finset ℕ
+  lpfFiber : ℕ → Finset ℕ
+  gpfFiber : ℕ → Finset ℕ
+  speciesFiber : ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14 → Finset ℕ
+  pseudo9Fiber : ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9 → Finset ℕ
+  primeRailFiber : ExactSpecies.FourRailPrimeSpecies.Mod12PrimeRail → Finset ℕ
+  sampleAt : ℕ → FTDMCodedSample A
+  h_disj : Disjoint primeSet compositeSet
+  h_union : primeSet ∪ compositeSet = carrier
+  h_prime : primeSet = carrier.filter (fun n => Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅)
+  h_comp : compositeSet = carrier.filter (fun n => !(Topologies.Domains.PvenDomains.detectionZeroSupport n == ∅))
+  h_act : ∀ n ∈ compositeSet, Topologies.Domains.PvenDomains.unitYV4 n ∈ activeChannels
+  h_lpf : ∀ q, lpfFiber q = compositeSet.filter (fun n => Topologies.Domains.PvenDomains.unitYV4 n = q)
+  h_gpf : ∀ g, gpfFiber g = compositeSet.filter (fun n => FlickerWaveform.ExactFlicker.gpfMaxPrime n = g)
+  h_species : ∀ sp, speciesFiber sp = carrier.filter
+    (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = sp)
+  h_pseudo9 : ∀ ps, pseudo9Fiber ps = carrier.filter
+    (fun n => ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = ps)
+  h_primeRail : ∀ rail, primeRailFiber rail = primeSet.filter
+    (fun n => ExactSpecies.FourRailPrimeSpecies.mod12PrimeRailOf n = some rail)
+  h_sample : sampleAt = decodeFTDMSample A
+
+/-- Promotes a `FTDMLocalWindowSet A lo hi` window into a composable `ScopedFTDMCarrier A`. -/
+def FTDMLocalWindowSet.toScopedCarrier {A lo hi : ℕ}
+    (L : FTDMLocalWindowSet A lo hi) (hlo : 2 ≤ lo) : ScopedFTDMCarrier A :=
+  { carrier := L.carrier
+    h_pos := fun _ hn => hlo.trans (Finset.mem_Icc.mp (L.h_carrier ▸ hn)).1
+    activeChannels := L.activeChannels
+    primeSet := L.primeSet
+    compositeSet := L.compositeSet
+    lpfFiber := L.lpfFiber
+    gpfFiber := L.gpfFiber
+    speciesFiber := L.speciesFiber
+    pseudo9Fiber := L.pseudo9Fiber
+    primeRailFiber := L.primeRailFiber
+    sampleAt := L.sampleAt
+    h_disj := L.h_disj
+    h_union := L.h_union.trans L.h_carrier.symm
+    h_prime := L.h_prime
+    h_comp := L.h_comp
+    h_act := L.h_act
+    h_lpf := L.h_lpf
+    h_gpf := L.h_gpf
+    h_species := L.h_species
+    h_pseudo9 := L.h_pseudo9
+    h_primeRail := L.h_primeRail
+    h_sample := L.h_sample }
 
 /-- Filters a `ScopedFTDMCarrier A` by any computable sample predicate while preserving all fibers & invariants. -/
 def ScopedFTDMCarrier.filterBy {A : ℕ} (S : ScopedFTDMCarrier A)
@@ -363,7 +387,10 @@ private theorem mod12PrimeRailOf_eq_some_iff_residue (n : ℕ)
       have hb11 : (n % 12 == 11) = false := beq_false_of_ne h11
       rw [hb1, hb5, hb7, hb11]; simp [h11]
 
-open Classical in
+local instance instDecidablePredMemUnifiedPrimeCarrier :
+    DecidablePred (· ∈ PrimePulseGenerator.FTDMPrimeSourceGenerator.UnifiedPrimeCarrier) :=
+  fun n => inferInstanceAs (Decidable (Nat.Prime n))
+
 theorem mkFTDMLocalWindowSet (A : ℕ) {lo hi : ℕ} (hlo : 2 ≤ lo) :
     let L := buildFTDMLocalWindowSet A lo hi hlo
     L.carrier = Finset.Icc lo hi ∧

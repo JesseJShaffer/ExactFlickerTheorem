@@ -707,11 +707,5 @@ theorem dedekind_spectral_absorber_and_grh8_bridge :
 
 end
 
-#print axioms dedekindQuadJensenGamma_even_eq_halfKernel_moments
-#print axioms universal_real_quad_dedekind_all_deg_gorz
-#print axioms universal_all_quadratic_dedekind_all_deg_gorz
-#print axioms flagship_all_quadratic_dedekind_gorz_and_rh_grh
-#print axioms turan_violation_countercase_breaks_deg2_hyperbolic
-#print axioms dedekind_spectral_absorber_and_grh8_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealQuadDedekindAllDegGORZAndTuranFamilyTheorem

@@ -1,6 +1,10 @@
 import Goldbach.Research.MirroredMUR.MovingDonorWindow
 import Goldbach.Research.PairedContinuation.PrimorialWaveStage19
 import Mathlib.Tactic.Primality
+import Mathlib.NumberTheory.Divisors
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.Data.Nat.Squarefree
 
 /-! Two distinct physical donor rows for every even boundary offset through
 420 at 23#. The lower signal is tested only below 29². Distinct residues
@@ -22,12 +26,12 @@ def stage23DonorDistances : List ℕ :=
 
 private theorem wavelength : primorialUpTo 23=223092870 := by rfl
 
-private theorem nextSource : IsNextPrimeAboveCutoff 23 29 := by
+theorem nextSource : IsNextPrimeAboveCutoff 23 29 := by
   refine ⟨by norm_num,by norm_num,?_⟩
   intro p lo hi prime
   interval_cases p <;> norm_num at prime
 
-private def lowerClear (c d : ℕ) : Prop :=
+def lowerClear (c d : ℕ) : Prop :=
   2≤c+d ∧ c+d<29^2 ∧ (c+d).Coprime 223092870
 
 private instance (c d : ℕ) : Decidable (lowerClear c d) := by unfold lowerClear; infer_instance
@@ -71,7 +75,7 @@ private theorem phaseTree_sound :
     simp only [phaseTree, Bool.and_eq_true] at h
     rcases lt_or_ge i (s + 2 ^ d) with hlt | hge
     · exact phaseTree_sound d s i h.1 hlo hlt
-    · exact phaseTree_sound d (s + 2 ^ d) i h.2 hge (by rw [pow_succ] at hhi; lia)
+    · exact phaseTree_sound d (s + 2 ^ d) i h.2 hge (by rw [pow_succ] at hhi; linarith)
 
 private theorem phaseTree_c0 : phaseTree 6 0 = true := rfl
 private theorem phaseTree_c1 : phaseTree 6 64 = true := rfl
@@ -87,8 +91,8 @@ private theorem phaseTable_at {i : ℕ} (hi : i < 211) :
       · exact phaseTree_sound 6 64 i phaseTree_c1 h1 h2
       · rcases lt_or_ge i 192 with h3 | h3
         · exact phaseTree_sound 6 128 i phaseTree_c2 h2 h3
-        · exact phaseTree_sound 5 192 i phaseTree_c3 h3 (by lia)
-  have hble : Nat.ble i 210 = true := Nat.ble_eq_true_of_le (by lia)
+        · exact phaseTree_sound 5 192 i phaseTree_c3 h3 (lt_trans hi (by norm_num))
+  have hble : Nat.ble i 210 = true := Nat.ble_eq_true_of_le (Nat.le_of_lt_succ hi)
   simpa only [phaseCheckAt, hble, ↓reduceIte] using hc
 
 private theorem limitsTable : stage23DonorDistances.all
@@ -100,7 +104,7 @@ private theorem distance_limits_full {d : ℕ} (member : d∈stage23DonorDistanc
   simp only [Bool.and_eq_true, Nat.ble_eq, beq_iff_eq] at h
   exact ⟨h.1.1, h.1.2, h.2⟩
 
-private theorem distance_limits {d : ℕ} (member : d∈stage23DonorDistances) :
+theorem distance_limits {d : ℕ} (member : d∈stage23DonorDistances) :
     d≤509 ∧ d.Coprime 223092870 :=
   (distance_limits_full member).2
 
@@ -159,16 +163,16 @@ private theorem old_prime {d : ℕ} (member : d∈stage23DonorDistances) : (2230
       .lucas {root := 11, primeFactors := [2,3,5,17,29,419]},
       .lucas {root := 2, primeFactors := [2,11,19]}])
 
-private theorem lower_prime {c d : ℕ} (h : lowerClear c d) : (c+d).Prime := by
+theorem lower_prime {c d : ℕ} (h : lowerClear c d) : (c+d).Prime := by
   obtain ⟨two,small,unit⟩ := h
   exact (companion_before_next_square nextSource two small).mpr (Or.inr (wavelength ▸ unit))
 
-private theorem two_distances {c : ℕ} (even : c%2=0) (hi : c≤420) :
+theorem two_distances {c : ℕ} (even : c%2=0) (hi : c≤420) :
     ∃ d∈stage23DonorDistances, ∃ e∈stage23DonorDistances,
       (c+d).Prime ∧ (c+e).Prime ∧ d%29≠e%29 := by
   have hdiv := Nat.div_add_mod c 2
   rw [even, Nat.add_zero] at hdiv
-  have bit := phaseTable_at (i := c / 2) (by lia)
+  have bit := phaseTable_at (i := c / 2) ((Nat.div_lt_iff_lt_mul Nat.zero_lt_two).mpr (by linarith))
   rw [hdiv] at bit
   obtain ⟨d,hd,e,he,diff⟩ := twoClasses_sound bit
   obtain ⟨ld,cd⟩ := List.mem_filter.mp hd
@@ -183,28 +187,12 @@ theorem stage23_two_winners {A c : ℕ} (hA : 0<A) (even : c%2=0) (hi : c≤420)
   have win (t : ℕ) (ht : t∈stage23DonorDistances) (low : (c+t).Prime) :
       c+t∈frameWinners A (223092870+c) := by
     have size := (distance_limits ht).1
-    have hit := (boundary_winner hA (by lia : t≤223092870) (old_prime ht)).mpr low
-    rwa [min_eq_right (by lia)] at hit
+    have hit := (boundary_winner hA (by linarith : t≤223092870) (old_prime ht)).mpr low
+    rwa [min_eq_right (Nat.le_sub_of_add_le (by linarith))] at hit
   apply Finset.one_lt_card.mpr
   exact ⟨c+d,win _ hd pd,c+e,win _ he pe,fun eq => diff (by rw [Nat.add_left_cancel eq])⟩
 
-/-- Each prescribed offset recurs with a member of the original donor bank,
-at arbitrarily large boundary copies of every incoming multiplier class. -/
-theorem stage23_each_incoming_phase {c : ℕ} (even : c%2=0) (hi : c≤420) (j limit : ℕ) :
-    ∃ k>limit, k%29=j%29 ∧ ∃ t∈stage23DonorDistances, t≤223092870*k ∧ (223092870*k-t).Prime ∧
-      ∀ A, 0<A → min (223092870*k-t) (c+t)∈frameWinners A (223092870*k+c) := by
-  obtain ⟨d,hd,e,he,pd,pe,diff⟩ := two_distances even hi
-  obtain ⟨dl,ud⟩ := distance_limits hd
-  obtain ⟨el,ue⟩ := distance_limits he
-  obtain ⟨k,big,index,t,mem,phys,prime,hit⟩ := two_distance_continuance (by norm_num)
-    nextSource.1 (by lia) (by lia) ud ue pd pe diff j limit
-  refine ⟨k,big,index,t,?_,phys,prime,hit⟩
-  simp only [Finset.mem_insert,Finset.mem_singleton] at mem
-  rcases mem with rfl | rfl
-  · exact hd
-  · exact he
-
-private def supportedIndices (d : ℕ) : Finset ℕ :=
+def supportedIndices (d : ℕ) : Finset ℕ :=
   (Finset.range 211).filter (fun i => lowerClear (2*i) d)
 
 private def countTree (d : ℕ) : ℕ → ℕ → ℕ
@@ -231,7 +219,7 @@ private theorem countTree_eq_sum (d : ℕ) :
       intro x hx1 hx2
       have h1 := (Finset.mem_Ico.mp hx1).2
       have h2 := (Finset.mem_Ico.mp hx2).1
-      lia
+      linarith
     rw [hsplit, Finset.sum_union hdisj]
 
 private theorem supportedIndices_card_eq_countTree (d : ℕ) :
@@ -241,7 +229,7 @@ private theorem supportedIndices_card_eq_countTree (d : ℕ) :
   rw [← Finset.sum_subset hsub]
   · simp only [supportedIndices, Finset.card_filter]
     refine Finset.sum_congr rfl fun i hi => ?_
-    have hble : Nat.ble i 210 = true := Nat.ble_eq_true_of_le (by have := Finset.mem_range.mp hi; lia)
+    have hble : Nat.ble i 210 = true := Nat.ble_eq_true_of_le (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
     simp only [hble, Bool.true_and]
     by_cases h : lowerClear (2 * i) d
     · have hb := (lowerClearBool_iff (2 * i) d).mpr h
@@ -253,12 +241,12 @@ private theorem supportedIndices_card_eq_countTree (d : ℕ) :
       simp [h, hb]
   · intro i _ hi
     have hgt : 210 < i := by
-      have : ¬ i < 211 := fun h => hi (Finset.mem_range.mpr h)
-      lia
+      have : 211 ≤ i := le_of_not_gt fun h => hi (Finset.mem_range.mpr h)
+      linarith
     have hble : Nat.ble i 210 = false := by
       cases h : Nat.ble i 210
       · rfl
-      · have := Nat.ble_eq.mp h; lia
+      · exact False.elim (Nat.not_lt_of_ge (Nat.ble_eq.mp h) hgt)
     simp [hble]
 
 private theorem cnt43_0 : countTree 43 6 0 = 26 := rfl
@@ -271,37 +259,12 @@ private theorem cnt61_1 : countTree 61 6 64 = 23 := rfl
 private theorem cnt61_2 : countTree 61 6 128 = 21 := rfl
 private theorem cnt61_3 : countTree 61 6 192 = 6 := rfl
 
-private theorem shared_counts : (supportedIndices 43).card=77 ∧ (supportedIndices 61).card=75 := by
+theorem shared_counts : (supportedIndices 43).card=77 ∧ (supportedIndices 61).card=75 := by
   rw [supportedIndices_card_eq_countTree 43, supportedIndices_card_eq_countTree 61]
   have hfold (d : ℕ) :
       countTree d 8 0 = (countTree d 6 0 + countTree d 6 64) + (countTree d 6 128 + countTree d 6 192) := rfl
   rw [hfold 43, hfold 61, cnt43_0, cnt43_1, cnt43_2, cnt43_3, cnt61_0, cnt61_1, cnt61_2, cnt61_3]
   exact ⟨rfl, rfl⟩
-
-/-- A single new physical copy and a single donor serve at least 75 offsets
-simultaneously, arbitrarily far out on any specified multiplier phase. -/
-theorem stage23_simultaneous_offsets (j limit : ℕ) :
-    ∃ k>limit, k%29=j%29 ∧ ∃ d∈({43,61} : Finset ℕ), (223092870*k-d).Prime ∧
-      ∃ S ⊆ Finset.range 211, 75≤S.card ∧ ∀ i∈S, ∀ A, 0<A →
-        min (223092870*k-d) (2*i+d)∈frameWinners A (223092870*k+2*i) := by
-  let base := 223092870*(j+29)
-  have atLeast : 223092870≤base := by dsimp [base]; lia
-  have live : ∃ d∈({43,61} : Finset ℕ), ¬29∣base-d := by
-    by_cases strike : 29∣base-43
-    · refine ⟨61,by simp,fun other => ?_⟩
-      have clash := ((Nat.modEq_iff_dvd' (by lia : 43≤base)).mpr strike).trans
-        ((Nat.modEq_iff_dvd' (by lia : 61≤base)).mpr other).symm
-      have different : ¬Nat.ModEq 29 43 61 := by change 43%29≠61%29; norm_num
-      exact different clash
-    · exact ⟨43,by simp,strike⟩
-  obtain ⟨d,member,clear⟩ := live
-  have options : d=43 ∨ d=61 := by simpa only [Finset.mem_insert,Finset.mem_singleton] using member
-  have bank : d∈stage23DonorDistances := by rcases options with rfl | rfl <;> simp [stage23DonorDistances]
-  have size : 75≤(supportedIndices d).card := by rcases options with rfl | rfl <;> have := shared_counts <;> lia
-  obtain ⟨dl,unit⟩ := distance_limits bank
-  obtain ⟨k,big,index,_,upper,hits⟩ := donor_recurrence (by norm_num) nextSource.1 (by lia) unit clear limit
-  exact ⟨k,big,index,d,member,upper,supportedIndices d,Finset.filter_subset ..,size,
-    fun i hi A pos => hits A pos (2*i) (lower_prime (Finset.mem_filter.mp hi).2)⟩
 
 /-- Every multiplier class also has unbounded copies where all sixteen old
 distances have a proper divisor at once, regardless of the lower offset. -/
@@ -314,18 +277,18 @@ theorem stage23_blocked_copies (j limit : ℕ) :
   have pos : 1≤M*19 := by
     have rem : (M*19)%29=1 := unit
     by_contra hlt
-    have h0 : M * 19 = 0 := by lia
+    have h0 : M * 19 = 0 := Nat.lt_one_iff.mp (Nat.lt_of_not_ge hlt)
     rw [h0] at rem; norm_num at rem
   have bound := Nat.mul_le_mul_right (j+29*(limit+1)) pos
   rw [Nat.one_mul] at bound
-  have big : limit<k := by dsimp [k]; lia
+  have big : limit<k := by dsimp [k]; linarith
   have same : Nat.ModEq 29 (j+29*(limit+1)) j := by simp [Nat.ModEq,Nat.add_mul_mod_self_left]
   have index : Nat.ModEq 29 k j := by simpa only [k,Nat.one_mul] using unit.mul same
   refine ⟨k,big,index,?_⟩
   intro d hd
   obtain ⟨two,small,_⟩ := distance_limits_full hd
   have multiple : d∣M := List.dvd_prod hd
-  apply donor_blocked_on_multiple two (by lia)
+  apply donor_blocked_on_multiple two (by linarith)
   exact (multiple.trans (dvd_mul_right M 19)).trans (dvd_mul_right (M*19) _)
 
 /-- The last miss of the 31² replay has a two-residue certificate in the
@@ -365,22 +328,24 @@ theorem goldbach_through_223093290 {E : ℕ} (hl : 4≤E) (hi : E≤223093290)
   · exact goldbach_through_223092868 hl old he
   · have hge : 223092870 ≤ E := by
       have hne : E ≠ 223092869 := by intro h9; rw [h9] at he; norm_num at he
-      lia
+      have hgt : 223092869 ≤ E := Nat.lt_of_not_ge old
+      have hlt : 223092869 < E := lt_of_le_of_ne hgt hne.symm
+      linarith
+    have hsub : E - 223092870 + 223092870 = E := Nat.sub_add_cancel hge
     have hceven : (E - 223092870) % 2 = 0 := by
-      have hsub := Nat.sub_add_cancel hge
       have hm : ((E - 223092870) % 2 + 223092870 % 2) % 2 = E % 2 := by rw [← Nat.add_mod, hsub]
       rw [he] at hm; norm_num at hm; exact hm
-    have h := stage23_two_winners (c := E-223092870) Nat.one_pos hceven (by lia)
-    rw [show 223092870+(E-223092870)=E by lia] at h
-    exact (frameWinners_nonempty_iff_goldbach Nat.one_pos _).mp (Finset.card_pos.mp (by lia))
+    have h := stage23_two_winners (c := E-223092870) Nat.one_pos hceven (by linarith)
+    rw [Nat.add_sub_of_le hge] at h
+    exact (frameWinners_nonempty_iff_goldbach Nat.one_pos _).mp (Finset.card_pos.mp (by linarith))
 
 theorem stage23_previous_bitmap {P Q s : ℕ} (hp : P.Prime) (h3 : 3≤P)
     (next : IsNextPrimeAboveCutoff P Q) (stop : P+3+2*s≤Q+1) (hi : P+3+2*s≤223093290) :
     (ForwardBitmapStepping.shiftedOverlapHits P s).Nonempty ∧ bitmapRemainder P s=0 := by
-  have odd := hp.eq_two_or_odd.resolve_left (by lia : P≠2)
+  have odd := hp.eq_two_or_odd.resolve_left (by linarith : P≠2)
   have heven : (P + 3 + 2 * s) % 2 = 0 := by
     rw [Nat.add_mod (P + 3) (2 * s), Nat.add_mod P 3, odd, Nat.mul_mod_right]
-  have hit := (legal_bitmap_iff_pair hp h3 next stop).mpr (goldbach_through_223093290 (by lia) hi heven)
+  have hit := (legal_bitmap_iff_pair hp h3 next stop).mpr (goldbach_through_223093290 (by linarith) hi heven)
   exact ⟨hit,(bitmap_remainder_zero_iff hp h3 next stop).mpr hit⟩
 
 theorem binary_from_residual_integer_slack
@@ -392,7 +357,7 @@ theorem binary_from_residual_integer_slack
   by_cases old : P+3+2*s≤223093290
   · exact (stage23_previous_bitmap hp h3 next stop old).1
   · exact (bitmap_remainder_zero_iff hp h3 next stop).mp
-      (below_first_even_slot.mp (tail P Q s hp h3 next (by lia) stop composite))
+      (below_first_even_slot.mp (tail P Q s hp h3 next (Nat.lt_of_not_ge old) stop composite))
 
 theorem binary_from_activation_above_111546645
     (active : ExactFlickerGeneralizedGoldbachBinary.MidpointWaveActivationAbove 111546645) :
@@ -400,35 +365,38 @@ theorem binary_from_activation_above_111546645
   apply ExactFlickerGeneralizedGoldbachBinary.binary_goldbach_from_wave_activation_and_ftdm_selector
     (A := 1) (W := 1) le_rfl Nat.one_pos _ active
   intro M hlo hhi
-  exact goldbach_through_223093290 (by lia) (by lia) (Nat.mul_mod_right 2 M)
+  exact goldbach_through_223093290 (by linarith) (by linarith) (Nat.mul_mod_right 2 M)
 
 theorem three_small_primes_through_223093297 {A B N : ℕ} (hn : 7≤N) (hi : N≤223093297)
     (ho : N%2=1) : ∃ t∈({3,5,7} : Finset ℕ), TernaryContinuance.ThirdAt A B N t := by
   by_cases old : N≤223092875
   · exact three_small_primes_through_223092875 hn old ho
-  · have hN7_even : (N - 7) % 2 = 0 := by
-      have hsub := Nat.sub_add_cancel (by lia : 7 ≤ N)
+  · have hge : 223092876 ≤ N := Nat.lt_of_not_ge old
+    have hsub : N - 7 + 7 = N := Nat.sub_add_cancel hn
+    have hN7_even : (N - 7) % 2 = 0 := by
       have hm : ((N - 7) % 2 + 7 % 2) % 2 = N % 2 := by rw [← Nat.add_mod, hsub]
       rw [ho] at hm
       have hlt := Nat.mod_lt (N - 7) Nat.zero_lt_two
       generalize hx : (N - 7) % 2 = x at hlt hm
       interval_cases x <;> simp_all
-    exact ⟨7,by simp,by norm_num,by lia,(PairedFTDMWave.pulsePrimePairs_iff_goldbach ..).mpr
-      (goldbach_through_223093290 (by lia) (by lia) hN7_even)⟩
+    exact ⟨7,by simp,by norm_num,by linarith,(PairedFTDMWave.pulsePrimePairs_iff_goldbach ..).mpr
+      (goldbach_through_223093290 (by linarith) (by linarith) hN7_even)⟩
 
 theorem ternary_through_319093301 {N : ℕ} (hn : 7≤N) (hi : N≤319093301)
     (ho : N%2=1) : IsThreeUnifiedPrimeSum N := by
   by_cases old : N≤319092879
   · exact ternary_through_319092879 hn old ho
-  · have hNeven : (N - 96000011) % 2 = 0 := by
-      have hsub := Nat.sub_add_cancel (by lia : 96000011 ≤ N)
+  · have hge : 319092880 ≤ N := Nat.lt_of_not_ge old
+    have h96_le : 96000011 ≤ N := by linarith
+    have hsub : N - 96000011 + 96000011 = N := Nat.sub_add_cancel h96_le
+    have hNeven : (N - 96000011) % 2 = 0 := by
       have hm : ((N - 96000011) % 2 + 96000011 % 2) % 2 = N % 2 := by rw [← Nat.add_mod, hsub]
       rw [ho] at hm
       have hlt := Nat.mod_lt (N - 96000011) Nat.zero_lt_two
       generalize hx : (N - 96000011) % 2 = x at hlt hm
       interval_cases x <;> simp_all
-    obtain ⟨w⟩ := goldbach_through_223093290 (E := N-96000011) (by lia) (by lia) hNeven
+    obtain ⟨w⟩ := goldbach_through_223093290 (E := N-96000011) (by linarith) (by linarith) hNeven
     exact ⟨96000011,w.p₁,w.p₂,by change Nat.Prime 96000011; norm_num,w.hp₁,w.hp₂,
-      by have := w.h_sum; lia⟩
+      by have := w.h_sum; linarith⟩
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

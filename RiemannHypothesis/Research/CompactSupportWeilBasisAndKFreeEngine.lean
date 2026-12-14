@@ -254,8 +254,5 @@ theorem compactSupport_pole_annihilation_and_fejer_bochner_posSemidef :
 
 end
 
-#print axioms kFree_vonMangoldt_recombination_invariance
-#print axioms compactSupport_weilPrime_exact_finite_truncation_and_grh8_split
-#print axioms compactSupport_pole_annihilation_and_fejer_bochner_posSemidef
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompactSupportWeilBasisAndKFreeEngine

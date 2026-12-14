@@ -402,28 +402,5 @@ theorem triangle13_of_bounds (h : PhysicalBounds) (d n : ℕ) (hDn : d + n ≤ 1
 
 end
 
-#print axioms sum_equal_windows
-#print axioms simpson_windows
-#print axioms moment_of_simpson_windows
-#print axioms checked_window
-#print axioms join_bounds
-#print axioms moment_seal
-#print axioms margins0
-#print axioms margins1
-#print axioms margins2
-#print axioms margins3
-#print axioms margins4
-#print axioms margins5
-#print axioms margins6
-#print axioms margins7
-#print axioms margins8
-#print axioms margins9
-#print axioms margins10
-#print axioms margins11
-#print axioms margins12
-#print axioms margins13
-#print axioms alternating_signs
-#print axioms row13_of_bounds
-#print axioms triangle13_of_bounds
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiDegree13SimpsonAdapterEngine

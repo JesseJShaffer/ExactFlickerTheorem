@@ -201,11 +201,5 @@ theorem langlands_xi_chi4_chi12_triangle13 (d n : ℕ) (hd : 1 ≤ d) (h : d + n
 
 end
 
-#print axioms physicalBounds
-#print axioms xi_degree13
-#print axioms xi_triangle13
-#print axioms dedekind_qi_triangle13
-#print axioms dedekind_qsqrt3_triangle13
-#print axioms langlands_xi_chi4_chi12_triangle13
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiDegree13AndDedekindTriangleTheorem

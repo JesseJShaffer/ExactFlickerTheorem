@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.1.0",
+  "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
+  "snapshot_date": "2026-12-09",
+  "repo_head_committed": "e4e5434d base -> v3.21.0 / Pillar 38 Pure-Discrete Consolidation + V4 Capstone Rollover consolidated in working tree",
+  "installed_version": "v3.21.0",
+  "live_in_flight": {
+    "stage_I_sealed": "Pillar 38 Pure-Discrete Consolidation + V4 Capstone Rollover (ExactFlickerTheorem v3.21.0: Run 49 [PASS, 24/24 gates, 44/44 crosscheck keys, 74/74 W_SET, 18/18 Goldbach MUR] + separately preserved Borma Rounds 7.5 / 7.5.1 / 7.6 [84+107+136=327 SHA256SUMS OK, 0 AST violations, 0 overcredits, 5/7 exact Goldbach configs, 3,230/7,076 wide-shell star recoveries] + P38-PF01 [172 canonical modules = 157 pure discrete / 15 quarantined R/C]: 46-M1a KuramaTails1To8MultiplicityTwoPassAndP38BandSplitBridge [479L, 70,680 B, 13 audited decls], 46-M1b FlickerCosetStrideLockTiltedStripAndRoute2CoupledPvenBridge [498L, 80,800 B, 18 audited decls], 46-M1c BilateralM3CompulsoryOverlapDisjointSemiprimeAndBonferroniBridge [550L, 146,192 B, 47 audited decls], 46-M3 Pillar38Run49BormaR76V321MasterBundle [107L, 54,088 B, 2 audited decls], & 46-CAP ExactFlickerFrameworkV4MasterCapstone [97L, 12,256 B, 3 audited decls, 39 conjuncts over frozen 884L V3MasterCapstone]; ALL 5 Pillar 38 .olean <= 146,192 B < 180 KiB; 0 R/C, 0 Classical, 0 forbidden tokens; 5,119 AxiomAudit checks [5,036 + 83]; 810 research files [667 zero-debt / 143 baselined lia-only, 7/9 entire research dirs 100% zero-debt, 0 built omega across ALL 982 built Lean files]; 675 guardrails [section 4.34 #664-#675: P38-PF01, R75-GUARD-{AXIS-BOX,SPAN-ALIAS,TILT-COST,2CORE-CAP}, R49-GUARD-01..04, R76-GUARD-{BOTH-CHANGE,BLOCK-SUM}, R49-GUARD-06]; SKILL.md untouched; 45-M2b remains deferred to Pillar 37.1)",
+    "stage_II_sealed": "Tachikoma Run 49 (Cold-Start Auditor PASS, 24/24 gates, 20/20 NFF-LAW-2c+, 44/44 CROSSCHECK_R49_BORMA75.json keys, 74/74 pure-set dynamic checks, 11-scale 10k..10M drift, 18/18 Goldbach MUR, 15-depth P37-D jet) + Borma Rounds 7.5 / 7.5.1 / 7.6 (84+107+136=327 SHA256SUMS OK, 0 AST violations, 0 overcredits, 5/7 exact Goldbach configs, 3,230/7,076 non-aliasing wide-shell star recoveries, 116 both-change collisions at 100M z=251, 869 diagonal credits at 9,999,870) preserved strictly separately + Run 48A/48B + Saito v33A/v33B + GENERATOR_RECONCILIATION_RECEIPT.json + Run 47 + Saito v32 + FirstIncidenceWaveLab v1/v2 + Historical Recovery + Run 46 + Saito v31 + Run 45 + Saito v30 + Run 44 + Saito v29 + Run 43 + Saito v28 + Run 42 + Run 41 + Saito v26-v27 + Run 40A/40B + Saito v23-v25 + Run 39A-39C + Saito v12-v22.5 + Astra Phase 4-6 + Run 38",
+    "astra_and_saito": "Canonical Stage-2 #171 & Stage-6 #160-#172 + Pillar 37 (#171, #172, 45-M1a/b/c, 45-M2a, 45-M3) + Pillar 38 (46-M1a/b/c, 46-M3, 46-CAP V4 Capstone) promoted cleanly with ZERO touches inside #001-#172, 42-M1a, 44-M1c/d, 45-M1a/b/c, 45-M2a, 45-M3, Pillar 19, lakefile.toml, lake-manifest.json, LegendreClosure/**, research/**, _a_NOTES/**, .agents/skills/geode-skills/SKILL.md, frozen 875L/884L Capstones, or frozen 841L ExternalMathStage10CrossWiringBridge; MacroStripCertificateV2.prime_floor_with_multiplicity + two-pass peeling preserving PF-03 parallel edges + P38-PF01 + leastSourceNonOwnerDebits_eq_overlapCredit (20-M2 cross-link) + wide_shell_non_aliasing_span_guard (46-M1a); cofactor-stride locking + occupiedCoset_projection + frozen_prefix_delta_periodic + signed both-lobe tilted strip & R75-GUARD-AXIS-BOX + variable_window_deletion_monotonicity + Route-2 symbolic coupled-Pven & compressed subwave Legendre placement + pure-Q P37-D dyadic jet isolated from SEAL_PERMANENT_NARROW_G8 (46-M1b); partner-general bilateral core (bilatGood=physicalPAPASet, #086 embedding, Twin/Polignac) + cubic-threshold disjoint semiprime LPF pairs U<p0^3 (twin_bilateral_diagonal_empty) + bilateral_collision_split (R76-GUARD-BOTH-CHANGE) + bonferroni2_bilateral_blockSum_overlap_lower (R76-GUARD-BLOCK-SUM) + bilateral_target_divisor_diagonal_credit (257|9999870) + M3 overlap floors + strictly separated Run 49 vs Borma R7.5-7.6 receipts (46-M1c) machine-sealed in Lean 4.36 with strict 5-Tier Epistemic Producer Classification & separate peer acceptance bookkeeping"
+  },
+  "target_tracking_drop_in_version": "v3.21.0",
+  "strategic_anchor_version": "Tracking/RH_GRH_Countercase_Attack_Plan.md (v14.0 / v3.8.0) + Tracking/GRH_Stage10_Research_Running_Log.md (v3.20.0 / Run 48B+)",
+  "kurama_nine_tails": {
+    "tails_1_to_8_status": "SEALED_IN_v3_2_0_HARDENED_V2_IN_v3_19_0_EXTENDED_IN_v3_21_0 (ExactFlickerFrameworkV4MasterCapstone.lean Pillars 1-38 + Canonical #160-#172: KuramaTails1To8Sealed & KuramaTails1To8HardenedV2 preserved + 46-M1a MacroStripCertificateV2.prime_floor_with_multiplicity & peel_residual_cut_two_pass & P38-PF01 + 46-M1b Route-2/Tilted-Strip/P37-D + 46-M1c Bilateral M3 Overlap/Bonferroni-2 + 46-M3 + 46-CAP)",
+    "tail_9_status": "ISOLATED_OPEN_BOSS_REAIMED (GAP-L1: uniform_all_N_legendre_closed=false; multi-arc 2D/quadratic transport & coupled p*d>2N bilinear phase cancellation below q_curv=floor(N^(3/4)/2) beating singleton enumeration on centered pronic shells [P38-PF01, R75-GUARD-*, R49-GUARD-01..04, PF37-01..05, R47-GUARD-W1-06, KUR-GUARD-01, FLK-GUARD-03])"
+  },
+  "layers": [
+    {
+      "id": "S0.1",
+      "layer": 0,
+      "name": "Discrete Universe and Exact Anchor Family",
+      "set_definition": "U_N = N_{>=1}; A = {N!} U {K(a,L)} U {P_k#} U {(N!)^2}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": []
+    },
+    {
+      "id": "S0.2",
+      "layer": 0,
+      "name": "Wave-Shear Full Coordinate Witness (#010/#013)",
+      "set_definition": "W_{A,d}(x) = (t_wave, r_slot, u_cof, rem) with A*t_wave + r_slot = x = d*u_cof + rem, r_slot < A, rem < d",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.1"]
+    },
+    {
+      "id": "S0.3",
+      "layer": 0,
+      "name": "Newtonian Flicker Atom, Orthogonal Pulse Band and Exact Valuations (V2, 25-M4a, 27-M3d)",
+      "set_definition": "D_p(k; n) = 1_{p^k | n}; H_{p,e} = p*D_{p,e} - D_{p,e-1}; nu_p(n) = sum_{k>=1} D_p(k; n); Omega(n) = sum_p nu_p(n); omega(n) = |{p : D_p(1; n)=1}|",
+      "status": "PROVED_v3.2_SEALED",
+      "depends_on": ["S0.2"]
+    },
+    {
+      "id": "S0.4",
+      "layer": 0,
+      "name": "Square Cutoff Prime Void Set (Sole Primary Composite Boundary)",
+      "set_definition": "P = {n >= 2 : forall d in [2, isqrt(n)], D_d(1; n) = 0}; C = N_{>=2} \\ P",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.3"]
+    },
+    {
+      "id": "S1.1",
+      "layer": 1,
+      "name": "Disjoint LPF First-Ownership Partition (#067)",
+      "set_definition": "C = disjoint_union_{q in P} H_q^LPF, where H_q^LPF = {q*m in C : LPF(m) >= q}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.4"]
+    },
+    {
+      "id": "S1.2",
+      "layer": 1,
+      "name": "Exact Species Partition, V1(+)V2 Depth-5 Readout, RSC e=3 Zeroing and Exact-Onset Ladder (#120, 25-M4b, 26-M2b, 26-M3d, 27-M3a, 27-M4a)",
+      "set_definition": "U_N = {1} (+) P (+) SQ-A (+) P_2 (+) P_3 (+) P-SQ (+) C-A (+) S_{Omega>=4}; (1, pq) \\ {p^2} pure primes; p>=3 [pq, q^2) single-owner pb semiprimes; B < p^2 q exact R_p(B) - S_p(B) - [p^3<=B] = pi_rough(B)",
+      "status": "PROVED_v3.2_SEALED",
+      "depends_on": ["S1.1"]
+    },
+    {
+      "id": "S1.3",
+      "layer": 1,
+      "name": "NativeOmegaV4 Quarter-Turn Rotor",
+      "set_definition": "rho(n) = i^{Omega(n)} in {1, i, -1, -i}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S0.3", "S1.2"]
+    },
+    {
+      "id": "S1.4",
+      "layer": 1,
+      "name": "Half 1 Rational Lemniscate and 24-M5 4-Quadrant Toroidal Embedding (26-M1a/b, 26-M2a, 26-M3b)",
+      "set_definition": "inv3D(j,q,0) = (R*j^3/(j^4+x^2), R*x*j/(j^4+x^2), 0); x in P <-> OuterLobe_x(Q) = empty",
+      "status": "PROVED_v3.1_SEALED",
+      "depends_on": ["S0.4", "S1.1"]
+    },
+    {
+      "id": "S2.L1",
+      "layer": 2,
+      "track": "Legendre",
+      "name": "Single Square Shell, Native-Wheel Quotient-Shear Lift, N=262,144 s=3/2 Clearing, Quadratic Chen N=1,024 M=8 & 5-Wheel Quantile Ladder W=2..2,310 (26-M2b..36-M1d, 37-M1a..d)",
+      "set_definition": "I_N = (N^2, N^2+2N]; universal anchor_wheel_radical_slot_coprimality_iff & factorial_primorial_radical_safety_rule (37-M1b); universal native_wheel_product_lift_shear Q_{pd}=Q_d/p, R_{pd}=R_d+d(Q_d%p), PROVED_EXACT wick_N262144_tent_clears_s_three_halves_exact 6,501^3 < (2*262,144)^2 < 6,502^3 & 100%-Selberg-free quadratic chen_N1024_M8_quadratic_forces_two_primes 71,428,326 > 67,625,952 (37-M1c); PROVED_EXACT 5-wheel strict exceptions W=210 N=33,794,000 (104,119*104,551*104,911) / N=33,794,322 (104,287*104,309*104,987) & W=2310 N=194,335,605 (335,507^3) (37-M1d)",
+      "status": "PROVED_v3.12_SEALED",
+      "depends_on": ["S1.1", "S1.4"]
+    },
+    {
+      "id": "S2.L2",
+      "layer": 2,
+      "track": "Legendre",
+      "name": "Geode Faces, Chiral Catalan Lane Split, Carbonized j_0 Tomography, Fixed-Anchor Decay Ceiling & Pure-Geode Safe-Suffix Floors (27-M2a..36-M1d, 37-M1a..d)",
+      "set_definition": "3K + 3M_1 = 3M_0 + 2M_2 + Q_sq; chiral mod-4 lane square immunity wired to Batch19, carbonized j_0=j-shared separation, 186/186 v19 + 62/72 v20 Grid-B zero-prime collar laws, N=512 0/16 Selberg & 19-33-55-35 chordless 4-cycle pure-Q PSD obstruction (37-M1a); constructive star-overlap capacity (0 Classical) & universal fixed-(W,M) peak-and-decay crossover ceiling (37-M1b); binary-species & chiral Catalan factorization, even triangular Geode validity & long-period cancellation 13/(1,073+1,060) < 1/100 (37-M1c); constructive Nat.find quantile crossing & pure-Geode Bonferroni safe-suffix floors 8,045,368/15,671,201 & 39,604,454/80,763,407 (37-M1d)",
+      "status": "PROVED_v3.12_SEALED",
+      "depends_on": ["S1.2", "S1.3", "S2.L1"]
+    },
+    {
+      "id": "S2.L3",
+      "layer": 2,
+      "track": "Legendre",
+      "name": "Kurama Tails 6-8 + Pillars 20-29: Log-Free B_6, Phase-Anchored Cyclic Tiles, Saito v12-v20 + Native Flicker, LMT-GUARD-09..44 & FLK-GUARD-01..03 Retire-Finite-Loops Verdict (27-M3b..36-M1d, 37-M1a..d)",
+      "set_definition": "P_2*P_3^2 >= 2^N*P_1*P_6^2; Phase-Anchored Cyclic Zero-Mean Tile (narrow LMT-GUARD-16); LMT-GUARD-17..40; Pillar 29 Retire-Finite-Loops Generalization Verdict (37-M1a..d): LMT-GUARD-41/42 retiring uncoupled d<=2N collar LPs & N=512 Selberg/4-cycle; FLK-GUARD-01 Square-Cutoff bank completeness [49,49] & shared-source j_0; FLK-GUARD-02 retiring fixed-(W,M) packing bumps & MST 0 floor gains; LMT-GUARD-43 retiring single-shell M=1 linear sieves; FLK-GUARD-03 isolating coupled p*d>2N marginal projection loss of Q_d%p in R_{pd}=R_d+d(Q_d%p); LMT-GUARD-44 retiring further fixed wheel chases across {2,6,30,210,2310}",
+      "status": "PROVED_v3.12_SEALED",
+      "depends_on": ["S2.L2"]
+    },
+    {
+      "id": "S2.G1",
+      "layer": 2,
+      "track": "Goldbach",
+      "name": "Pure PA-PA Witness Channel and 6-Cardinality OMC Conservation",
+      "set_definition": "W_PA(E) = P_low(E) cap P_up(E); |P_low| = |W_PA| + sum_{q<=isqrt(E)} |H_q^LPF(P_low)|; |W_PA| = |P_low|+|P_up|-|W_win|+|CC|",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S1.1", "S1.2"]
+    },
+    {
+      "id": "S2.G2",
+      "layer": 2,
+      "track": "Goldbach",
+      "name": "V13 Deduplication, Anchored Coset Bisection, Two-Band >8.3176% Zero-PNT Density, 7/9 Directories 100% Zero-Debt Seal (H13-H15) & 100% REPO-WIDE ZERO-OMEGA (27-M2b..31-M1d, H10-H15)",
+      "set_definition": "H - A_miss_y = S_bal + R_rep + 2*T_tri; anchored phase retention & peeled middle; pure-Q two-band >83176073/10^9 & r=12 119447/63970 (GB-GUARD-PIN-01..02); 20M/50M bilateral OMC6, conserved +365,331/103 invariant, 4-species conservation, 9/9 50M mod-12 transfer > 700, GB-GUARD-T9-01..03 (31-M1d); Wave 0 H12 (0 built omega repo-wide!) + H13-H15 scrubbing ALL remaining lia across 7/9 entire research directories (TwinPrimes/Research 39/39, AnalyticLegacy 10/10, Goldbach/Research root 23/23, MirroredMUR 29/29, ProofPathChecks 20/20, TernaryContinuance 10/10, PairedContinuation/Support 4/4 = 135/135 files at 100% ZERO DEBT!)",
+      "status": "PROVED_v3.12_SEALED",
+      "depends_on": ["S2.G1"]
+    },
+    {
+      "id": "S2.T1",
+      "layer": 2,
+      "track": "TwinPrimes",
+      "name": "100% Zero-Debt TwinPrimes/Research (39/39) + Saito_TP1 Mod-30 Bilateral, 2D Geode/Wick (125/89), 10^9 Gap-Interior Duality & Gilbreath 0/2 Row-248 / 99,991 Open-Shell Survival (H13, 35-M1a..d)",
+      "set_definition": "Wave 0 H13 scrubs 116->0 lia across all 9 remaining TwinPrimes/Research/ files (39/39 zero-debt); mod30 bilateral immune [1,2,4,3,6] (rfl), 0/36 PA-PA vs 20/36 one-prime collars, 160 pq^2 controls 39,401/36,163, TP-GUARD-05 (35-M1a); p5_bonf -9+9=0, 2,560 Wick scores 178..250 (125/89), 90/90 locks, 17# P7 99.21-99.24%, 142/853 vs 0/853, TP-GUARD-06 (35-M1b); PROVED_EXACT odd_degree_rank_minorant_dual_upper_sound & gap12_quintuple_counterexample_witness, 10^9 census M_3=7,221, d=90 51,406/58,057, d=210 deg-11 -502,391,854,424/30,753,723 < 0, TP-GUARD-07 (35-M1c); Gilbreath 0/2 row-248 lock, 8 shocks 82..10,210, 99,991 open square shells (last empty 122/133/29, high-band mins 232/232/442), TP-GUARD-08 (35-M1d)",
+      "status": "PROVED_v3.10_SEALED",
+      "depends_on": ["S1.1", "S1.2"]
+    },
+    {
+      "id": "S2.R1",
+      "layer": 2,
+      "track": "RH_GRH",
+      "name": "Critical Strip and #085 Circle-Pencil Bijection",
+      "set_definition": "u(s) = 1 - 1/s bijects L_{1/2} <-> S^1 and Re(s) > 1/2 <-> {|u| < 1}",
+      "status": "PROVED_CANONICAL",
+      "depends_on": ["S1.4"]
+    },
+    {
+      "id": "S2.R2",
+      "layer": 2,
+      "track": "RH_GRH",
+      "name": "Guinand-Weil Contraction, Dedekind arch0, Pure-Q K3/K4/Subthreshold K2+K3 & SECH1/USINH Strip Positivity (25-M1a..32-M2b, 33-M2a..b)",
+      "set_definition": "0 < x^T(D_+ + R_+)x < 2 x^T D_+ x <-> |x^T R_+ x| < x^T D_+ x; pure-Q K3(a=1) global strip positivity (32-M2b); 10 cubic/quartic Laplace theorems, a_min(m) ladder, 120-bit Pell K4 bracket, 7 subthreshold K2+K3 limits (+0.492006 > 0.479166 at 10,007) & ERH-GUARD-16 (33-M2a); 5 SECH/USINH theorems, 48 exact 128-bit ceilings (SECH1_limit 2,361,034 / 4,409), Bochner h(0)>0 barrier, 195 Siegel depths & ERH-GUARD-17 (33-M2b)",
+      "status": "PROVED_v3.8_SEALED",
+      "depends_on": ["S1.2", "S2.R1"]
+    },
+    {
+      "id": "S2.R3",
+      "layer": 2,
+      "track": "ERH_Siegel",
+      "name": "8-Octant RHP Extinction, 13/13 Unconditional Real & Central Nonvanishing (163..100,151) & 6/6 Full Open-Square Biquadratic Closures (26-M4a..32-M2d, 33-M2a..c)",
+      "set_definition": "Zero split primes -> Q1 U Q4 = empty; g(n) = 2*[chi(n)=+1]*(1+chi(a)); ERH-GUARD-03..17; 13/13 unconditional (1/2,1) real-zero exclusions & L(1/2)>0 (163..100,151: 12/13 strip-positive + 100,003 signed 128-bit uniform >= 0.204561500; 5/13 strip-positive central incl. 10,007 +0.3846/+0.4920 & 100,151 +0.6952); 6/6 full open-square (1/2,1)^2 biquadratic closures (5/6 at D_1*D_2, (163,427) closed at 18,362,136 +0.4489) + 2 high pairs (0.7504/0.7867); 78 height sections, 456,365,269 primes @ 100,151^2 & ERH-GUARD-18 (33-M2c)",
+      "status": "PROVED_v3.8_SEALED",
+      "depends_on": ["S1.2", "S2.R1"]
+    }
+  ],
+  "hard_stop_frontier": {
+    "date": "2026-12-09",
+    "summary": "All layers S0.* through S2.* (including Canonical Stage-2 #171 + Stage-6 #160-#172 + Kurama Tails 1-8 Sealed & Hardened V2 + Pillars 20-38: 46-M1a/b/c, 46-M3, ExactFlickerFrameworkV4MasterCapstone [97L] over frozen 884L V3MasterCapstone, plus pure-N/Z/Q Stage-10 45-M2a [with 45-M2b explicitly deferred to Pillar 37.1]) are formally proved and machine-checked in ExactFlickerTheorem v3.21.0 (Pillar 38, 172 canonical + 810 research = 982 built Lean files, 7/9 ENTIRE RESEARCH DIRECTORIES = 135/135 FILES AT 100% ZERO DEBT + 100% REPO-WIDE ZERO-OMEGA, 5,119 AxiomAudit checks [5,036 + 83], 675 guardrails, 0 sorryAx, with strict 5-Tier Epistemic Producer Classification & separate peer acceptance bookkeeping for Run 49 vs Borma Rounds 7.5 / 7.5.1 / 7.6 in Closures.MD section 1.5). Crossing to End Goals requires strictly the 4 missing open producers below (all closure flags false).",
+    "open_gaps": [
+      {
+        "id": "GAP-L1",
+        "track": "Legendre (Kurama Tail 9)",
+        "depends_on": ["S2.L3"],
+        "unlocks": "END-L",
+        "missing_predicate": "Multi-arc 2D/quadratic transport / coupled p*d > 2N bilinear phase cancellation below q_curv = floor(N^(3/4)/2) beating singleton enumeration on centered pronic shells (uniform_all_N_legendre_closed=false; P38-PF01, R75-GUARD-*, R49-GUARD-01..04, PF37-01..05, PF37-R1-*, R47-GUARD-W1-06, KUR-GUARD-01, FLK-GUARD-03)",
+        "right_question": "How do we supply a uniform all-N multi-arc 2D/quadratic phase cancellation / coupled p*d > 2N producer feeding 46-M1a's MacroStripCertificateV2.prime_floor_with_multiplicity & peel_residual_cut_two_pass & leastSourceNonOwnerDebits_eq_overlapCredit, 46-M1b's tilted_lobe_q_interval_cover & symbolic_coupled_pven_survivor_floor & compressed_subwave_diameter_legendre_placement & P37-D algebraic pole jet without axis-box smearing (R75-GUARD-AXIS-BOX), sliver aliasing (R75-GUARD-SPAN-ALIAS), or premature Skill G8 promotion (SEAL_PERMANENT_NARROW_G8)?",
+        "detour_to_avoid": "Axis-aligned LPF boxes (R75-GUARD-AXIS-BOX), sliver address aliasing W > U-L (R75-GUARD-SPAN-ALIAS), confusing tilted-strip visit drops or empty 2-core reductions with compute/prime proofs (R75-GUARD-TILT-COST, R75-GUARD-2CORE-CAP), fixed-theta / fixed-W_k / fixed-small-moduli saturation (R49-GUARD-01..03), cross-band triprime misattribution (P38-PF01), artificial 1->2 arc widening (BLK-R47-01), premature Skill G8 promotion (SEAL_PERMANENT_NARROW_G8), and retired finite loops."
+      },
+      {
+        "id": "GAP-G1",
+        "track": "Goldbach",
+        "depends_on": ["S2.G2"],
+        "unlocks": "END-G",
+        "missing_predicate": "exists E_0 : forall even E >= E_0, uniform symbolic sub-exponential bilateral |CC_{Q_B}| overlap credit / aggregate block-sum & donor-supply producer without O(sqrt(E)) traversal or discovery scans (uniform_all_E_goldbach_closed=false, gb48b_uniform_all_E_goldbach_closed=false; R76-GUARD-BOTH-CHANGE, R76-GUARD-BLOCK-SUM, R49-GUARD-06, PF37-06/07, PWP-GUARD-01, R47-GUARD-W3-06/08, S32-GB-GUARD-01)",
+        "right_question": "On #168-#172, 45-M1a/c, and 46-M1c's partner-general bilateral core (bilatGood = physicalPAPASet, genSemiprime_bilateral_lpf_pairs_disjoint under U < p_0^3, bilateral_collision_split, bonferroni2_bilateral_blockSum_overlap_lower, bilateral_target_divisor_diagonal_credit, bilateral_m3_overlap_certified_floor), how do we supply a uniform all-E aggregate block-sum & donor-supply lower bound without O(sqrt(E)) prime traversal, discovery scans, or omitting 2*C(a,2)*C(b,2)?",
+        "detour_to_avoid": "Omitting 2*C(a,2)*C(b,2) both-sources-change collisions outside p_0^3 > E (R76-GUARD-BOTH-CHANGE), requiring uniform all-pairs-positive macroblocks instead of aggregate block sums (R76-GUARD-BLOCK-SUM), conflating Gamma_N = N!/N# with N! (PF37-06), ignoring headPrimeSelfPoly_guard (PWP-GUARD-01 p=31), conflating discovery scans with replay checks (R47-GUARD-W3-06), collapsing parallel edges in ModularFiberMultigraph (CR-GUARD-02), or treating mirrored cross-Gram Gamma alone as PSD (LS-G16)."
+      },
+      {
+        "id": "GAP-R1",
+        "track": "RH_GRH",
+        "depends_on": ["S2.R2"],
+        "unlocks": "END-R",
+        "missing_predicate": "Uniform all-B symbolic lower bound lambda_min(W_n(B)) > T_tail(B) & untapered W_N >= delta*I_N positivity + formalized continuous 45-M2b Cauchy-Boole analytic integration deferred to Pillar 37.1 (weil48b_uniform_all_B_symbolic_closure=false; R47-GUARD-W2-04..06, S30-PILLAR34-GUARD-04)",
+        "right_question": "What uniform all-B symbolic lower bound on finite-n one-sided Weil matrices W_n(B) - T_tail(B)*I_n > 0 survives mesh phase oscillation across B -> inf and connects 45-M2a's pure-Q Boole-Peano polynomial bounds (boole_kernel_mass=-8/945, Bernstein middle_peano_nonpositive) and #170 O(D) Gram receiver through deferred Pillar 37.1 (45-M2b) continuous integration?",
+        "detour_to_avoid": "Treating tapered K_c odot W_N >= delta*I_N as implying untapered W_N >= delta*I_N, claiming uniform dim-independent coercivity as necessary for RH/GRH (LS-G17), treating Saito v33B's 2 unexecuted Weil null fields or Saito v32 unexecuted MESH-204 sentinels as measured certificates, or conflating 45-M2a discrete polynomial algebra with deferred 45-M2b continuous integration."
+      },
+      {
+        "id": "GAP-R2",
+        "track": "ERH_Siegel",
+        "depends_on": ["S2.R3"],
+        "unlocks": "END-E",
+        "missing_predicate": "Continuous iterErfc integration-by-parts/boundary/tail transfer (45-M2b deferred to Pillar 37.1) AND uniform all-(-D) signed PrimeEX / iterErfc_k / periodic Dedekind positivity past Goldfeld-Gross-Zagier (erh48b_all_D_uniform_symbolic_bound_closed=false; S33B-ERH-GUARD-01, S32-ERH-GUARD-01, R47-GUARD-W3-07/08)",
+        "right_question": "How do we lift 45-M2a's native_finite_abel_seam across deferred 45-M2b continuous iterErfc integration and obtain uniform-in-(-D) non-Siegel positivity that handles non-monotonic PrimeEX k=0,2,4,6 sign alternation (S33B-ERH-GUARD-01 at D=991,027 where K=4 forces k=8) as well as k=0 split (S32-ERH-GUARD-01 at D=3,247,003)?",
+        "detour_to_avoid": "Assuming PrimeEX depth signs are monotonic in k (S33B-ERH-GUARD-01 at D=991,027), transferring ordinary k=0 positivity blindly to PrimeEX k=0 (S32-ERH-GUARD-01 at D=3,247,003), unweighted 1/(p+1) parity shortcuts, or conflating finite conductor clearances with uniform all-(-D) closure."
+      }
+    ]
+  },
+  "end_goals": [
+    {
+      "id": "END-L",
+      "track": "Legendre",
+      "statement": "forall N >= 1, I_N cap P != empty (stronger Oppermann: forall N >= 2, L_N cap P != empty and U_N cap P != empty)"
+    },
+    {
+      "id": "END-G",
+      "track": "Goldbach",
+      "statement": "forall M >= 2, W_PA(2*M) != empty"
+    },
+    {
+      "id": "END-R",
+      "track": "RH_GRH",
+      "statement": "forall primitive chi, Z(L_chi) subseteq L_{1/2} (equivalently u(Z(L_chi)) subseteq S^1)"
+    },
+    {
+      "id": "END-E",
+      "track": "ERH_Siegel",
+      "statement": "exists c > 0 : forall D >= 3, Z(L_{chi_D}) cap [1 - c/log(D), 1) = empty"
+    }
+  ],
+  "unifying_meta_diagnosis": "With Canonical #160-#172 and Kurama Tails 1-8 Sealed & Hardened V2 machine-sealed through Pillars 20-38 (V4 Capstone Rollover) in v3.21.0 (ExactFlickerFrameworkV4MasterCapstone.lean Pillar 38 [97L] over frozen 884L V3MasterCapstone, 172 canonical + 810 research = 982 built Lean files, 7/9 entire research directories [135/135] at 100% ZERO DEBT + 100% REPO-WIDE ZERO-OMEGA, 5,119 AxiomAudit checks [5,036 + 83], 675 guardrails, strict 5-Tier Epistemic Producer Classification + separate peer acceptance bookkeeping for Run 49 vs Borma R7.5-7.6, SEAL_PERMANENT_NARROW_G8 vs active P37-D, and 45-M2b explicitly deferred to Pillar 37.1), all four remaining open bridge predicates (Kurama Tail 9 / GAP-L1, GAP-G1, GAP-R1, GAP-R2; all closure booleans false) reduce cleanly to uniform all-scale producers supplying multi-arc 2D/quadratic transport (beta_1+3*kappa<=e) / tilted-strip & coupled-Pven bounds (46-M1a/b) / aggregate block-sum Bonferroni-2 bilateral |CC_{Q_B}| overlap & donor-supply bounds (46-M1c) on #171/#172/45-M1a/b/c/46-M1a/b/c and uniform all-B / all-(-D) positive matrix, continuous 45-M2b Boole-Cauchy/iterErfc transfer (Pillar 37.1), & signed PrimeEX producers feeding the unconditional weighted sliding-window autocorrelation, Boole-Peano polynomial algebra, #170 O(D) Gram, & discrete Abel receivers (42-M2a..45-M2a)."
+}

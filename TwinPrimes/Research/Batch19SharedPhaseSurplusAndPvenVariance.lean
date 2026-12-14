@@ -49,14 +49,14 @@ theorem sharedPhase_integer_surplus_iff_and_permutation_invariance :
     (∀ q a : ℕ, 5 ≤ q → q ^ 2 ≤ a → a + 2 < q ^ 3 →
       a < q ^ 3 ∧ a + 2 < q ^ 3 ∧
       ∀ k : ℕ, 3 ≤ k → q ^ k > a + 2) := by
-  refine ⟨fun {α} C X L_q => ?_, fun {α} _ _ σ X => ?_, fun q a hq5 hqa ha3 => ?_⟩
+  refine ⟨fun {α} C X L_q => ?_, fun {α} _ _ σ X => ?_, fun q a hq5 _ ha3 => ?_⟩
   · exact exact_integer_cauchySchwarz_variance_surplus_iff.{0, 0}.2.1 C X L_q
   · refine ⟨Equiv.sum_comp σ X, Equiv.sum_comp σ (fun u => (X u) ^ 2), ?_⟩
     exact ⟨fun h u => h (σ u), fun h u => by simpa using h (σ⁻¹ u)⟩
-  · have hq1 : 1 < q := by lia
-    refine ⟨by lia, ha3, fun k hk => ?_⟩
-    have hpow : q ^ 3 ≤ q ^ k := Nat.pow_le_pow_right (by lia) hk
-    lia
+  · have hq0 : 0 < q := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 4) hq5
+    refine ⟨Nat.lt_of_le_of_lt (Nat.le_add_right a 2) ha3, ha3, fun k hk => ?_⟩
+    have hpow : q ^ 3 ≤ q ^ k := Nat.pow_le_pow_right hq0 hk
+    exact Nat.lt_of_lt_of_le ha3 hpow
 
 /-- **All-`q` Asymptotic Variance Envelope, Full `Pven_q` Disjointness & Chiral `1 ↔ 3 (mod 4)`
     Twin Lane Alignment (`R19.2`):** -/
@@ -79,14 +79,22 @@ theorem allQ_asymptotic_variance_envelope_and_pven_chiral_weld :
   · exact twin_bracket_asymmetric_sqa_ledger L
   · have h4 : n % 2 = (n % 4) % 2 := by
       have hrewrite : n = 2 * (2 * (n / 4)) + n % 4 := by
-        have hdiv := Nat.div_add_mod n 4; lia
+        calc n = 4 * (n / 4) + n % 4 := (Nat.div_add_mod n 4).symm
+          _ = 2 * (2 * (n / 4)) + n % 4 := by ring
       conv_lhs => rw [hrewrite]
       rw [Nat.mul_add_mod]
     have h2 : (n + 2) % 4 = (n % 4 + 2) % 4 := by
       conv_lhs => rw [← Nat.div_add_mod n 4]
       rw [add_assoc, Nat.mul_add_mod]
     rcases (show n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 by
-      have := Nat.mod_lt n (by norm_num : 0 < 4); lia) with h | h | h | h
+      have hlt4 : n % 4 < 4 := Nat.mod_lt n (by norm_num : 0 < 4)
+      generalize n % 4 = r at hlt4 ⊢
+      rcases r with _ | _ | _ | _ | k
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inr (Or.inr (Or.inr rfl))
+      · exact False.elim ((Nat.not_lt_of_ge (Nat.le_add_left 4 k)) hlt4)) with h | h | h | h
     · rw [h] at h4; norm_num at h4; rw [h4] at hn; norm_num at hn
     · rw [h2, h]; norm_num
     · rw [h] at h4; norm_num at h4; rw [h4] at hn; norm_num at hn
@@ -94,7 +102,5 @@ theorem allQ_asymptotic_variance_envelope_and_pven_chiral_weld :
 
 end
 
-#print axioms sharedPhase_integer_surplus_iff_and_permutation_invariance
-#print axioms allQ_asymptotic_variance_envelope_and_pven_chiral_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch19SharedPhaseSurplusAndPvenVariance

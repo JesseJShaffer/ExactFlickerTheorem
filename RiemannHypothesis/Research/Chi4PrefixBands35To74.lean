@@ -228,6 +228,5 @@ theorem chi4_prefix_35_to_74_deg3_jensen_hyperbolic (n : ℕ) (hlo : 35 ≤ n) (
 
 end
 
-#print axioms chi4_prefix_35_to_74_deg3_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4PrefixBands35To74

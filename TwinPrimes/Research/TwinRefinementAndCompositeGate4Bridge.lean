@@ -56,7 +56,7 @@ theorem frechet_partition_refinement_monotone_finset
     rw [Finset.sum_insert hj, Finset.sum_insert hj, Finset.sum_insert hj, Finset.sum_insert hj]
     have h2 := frechet_floor_refinement_monotone (a j) (∑ x ∈ J, a x) (b j) (∑ x ∈ J, b x)
       (n j) (∑ x ∈ J, n x)
-    lia
+    exact Nat.le_trans h2 (Nat.add_le_add_left ih (a j + b j - n j))
 
 /-- **`R16.1b` (Divisor Quotient-Cell Monotonicity `W₁ ∣ W₂`):**
     If every element of coarse cell `C` splits across disjoint finer sub-cells `J` (`H j`), then
@@ -133,19 +133,20 @@ theorem composite_conductor_korial3_squarefree_and_active_split_owner_isolation
         (S_mm.filter (fun n => ¬ Nat.Prime (n + 2) ∧ χ (n + 2).minFac = -1)).card) := by
   have hsf := korial3_rough_carrier_squarefree S_mm hχ hq2 hhi hS
   have hram_single : ∀ {u : ℕ}, 2 ≤ u → χ u = -1 → χ u.minFac ≠ 0 := by
-    intro u hu2 hχu hzero
+    intro u _ hχu hzero
     have hmul : u = u.minFac * (u / u.minFac) := (Nat.mul_div_cancel' (Nat.minFac_dvd u)).symm
     have hχeq : χ u = χ u.minFac * χ (u / u.minFac) := by
       conv_lhs => rw [hmul]
       exact hχ.2.1 u.minFac (u / u.minFac)
     rw [hzero, zero_mul] at hχeq
-    lia
+    linarith
   have hram : ∀ n ∈ S_mm, (¬ Nat.Prime n → χ n.minFac ≠ 0) ∧
       (¬ Nat.Prime (n + 2) → χ (n + 2).minFac ≠ 0) := fun n hn => by
     have hlo := (hS n hn).1
     have hq2' : 2 ^ 2 ≤ q ^ 2 := Nat.pow_le_pow_left hq2 2
-    exact ⟨fun _ => hram_single (by lia) (hS n hn).2.2.1,
-      fun _ => hram_single (by lia) (hS n hn).2.2.2.1⟩
+    have hn2 : 2 ≤ n := Nat.le_trans (Nat.le_trans (by norm_num : 2 ≤ 2 ^ 2) hq2') hlo
+    exact ⟨fun _ => hram_single hn2 (hS n hn).2.2.1,
+      fun _ => hram_single (Nat.le_add_left 2 n) (hS n hn).2.2.2.1⟩
   refine ⟨hsf, hram, ?_⟩
   rintro ⟨hsL, hsU⟩
   constructor
@@ -203,7 +204,8 @@ theorem composite_gate4_finite_shift_exponential_certificate_and_mod210_weld
     intro hlt u₀ hu₀
     by_contra hnot
     have hlt_l : X u₀ < l := Nat.lt_of_not_ge hnot
-    have hexp_nn : (0 : ℤ) ≤ (l : ℤ) - 1 - (X u₀ : ℤ) := by lia
+    have hexp_nn : (0 : ℤ) ≤ (l : ℤ) - 1 - (X u₀ : ℤ) := by
+      linarith [Int.le_sub_one_of_lt (Int.ofNat_lt.mpr hlt_l)]
     have hbase_ge1 : (1 : ℚ) ≤ (D : ℚ) + 1 := by
       have hD0 : (0 : ℚ) ≤ (D : ℚ) := Nat.cast_nonneg D
       linarith
@@ -216,7 +218,7 @@ theorem composite_gate4_finite_shift_exponential_certificate_and_mod210_weld
         ∑ u ∈ U, ((D : ℚ) + 1) ^ ((l : ℤ) - 1 - (X u : ℤ)) :=
       Finset.single_le_sum hnonneg hu₀
     linarith
-  have hq2 : 2 ≤ q := by lia
+  have hq2 : 2 ≤ q := by linarith
   have hsf := korial3_rough_carrier_squarefree S_mm hχ hq2 hhi hS
   have h15 := gate4_korial3_mod210_fifteen_class_inertSmall_partition_and_pigeonhole S_mm hχ hq11 hhi hS
   have hmb : (∑ n ∈ S_mm, twinModelBRankWeight (-1) w n) + ∑ n ∈ S_mm, w n =
@@ -231,16 +233,13 @@ theorem composite_gate4_finite_shift_exponential_certificate_and_mod210_weld
       have h1 := (ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachJ1PromotionSeamAndModelBPincerBridge.indexedRSC5Of_B_add_ell_eq_zero_iff_squarefree
         hlo).mpr hs1.1
       have h2 := (ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachJ1PromotionSeamAndModelBPincerBridge.indexedRSC5Of_B_add_ell_eq_zero_iff_squarefree
-        (by lia)).mpr hs1.2
-      lia
+        (Nat.le_trans hlo (Nat.le_add_right n 2))).mpr hs1.2
+      rw [h1, Nat.zero_add]
+      exact h2
     simp only [hBl, ↓reduceIte, pow_zero, one_mul]
     ring
   refine ⟨hcert, fun n hn => ⟨?_, (hsf n hn).1, (hsf n hn).2⟩, hmb, h15.2.2.2.2.2.2.2⟩
   exact mem_mod210TwinAdmissible_of_rough11 hq11 (hS n hn).2.2.2.2
 
-#print axioms frechet_partition_refinement_monotone_finset
-#print axioms frechet_quotient_divisor_refinement_monotone
-#print axioms composite_conductor_korial3_squarefree_and_active_split_owner_isolation
-#print axioms composite_gate4_finite_shift_exponential_certificate_and_mod210_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.TwinRefinementAndCompositeGate4Bridge

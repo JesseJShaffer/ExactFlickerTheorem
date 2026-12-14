@@ -796,23 +796,5 @@ theorem binary_goldbach_of_factorial_coset_stepping_above_fact6_sq
       lia
     exact (jesse_three_way_survival_equivalence hE6 hsub).2.2 hne
 
-#print axioms depthPulseNat_eq_one_iff_dvd
-#print axioms valSelectorNat_eq_one_iff
-#print axioms waveSegmentPA_exact_prime_iff
-#print axioms waveSegmentPA_clip_eq
-#print axioms stepOMC_self_contained_promotion
-#print axioms stepOMC_four_mul_le_sq
-#print axioms stepOMC_six_mul_le_sq
-#print axioms omc_six_cardinality_conservation
-#print axioms disjoint_lpf_owner_partition
-#print axioms omc_chiral_mod4_split
-#print axioms ratchet_reset_replay_identity
-#print axioms midpoint_repeating_middle_overlap_and_growth
-#print axioms extremis_reverse_step_transpose_sum
-#print axioms voidPolyConstCoeff_eq_pa_pa
-#print axioms square_shell_linear_collapse
-#print axioms jesse_three_way_survival_equivalence
-#print axioms binary_goldbach_of_factorial_coset_stepping_above_fact7_sq
-#print axioms binary_goldbach_of_factorial_coset_stepping_above_fact6_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FactorialCosetOMCRatchet

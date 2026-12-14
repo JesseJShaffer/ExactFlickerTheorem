@@ -25,29 +25,36 @@ private theorem predecessor_area (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) :
 /-- Space A's difference identity includes equal factors and does not require primality. -/
 theorem product_sub_shifted_predecessors {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) :
     p * q - ((p - 1) * (q - 1) - 1) = p + q := by
-  have hprod := predecessor_area p q (by omega) (by omega)
-  have hpos : 0 < (p - 1) * (q - 1) := Nat.mul_pos (by omega) (by omega)
-  omega
+  have hprod := predecessor_area p q (by linarith) (by linarith)
+  have hpos : 0 < (p - 1) * (q - 1) :=
+    Nat.mul_pos (Nat.sub_pos_of_lt (by linarith)) (Nat.sub_pos_of_lt (by linarith))
+  have h : p * q = p + q + ((p - 1) * (q - 1) - 1) := by
+    linarith [hprod, Nat.sub_add_cancel hpos]
+  rw [h, Nat.add_sub_cancel]
 
 /-- With coprime endpoints, attaining the predecessor product as a totient
     is equivalent to a prime pair at this position. -/
 theorem totient_product_iff_prime_endpoints {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q)
     (hcop : p.Coprime q) :
     (p * q).totient = (p - 1) * (q - 1) ↔ Nat.Prime p ∧ Nat.Prime q := by
-  rw [Nat.totient_mul hcop, ← Nat.totient_eq_iff_prime (by omega : 0 < p),
-    ← Nat.totient_eq_iff_prime (by omega : 0 < q)]
-  have hl : p.totient ≤ p - 1 := by have := Nat.totient_lt p (by omega); omega
-  have hr : q.totient ≤ q - 1 := by have := Nat.totient_lt q (by omega); omega
+  rw [Nat.totient_mul hcop, ← Nat.totient_eq_iff_prime (by linarith : 0 < p),
+    ← Nat.totient_eq_iff_prime (by linarith : 0 < q)]
+  have hl : p.totient ≤ p - 1 := by
+    have := Nat.succ_le_of_lt (Nat.totient_lt p (by linarith))
+    linarith [Nat.sub_add_cancel (show 1 ≤ p by linarith)]
+  have hr : q.totient ≤ q - 1 := by
+    have := Nat.succ_le_of_lt (Nat.totient_lt q (by linarith))
+    linarith [Nat.sub_add_cancel (show 1 ≤ q by linarith)]
   constructor
   · intro h
     constructor
     · by_contra! hne
-      have strict := Nat.mul_lt_mul_of_pos_right (show p.totient < p - 1 by omega)
-        (show 0 < q - 1 by omega)
+      have strict := Nat.mul_lt_mul_of_pos_right (lt_of_le_of_ne hl hne)
+        (Nat.sub_pos_of_lt (by linarith : 1 < q))
       linarith [Nat.mul_le_mul_left p.totient hr]
     · by_contra! hne
-      have strict := Nat.mul_lt_mul_of_pos_left (show q.totient < q - 1 by omega)
-        (show 0 < p - 1 by omega)
+      have strict := Nat.mul_lt_mul_of_pos_left (lt_of_le_of_ne hr hne)
+        (Nat.sub_pos_of_lt (by linarith : 1 < p))
       linarith [Nat.mul_le_mul_right q.totient hl]
   · rintro ⟨hl', hr'⟩
     rw [hl', hr']
@@ -63,10 +70,10 @@ theorem totient_rectangle_iff_distinct_primes {a b : ℕ} (ha : 2 ≤ a) (hb : 2
       obtain ⟨p, hp, hpa, hpb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
       have hdiv : p * p ∣ a * b := Nat.mul_dvd_mul hpa hpb
       have ht := Nat.totient_dvd_of_dvd hdiv
-      rw [← sq, Nat.totient_prime_pow hp (by decide : 0 < 2), harea] at ht
+      rw [← sq, Nat.totient_prime_pow hp (by norm_num : 0 < 2), harea] at ht
       simp only [Nat.reduceSub, pow_one] at ht
       have noPred (n : ℕ) (h2 : 2 ≤ n) (hd : p ∣ n) (hpre : p ∣ n - 1) : False := by
-        have hsucc : n - 1 + 1 = n := by omega
+        have hsucc : n - 1 + 1 = n := Nat.sub_add_cancel (by linarith)
         exact hp.not_dvd_one ((Nat.dvd_add_right hpre).mp (hsucc ▸ hd))
       rcases hp.dvd_mul.mp (dvd_trans (dvd_mul_right p (p - 1)) ht) with h | h
       · exact noPred a ha hpa h
@@ -89,13 +96,13 @@ theorem square_procession_extremizes_rectangle {n a b : ℕ} (hn : 2 ≤ n)
   have hbound : a ≤ Topologies.Domains.NaturalNumbers.isqrtExec n := by
     have hu := (Topologies.Domains.NaturalNumbers.isqrtExec_spec n).2
     by_contra! h
-    have hs : Topologies.Domains.NaturalNumbers.isqrtExec n + 1 ≤ a := by omega
+    have hs : Topologies.Domains.NaturalNumbers.isqrtExec n + 1 ≤ a := Nat.succ_le_of_lt h
     exact (not_lt_of_ge ((Nat.mul_le_mul hs hs).trans hasq)) hu
   have hay := hmax a ha ⟨b, hprod.symm⟩ hbound
   have haz := hay.trans hyz
   have hsum : squareYV4 n + squareZV4 n ≤ a + b := by
     by_contra! h
-    have hlt := Nat.mul_lt_mul_of_pos_left h (show 0 < a by omega)
+    have hlt := Nat.mul_lt_mul_of_pos_left h (show 0 < a by linarith)
     have hmul := Nat.mul_le_mul_left (squareZV4 n - a) hay
     have hdiff := Nat.sub_add_cancel haz
     nlinarith [congrArg (a * ·) hdiff, congrArg (squareYV4 n * ·) hdiff]
@@ -114,7 +121,7 @@ theorem square_procession_of_prime_product {p q : ℕ}
     (hp : Nat.Prime p) (hq : Nat.Prime q) (hlt : p < q) :
     squareYV4 (p * q) = p ∧ squareZV4 (p * q) = q := by
   have hpin := (Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-    (p := 3) hp.two_le hlt (show p * q = p * q from rfl) (by decide)).1
+    (p := 3) hp.two_le hlt (show p * q = p * q from rfl) (by norm_num)).1
   have hy := (hpin.mpr ⟨hp, Or.inl hq⟩).2
   have harea := (c06_squareYV4_greatest_le_sqrt
     (show 2 ≤ p * q by nlinarith [hp.two_le, hq.two_le])).2.2.2.1
@@ -129,7 +136,7 @@ private theorem same_charts_iff_first_side {n : ℕ} (hn : 2 ≤ n) :
   · exact fun h => congrArg (fun a : ℕ × ℕ × ℕ => a.2.1) h
   · intro h
     rw [← h] at hs
-    have hpos : 0 < unitYV4 n := hy ▸ (Nat.minFac_prime (by omega : n ≠ 1)).pos
+    have hpos : 0 < unitYV4 n := hy ▸ (Nat.minFac_prime (by linarith : n ≠ 1)).pos
     have hz := Nat.eq_of_mul_eq_mul_left hpos (hu.trans hs.symm)
     change (n, unitYV4 n, unitZV4 n) = (n, squareYV4 n, squareZV4 n)
     rw [h, hz]
@@ -143,7 +150,7 @@ theorem same_processions_iff_semiprime_or_prime_cube {n : ℕ} (hn : 2 ≤ n) :
   rw [same_charts_iff_first_side hn]
   obtain ⟨hu, _, _⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn
   obtain ⟨_, _, hyz, hprod, _⟩ := c06_squareYV4_greatest_le_sqrt hn
-  have hprime := Nat.minFac_prime (by omega : n ≠ 1)
+  have hprime := Nat.minFac_prime (by linarith : n ≠ 1)
   constructor
   · intro h
     have hpy : Nat.Prime (squareYV4 n) := (h.symm.trans hu) ▸ hprime
@@ -151,7 +158,7 @@ theorem same_processions_iff_semiprime_or_prime_cube {n : ℕ} (hn : 2 ≤ n) :
     · exact Or.inl ((bigOmega_two_factor_unique hn).mpr
         ⟨_, _, hpy, hdiag ▸ hpy, hyz, hprod.symm⟩)
     · obtain ⟨_, hhi⟩ := ((Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-        (p := 3) hpy.two_le hlt hprod.symm (by decide)).1).mp ⟨h, rfl⟩
+        (p := 3) hpy.two_le hlt hprod.symm (by norm_num)).1).mp ⟨h, rfl⟩
       rcases hhi with hq | hc
       · exact Or.inl ((bigOmega_two_factor_unique hn).mpr ⟨_, _, hpy, hq, hyz, hprod.symm⟩)
       · exact Or.inr ⟨_, hpy, by nth_rw 1 [← hprod]; rw [hc]; ring⟩
@@ -166,7 +173,7 @@ theorem same_processions_iff_semiprime_or_prime_cube {n : ℕ} (hn : 2 ≤ n) :
       · exact (square_procession_of_prime_product hp hq hlt).1.symm
     · have hlt : p < p * p := by nlinarith [hp.two_le, Nat.mul_le_mul hp.two_le hp.two_le]
       have hpin := (Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-        (p := 3) hp.two_le hlt (show p ^ 3 = p * (p * p) by ring) (by decide)).1
+        (p := 3) hp.two_le hlt (show p ^ 3 = p * (p * p) by ring) (by norm_num)).1
       obtain ⟨hy, hs⟩ := hpin.mpr ⟨hp, Or.inr rfl⟩
       exact hy.trans hs.symm
 
@@ -180,37 +187,47 @@ theorem predecessor_rectangle_changes_procession {a b : ℕ}
   let c := (a - 1) * (b - 1)
   have hc : c = 4 * (i * j) := by
     dsimp [c]
-    rw [show a - 1 = 2 * i by omega, show b - 1 = 2 * j by omega]
+    rw [show a - 1 = 2 * i by rw [hi]; exact Nat.add_sub_cancel (2 * i) 1,
+      show b - 1 = 2 * j by rw [hj]; exact Nat.add_sub_cancel (2 * j) 1]
     ring
   have hij : 3 ≤ i * j := by
-    have hi1 : 1 ≤ i := by omega
-    have hj1 : 1 ≤ j := by omega
+    have hi1 : 1 ≤ i := by linarith
+    have hj1 : 1 ≤ j := by linarith
     by_cases h : i = 1
-    · subst i; simp; omega
+    · subst i; simp; linarith
     · by_cases h' : j = 1
-      · subst j; simp; omega
-      · nlinarith [Nat.mul_le_mul (show 2 ≤ i by omega) (show 2 ≤ j by omega)]
-  have hc2 : 2 ≤ c := by omega
-  have hd2 : 2 ∣ c := ⟨2 * (i*j), by omega⟩
+      · subst j; simp; linarith
+      · have hi2 : 2 ≤ i := Nat.succ_le_of_lt (lt_of_le_of_ne hi1 (Ne.symm h))
+        have hj2 : 2 ≤ j := Nat.succ_le_of_lt (lt_of_le_of_ne hj1 (Ne.symm h'))
+        nlinarith [Nat.mul_le_mul hi2 hj2]
+  have hc2 : 2 ≤ c := by linarith
+  have hd2 : 2 ∣ c := ⟨2 * (i*j), by linarith⟩
   have hunit := (c03_unitYV4_eq_minFac_and_unitZV4_eq_div hc2).1.trans
     ((Nat.minFac_eq_two_iff c).mpr hd2)
   intro heq
   have hs := ((same_charts_iff_first_side hc2).mp heq).symm.trans hunit
   have hmax := (c06_squareYV4_greatest_le_sqrt hc2).2.2.2.2
   by_cases hsmall : i * j = 3
-  · have hc12 : c = 12 := by omega
-    rw [hc12] at hs
-    have hval : squareYV4 12 = 3 := by decide
-    omega
-  · have h16 : 16 ≤ c := by omega
+  · have hc12 : c = 12 := by linarith
+    have hroot3 : 3 ≤ Topologies.Domains.NaturalNumbers.isqrtExec c := by
+      have hu := (Topologies.Domains.NaturalNumbers.isqrtExec_spec c).2
+      by_contra! h
+      have hle : Topologies.Domains.NaturalNumbers.isqrtExec c + 1 ≤ 3 := Nat.succ_le_of_lt h
+      have hmul := Nat.mul_le_mul hle hle
+      linarith
+    have h3le := hmax 3 (by norm_num) ⟨4, by linarith⟩ hroot3
+    linarith
+  · have h16 : 16 ≤ c := by
+      have hij4 : 4 ≤ i * j := Nat.succ_le_of_lt (lt_of_le_of_ne hij (Ne.symm hsmall))
+      linarith
     have hroot : 4 ≤ Topologies.Domains.NaturalNumbers.isqrtExec c := by
       have hu := (Topologies.Domains.NaturalNumbers.isqrtExec_spec c).2
       by_contra! h
-      have hle : Topologies.Domains.NaturalNumbers.isqrtExec c + 1 ≤ 4 := by omega
-      have := Nat.mul_le_mul hle hle
-      omega
-    have := hmax 4 (by decide) ⟨i*j, hc⟩ hroot
-    omega
+      have hle : Topologies.Domains.NaturalNumbers.isqrtExec c + 1 ≤ 4 := Nat.succ_le_of_lt h
+      have hmul := Nat.mul_le_mul hle hle
+      linarith
+    have h4le := hmax 4 (by norm_num) ⟨i*j, hc⟩ hroot
+    linarith
 
 private theorem fixed_rectangle_test {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) :
     (unitYV4 (a*b) = a ∧ squareYV4 (a*b) = a) ↔
@@ -220,7 +237,7 @@ private theorem fixed_rectangle_test {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) 
     have hunit := (c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn).1
     constructor
     · rintro ⟨hu, _⟩
-      have hpa := Nat.minFac_prime (by omega : a*a ≠ 1)
+      have hpa := Nat.minFac_prime (by linarith : a*a ≠ 1)
       rw [← hunit, hu] at hpa
       exact ⟨hpa, Or.inl hpa⟩
     · rintro ⟨hp, _⟩
@@ -229,7 +246,7 @@ private theorem fixed_rectangle_test {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) 
         (Or.inl ((bigOmega_two_factor_unique hn).mpr ⟨a,a,hp,hp,le_rfl,rfl⟩))
       exact ⟨hu, ((same_charts_iff_first_side hn).mp hs).symm.trans hu⟩
   · exact (Operations.OMC.OMC5iBER_Definition.omc_unrestricted_pincer_and_cube_mod420_classifier
-      (p := 3) ha hlt rfl (by decide)).1
+      (p := 3) ha hlt rfl (by norm_num)).1
 
 /-- Lower coordinates at which both processions give the actual target rectangle. -/
 def matchingRectangles (T : Finset ℕ) (E : ℕ) : Finset ℕ :=
@@ -263,7 +280,7 @@ theorem matching_rectangles_count {E : ℕ} (T : Finset ℕ)
     have hcube := (hex a ha).mpr (Finset.mem_filter.mp hc).2.2
     rw [hcube, Nat.prime_mul_iff] at hp
     have := (hT a ha).1
-    rcases hp with h | h <;> omega
+    rcases hp with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith
   refine ⟨heq ▸ Finset.card_union_of_disjoint disj, Finset.card_le_one.mpr ?_⟩
   intro a ha b hb
   have h1 := (Finset.mem_filter.mp ha).2.2
@@ -280,13 +297,13 @@ theorem unit_rectangle_iff_prime_pair_below_square {a b : ℕ}
   rw [(c03_unitYV4_eq_minFac_and_unitZV4_eq_div hn).1]
   constructor
   · intro h
-    have hp : Nat.Prime a := h ▸ Nat.minFac_prime (by omega : a*b ≠ 1)
+    have hp : Nat.Prime a := h ▸ Nat.minFac_prime (by linarith : a*b ≠ 1)
     refine ⟨hp, ?_⟩
     by_contra hcomp
-    have hleast := Nat.minFac_le_of_dvd (Nat.minFac_prime (by omega : b ≠ 1)).two_le
+    have hleast := Nat.minFac_le_of_dvd (Nat.minFac_prime (by linarith : b ≠ 1)).two_le
       (dvd_mul_of_dvd_right (Nat.minFac_dvd b) a)
     rw [h] at hleast
-    have hsquare := Nat.minFac_sq_le_self (by omega : 0 < b) hcomp
+    have hsquare := Nat.minFac_sq_le_self (by linarith : 0 < b) hcomp
     nlinarith [Nat.mul_le_mul hleast hleast]
   · rintro ⟨hp,hq⟩
     exact (minFac_and_gpfOf_semiprime hp hq hab).1
@@ -319,7 +336,7 @@ theorem clipped_rectangle_sets {E : ℕ} (T : Finset ℕ)
 theorem no_cube_on_one_mod_three {E p : ℕ} (hE : E % 3 = 1) : E ≠ p*(p+1) := by
   intro he
   rw [he, Nat.mul_mod, Nat.add_mod] at hE
-  have hr := Nat.mod_lt p (by decide : 0 < 3)
+  have hr := Nat.mod_lt p (by norm_num : 0 < 3)
   interval_cases p % 3 <;> norm_num at hE
 
 /-- On E = 2^a s with prime s, a cubic false row at an odd prime p forces
@@ -382,7 +399,9 @@ theorem cofactor_le_cototient {p k : ℕ} (hp : Nat.Prime p) :
   change n.totient + bad.card = (Finset.range n).card at hsum
   rw [Finset.card_range] at hsum
   change k ≤ n - n.totient
-  omega
+  nth_rw 1 [← hsum]
+  rw [Nat.add_sub_cancel_left]
+  exact hinj
 
 /-- In the indicated band a shifted cototient preimage must be the product
     of two distinct primes summing to E. The input does not assume factors,
@@ -395,11 +414,16 @@ theorem high_cototient_fiber_iff {E n : ℕ} (hE : 4 ≤ E) (hn : 2 ≤ n)
   · intro heq
     let d := n.minFac
     let k := n / d
-    have hd : Nat.Prime d := Nat.minFac_prime (by omega)
+    have hd : Nat.Prime d := Nat.minFac_prime (by linarith)
     have hprod : d * k = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
     have hcost := cofactor_le_cototient (k := k) hd
     rw [hprod] at hcost
-    have hk : k ≤ E - 1 := by omega
+    have hk : k ≤ E - 1 := by
+      have hsub : n = n.totient + (E - 1) := by
+        linarith [heq, Nat.sub_add_cancel (show 1 ≤ E by linarith)]
+      nth_rw 1 [hsub] at hcost
+      rw [Nat.add_sub_cancel_left] at hcost
+      exact hcost
     have hcube : n < d ^ 3 := by
       have hshort : k < d ^ 2 := by
         by_contra! h
@@ -416,10 +440,10 @@ theorem high_cototient_fiber_iff {E n : ℕ} (hE : 4 ≤ E) (hn : 2 ≤ n)
     rcases LimitsAndBounds.PrimeGaps.MaxNextPrimeGap.post_cube_root_omega_ge_three_empty
         (q_next := d) hn le_rfl hcube with hone | htwo
     · rw [Nat.totient_prime (bigOmega_eq_one_imp_prime hn hone)] at heq
-      omega
+      linarith [Nat.sub_add_cancel (show 1 ≤ n by linarith)]
     obtain ⟨p, q, hp, hq, hle, rfl⟩ := (bigOmega_two_factor_unique hn).mp htwo
     rcases eq_or_lt_of_le hle with rfl | hlt
-    · rw [← sq, Nat.totient_prime_pow hp (by decide : 0 < 2)] at heq
+    · rw [← sq, Nat.totient_prime_pow hp (by norm_num : 0 < 2)] at heq
       simp only [Nat.reduceSub, pow_one] at heq
       have hp1 := Nat.sub_add_cancel (show 1 ≤ p from hp.one_le)
       have hEp : E = p + 1 := by nlinarith [congrArg (p * ·) hp1]
@@ -438,7 +462,7 @@ theorem high_cototient_fiber_iff {E n : ℕ} (hE : 4 ≤ E) (hn : 2 ≤ n)
 /-- Prime cubes attain equality at the lower boundary for E = p²+1. -/
 theorem prime_cube_cototient_boundary {p : ℕ} (hp : Nat.Prime p) :
     p ^ 3 + 1 = (p ^ 3).totient + (p ^ 2 + 1) ∧ (p ^ 3) ^ 2 = (p ^ 2) ^ 3 := by
-  rw [Nat.totient_prime_pow hp (by decide : 0 < 3)]
+  rw [Nat.totient_prime_pow hp (by norm_num : 0 < 3)]
   simp only [Nat.reduceSub]
   constructor
   · nlinarith [congrArg (p ^ 2 * ·) (Nat.sub_add_cancel hp.one_le)]
@@ -453,34 +477,49 @@ theorem rough_composite_rectangle_deficit {n b : ℕ} (hn : 4 ≤ n)
     (hrough : b ≤ n.minFac) (hcube : n < b ^ 3) (hcomp : ¬ Nat.Prime n) :
     1 ≤ (n - 1 - n.totient) / rectangleDefectCost n := by
   have hs : 2 ≤ n.sqrt := Nat.le_sqrt.mpr hn
-  have hmon := Nat.sqrt_le_sqrt (show n ≤ 4 * n by omega)
-  have hpos : 0 < rectangleDefectCost n := by unfold rectangleDefectCost; split <;> omega
+  have hmon := Nat.sqrt_le_sqrt (show n ≤ 4 * n by linarith)
+  have hpos : 0 < rectangleDefectCost n := by
+    unfold rectangleDefectCost
+    split <;> exact Nat.sub_pos_of_lt (by linarith)
   apply (Nat.le_div_iff_mul_le hpos).mpr
   rw [one_mul]
   rcases LimitsAndBounds.PrimeGaps.MaxNextPrimeGap.post_cube_root_omega_ge_three_empty
-      (by omega : 2 ≤ n) hrough hcube with h | h
-  · exact False.elim (hcomp (bigOmega_eq_one_imp_prime (by omega) h))
-  obtain ⟨p, q, hp, hq, hle, rfl⟩ := (bigOmega_two_factor_unique (by omega : 2 ≤ n)).mp h
+      (by linarith : 2 ≤ n) hrough hcube with h | h
+  · exact False.elim (hcomp (bigOmega_eq_one_imp_prime (by linarith) h))
+  obtain ⟨p, q, hp, hq, hle, rfl⟩ := (bigOmega_two_factor_unique (by linarith : 2 ≤ n)).mp h
   rcases eq_or_lt_of_le hle with rfl | hlt
   · have hsqrt : (p * p).sqrt = p := by simp
     simp only [rectangleDefectCost, hsqrt, ite_true]
-    rw [← sq, Nat.totient_prime_pow hp (by decide : 0 < 2)]
+    rw [← sq, Nat.totient_prime_pow hp (by norm_num : 0 < 2)]
     simp only [Nat.reduceSub, pow_one]
     have hG : p ^ 2 = p * (p - 1) + p := by
       nlinarith [congrArg (p * ·) (Nat.sub_add_cancel hp.one_le)]
-    omega
+    have hG1 : p ^ 2 - 1 = p * (p - 1) + (p - 1) := by
+      have h1 : p ^ 2 = p * (p - 1) + (p - 1) + 1 := by
+        linarith [hG, Nat.sub_add_cancel hp.one_le]
+      rw [h1, Nat.add_sub_cancel]
+    rw [hG1, Nat.add_sub_cancel_left]
   · rw [(totient_rectangle_iff_distinct_primes hp.two_le hq.two_le).mpr ⟨hp, hq, hlt.ne⟩]
     have hsum := predecessor_area p q hp.one_le hq.one_le
     have hltroot : (4 * (p * q)).sqrt < p + q := by
       by_contra! hbad
       have hsq := (Nat.mul_le_mul hbad hbad).trans (Nat.sqrt_le (4 * (p * q)))
       have hdiff := Nat.sub_add_cancel hlt.le
-      have hpossq : 0 < (q - p) * (q - p) := Nat.mul_pos (by omega) (by omega)
+      have hpossq : 0 < (q - p) * (q - p) :=
+        Nat.mul_pos (Nat.sub_pos_of_lt hlt) (Nat.sub_pos_of_lt hlt)
       nlinarith [congrArg₂ (· * ·) hdiff hdiff, congrArg (p * ·) hdiff]
     have hp2 := hp.two_le
     have hq2 := hq.two_le
+    have hpq2 : p + q - 2 + 2 = p + q := Nat.sub_add_cancel (by linarith)
+    have hrhs : p * q - 1 - (p - 1) * (q - 1) = p + q - 2 := by
+      have h1 : p * q = (p - 1) * (q - 1) + (p + q - 2) + 1 := by linarith
+      rw [h1, Nat.add_sub_cancel, Nat.add_sub_cancel_left]
+    rw [hrhs]
+    have hroot_le : (4 * (p * q)).sqrt + 1 ≤ p + q := Nat.succ_le_of_lt hltroot
     unfold rectangleDefectCost
-    split <;> omega
+    split
+    · linarith [Nat.sub_add_cancel (show 1 ≤ (p * q).sqrt by linarith)]
+    · linarith [Nat.sub_add_cancel (show 1 ≤ (4 * (p * q)).sqrt by linarith)]
 
 /-- Counts upper obstructions on a known lower-prime supply using only a
     sum of normalized Euler deficits on the reflected, cube-screened integers. -/
@@ -502,7 +541,7 @@ theorem prime_source_rectangle_floor {E b : ℕ} (S : Finset ℕ)
       _ ≤ _ := Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
   have hpartition := S.card_filter_add_card_filter_not win
   change S.card ≤ (S.filter win).card + ∑ p ∈ S, charge p
-  omega
+  linarith
 
 end
 end ExactFlickerTheorem.Goldbach.Research.SemiprimeDifference

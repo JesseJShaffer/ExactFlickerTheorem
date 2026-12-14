@@ -87,24 +87,24 @@ theorem twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange :
     twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law.2.2.1,
     twin_squareCutoff_pven_ownerPartition_and_chiralExchange_law.2.2.2⟩
   · have hq2_le : q ^ 2 ≤ q ^ 3 := by
-      have : q ^ 2 * 1 ≤ q ^ 2 * q := Nat.mul_le_mul_left _ (by lia)
+      have : q ^ 2 * 1 ≤ q ^ 2 * q := Nat.mul_le_mul_left _ (by linarith)
       simpa only [mul_one, pow_succ] using this
-    have hq3_le : q ^ 3 ≤ 2 * q ^ 3 := by lia
+    have hq3_le : q ^ 3 ≤ 2 * q ^ 3 := Nat.le_mul_of_pos_left (q ^ 3) (by norm_num : 0 < 2)
     have hmem : q ^ 3 ∈ Finset.Icc (q ^ 2) (2 * q ^ 3) := Finset.mem_Icc.mpr ⟨hq2_le, hq3_le⟩
     have hnp3 : ¬ Nat.Prime (q ^ 3) := by
       intro hpr
       have hpow := Nat.Prime.eq_one_or_self_of_dvd hpr q ⟨q ^ 2, by ring⟩
       rcases hpow with h1 | heq
-      · lia
+      · exact hq.ne_one h1
       · have h2le : 2 ≤ q := hq.two_le
         have : q < q ^ 3 := by nlinarith
-        lia
+        linarith
     have homega : (q ^ 3).primeFactorsList.length = 3 := by
       rw [Nat.Prime.primeFactorsList_pow hq 3, List.length_replicate]
     have hq3_ge2 : 2 ≤ q ^ 3 := le_trans (by nlinarith : 2 ≤ q ^ 2) hq2_le
     have hy : unitYV4 (q ^ 3) = q := by
       rw [(c03_unitYV4_eq_minFac_and_unitZV4_eq_div hq3_ge2).1]
-      have hmp := Nat.minFac_prime (by lia : q ^ 3 ≠ 1)
+      have hmp := Nat.minFac_prime (Nat.ne_of_gt (by linarith : 1 < q ^ 3))
       have hdvd : (q ^ 3).minFac ∣ q := hmp.dvd_of_dvd_pow (Nat.minFac_dvd (q ^ 3))
       exact (hq.eq_one_or_self_of_dvd _ hdvd).resolve_left hmp.ne_one
     have hq_sqrt : q ≤ NaturalNumbers.isqrtExec (2 * q ^ 3) := by
@@ -127,29 +127,31 @@ theorem twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange :
     set comps := (Finset.Icc (q ^ 2) (2 * q ^ 3)).filter (fun n => 2 ≤ n ∧ ¬ Nat.Prime n)
     set through13 := (Finset.Icc 2 13).filter Nat.Prime
     have hq2_le : q ^ 2 ≤ q ^ 3 := by
-      have : q ^ 2 * 1 ≤ q ^ 2 * q := Nat.mul_le_mul_left _ (by lia)
+      have : q ^ 2 * 1 ≤ q ^ 2 * q := Nat.mul_le_mul_left _ (by linarith)
       simpa only [mul_one, pow_succ] using this
     have hq3_ge2 : 2 ≤ q ^ 3 := le_trans (by nlinarith : 2 ≤ q ^ 2) hq2_le
     have hnp3 : ¬ Nat.Prime (q ^ 3) := by
       intro hpr
       have hpow := Nat.Prime.eq_one_or_self_of_dvd hpr q ⟨q ^ 2, by ring⟩
       rcases hpow with h1 | heq
-      · lia
+      · exact hq.ne_one h1
       · have h2le : 2 ≤ q := hq.two_le
         have : q < q ^ 3 := by nlinarith
-        lia
+        linarith
     have hmem_c : q ^ 3 ∈ comps :=
-      Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hq2_le, by lia⟩, hq3_ge2, hnp3⟩
+      Finset.mem_filter.mpr
+        ⟨Finset.mem_Icc.mpr ⟨hq2_le, Nat.le_mul_of_pos_left (q ^ 3) (by norm_num : 0 < 2)⟩,
+          hq3_ge2, hnp3⟩
     have hy : unitYV4 (q ^ 3) = q := by
       rw [(c03_unitYV4_eq_minFac_and_unitZV4_eq_div hq3_ge2).1]
-      have hmp := Nat.minFac_prime (by lia : q ^ 3 ≠ 1)
+      have hmp := Nat.minFac_prime (Nat.ne_of_gt (by linarith : 1 < q ^ 3))
       have hdvd : (q ^ 3).minFac ∣ q := hmp.dvd_of_dvd_pow (Nat.minFac_dvd (q ^ 3))
       exact (hq.eq_one_or_self_of_dvd _ hdvd).resolve_left hmp.ne_one
     have hnotin13 : unitYV4 (q ^ 3) ∉ through13 := by
       rw [hy]
       simp only [through13, Finset.mem_filter, Finset.mem_Icc]
       intro h
-      lia
+      linarith [h.1.2]
     have hdisj_f : ∀ r₁ ∈ insert q through13, ∀ r₂ ∈ insert q through13, r₁ ≠ r₂ →
         Disjoint (comps.filter (fun n => unitYV4 n = r₁)) (comps.filter (fun n => unitYV4 n = r₂)) := by
       intro r₁ _ r₂ _ hne
@@ -159,7 +161,7 @@ theorem twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange :
     have hsum_sub : (comps.filter (fun n => unitYV4 n = q)).card +
         ∑ r ∈ through13, (comps.filter (fun n => unitYV4 n = r)).card ≤ comps.card := by
       have hq_not : q ∉ through13 := by
-        simp only [through13, Finset.mem_filter, Finset.mem_Icc]; intro h; lia
+        rw [← hy]; exact hnotin13
       have hbi : ((insert q through13).biUnion (fun r => comps.filter (fun n => unitYV4 n = r))).card =
           (comps.filter (fun n => unitYV4 n = q)).card +
             ∑ r ∈ through13, (comps.filter (fun n => unitYV4 n = r)).card := by
@@ -173,11 +175,9 @@ theorem twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange :
         exact hnc)
     have hpos_q : 1 ≤ (comps.filter (fun n => unitYV4 n = q)).card :=
       Finset.card_pos.mpr ⟨q ^ 3, Finset.mem_filter.mpr ⟨hmem_c, hy⟩⟩
-    exact ⟨hmem_c, hnotin13, by lia⟩
+    exact ⟨hmem_c, hnotin13, by linarith⟩
 
 end
 
-#print axioms twin_consecutiveScale_secantCriterion_and_nonmonotoneCompatibility
-#print axioms twin_extended2q3_squareCutoff_omegaGe3_completeness_and_chiralExchange
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch21ExtendedSquareCutoffAndSecantVarianceBridge

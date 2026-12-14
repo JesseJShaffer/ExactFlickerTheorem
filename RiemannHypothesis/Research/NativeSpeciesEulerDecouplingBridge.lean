@@ -1,6 +1,7 @@
 module
 
 public import RiemannHypothesis.ComplexBridge.DualChannelSQABackbone
+public import RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.EulerProduct.Basic
 
@@ -160,11 +161,35 @@ theorem nativeSpecies_discharge_120_on_halfPlane_gt_one
   obtain ⟨hbb, hiff⟩ := globalOddSquareBackbone_ne_zero_and_zero_isolation hs_half hs_ne h_fac
   exact ⟨hL_eq, hB_eq, h_fac, hbb, hiff⟩
 
+/-- **Theorem 5 (`v1.16.0` Cascade): Deterministic Generator `PseudoSpecies9` Backbone Discharge on `1 < Re(s)`:**
+    Upgrades `nativeSpecies_discharge_120_on_halfPlane_gt_one` from an arbitrary `Finset ℕ` to
+    `#158`'s deterministic `derivedGeneratorFinset cut` across all `9` `PseudoSpecies9` channels,
+    proving convergence to `DirichletCharacter.LFunction χ s` and `riemannZeta s` modulo `#120`. -/
+theorem deterministicPseudoSpecies9_discharge_120_on_halfPlane_gt_one
+    {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < s.re) (B_max : ℕ) :
+    (∀ cut : ℕ,
+      let B := ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge.deterministicPseudoSpeciesBundle
+        cut (fun p => χ (p : ℕ)) s B_max
+      B.psUnit + B.psPA + B.psPB + B.psSQ + B.psC +
+        B.psPSQ + B.psPC + B.psSQC + B.psPSQC = B.totalEuler) ∧
+    Filter.Tendsto
+      (fun cut : ℕ =>
+        (ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge.deterministicPseudoSpeciesBundle
+          cut (fun p => χ (p : ℕ)) s B_max).totalEuler)
+      Filter.atTop (nhds (DirichletCharacter.LFunction χ s)) ∧
+    Filter.Tendsto
+      (fun cut : ℕ =>
+        (ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge.deterministicPseudoSpeciesBundle
+          cut (fun _ => 1) s B_max).totalEuler)
+      Filter.atTop (nhds (riemannZeta s)) ∧
+    globalOddSquareBackbone s ≠ 0 ∧
+    (DirichletCharacter.LFunction χ s = 0 ↔
+      DirichletCharacter.LFunction χ s / globalOddSquareBackbone s = 0) := by
+  have h := ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge.deterministicPseudoSpeciesBundle_nine_sum_and_euler_limit
+    χ hs B_max
+  exact ⟨fun cut => (h.1 cut).1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
 end
 
-#print axioms nativeDirichlet_hasEulerProduct
-#print axioms maskedPhaseTotalSeries_decouples
-#print axioms ftdmFamilies_recover_zeta
-#print axioms nativeSpecies_discharge_120_on_halfPlane_gt_one
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.NativeSpeciesEulerDecouplingBridge

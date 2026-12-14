@@ -549,9 +549,5 @@ theorem rh_guard28_denom_sign_flip_and_even_reflection_obstruction :
 
 end
 
-#print axioms normalizedDebit_step_recurrence_and_tonelli_mass_decay
-#print axioms jensen_zetaRatio_bound_and_allOrder_collar_sign_continuation
-#print axioms abel_characterSum_realAxis_positivity_gate
-#print axioms rh_guard28_denom_sign_flip_and_even_reflection_obstruction
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PrimeExMonotoneCollarContinuationAndAbelGate

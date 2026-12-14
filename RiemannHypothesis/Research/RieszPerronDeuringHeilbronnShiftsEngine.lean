@@ -519,8 +519,5 @@ end
 
 end
 
-#print axioms shift2_selbergH_upper_bound
-#print axioms shift3_distinct_char_bound
-#print axioms shift3_self_repulsion_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RieszPerronDeuringHeilbronnShiftsEngine

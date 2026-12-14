@@ -1,0 +1,1153 @@
+{
+  "version": "1.17.0",
+  "date": "2026-12-07",
+  "total_research_files": 769,
+  "baselined_files_with_debt": 143,
+  "zero_debt_files": 626,
+  "files": {
+    "Goldbach/Research/PairedContinuation/AllKReciprocityNewtonSpeciesAndCollapsingOnset.lean": {
+      "lia": 66,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch10CoalescenceTelescopeAndTrimmedH1Transfers.lean": {
+      "lia": 44,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch11BilateralJSmallStrataAndCoupledVariance.lean": {
+      "lia": 5,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch11FullWaveObstructionAndCRTTransfers.lean": {
+      "lia": 39,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch12BlockOccupancyAndGroupedVetoTransfers.lean": {
+      "lia": 23,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch12PrimePeelingAndGrowingWaveTransfers.lean": {
+      "lia": 14,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch13HeadHullSparsityAndLiftedVetoTransfers.lean": {
+      "lia": 10,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch14ActiveSupportFrechetAndCatalanProductTransfers.lean": {
+      "lia": 39,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch17LegendreMomentPincerAndGoldbachCRTLadder.lean": {
+      "lia": 8,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch18PredictiveLPFCapAndAnchorSwitching.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch19PhysicalUnionReleaseAndChiralPvenCatalan.lean": {
+      "lia": 47,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch20BucketReserveW10AntiShieldAndLegendreH1.lean": {
+      "lia": 15,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch21BankIntersectionAndLegendreCofactorScreen.lean": {
+      "lia": 24,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch22PhysicalBankClipAndLegendreDispersion.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch8SparseH1SignedEnergyAndTwinTransfers.lean": {
+      "lia": 14,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Batch9VarianceBurauAndFractionalSlideTransfers.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/BitmapShearCompulsoryCrossingCredit.lean": {
+      "lia": 31,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/BoundaryAtomAbelAndReserveEnergy.lean": {
+      "lia": 43,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/BurauAnchoredSemiprimeExclusion.lean": {
+      "lia": 42,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/CofactorPrimalityAndBatch7Transfers.lean": {
+      "lia": 37,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/CompressedAnchorsAndReciprocityArchiveImport.lean": {
+      "lia": 43,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/CubicStrikeGPFPeelAndRungCover.lean": {
+      "lia": 58,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/CurvedOwnerCreditAndPincerArchiveImport.lean": {
+      "lia": 66,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/DiscreteAbelAndPincerCalculus.lean": {
+      "lia": 9,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/DualCayleyEndpointDecoder.lean": {
+      "lia": 24,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/ExtremisResetGuardedMomentTransfer.lean": {
+      "lia": 8,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/FactorialCosetOMCRatchet.lean": {
+      "lia": 64,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/FirstIncidence.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/FirstPivotGoldbachAndLegendreArchiveImport.lean": {
+      "lia": 31,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/FirstPivotMobiusEngineArchiveImport.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/FourthRootBipartiteLegendreIdentity.lean": {
+      "lia": 85,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/GoldbachJ1PromotionSeamAndModelBPincerBridge.lean": {
+      "lia": 20,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/GoldbachOMCCatalanSmoothFlickerPincerBridge.lean": {
+      "lia": 14,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/GoldbachOffsetApertureAndBilateralLadderBridge.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/HarmonicDepthPrimalityAndKorialSchedule.lean": {
+      "lia": 36,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/LegendreActiveSupportH1AndLegGuardBridge.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/LegendreFTDMPrimorialPincerBridge.lean": {
+      "lia": 15,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Mod12SquareGroupExtremisCert.lean": {
+      "lia": 10,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/Mod12ZeroOverlapChildMUR.lean": {
+      "lia": 8,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/NarrowBandClusterAndFrobeniusEscape.lean": {
+      "lia": 57,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/OddCarrierConditioningAndBatch6Transfers.lean": {
+      "lia": 50,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/OverlapCredit.lean": {
+      "lia": 6,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/OverlapFrontiersAndForestCapsArchiveImport.lean": {
+      "lia": 19,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/OwnerPersistenceAndCenteredReplayCover.lean": {
+      "lia": 35,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/PrimorialPkLimitsAndAllKReciprocityTower.lean": {
+      "lia": 29,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/PrimorialWaveBank.lean": {
+      "lia": 9,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/PrimorialWaveSteps.lean": {
+      "lia": 58,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/PtolemyPythagorasEnergyPincerAndMomentFloor.lean": {
+      "lia": 22,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/PythagoreanPentagonalAndCubicSpawningBridge.lean": {
+      "lia": 56,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/ResetCircleG3Convolution.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/SignedClippedGramPhaseReset.lean": {
+      "lia": 37,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/SignedGoldbachEscapeHatch.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/StitchedWideBandGapAndFirstIncidence.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/TilePlacementBurauGateAndMomentFloor.lean": {
+      "lia": 25,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/TwoRowBudget.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/UpperRasterPromotionAndFrameTransport.lean": {
+      "lia": 73,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/V39SiblingSingleHitSemiprimeBandsAndPerKillCap.lean": {
+      "lia": 47,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/WideBandGuardedBipartiteGapCap.lean": {
+      "lia": 37,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "Goldbach/Research/PairedContinuation/WorkedTile.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AdaptiveDepthDebitScalingEngine.lean": {
+      "lia": 7,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AdaptiveDepthStirlingAndKernelPrelims.lean": {
+      "lia": 19,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllDegreeHermiteAndFactRatioEngine.lean": {
+      "lia": 100,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllDegreeHermiteLimitGORZBridge.lean": {
+      "lia": 17,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllDegreeLaguerreKernelSplitAndReciprocalJensenBridge.lean": {
+      "lia": 56,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllDimBochnerGershgorinToeplitzEngine.lean": {
+      "lia": 6,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllDimWeilToeplitzSpectralAndSquarorialEngine.lean": {
+      "lia": 50,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllEvenOrderSiegelCertAndNormalizedCollarEngine.lean": {
+      "lia": 8,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AllKPowerAbsorberEulerAndLogFreeRatioBridge.lean": {
+      "lia": 52,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/AtomicMeasureWeilDecayAndAdaptiveSpectralBridge.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Batch23AllDepthMellinCollarAndDipoleEngine.lean": {
+      "lia": 15,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Batch23CoerciveMetricAndPivotPrelims.lean": {
+      "lia": 57,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Batch23CoerciveMetricNestingAndSchurPivotEngine.lean": {
+      "lia": 9,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Batch23MellinCollarAndTonelliPrelims.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/BetaOctupoleContinuationArchiveImport.lean": {
+      "lia": 22,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/BorelLocalZeroDensityEngine.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CayleyLiQuartetDivergenceAndCyclotomicLanglands.lean": {
+      "lia": 17,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ChasseSectorAndQuarticWalshRestorationEngine.lean": {
+      "lia": 43,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ChasseSectorTheoremEngine.lean": {
+      "lia": 47,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Chi4AndChi12Degree13TriangleTheorem.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Chi4CofactorShellsAndAbelArchiveImport.lean": {
+      "lia": 37,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CoScaledGramConditioningAndSignedHorizonEngine.lean": {
+      "lia": 63,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompactSupportWeilBasisAndKFreeEngine.lean": {
+      "lia": 9,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompactSupportZeroTailWeilPositivityBridge.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompletePrimeExContinuumDepthEngine.lean": {
+      "lia": 23,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompletePrimeExIteratedTowerAndCollarEngine.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompletePrimeExIteratedTowerEngine.lean": {
+      "lia": 8,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompletePrimeExMellinAndSplitDesertEngine.lean": {
+      "lia": 10,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CompletePrimeExSmoothFlickerSiegelWeld.lean": {
+      "lia": 28,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ComplexCharPolyaGRHBridge.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ComplexCharSelfDualAutocorrelationKernel.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ConstructiveHighShiftGORZBridge.lean": {
+      "lia": 11,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/CubicBSplineSignedTailAndWhitenedWeilEngine.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/EFTGlobalWeilBasisAndTailEngine.lean": {
+      "lia": 38,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/EFTGlobalWeilOperatorBisectionEngine.lean": {
+      "lia": 27,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/EFTWeilLcmAnchorAndMultipoleBridge.lean": {
+      "lia": 52,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/EpsteinIteratedTowerAndPrimeExDehydration.lean": {
+      "lia": 20,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/EpsteinThetaInvolutionAndMellinBridge.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/EpsteinZeroSlackContractDischarge.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/FallingWeightDiskEngine.lean": {
+      "lia": 17,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/FrequencyDiskBisectionEquivalenceEngine.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/HerglotzAndLaguerreIBPPrelims.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/HerglotzCriticalPointAndNonrealMonotonicityEngine.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/HerglotzDeficitFormulaPrelims.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ImaginaryQuadDedekindAllDegGORZTheorem.lean": {
+      "lia": 7,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ImaginaryQuadDedekindExpKernelBridge.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/JensenDegreeDescentAndExhaustingDisksEngine.lean": {
+      "lia": 10,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/KimLeeBesselPhaseConcentrationEngine.lean": {
+      "lia": 26,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/LaguerreIBPCriticalAddressPrelims.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/LanglandsSelbergProductAndAdditivityBridge.lean": {
+      "lia": 12,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/LcmAnchorChebyshevPsiBridge.lean": {
+      "lia": 20,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/LogConcaveKernelCalculusPrelims.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/LogConcaveKernelConcentrationEngine.lean": {
+      "lia": 7,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/OrderFourRectCertAndMod8DipoleEngine.lean": {
+      "lia": 26,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/OrdinaryTowerContinuumDepthAndFinitePointSiegelReduction.lean": {
+      "lia": 8,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/PhysicalThetaJensenEquivalenceBridge.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/Q3PersistentPairWitnessPrelims.lean": {
+      "lia": 20,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/RealZeroJensenTransferEngine.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/RieszPerronSelbergSieveSumEngine.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/RolleAndHermitePoulainNonrealPrelims.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ScalarKernelEulerGammaAsymptoticAndCertIngestion.lean": {
+      "lia": 26,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ScalarKernelGammaAndMlrCrossingEngine.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ScalarKernelGammaLogMomentAsymptoticEngine.lean": {
+      "lia": 5,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/ScalarKernelPointToRayPropagationAndJKRecurrence.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/SchurCohnAndTierAGrowingDiskEngine.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/SchurCohnUnitDiskPrelims.lean": {
+      "lia": 10,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/SelbergQuadraticSieveWeightsEngine.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/SelbergSieveSumUpperBoundEngine.lean": {
+      "lia": 3,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/SmoothFlickerAndPolyaCurvatureTuranBridge.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/StechkinHemisphereCollarAndGrenanderSzegoEngine.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TailLogConcavePerturbationGORZEngine.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TierAGrowingDiskComparisonPrelims.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TierAGrowingDiskFactorsAndParityPrelims.lean": {
+      "lia": 13,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TierAGrowingDiskFactorsPrelims.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TierARadiusAveragingPrelims.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TuranPowerSumAndBorelDensityEngine.lean": {
+      "lia": 4,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/TwoSidedCoscaledGramAndWhitenedBoundaryEngine.lean": {
+      "lia": 36,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/UnconditionalDeuringHeilbronnCoreEngine.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/UnitDiskRoucheAndConjugateRootsPrelims.lean": {
+      "lia": 2,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/UniversalComplexCharAllDegGORZTheorems.lean": {
+      "lia": 5,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/UniversalDirichletAllDegGORZTheorems.lean": {
+      "lia": 1,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/WalshAdditiveConvolutionAndLanglandsRow0LiftEngine.lean": {
+      "lia": 25,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/WalshMatchedFactorsAndCoerciveWeilGlobalBridge.lean": {
+      "lia": 10,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    },
+    "RiemannHypothesis/Research/WaveZeroPvenDipoleAndWheelBackboneEngine.lean": {
+      "lia": 35,
+      "omega": 0,
+      "decide": 0,
+      "maxHeartbeats": 0,
+      "maxRecDepth": 0,
+      "lines_gt_900": 0
+    }
+  }
+}

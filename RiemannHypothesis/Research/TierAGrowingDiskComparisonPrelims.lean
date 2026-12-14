@@ -699,7 +699,5 @@ theorem tierA_growingDisk_nonreal_le {Y c₀ : ℝ} (hY : 0 < Y) (hc₀ : 0 < c�
 
 end
 
-#print axioms tierA_linFactor_real_root_step
-#print axioms tierA_growingDisk_nonreal_le
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TierAGrowingDiskComparisonPrelims

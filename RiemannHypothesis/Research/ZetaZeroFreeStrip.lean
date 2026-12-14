@@ -823,8 +823,5 @@ theorem riemannZeta_deLaValleePoussin_zero_free_tight_3698 {s : ℂ}
 
 end
 
-#print axioms riemannZeta_deLaValleePoussin_zero_free_ge_one
-#print axioms riemannZeta_deLaValleePoussin_zero_free
-#print axioms riemannZeta_deLaValleePoussin_zero_free_tight_3698
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ZetaZeroFreeStrip

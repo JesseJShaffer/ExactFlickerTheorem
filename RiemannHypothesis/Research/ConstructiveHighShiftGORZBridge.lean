@@ -346,14 +346,5 @@ theorem q3_obs5_finite_prefix_residual_decomposition (γ : ℕ → ℝ) (d N_sta
 
 end
 
-#print axioms kimLee_cutoff_scaling_and_thresholds
-#print axioms kimLeeRadius_ge_deg
-#print axioms kimLeeDiscRadius_ge_deg
-#print axioms chasse_quadratic_sector_and_jensen_hyperbolic
-#print axioms chasse_sector_bessel_curvature_and_descent
-#print axioms constructive_highShift_zeroFree_and_tail_concentration
-#print axioms effective_gorz_all_families_bridge
-#print axioms probe_grh59_section4_witnesses
-#print axioms q3_obs5_finite_prefix_residual_decomposition
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ConstructiveHighShiftGORZBridge

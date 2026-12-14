@@ -727,23 +727,5 @@ theorem kimLee_radius_comparison (n : ℕ) {U : ℝ} (hU : 0 < U) :
 
 end
 
-#print axioms abs_moment_integrable_and_summable_of_envelope
-#print axioms small_exp_type_of_cosh_envelope
-#print axioms certifiedChar_kernel_doubleExp_and_tail_logConcave
-#print axioms dedekindQuad_small_exp_type_and_summable
-#print axioms weighted_density_strict_logConcave
-#print axioms risingFac_pos
-#print axioms factorial_even_shift_eq_risingFac
-#print axioms bessel0F1_summable_and_bound
-#print axioms shifted_poissonBessel_integral_identity
-#print axioms bessel_curvature_identity
-#print axioms bessel_curvature_sector_nonpos
-#print axioms elementary_phase_sum_pos_re
-#print axioms ibp_moment_ratio_and_variance_bound
-#print axioms moment_ratio_iterated_le
-#print axioms choose_add_le_pow
-#print axioms explicit_zeroFree_disk_of_logConcave
-#print axioms chebyshev_tail_concentration_of_variance
-#print axioms kimLee_radius_comparison
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.KimLeeBesselPhaseConcentrationEngine

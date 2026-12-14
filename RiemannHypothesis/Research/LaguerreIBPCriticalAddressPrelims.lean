@@ -465,8 +465,5 @@ theorem xiPolya_assocLaguerreQ_ibp {m : ℕ} (hm : 1 ≤ m) (n : ℕ) {s : ℝ} 
 
 end
 
-#print axioms assocLaguerreQ_ibp_identity
-#print axioms assocLaguerreQ_critical_point_ibp
-#print axioms xiPolya_assocLaguerreQ_ibp
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LaguerreIBPCriticalAddressPrelims

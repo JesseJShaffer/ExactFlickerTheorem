@@ -594,12 +594,5 @@ theorem polyaSchur_invDoubleFact_and_factRatio_hyperbolic {P : Polynomial ℝ}
 
 end
 
-#print axioms evenCosPoly_allNegRoots
-#print axioms schurComp_hyperbolic_of_allNeg
-#print axioms schurComp_hyperbolic_of_allPos
-#print axioms invFactorial_preserves_hyperbolic
-#print axioms maloComp_hyperbolic_of_allNeg
-#print axioms maloComp_hyperbolic_of_allPos
-#print axioms polyaSchur_invDoubleFact_and_factRatio_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.MaloSchurPolyaMultipliersEngine

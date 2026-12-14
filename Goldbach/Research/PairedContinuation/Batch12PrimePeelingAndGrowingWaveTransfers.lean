@@ -326,13 +326,5 @@ theorem gb_guard17_unsplit_mod_min_zero_vs_nonresonant (v : Finset ℕ) (z t E :
   rw [hf 0 htP.pos]
   exact rough_semiprime_mod_zero_empty v z t htP htz hv
 
-#print axioms peeled_carrier_moment_identities
-#print axioms legendre_peeled_plus_stratum_hybrid_floor
-#print axioms normalized_composite_concentration_ge_one
-#print axioms odd_width_reflection_aligned_fullWave
-#print axioms growing_width_open_gap_survival_transfer
-#print axioms shared_radical_coprime_iff
-#print axioms rough_semiprime_mod_zero_empty
-#print axioms gb_guard17_unsplit_mod_min_zero_vs_nonresonant
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch12PrimePeelingAndGrowingWaveTransfers

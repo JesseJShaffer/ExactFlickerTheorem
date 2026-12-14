@@ -605,14 +605,5 @@ theorem all_k_exact_zero_slack_primorial_inclusion_exclusion
     refine Finset.sum_congr rfl fun q _ => ?_
     congr 1; ext n; simp only [Finset.mem_filter]; tauto
 
-#print axioms primorialProd_eq_primorialAnchor_prod
-#print axioms primorialProd_four_eq_210
-#print axioms nativePrimeAt_surj_prime
-#print axioms isPurePk_iff_squarefree_and_card
-#print axioms korial_rough_first_Pk_and_omega_bound
-#print axioms primorial_is_first_Pk_and_omega_bound
-#print axioms joint_Xk_reciprocity_primorial_and_squareAbsorber_horizon
-#print axioms rough_mem_card_filter_le_korial
-#print axioms all_k_exact_zero_slack_primorial_inclusion_exclusion
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PrimorialPkLimitsAndAllKReciprocityTower

@@ -1,7 +1,28 @@
 # Conversation Segments Index (`_a_NOTES/Conversations/`)
 
-**Generated:** `2026-11-23` · **Total Files Indexed:** `97` (`~91 MB`)  
-**Purpose:** Single compact map of all conversation exports in `_a_NOTES/Conversations/` so agents never drop formulas or re-scan 91 MB of raw PDFs. All active Goldbach/FTDM formulas are distilled verbatim into [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) (`Appendix A.1–A.9`) and enforced on every turn via [GEMINI.md](../../GEMINI.md).
+**Generated:** `2026-11-23` · **Updated:** `2026-11-30` · **Total Files Indexed:** `104` (`102` PDFs + `2` MDs, `~93 MB`; `+2` PDFs added in Run 9 on top of the `100` Nov 28 PDFs / pre-Nov-28 `97 → 99` baseline)  
+**Purpose:** Single compact map of all conversation exports in `_a_NOTES/Conversations/` so agents never drop formulas or re-scan 93 MB of raw PDFs. All active Goldbach/FTDM formulas are distilled verbatim into [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md) (`Appendix A.1–A.18`), enforced on every turn via [GEMINI.md](../../GEMINI.md), and reconciled against [RH_GRH_Countercase_Attack_Plan.md](RH_GRH_Countercase_Attack_Plan.md), [Closures.MD](Closures.MD), and [Master_Guardrail_Registry.md](Master_Guardrail_Registry.md).
+
+---
+
+## 0a. Active Nov 30 Run-8 Operational WaveSum & Dual RSC Space Segments (2 New PDFs — 100% Audited)
+
+| Timestamp | File | Pages | Size | Tracker / Kernel Sync & Audit Verdict |
+|---|---|---:|---:|---|
+| `2026-11-30 06:09` | [Chat-Excerpt.pdf](../_a_NOTES/Conversations/Chat-Excerpt.pdf) | 10 | 162K | **100% landed in Run 8 `M1`/`M2` (Verbatim 10-page excerpt of `MorningChat.pdf` pp. 18–27):** Universal channel operators (`R`, `S²`, `C³`, same-parity `U·V`), exact `S(a,b)/T(X)` table for all `13` Exact Species + Neutral Unit (`ExactSpecies14`), 3-channel RSC cross-species telescoping, extension to `ℂ` / `ℤ[i]` (`2 = -i(1+i)²`, Cornacchia `p ≡ 1 mod 4`), `01_precompute_dual_rsc_spaces.py`, denominator-free commutative ring laws (`tHat`, `sHat`: `4UV = Ŝ(V-U, V+U) - 2V`, `4X^k = Ŝ(X^{k-1}-X, X^{k-1}+X) - 2X^{k-1}`), odd-integer `ℤ → ℤ[i]` channel invariance, and Lean 4 gate — landed in [OperationalWaveSumCommRingAndWalkBridge.lean](../Goldbach/Research/PairedContinuation/OperationalWaveSumCommRingAndWalkBridge.lean) (`M1`) & [OddChannelInvarianceMod12AndSquierConeBridge.lean](../Goldbach/Research/PairedContinuation/OddChannelInvarianceMod12AndSquierConeBridge.lean) (`M2`). |
+| `2026-11-30 06:06` | [MorningChat.pdf](../_a_NOTES/Conversations/MorningChat.pdf) | 27 | 589K | **100% reconciled & landed in Run 8 `M1`/`M2`:** Full 27-page thread adding **pp. 1–17** — integer sums `b² - a² = 2 S(a,b) - (a+b)`, `X` vs `X²`, Newton Z-transform / Mod-4 (`4k+1` split vs `4k+3` inert) & Mod-12 `R1/R5/R7/R11` factorial alignment, oriented `S(a,b)` / `T(X)` vs `W(X)` / `I(a,b)` discrete calculus (`Method 1` vs `Method 2` piecewise polynomial resistance), semiprime gap identities `#1`–`#9`, and $k$-term $P_k$-product telescoping (`N_B - N_A = ∑(b_m - a_m) ∏_{j<m} b_j ∏_{j>m} a_j`) — plus **pp. 18–27** (identical to `Chat-Excerpt.pdf` pp. 1–10); landed in Run 8 `M1` & `M2`. |
+
+---
+
+## 0. Active Nov 28 Hardening, Variance Stabilization, Euler-Tail & Casus Irreducibilis Segments (5 Files — 100% Audited)
+
+| Timestamp | File | Pages | Size | Tracker / Kernel Sync & Audit Verdict |
+|---|---|---:|---:|---|
+| `2026-11-28 06:00` | [Cauchy and Negative Numbers.pdf](../_a_NOTES/Conversations/Cauchy%20and%20Negative%20Numbers.pdf) | 13 | 499K | **Two-part audit:** (1) pp. 1–9 Cauchy `1821` / Cardano–Bombelli cubic / Viète triple-angle `4p^3 ≥ 27q^2` & Wantzel–Hölder *casus irreducibilis* — matches `GRH7c` cubic criterion & `#150` `RationalPincer`, does not overturn Wantzel–Hölder or discharge analytic RH; (2) pp. 9–13 caught **`RH-GUARD-41`** vacuousness in raw `ζ_{>B}(s) → 1` (`GRH62a` disproof), proposed non-principal `GRH62b` (landed in [DirichletEulerTailGRHBridge.lean](../RiemannHypothesis/Research/DirichletEulerTailGRHBridge.lean)) & optional Akatsuka (`2017`) pole-corrected `exp(li(B^{1-s})) ζ_{>B}(s)` (`Probe CC-3b` in [RH_GRH_Countercase_Attack_Plan.md](RH_GRH_Countercase_Attack_Plan.md)), plus **`GB-GUARD-22`** minor-arc floor (`~1.965%` in `[50k, 100k]`). |
+| `2026-11-28 05:18` | [Goldbach-Stablization.pdf](../_a_NOTES/Conversations/Goldbach-Stablization.pdf) | 6 | 180K | `P_{n+1}` / factorial continuance & `G2.67` `GoldbachVarianceStabilization` spec — **100% landed** in [GoldbachVarianceStabilization.lean](../Goldbach/Research/PairedContinuation/GoldbachVarianceStabilization.lean) (`548`L, `LAW-4` pure discrete) with `(hW₂ : 1 ≤ W₂)` guard + `GB-GUARD-22` (`Gate G0` `2,490` checks). |
+| `2026-11-28 05:12` | [RH-Equivelance.pdf](../_a_NOTES/Conversations/RH-Equivelance.pdf) | 6 | 175K | Standalone excerpt of pp. 26–31 of `Branch • Branch • Branch • Goldbach Closure Path.pdf` (`1/(p-1)^3` modular variance table + raw `GRH62a` spec) — **superseded/upgraded** by formal `RH-GUARD-41` disproof in `GRH62a` + non-principal entire `GRH62b`. |
+| `2026-11-28 05:11` | [Branch • Branch • Branch • Goldbach Closure Path.pdf](../_a_NOTES/Conversations/Branch%20•%20Branch%20•%20Branch%20•%20Goldbach%20Closure%20Path.pdf) | 31 | 1254K | Consolidated Nov 28 design thread: `ProjRatCayley` (`G2.64`/`GRH61c`), `P-A` Exact Species Prime Zeta $P(\sigma)$, log-free multiplicative Chebyshev `lcmAnchor` (`G2.66`/`GRH62`), wheel orthogonal split (`G2.65`) & variance stabilization (`G2.67`), Stage `H0` duplicate ID audit, and raw `GRH62a` spec — **100% reconciled & landed**. |
+| `2026-11-28 02:43` | [Hardening.pdf](../_a_NOTES/Conversations/Hardening.pdf) | 6 | 140K | `v1.15.3` canonical & research hardening spec (`#043`/`#059`/`#064`/`#097`/`#111`/`#113`/`#125`/`#128`, unused `_X` carrier audit, `LAW-4` `GoldbachAnalyticLegacy` quarantine) — **100% landed** in Stages `H0`–`H5`. |
 
 ---
 

@@ -17,7 +17,7 @@ def partialChannelSurvivor (channels : List ℕ) (n : ℕ) : Bool :=
 def partialFreqWaveSurvivor (channels : List ℕ) (n : ℕ) : Bool :=
   channels.all (fun q => PrimeWavePulseFrequencyBridge.scaledFreqPulse q n == 0)
 
-/-- Square-onset gated FTDM frequency-wave sampler (`!Nat.ble (q * q) n || scaledFreqPulse q n == 0`, zero `decide`). -/
+/-- Square-onset gated FTDM frequency-wave sampler (`!Nat.ble (q * q) n || scaledFreqPulse q n == 0`, zero decidable tactic). -/
 def gatedFreqWaveSampler (channels : List ℕ) (n : ℕ) : Bool :=
   channels.all (fun q => !Nat.ble (q * q) n || (PrimeWavePulseFrequencyBridge.scaledFreqPulse q n == 0))
 

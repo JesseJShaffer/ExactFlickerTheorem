@@ -448,6 +448,5 @@ theorem exists_disk_zero_polynomial_conj {f : ℂ → ℂ} (hf : Differentiable 
 
 end
 
-#print axioms exists_disk_zero_polynomial_conj
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ConjugationInvariantZeroPeelingPrelims

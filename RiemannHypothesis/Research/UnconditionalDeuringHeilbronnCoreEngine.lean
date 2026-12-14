@@ -478,9 +478,5 @@ end
 
 end
 
-#print axioms log_constants_upper
-#print axioms three_le_of_primitive_two_le
-#print axioms log_two_le_gt_two
-#print axioms unconditional_dh_core
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UnconditionalDeuringHeilbronnCoreEngine

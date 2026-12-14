@@ -668,15 +668,5 @@ theorem catalan_raster_species_projection_and_abel
         hIcc_k, Finset.sum_insert hnot_k]
       ring
 
-#print axioms clipped_quotient_clock_gcd_and_onset
-#print axioms depthBandH_complete_period_zero_and_t1_hull
-#print axioms physical_quotient_frechet_partition_and_refinement
-#print axioms frechet_floor_refinement_monotone
-#print axioms guarded_two_prime_kill_distribution
-#print axioms h1_guarded_product_membership_and_support_invariance
-#print axioms cauchy_schwarz_uncentered_and_centered_prime_floors
-#print axioms fine14_exponent_register_partition
-#print axioms cubic_debit_and_polygonal_routing_identity
-#print axioms catalan_raster_species_projection_and_abel
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch14ActiveSupportFrechetAndCatalanProductTransfers

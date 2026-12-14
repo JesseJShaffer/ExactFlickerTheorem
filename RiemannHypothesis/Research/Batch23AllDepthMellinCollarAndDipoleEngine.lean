@@ -623,9 +623,5 @@ theorem batch21_splitT_twoSided_adaptiveTonelli_commonOrder :
 
 end
 
-#print axioms reindexedCollar_zeroOrdinary_and_universalNegativePole
-#print axioms batch23_allDepth_collar_negativity_and_order8_cert
-#print axioms anchored_waveBlock_dipole_conservation_010_013
-#print axioms batch21_splitT_twoSided_adaptiveTonelli_commonOrder
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Batch23AllDepthMellinCollarAndDipoleEngine

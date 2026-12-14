@@ -1,10 +1,11 @@
 {
-  "version": "1.15.2",
-  "date": "2026-11-24",
+  "version": "1.17.0",
+  "date": "2026-12-09",
   "toolchain": "leanprover/lean4:v4.36.0",
   "default_targets_staged_empty": false,
-  "total_modules": 152,
-  "active_lean_modules": 152,
+  "total_modules": 172,
+  "active_lean_modules": 172,
+  "canonical_classical_discrete_files": 25,
   "opt_in_stage10_libs": [
     "RiemannHypothesisDiscrete",
     "RiemannHypothesisComplexBridge"
@@ -15,26 +16,27 @@
   "opt_in_research_libs": [
     "GoldbachResearch",
     "TwinPrimesResearch",
+    "GoldbachAnalyticLegacy",
     "RiemannHypothesisResearch"
   ],
   "stage_counts": {
     "Topologies": 19,
-    "PrimePulseGenerator": 6,
+    "PrimePulseGenerator": 7,
     "ExactSpecies": 17,
-    "FlickerWaveform": 16,
-    "FTDM_Orthogonal_WaveModulator": 17,
-    "LimitsAndBounds": 17,
+    "FlickerWaveform": 17,
+    "FTDM_Orthogonal_WaveModulator": 19,
+    "LimitsAndBounds": 30,
     "Operations": 21,
     "Goldbach": 17,
     "TwinPrimes": 6,
-    "RiemannHypothesis": 10,
+    "RiemannHypothesis": 13,
     "LegendreClosure": 6
   },
   "enforced_laws": [
     "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
     "LAW-2: GUARD-44 / PREF-1 No CRT-Alone \u2014 Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
     "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-    "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (140 discrete / 12 quarantined)",
+    "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (150 discrete / 15 quarantined)",
     "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module"
   ],
   "pinned_baseline_sha256": {

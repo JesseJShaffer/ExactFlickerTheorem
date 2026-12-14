@@ -553,19 +553,5 @@ theorem hasGoldbachPair_of_wideBand_guarded_bipartite_margin {E z c B_max : ℕ}
     rw [hsub]; exact hu_pr
   · exact ⟨u, hu_pr.two_le, by lia, hu_pr, hcomp_pr⟩
 
-#print axioms isGuardedRough_of_isRough
-#print axioms sum_guardedOwnerFiber_eq_sum_guardedDivSet
-#print axioms sum_guardedPairFiber_eq_sum_mul_guardedDivSet
-#print axioms carrier_guarded_bipartite_lower_bound
-#print axioms carrier_guarded_bipartite_eq_of_split
-#print axioms prime_iff_guardedDivSet_zero_of_rough
-#print axioms guardedDivSet_card_le_three
-#print axioms general_guarded_fourthRoot_bipartite_lower_bound
-#print axioms wide_band_guarded_fourthRoot_bipartite_exact_identity
-#print axioms wide_band_guarded_bipartite_exact_of_isRough
-#print axioms cubic_shell_guarded_zero_slack_all_C
-#print axioms nextPrime_le_and_shift_lt_of_guarded_bipartite_margin
-#print axioms clean_replayed_middle
-#print axioms hasGoldbachPair_of_wideBand_guarded_bipartite_margin
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WideBandGuardedBipartiteGapCap

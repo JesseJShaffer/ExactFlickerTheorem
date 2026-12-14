@@ -537,9 +537,5 @@ theorem pow_mul_exp_neg_le_const (j : ℕ) {a y : ℝ} (ha : 0 < a) (hy : 0 ≤ 
 
 end
 
-#print axioms realQuadSeamW1_ge_one
-#print axioms besselKernelF0_derivs_and_pos_bounds
-#print axioms single_even_dedekind_conv
-#print axioms charPolyaKernel_even_integrable_and_even
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealQuadDedekindBesselConvHelpers

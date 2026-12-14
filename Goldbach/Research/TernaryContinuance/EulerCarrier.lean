@@ -39,7 +39,7 @@ theorem euler_strict_bracket {n M : ℕ} (hm : n < M) :
     · rw [Nat.mul_comm (eulerCarrier n)]
     · nlinarith
   | succ m hnm ih =>
-    rw [factorial_ratio_succ (by lia : n ≤ m), factorial_ratio_succ hnm, eulerCarrier]
+    rw [factorial_ratio_succ (Nat.le_trans (Nat.le_succ n) hnm), factorial_ratio_succ hnm, eulerCarrier]
     have hlow := Nat.mul_le_mul_left (m + 1) ih.1
     have hupp := Nat.mul_le_mul_left (m + 1) (Nat.succ_le_of_lt ih.2)
     constructor <;> nlinarith only [hlow, hupp, hnm]

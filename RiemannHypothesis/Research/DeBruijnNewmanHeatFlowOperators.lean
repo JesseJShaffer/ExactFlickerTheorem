@@ -761,11 +761,5 @@ theorem heatFlow_realZeros_rightClosed_and_deBruijnNewman_le_zero
 
 end
 
-#print axioms double_exp_one_dom_quad_exp
-#print axioms heatFlowKernel_integrable
-#print axioms polyaKernelPhi_isSuperExpPolyaKernel
-#print axioms heatFlowPolyaTransform_entire_and_locallyUniform
-#print axioms heatFlowPolyaTransform_zero_specializations
-#print axioms heatFlow_realZeros_rightClosed_and_deBruijnNewman_le_zero
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DeBruijnNewmanHeatFlowOperators

@@ -463,7 +463,5 @@ theorem chi4Simpson13Sum : simpRangeVecSum 1500 (chi4BandPacked36 13 1 0 7000000
 
 end
 
-#print axioms chi4Simpson8Sum
-#print axioms chi4Simpson13Sum
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4Degree13PanelsEngine

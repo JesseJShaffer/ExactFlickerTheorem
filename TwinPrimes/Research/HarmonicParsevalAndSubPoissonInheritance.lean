@@ -848,14 +848,5 @@ theorem bisected_single_hit_sub_poisson_convex_inheritance
 
 end
 
-#print axioms sum_range_cyclic_shift_int
-#print axioms centeredPairWave_zero_mean_and_window_powerset_expansion
-#print axioms crt_mode_orthogonality_over_period
-#print axioms exact_pure_int_parseval_window_variance_decomposition
-#print axioms two_mul_sum_Ico_sub
-#print axioms single_hit_forbidden_count_eq_four
-#print axioms single_hit_exact_closed_form_variance_and_sub_binomial
-#print axioms single_rail_single_hit_exact_closed_form_and_sub_binomial
-#print axioms bisected_single_hit_sub_poisson_convex_inheritance
 
 end ExactFlickerTheorem.TwinPrimes.Research.HarmonicParsevalAndSubPoissonInheritance

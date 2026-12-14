@@ -790,9 +790,5 @@ theorem charL4_nonpos_of_tail {D : ℕ} (hD2 : 2 ≤ D) {χ : DirichletCharacter
 
 end
 
-#print axioms polyaEPoly_abs_le_Bd
-#print axioms char_tail_abs_le
-#print axioms charL4_nonpos_of_chain5
-#print axioms charL4_nonpos_of_tail
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletCharTuranBoxEngine

@@ -540,6 +540,5 @@ theorem chi12_prefix_60_to_119_deg4_jensen_hyperbolic (n : ℕ) (hlo : 60 ≤ n)
 
 end
 
-#print axioms chi12_prefix_60_to_119_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12QuarticPrefixBands60To119

@@ -132,9 +132,5 @@ theorem legendre_shell_bp1_survivor_prime_or_bp2_distinct_pven
 
 end
 
-#print axioms legendre_bracket_sq_step_eq_two_n_add_one
-#print axioms legendre_open_window_zero_squares
-#print axioms legendre_composite_owned_by_pven_le_n
-#print axioms legendre_shell_bp1_survivor_prime_or_bp2_distinct_pven
 
 end ExactFlickerTheorem.LegendreClosure.LegendreWaveSumAndPvenFreeWindow

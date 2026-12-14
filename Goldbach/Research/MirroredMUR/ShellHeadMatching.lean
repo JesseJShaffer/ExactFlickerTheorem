@@ -19,8 +19,8 @@ theorem scheduled_sqrt_clear_iff {n B : ℕ} (two : 2 ≤ n) (inside : n ≤ B) 
   refine ⟨fun clear => ?_, fun prime => prime_clears_head prime _⟩
   by_contra composite
   have small : n.minFac*n.minFac ≤ n := by
-    simpa only [sq] using Nat.minFac_sq_le_self (by omega : 0 < n) composite
-  exact clear _ (Nat.minFac_prime (by omega))
+    simpa only [sq] using Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.zero_lt_two two) composite
+  exact clear _ (Nat.minFac_prime (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two two)))
     (Nat.le_sqrt.mpr (small.trans inside)) small (Nat.minFac_dvd n)
 
 /-- Both earlier factors use one smaller square-root clock. This generates
@@ -34,7 +34,7 @@ theorem earlier_tail_from_two_clocks {width S : ℕ} (pos : 0 < width) (large : 
   have Cpos : 1 ≤ C := by
     have sq : (2*S+3).sqrt < S+1 := Nat.sqrt_lt.mpr (by nlinarith)
     dsimp [C,shellSourceCutoff]
-    omega
+    exact Nat.succ_le_of_lt (Nat.sub_pos_of_lt sq)
   ext q
   simp only [earlierTailSources, Finset.mem_filter, Finset.mem_Ioc,
     ForwardBitmapStepping.mem_frameWinners pos]
@@ -42,12 +42,19 @@ theorem earlier_tail_from_two_clocks {width S : ℕ} (pos : 0 < width) (large : 
     (C < q ∧ q ≤ S) ∧ q%2=1 ∧ _ ∧ _
   by_cases band : C < q ∧ q ≤ S
   · obtain ⟨lo,hi⟩ := band
-    have lc := scheduled_sqrt_clear_iff (n := q) (B := 2*S+1-C) (by omega) (by omega)
-    have uc := scheduled_sqrt_clear_iff (n := 2*(S+1)-q) (B := 2*S+1-C) (by omega) (by omega)
+    have hlo : C + 1 ≤ q := Nat.succ_le_of_lt lo
+    have hsubB : 2*S+1-C+C = 2*S+1 := Nat.sub_add_cancel (by linarith)
+    have hsubQ : 2*(S+1)-q+q = 2*(S+1) := Nat.sub_add_cancel (by linarith)
+    have hq2 : 2 ≤ q := by linarith
+    have hqhalf : q ≤ 2*(S+1)/2 := by
+      rw [Nat.mul_div_right (S+1) Nat.zero_lt_two]
+      exact hi.trans (Nat.le_succ S)
+    have lc := scheduled_sqrt_clear_iff (n := q) (B := 2*S+1-C) hq2 (by linarith)
+    have uc := scheduled_sqrt_clear_iff (n := 2*(S+1)-q) (B := 2*S+1-C) (by linarith) (by linarith)
     dsimp only [z]
     rw [lc,uc]
     exact ⟨fun h => ⟨⟨lo,hi⟩,h.2.2.2,h.1.2⟩,
-      fun h => ⟨⟨⟨by omega,by omega⟩,h.2.2⟩,lo,hi,h.2.1⟩⟩
+      fun h => ⟨⟨⟨hq2,hqhalf⟩,h.2.2⟩,lo,hi,h.2.1⟩⟩
   · tauto
 
 /-- On a clipped quotient row, appending the next prime to a complete
@@ -58,7 +65,7 @@ theorem clipped_cofactor_promotion_lpf {W S A B q p r : ℕ} {D : Finset ℕ}
     r ∉ clippedCofactors D (W*p) S A B q ↔ r.minFac = p := by
   obtain ⟨interval,lo,hi,physical,cop⟩ := Finset.mem_filter.mp old
   have lower := (Finset.mem_Icc.mp interval).1
-  have lpf := Nat.minFac_prime (by omega : r ≠ 1)
+  have lpf := Nat.minFac_prime (Nat.ne_of_gt (by linarith : 1 < r))
   have floor : p ≤ r.minFac := by
     by_contra! before
     exact lpf.ne_one (Nat.dvd_one.mp (cop.gcd_eq_one ▸
@@ -115,7 +122,7 @@ theorem matched_shell_head_budget {width L U : ℕ} (pos : 0 < width)
   have b := Finset.card_union_le wins lostL
   have c := Finset.card_union_le (wins ∪ lostL) lostU
   change _ ≤ wins.card+_+_
-  omega
+  linarith
 
 /-- A surplus in the strip of matched physical addresses bounds the least
 even FTDM remainder at the original prescribed target. -/
@@ -128,14 +135,25 @@ theorem bitmap_slack_of_shell_matching {width L U P Q s K : ℕ} (pos : 0 < widt
     (room : (earlierTailSources width L).card+(earlierTailSources width U).card < D.card) :
     bitmapRemainder P s ≤ 2*K := by
   have mass := matched_shell_head_budget pos low high D f distinct lower upper
-  obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0 < (D.filter (fun a => a.Prime ∧ (f a).Prime)).card by omega)
+  obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0 < (D.filter (fun a => a.Prime ∧ (f a).Prime)).card by linarith)
   obtain ⟨member,lp,up⟩ := Finset.mem_filter.mp ha
   obtain ⟨lo,hi⟩ := strip a member
   have oa := (Finset.mem_filter.mp (lower member)).2.1
   have ob := (Finset.mem_filter.mp (upper a member)).2.1
-  have op := hp.eq_two_or_odd.resolve_left (by omega : P ≠ 2)
+  have op := hp.eq_two_or_odd.resolve_left (Nat.ne_of_gt (by linarith : 2 < P))
+  have hsub : P+3+2*s-(a+f a)+(a+f a) = P+3+2*s := Nat.sub_add_cancel lo
+  have hab : (a+f a)%2 = 0 := by rw [Nat.add_mod, oa, ob]
+  have hE : (P+3+2*s)%2 = 0 := by rw [Nat.add_mod (P+3) (2*s), Nat.add_mod P 3, op, Nat.mul_mod_right]
+  have hdm : (P+3+2*s-(a+f a))%2 = 0 := by
+    have h1 : (P+3+2*s-(a+f a)+(a+f a))%2 = 0 := by rw [hsub]; exact hE
+    rw [Nat.add_mod, hab, Nat.add_zero, Nat.mod_mod] at h1
+    exact h1
+  have hdiv : 2*((P+3+2*s-(a+f a))/2) = P+3+2*s-(a+f a) := by
+    have h := Nat.div_add_mod (P+3+2*s-(a+f a)) 2
+    rw [hdm, Nat.add_zero] at h
+    exact h
   have bound := (bitmap_remainder_optimal hp h3 next stop).2 a (f a)
-    ((P+3+2*s-(a+f a))/2) lp up (by omega)
-  omega
+    ((P+3+2*s-(a+f a))/2) lp up (by rw [hdiv, Nat.add_comm (a+f a)]; exact hsub)
+  linarith
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

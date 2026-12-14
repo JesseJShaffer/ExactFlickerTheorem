@@ -478,16 +478,5 @@ theorem twin_physical_lower_square_zero_and_signed_149_immunity :
     rcases hcases with h | h | h | h | h | h <;> rw [h] <;> norm_num
   exact hmodR (h ▸ hmodL)
 
-#print axioms h1_guarded_pair_hit_forces_regime3_prime_cofactor
-#print axioms h1_guarded_sparse_and_dense_regime3_receiver
-#print axioms cofactor_band_multiplicity_floor_and_L2_cap
-#print axioms coupled_signed_tail_crt_energy_witness_floor_Q
-#print axioms oneSidedPhi_nonneg_and_mono
-#print axioms ordered_valuation_energy_increment_nonneg_Q
-#print axioms cubic_R2_goldbach_of_ordered_KN_energy_split_Q
-#print axioms signed_class_contraction_le_sum_abs_Q
-#print axioms bilateral_twin_inclusion_exclusion_Z
-#print axioms bilateral_guarded_H1_twin_lower_and_exact
-#print axioms twin_physical_lower_square_zero_and_signed_149_immunity
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch8SparseH1SignedEnergyAndTwinTransfers

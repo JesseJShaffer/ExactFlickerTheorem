@@ -765,10 +765,5 @@ public theorem q1_obs_singleton_positivity_saturation :
 
 end
 
-#print axioms tatuzawa_global_pairwise_exclusion
-#print axioms tatuzawa_global_at_most_one_exceptional_real_char
-#print axioms tatuzawa_global_hemisphere_real_axis_transfer
-#print axioms siegel_theorem_all_real_primitive_chars
-#print axioms q1_obs_singleton_positivity_saturation
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TatuzawaAndSiegelGlobalTheorem

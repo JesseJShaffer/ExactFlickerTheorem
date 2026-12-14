@@ -598,8 +598,5 @@ theorem hasDerivAt_log_polyaKernelPhi_chain {u : ℝ} (hu : -(1 / 10 : ℝ) < u)
 
 end
 
-#print axioms polyaRSeries_summable_and_hasDerivAt
-#print axioms polyaKernelPhi_eq_term0_mul_one_add_R
-#print axioms hasDerivAt_log_polyaKernelPhi_chain
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PolyaLogDeriv4Decomposition

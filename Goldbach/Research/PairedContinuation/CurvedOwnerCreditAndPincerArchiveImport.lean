@@ -513,16 +513,5 @@ theorem mce_p8_tail_prime_at_most_one {E q : ℕ} (hE24 : 24 ≤ E) (hq_pr : q.P
     have hle : 2 * q ≤ a₁ - a₂ := Nat.le_of_dvd (by lia) h2q
     lia
 
-#print axioms screenedCatalog_partition_eq
-#print axioms eq0367_screened_credit_conservation_and_goldbach
-#print axioms eq0367_goldbach_of_screened_credit
-#print axioms eq0376_curved_owner_cell_bound
-#print axioms eq0381_prime_square_native_credit
-#print axioms v3_three_window_catalog_empty
-#print axioms v3_local_three_window_goldbach
-#print axioms mce_pin_01_unrestricted_pincer
-#print axioms mce_hypotenuse_resonance
-#print axioms mce_p5_universal_mod420_cover
-#print axioms mce_p8_tail_prime_at_most_one
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CurvedOwnerCreditAndPincerArchiveImport

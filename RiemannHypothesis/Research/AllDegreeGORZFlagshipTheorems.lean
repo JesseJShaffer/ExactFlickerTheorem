@@ -152,9 +152,5 @@ theorem grh19b_flagship_all_deg_gorz_package :
 
 end
 
-#print axioms xi_gorz_all_deg_eventually_hyperbolic
-#print axioms chi4_gorz_all_deg_eventually_hyperbolic
-#print axioms chi12_gorz_all_deg_eventually_hyperbolic
-#print axioms grh19b_flagship_all_deg_gorz_package
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllDegreeGORZFlagshipTheorems

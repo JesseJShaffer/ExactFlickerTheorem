@@ -29,21 +29,30 @@ theorem wave_pair_slack {M h W r s : ℕ} (physical : r≤M)
     (left : r∈Finset.Ico h (h+W)) (right : s∈Finset.Ico h (h+W)) :
     pairSlack (2*M) (M-r) (M+s)=(r : ℤ)-s ∧
       |pairSlack (2*M) (M-r) (M+s)|<(W : ℤ) := by
-  obtain ⟨_,_⟩ := Finset.mem_Ico.mp left
-  obtain ⟨_,_⟩ := Finset.mem_Ico.mp right
-  have eq : pairSlack (2*M) (M-r) (M+s)=(r : ℤ)-s := by unfold pairSlack; lia
-  exact ⟨eq,by rw [eq,abs_lt]; lia⟩
+  obtain ⟨hr_lo, hr_hi⟩ := Finset.mem_Ico.mp left
+  obtain ⟨hs_lo, hs_hi⟩ := Finset.mem_Ico.mp right
+  have eq : pairSlack (2*M) (M-r) (M+s)=(r : ℤ)-s := by
+    unfold pairSlack
+    rw [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_sub physical, Nat.cast_add]
+    ring
+  have hr_loZ : (h : ℤ) ≤ r := Nat.cast_le.mpr hr_lo
+  have hr_hiZ : (r : ℤ) < (h : ℤ) + W := by rw [← Nat.cast_add]; exact Nat.cast_lt.mpr hr_hi
+  have hs_loZ : (h : ℤ) ≤ s := Nat.cast_le.mpr hs_lo
+  have hs_hiZ : (s : ℤ) < (h : ℤ) + W := by rw [← Nat.cast_add]; exact Nat.cast_lt.mpr hs_hi
+  exact ⟨eq, by rw [eq, abs_lt]; exact ⟨by linarith, by linarith⟩⟩
 
 private theorem phase_injective_on_tile {h W r s : ℕ} (left : r∈Finset.Ico h (h+W))
     (right : s∈Finset.Ico h (h+W)) (phase : r%W=s%W) : r=s := by
-  obtain ⟨_,_⟩ := Finset.mem_Ico.mp left
-  obtain ⟨_,_⟩ := Finset.mem_Ico.mp right
+  obtain ⟨hr_lo, hr_hi⟩ := Finset.mem_Ico.mp left
+  obtain ⟨hs_lo, hs_hi⟩ := Finset.mem_Ico.mp right
+  have hr_sub : h + (r - h) = r := Nat.add_sub_of_le hr_lo
+  have hs_sub : h + (s - h) = s := Nat.add_sub_of_le hs_lo
   have shifted : r-h ≡ s-h [MOD W] := Nat.ModEq.add_left_cancel' h (by
-    rw [show h+(r-h)=r by lia, show h+(s-h)=s by lia]
+    rw [hr_sub, hs_sub]
     exact phase)
   change (r-h)%W=(s-h)%W at shifted
-  rw [Nat.mod_eq_of_lt (by lia : r-h<W),Nat.mod_eq_of_lt (by lia : s-h<W)] at shifted
-  lia
+  rw [Nat.mod_eq_of_lt (by linarith : r-h<W), Nat.mod_eq_of_lt (by linarith : s-h<W)] at shifted
+  linarith
 
 /-- On the very same tile, an occupied common reflected phase is equivalent
 to an actual received prime pair. The window may start at an arbitrary radius. -/
@@ -74,7 +83,7 @@ theorem wave_pair_of_prime_counts {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Fi
   have total := Finset.card_union_add_card_inter (lowerPrimeRadii M D) (upperPrimeRadii M D)
   have cap : ((lowerPrimeRadii M D) ∪ (upperPrimeRadii M D)).card≤D.card :=
     Finset.card_le_card (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _))
-  lia
+  linarith
 
 /-- A lower prime and any upper prime at a smaller or equal radius supply
 a nonnegative bound on the actual previous bitmap. The two primes are odd. -/
@@ -82,15 +91,21 @@ theorem bitmap_slack_of_ordered_wave_pair {M P Q k r s : ℕ} (hp : P.Prime) (h3
     (next : IsNextPrimeAboveCutoff P Q) (target : 2*M=P+3+2*k) (stop : 2*M≤Q+1)
     (oddLower : 2<M-r) (lower : (M-r).Prime) (upper : (M+s).Prime) (order : s≤r) :
     bitmapRemainder P k≤r-s := by
-  have leftOdd := lower.eq_two_or_odd.resolve_left (by lia : M-r≠2)
-  have rightOdd := upper.eq_two_or_odd.resolve_left (by lia : M+s≠2)
-  have slack : pairSlack (P+3+2*k) (M-r) (M+s)=((r-s : ℕ) : ℤ) := by unfold pairSlack; lia
+  have hrM : r ≤ M := Nat.le_of_lt (Nat.lt_of_sub_pos (by linarith : 0 < M - r))
+  have hMr : M - r + r = M := Nat.sub_add_cancel hrM
+  have hrs : r - s + s = r := Nat.sub_add_cancel order
+  have leftOdd := lower.eq_two_or_odd.resolve_left (by linarith : M-r≠2)
+  have rightOdd := upper.eq_two_or_odd.resolve_left (by linarith : M+s≠2)
+  have slack : pairSlack (P+3+2*k) (M-r) (M+s)=((r-s : ℕ) : ℤ) := by
+    unfold pairSlack
+    rw [← target, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_sub hrM, Nat.cast_add, Nat.cast_sub order]
+    ring
   have even : Even (pairSlack (P+3+2*k) (M-r) (M+s)) := by
     have hsum_even : ((M - r) + (M + s)) % 2 = 0 := by
       rw [Nat.add_mod, leftOdd, rightOdd]
-    have hdiff_eq : (M - r) + (M + s) = 2 * M - (r - s) := by lia
+    have hsub := Nat.sub_add_cancel (show r - s ≤ 2 * M by linarith)
+    have hdiff_eq : (M - r) + (M + s) = 2 * M - (r - s) := by linarith
     have hrs_even : (r - s) % 2 = 0 := by
-      have hsub := Nat.sub_add_cancel (show r - s ≤ 2 * M by lia)
       have hm : ((2 * M - (r - s)) % 2 + (r - s) % 2) % 2 = (2 * M) % 2 := by
         rw [← Nat.add_mod, hsub]
       rw [← hdiff_eq, hsum_even, Nat.mul_mod_right, Nat.zero_add, Nat.mod_mod] at hm
@@ -100,7 +115,7 @@ theorem bitmap_slack_of_ordered_wave_pair {M P Q k r s : ℕ} (hp : P.Prime) (h3
     refine ⟨(((r-s)/2 : ℕ) : ℤ),?_⟩
     rw [slack]
     exact_mod_cast (by linarith : r - s = (r - s) / 2 + (r - s) / 2)
-  have best := (integer_bitmap_optimum hp h3 next (by lia : P+3+2*k≤Q+1)).2.2
+  have best := (integer_bitmap_optimum hp h3 next (by linarith : P+3+2*k≤Q+1)).2.2
     _ _ lower upper (by rw [slack]; positivity) even
   rw [slack] at best
   exact_mod_cast best
@@ -110,9 +125,13 @@ can be used twice, giving a nonnegative bound of twice its radius. -/
 theorem bitmap_slack_of_lower_radius {M P Q k r : ℕ} (hp : P.Prime) (h3 : 3≤P)
     (next : IsNextPrimeAboveCutoff P Q) (target : 2*M=P+3+2*k) (stop : 2*M≤Q+1)
     (physical : r≤M) (lower : (M-r).Prime) : bitmapRemainder P k≤2*r := by
-  have slack : pairSlack (P+3+2*k) (M-r) (M-r)=((2*r : ℕ) : ℤ) := by unfold pairSlack; lia
-  have best := (integer_bitmap_optimum hp h3 next (by lia : P+3+2*k≤Q+1)).2.2
-    _ _ lower lower (by rw [slack]; positivity) ⟨(r : ℤ),by rw [slack]; lia⟩
+  have slack : pairSlack (P+3+2*k) (M-r) (M-r)=((2*r : ℕ) : ℤ) := by
+    unfold pairSlack
+    rw [← target]
+    simp only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_sub physical]
+    ring
+  have best := (integer_bitmap_optimum hp h3 next (by linarith : P+3+2*k≤Q+1)).2.2
+    _ _ lower lower (by rw [slack]; positivity) ⟨(r : ℤ), by rw [slack, Nat.two_mul, Nat.cast_add]⟩
   rw [slack] at best
   exact_mod_cast best
 

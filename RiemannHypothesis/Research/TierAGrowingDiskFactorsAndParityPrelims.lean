@@ -612,9 +612,5 @@ theorem recipComp_eval_div_eq {G : ℝ[X]} (hG0 : G.coeff 0 ≠ 0) {d : ℕ} (hd
 
 end
 
-#print axioms rootsGt_le_hermitePoulainStep
-#print axioms rootsGt_parity_sign
-#print axioms rootsInNegR_eq_rootsGt
-#print axioms recipComp_eval_div_eq
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TierAGrowingDiskFactorsAndParityPrelims

@@ -250,12 +250,5 @@ theorem family_zero_locations
 
 end
 
-#print axioms schur_binomial_eq_jensen
-#print axioms all_jensen_of_polynomial_limits
-#print axioms all_jensen_of_local_polynomial_limit
-#print axioms all_jensen_of_real_factor_products
-#print axioms square_zero_location
-#print axioms family_square_nonzero_right
-#print axioms family_zero_locations
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealZeroJensenTransferEngine

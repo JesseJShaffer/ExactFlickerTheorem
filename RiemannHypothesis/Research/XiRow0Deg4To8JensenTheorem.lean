@@ -268,11 +268,5 @@ theorem xi_all_deg_le_8_jensen_hyperbolic_row0 :
 
 end
 
-#print axioms xi_deg4_jensen_hyperbolic_row0
-#print axioms xi_deg5_jensen_hyperbolic_row0
-#print axioms xi_deg6_jensen_hyperbolic_row0
-#print axioms xi_deg7_jensen_hyperbolic_row0
-#print axioms xi_deg8_jensen_hyperbolic_row0
-#print axioms xi_all_deg_le_8_jensen_hyperbolic_row0
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiRow0Deg4To8JensenTheorem

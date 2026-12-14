@@ -661,8 +661,5 @@ theorem chi4_pi_y_exp_ge_mgf_boost {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 4 < 
 
 end
 
-#print axioms chi4BLFunctionDeriv2_le_sharp
-#print axioms chi4_bl_turan_upper_sharp
-#print axioms chi4_pi_y_exp_ge_mgf_boost
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4SharpBLAndMGFBoost

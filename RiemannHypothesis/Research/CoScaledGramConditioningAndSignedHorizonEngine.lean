@@ -761,8 +761,5 @@ end
 
 end
 
-#print axioms coscaled_poleFiltered_gram_symbol_and_M_neg5_conditioning
-#print axioms inverseSobolev_fixedWidth_guard30_invariance
-#print axioms signedPencil_zeroTail_horizon_and_kFree_restoration_transfer
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CoScaledGramConditioningAndSignedHorizonEngine

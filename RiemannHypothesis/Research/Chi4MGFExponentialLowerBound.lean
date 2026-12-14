@@ -526,9 +526,5 @@ theorem chi4_y_mono_and_ge_193 {n : ℕ} (hn : 75 ≤ n) :
 
 end
 
-#print axioms chi4_curvature_ge_6sqrt
-#print axioms chi4_curvature_ge_127
-#print axioms chi4_pi_y_exp_ge_mgf
-#print axioms chi4_y_mono_and_ge_193
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4MGFExponentialLowerBound

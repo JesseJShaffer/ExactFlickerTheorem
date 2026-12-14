@@ -655,16 +655,5 @@ theorem r027_exact_gap_identity {R A B : Finset ℕ} (hP : ∀ p ∈ R, p.Prime)
   rw [hpos_id, hneg_id]
 
 
-#print axioms mobius_powerset_indicator
-#print axioms mobius_coprime_indicator
-#print axioms sum_coprime_eq_mobius_conductors
-#print axioms r026_pivot_toggle_mobius_involution
-#print axioms r026_site_tail_eq_pos_sub_neg
-#print axioms r026_site_charges_le_r025
-#print axioms exact_low_plus_site_tails
-#print axioms sum_site_tails_eq_sum_groupedPivotTail
-#print axioms r027_grouped_pivot_tail_eq_crt_ledger
-#print axioms r027_charge_hierarchy
-#print axioms r027_exact_gap_identity
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FirstPivotMobiusEngineArchiveImport

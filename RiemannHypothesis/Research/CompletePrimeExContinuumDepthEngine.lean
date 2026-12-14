@@ -670,11 +670,5 @@ theorem completePrimeExMDTower_split_desert_sharpened_continuum_positivity
 
 end
 
-#print axioms tsum_inv_rpow_three_halves_le_three
-#print axioms tsum_tau_div_rpow_le_sq
-#print axioms completePrimeExEpsteinSum_le_epsteinDivisorSum_le_tau
-#print axioms iterErfcR_power_majorant_all_delta
-#print axioms completePrimeExMDTower_uniform_continuum_positivity
-#print axioms completePrimeExMDTower_split_desert_sharpened_continuum_positivity
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompletePrimeExContinuumDepthEngine

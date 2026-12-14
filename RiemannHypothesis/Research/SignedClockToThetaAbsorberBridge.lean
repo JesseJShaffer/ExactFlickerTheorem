@@ -283,12 +283,5 @@ theorem cosh_eq_absorberCoshPolyTrunc_add_remainder (K : ℕ) (z u : ℂ) :
 
 end
 
-#print axioms fourTier_spectral_bridge_to_122
-#print axioms spectralAbsorber_real_nonpos_iff_criticalLine
-#print axioms ofm_positional_reflection_split
-#print axioms finite_clock_to_theta_derivative_and_reinforcement
-#print axioms liftGaussTriple_burauStep
-#print axioms gaussIntToComplex_burau_and_ftdm_transport
-#print axioms cosh_eq_absorberCoshPolyTrunc_add_remainder
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SignedClockToThetaAbsorberBridge

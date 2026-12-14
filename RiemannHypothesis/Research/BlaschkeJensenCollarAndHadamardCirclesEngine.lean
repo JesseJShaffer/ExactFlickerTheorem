@@ -479,7 +479,5 @@ theorem hadamard_three_circles_and_subdisk_convexity :
 
 end
 
-#print axioms blaschkeJensen_innerOuter_collar_factorization
-#print axioms hadamard_three_circles_and_subdisk_convexity
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BlaschkeJensenCollarAndHadamardCirclesEngine

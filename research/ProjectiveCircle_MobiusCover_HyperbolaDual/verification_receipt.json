@@ -1,0 +1,234 @@
+{
+  "all_checks_ok": true,
+  "module_a_projective_circle_mobius_cover": {
+    "ok": true,
+    "integers_checked": 1001,
+    "projrat_checked": 1959,
+    "max_unit_err": 2.220446049250313e-16,
+    "max_conj_err": 0.0,
+    "max_projrat_err": 2.2887833992611187e-16,
+    "inf_wrap_pos_err": 2e-08,
+    "inf_wrap_neg_err": 2e-08,
+    "max_double_cover_err": 1.2008898127460164e-15,
+    "rotor_cycle_ok": true,
+    "zero_abs_euclid_pairs": 194040,
+    "zero_abs_euclid_failures": 0,
+    "max_euclid_norm_ratio": 0.5,
+    "PC_GUARD_1": {
+      "mobius_transition_det": -1,
+      "order_wrap_broken_across_infty": true,
+      "verdict": "Non-orientable Mobius ring breaks holomorphy and linear order; orientable S^1 double cover preserves both."
+    }
+  },
+  "module_b_hyperbola_lemniscate_circle_gluing": {
+    "ok": true,
+    "n_range": [
+      1,
+      2000
+    ],
+    "divisor_pairs_checked": 7781,
+    "scaled_fermat_failures": 0,
+    "lpf_gpf_switch_failures": 0,
+    "max_4branch_err": 5.4569682106375694e-12,
+    "max_lemniscate_err": 5.4569682106375694e-12,
+    "max_omega2_circle_err": 2.220446049250313e-16,
+    "max_pinch_at_t12": 8.689228440177066e-05,
+    "max_j_fixed_point_err": 4.440892098500626e-16,
+    "max_proj_conic_err": 0.0,
+    "PC_GUARD_3": {
+      "unscaled_half_int_failures": 3879,
+      "unscaled_failure_fraction": 0.498522,
+      "mod4_eq2_n_count": 500,
+      "mod4_eq2_100pct_fail_unscaled": true,
+      "verdict": "Unscaled (u+d)/2 misses all n === 2 (mod 4); scaled (u+d)^2 - (u-d)^2 = 4n has 0 failures."
+    }
+  },
+  "module_c_elliptic_hyperbolic_dual_and_2d_gauss": {
+    "ok": true,
+    "rational_n_checked": 5000,
+    "elliptic_hyperbolic_failures": 0,
+    "equality_char_failures": 0,
+    "extinction_char_failures": 0,
+    "primary_gauss_checked": 1572,
+    "norm_limit": 2000,
+    "omega2_gauss_count": 514,
+    "tau_g_failures": 0,
+    "t8_gauss_failures": 0,
+    "norm_proj_failures": 0,
+    "sq_cutoff_2d_failures": 0,
+    "PC_GUARD_2": {
+      "norm_fiber_split_witnesses": [
+        {
+          "norm": 25,
+          "entries": [
+            {
+              "gamma": [
+                3,
+                4
+              ],
+              "tau_G": 3,
+              "omega_G": 1,
+              "bigOmega_G": 2
+            },
+            {
+              "gamma": [
+                4,
+                3
+              ],
+              "tau_G": 3,
+              "omega_G": 1,
+              "bigOmega_G": 2
+            },
+            {
+              "gamma": [
+                5,
+                0
+              ],
+              "tau_G": 4,
+              "omega_G": 2,
+              "bigOmega_G": 2
+            }
+          ]
+        },
+        {
+          "norm": 50,
+          "entries": [
+            {
+              "gamma": [
+                1,
+                7
+              ],
+              "tau_G": 6,
+              "omega_G": 2,
+              "bigOmega_G": 3
+            },
+            {
+              "gamma": [
+                5,
+                5
+              ],
+              "tau_G": 8,
+              "omega_G": 3,
+              "bigOmega_G": 3
+            },
+            {
+              "gamma": [
+                7,
+                1
+              ],
+              "tau_G": 6,
+              "omega_G": 2,
+              "bigOmega_G": 3
+            }
+          ]
+        },
+        {
+          "norm": 100,
+          "entries": [
+            {
+              "gamma": [
+                6,
+                8
+              ],
+              "tau_G": 9,
+              "omega_G": 2,
+              "bigOmega_G": 4
+            },
+            {
+              "gamma": [
+                8,
+                6
+              ],
+              "tau_G": 9,
+              "omega_G": 2,
+              "bigOmega_G": 4
+            },
+            {
+              "gamma": [
+                10,
+                0
+              ],
+              "tau_G": 12,
+              "omega_G": 3,
+              "bigOmega_G": 4
+            }
+          ]
+        },
+        {
+          "norm": 125,
+          "entries": [
+            {
+              "gamma": [
+                2,
+                11
+              ],
+              "tau_G": 4,
+              "omega_G": 1,
+              "bigOmega_G": 3
+            },
+            {
+              "gamma": [
+                5,
+                10
+              ],
+              "tau_G": 6,
+              "omega_G": 2,
+              "bigOmega_G": 3
+            },
+            {
+              "gamma": [
+                10,
+                5
+              ],
+              "tau_G": 6,
+              "omega_G": 2,
+              "bigOmega_G": 3
+            },
+            {
+              "gamma": [
+                11,
+                2
+              ],
+              "tau_G": 4,
+              "omega_G": 1,
+              "bigOmega_G": 3
+            }
+          ]
+        },
+        {
+          "norm": 169,
+          "entries": [
+            {
+              "gamma": [
+                5,
+                12
+              ],
+              "tau_G": 3,
+              "omega_G": 1,
+              "bigOmega_G": 2
+            },
+            {
+              "gamma": [
+                12,
+                5
+              ],
+              "tau_G": 3,
+              "omega_G": 1,
+              "bigOmega_G": 2
+            },
+            {
+              "gamma": [
+                13,
+                0
+              ],
+              "tau_G": 4,
+              "omega_G": 2,
+              "bigOmega_G": 2
+            }
+          ]
+        }
+      ],
+      "verdict": "Same-norm primary elements can have different tau_G and omega_G (e.g. N=25, N=50); 2D complex hyperbola strictly refines 1D norm hyperbola."
+    }
+  }
+}

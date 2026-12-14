@@ -399,10 +399,5 @@ theorem legendreConjectureTarget_of_smoothed_or_grh24_zeroSum {S₀ : ℕ} (hS�
 
 end
 
-#print axioms oddPowerCap_lt_S_add_half
-#print axioms smoothedShellPsiSum_sub_theta_le_oddPowerCap
-#print axioms smoothed_legendre_prime_and_lcmAnchor_jump
-#print axioms grh24_crescent_filtered_zero_sum_split
-#print axioms legendreConjectureTarget_of_smoothed_or_grh24_zeroSum
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ZeroCountingSmoothedToLegendreBridge

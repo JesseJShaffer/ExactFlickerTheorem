@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
 audit_eft_skeleton_and_hygiene.py
-Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline &
-Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.13.1).
+Automated DAG, Quarantine, Canonical Namespace, SHA-256 Baseline, Freeze Gate,
+AxiomAudit Dedup, Pure-Discrete Classical Guardrail, Research Debt Ratchet &
+Zero-Forbidden-Token Audit for the ExactFlickerTheorem Clean-Room Kernel (v1.17.0).
 """
 from __future__ import annotations
 
 import argparse
 from collections import deque
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -173,7 +175,7 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
     (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.PseudoRSCBridge", ["FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor", "ExactSpecies.PseudoRSC_canonicalDefinitions"], False),
     (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform", ["FTDM_Orthogonal_WaveModulator.ExactRSCBridge", "FTDM_Orthogonal_WaveModulator.PrimeWavePulseFrequencyBridge"], False),
     (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform", ["FTDM_Orthogonal_WaveModulator.PseudoRSCBridge", "FlickerWaveform.Evolution.PseudoLucasLimiters"], False),
-    (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.FTDMWaveform", ["FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform", "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform"], False),
+    (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.FTDMWaveform", ["FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform", "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform", "ExactSpecies.NativeOmegaV4_QuarterTurnRotor"], False),
     (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler", ["FTDM_Orthogonal_WaveModulator.FTDMWaveform", "PrimePulseGenerator.PrimePulseGeneratorSource"], False),
     (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope", ["FTDM_Orthogonal_WaveModulator.Experimental.PrimePulseWaveSampler", "ExactSpecies.PrimeEX.RehydratingPrimeEx"], False),
     (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.Experimental.PrimeLike_Raster", ["FTDM_Orthogonal_WaveModulator.Experimental.PrimeEX_oscilloscope", "ExactSpecies.FourRailPrimeSpecies"], False),
@@ -230,6 +232,7 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
         "Operations.OMC.QuotientWaveShearCRT",
         "Operations.MUR.MURsummation",
         "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+        "ExactSpecies.NativeOmegaV4_QuarterTurnRotor",
     ], False),
 
     # Stage 8: Goldbach (17)
@@ -335,7 +338,6 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
     ], False),
     (11, "LegendreClosure", "LegendreClosure.KorialFTDMFilterBank", [
         "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
-        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
         "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
         "LegendreClosure.Gate1WPhaseTemplates",
     ], False),
@@ -508,9 +510,226 @@ MODULES_145: List[Tuple[int, str, str, List[str], bool]] = [
     (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge", [
         "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
     ], True),
+    # v1.16.0: Canonical Kernel Repair (#153-#159) — Signed ExactFlicker, Full FTDM/Burau/ShadowBomb/FibGear,
+    #          Primorial Little-Omega & LPF/GPF History, & 11-Pillar ComplexBridge GRH Wiring
+    (4, "FlickerWaveform", "FlickerWaveform.SignedExactFlicker", [
+        "Topologies.SignedCoordinateGridTopology",
+        "ExactSpecies.SignedRSC_CarrierBridge",
+        "FlickerWaveform.ExactFlicker",
+    ], False),
+    (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge", [
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+        "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+        "FlickerWaveform.SignedExactFlicker",
+        "FTDM_Orthogonal_WaveModulator.FTDMWaveform",
+        "FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge",
+        "FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation",
+    ], False),
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds", [
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.LPFownershipRules",
+        "LimitsAndBounds.PseudoLPFownershipRules",
+        "LimitsAndBounds.GPFownershipRules",
+        "LimitsAndBounds.PseudoGPFownershipRules",
+    ], False),
+    (5, "FTDM_Orthogonal_WaveModulator", "FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge", [
+        "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
+        "FlickerWaveform.Evolution.PseudoLucasLimiters",
+        "FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge",
+    ], False),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge", [
+        "Topologies.ComplexExtensionTopology",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+        "FlickerWaveform.SignedExactFlicker",
+        "LimitsAndBounds.LPFownershipRules",
+        "LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
+    ], True),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge", [
+        "Topologies.EuclideanFractionSignatures",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+        "PrimePulseGenerator.SquareOnsetWaveSumBridge",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+        "FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge",
+        "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+        "RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge",
+        "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
+    ], True),
+    (10, "RiemannHypothesis", "RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge", [
+        "Operations.ReciprocityRules.ComplexReciprocalRules",
+        "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
+        "RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
+        "RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge",
+        "RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge",
+    ], True),
+    # Canonical Spine Promotion (#160-#163) — Stage 6 LimitsAndBounds/PrimeGaps Universal Pure-N/Z/Z[i]/Q Theorems
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor", [
+        "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.FieldTheory.Finite.Basic",
+        "Mathlib.Data.Nat.Factorization.Basic",
+    ], False),
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves", [
+        "FlickerWaveform.WaveSegmentDefinition",
+        "LimitsAndBounds.LPFownershipRules",
+    ], False),
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity", [
+        "Topologies.ModularSignatures",
+        "ExactSpecies.FourRailPrimeSpecies",
+        "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
+        "ExactSpecies.PrimeEX.RehydratingPrimeEx",
+        "LimitsAndBounds.UniversalModularRestrictions",
+        "Mathlib.FieldTheory.Finite.Basic",
+    ], False),
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence", [
+        "Topologies.Domains.SignedIntegerDomains",
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Factorization.Basic",
+    ], False),
+    # v3.13.0 (Pillar 30) Canonical Stage-6 Promotion (#164) — Targeted Wave-Segment Geometry & Cubic Semiprime Collapse
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry", [
+        "LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic",
+    ], False),
+    # v3.14.0 (Pillar 31) + v3.15.0 (Pillar 32 additive FAPA native carrier hardening) Canonical Stage-6 (#165)
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker", [
+        "LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+        "FlickerWaveform.ExactFlicker",
+        "FlickerWaveform.ExactSpeciesBridge",
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.15.0 (Pillar 32) + v3.16.0 (Pillar 33 additive certificate hardening) Canonical Stage-6 (#166)
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge", [
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimorialProgressionPnPlusOneRules",
+        "FlickerWaveform.PrimeWavePulseFlickerBridge",
+        "FlickerWaveform.VariableAnchor",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+        "Topologies.SignedCoordinateGridTopology",
+        "Topologies.ModularSignatures",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.16.0 (Pillar 33) Canonical Stage-6 Promotion (#167) — Minimal Valuation-Lock Anchor, Mirrored Bilateral Gram & Telescoping Tail
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge", [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.17.0 (Pillar 34) Canonical Stage-6 Promotion (#168) — Promoted Conditional Residual, All-Degree Bonferroni & Bank-Relative vs. Physical Completeness
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge", [
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.18.0 (Pillar 35) Canonical Stage-6 Promotion (#169) — Mirrored Gram Rank Collapse, Cofactor Horizon & Prefix Surface
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge", [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Data.Nat.Sqrt",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.19.0 (Pillar 36) Canonical Stage-6 Promotion (#170) — Sharp 4W Maximal Square Invariance, Marked-Owner Acyclicity & O(D) Linear Gram
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge", [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "FlickerWaveform.PrefixCoset_Definition",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.20.0 (Pillar 37) Canonical Stage-2 Promotion (#171) — Constructive Recursive Prime Wave Bank Generator
+    (2, "PrimePulseGenerator", "PrimePulseGenerator.RecursivePrimeWaveBankPromotion", [
+        "Topologies.Domains.PvenDomains",
+        "Topologies.ModularTopologies",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
+    # v3.20.0 (Pillar 37) Canonical Stage-6 Promotion (#172) — 2D Quadratic Strip, Capacitated Fiber Cut & 5UP Wave Handoff Core
+    (6, "LimitsAndBounds", "LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore", [
+        "PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+        "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+    ], False),
 ]
 
 # Backward-compatibility aliases
+MODULES_172 = MODULES_145
+MODULES_170 = MODULES_145
+MODULES_169 = MODULES_145
+MODULES_168 = MODULES_145
+MODULES_167 = MODULES_145
+MODULES_166 = MODULES_145
+MODULES_165 = MODULES_145
+MODULES_164 = MODULES_145
+MODULES_163 = MODULES_145
+MODULES_159 = MODULES_145
 MODULES_152 = MODULES_145
 MODULES_151 = MODULES_145
 MODULES_150 = MODULES_145
@@ -557,11 +776,13 @@ CANONICAL_DOMAIN_LIBS: List[str] = CANONICAL_DEFAULT_DOMAIN_LIBS + [
 OPT_IN_RESEARCH_LIBS: Dict[str, Tuple[List[str], List[str]]] = {
     "GoldbachResearch": (["Goldbach.Research"], ["Goldbach.Research.+"]),
     "TwinPrimesResearch": (["TwinPrimes.Research"], ["TwinPrimes.Research.+"]),
+    "GoldbachAnalyticLegacy": (["Goldbach.AnalyticLegacy"], ["Goldbach.AnalyticLegacy.+"]),
     "RiemannHypothesisResearch": (["RiemannHypothesis.Research"], ["RiemannHypothesis.Research.+"]),
 }
 
 RESEARCH_SUBTREE_PREFIXES: Set[Tuple[str, str]] = {
     ("Goldbach", "Research"),
+    ("Goldbach", "AnalyticLegacy"),
     ("TwinPrimes", "Research"),
     ("RiemannHypothesis", "Research"),
 }
@@ -576,11 +797,81 @@ FORBIDDEN_TOKENS: Tuple[str, ...] = (
     "sorryAx",
     "ofReduceBool",
     "trustCompiler",
+    "lia",
+    "grind",
+    "maxHeartbeats",
+    "maxRecDepth",
+    "ES_Zeros",
+    "FiberSpace",
+    "FiveUP",
 )
 
 LEGACY_NS_RE = re.compile(r"(?m)^\s*namespace\s+(?:ESZeros|ES_Zeros|FiveUP|FiberSpace)\b")
+LEGACY_IMPORT_RE = re.compile(
+    r"(?m)^\s*(?:public\s+|meta\s+)?import\s+(?:ExactFlickerTheorem\.)?(?:ESZeros|ES_Zeros|FiveUP|FiberSpace)\b"
+)
 MATHLIB_RC_RE = re.compile(
     r"(?:^Mathlib\.(?:Analysis|MeasureTheory)\.|^Mathlib\.NumberTheory\.(?:LSeries|EulerProduct|ModularForms\.JacobiTheta)\b|\.(?:Real|Complex)(?:\.|$))"
+)
+EXTRA_DISCRETE_FORBIDDEN_MATHLIB: Tuple[str, ...] = (
+    "Mathlib.NumberTheory.Bertrand",
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.NumberTheory.SumPrimeReciprocals",
+    "Mathlib.NumberTheory.LegendreSymbol.JacobiSum",
+)
+CARRIER_DATA_HEADS: Set[str] = {
+    "ℕ", "Nat", "ℤ", "Int", "ℚ", "Rat", "ℝ", "Real", "ℂ", "Complex", "Bool", "String", "ExactSpecies14",
+}
+CARRIER_UNDERSCORE_ALLOWLIST: Set[Tuple[str, str]] = {
+    ("LimitsAndBounds.GPFownershipRules", "_q2"),
+}
+RESEARCH_ZERO_TOLERANCE_TOKENS: Tuple[str, ...] = (
+    "sorry",
+    "admit",
+    "native_decide",
+    "bv_decide",
+    "grind",
+    "sorryAx",
+    "ofReduceBool",
+    "trustCompiler",
+)
+RESEARCH_RATCHET_TOKENS: Tuple[str, ...] = (
+    "lia",
+    "omega",
+    "decide",
+    "maxHeartbeats",
+    "maxRecDepth",
+)
+RESEARCH_BASELINE_PATH = BUILD_AUDITS_DIR / "research_legacy_baseline_v1_17_0.json"
+LEGACY_RESEARCH_BASELINE_V1_15_3_PATH = BUILD_AUDITS_DIR / "research_legacy_baseline_v1_15_3.json"
+FROZEN_STAGE10_BRIDGE_REL = "RiemannHypothesis/Research/ExternalMathStage10CrossWiringBridge.lean"
+FROZEN_STAGE10_BRIDGE_LINES = 841
+FROZEN_STAGE10_BRIDGE_SHA256 = "97ae6d636b1e85a2b31f43fd5b6c5fb3264b71d9d6845c6e38ed6752e9a24346"
+PRE_RUN2_PURE_DISCRETE_CLASSICAL_ALLOWLIST: Set[str] = {
+    "Goldbach/Research/MirroredMUR/AllStrikeProfile.lean",
+    "Goldbach/Research/PairedContinuation/Batch11FullWaveObstructionAndCRTTransfers.lean",
+    "Goldbach/Research/PairedContinuation/PrimorialPkLimitsAndAllKReciprocityTower.lean",
+    "TwinPrimes/Research/Gate4JacobsthalCharacterConservation.lean",
+}
+V1153_NEW_HARDENED_STEMS: Tuple[str, ...] = (
+    "Batch23LegendreConstructiveCofactorAndParityFloor",
+    "Batch23GoldbachGeneralGcdF37AndTwoBankRatchet",
+    "Batch24LegendreTriprimeCeilingAndZeroLossRigidity",
+    "ProjRatCayleyEscapeBridge",
+    "WheelOrthogonalSplitEngine",
+    "MultiplicativeChebyshevLogFreeEngine",
+    "OMCPairedPeriodicMaskAndSparseSweepEngine",
+    "OMCReciprocalCutlineAndRamanujanFoldEngine",
+    "PureNatBertrand",
+    "ExternalMathDiscreteCrossWiringBridge",
+    "Batch23TwinSharpPhaseFloorBilateralChannelsAndStridePerm",
+    "Batch24TwinRamificationSpikeAndBilinearSignFlip",
+    "DistinctCharDeuringHeilbronnTightEngine",
+    "PvenDipoleAbelGainAndHybridCollarEngine",
+    "ProjRatHemisphereBridge",
+    "OffsetAwareLaguerreIBPAndGuard40Bridge",
+    "MultiplicativeChebyshevRealBridge",
+    "ExternalMathStage10CrossWiringBridge",
 )
 
 
@@ -612,10 +903,14 @@ def strip_lean_comments_and_strings(src: str) -> str:
     while i < n:
         if in_str:
             if src[i] == "\\" and i + 1 < n:
+                if src[i + 1] == "\n":
+                    out.append("\n")
                 i += 2
                 continue
             if src[i] == '"':
                 in_str = False
+            elif src[i] == "\n":
+                out.append("\n")
             i += 1
         elif depth > 0:
             if src[i : i + 2] == "/-":
@@ -646,8 +941,86 @@ def strip_lean_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 
+def utc_today_iso() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_frozen_stage10_bridge(errors: List[str]) -> Dict[str, object]:
+    fpath = EFT_ROOT / FROZEN_STAGE10_BRIDGE_REL
+    if not fpath.is_file():
+        errors.append(f"Frozen Stage-10 bridge missing: {FROZEN_STAGE10_BRIDGE_REL}")
+        return {
+            "path": FROZEN_STAGE10_BRIDGE_REL,
+            "exists": False,
+            "expected_lines": FROZEN_STAGE10_BRIDGE_LINES,
+            "actual_lines": None,
+            "expected_sha256": FROZEN_STAGE10_BRIDGE_SHA256,
+            "actual_sha256": None,
+            "match": False,
+        }
+    raw = fpath.read_text(encoding="utf-8")
+    actual_lines = len(raw.splitlines())
+    actual_sha256 = sha256_file(fpath)
+    lines_ok = actual_lines == FROZEN_STAGE10_BRIDGE_LINES
+    sha_ok = actual_sha256 == FROZEN_STAGE10_BRIDGE_SHA256
+    if not lines_ok:
+        errors.append(
+            f"Frozen Stage-10 bridge line-count mismatch on {FROZEN_STAGE10_BRIDGE_REL}: "
+            f"expected {FROZEN_STAGE10_BRIDGE_LINES}, got {actual_lines}"
+        )
+    if not sha_ok:
+        errors.append(
+            f"Frozen Stage-10 bridge SHA-256 mismatch on {FROZEN_STAGE10_BRIDGE_REL}: "
+            f"expected {FROZEN_STAGE10_BRIDGE_SHA256}, got {actual_sha256}"
+        )
+    return {
+        "path": FROZEN_STAGE10_BRIDGE_REL,
+        "exists": True,
+        "expected_lines": FROZEN_STAGE10_BRIDGE_LINES,
+        "actual_lines": actual_lines,
+        "expected_sha256": FROZEN_STAGE10_BRIDGE_SHA256,
+        "actual_sha256": actual_sha256,
+        "match": lines_ok and sha_ok,
+    }
+
+
+def check_axiom_audit_duplicates(errors: List[str]) -> Dict[str, object]:
+    axiom_audit_path = BUILD_AUDITS_DIR / "AxiomAudit.lean"
+    rel_path = "Tracking/Build_Audits/AxiomAudit.lean"
+    if not axiom_audit_path.is_file():
+        errors.append(f"Missing central axiom audit file: {rel_path}")
+        return {
+            "path": rel_path,
+            "exists": False,
+            "total_print_axioms": 0,
+            "unique_print_axioms": 0,
+            "duplicates": {},
+            "passed": False,
+        }
+    raw = axiom_audit_path.read_text(encoding="utf-8")
+    masked = strip_lean_comments_and_strings(raw)
+    seen: Dict[str, List[int]] = {}
+    total = 0
+    for m in re.finditer(r"(?m)^\s*#print\s+axioms\s+(.+?)\s*$", masked):
+        ident = re.sub(r"\s+", " ", m.group(1).strip())
+        lineno = masked[: m.start()].count("\n") + 1
+        seen.setdefault(ident, []).append(lineno)
+        total += 1
+    duplicates = {ident: lines for ident, lines in seen.items() if len(lines) > 1}
+    for ident, lines in sorted(duplicates.items()):
+        errors.append(f"AxiomAudit.lean duplicate #print axioms `{ident}` at lines {lines}")
+    return {
+        "path": rel_path,
+        "exists": True,
+        "total_print_axioms": total,
+        "unique_print_axioms": len(seen),
+        "duplicates": duplicates,
+        "passed": len(duplicates) == 0,
+    }
 
 
 def check_markdown_fences(md_text: str, label: str, errors: List[str]) -> None:
@@ -675,16 +1048,263 @@ def check_markdown_fences(md_text: str, label: str, errors: List[str]) -> None:
         errors.append(f"{label}: unclosed ``` code fence opened at L{open_line}")
 
 
-def run_audit(write_json: bool = False) -> Dict[str, object]:
+def _is_forbidden_mathlib_for_discrete(mod: str) -> bool:
+    if MATHLIB_RC_RE.search(mod):
+        return True
+    return any(mod == pref or mod.startswith(pref + ".") for pref in EXTRA_DISCRETE_FORBIDDEN_MATHLIB)
+
+
+def _mathlib_first_leak(
+    start_mod: str,
+    mathlib_dir: Optional[Path],
+    ml_memo: Dict[str, Optional[str]],
+) -> Optional[str]:
+    if start_mod in ml_memo:
+        return ml_memo[start_mod]
+    if _is_forbidden_mathlib_for_discrete(start_mod):
+        ml_memo[start_mod] = start_mod
+        return start_mod
+    if mathlib_dir is None or not start_mod.startswith("Mathlib."):
+        ml_memo[start_mod] = None
+        return None
+    q = deque([start_mod])
+    seen = {start_mod}
+    found_leak: Optional[str] = None
+    while q:
+        m = q.popleft()
+        if m in ml_memo:
+            if ml_memo[m] is not None:
+                found_leak = ml_memo[m]
+                break
+            continue
+        if _is_forbidden_mathlib_for_discrete(m):
+            found_leak = m
+            break
+        p = mathlib_dir / (m.replace(".", "/") + ".lean")
+        if not p.is_file():
+            continue
+        txt = strip_lean_comments_and_strings(p.read_text(encoding="utf-8", errors="ignore"))
+        for sub_imp in re.findall(r"(?m)^\s*(?:public\s+|meta\s+)?import\s+(Mathlib\.\S+)\s*$", txt):
+            if sub_imp not in seen:
+                seen.add(sub_imp)
+                q.append(sub_imp)
+    if found_leak is None:
+        for s in seen:
+            if s not in ml_memo:
+                ml_memo[s] = None
+    else:
+        ml_memo[start_mod] = found_leak
+    return found_leak
+
+
+def _local_research_first_leak(
+    start_rel: str,
+    quarantined_mods: Set[str],
+    mathlib_dir: Optional[Path],
+    ml_memo: Dict[str, Optional[str]],
+    local_memo: Dict[str, Optional[str]],
+) -> Optional[str]:
+    if start_rel in local_memo:
+        return local_memo[start_rel]
+    q = deque([start_rel])
+    seen_rel = {start_rel}
+    leak: Optional[str] = None
+    while q:
+        rel = q.popleft()
+        if rel in local_memo and local_memo[rel] is not None:
+            leak = local_memo[rel]
+            break
+        p = EFT_ROOT / rel
+        if not p.is_file():
+            continue
+        txt = strip_lean_comments_and_strings(p.read_text(encoding="utf-8", errors="ignore"))
+        for imp in re.findall(r"(?m)^\s*(?:public\s+|meta\s+)?import\s+(\S+)\s*$", txt):
+            if imp.startswith("Mathlib."):
+                ml_hit = _mathlib_first_leak(imp, mathlib_dir, ml_memo)
+                if ml_hit is not None:
+                    leak = ml_hit
+                    break
+            elif imp == "Goldbach.AnalyticLegacy" or imp.startswith("Goldbach.AnalyticLegacy.") or imp in quarantined_mods:
+                leak = imp
+                break
+            elif LEGACY_NS_RE.match(f"namespace {imp}") or imp in ("ESZeros", "ES_Zeros", "FiveUP", "FiberSpace"):
+                leak = imp
+                break
+            else:
+                imp_rel = imp.replace(".", "/") + ".lean"
+                if imp_rel not in seen_rel and (EFT_ROOT / imp_rel).is_file():
+                    seen_rel.add(imp_rel)
+                    q.append(imp_rel)
+        if leak is not None:
+            break
+    if leak is None:
+        for r in seen_rel:
+            if r not in local_memo:
+                local_memo[r] = None
+    else:
+        local_memo[start_rel] = leak
+    return leak
+
+
+def run_research_audit(
+    mathlib_dir: Optional[Path],
+    quarantined_mods: Set[str],
+    write_baseline: bool,
+    errors: List[str],
+) -> Dict[str, object]:
+    research_roots = (
+        "Goldbach/Research",
+        "TwinPrimes/Research",
+        "RiemannHypothesis/Research",
+        "Goldbach/AnalyticLegacy",
+    )
+    res_paths = sorted(p for d in research_roots for p in (EFT_ROOT / d).rglob("*.lean"))
+    ml_memo: Dict[str, Optional[str]] = {}
+    local_memo: Dict[str, Optional[str]] = {}
+
+    baseline_files: Dict[str, Dict[str, int]] = {}
+    if not write_baseline:
+        if not RESEARCH_BASELINE_PATH.is_file():
+            errors.append(
+                f"Research audit baseline missing: {RESEARCH_BASELINE_PATH} "
+                f"(preserving {LEGACY_RESEARCH_BASELINE_V1_15_3_PATH.name}; "
+                f"run --write-research-baseline after H1/H2 completion)"
+            )
+        else:
+            raw_base = json.loads(RESEARCH_BASELINE_PATH.read_text(encoding="utf-8"))
+            baseline_files = raw_base.get("files", {})
+            for b_rel, b_metrics in baseline_files.items():
+                if Path(b_rel).stem in V1153_NEW_HARDENED_STEMS:
+                    errors.append(f"Baseline violation: v1.15.3 hardened module `{b_rel}` must never appear in legacy baseline")
+                if isinstance(b_metrics, dict) and int(b_metrics.get("lines_gt_900", 0)) > 0:
+                    errors.append(
+                        f"Baseline violation: v1.17.0 baseline `{b_rel}` must have lines_gt_900 == 0 "
+                        f"(got {b_metrics.get('lines_gt_900')})"
+                    )
+
+    current_nonzero: Dict[str, Dict[str, int]] = {}
+    research_lines_gt_900: List[str] = []
+    classical_research_violations: List[Dict[str, object]] = []
+    zero_debt_count = 0
+    baselined_count = 0
+
+    for p in res_paths:
+        rel = p.relative_to(EFT_ROOT).as_posix()
+        raw = p.read_text(encoding="utf-8")
+        line_count = len(raw.splitlines())
+        masked = strip_lean_comments_and_strings(raw)
+
+        # Zero-tolerance hard blocks
+        if line_count > 900:
+            research_lines_gt_900.append(rel)
+            errors.append(
+                f"Research hard block ({rel}): file length {line_count} lines exceeds LAW-5 hard cap 900"
+            )
+        if re.search(r"(?m)^\s*#print\s+axioms\b", masked):
+            errors.append(f"Research hard block ({rel}): bare `#print axioms` must be centralized in AxiomAudit.lean")
+        for tok in RESEARCH_ZERO_TOLERANCE_TOKENS:
+            if re.search(rf"\b{tok}\b", masked):
+                errors.append(f"Research hard block ({rel}): forbidden token `{tok}` in executable code")
+        if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", masked):
+            errors.append(f"Research hard block ({rel}): custom `axiom` declaration forbidden")
+        if LEGACY_NS_RE.search(masked) or LEGACY_IMPORT_RE.search(masked):
+            errors.append(f"Research hard block ({rel}): legacy ESZeros/ES_Zeros/FiveUP/FiberSpace namespace or import forbidden")
+
+        # Pure-discrete LAW-4 transitive import gate for Goldbach/Research & TwinPrimes/Research
+        if rel.startswith(("Goldbach/Research/", "TwinPrimes/Research/")):
+            leak = _local_research_first_leak(rel, quarantined_mods, mathlib_dir, ml_memo, local_memo)
+            if leak is not None:
+                errors.append(f"Research LAW-4 leak ({rel}): transitively imports `{leak}`")
+
+        # Deterministic pure-discrete Classical guardrail on Run 2-8+ modules
+        if rel.startswith(("Goldbach/Research/", "TwinPrimes/Research/", "RiemannHypothesis/Research/")):
+            if rel not in PRE_RUN2_PURE_DISCRETE_CLASSICAL_ALLOWLIST:
+                hit_patterns: List[str] = []
+                if re.search(r"(?m)\bopen\s+scoped\s+[^\n]*\bClassical\b", masked):
+                    hit_patterns.append("open scoped Classical")
+                if re.search(r"(?m)\bopen\s+(?!scoped\b)[^\n]*\bClassical\b", masked):
+                    hit_patterns.append("open Classical")
+                if re.search(r"\bClassical\.choose\b", masked):
+                    hit_patterns.append("Classical.choose")
+                if hit_patterns:
+                    leak = _local_research_first_leak(rel, quarantined_mods, mathlib_dir, ml_memo, local_memo)
+                    if leak is None:
+                        classical_research_violations.append({"file": rel, "patterns": hit_patterns})
+                        errors.append(
+                            f"Pure-discrete Run 2-8+ Classical violation ({rel}): "
+                            f"forbidden {', '.join(hit_patterns)}"
+                        )
+
+        # Legacy debt metrics
+        metrics: Dict[str, int] = {
+            tok: len(re.findall(rf"\b{tok}\b", masked))
+            for tok in RESEARCH_RATCHET_TOKENS
+        }
+        metrics["lines_gt_900"] = 1 if line_count > 900 else 0
+        tactic_debt = {k: v for k, v in metrics.items() if k != "lines_gt_900" and v > 0}
+        has_debt = any(v > 0 for v in metrics.values())
+        if has_debt:
+            current_nonzero[rel] = metrics
+
+        if write_baseline:
+            if has_debt and Path(rel).stem in V1153_NEW_HARDENED_STEMS:
+                errors.append(f"Cannot baseline v1.15.3 hardened module `{rel}` with nonzero debt: {metrics}")
+        elif RESEARCH_BASELINE_PATH.is_file():
+            base = baseline_files.get(rel)
+            if base is None:
+                if tactic_debt:
+                    errors.append(f"Research ratchet failure ({rel}): unbaselined file has nonzero debt {tactic_debt}")
+                elif not has_debt:
+                    zero_debt_count += 1
+            else:
+                baselined_count += 1
+                for k, cur_v in metrics.items():
+                    if k == "lines_gt_900":
+                        continue
+                    base_v = int(base.get(k, 0))
+                    if cur_v > base_v:
+                        errors.append(
+                            f"Research ratchet regression ({rel}): `{k}` increased {base_v} -> {cur_v}"
+                        )
+
+    if write_baseline and not errors:
+        payload = {
+            "version": "1.17.0",
+            "date": utc_today_iso(),
+            "total_research_files": len(res_paths),
+            "baselined_files_with_debt": len(current_nonzero),
+            "zero_debt_files": len(res_paths) - len(current_nonzero),
+            "files": current_nonzero,
+        }
+        RESEARCH_BASELINE_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        zero_debt_count = len(res_paths) - len(current_nonzero)
+        baselined_count = len(current_nonzero)
+
+    return {
+        "files_scanned": len(res_paths),
+        "zero_debt_files": zero_debt_count,
+        "baselined_legacy_files": baselined_count,
+        "baseline_path": str(RESEARCH_BASELINE_PATH.relative_to(EFT_ROOT)),
+        "lines_gt_900": len(research_lines_gt_900),
+        "lines_gt_900_files": research_lines_gt_900,
+        "pure_discrete_classical_violations": classical_research_violations,
+    }
+
+
+def run_audit(
+    write_json: bool = False,
+    audit_research: bool = False,
+    write_research_baseline: bool = False,
+) -> Dict[str, object]:
     errors: List[str] = []
     warnings: List[str] = []
 
-    if len(MODULES_145) != 152:
-        errors.append(f"Expected 152 modules in crosswalk, got {len(MODULES_145)}")
+    if len(MODULES_145) != 172:
+        errors.append(f"Expected 172 modules in crosswalk, got {len(MODULES_145)}")
 
     mod_map: Dict[str, Tuple[int, str, List[str], bool]] = {}
     namespace_entries: List[Dict[str, object]] = []
-    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_141, start=1):
+    for idx, (stg_num, stg_name, mod, imps, quar) in enumerate(MODULES_172, start=1):
         if mod in mod_map:
             errors.append(f"Duplicate module in crosswalk: {mod}")
         mod_map[mod] = (stg_num, stg_name, imps, quar)
@@ -820,7 +1440,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             )
         for forbidden_def in (
             "RiemannHypothesis", "RiemannHypothesisDiscrete", "RiemannHypothesisComplexBridge",
-            "RiemannHypothesisResearch", "GoldbachResearch", "TwinPrimesResearch",
+            "RiemannHypothesisResearch", "GoldbachResearch", "TwinPrimesResearch", "GoldbachAnalyticLegacy",
         ):
             if forbidden_def in default_targets:
                 errors.append(
@@ -929,15 +1549,16 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             "Mathlib .lean source tree not located; transitive R/C Mathlib closure checked 0 files"
         )
 
-    # 5. Audit any active .lean files for forbidden tokens, namespaces, imports & line caps
+    # 5. Audit any active .lean files for forbidden tokens (code + comments), bare #print axioms,
+    #    unused non-proof underscore carrier binders, Classical usage, namespaces, imports & line caps
+    carrier_group_re = re.compile(r"\(([^():]+?)\s*:\s*([^()]+?)\)")
+    classical_discrete_mods: List[str] = []
     for mod in sorted(disk_leans):
         lean_path = EFT_ROOT / (mod.replace(".", "/") + ".lean")
         raw = lean_path.read_text(encoding="utf-8")
         line_count = len(raw.splitlines())
-        if line_count > 1200:
-            errors.append(f"{mod}: file length {line_count} lines exceeds hard cap 1200")
-        elif line_count > 900:
-            warnings.append(f"{mod}: file length {line_count} lines exceeds target cap 900")
+        if line_count > 900:
+            errors.append(f"{mod}: file length {line_count} lines exceeds LAW-5 hard cap 900")
         masked = strip_lean_comments_and_strings(raw)
         if not re.search(r"(?m)^\s*module\b", masked):
             errors.append(f"{mod}: missing `module` header")
@@ -955,7 +1576,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         if priv_imps:
             errors.append(
                 f"{mod}: undeclared private `import` lines forbidden: {priv_imps} "
-                f"(all imports must be declared `public import`s in MODULES_123)"
+                f"(all imports must be declared `public import`s in MODULES_167)"
             )
         if re.search(r"(?m)^\s*(?:public\s+)?import\s+ExactFlickerTheorem\.", masked):
             errors.append(f"{mod}: NS-1 violation (`import ExactFlickerTheorem.*` forbidden)")
@@ -963,15 +1584,36 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             errors.append(f"{mod}: missing canonical `namespace ExactFlickerTheorem.{mod}`")
         if f"end ExactFlickerTheorem.{mod}" not in masked:
             errors.append(f"{mod}: missing canonical `end ExactFlickerTheorem.{mod}`")
-        if LEGACY_NS_RE.search(masked):
-            errors.append(f"{mod}: NS-3 violation (legacy ESZeros/FiveUP/FiberSpace namespace found)")
+        if LEGACY_NS_RE.search(masked) or LEGACY_IMPORT_RE.search(masked):
+            errors.append(f"{mod}: NS-3 violation (legacy ESZeros/FiveUP/FiberSpace namespace/import found)")
+        if re.search(r"(?m)^\s*#print\s+axioms\b", masked):
+            errors.append(f"{mod}: bare `#print axioms` forbidden in library module (centralize in Tracking/Build_Audits/AxiomAudit.lean)")
         for bad_tok in FORBIDDEN_TOKENS:
             if re.search(rf"\b{bad_tok}\b", masked):
                 errors.append(f"{mod}: forbidden token `{bad_tok}` found in executable code")
+            elif re.search(rf"\b{bad_tok}\b", raw):
+                errors.append(f"{mod}: forbidden token `{bad_tok}` found in comments/strings")
         if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", masked):
             errors.append(f"{mod}: forbidden custom `axiom` declaration found")
+        for vars_str, btype in carrier_group_re.findall(masked):
+            bt = btype.strip().split()[0] if btype.strip() else ""
+            if bt in CARRIER_DATA_HEADS or bt.startswith(("Finset", "List", "Array", "ZMod")):
+                for tok in vars_str.split():
+                    if tok.startswith("_") and len(tok) > 1:
+                        if (mod, tok) not in CARRIER_UNDERSCORE_ALLOWLIST:
+                            errors.append(
+                                f"{mod}: unused non-proof underscore carrier arg `({tok} : {btype.strip()})`"
+                            )
+        if mod not in quarantined_mods:
+            if "Classical.propDecidable" in masked or re.search(r"(?m)^\s*open\s+Classical\b", masked):
+                classical_discrete_mods.append(mod)
+    if len(classical_discrete_mods) > 25:
+        errors.append(
+            f"Canonical non-quarantined Classical usage count {len(classical_discrete_mods)} exceeds v1.15.3 ratchet cap 25: {classical_discrete_mods}"
+        )
 
-    # 6. Audit Declaration-Level Specsheets (138 modules across Stage01..Stage12)
+    # 6. Audit Declaration-Level Specsheets (legacy #001..#152; #153+ decoupled per v1.16.0 maintenance policy)
+    LEGACY_SPECSHEET_CAP = 152
     spec_mods_seen: Dict[str, int] = {}
     master_index = SPECSHEETS_DIR / "00_Master_Specsheet_Index.md"
     if not master_index.exists():
@@ -990,6 +1632,12 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
     expected_by_idx = {
         idx: (mod, imps, quar)
         for idx, (_, _, mod, imps, quar) in enumerate(MODULES_138, start=1)
+        if idx <= LEGACY_SPECSHEET_CAP
+    }
+    legacy_expected_mods = {
+        mod
+        for idx, (_, _, mod, _, _) in enumerate(MODULES_138, start=1)
+        if idx <= LEGACY_SPECSHEET_CAP
     }
     for sp_path in stage_spec_files:
         sp_txt = sp_path.read_text(encoding="utf-8")
@@ -1051,7 +1699,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                 if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", blk_masked):
                     errors.append(f"{sp_path.name}: {mod_name} block {b_idx} contains custom `axiom`")
 
-    missing_specs = sorted(expected_mods - set(spec_mods_seen.keys()))
+    missing_specs = sorted(legacy_expected_mods - set(spec_mods_seen.keys()))
     if missing_specs:
         errors.append(f"Modules missing from Specsheets/: {missing_specs}")
 
@@ -1077,7 +1725,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             errors.append(f"SHA-256 mismatch on {rel_str}: expected {expected_hash}, got {actual_hash}")
 
     for root_child in sorted(EFT_ROOT.iterdir()):
-        if root_child.is_file() and root_child.name not in {".gitignore", "CurrentInstructions-FromJesse.txt"}:
+        if root_child.is_file() and root_child.name not in {".gitignore", "CurrentInstructions-FromJesse.txt", "README.MD", "README.md"}:
             if root_child.name not in PINNED_BASELINE_SHA256:
                 errors.append(f"Unpinned root file in ExactFlickerTheorem/: {root_child.name}")
 
@@ -1105,18 +1753,62 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         else:
             ns_tracker_verified = True
 
+    frozen_stage10_bridge_check = check_frozen_stage10_bridge(errors)
+    axiom_audit_check = check_axiom_audit_duplicates(errors)
+
+    # Repo-wide domain library LAW-5 <= 900L sweep across all 11 domain libraries
+    # (excludes .lake/, _a_NOTES/, archived research/ snapshots, and Tracking/Build_Audits/AxiomAudit.lean)
+    repo_lines_gt_900: List[str] = []
+    research_roots_slash = (
+        "Goldbach/Research/",
+        "TwinPrimes/Research/",
+        "RiemannHypothesis/Research/",
+        "Goldbach/AnalyticLegacy/",
+    )
+    for lib in CANONICAL_DOMAIN_LIBS:
+        lib_dir = EFT_ROOT / lib
+        if not lib_dir.is_dir():
+            continue
+        for p in sorted(lib_dir.rglob("*.lean")):
+            rel_path = p.relative_to(EFT_ROOT)
+            if ".lake" in rel_path.parts or "_a_NOTES" in rel_path.parts or "research" in rel_path.parts:
+                continue
+            rel = rel_path.as_posix()
+            if rel == "Tracking/Build_Audits/AxiomAudit.lean":
+                continue
+            lc = len(p.read_text(encoding="utf-8").splitlines())
+            if lc > 900:
+                repo_lines_gt_900.append(rel)
+                mod_name = ".".join(rel_path.with_suffix("").parts)
+                is_canonical = mod_name in disk_leans
+                is_research = rel.startswith(research_roots_slash) and (
+                    audit_research or write_research_baseline
+                )
+                if not is_canonical and not is_research:
+                    errors.append(f"Repo-wide LAW-5 hard cap ({rel}): file length {lc} lines exceeds 900")
+
+    research_audit_summary: Optional[Dict[str, object]] = None
+    if audit_research or write_research_baseline:
+        research_audit_summary = run_research_audit(
+            mathlib_dir=mathlib_dir,
+            quarantined_mods=quarantined_mods,
+            write_baseline=write_research_baseline,
+            errors=errors,
+        )
+
     stage_counts: Dict[str, int] = {}
-    for _, stg_name, _, _, _ in MODULES_141:
+    for _, stg_name, _, _, _ in MODULES_172:
         stage_counts[stg_name] = stage_counts.get(stg_name, 0) + 1
 
-    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_141 if s == 10 and not q)
-    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_141 if s == 10 and q)
-    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_141 if s == 11 and not q)
-    main_backbone_count = sum(1 for s, *_ in MODULES_141 if s <= 8)
+    rh_discrete_count = sum(1 for s, _, _, _, q in MODULES_172 if s == 10 and not q)
+    rh_complex_count = sum(1 for s, _, _, _, q in MODULES_172 if s == 10 and q)
+    legendre_discrete_count = sum(1 for s, _, _, _, q in MODULES_172 if s == 11 and not q)
+    main_backbone_count = sum(1 for s, *_ in MODULES_172 if s <= 8)
+    today_iso = utc_today_iso()
 
     report: Dict[str, object] = {
-        "version": "1.15.2",
-        "date": "2026-11-24",
+        "version": "1.22.0",
+        "date": today_iso,
         "kernel_root": str(EFT_ROOT),
         "passed": len(errors) == 0,
         "total_crosswalk_modules": len(MODULES_145),
@@ -1135,9 +1827,21 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
         "acyclic_dag_verified": len(topo_order) == len(MODULES_145),
         "rc_quarantine_verified": not any("Quarantine leak" in e for e in errors),
         "mathlib_closure_files_checked": mathlib_closure_checked,
+        "canonical_classical_discrete_files": len(classical_discrete_mods),
         "canonical_namespace_tracker_verified": ns_tracker_verified,
         "specsheets_verified_modules": len(spec_mods_seen),
         "stage_counts": stage_counts,
+        "frozen_stage10_bridge_check": frozen_stage10_bridge_check,
+        "axiom_audit_check": axiom_audit_check,
+        "repo_lines_gt_900": len(repo_lines_gt_900),
+        "repo_lines_gt_900_files": repo_lines_gt_900,
+        "lines_gt_900": len(repo_lines_gt_900),
+        "pure_discrete_classical_violations": (
+            research_audit_summary["pure_discrete_classical_violations"]
+            if isinstance(research_audit_summary, dict)
+            else None
+        ),
+        "research_audit": research_audit_summary,
         "errors": errors,
         "warnings": warnings,
         "baseline_sha256_checks": hash_status,
@@ -1145,8 +1849,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
     if write_json:
         crosswalk_json = {
-            "version": "1.15.2",
-            "date": "2026-11-24",
+            "version": "1.17.0",
+            "date": today_iso,
             "total_modules": len(MODULES_145),
             "main_backbone_modules": main_backbone_count,
             "parked_twin_primes_modules": sum(1 for s, *_ in MODULES_145 if s == 9),
@@ -1173,8 +1877,8 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(crosswalk_json, indent=2) + "\n", encoding="utf-8"
         )
         namespace_json = {
-            "version": "1.15.2",
-            "date": "2026-11-24",
+            "version": "1.17.0",
+            "date": today_iso,
             "schema": "CanonicalNamespaceStructure",
             "kernel_root": "ExactFlickerTheorem",
             "total_modules": len(namespace_entries),
@@ -1192,12 +1896,13 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
             json.dumps(namespace_json, indent=2) + "\n", encoding="utf-8"
         )
         tracker_json = {
-            "version": "1.15.2",
-            "date": "2026-11-24",
+            "version": "1.17.0",
+            "date": today_iso,
             "toolchain": (EFT_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
             "default_targets_staged_empty": len(disk_leans) == 0,
             "total_modules": len(MODULES_145),
             "active_lean_modules": len(disk_leans),
+            "canonical_classical_discrete_files": len(classical_discrete_mods),
             "opt_in_stage10_libs": opt_in_stage10_libs,
             "opt_in_stage11_libs": opt_in_stage11_libs,
             "opt_in_research_libs": opt_in_research_libs,
@@ -1206,7 +1911,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
                 "LAW-1: Single Prime Carrier via FTDMPrimeSourceGenerator Set.ext weld",
                 "LAW-2: GUARD-44 / PREF-1 No CRT-Alone — Mandatory Wave-Shear-Lighthouse & Residual Quotient (Q, r)",
                 "LAW-3: PREF-2 / PREF-4 Untrimmed NativeOmega OMC/MUR Ledgers & Modulated RSC Continuity Through Capstones",
-                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (140 discrete / 12 quarantined)",
+                "LAW-4: Strict 4-Wall Pure-N/Z/Z[i]/Q Spine with RealNumbers, ComplexExtensionTopology, ComplexReciprocalRules & opt-in RiemannHypothesis.ComplexBridge.* Quarantined (150 discrete / 15 quarantined)",
                 "LAW-5: Zero omega, sorry, admit, decide, native_decide, or custom axiom under Lean 4.36 module",
             ],
             "pinned_baseline_sha256": PINNED_BASELINE_SHA256,
@@ -1222,7 +1927,7 @@ def run_audit(write_json: bool = False) -> Dict[str, object]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 152-module DAG & 4-wall quarantine hygiene (v1.15.2)")
+    parser = argparse.ArgumentParser(description="Audit ExactFlickerTheorem 172-module DAG, 4-wall quarantine & research debt ratchet (v1.22.0)")
     parser.add_argument(
         "--write-json",
         action="store_true",
@@ -1233,22 +1938,49 @@ def main() -> None:
         action="store_true",
         help="Fail if Mathlib .lean source tree is unavailable (`mathlib_closure_files_checked == 0`)",
     )
+    parser.add_argument(
+        "--audit-research",
+        action="store_true",
+        help="Audit all Research & AnalyticLegacy files against zero-tolerance hard blocks, LAW-4 closure, pure-discrete Classical guardrail, and research_legacy_baseline_v1_17_0.json",
+    )
+    parser.add_argument(
+        "--write-research-baseline",
+        action="store_true",
+        help="Freeze current pre-existing legacy research debt into research_legacy_baseline_v1_17_0.json (preserving v1.15.3; rejects lines_gt_900 > 0, Classical violations, or v1.15.3 module debt)",
+    )
     args = parser.parse_args()
-    rep = run_audit(write_json=args.write_json)
+    rep = run_audit(
+        write_json=args.write_json,
+        audit_research=args.audit_research,
+        write_research_baseline=args.write_research_baseline,
+    )
     if args.strict_mathlib and rep["mathlib_closure_files_checked"] == 0:
         rep["errors"].append("Strict Mathlib mode: mathlib_closure_files_checked == 0")
         rep["passed"] = False
+    ra = rep.get("research_audit")
+    ra_str = (
+        f" | research_files={ra['files_scanned']} (zero_debt={ra['zero_debt_files']}, "
+        f"baselined={ra['baselined_legacy_files']}, gt900={ra['lines_gt_900']}, "
+        f"classical_violations={len(ra['pure_discrete_classical_violations'])})"
+        if isinstance(ra, dict)
+        else ""
+    )
     print(
-        f"ExactFlickerTheorem Audit v1.15.2: passed={rep['passed']} | "
+        f"ExactFlickerTheorem Audit v1.17.0: passed={rep['passed']} | "
         f"modules={rep['total_crosswalk_modules']} (backbone={rep['main_backbone_modules']}, "
         f"twin={rep['parked_twin_primes_modules']}, rh_discrete={rep['rh_discrete_modules']}, "
         f"rh_complex_quarantined={rep['rh_complex_quarantined_modules']}, "
         f"legendre_discrete={rep['legendre_discrete_modules']}) | "
         f"stubs={rep['leanholder_stubs_on_disk']} | active_lean={rep['active_lean_modules']} | "
+        f"classical_discrete={rep['canonical_classical_discrete_files']} | "
         f"specsheets={rep['specsheets_verified_modules']}/152 | "
         f"namespaces={rep['canonical_namespace_tracker_verified']} | "
         f"DAG_acyclic={rep['acyclic_dag_verified']} | "
-        f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']})"
+        f"RC_quarantine={rep['rc_quarantine_verified']} (mathlib_files={rep['mathlib_closure_files_checked']}) | "
+        f"repo_gt900={rep['repo_lines_gt_900']} | "
+        f"frozen_bridge={rep['frozen_stage10_bridge_check']['match']} | "
+        f"axiom_audit_ok={rep['axiom_audit_check']['passed']}"
+        f"{ra_str}"
     )
     if rep["warnings"]:
         for warn in rep["warnings"]:

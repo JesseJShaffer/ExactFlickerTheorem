@@ -30,9 +30,13 @@ theorem return_child_clocks (s : PnPlusOneEvolutionStep) {E a b : ℕ} (hab : a 
     have pulse := (PairedFTDMWave.pn1_clock_continuation s (E-x) (2*k)).1
     rw [FlickerWaveform.PrimeFlicker_Definitions.wavesetDepthPulse_eq_dvd_indicator
       s.hp_next.pos,pow_one] at pulse
-    rw [show E+2*k*s.W_n-x=s.W_n*(2*k)+(E-x) by rw [Nat.mul_comm (2*k)]; omega]
+    rw [show E+2*k*s.W_n-x=s.W_n*(2*k)+(E-x) by
+      rw [Nat.add_comm E, Nat.add_sub_assoc hx, Nat.mul_comm (2*k)]]
     simpa using pulse
-  have diff : (E-b)+(b-a)=E-a := by omega
+  have diff : (E-b)+(b-a)=E-a :=
+    Nat.add_right_cancel (by
+      rw [Nat.add_assoc, Nat.sub_add_cancel hab, Nat.sub_add_cancel hb,
+        Nat.sub_add_cancel (hab.trans hb)])
   exact ⟨clock a (hab.trans hb),clock b hb,diff ▸ root_offset s (E-b) (b-a)⟩
 
 /-- At an odd incoming source the double-width target samples every native
@@ -43,16 +47,50 @@ theorem doubled_child_lift {q j : ℕ} (odd : q%2=1) (hj : j<q) :
       (2*k)%q=(if 2*k<q then 2*k else 2*k-q) := by
     split
     · exact Nat.mod_eq_of_lt (by assumption)
-    · rw [Nat.mod_eq_sub_mod (by omega),Nat.mod_eq_of_lt (by omega)]
+    · rename_i h
+      have hge : q ≤ 2*k := Nat.le_of_not_lt h
+      have hlt : 2*k-q < q := by
+        rw [Nat.two_mul]
+        exact Nat.sub_lt_left_of_lt_add (by rwa [← Nat.two_mul]) (Nat.add_lt_add hk hk)
+      rw [Nat.mod_eq_sub_mod hge,Nat.mod_eq_of_lt hlt]
   by_cases even : j%2=0
-  · refine ⟨j/2,⟨by omega,by rw [red _ (by omega),ite_eq_left (by omega)]; omega⟩,?_⟩
+  · have hj2 : 2*(j/2)=j := by
+      have h := Nat.div_add_mod j 2
+      rw [even,Nat.add_zero] at h
+      exact h
+    refine ⟨j/2,⟨Nat.lt_of_le_of_lt (Nat.div_le_self j 2) hj,
+      by rw [hj2]; exact Nat.mod_eq_of_lt hj⟩,?_⟩
     rintro k ⟨hk,hj'⟩
     rw [red k hk] at hj'
-    split at hj' <;> omega
-  · refine ⟨(j+q)/2,⟨by omega,by rw [red _ (by omega),ite_eq_right (by omega)]; omega⟩,?_⟩
+    split at hj'
+    · exact Nat.eq_of_mul_eq_mul_left Nat.zero_lt_two (hj'.trans hj2.symm)
+    · rename_i h
+      have heq : j+q=2*k := hj' ▸ Nat.sub_add_cancel (Nat.le_of_not_lt h)
+      have hmod := congrArg (· % 2) heq
+      rw [Nat.add_mod,even,odd,Nat.mul_mod_right] at hmod
+      exact absurd hmod Nat.one_ne_zero
+  · have hj1 : j%2=1 := (Nat.mod_two_eq_zero_or_one j).resolve_left even
+    have hjq_even : (j+q)%2=0 := by
+      rw [Nat.add_mod,hj1,odd]
+    have hjq2 : 2*((j+q)/2)=j+q := by
+      have h := Nat.div_add_mod (j+q) 2
+      rw [hjq_even,Nat.add_zero] at h
+      exact h
+    have hlt : (j+q)/2 < q := by
+      apply Nat.lt_of_mul_lt_mul_left (a := 2)
+      rw [hjq2,Nat.two_mul]
+      exact Nat.add_lt_add_right hj q
+    refine ⟨(j+q)/2,⟨hlt,by rw [hjq2,Nat.add_mod_right,Nat.mod_eq_of_lt hj]⟩,?_⟩
     rintro k ⟨hk,hj'⟩
     rw [red k hk] at hj'
-    split at hj' <;> omega
+    split at hj'
+    · exfalso
+      apply even
+      rw [← hj',Nat.mul_mod_right]
+    · rename_i h
+      have heq : 2*k=j+q := by
+        rw [← hj',Nat.sub_add_cancel (Nat.le_of_not_lt h)]
+      exact Nat.eq_of_mul_eq_mul_left Nat.zero_lt_two (heq.trans hjq2.symm)
 
 /-- For old summands coprime to three, all decompositions of their even have
 the same number of incoming source-3 strikes. Keep a prime three as a seed
@@ -66,13 +104,21 @@ theorem source_three_on_old_pairs {E F a b : ℕ} (hs : a+b=F) (hF : F ≤ E)
     rw [← Nat.dvd_iff_mod_eq_zero]
     exact (Nat.modEq_iff_dvd' hx).symm
   have hsum : F%3=(a%3+b%3)%3 := hs ▸ Nat.add_mod a b 3
-  have aa := Nat.mod_lt a (by omega : 0<3)
-  have bb := Nat.mod_lt b (by omega : 0<3)
-  have ee := Nat.mod_lt E (by omega : 0<3)
-  simp only [ne_eq, phase (show a ≤ E by omega), phase (show b ≤ E by omega)]
-  rcases (show a%3=1 ∨ a%3=2 by omega) with i | i <;>
-    rcases (show b%3=1 ∨ b%3=2 by omega) with j | j <;>
-    rcases (show E%3=0 ∨ E%3=1 ∨ E%3=2 by omega) with k | k | k <;> simp [hsum,i,j,k]
+  have mod3 (n : ℕ) : n%3=0 ∨ n%3=1 ∨ n%3=2 := by
+    have hlt := Nat.mod_lt n (Nat.zero_lt_succ 2)
+    rcases h0 : n%3 with _ | _ | _ | m
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+    · rw [h0] at hlt
+      exact absurd hlt (Nat.not_lt.mpr
+        (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le m)))))
+  have haE : a ≤ E := Nat.le_trans (hs ▸ Nat.le_add_right a b) hF
+  have hbE : b ≤ E := Nat.le_trans (hs ▸ Nat.le_add_left b a) hF
+  simp only [ne_eq, phase haE, phase hbE]
+  rcases (mod3 a).resolve_left ha with i | i <;>
+    rcases (mod3 b).resolve_left hb with j | j <;>
+    rcases mod3 E with k | k | k <;> simp [hsum,i,j,k]
 
 /-- In the outer p+uv wave, away from the seed three, rail 1 mod 3
 forces opposite factors. Rail 2 mod 3 forces equal factor residues. -/
@@ -80,13 +126,19 @@ theorem source_three_on_witness {p u v : ℕ}
     (hp : p%3 ≠ 0) (hu : u%3 ≠ 0) (hv : v%3 ≠ 0) :
     ((p+u*v)%3=1 → (u+v)%3=0) ∧
     ((p+u*v)%3=2 → u%3=v%3 ∧ ((u+v)%3=2 ↔ u%3=1)) := by
+  have mod3_nz {n : ℕ} (hn : n%3 ≠ 0) : n%3=1 ∨ n%3=2 := by
+    have hlt := Nat.mod_lt n (Nat.zero_lt_succ 2)
+    rcases h0 : n%3 with _ | _ | _ | m
+    · exact absurd h0 hn
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · rw [h0] at hlt
+      exact absurd hlt (Nat.not_lt.mpr
+        (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le m)))))
   rw [Nat.add_mod p, Nat.mul_mod u, Nat.add_mod u]
-  have pp := Nat.mod_lt p (by omega : 0<3)
-  have uu := Nat.mod_lt u (by omega : 0<3)
-  have vv := Nat.mod_lt v (by omega : 0<3)
-  rcases (show p%3=1 ∨ p%3=2 by omega) with h | h <;>
-    rcases (show u%3=1 ∨ u%3=2 by omega) with i | i <;>
-    rcases (show v%3=1 ∨ v%3=2 by omega) with j | j <;> simp [h,i,j]
+  rcases mod3_nz hp with h | h <;>
+    rcases mod3_nz hu with i | i <;>
+    rcases mod3_nz hv with j | j <;> simp [h,i,j]
 
 /-- A screened family of known smaller pairs at one witnessed even. All
 geometric and earlier-source data in this certificate precede the final pair test. -/
@@ -107,9 +159,9 @@ theorem frame_of_return {A E : ℕ} (hA : 0 < A) (cert : ReturnCertificate A E) 
     (frameWinners A E).Nonempty := by
   have bound := paired_floor_on_target hA cert.fits cert.source_pos cert.quotient_stop
     cert.old_pairs cert.screen
-  have := cert.surplus
   apply Finset.card_pos.mp
-  omega
+  exact Nat.lt_of_add_lt_add_right
+    (by rw [Nat.zero_add]; exact Nat.lt_of_lt_of_le cert.surplus bound)
 
 /-- A single-arm certificate can pool several earlier evens on a split rail.
 Its addresses are deduplicated before the product comparison. -/
@@ -130,9 +182,9 @@ theorem frame_of_single_return {A E : ℕ} (hA : 0 < A) (cert : SingleReturnCert
     (frameWinners A E).Nonempty := by
   have bound := return_product_budget hA cert.source_pos cert.quotient_stop
     cert.fits cert.from_bank cert.screen
-  have positive : 0 < (cert.rows.filter fun a => a ∈ frameWinners A E).card := by
-    have := cert.surplus
-    omega
+  have positive : 0 < (cert.rows.filter fun a => a ∈ frameWinners A E).card :=
+    Nat.lt_of_add_lt_add_right
+      (by rw [Nat.zero_add]; exact Nat.lt_of_lt_of_le cert.surplus bound)
   obtain ⟨a,ha⟩ := Finset.card_pos.mp positive
   exact ⟨a,(Finset.mem_filter.mp ha).2⟩
 

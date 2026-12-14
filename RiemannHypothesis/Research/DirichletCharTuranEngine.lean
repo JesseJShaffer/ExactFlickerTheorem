@@ -704,10 +704,5 @@ theorem char_all_n_turan_and_deg2_jensen_of_deriv4_nonpos
 
 end
 
-#print axioms charPolyaKernel_even
-#print axioms charPolyaKernel_eq_T0_mul_one_add_R
-#print axioms charRSeries_hasDerivAt
-#print axioms hasDerivAt_log_charPolyaKernel_chain
-#print axioms char_all_n_turan_and_deg2_jensen_of_deriv4_nonpos
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletCharTuranEngine

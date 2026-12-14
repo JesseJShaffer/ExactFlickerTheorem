@@ -38,14 +38,15 @@ theorem mem_sourceDepths {A n p d : ℕ} (hn : 2≤n) :
   obtain ⟨support,depth⟩ := h
   dsimp only [sourceDepths]
   rw [support]
+  have hn1 : 1 ≤ n := by linarith
   constructor
   · rintro h
     obtain ⟨q,hq,hpair⟩ := Finset.mem_image.mp h
     obtain ⟨rfl,rfl⟩ := Prod.mk.inj hpair
-    exact ⟨((mem_primeDivisorSupport_iff (by omega : 1≤n)).mp hq).1,
-      ((mem_primeDivisorSupport_iff (by omega : 1≤n)).mp hq).2,depth q hq⟩
+    exact ⟨((mem_primeDivisorSupport_iff hn1).mp hq).1,
+      ((mem_primeDivisorSupport_iff hn1).mp hq).2,depth q hq⟩
   · rintro ⟨hp,hdiv,rfl⟩
-    have hq := (mem_primeDivisorSupport_iff (by omega : 1≤n)).mpr ⟨hp,hdiv⟩
+    have hq := (mem_primeDivisorSupport_iff hn1).mpr ⟨hp,hdiv⟩
     exact Finset.mem_image.mpr ⟨p,hq,Prod.ext rfl (depth p hq)⟩
 
 /-- Sum tags distinguish lower and upper incidences of the same prime. -/
@@ -62,7 +63,7 @@ theorem rowCell_profile_partition (A E : ℕ) (C : Finset ℕ) (l u) :
 
 theorem threshold_from_profile {A n p e : ℕ} (hn : 2≤n) (hp : p.Prime) (he : 0<e) :
     (∃ d, (p,d) ∈ sourceDepths A n ∧ e≤d) ↔ p^e ∣ n := by
-  obtain ⟨power,maximal⟩ := eDepthExec_spec (by omega : 1≤n) hp.two_le
+  obtain ⟨power,maximal⟩ := eDepthExec_spec (by linarith : 1≤n) hp.two_le
   constructor
   · rintro ⟨d,hit,le⟩
     rw [(mem_sourceDepths hn |>.mp hit).2.2] at le
@@ -78,7 +79,7 @@ theorem exact_depth_iff {A n p e : ℕ} (hn : 2≤n) (hp : p.Prime) (he : 0<e) :
   constructor
   · intro hit
     rw [((mem_sourceDepths hn).mp hit).2.2]
-    exact eDepthExec_spec (by omega) hp.two_le
+    exact eDepthExec_spec (by linarith) hp.two_le
   · rintro ⟨hit,last⟩
     obtain ⟨d,found,lo⟩ := (threshold_from_profile (A := A) hn hp he).mpr hit
     have hi : d≤e := by
@@ -125,8 +126,8 @@ theorem properSources_empty_iff {A n : ℕ} (hn : 2≤n) :
   · intro empty
     by_contra composite
     have hit : n.minFac ∈ properSources A n := Finset.mem_filter.mpr
-      ⟨(mem_sourceBases hn).mpr ⟨Nat.minFac_prime (by omega),Nat.minFac_dvd n⟩,
-        by simpa only [sq] using Nat.minFac_sq_le_self (by omega : 0<n) composite⟩
+      ⟨(mem_sourceBases hn).mpr ⟨Nat.minFac_prime (by linarith),Nat.minFac_dvd n⟩,
+        by simpa only [sq] using Nat.minFac_sq_le_self (by linarith : 0<n) composite⟩
     rw [empty] at hit
     exact Finset.notMem_empty _ hit
   · intro prime
@@ -152,22 +153,30 @@ theorem split_overlap_credit (A E a : ℕ) :
     Finset.card_le_card (Finset.inter_subset_left.trans Finset.subset_union_left)
   rw [properLabels,Finset.card_disjSum]
   change L.card+U.card-1 = _
-  omega
+  rw [← eqn]
+  rcases Nat.eq_zero_or_pos (L ∪ U).card with h0 | hpos
+  · have hi0 : (L ∩ U).card = 0 := by linarith
+    simp [h0, hi0]
+  · have h1 : 1 ≤ (L ∪ U).card := hpos
+    rw [Nat.add_comm (L ∪ U).card, Nat.add_sub_assoc h1]
 
 /-- Shared proper sources on the lower bank are precisely the target divisors
 at their placed lower multiples from square onset onward. -/
 theorem shared_proper_iff {A E a p : ℕ} (lo : 2≤a) (hi : a≤E/2) :
     p∈properSources A a ∩ properSources A (E-a) ↔
       p.Prime ∧ p∣E ∧ p∣a ∧ p*p≤a := by
+  have haE : a ≤ E := hi.trans (Nat.div_le_self E 2)
+  have h2a : a * 2 ≤ E := (Nat.le_div_iff_mul_le (by norm_num : 0 < 2)).mp hi
+  have ha_le : a ≤ E - a := by linarith [Nat.sub_add_cancel haE]
   simp only [Finset.mem_inter,properSources,Finset.mem_filter,mem_sourceBases lo,
-    mem_sourceBases (by omega : 2≤E-a)]
+    mem_sourceBases (lo.trans ha_le)]
   constructor
   · rintro ⟨⟨⟨hp,da⟩,onset⟩,⟨⟨_,du⟩,_⟩⟩
     have sum := dvd_add du da
-    rw [Nat.sub_add_cancel (by omega : a≤E)] at sum
+    rw [Nat.sub_add_cancel haE] at sum
     exact ⟨hp,sum,da,onset⟩
   · rintro ⟨hp,de,da,onset⟩
-    exact ⟨⟨⟨hp,da⟩,onset⟩,⟨⟨hp,Nat.dvd_sub de da⟩,by omega⟩⟩
+    exact ⟨⟨⟨hp,da⟩,onset⟩,⟨⟨hp,Nat.dvd_sub de da⟩,onset.trans ha_le⟩⟩
 
 /-- Every selected prime dividing E gives explicit overlap credit at its
 multiples. Several shared primes at one address can all be credited safely. -/
@@ -202,8 +211,11 @@ theorem all_strike_balance {A E : ℕ} (hA : 0<A) (C : Finset ℕ)
     simp only [Finset.mem_inter,Finset.mem_filter,mem_frameWinners hA,and_congr_right_iff]
     intro ha
     obtain ⟨lo,hi⟩ := fit a ha
+    have haE : a ≤ E := hi.trans (Nat.div_le_self E 2)
+    have h2a : a * 2 ≤ E := (Nat.le_div_iff_mul_le (by norm_num : 0 < 2)).mp hi
+    have h2sub : 2 ≤ E - a := by linarith [Nat.sub_add_cancel haE]
     simp [lo,hi,f,properLabels,properSources_empty_iff lo,
-      properSources_empty_iff (by omega : 2≤E-a)]
+      properSources_empty_iff h2sub]
   have cost : (∑ label ∈ C.biUnion f, (C.filter (fun a => label ∈ f a)).card) =
       ∑ a ∈ C, (f a).card := by
     simp_rw [Finset.card_filter]
@@ -220,7 +232,11 @@ theorem all_strike_balance {A E : ℕ} (hA : 0<A) (C : Finset ℕ)
     _ = ∑ a ∈ C, (1+((f a).card-1)) := by
       apply Finset.sum_congr rfl
       intro a _
-      split <;> omega
+      by_cases h0 : (f a).card = 0
+      · simp [h0]
+      · have hpos : 1 ≤ (f a).card := Nat.pos_of_ne_zero h0
+        simp only [h0, ↓reduceIte, Nat.zero_add]
+        exact (Nat.add_sub_of_le hpos).symm
     _ = _ := by simp [Finset.sum_add_distrib]
 
 open PairedContinuation.TwoSourceReplay (address strikes clearCopies chargedCopies mem_phases_iff)
@@ -239,7 +255,8 @@ theorem charged_copy_iff_least {A E x W N j p : ℕ} (P : Finset ℕ)
       j<N ∧ p∈S ∧ ∀ q ∈ S, p≤q := by
   intro a S
   have fire (q : ℕ) (hq : q∈P) : j ∈ strikes E x W N q ↔ j<N ∧ q∈S := by
-    simp only [strikes,Finset.mem_filter,Finset.mem_range,mem_phases_iff (by omega : address x W j≤E),
+    simp only [strikes,Finset.mem_filter,Finset.mem_range,
+      mem_phases_iff (Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.zero_lt_two hi))),
       S,replaySources,mem_sourceBases lo,mem_sourceBases hi,hq,primes q hq,true_and,a]
   constructor
   · intro h
@@ -271,7 +288,8 @@ theorem replay_projection {A E x W N : ℕ} (P : Finset ℕ) (primes : ∀ q ∈
   have raw {j q : ℕ} (hj : j<N) (hq : q∈P) : j∈strikes E x W N q ↔ q∈S j := by
     obtain ⟨lo,hi⟩ := fit j hj
     simp only [strikes,Finset.mem_filter,Finset.mem_range,hj,
-      mem_phases_iff (by omega : address x W j≤E),S,replaySources,mem_sourceBases lo,
+      mem_phases_iff (Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.zero_lt_two hi))),
+      S,replaySources,mem_sourceBases lo,
       mem_sourceBases hi,hq,primes q hq,true_and]
   constructor
   · ext j

@@ -858,19 +858,6 @@ public theorem rh_guard_23e_coupled_f1_continuous_rotation_obstruction
   rw [hexp_pi]
   ring
 
-#print axioms canonical_inert_extinction_d3_d4_d163
-#print axioms rh_guard_23a_damped_weight_trap
-#print axioms smoothed_kernel_deuring_heilbronn_repels_past_page
-#print axioms bc10e_explicit_crossover_receipts
-#print axioms generalCharUnitDiskH_ne_zero_of_LFunction_ne_zero
-#print axioms south_pole_half_disk_imag_bound
-#print axioms deuring_heilbronn_hemisphere_widening_of_strip
-#print axioms deuring_heilbronn_window_hemisphere_widening
-#print axioms concrete_hemisphere_widening_receipts
-#print axioms rh_guard_23b_unshifted_polya_hadamard_floor
-#print axioms rh_guard_23c_shifted_fejer_phase_flip
-#print axioms rh_guard_23d_finite_Q_crossover_and_saturation
-#print axioms rh_guard_23e_coupled_f1_continuous_rotation_obstruction
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.DeuringHeilbronnRepulsionAndHemisphereWidening

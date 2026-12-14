@@ -713,9 +713,5 @@ theorem chi12_inner_series_split36_rel {u : ℝ} (hu : 0 ≤ u) :
 
 end
 
-#print axioms chi12_deriv4_exp_envelope
-#print axioms scaled_uPow_simpsonAB_error_k0
-#print axioms chi12_scaled_window_tails
-#print axioms chi12_inner_series_split36_rel
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12WindowedDeriv4AndTailBounds

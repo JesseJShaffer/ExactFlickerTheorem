@@ -352,17 +352,5 @@ theorem replay_stencil_hits_add_disjoint_lpf_losses {s H : ℕ} (J : Finset ℕ)
   rw [hsum]
   exact Finset.card_filter_add_card_filter_not (fun j => (cleanOddSlot (s + j)).Prime)
 
-#print axioms prime_ge5_not_dvd_small_even_steps
-#print axioms external_lpf_owner_zero_persistence
-#print axioms external_lpf_owner_zero_persistence_small_steps
-#print axioms doubly_obstructed_slot_switches_lpf_owner
-#print axioms exact_step_conservation_and_disjoint_lpf_partition
-#print axioms armWinners_eq_signed_two_band_survivors
-#print axioms centeredThreeTriple_bit_slide
-#print axioms centered_three_coupling_at_most_one_hit
-#print axioms centered_three_coupling_two_of_three_prime_of_single_owner
-#print axioms hasGoldbachPair_of_replayed_stencil_hit
-#print axioms goldbach_on_gap_of_replay_stencil_cover
-#print axioms replay_stencil_hits_add_disjoint_lpf_losses
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OwnerPersistenceAndCenteredReplayCover

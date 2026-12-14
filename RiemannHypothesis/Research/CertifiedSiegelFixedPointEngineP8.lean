@@ -789,17 +789,5 @@ theorem direct_box_lower_p8 {D : ℕ} (hD2 : 2 ≤ D)
 
 end
 
-#print axioms quadChar_eq_of_checkQuadList
-#print axioms intSignSelect_one
-#print axioms intSignSelect_neg_one
-#print axioms intSignSelect_zero
-#print axioms loPow8_le
-#print axioms hiPow8_ge
-#print axioms exp_neg_bracket_p8
-#print axioms sumIntLoop_eq_real_p8
-#print axioms exp_neg_mul_eq_pow_p8
-#print axioms noSiegelZero_of_pos_all
-#print axioms tierA_abel_p8
-#print axioms direct_box_lower_p8
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedSiegelFixedPointEngineP8

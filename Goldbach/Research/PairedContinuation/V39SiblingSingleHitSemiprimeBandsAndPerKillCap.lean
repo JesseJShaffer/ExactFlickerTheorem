@@ -719,17 +719,5 @@ theorem staged_coalescence_per_kill_cap_survival_receivers :
       refine ⟨x, Finset.mem_filter.mpr ⟨hxR, ?_⟩⟩
       by_contra hnp; exact hxS (hlg x hxR hnp)
 
-#print axioms factorial_sibling_external_prime_single_hit
-#print axioms factorial_sibling_external_depth_single_hit
-#print axioms factorial_sibling_same_source_disjoint_donor_debit
-#print axioms prior_sliver_common_clip_exact
-#print axioms prior_sliver_two_seam_aperture_and_burau_maxStep_hit
-#print axioms upper_semiprime_lpf_band_iff
-#print axioms upper_semiprimes_disjoint_lpf_band_card
-#print axioms dividing_prime_semiprime_band_dead_on_reflected_primes
-#print axioms cubic_carrier_zero_slack_chen_vs_ambient_semiprime_bridge
-#print axioms staged_kill_count_and_uniform_per_kill_cap
-#print axioms staged_coalescence_dyadic_per_kill_cap
-#print axioms staged_coalescence_per_kill_cap_survival_receivers
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.V39SiblingSingleHitSemiprimeBandsAndPerKillCap

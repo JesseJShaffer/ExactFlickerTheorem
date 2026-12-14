@@ -606,6 +606,5 @@ theorem gorz_all_deg_eventually_hyperbolic {M : ℕ → ℝ} (hM_pos : ∀ n : �
 
 end
 
-#print axioms gorz_all_deg_eventually_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AllDegreeHermiteLimitGORZBridge

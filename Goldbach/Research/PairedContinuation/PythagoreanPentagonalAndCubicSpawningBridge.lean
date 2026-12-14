@@ -638,22 +638,5 @@ theorem centered_block_directional_return_clock {i u : ℕ} (hi : 1 ≤ i) (hu :
     have : 6 * (i + (mm - 2 * u)) + 1 = (6 * i - 1) + 4 * mm := by dsimp [mm]; lia
     rw [this, hk]; ring
 
-#print axioms polygonal_two_mul_second_diff
-#print axioms generalized_pentagonal_square_onset_and_gnomons
-#print axioms euler_pentagonal_sign_eq_chi12_and_chi4
-#print axioms coprime_six_sq_eq_twentyfour_mul_pentCoord
-#print axioms pentCoord_mul_affine
-#print axioms pentCoord_zero_carry_and_unique_residue_iff
-#print axioms pentCoord_sq_recurrence
-#print axioms exactDepth_wavelet_extended_lock_and_homophony
-#print axioms five_euclidean_solids_third_diff
-#print axioms centeredHex_sum_eq_cube
-#print axioms six_k_pm_one_cube_centeredHex_and_dod
-#print axioms cubicCoord_tet_and_spawning
-#print axioms pythagorean_pentagonal_right_triangle_nat
-#print axioms pythagorean_AGHC_ptolemy_almagest_harmonics_rat
-#print axioms ptolemy_prime_gap_epimoric_telescope
-#print axioms centered_block_four_slot_pairwise_coprime
-#print axioms centered_block_directional_return_clock
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.PythagoreanPentagonalAndCubicSpawningBridge

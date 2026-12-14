@@ -658,8 +658,6 @@ public theorem dirichletL_peeled_iteratedDeriv_decomp {N : ℕ} [NeZero N] (hN2 
     _ ≤ (k + 1 : ℝ) * (30 * L + 4 * max 0 (Real.log (1 / (18 * δ * L)))) *
           (18 / 5 : ℝ) ^ (k + 1) := by gcongr; linarith
 
-#print axioms borel_caratheodory_peeled_iteratedDeriv_decomp
-#print axioms dirichletL_peeled_iteratedDeriv_decomp
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.BorelDensityAndCauchyDerivativeEngine

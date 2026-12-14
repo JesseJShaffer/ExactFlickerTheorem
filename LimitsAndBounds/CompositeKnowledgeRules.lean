@@ -34,7 +34,7 @@ def scopeWindowByHeight {A lo hi : ℕ}
     Finset (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A) :=
   (L.carrier.filter (· ≤ H)).image L.sampleAt
 
-/-- Composable height-scoped `ScopedFTDMCarrier` filter (`v1.5.5` FTDM Carrier Continuity Lock, zero `decide`). -/
+/-- Composable height-scoped `ScopedFTDMCarrier` filter (`v1.5.5` FTDM Carrier Continuity Lock, zero decidability tactic). -/
 def scopeCarrierByHeight {A : ℕ}
     (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A) (H : ℕ) :
     FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A :=

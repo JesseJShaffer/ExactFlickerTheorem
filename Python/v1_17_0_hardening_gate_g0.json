@@ -1,0 +1,118 @@
+{
+  "gate": "v1.17.0_hardening_gate_g0",
+  "nff_law_2c_compliant": true,
+  "all_checks_ok": true,
+  "total_checks": 77086,
+  "elapsed_seconds": 2.2683,
+  "total_elapsed_ms": 2268,
+  "timings_seconds": {
+    "wave_raster_and_bitmask_init": 0.2733,
+    "group1": 0.0016,
+    "group2": 0.2897,
+    "group3": 0.0584,
+    "group4": 0.319,
+    "group5": 0.4063,
+    "group6": 0.92
+  },
+  "native_operator_receipts": {
+    "wave_shear_live_carrier_checks": 245,
+    "wave_sum_and_borrow_checks": 1972,
+    "disjoint_lpf_gpf_omc_checks": 41,
+    "parseval_e2q_exact_checks": 12,
+    "exact_flicker_rep1_eq_rep2_checks": 1920,
+    "formula_set1_exact_species_checks": 40,
+    "f37_phase_shift_checks": 7037,
+    "ratchet_middle_retention_checks": 10295,
+    "mod12_4rail_and_squier_checks": 48763,
+    "coprime6_channel_invariance_checks": 10005,
+    "phase_of_shift_and_cc_r3_checks": 43786,
+    "joint_secant_cayley_sq_cut_checks": 4696757
+  },
+  "groups": {
+    "group1_wave_sum_and_carrier_transport": {
+      "ok": true,
+      "checks": 6153,
+      "anchors_verified": [
+        30,
+        210,
+        720
+      ],
+      "goldbach_borrow_targets": [
+        60060,
+        60062,
+        60064,
+        518400
+      ]
+    },
+    "group2_disjoint_lpf_gpf_omc_6card_and_parseval": {
+      "ok": true,
+      "checks": 386,
+      "legendre_scales": [
+        {
+          "S": 50,
+          "T_card": 24,
+          "pi_shell": 11
+        },
+        {
+          "S": 100,
+          "T_card": 46,
+          "pi_shell": 23
+        },
+        {
+          "S": 316,
+          "T_card": 114,
+          "pi_shell": 51
+        },
+        {
+          "S": 1000,
+          "T_card": 309,
+          "pi_shell": 152
+        }
+      ],
+      "goldbach_omc_targets": [
+        60060,
+        60062,
+        60064,
+        60066,
+        60068,
+        60070,
+        518400
+      ]
+    },
+    "group3_exact_flicker_f37_and_ratchet": {
+      "ok": true,
+      "checks": 17535,
+      "rep1_eq_rep2_species_count": 9,
+      "ratchet_resets_verified": 125,
+      "ratchet_bit_mismatches": 0
+    },
+    "group4_full_mod12_4rail_and_coprime6_invariance": {
+      "ok": true,
+      "checks": 21727,
+      "primes_5_to_5000": 667,
+      "coprime6_intra_transitions": 6
+    },
+    "group5_phase_of_shift_and_second_composite_return": {
+      "ok": true,
+      "checks": 7640,
+      "r3_nested_checked": 3807,
+      "r3_f2_inner_returns": 2944,
+      "phase_of_shift_clearance_checks": 500,
+      "aligned_420_mean_return_rate": 0.474753,
+      "unaligned_mean_return_rate": 0.472351,
+      "enrichment_ratio": 1.0051
+    },
+    "group6_joint_secant_cayley_square_cutoff": {
+      "ok": true,
+      "checks": 23645,
+      "goldbach_radii_verified": 90090,
+      "goldbach_r1_retained_exact": 4128,
+      "square_cutoff_errors": 0,
+      "legendre_shells_verified": [
+        50,
+        100,
+        316
+      ]
+    }
+  }
+}

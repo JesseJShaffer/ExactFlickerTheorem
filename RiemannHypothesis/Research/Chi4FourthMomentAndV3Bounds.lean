@@ -520,10 +520,5 @@ theorem chi4_V3_ge_V2_sub_V2_prev {n : ℕ} (hn : 1 ≤ n) :
 
 end
 
-#print axioms chi4_h_inf_triv
-#print axioms chi4_h_inf_theta
-#print axioms chi4_fourth_moment_bound
-#print axioms chi4_V3_upper_bound
-#print axioms chi4_V3_ge_V2_sub_V2_prev
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4FourthMomentAndV3Bounds

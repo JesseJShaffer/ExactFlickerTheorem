@@ -809,8 +809,5 @@ theorem integral_dedekindQuadExpKernel_cosh_eq_zeta_L {D : ℕ} [NeZero D] (hD2 
 
 end
 
-#print axioms epsteinWaveG_hasDerivAt_ode_and_decay
-#print axioms epsteinWaveG_involution
-#print axioms integral_dedekindQuadExpKernel_cosh_eq_zeta_L
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EpsteinThetaInvolutionAndMellinBridge

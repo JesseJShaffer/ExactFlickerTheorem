@@ -875,13 +875,5 @@ theorem xi_V3_ge_V2_sub_V2_prev {n : ℕ} (hn : 1 ≤ n) :
 
 end
 
-#print axioms xiBLFunctionDeriv2_le_sharp
-#print axioms xiBLFunction_quad_upper_sharp
-#print axioms xi_bl_turan_upper_sharp
-#print axioms xi_h_inf_triv
-#print axioms xi_h_inf_theta
-#print axioms xi_fourth_moment_bound
-#print axioms xi_V3_upper_bound
-#print axioms xi_V3_ge_V2_sub_V2_prev
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiSharpBLAndFourthMoment

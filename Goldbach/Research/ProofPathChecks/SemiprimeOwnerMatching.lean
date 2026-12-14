@@ -45,7 +45,7 @@ theorem product_squareStrikes {q r : ℕ} (hq : q.Prime) (hr : r.Prime) (hle : q
     · exact h
     · rw [h,sq] at hs
       have := Nat.le_of_mul_le_mul_right hs hr.pos
-      omega
+      exact h.trans (Nat.le_antisymm this hle)
   · rintro rfl
     exact ⟨hq,by simpa [sq] using Nat.mul_le_mul_left p hle,dvd_mul_right p r⟩
 
@@ -78,13 +78,13 @@ theorem disjoint_pairs_of_avoidance (admitted : ℕ × ℕ → Prop) (m : ℕ)
   induction m with
   | zero => exact ⟨∅,by simp,by simp,by simp⟩
   | succ m ih =>
-    obtain ⟨S,hn,hs,hdis⟩ := ih (fun T ht => avoid T (by omega))
+    obtain ⟨S,hn,hs,hdis⟩ := ih (fun T ht => avoid T (ht.trans (Nat.mul_le_mul_left 2 (Nat.le_succ m))))
     let U := S.biUnion ends
     have hc : U.card≤2*m := calc
       U.card ≤ ∑ v ∈ S, (ends v).card := Finset.card_biUnion_le
       _ ≤ ∑ _v ∈ S, 2 := Finset.sum_le_sum (fun _ _ => Finset.card_le_two)
       _ = 2*m := by simp [hn,Nat.mul_comm]
-    obtain ⟨v,hv,hd⟩ := avoid U (by omega)
+    obtain ⟨v,hv,hd⟩ := avoid U (hc.trans (Nat.mul_le_mul_left 2 (Nat.le_succ m)))
     have hsub (w : ℕ × ℕ) (hw : w∈S) : ends w ⊆ U := Finset.subset_biUnion_of_mem ends hw
     have fresh : v∉S := by
       intro h
@@ -129,8 +129,8 @@ theorem goldbach_of_semiprime_cover {E : ℕ} (S T : Finset ℕ)
   obtain ⟨a,ha,hle,hp,hg,hsafe⟩ := hrow
   rcases hg with hg|⟨q,r,hq,hr,hqr,hprod⟩
   · by_cases h : a≤E-a
-    · exact ⟨⟨a,E-a,hp,hg,h,by omega⟩⟩
-    · exact ⟨⟨E-a,a,hg,hp,by omega,by omega⟩⟩
+    · exact ⟨⟨a,E-a,hp,hg,h,Nat.add_sub_of_le hle⟩⟩
+    · exact ⟨⟨E-a,a,hg,hp,Nat.le_of_not_ge h,Nat.sub_add_cancel hle⟩⟩
   · rcases hcover a ha q r hq hr hqr hprod with h|h
     · exact (hsafe q h (hprod ▸ dvd_mul_right q r)).elim
     · exact (hsafe r h (hprod ▸ dvd_mul_left r q)).elim

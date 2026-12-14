@@ -859,9 +859,5 @@ theorem dedekindQuadKernel_odd_eq_exp_and_cont {D : ℕ} [NeZero D] (hD2 : 2 ≤
 
 end
 
-#print axioms quadDivisorSum_props
-#print axioms single_odd_dedekind_conv
-#print axioms charPolyaKernel_odd_bridge_and_even
-#print axioms dedekindQuadKernel_odd_eq_exp_and_cont
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryQuadDedekindExpKernelBridge

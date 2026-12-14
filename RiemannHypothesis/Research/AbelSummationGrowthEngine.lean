@@ -718,14 +718,5 @@ theorem re_neg_zeta_logDeriv_le_of_one_lt_le {σ : ℝ} (hσ1 : 1 < σ) (hσ2 : 
 
 end
 
-#print axioms log_two_lt_seven_tenths
-#print axioms three_four_one_re_unit_nonneg
-#print axioms dirichlet_partial_sum_norm_le
-#print axioms LFunction_norm_le_of_re_pos
-#print axioms riemannZeta_ne_zero_of_norm_sub_one_le_one_fifth
-#print axioms riemannZeta_norm_le_of_re_pos_ne_one
-#print axioms riemannZeta_norm_ge_of_one_lt_re
-#print axioms LFunction_norm_ge_of_one_lt_re
-#print axioms re_neg_zeta_logDeriv_le_of_one_lt_le
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AbelSummationGrowthEngine

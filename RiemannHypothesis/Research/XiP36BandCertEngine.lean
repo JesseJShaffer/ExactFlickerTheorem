@@ -617,8 +617,5 @@ theorem xi_band_all_rows_deg3_hyperbolic
 
 end
 
-#print axioms xi_scaled_window_tails_nat36
-#print axioms xiCheckRowNat36_sound
-#print axioms xi_band_all_rows_deg3_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiP36BandCertEngine

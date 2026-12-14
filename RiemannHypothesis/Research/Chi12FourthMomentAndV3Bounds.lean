@@ -692,9 +692,5 @@ theorem chi12_V3_upper_bound {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 4 < c)
 
 end
 
-#print axioms chi12_h_inf_triv
-#print axioms chi12_h_inf_theta
-#print axioms chi12_fourth_moment_bound
-#print axioms chi12_V3_upper_bound
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12FourthMomentAndV3Bounds

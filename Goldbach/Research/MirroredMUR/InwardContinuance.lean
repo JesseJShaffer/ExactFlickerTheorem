@@ -68,14 +68,16 @@ theorem squares_excluded_of_rail {W A E : ℕ} {C : Finset ℕ} (hH : 36 ≤ E-5
     excludesUpperSquares E (headRows A E C) := by
   intro a ha p hp hbp
   have h6 : 6 ≤ (E-5).sqrt := Nat.le_sqrt.mpr hH
+  have h3 : 3 ≤ (E-5).sqrt/2 := (Nat.le_div_iff_mul_le Nat.zero_lt_two).mpr (by linarith)
   exact no_square_on_four_mod_six (quarter_row hH fit ha).1
-    (fit _ (Finset.mem_sdiff.mp ha).1).1 hp (by omega) rail
+    (fit _ (Finset.mem_sdiff.mp ha).1).1 hp (lt_of_le_of_lt h3 hbp) rail
 
 theorem squares_excluded_of_phases {E : ℕ} {V : Finset ℕ} (hH : 36 ≤ E-5)
     (phases : ∀ a ∈ V, a%24 ≠ (E-1)%24) : excludesUpperSquares E V := by
   intro a ha p hp hbp eqn
   have h6 : 6 ≤ (E-5).sqrt := Nat.le_sqrt.mpr hH
-  exact phases a ha (square_phase hp (by omega) eqn)
+  have h3 : 3 ≤ (E-5).sqrt/2 := (Nat.le_div_iff_mul_le Nat.zero_lt_two).mpr (by linarith)
+  exact phases a ha (square_phase hp (lt_of_le_of_lt h3 hbp) eqn)
 
 private theorem mixed_read {A W E a : ℕ} {C : Finset ℕ} (hA : 0<A) (hH : 36 ≤ E-5)
     (fit : ∀ c ∈ C, 5 ≤ c ∧ c < alignedQuarter W E)
@@ -85,14 +87,17 @@ private theorem mixed_read {A W E a : ℕ} {C : Finset ℕ} (hA : 0<A) (hH : 36 
       upperOperands A E a = {p,q} := by
   have hcut : 4*alignedQuarter W E ≤ E-5 := by
     simpa only [alignedQuarter, Nat.mul_assoc] using Nat.mul_div_le (E-5) (4*W)
+  have hcutE : 4*alignedQuarter W E ≤ E := hcut.trans (Nat.sub_le E 5)
   obtain ⟨h5,hc⟩ := fit a (Finset.mem_sdiff.mp ha).1
+  have haE : a ≤ E := by linarith
   obtain ⟨lower, upper⟩ := quarter_row hH fit ha
   rcases upper with hp | ⟨p,q,hp,hq,hbp,hpq,prod⟩
-  · exact (miss ((mem_frameWinners hA).mpr ⟨⟨by omega,by omega⟩,lower,hp⟩)).elim
+  · have haHalf : a ≤ E/2 := (Nat.le_div_iff_mul_le Nat.zero_lt_two).mpr (by linarith)
+    exact (miss ((mem_frameWinners hA).mpr ⟨⟨by linarith,haHalf⟩,lower,hp⟩)).elim
   · have ne : p≠q := by
       rintro rfl
-      exact safe a ha p hp hbp (by omega)
-    obtain ⟨lf,_,gf,_⟩ := received_semiprime hA (by omega : a≤E) prod hp hq hpq
+      exact safe a ha p hp hbp (by rw [← prod, Nat.add_sub_of_le haE])
+    obtain ⟨lf,_,gf,_⟩ := received_semiprime hA haE prod hp hq hpq
     exact ⟨p,q,hp,hq,hbp,lt_of_le_of_ne hpq ne,prod,by simp only [upperOperands,lf,gf]⟩
 
 /-- Each mixed loss spends two different primes. A prime from the supplied
@@ -118,7 +123,7 @@ theorem short_ray_operand_bound {A W E x stride N : ℕ} {C U : Finset ℕ}
     change (upperOperands A E a).card=2 ∧ _
     change upperOperands A E a = {p,q} at hends
     have h5 := (fit _ (Finset.mem_sdiff.mp hv).1).1
-    have hbound : p*q ≤ E-5 := by omega
+    have hbound : p*q ≤ E-5 := by rw [← prod]; exact Nat.sub_le_sub_left h5 E
     have hqtop : q ≤ (E-5)/(b+1) := (Nat.le_div_iff_mul_le (Nat.succ_pos b)).mpr
       (by simpa only [Nat.mul_comm q] using (Nat.mul_le_mul_right q hbp).trans hbound)
     have available (d : ℕ) (hd : d.Prime) (lo : b<d) (hi : d≤(E-5)/(b+1)) (div : d ∣ E-a) :
@@ -136,6 +141,7 @@ theorem short_ray_operand_bound {A W E x stride N : ℕ} {C U : Finset ℕ}
       exact available _ hq (hbp.trans hpq) hqtop (prod ▸ dvd_mul_left q p)
   have hcut : 4*alignedQuarter W E ≤ E-5 := by
     simpa only [alignedQuarter, Nat.mul_assoc] using Nat.mul_div_le (E-5) (4*W)
+  have hcutE : 4*alignedQuarter W E ≤ E := hcut.trans (Nat.sub_le E 5)
   have inC {a : ℕ} (ha : a ∈ B) : a ∈ C := (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp ha).1).1
   have disj : (↑B : Set ℕ).PairwiseDisjoint ends := by
     intro a ha c hc neq
@@ -147,7 +153,7 @@ theorem short_ray_operand_bound {A W E x stride N : ℕ} {C U : Finset ℕ}
     have ba := (fit a (inC ha)).2
     have bc := (fit c (inC hc)).2
     exact neq (same_row_of_shared_factor (wheel d hD) (short.trans hb)
-      (ray a (inC ha)) (ray c (inC hc)) (by omega) (by omega) haDiv hcDiv)
+      (ray a (inC ha)) (ray c (inC hc)) (by linarith) (by linarith) haDiv hcDiv)
   have sub : B.biUnion ends ⊆ D := Finset.biUnion_subset.mpr (fun a ha d hd => ((info a ha).2 d hd).1)
   have cap := Finset.card_le_card sub
   rw [Finset.card_biUnion disj, Finset.sum_congr rfl (fun a ha => (info a ha).1)] at cap
@@ -155,7 +161,7 @@ theorem short_ray_operand_bound {A W E x stride N : ℕ} {C U : Finset ℕ}
   have split := Finset.card_sdiff_add_card_inter V (frameWinners A E)
   change B.card + (V ∩ frameWinners A E).card = V.card at split
   change 2*V.card ≤ 2*(V ∩ frameWinners A E).card + D.card
-  omega
+  linarith
 
 theorem previous_bitmap_hit_of_operand_deficit {A W P Q s x stride N : ℕ} {C U : Finset ℕ}
     (hA : 0<A) (hP : P.Prime) (h3 : 3≤P) (next : IsNextPrimeAboveCutoff P Q)
@@ -170,7 +176,7 @@ theorem previous_bitmap_hit_of_operand_deficit {A W P Q s x stride N : ℕ} {C U
   intro E V D large fit safe cover ray short wheel deficit
   have h := short_ray_operand_bound hA large fit safe cover ray short wheel
   change 2*V.card ≤ 2*(V ∩ frameWinners A E).card+D.card at h
-  have pos : 0<(V ∩ frameWinners A E).card := by omega
+  have pos : 0<(V ∩ frameWinners A E).card := by linarith
   obtain ⟨a,ha⟩ := Finset.card_pos.mp pos
   have hw := (Finset.mem_inter.mp ha).2
   change a ∈ frameWinners A (P+3+2*s) at hw

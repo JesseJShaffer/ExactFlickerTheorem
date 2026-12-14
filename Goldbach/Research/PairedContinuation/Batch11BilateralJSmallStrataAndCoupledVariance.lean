@@ -571,15 +571,5 @@ theorem cross_lag_upper_semiprime_hit_conservation
   simp_rw [hrew]
   exact Finset.sum_comm
 
-#print axioms jSmallOfCutoff_mono
-#print axioms jSmallOfCutoff_subset_Jboth
-#print axioms twin_h1_survival_of_jSmall
-#print axioms frechet_marginal_and_partition_refinement
-#print axioms weighted_cauchy_schwarz_Q
-#print axioms disjoint_stratum_weighted_cs_Q
-#print axioms legendre_hybrid_stratum_prime_hit_floor
-#print axioms coupledPerHitCoeff_mono
-#print axioms coupled_budget_sum_le_greedy_sorted
-#print axioms cross_lag_upper_semiprime_hit_conservation
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch11BilateralJSmallStrataAndCoupledVariance

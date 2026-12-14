@@ -180,7 +180,7 @@ private theorem efs_unit_cDen_eq {v : ℕ} (hv : 0 < v) :
   rw [hgcd, Nat.one_mul] at hvEq
   exact hvEq
 
-/-- Preserved public Kempner theorem, now proved directly from `#150` (`ef18`, `ef19`) with zero `lia`. -/
+/-- Preserved public Kempner theorem, now proved directly from `#150` (`ef18`, `ef19`). -/
 theorem kempnerDepthExec_eq_depth (v : ℕ) : kempnerDepthExec v = depth v := by
   by_cases hv : 2 ≤ v
   · have hvPos : 0 < v := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hv
@@ -255,7 +255,7 @@ theorem addDigitsRev_correct (k carry : ℕ) (pairs : List (ℕ × ℕ)) :
     obtain ⟨a, b⟩ := x
     simp only [List.map_cons, addDigitsRev, readDigitsRev]
     rw [← ih, Nat.mul_add, Nat.mul_add]
-    lia [Nat.div_add_mod (a + b + carry) k]
+    linarith only [Nat.div_add_mod (a + b + carry) k]
 
 /-- The terminal factorial digit is literally the receiver's canonical
 Pven/Flicker clock coordinate on anchor D. -/
@@ -283,8 +283,9 @@ theorem radius_witness {M r : ℕ} (hr : 0 < r) (hrM : r < M)
       factDigit (2 * M) (p * q) q = q - 1 ∧
       ∀ k, p < k → k ≤ q → factDigit (2 * M) (p * q) k = factDigit 1 q k := by
   dsimp only
-  rw [show 2 * M = (M - r) + (M + r) by lia]
-  exact full_witness hp hq (by lia)
+  have hsub : M - r + r = M := Nat.sub_add_cancel (Nat.le_of_lt hrM)
+  rw [show 2 * M = (M - r) + (M + r) by linarith only [hsub]]
+  exact full_witness hp hq (by linarith only [hsub, hr])
 
 /-- Two of the FD-11 readings suffice to recognize both endpoints of any
 off-diagonal row. A composite lower endpoint already contributes a proper
@@ -297,13 +298,14 @@ theorem pair_iff_factorial_readings {a b : ℕ} (ha : 2 ≤ a) (hlt : a < b) :
     obtain ⟨_, _, hpeel, _, _, hdigit, _⟩ := full_witness pa pb hlt
     exact ⟨hpeel, hdigit⟩
   · rintro ⟨hpeel, hdigit⟩
-    rw [reciprocal_digit (by lia : 0 < a) hlt] at hdigit
-    refine ⟨?_, (prime_iff_terminal_digit (by lia)).mpr hdigit⟩
+    have ha0 : 0 < a := Nat.lt_of_lt_of_le Nat.zero_lt_two ha
+    rw [reciprocal_digit ha0 hlt] at hdigit
+    refine ⟨?_, (prime_iff_terminal_digit (Nat.le_trans ha (Nat.le_of_lt hlt))).mpr hdigit⟩
     by_contra hc
-    have pf := Nat.minFac_prime (by lia : a ≠ 1)
-    have lt : a.minFac < a := lt_of_le_of_ne (Nat.minFac_le (by lia))
+    have pf := Nat.minFac_prime (by linarith only [ha] : a ≠ 1)
+    have lt : a.minFac < a := lt_of_le_of_ne (Nat.minFac_le ha0)
       (fun h => hc (h ▸ pf))
-    have hd := Nat.dvd_gcd (Nat.dvd_factorial pf.pos (by lia : a.minFac ≤ a - 1))
+    have hd := Nat.dvd_gcd (Nat.dvd_factorial pf.pos (Nat.le_sub_one_of_lt lt))
       ((Nat.minFac_dvd a).trans (dvd_mul_right a b))
     rw [← peel_eq, hpeel, Nat.dvd_one] at hd
     exact pf.ne_one hd

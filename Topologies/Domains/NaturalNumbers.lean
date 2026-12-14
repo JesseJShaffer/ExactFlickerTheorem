@@ -35,7 +35,7 @@ def ilog2ExecAux : ℕ → ℕ → ℕ
 
 def ilog2Exec (n : ℕ) : ℕ := ilog2ExecAux n n
 
-/-- $O(\log n)$ binary-halving integer square root `⌊√n⌋` (`GUARD-40`, `Step256a` pattern, reducible by `rfl` without `maxRecDepth` blowup). -/
+/-- $O(\log n)$ binary-halving integer square root `⌊√n⌋` (`GUARD-40`, `Step256a` pattern, reducible by `rfl` without recursion depth blowup). -/
 def isqrtLoop (n lo hi : ℕ) : ℕ → ℕ
   | 0 => lo
   | fuel + 1 =>

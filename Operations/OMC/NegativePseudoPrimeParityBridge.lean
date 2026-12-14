@@ -219,12 +219,5 @@ theorem mod30_wheel_exact_eight_sqa_immune_of_mod6_eq_four (E : Int) (hE : E % 6
 
 end
 
-#print axioms pos_six_k_add_five_not_sq
-#print axioms neg_rough_pseudosquare_mod_six_eq_five
-#print axioms omc_upper_pseudosquare_confined_to_two_mod30_lanes
-#print axioms mod30_wheel_at_least_six_sqa_immune_lanes
-#print axioms omc_upper_pseudosquare_absorbed_by_threevens_of_mod6_eq_four
-#print axioms omc_struck_lane_absorbed_by_fivevens
-#print axioms mod30_wheel_exact_eight_sqa_immune_of_mod6_eq_four
 
 end ExactFlickerTheorem.Operations.OMC.NegativePseudoPrimeParityBridge

@@ -278,7 +278,6 @@ public theorem chebyshev_minimax_gap_on_Icc {M : ℕ} (hM : 1 ≤ M) {R₀ : ℝ
     (Multiset.toFinset_card_le D.roots).trans (Polynomial.card_roots' D)
   linarith
 
-#print axioms chebyshev_minimax_gap_on_Icc
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.ChebyshevMinimaxEngine

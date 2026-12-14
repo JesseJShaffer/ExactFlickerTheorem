@@ -808,17 +808,6 @@ public theorem selbergPolyGTwist_norm_le_four_sq {Z N₁ N₂ : ℕ}
     ‖selbergPolyGTwist Z N₁ N₂ χ₁ χ₂ ((1 / 2 : ℂ) + (t : ℂ) * Complex.I)‖ ≤ 4 * (Z : ℝ) ^ 2 :=
   selbergPoly_general_norm_le_four_sq (Z := Z) χ₁ hχ₁2 (fun p => χ₂ (p : ZMod N₂)) (fun _ => χ₂.norm_le_one _) t
 
-#print axioms fStar_nonneg
-#print axioms fStar_mul_char_eq_self
-#print axioms fStar_eq_convolution
-#print axioms LSeries_filter_dvd_convolution_eq
-#print axioms abs_selbergLambda_le_one
-#print axioms sum_fStar_div_le_selbergS
-#print axioms selbergPolyG_at_one
-#print axioms LSeries_selbergH_eq
-#print axioms LSeries_selbergH_twist_eq
-#print axioms selbergPolyG_norm_le_four_sq
-#print axioms selbergPolyGTwist_norm_le_four_sq
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.SelbergQuadraticSieveWeightsEngine

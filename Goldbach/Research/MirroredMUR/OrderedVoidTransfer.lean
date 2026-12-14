@@ -73,7 +73,9 @@ theorem void_margin_release (T owners resolved : Finset ℕ) (cap : ℕ → ℕ)
   unfold prospectiveVoidMargin
   rw [remove,er]
   change _ = (V.card : ℤ)-_+_-(V.filter (fun n => q∣n)).card
-  omega
+  rw [← partition, ← rel]
+  simp only [Nat.cast_add]
+  ring
 
 /-- Any stage gives an independently bounded lower count for genuine primes
 on exactly this clip. The unresolved owners extend through the square root. -/
@@ -96,7 +98,7 @@ theorem void_margin_le_primes {ws z S A B : ℕ} {T : Finset ℕ} (resolved : Fi
     intro n hn
     obtain ⟨hv,div⟩ := Finset.mem_filter.mp hn
     exact (Finset.mem_filter.mp hv).2 q was div
-  have part := subset_single_square_shell_exact_partition shell cube (sub.trans rough)
+  have part := subset_single_square_shell_exact_partition shell (sub.trans rough)
   rw [subset_bp2_card_eq_sum_owner_fibers shell cube (sub.trans rough)] at part
   change V.card=(primesOnSubset V).card+∑ q∈Q, count q at part
   rw [← removed] at part
@@ -104,7 +106,8 @@ theorem void_margin_le_primes {ws z S A B : ℕ} {T : Finset ℕ} (resolved : Fi
   have few : (primesOnSubset V).card≤(primesOnSubset T).card :=
     Finset.card_le_card (Finset.filter_subset_filter _ sub)
   change (V.card : ℤ)-((∑ q∈Q\resolved, cap q : ℕ) : ℤ)≤_
-  omega
+  rw [sub_le_iff_le_add, ← Nat.cast_add]
+  exact Nat.cast_le.mpr (part ▸ Nat.add_le_add few budget)
 
 theorem clipped_void_population {ws z S A B : ℕ} {T D : Finset ℕ} (resolved : Finset ℕ) (wheel : ℕ → ℕ)
     (shell : SingleSquareShell S A B) (cube : B<(z+1)^3) (rough : T⊆bp1RoughSurvivors ws z A B)
@@ -127,11 +130,14 @@ theorem received_pair_of_void_margin {width M S A B ws z : ℕ} (pos : 0<width)
       (fun q => (clippedCofactors D (wheel q) S A B q).card)) :
     ∃ n∈T, 2*M-n∈FlickerFTDMTransmission.frameWinners width (2*M) := by
   have lower := clipped_void_population resolved wheel shell cube rough clip fits
-  obtain ⟨n,hn⟩ := Finset.card_pos.mp (by omega : 0<(primesOnSubset T).card)
+  obtain ⟨n,hn⟩ := Finset.card_pos.mp (Nat.cast_pos.mp (lt_of_lt_of_le positive lower))
   obtain ⟨ht,prime⟩ := Finset.mem_filter.mp hn
   obtain ⟨side,physical,donor⟩ := donors n (clip ht)
+  have halfBound : 2*M-n ≤ (2*M)/2 := by
+    rw [Nat.mul_div_cancel_left M Nat.zero_lt_two]
+    exact Nat.sub_le_iff_le_add.mpr ((two_mul M).le.trans (Nat.add_le_add_left side M))
   exact ⟨n,ht,(ForwardBitmapStepping.mem_frameWinners pos).mpr
-    ⟨⟨donor.two_le,by omega⟩,donor,by rwa [show 2*M-(2*M-n)=n by omega]⟩⟩
+    ⟨⟨donor.two_le,halfBound⟩,donor,by rwa [Nat.sub_sub_self physical]⟩⟩
 
 /-- The signed prime donor may lie on either side of the prescribed target.
 Its magnitude was tested independently before placing the shell's strikes. -/
@@ -144,9 +150,9 @@ theorem signed_pair_of_void_margin {E : ℤ} {S A B ws z : ℕ} {T D : Finset �
       (fun q => (clippedCofactors D (wheel q) S A B q).card)) :
     ∃ n∈T, n.Prime ∧ (signedOMCComplement E n).natAbs.Prime ∧ (n : ℤ)+signedOMCComplement E n=E := by
   have lower := clipped_void_population resolved wheel shell cube rough clip fits
-  obtain ⟨n,hn⟩ := Finset.card_pos.mp (by omega : 0<(primesOnSubset T).card)
+  obtain ⟨n,hn⟩ := Finset.card_pos.mp (Nat.cast_pos.mp (lt_of_lt_of_le positive lower))
   obtain ⟨ht,prime⟩ := Finset.mem_filter.mp hn
-  exact ⟨n,ht,prime,donors n (clip ht),by unfold signedOMCComplement; omega⟩
+  exact ⟨n,ht,prime,donors n (clip ht),by unfold signedOMCComplement; ring⟩
 
 /-- A physical bank may combine lower donors from several earlier even targets.
 Any admitted prime then supplies the previous bitmap with the stated integer slack. -/
@@ -160,9 +166,10 @@ theorem bitmap_slack_of_void_window {P Q k slots S A B ws z : ℕ} {T D : Finset
     (positive : 0<prospectiveVoidMargin T (bp2Primes z S) resolved
       (fun q => (clippedCofactors D (wheel q) S A B q).card)) : bitmapRemainder P k≤2*slots := by
   have lower := clipped_void_population resolved wheel shell cube rough clip fits
-  obtain ⟨n,hn⟩ := Finset.card_pos.mp (by omega : 0<(primesOnSubset T).card)
+  obtain ⟨n,hn⟩ := Finset.card_pos.mp (Nat.cast_pos.mp (lt_of_lt_of_le positive lower))
   obtain ⟨ht,prime⟩ := Finset.mem_filter.mp hn
   obtain ⟨p,j,pPrime,depth,eq⟩ := donors n (clip ht)
-  exact ((bitmap_remainder_optimal hp h3 next stop).2 p n j pPrime prime eq).trans (by omega)
+  exact ((bitmap_remainder_optimal hp h3 next stop).2 p n j pPrime prime eq).trans
+    (Nat.mul_le_mul_left 2 depth)
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

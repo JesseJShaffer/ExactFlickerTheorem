@@ -1,0 +1,297 @@
+{
+  "coordinates_and_histories": {
+    "first_extra": {
+      "history_count": 2,
+      "species": "SQ_B",
+      "z": [
+        4,
+        0
+      ]
+    },
+    "history_multiplicity_histogram": {
+      "1": 7466,
+      "2": 294,
+      "3": 70,
+      "4": 2,
+      "5": 16,
+      "7": 5,
+      "11": 1
+    },
+    "nonzero_second_clock_carries": 14970,
+    "row_owner_coordinates": 17856,
+    "rows": 7854,
+    "with_extra_histories": 388,
+    "zero_anchor_outcome": "ZeroDivisionError"
+  },
+  "d23_powers": {
+    "distinct_power_addresses": 605,
+    "norm4_square_mixed_square": [
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        4,
+        1,
+        1
+      ]
+    ],
+    "prime_ideals": 556,
+    "radial_bins": 309
+  },
+  "eisenstein": {
+    "divisions": 676,
+    "example": {
+      "beta": [
+        5,
+        0
+      ],
+      "hex_remainder": [
+        2,
+        3
+      ],
+      "square_rounding_remainder": [
+        2,
+        -2
+      ],
+      "z": [
+        -3,
+        -2
+      ]
+    },
+    "nonzero_remainders": 536,
+    "square_rounding_bound_violations": 8
+  },
+  "radial_step": {
+    "cap": 500,
+    "channels": [
+      {
+        "v": -1,
+        "wrong_fixed_clip_minus_direct": -0.0014389145152373967
+      },
+      {
+        "v": 0,
+        "wrong_fixed_clip_minus_direct": -0.0016443741337806472
+      },
+      {
+        "v": 1,
+        "wrong_fixed_clip_minus_direct": -0.0006388787106237305
+      }
+    ],
+    "conjugate_radial_difference": 0,
+    "equal_norm_split_different_weights": 98,
+    "extended_cofactor_caps": [
+      100,
+      20
+    ],
+    "finite_signed_log_slope_agrees_to_55_decimal_places": true,
+    "radius": 4,
+    "row_count": 395,
+    "weights_at_2_plus_i": [
+      1,
+      -1
+    ]
+  },
+  "rational_bilateral": [
+    {
+      "E": 30,
+      "K": 8,
+      "W": 30,
+      "energy": 132,
+      "rail": 6
+    },
+    {
+      "E": 32,
+      "K": 3,
+      "W": 30,
+      "energy": 324,
+      "rail": 8
+    },
+    {
+      "E": 34,
+      "K": 3,
+      "W": 30,
+      "energy": 396,
+      "rail": 10
+    },
+    {
+      "E": 36,
+      "K": 6,
+      "W": 30,
+      "energy": 172,
+      "rail": 0
+    },
+    {
+      "E": 38,
+      "K": 3,
+      "W": 30,
+      "energy": 324,
+      "rail": 2
+    },
+    {
+      "E": 40,
+      "K": 4,
+      "W": 30,
+      "energy": 252,
+      "rail": 4
+    },
+    {
+      "E": 210,
+      "K": 48,
+      "W": 210,
+      "energy": 1132,
+      "rail": 6
+    },
+    {
+      "E": 212,
+      "K": 15,
+      "W": 210,
+      "energy": 3708,
+      "rail": 8
+    },
+    {
+      "E": 214,
+      "K": 15,
+      "W": 210,
+      "energy": 3852,
+      "rail": 10
+    },
+    {
+      "E": 216,
+      "K": 30,
+      "W": 210,
+      "energy": 2172,
+      "rail": 0
+    },
+    {
+      "E": 218,
+      "K": 15,
+      "W": 210,
+      "energy": 3708,
+      "rail": 2
+    },
+    {
+      "E": 220,
+      "K": 20,
+      "W": 210,
+      "energy": 2628,
+      "rail": 4
+    }
+  ],
+  "rational_character_square_backbone": [
+    {
+      "conductor": 4,
+      "exceptional_prime": 2,
+      "wrong_local_backbone_excess": "1/3"
+    },
+    {
+      "conductor": 3,
+      "exceptional_prime": 3,
+      "wrong_local_backbone_excess": "1/8"
+    },
+    {
+      "conductor": 23,
+      "exceptional_prime": 23,
+      "wrong_local_backbone_excess": "1/528"
+    }
+  ],
+  "voronoi_continuation": [
+    {
+      "anchor": [
+        1,
+        1
+      ],
+      "carries": 1,
+      "child": [
+        1,
+        3
+      ],
+      "example": {
+        "carry": [
+          -1,
+          0
+        ],
+        "raw": [
+          -1,
+          -2
+        ],
+        "slot": [
+          0,
+          1
+        ]
+      },
+      "live": 4,
+      "live_carries": 1,
+      "slots": 10
+    },
+    {
+      "anchor": [
+        1,
+        3
+      ],
+      "carries": 10,
+      "child": [
+        -5,
+        5
+      ],
+      "example": {
+        "carry": [
+          0,
+          1
+        ],
+        "raw": [
+          -2,
+          -4
+        ],
+        "slot": [
+          3,
+          1
+        ]
+      },
+      "live": 16,
+      "live_carries": 4,
+      "slots": 50
+    },
+    {
+      "anchor": [
+        -5,
+        5
+      ],
+      "carries": 0,
+      "child": [
+        -15,
+        15
+      ],
+      "example": null,
+      "live": 128,
+      "live_carries": 0,
+      "slots": 450
+    }
+  ],
+  "weighted_bisection": {
+    "clip_cap_complete_single_balance": [
+      [
+        4,
+        0,
+        13,
+        5
+      ],
+      [
+        9,
+        4,
+        21,
+        -3
+      ]
+    ],
+    "split_and_ramified_weighted_sums": [
+      0,
+      25
+    ]
+  }
+}

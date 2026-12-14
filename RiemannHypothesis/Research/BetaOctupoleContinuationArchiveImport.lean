@@ -624,13 +624,5 @@ theorem signedLighthouseWaveBlock_summable_of_neg_two_lt_re {A : ℕ}
 
 end
 
-#print axioms beta_M0_and_M2_vanish_of_four_dvd
-#print axioms beta_M1_euler_lift_coprime
-#print axioms beta_M1_euler_lift_dvd
-#print axioms beta_M1_vanishes_of_prime_one_mod_four_dvd
-#print axioms beta_M0_M1_M2_vanish_of_twenty_dvd
-#print axioms antisymm_cpow_octupole_bound
-#print axioms signedLighthouseWaveBlock_octupole_decay
-#print axioms signedLighthouseWaveBlock_summable_of_neg_two_lt_re
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BetaOctupoleContinuationArchiveImport

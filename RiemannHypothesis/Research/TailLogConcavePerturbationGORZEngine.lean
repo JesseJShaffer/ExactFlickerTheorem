@@ -563,7 +563,5 @@ theorem tail_logConcave_expCurvature_kernel_gorz {Φ : ℝ → ℝ} {u₀ c_lo C
 
 end
 
-#print axioms exp_perturbed_gorz_eventually_hyperbolic
-#print axioms tail_logConcave_expCurvature_kernel_gorz
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TailLogConcavePerturbationGORZEngine

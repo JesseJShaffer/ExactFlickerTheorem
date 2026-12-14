@@ -44,7 +44,9 @@ theorem physical_fold_balance {A M : ℕ} (hA : 0<A) (C : Finset ℕ)
     have aM := (Finset.mem_Icc.mp (window (Finset.mem_filter.mp ha).1)).2
     have bM := (Finset.mem_Icc.mp (window (Finset.mem_filter.mp hb).1)).2
     change 2*M-a=2*M-b at same
-    omega
+    have h1 := Nat.sub_add_cancel (by linarith : a ≤ 2*M)
+    have h2 := Nat.sub_add_cancel (by linarith : b ≤ 2*M)
+    linarith
   have mid : L ∩ V = (L ∩ U).filter (·=M) := by
     ext n
     simp only [V,Finset.mem_inter,Finset.mem_image,Finset.mem_filter]
@@ -52,10 +54,12 @@ theorem physical_fold_balance {A M : ℕ} (hA : 0<A) (C : Finset ℕ)
     · rintro ⟨hn,a,ha,eqn⟩
       have aM := (Finset.mem_Icc.mp (window (Finset.mem_filter.mp ha).1)).2
       have nM := (Finset.mem_Icc.mp (window (Finset.mem_filter.mp hn).1)).2
-      have same : a=n := by omega
-      exact ⟨⟨hn,same ▸ ha⟩,by omega⟩
+      have hsub := Nat.sub_add_cancel (by linarith : a ≤ 2*M)
+      rw [eqn] at hsub
+      have same : a=n := by linarith
+      exact ⟨⟨hn,same ▸ ha⟩,by linarith⟩
     · rintro ⟨⟨hn,hu⟩,same⟩
-      exact ⟨hn,n,hu,by omega⟩
+      exact ⟨hn,n,hu,by rw [same, Nat.two_mul, Nat.add_sub_cancel]⟩
   have erase : (L ∩ U).filter (fun n => ¬n=M) = pairedLoss M C := by
     ext n
     simp [pairedLoss,L,U, and_comm]
@@ -66,7 +70,7 @@ theorem physical_fold_balance {A M : ℕ} (hA : 0<A) (C : Finset ℕ)
   have union := Finset.card_union_add_card_inter L V
   rw [reflected] at union
   rw [physical]
-  omega
+  linarith
 
 /-- On the cube-rough fold the physical costs are exactly the early rectangles and late
 GPF columns. Interference between the halves is the off-diagonal two-arm credit. -/
@@ -82,7 +86,7 @@ theorem folded_owner_balance {A M s z l h wheel B : ℕ} (hA : 0<A) (C : Finset 
   have split : (primesOnSubset (foldEndpoints M C)).card +
       ((foldEndpoints M C).filter (fun n => ¬n.Prime)).card = (foldEndpoints M C).card :=
     (foldEndpoints M C).card_filter_add_card_filter_not Nat.Prime
-  omega
+  linarith
 
 /-- Smaller-even FTDM pairs at E/q provide explicit double strikes on the actual fold.
 The midpoint is removed from the credit only. It remains eligible as a prime pair. -/
@@ -105,7 +109,7 @@ theorem folded_goldbach_of_lifted_pairs {A M s z l h wheel B : ℕ} (hA : 0<A) (
       Finset.mem_filter.mpr ⟨hc,up⟩⟩⟩
   have gains := credited.trans (Finset.card_le_card included)
   have all := folded_owner_balance hA C window shell cube rough proper
-  exact Finset.card_pos.mp (by omega)
+  exact Finset.card_pos.mp (by linarith)
 
 /-- Addresses generated from integer rectangles and the remaining prime-factor columns. -/
 def ownerEndpoints (s z h B : ℕ) (T : Finset ℕ) : Finset ℕ :=
@@ -135,7 +139,7 @@ theorem ownerEndpoints_eq {A s z l h wheel B : ℕ} {T : Finset ℕ} (hA : 0<A)
     have count := rough_column_partition hA shell cube one
     have zero : primesOnSubset {n} = ∅ := by simp [primesOnSubset,np]
     rw [zero,Finset.card_empty,Finset.card_singleton] at count
-    obtain ⟨⟨r,e⟩,hc⟩ := Finset.card_pos.mp (show 0 < (factorColumns s z h {n}).card by omega)
+    obtain ⟨⟨r,e⟩,hc⟩ := Finset.card_pos.mp (show 0 < (factorColumns s z h {n}).card by linarith)
     obtain ⟨big,top,rp,par,qp,bottom,small,pe,slot⟩ := mem_factorColumns.mp hc
     have eqn := Finset.mem_singleton.mp slot
     have late : firstMultiplier s r e*r ∈ T \ earlyAddresses s B := eqn ▸ Finset.mem_sdiff.mpr ⟨ht,early⟩

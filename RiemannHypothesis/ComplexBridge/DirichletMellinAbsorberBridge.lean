@@ -646,7 +646,5 @@ theorem completedCharAbsorber_odd_eq_completedLFunction_bridge {N : ℕ} [NeZero
 
 end
 
-#print axioms completedCharAbsorber_even_eq_completedLFunction_bridge
-#print axioms completedCharAbsorber_odd_eq_completedLFunction_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.DirichletMellinAbsorberBridge

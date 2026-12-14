@@ -416,8 +416,5 @@ theorem hermitePoulainList_nonrealRootCount_le (cs : List ℝ) {P : ℝ[X]} (hP 
 
 end
 
-#print axioms deriv_nonrealRootCount_le
-#print axioms hermitePoulainStep_nonrealRootCount_le
-#print axioms hermitePoulainList_nonrealRootCount_le
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RolleAndHermitePoulainNonrealPrelims

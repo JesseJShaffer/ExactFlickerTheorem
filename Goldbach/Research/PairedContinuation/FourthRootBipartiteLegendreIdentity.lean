@@ -845,17 +845,5 @@ theorem hasGoldbachPair_of_reflected_fourthRoot_bipartite_margin {E S c : ℕ}
       rw [this]; exact hu_pr
   · exact ⟨u, hu_pr.two_le, by lia, hu_pr, hcomp_pr⟩
 
-#print axioms pointwise_bipartite_lower_and_exact_iff
-#print axioms carrier_bipartite_prime_lower_bound
-#print axioms carrier_bipartite_prime_eq_of_split
-#print axioms legendre_fourthRoot_subset_bipartite_exact
-#print axioms legendre_fourthRoot_bipartite_exact_identity
-#print axioms legendre_bipartite_edge_card_le_one
-#print axioms legendre_bipartite_edge_zero_persistence
-#print axioms legendre_bipartite_four_S_add_four_lt_pq
-#print axioms legendre_quadratic_sawtooth_identity
-#print axioms legendre_quadratic_sawtooth_cycle_sum_zero
-#print axioms cubic_shell_fourthRoot_bipartite_exact_identity
-#print axioms hasGoldbachPair_of_reflected_fourthRoot_bipartite_margin
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FourthRootBipartiteLegendreIdentity

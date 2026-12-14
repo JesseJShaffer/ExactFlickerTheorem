@@ -652,9 +652,5 @@ theorem shifted_logDeriv_exact_pointwise_decomposition
 
 end
 
-#print axioms shiftedMobiusS_re_gt_one_of_ball
-#print axioms shifted_absorbers_analytic_and_grh_iff_all_delta_limsup
-#print axioms archimedean_digamma_analyticOn_unitDisk
-#print axioms shifted_logDeriv_exact_pointwise_decomposition
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LiArchimedeanPointwiseSplit

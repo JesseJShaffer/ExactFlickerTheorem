@@ -67,7 +67,7 @@ theorem offset_aperture_first_winning_width_law
     (∀ k : ℕ, k ≤ j_star → ((Finset.range k).filter P).card = 0) ∧
     (∀ k : ℕ, j_star + 1 ≤ k → 1 ≤ ((Finset.range k).filter P).card) ∧
     (2 * 419 = 838 ∧ 2 * (419 + 1) = 840 ∧ Nat.factorial 7 / Nat.factorial 3 = 840) := by
-  refine ⟨fun k hk => ?_, fun k hk => ?_, by norm_num, by norm_num, by norm_num⟩
+  refine ⟨fun k hk => ?_, fun k hk => ?_, by norm_num, by norm_num, by simp [Nat.factorial]⟩
   · rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     intro j hj
     exact hmin j (lt_of_lt_of_le (Finset.mem_range.mp hj) hk)
@@ -170,8 +170,5 @@ theorem uncovered_lag_cubic_FU_conservation_and_modelB_gap
     exact hcub.2.2.2.2.1 a hmemW hpos_Bl
   · simpa using hmb
 
-#print axioms offset_aperture_first_winning_width_law
-#print axioms bilateral_mod12_square_extinction_ladder_and_E04_E10
-#print axioms uncovered_lag_cubic_FU_conservation_and_modelB_gap
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachOffsetApertureAndBilateralLadderBridge

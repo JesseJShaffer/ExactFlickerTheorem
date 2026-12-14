@@ -605,10 +605,6 @@ public theorem dyadic_annulus_zero_sum_le {δ r_near L y : ℝ}
       _ = 350 * (r_near * L) * (δ / r_near) ^ (k + 1) + 154 * (δ / r_near) ^ (k + 1) := by ring
   linarith
 
-#print axioms neg_logDeriv_LFunction_norm_le
-#print axioms dirichletL_bc_local_zero_density
-#print axioms dirichletL_bc_full_disk_zero_density
-#print axioms dyadic_annulus_zero_sum_le
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.BorelLocalZeroDensityEngine

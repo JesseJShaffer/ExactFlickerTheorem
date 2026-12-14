@@ -108,10 +108,34 @@ structure ExactFlickerCertificate (A t_0 J r : ℕ) where
   windowCard : ℕ
   primePAQuota : ℕ
   pseudoSquareQuota : ℕ
+  chain3CubeQuota : ℕ
+  lpfResidualQuota : ℕ
   compositeOtherQuota : ℕ
   unitQuota : ℕ
   h_card_eq : windowCard = J
+  h_other_split : chain3CubeQuota + lpfResidualQuota = compositeOtherQuota
   h_conservation : unitQuota + primePAQuota + pseudoSquareQuota + compositeOtherQuota = windowCard
+  h_unit_eq : unitQuota = ExactSpeciesBridge.affineExactSpeciesQuota .UNIT A t_0 J r
+  h_primePA_eq : primePAQuota = ExactSpeciesBridge.affineExactSpeciesQuota .P_A A t_0 J r
+  h_pseudoSq_eq : pseudoSquareQuota =
+    ExactSpeciesBridge.affineExactSpeciesQuota .SQ_A A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .SQ_B A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .SQ_SQ A t_0 J r
+  h_chain3_eq : chain3CubeQuota =
+    ExactSpeciesBridge.affineExactSpeciesQuota .C_A A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .SQ_A_C_A A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .SQ_B_C_A A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .C_C A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .P_C A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .SQ_C A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .P_SQ_C A t_0 J r
+  h_lpfRes_eq : lpfResidualQuota =
+    ExactSpeciesBridge.affineExactSpeciesQuota .P_B A t_0 J r +
+    ExactSpeciesBridge.affineExactSpeciesQuota .P_SQ A t_0 J r
+  h_other_eq : compositeOtherQuota =
+    ∑ sp ∈ ({.P_B, .C_A, .SQ_A_C_A, .SQ_B_C_A, .C_C, .P_SQ, .P_C, .SQ_C, .P_SQ_C} :
+      Finset ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14),
+      ExactSpeciesBridge.affineExactSpeciesQuota sp A t_0 J r
 
 private theorem gpfMaxPrime_spec {n : ℕ} (hn2 : 2 ≤ n) :
     Nat.Prime (gpfMaxPrime n) ∧ gpfMaxPrime n ∣ n ∧
@@ -655,14 +679,32 @@ theorem exactFlicker_master_conservation {A t_0 J r : ℕ} (_hA : 1 ≤ A) (_hr_
   dsimp only [S_all] at hsum_all
   rw [Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_insert h3,
     Finset.sum_insert h4, Finset.sum_insert h5] at hsum_all
+  have h_other_expand :
+      ∑ sp ∈ S_other, q sp =
+        q .P_B + (q .C_A + (q .SQ_A_C_A + (q .SQ_B_C_A +
+          (q .C_C + (q .P_SQ + (q .P_C + (q .SQ_C + q .P_SQ_C))))))) := by
+    dsimp only [S_other]
+    rw [Finset.sum_insert (by simp), Finset.sum_insert (by simp), Finset.sum_insert (by simp),
+      Finset.sum_insert (by simp), Finset.sum_insert (by simp), Finset.sum_insert (by simp),
+      Finset.sum_insert (by simp), Finset.sum_insert (by simp), Finset.sum_singleton]
   refine ⟨{
     windowCard := (Finset.Ico t_0 (t_0 + J)).card
     primePAQuota := q .P_A
     pseudoSquareQuota := q .SQ_A + q .SQ_B + q .SQ_SQ
+    chain3CubeQuota :=
+      q .C_A + q .SQ_A_C_A + q .SQ_B_C_A + q .C_C + q .P_C + q .SQ_C + q .P_SQ_C
+    lpfResidualQuota := q .P_B + q .P_SQ
     compositeOtherQuota := ∑ sp ∈ S_other, q sp
     unitQuota := q .UNIT
     h_card_eq := hcard_Ico
+    h_other_split := by linarith [h_other_expand]
     h_conservation := by linarith
+    h_unit_eq := rfl
+    h_primePA_eq := rfl
+    h_pseudoSq_eq := rfl
+    h_chain3_eq := rfl
+    h_lpfRes_eq := rfl
+    h_other_eq := rfl
   }, rfl, rfl⟩
 
 theorem exactFlicker_square_horizon_pure_PA

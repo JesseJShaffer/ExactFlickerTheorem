@@ -610,7 +610,5 @@ theorem polya_curvature_turan_covariance_variance_bound_and_rhGuard38 :
 
 end
 
-#print axioms smoothFlicker_allOrder_powerDilation_and_chi4_chi12_cubeLaw
-#print axioms polya_curvature_turan_covariance_variance_bound_and_rhGuard38
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SmoothFlickerAndPolyaCurvatureTuranBridge

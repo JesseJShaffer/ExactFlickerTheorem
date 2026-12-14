@@ -43,8 +43,8 @@ theorem Row.input_distinct {E Z a q r : ℕ} (h : Row E Z a q r) : a ≠ q ∧ a
 theorem Row.received {E Z a q r A : ℕ} (h : Row E Z a q r) (hA : 0<A) :
     let s := (pairedRead A E (readTDMBurauState A a)).2
     s.lpfDivisor=q ∧ s.lpfCofactor=r ∧ s.gpfDivisor=r ∧ s.gpfCofactor=q := by
-  have he := h.target
-  exact received_semiprime hA (by omega) (by omega) h.least h.greatest h.distinct.le
+  exact received_semiprime hA (h.target ▸ Nat.le_add_right a (q*r))
+    (h.target ▸ Nat.add_sub_cancel_left a (q*r)) h.least h.greatest h.distinct.le
 
 private def other (q r : ℕ → ℕ) (p a : ℕ) := if q a=p then r a else q a
 
@@ -58,7 +58,7 @@ private theorem unique_partner {E Z a p : ℕ} {q r : ℕ → ℕ}
     exact ⟨h.target,h.greatest,hz⟩
   · have hr : p=r a := by simpa [factors,Ne.symm hl] using hm
     rw [show other q r p a = q a by simp [other,hl],hr]
-    simpa [Nat.mul_comm] using And.intro h.target (And.intro h.least (show Z≤r a by omega))
+    simpa [Nat.mul_comm] using And.intro h.target (And.intro h.least (hz.trans ho.le))
 
 /-- Each prime can occur as a factor at most once per eligible prime cofactor.
 The set C can impose a physical clip and a primorial phase for each p. -/
@@ -77,7 +77,7 @@ theorem factor_degree {E Z : ℕ} {S C : Finset ℕ} {q r : ℕ → ℕ} (p : �
     have h1 := (unique_partner (rows a hs) hp).1
     have h2 := (unique_partner (rows b ht) hr).1
     rw [hab] at h1
-    omega
+    exact Nat.add_right_cancel (h1.trans h2.symm)
 
 theorem label_degree {E Z : ℕ} {S : Finset ℕ} {q r : ℕ → ℕ} (p : ℕ) (hz : 0<Z)
     (rows : ∀ a∈S, Row E Z a (q a) (r a)) :
@@ -92,7 +92,7 @@ theorem label_degree {E Z : ℕ} {S : Finset ℕ} {q r : ℕ → ℕ} (p : ℕ) 
       exact ⟨(Nat.le_div_iff_mul_le hz).mpr (by
         have := Nat.mul_le_mul_right b hZ
         rw [Nat.mul_comm b Z]
-        omega),hb⟩
+        exact this.trans ((Nat.le_add_left (p*b) a).trans he.le)),hb⟩
     · have empty : F=∅ := by
         apply Finset.eq_empty_iff_forall_notMem.mpr
         intro a ha
@@ -105,7 +105,7 @@ theorem label_degree {E Z : ℕ} {S : Finset ℕ} {q r : ℕ → ℕ} (p : ℕ) 
     rcases Finset.mem_insert.mp hp with he|hf
     · simp [he]
     · exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hs,hf⟩)
-  exact (Finset.card_le_card sub).trans ((Finset.card_insert_le ..).trans (by omega))
+  exact (Finset.card_le_card sub).trans ((Finset.card_insert_le ..).trans (Nat.add_le_add_right hc 1))
 
 def Separated (T : Finset ℕ) (q r : ℕ → ℕ) : Prop := (T : Set ℕ).PairwiseDisjoint (labels q r)
 
@@ -179,8 +179,7 @@ theorem transfer_count {E Z : ℕ} {T : Finset ℕ} {q r : ℕ → ℕ}
 private theorem prime_label_iff {E Z a p : ℕ} {q r : ℕ → ℕ}
     (h : Row E Z a (q a) (r a)) (hp : p.Prime) :
     p∣a*(E-a) ↔ p∈labels q r a := by
-  have he := h.target
-  rw [show E-a=q a*r a by omega]
+  rw [show E-a=q a*r a from h.target ▸ Nat.add_sub_cancel_left a (q a*r a)]
   simp only [hp.dvd_mul,Nat.prime_dvd_prime_iff_eq hp h.input,
     Nat.prime_dvd_prime_iff_eq hp h.least,Nat.prime_dvd_prime_iff_eq hp h.greatest,
     labels,Finset.mem_insert,Finset.mem_singleton]

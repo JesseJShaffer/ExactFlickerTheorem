@@ -27,8 +27,7 @@ private theorem clock_lt (s : Step) (n : ℕ) : root s n<s.p_next := by
 private theorem clock_remainder (s : Step) (i d : ℕ) :
     root s (i+d%s.p_next)=root s (i+d) := by
   have addr : i+d%s.p_next+s.p_next*(d/s.p_next)=i+d := by
-    have := Nat.div_add_mod d s.p_next
-    lia
+    rw [Nat.add_assoc,Nat.add_comm (d%s.p_next),Nat.div_add_mod]
   rw [← addr,root_offset]
   exact dvd_mul_right _ _
 
@@ -36,10 +35,10 @@ private theorem clock_inj (s : Step) (i : ℕ) {a b : ℕ} (ha : a<s.p_next) (hb
     (he : root s (i+a)=root s (i+b)) : a=b := by
   have ordered {x y : ℕ} (hy : y<s.p_next) (h : x≤y)
       (hr : root s (i+x)=root s (i+y)) : x=y := by
-    rw [show i+y=i+x+(y-x) by lia,root_offset] at hr
+    rw [show i+y=i+x+(y-x) by rw [Nat.add_assoc,Nat.add_sub_cancel' h],root_offset] at hr
     by_contra ne
-    have := Nat.le_of_dvd (show 0<y-x by lia) hr
-    lia
+    have hle := Nat.le_of_dvd (Nat.sub_pos_of_lt (lt_of_le_of_ne h ne)) hr
+    exact Nat.not_lt.mpr (hle.trans (Nat.sub_le y x)) hy
   rcases le_total a b with h|h
   · exact ordered hb h he
   · exact (ordered ha h he.symm).symm
@@ -77,7 +76,11 @@ theorem mem_kids {s : Step} {D : Finset ℕ} {i t : ℕ} :
   · simp only [h,true_and,next_coset_band,Nat.mod_eq_of_lt h]
     have hp : 0<(s.p_next:ℤ) := by exact_mod_cast s.hp_next.pos
     have eq (d : ℕ) : (if t=root s (i+d) then (s.p_next:ℤ)-1 else -1)=-1 ↔ root s (i+d)≠t := by
-      split <;> lia
+      split
+      · rename_i heq
+        exact ⟨fun h1 => by linarith, fun hne => False.elim (hne heq.symm)⟩
+      · rename_i hne
+        exact ⟨fun _ h1 => hne h1.symm, fun _ => rfl⟩
     change (¬∃ a∈D, root s (i+a)=t) ↔ ∀ d∈D, (if t=root s (i+d) then (s.p_next:ℤ)-1 else -1)=-1
     simp only [eq,not_exists,not_and]
   · simp [h]
@@ -92,7 +95,7 @@ theorem mem_lift (s : Step) (D S : Finset ℕ) (hS : S⊆Finset.range s.W_n) (n 
     obtain ⟨i,hi,ht⟩ := Finset.mem_biUnion.mp hn
     obtain ⟨t,hk,rfl⟩ := Finset.mem_image.mp ht
     have small := Finset.mem_range.mp (hS hi)
-    have pos : 0<s.W_n := by have := s.hW_pos; lia
+    have pos : 0<s.W_n := Nat.lt_of_lt_of_le Nat.zero_lt_two s.hW_pos
     simpa [Nat.add_comm (s.W_n*t),Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
       Nat.add_mul_div_left _ _ pos,Nat.div_eq_of_lt small] using And.intro hi hk
   · rintro ⟨hi,ht⟩
@@ -102,12 +105,12 @@ private theorem lift_bound (s : Step) (D S : Finset ℕ) (hS : S⊆Finset.range 
     lift s D S ⊆ Finset.range (s.W_n*s.p_next) := by
   intro n hn
   have h := (mem_kids.mp ((mem_lift s D S hS n).mp hn).2).1
-  have pos : 0<s.W_n := by have := s.hW_pos; lia
+  have pos : 0<s.W_n := Nat.lt_of_lt_of_le Nat.zero_lt_two s.hW_pos
   exact Finset.mem_range.mpr (by simpa [Nat.mul_comm] using (Nat.div_lt_iff_lt_mul pos).mp h)
 
 theorem lift_count (s : Step) (D S : Finset ℕ) (hS : S⊆Finset.range s.W_n) :
     (lift s D S).card=S.card*(s.p_next-(phases s.p_next D).card) := by
-  have pos : 0<s.W_n := by have := s.hW_pos; lia
+  have pos : 0<s.W_n := Nat.lt_of_lt_of_le Nat.zero_lt_two s.hW_pos
   unfold lift
   rw [Finset.card_biUnion]
   · simp_rw [Finset.card_image_of_injective _ (fun _ _ h => Nat.eq_of_mul_eq_mul_left pos (Nat.add_right_cancel h)),
@@ -148,7 +151,11 @@ private theorem lift_inter (s : Step) (D F S T : Finset ℕ)
   ext n
   simp only [Finset.mem_inter,mem_lift s D S hs,mem_lift s F T ht,
     mem_lift s (D∪F) (S∩T) (Finset.inter_subset_left.trans hs),mem_kids,Finset.mem_union]
-  grind
+  constructor
+  · rintro ⟨⟨hS, hp, hD⟩, ⟨hT, _, hF⟩⟩
+    exact ⟨⟨hS, hT⟩, hp, fun d hd => hd.elim (hD d) (hF d)⟩
+  · rintro ⟨⟨hS, hT⟩, hp, hDF⟩
+    exact ⟨⟨hS, hp, fun d hd => hDF d (Or.inl hd)⟩, ⟨hT, hp, fun d hd => hDF d (Or.inr hd)⟩⟩
 
 theorem sweep_inter {W : ℕ} (D F S T : Finset ℕ) (ss : List Step) (chain : Chain W ss)
     (hs : S⊆Finset.range W) (ht : T⊆Finset.range W) :
@@ -177,7 +184,7 @@ private theorem physical_lift (s : Step) (D S : Finset ℕ) (hs : S⊆Finset.ran
     n%(s.W_n*s.p_next)∈lift s D S ↔ n%s.W_n∈S ∧ ∀ d∈D, ¬s.p_next∣n+d := by
   let K := s.W_n*s.p_next
   let v := n%K
-  have pos : 0<s.W_n := by have := s.hW_pos; lia
+  have pos : 0<s.W_n := Nat.lt_of_lt_of_le Nat.zero_lt_two s.hW_pos
   have hv : v<K := Nat.mod_lt _ (Nat.mul_pos pos s.hp_next.pos)
   have vt : v/s.W_n<s.p_next := (Nat.div_lt_iff_lt_mul pos).mpr (by simpa [K,Nat.mul_comm] using hv)
   have vi : v%s.W_n=n%s.W_n := Nat.mod_mod_of_dvd _ (dvd_mul_right ..)
@@ -195,9 +202,12 @@ private theorem physical_lift (s : Step) (D S : Finset ℕ) (hs : S⊆Finset.ran
   rw [← hd,← vi]
   simp only [flickerBand,wavesetDepthPulse_eq_dvd_indicator s.hp_next.pos,pow_zero,
     one_dvd,ite_true,Nat.reduceAdd,pow_one,← Nat.add_assoc,Nat.div_add_mod]
-  have positive : 0<(s.p_next:ℤ) := by exact_mod_cast s.hp_next.pos
-  split <;> simp_all
-  lia
+  by_cases hdiv : s.p_next ∣ v + d
+  · have positive : 0<(s.p_next:ℤ) := by exact_mod_cast s.hp_next.pos
+    simp only [hdiv,↓reduceIte,mul_one,not_true_eq_false,iff_false]
+    intro heq
+    linarith
+  · simp [hdiv]
 
 /-- Absolute quotient and slot determine a complete return, even when the
 queried address is several returns beyond the original segment. -/
@@ -211,7 +221,11 @@ theorem physical_sweep {W : ℕ} (D S : Finset ℕ) (ss : List Step) (chain : Ch
     change n%(endWidth (s.W_n*s.p_next) ss)∈sweep D (lift s D S) ss ↔ _
     rw [ih _ hc (lift_bound s D S hs),physical_lift s D S hs]
     simp only [List.mem_cons]
-    grind
+    constructor
+    · rintro ⟨⟨hS, hs⟩, hss⟩
+      exact ⟨hS, fun s' hs' => hs'.elim (fun h => h ▸ hs) (hss s')⟩
+    · rintro ⟨hS, hall⟩
+      exact ⟨⟨hS, hall s (Or.inl rfl)⟩, fun s' hs' => hall s' (Or.inr hs')⟩
 
 private theorem sweep_bound {W : ℕ} (D S : Finset ℕ) (ss : List Step) (chain : Chain W ss)
     (hs : S⊆Finset.range W) : sweep D S ss ⊆ Finset.range (endWidth W ss) := by
@@ -264,20 +278,20 @@ theorem proper_return_count {W : ℕ} (D S : Finset ℕ) (ss : List Step) (chain
       exact ⟨s,h,d,hd,div⟩
   have sum := Finset.card_sdiff_add_card_eq_card sub
   rw [eq,sweep_count D S ss chain hs] at sum
-  lia
+  exact sum.symm.trans (Nat.add_comm _ _)
 
 theorem restored_prime_seed {n p : ℕ} (hp : p.Prime) (hn : 2≤n)
     (prior : ∀ l∈squareStrikes n, p≤l) (hd : p∣n) (early : n<p^2) : n=p := by
   by_cases prime : n.Prime
   · exact ((Nat.prime_dvd_prime_iff_eq hp prime).mp hd).symm
   · have hs : n.minFac∈squareStrikes n := mem_squareStrikes.mpr
-      ⟨Nat.minFac_prime (by lia),Nat.minFac_sq_le_self (by lia) prime,Nat.minFac_dvd _⟩
+      ⟨Nat.minFac_prime (by linarith),Nat.minFac_sq_le_self (by linarith) prime,Nat.minFac_dvd _⟩
     have lower := prior _ hs
     have upper := Nat.minFac_le_of_dvd hp.two_le hd
-    have eq : n.minFac=p := by lia
+    have eq : n.minFac=p := le_antisymm upper lower
     have bound := (mem_squareStrikes.mp hs).2.1
     rw [eq] at bound
-    lia
+    exact absurd early (Nat.not_lt.mpr bound)
 
 /-- Exact two-branch count with all square-onset restorations on the original
 addresses. A common restored slot is counted in the intersection as well. -/
@@ -290,7 +304,12 @@ theorem proper_two_branch_return {W : ℕ} (D F S T : Finset ℕ) (ss : List Ste
   have inter : properReturn W D S ss ∩ properReturn W F T ss=properReturn W (D∪F) (S∩T) ss := by
     ext n
     simp only [Finset.mem_inter,mem_proper,Finset.mem_union]
-    grind
+    constructor
+    · rintro ⟨⟨hb, hS, hD⟩, ⟨_, hT, hF⟩⟩
+      exact ⟨hb, ⟨hS, hT⟩, fun s hs d hd => hd.elim (hD s hs d) (hF s hs d)⟩
+    · rintro ⟨hb, ⟨hS, hT⟩, hDF⟩
+      exact ⟨⟨hb, hS, fun s hs d hd => hDF s hs d (Or.inl hd)⟩,
+        ⟨hb, hT, fun s hs d hd => hDF s hs d (Or.inr hd)⟩⟩
   rw [← proper_return_count D S ss chain hs,← proper_return_count F T ss chain ht,
     ← proper_return_count (D∪F) (S∩T) ss chain (Finset.inter_subset_left.trans hs),← inter]
   exact Finset.card_union_add_card_inter ..

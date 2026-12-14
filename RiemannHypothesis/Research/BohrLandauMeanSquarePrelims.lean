@@ -481,10 +481,5 @@ theorem circleAverage_norm_sq_ge {f : ℂ → ℂ} {c : ℂ} {r : ℝ} (hr : 0 <
 
 end
 
-#print axioms integral_nat_cpow_I_mul_neg_I
-#print axioms harmonic_sum_le_one_add_log
-#print axioms dirichletPoly_meanSquare_exact_and_bound
-#print axioms dirichletPoly_Icc_T_2T_meanSquare_O_T
-#print axioms circleAverage_norm_sq_ge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BohrLandauMeanSquarePrelims

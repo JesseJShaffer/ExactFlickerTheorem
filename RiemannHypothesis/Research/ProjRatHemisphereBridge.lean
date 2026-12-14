@@ -244,11 +244,5 @@ end
 
 end
 
-#print axioms projRatToCircle_norm_eq_one
-#print axioms projRatToCircle_eq_of_equiv
-#print axioms cayleyUpperHalfToUnitDisk_at_half_rat
-#print axioms mobiusUnitDiskU_criticalLine_eq_neg_projRatToCircle
-#print axioms pdf_fStrip_mobius_conjugation_to_085
-#print axioms projRat_grh60b_tight_2500_ball_and_hb_transport
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ProjRatHemisphereBridge

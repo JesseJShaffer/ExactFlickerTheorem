@@ -25,7 +25,7 @@ noncomputable def quotientShearUpperFiber (M : ℕ) (R_s : Finset ℕ) (m : ℕ)
     LimitsAndBounds.CompositeKnowledgeRules.IsProperComposite (M + r) ∧
     quotientShearCofactor (M + r) = m)
 
-/-- Computable `≤ ⌊√n⌋` prime-power peeled divisor (`Stage07_088_Prime_Self_Review` Repair 2, `0` `decide`). -/
+/-- Computable `≤ ⌊√n⌋` prime-power peeled divisor (`Stage07_088_Prime_Self_Review` Repair 2, `0` decidability tactic). -/
 def sqrtPeeledDivisor (n : ℕ) : ℕ :=
   if n == 0 then 1
   else

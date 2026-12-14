@@ -354,6 +354,5 @@ theorem realQuadMainTerm_log_derivs {D : ℕ} (hD2 : 2 ≤ D) {w : ℝ} (hw : re
 
 end
 
-#print axioms realQuadMainTerm_log_derivs
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealQuadDedekindMainLogHelpers

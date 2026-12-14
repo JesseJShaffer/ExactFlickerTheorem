@@ -851,14 +851,5 @@ theorem legendre_h1_trimmed_cofactor_variance_transfer {T : Finset ℕ} {z c B_m
     simpa [Nat.cast_sum, heq] using hPs
   exact legendre_h1_variance_cofactor_band_floor E_dense hz_le hc_le hz4 hE_sub hT I_d I_s C'_d C'_s m_d m_s hPd' hPs'
 
-#print axioms anchoredTile_single_delete_step
-#print axioms staged_coalescence_telescope_and_batch_order_invariance
-#print axioms double_arm_redundant_event_and_jboth_decomposition
-#print axioms anchoredTile_coalescence_survival_iff
-#print axioms head_index_chart_zero_init_and_staged_survival_iff
-#print axioms twin_and_legendre_origin_pinned_coalescence_survival_receivers
-#print axioms exact_attained_cofactor_q_interval_iff
-#print axioms zero_support_trimming_moments_and_concentration_rescaling
-#print axioms legendre_h1_trimmed_cofactor_variance_transfer
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch10CoalescenceTelescopeAndTrimmedH1Transfers

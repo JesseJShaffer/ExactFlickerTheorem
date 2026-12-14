@@ -642,6 +642,5 @@ theorem xi_prefix_100_to_139_deg4_jensen_hyperbolic (n : ℕ) (hlo : 100 ≤ n) 
 
 end
 
-#print axioms xi_prefix_100_to_139_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiQuarticPrefixBands100To139

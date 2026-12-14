@@ -29,13 +29,21 @@ theorem stride_collision {W K : ℕ} {Y O Z : Finset ℕ}
   have ak := clip a ao
   have bk := clip b bo
   rcases lt_trichotomy a b with ab|rfl|ba
-  · refine ⟨y,hy,b-a,by omega,by omega,?_⟩
+  · refine ⟨y,hy,b-a,Nat.sub_pos_of_lt ab,(Nat.sub_le b a).trans bk,?_⟩
     have wab := Nat.mul_le_mul_left W ab.le
-    rwa [Nat.mul_sub,show y+(W*b-W*a)=x by omega]
-  · exact (ne (Prod.ext (by dsimp; omega) rfl)).elim
-  · refine ⟨x,hx,a-b,by omega,by omega,?_⟩
+    have hxy : y+(W*b-W*a)=x := by
+      apply Nat.add_right_cancel (m := W*a)
+      rw [Nat.add_assoc, Nat.sub_add_cancel wab]
+      exact eqn.symm
+    rwa [Nat.mul_sub,hxy]
+  · exact (ne (Prod.ext (Nat.add_right_cancel eqn) rfl)).elim
+  · refine ⟨x,hx,a-b,Nat.sub_pos_of_lt ba,(Nat.sub_le a b).trans ak,?_⟩
     have wba := Nat.mul_le_mul_left W ba.le
-    rwa [Nat.mul_sub,show x+(W*a-W*b)=y by omega]
+    have hyx : x+(W*a-W*b)=y := by
+      apply Nat.add_right_cancel (m := W*b)
+      rw [Nat.add_assoc, Nat.sub_add_cancel wba]
+      exact eqn
+    rwa [Nat.mul_sub,hyx]
 
 /-- A dense known frame forces simultaneous positive and negative advances
 at the same multiple of W, using the primes in the old bitmap alone. -/
@@ -50,7 +58,7 @@ theorem symmetric_frames_of_packed_donors {A F W K L U : ℕ} {Y : Finset ℕ}
     (fun x hx k hk => Finset.mem_Icc.mpr ⟨(tile x hx).1.trans (Nat.le_add_right ..),
       Nat.add_le_add (tile x hx).2 (Nat.mul_le_mul_left W (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)))⟩) cap
   have hit := donor_difference_same_frame hA (old hx) (old hy) (Nat.le_add_right x (W*j))
-  have diff : x+W*j-x=W*j := by omega
+  have diff : x+W*j-x=W*j := Nat.add_sub_cancel_left x (W*j)
   rw [diff] at hit
   exact ⟨j,jpos,jle,⟨x+W*j,hit.1⟩,⟨x,hit.2⟩⟩
 
@@ -60,7 +68,7 @@ theorem pair_of_donor_advance {A F x d : ℕ} (hA : 0 < A) (old : x ∈ donors A
     (advance : (x+d).Prime) : Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair (F+d)) := by
   obtain ⟨xf,_,other⟩ := (mem_donors hA).mp old
   have next := (mem_donors (F := F+d) (x := x+d) hA).mpr
-    ⟨by omega,advance,(show F-x=F+d-(x+d) by omega) ▸ other⟩
+    ⟨Nat.add_le_add_right xf d,advance,(Nat.add_sub_add_right F d x).symm ▸ other⟩
   apply (FlickerFTDMTransmission.frameWinners_nonempty_iff_goldbach hA _).mp
   rcases Finset.mem_union.mp next with win|opposite
   · exact ⟨x+d,win⟩
@@ -92,7 +100,7 @@ theorem head_clear_on_donor_stride {A W z x : ℕ} (xp : x.Prime) (above : z ≤
   have qShift := (covers q qp qz).trans (dvd_mul_right W j)
   have qx := (Nat.dvd_add_left qShift).mp hit
   have eqn := (Nat.prime_dvd_prime_iff_eq qp xp).mp qx
-  omega
+  exact False.elim (Nat.ne_of_lt (Nat.lt_of_lt_of_le qz above) eqn)
 
 /-- In the subcubic band the obstruction catalog consists entirely of
 actual two-prime products including the square diagonal. A strict count

@@ -1,0 +1,1499 @@
+{
+  "run_id": "Run9_PartIIB_C3_Asymmetric_Trapdoor_Audit",
+  "lab_mode": "exploratory",
+  "elapsed_seconds": 10.4364,
+  "timings_seconds": {
+    "cyclotomic_ggh_hnf": 2.2862,
+    "cyclotomic_qary_threshold": 7.9996,
+    "burau_squier_conjugacy": 0.0832,
+    "eft_toolkit_3_mechanisms": 0.0344
+  },
+  "native_operator_receipts": {
+    "cyclotomic_hnf_basis_checks": 34,
+    "lll_reduction_and_babai_checks": 586,
+    "exact_flicker_noise_band_checks": 744,
+    "burau_mat_and_braid_relation_checks": 99,
+    "squier_ldl_unitary_checks": 17,
+    "reciprocity_085_duality_checks": 8,
+    "xk_absorber_and_torsion_checks": 2,
+    "factorial_anchor_scaling_checks": 6
+  },
+  "self_audit_nff_law_2c": {
+    "files_scanned": [
+      "probe_c3_cyclotomic_hnf_burau_trapdoor_audit.py"
+    ],
+    "ast_hits": [],
+    "total_forbidden_hits": 0,
+    "audit_passed": true
+  },
+  "all_checks_ok": true,
+  "guardrail": "OWF-GUARD-3",
+  "guardrail_detail": {
+    "id": "OWF-GUARD-3",
+    "status": "ACTIVE",
+    "statement": "Noiseless cyclotomic HNF lattices, low-dimension (d <= 24) Flicker-noisy GGH/q-ary cyclotomic lattices, and all 3/4-strand Burau or Squier LDL^dagger conjugacy encodings are BROKEN_LINEAR (collapsing in polynomial time under Gaussian elimination on X*K - K*A = 0 or pure-Python LLL+Babai/Kannan). Only higher-dimension noisy Ring-LWE/NTRU-like cyclotomic HNF lattices (crossing pure-Python LLL at d >= 40-48 for toy q in {127, 257}) remain ASYMMETRIC_TRAPDOOR_CANDIDATE and require formal fpylll/BKZ-20/40/60 evaluation at d >= 512+ before any cryptographic claims.",
+    "fpylll_bkz_assessment": {
+      "burau_squier_needs_bkz": false,
+      "noiseless_hnf_needs_bkz": false,
+      "noisy_ring_lwe_hnf_needs_fpylll_bkz": true,
+      "rationale": "Burau/Squier conjugacy and noiseless HNF fail unconditionally to linear algebra (no lattice reduction needed). Higher-dimension noisy Ring-LWE cyclotomic HNF lattices (d >= 40+) stall pure-Python LLL at toy parameters and warrant follow-up fpylll/BKZ-20+40+60 scaling tests at d in [128, 256, 512], with zero production security claims."
+    }
+  },
+  "classification_table": [
+    {
+      "variant": "Noiseless Cyclotomic GGH HNF (Z[i], Z[omega], Z[zeta_12], d=4..24)",
+      "classification": "BROKEN_LINEAR",
+      "reason": "Direct Gaussian elimination over Q recovers m = c * B_pub^{-1} with 100% accuracy; LLL recovers short basis."
+    },
+    {
+      "variant": "Flicker-Noisy Cyclotomic GGH HNF (Z[i], Z[omega], Z[zeta_12], d=4..24)",
+      "classification": "BROKEN_LINEAR",
+      "reason": "Pure-Python LLL (delta=0.99) + Babai NP / Kannan CVP recovers secret lattice vector with 100% success across all decryption-valid regimes."
+    },
+    {
+      "variant": "Low-Dim Cyclotomic q-ary Ring-LWE HNF (d <= 24, q in {127, 257})",
+      "classification": "BROKEN_LINEAR",
+      "reason": "Pure-Python LLL Kannan embedding breaks (s, e_flicker) 100% of trials at d <= 24; no trapdoor survives at d <= 24."
+    },
+    {
+      "variant": "Higher-Dim Flicker-Noisy Cyclotomic q-ary HNF (d >= 40 at q=127, d >= 48 at q=257)",
+      "classification": "ASYMMETRIC_TRAPDOOR_CANDIDATE",
+      "reason": "Private PKE decryption stays 75-100% intact while pure-Python LLL stalls (0-25% Kannan recovery). Toy threshold only; requires fpylll/BKZ follow-up at d >= 512+ before any security claim."
+    },
+    {
+      "variant": "3-Strand & 4-Strand Reduced Burau Conjugacy (F_p roots of unity & Q[i])",
+      "classification": "BROKEN_LINEAR",
+      "reason": "Linear system X*K - K*A = 0 is solved in polynomial time by Gaussian elimination (100% CSP, AAG, and two-sided recovery)."
+    },
+    {
+      "variant": "Squier LDL^dagger Unitary Conjugacy over Q[i] (s = squierSplitS(4+i, 5+2i, 6+i))",
+      "classification": "BROKEN_LINEAR",
+      "reason": "Squier metric preservation M*H_3*M^dagger = H_3 does not protect against linear system X*K - K*A = 0 over Q[i] (100% broken)."
+    }
+  ],
+  "part_a1_cyclotomic_ggh_hnf": {
+    "scheme": "Cyclotomic_GGH_HNF_Noiseless_and_FlickerNoisy",
+    "rows": [
+      {
+        "ring": "Z[i]",
+        "dimension_d": 4,
+        "diag_boost": 9,
+        "det_bits": 12,
+        "hadamard_priv": 0.9858,
+        "hadamard_lll": 0.9858,
+        "b1_priv": 7.071,
+        "b1_lll": 7.071,
+        "root_hermite_delta": 0.98097,
+        "lll_swaps": 5,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 0.75,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": -0.25
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "dimension_d": 6,
+        "diag_boost": 10,
+        "det_bits": 19,
+        "hadamard_priv": 0.9417,
+        "hadamard_lll": 0.9417,
+        "b1_priv": 8.66,
+        "b1_lll": 8.66,
+        "root_hermite_delta": 0.99686,
+        "lll_swaps": 33,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 0.75,
+            "lll_babai_rate": 0.75,
+            "kannan_rate": 0.75,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "dimension_d": 8,
+        "diag_boost": 11,
+        "det_bits": 30,
+        "hadamard_priv": 0.9797,
+        "hadamard_lll": 0.9797,
+        "b1_priv": 12.329,
+        "b1_lll": 12.45,
+        "root_hermite_delta": 0.99968,
+        "lll_swaps": 83,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "dimension_d": 12,
+        "diag_boost": 12,
+        "det_bits": 45,
+        "hadamard_priv": 0.9305,
+        "hadamard_lll": 0.9305,
+        "b1_priv": 11.662,
+        "b1_lll": 11.662,
+        "root_hermite_delta": 0.99268,
+        "lll_swaps": 348,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "dimension_d": 16,
+        "diag_boost": 13,
+        "det_bits": 60,
+        "hadamard_priv": 0.9289,
+        "hadamard_lll": 0.9289,
+        "b1_priv": 12.329,
+        "b1_lll": 12.329,
+        "root_hermite_delta": 0.99699,
+        "lll_swaps": 761,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "dimension_d": 20,
+        "diag_boost": 14,
+        "det_bits": 76,
+        "hadamard_priv": 0.8995,
+        "hadamard_lll": 0.8995,
+        "b1_priv": 13.638,
+        "b1_lll": 13.638,
+        "root_hermite_delta": 1.00013,
+        "lll_swaps": 1281,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "dimension_d": 24,
+        "diag_boost": 15,
+        "det_bits": 95,
+        "hadamard_priv": 0.9222,
+        "hadamard_lll": 0.9222,
+        "b1_priv": 15.556,
+        "b1_lll": 15.588,
+        "root_hermite_delta": 1.00094,
+        "lll_swaps": 1901,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 4,
+        "diag_boost": 9,
+        "det_bits": 12,
+        "hadamard_priv": 0.978,
+        "hadamard_lll": 0.978,
+        "b1_priv": 7.55,
+        "b1_lll": 7.55,
+        "root_hermite_delta": 0.98576,
+        "lll_swaps": 19,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 0.75,
+            "lll_babai_rate": 0.75,
+            "kannan_rate": 0.75,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 6,
+        "diag_boost": 10,
+        "det_bits": 21,
+        "hadamard_priv": 0.9754,
+        "hadamard_lll": 0.9754,
+        "b1_priv": 9.0,
+        "b1_lll": 9.0,
+        "root_hermite_delta": 0.97498,
+        "lll_swaps": 41,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 0.75,
+            "lll_babai_rate": 0.75,
+            "kannan_rate": 0.75,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 8,
+        "diag_boost": 11,
+        "det_bits": 28,
+        "hadamard_priv": 0.9382,
+        "hadamard_lll": 0.9382,
+        "b1_priv": 9.95,
+        "b1_lll": 10.296,
+        "root_hermite_delta": 0.99331,
+        "lll_swaps": 75,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 12,
+        "diag_boost": 12,
+        "det_bits": 43,
+        "hadamard_priv": 0.9196,
+        "hadamard_lll": 0.9196,
+        "b1_priv": 9.274,
+        "b1_lll": 9.274,
+        "root_hermite_delta": 0.98126,
+        "lll_swaps": 272,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 16,
+        "diag_boost": 13,
+        "det_bits": 58,
+        "hadamard_priv": 0.8918,
+        "hadamard_lll": 0.8918,
+        "b1_priv": 11.832,
+        "b1_lll": 11.832,
+        "root_hermite_delta": 0.9985,
+        "lll_swaps": 688,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 20,
+        "diag_boost": 14,
+        "det_bits": 76,
+        "hadamard_priv": 0.8927,
+        "hadamard_lll": 0.8927,
+        "b1_priv": 13.077,
+        "b1_lll": 13.077,
+        "root_hermite_delta": 0.99729,
+        "lll_swaps": 1421,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[omega]",
+        "dimension_d": 24,
+        "diag_boost": 15,
+        "det_bits": 94,
+        "hadamard_priv": 0.8996,
+        "hadamard_lll": 0.8996,
+        "b1_priv": 13.191,
+        "b1_lll": 13.191,
+        "root_hermite_delta": 0.99464,
+        "lll_swaps": 2375,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "dimension_d": 4,
+        "diag_boost": 9,
+        "det_bits": 13,
+        "hadamard_priv": 0.9985,
+        "hadamard_lll": 0.9985,
+        "b1_priv": 9.055,
+        "b1_lll": 9.055,
+        "root_hermite_delta": 0.99924,
+        "lll_swaps": 15,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "dimension_d": 8,
+        "diag_boost": 11,
+        "det_bits": 28,
+        "hadamard_priv": 0.9693,
+        "hadamard_lll": 0.9693,
+        "b1_priv": 9.644,
+        "b1_lll": 9.644,
+        "root_hermite_delta": 0.98947,
+        "lll_swaps": 82,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "dimension_d": 12,
+        "diag_boost": 12,
+        "det_bits": 42,
+        "hadamard_priv": 0.9224,
+        "hadamard_lll": 0.9224,
+        "b1_priv": 10.05,
+        "b1_lll": 10.05,
+        "root_hermite_delta": 0.99494,
+        "lll_swaps": 303,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "dimension_d": 16,
+        "diag_boost": 13,
+        "det_bits": 58,
+        "hadamard_priv": 0.9002,
+        "hadamard_lll": 0.8982,
+        "b1_priv": 12.083,
+        "b1_lll": 12.083,
+        "root_hermite_delta": 0.99902,
+        "lll_swaps": 660,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "dimension_d": 20,
+        "diag_boost": 14,
+        "det_bits": 78,
+        "hadamard_priv": 0.91,
+        "hadamard_lll": 0.9204,
+        "b1_priv": 12.649,
+        "b1_lll": 12.649,
+        "root_hermite_delta": 0.99347,
+        "lll_swaps": 1267,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "dimension_d": 24,
+        "diag_boost": 15,
+        "det_bits": 95,
+        "hadamard_priv": 0.9148,
+        "hadamard_lll": 0.9165,
+        "b1_priv": 13.379,
+        "b1_lll": 13.379,
+        "root_hermite_delta": 0.99474,
+        "lll_swaps": 2142,
+        "noiseless_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 1,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 2,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "priv_dec_rate": 1.0,
+            "lll_babai_rate": 1.0,
+            "kannan_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      }
+    ],
+    "summary": "All direct GGH HNF lattices across Z[i], Z[omega], Z[zeta_12] for d <= 24 have noiseless linear recovery 1.0 and LLL/Babai+Kannan key-recovery >= 1.0 whenever private decryption holds; strictly BROKEN_LINEAR."
+  },
+  "part_a2_cyclotomic_qary_threshold": {
+    "scheme": "Cyclotomic_qary_RingLWE_HNF",
+    "rows": [
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 8,
+        "b1_lll": 11.0,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 0.99698,
+        "lll_swaps": 74,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 12,
+        "b1_lll": 11.832,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.00407,
+        "lll_swaps": 218,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.8333333333333334,
+            "dec_minus_atk_gap": 0.16666666666666666
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 16,
+        "b1_lll": 11.916,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.00349,
+        "lll_swaps": 462,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.5,
+            "dec_minus_atk_gap": 0.5
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 20,
+        "b1_lll": 14.457,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.01253,
+        "lll_swaps": 975,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.5,
+            "dec_minus_atk_gap": 0.5
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 24,
+        "b1_lll": 16.125,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.01504,
+        "lll_swaps": 1500,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.5,
+            "dec_minus_atk_gap": 0.5
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 32,
+        "b1_lll": 17.861,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.01449,
+        "lll_swaps": 3638,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.5,
+            "dec_minus_atk_gap": 0.5
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.16666666666666666,
+            "dec_minus_atk_gap": 0.8333333333333334
+          }
+        ],
+        "classification": "ASYMMETRIC_TRAPDOOR_CANDIDATE"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 40,
+        "b1_lll": 21.863,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.01671,
+        "lll_swaps": 6023,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.8333333333333334,
+            "dec_minus_atk_gap": 0.16666666666666666
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.16666666666666666,
+            "dec_minus_atk_gap": 0.8333333333333334
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 0.8333333333333334,
+            "kannan_lll_atk_rate": 0.0,
+            "dec_minus_atk_gap": 0.8333333333333334
+          }
+        ],
+        "classification": "ASYMMETRIC_TRAPDOOR_CANDIDATE"
+      },
+      {
+        "ring": "Z[i]",
+        "modulus_q": 127,
+        "dimension_d": 48,
+        "b1_lll": 25.12,
+        "det_1_over_d": 11.269,
+        "root_hermite_delta": 1.01684,
+        "lll_swaps": 8787,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.5,
+            "dec_minus_atk_gap": 0.5
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.0,
+            "dec_minus_atk_gap": 1.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 0.8333333333333334,
+            "kannan_lll_atk_rate": 0.0,
+            "dec_minus_atk_gap": 0.8333333333333334
+          }
+        ],
+        "classification": "ASYMMETRIC_TRAPDOOR_CANDIDATE"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "modulus_q": 257,
+        "dimension_d": 8,
+        "b1_lll": 17.088,
+        "det_1_over_d": 16.031,
+        "root_hermite_delta": 1.00801,
+        "lll_swaps": 83,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "modulus_q": 257,
+        "dimension_d": 16,
+        "b1_lll": 19.131,
+        "det_1_over_d": 16.031,
+        "root_hermite_delta": 1.01111,
+        "lll_swaps": 545,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "modulus_q": 257,
+        "dimension_d": 24,
+        "b1_lll": 21.932,
+        "det_1_over_d": 16.031,
+        "root_hermite_delta": 1.01314,
+        "lll_swaps": 2001,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "modulus_q": 257,
+        "dimension_d": 32,
+        "b1_lll": 24.393,
+        "det_1_over_d": 16.031,
+        "root_hermite_delta": 1.0132,
+        "lll_swaps": 4037,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.8333333333333334,
+            "dec_minus_atk_gap": 0.16666666666666666
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "modulus_q": 257,
+        "dimension_d": 40,
+        "b1_lll": 27.767,
+        "det_1_over_d": 16.031,
+        "root_hermite_delta": 1.01383,
+        "lll_swaps": 7064,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.8333333333333334,
+            "dec_minus_atk_gap": 0.16666666666666666
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.6666666666666666,
+            "dec_minus_atk_gap": 0.3333333333333333
+          }
+        ],
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "ring": "Z[zeta_12]",
+        "modulus_q": 257,
+        "dimension_d": 48,
+        "b1_lll": 39.077,
+        "det_1_over_d": 16.031,
+        "root_hermite_delta": 1.01874,
+        "lll_swaps": 9708,
+        "noiseless_fp_linear_recovery": 1.0,
+        "flicker_noisy_sweeps": [
+          {
+            "sigma": 2,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 1.0,
+            "dec_minus_atk_gap": 0.0
+          },
+          {
+            "sigma": 3,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.8333333333333334,
+            "dec_minus_atk_gap": 0.16666666666666666
+          },
+          {
+            "sigma": 4,
+            "pke_dec_rate": 1.0,
+            "kannan_lll_atk_rate": 0.0,
+            "dec_minus_atk_gap": 1.0
+          }
+        ],
+        "classification": "ASYMMETRIC_TRAPDOOR_CANDIDATE"
+      }
+    ],
+    "summary": "For d <= 24 (and q=257 up to d <= 40), pure-Python LLL Kannan embedding breaks Ring-LWE HNF cleanly (BROKEN_LINEAR). Only at higher dimensions (d >= 32-48 at q=127, d >= 48 at q=257) does LLL stall while PKE decryption stays intact (ASYMMETRIC_TRAPDOOR_CANDIDATE at toy LLL threshold; requires fpylll/BKZ follow-up at d >= 512+)."
+  },
+  "part_b_burau_squier_conjugacy": {
+    "scheme": "Burau_and_Squier_LDL_Conjugacy",
+    "fp_conjugacy_results": [
+      {
+        "strands": 3,
+        "field": "F_65521",
+        "t_order": "ord4",
+        "t_val": 41224,
+        "csp_linear_recovery": 1.0,
+        "aag_shared_key_recovery": 1.0,
+        "two_sided_linear_recovery": 1.0,
+        "avg_nullspace_dim_csp": 2.0,
+        "avg_nullspace_dim_aag": 1.0,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "strands": 3,
+        "field": "F_65521",
+        "t_order": "ord6",
+        "t_val": 16674,
+        "csp_linear_recovery": 1.0,
+        "aag_shared_key_recovery": 1.0,
+        "two_sided_linear_recovery": 1.0,
+        "avg_nullspace_dim_csp": 2.0,
+        "avg_nullspace_dim_aag": 1.0,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "strands": 3,
+        "field": "F_65521",
+        "t_order": "ord12",
+        "t_val": 53059,
+        "csp_linear_recovery": 1.0,
+        "aag_shared_key_recovery": 1.0,
+        "two_sided_linear_recovery": 1.0,
+        "avg_nullspace_dim_csp": 2.0,
+        "avg_nullspace_dim_aag": 1.0,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "strands": 4,
+        "field": "F_65521",
+        "t_order": "ord4",
+        "t_val": 41224,
+        "csp_linear_recovery": 1.0,
+        "aag_shared_key_recovery": 1.0,
+        "two_sided_linear_recovery": 1.0,
+        "avg_nullspace_dim_csp": 3.8,
+        "avg_nullspace_dim_aag": 1.0,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "strands": 4,
+        "field": "F_65521",
+        "t_order": "ord6",
+        "t_val": 16674,
+        "csp_linear_recovery": 1.0,
+        "aag_shared_key_recovery": 1.0,
+        "two_sided_linear_recovery": 1.0,
+        "avg_nullspace_dim_csp": 3.4,
+        "avg_nullspace_dim_aag": 1.0,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "strands": 4,
+        "field": "F_65521",
+        "t_order": "ord12",
+        "t_val": 53059,
+        "csp_linear_recovery": 1.0,
+        "aag_shared_key_recovery": 1.0,
+        "two_sided_linear_recovery": 1.0,
+        "avg_nullspace_dim_csp": 3.0,
+        "avg_nullspace_dim_aag": 1.0,
+        "classification": "BROKEN_LINEAR"
+      }
+    ],
+    "squier_qi_results": [
+      {
+        "seed_label": "4+i_cone_pos",
+        "s_re": "15/17",
+        "s_im": "8/17",
+        "ldl_dagger_exact": true,
+        "unitary_all_3_generators": true,
+        "q_i_linear_nullspace_dim": 4,
+        "q_i_linear_conjugacy_broken": true,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "seed_label": "5+2i_cone_pos",
+        "s_re": "21/29",
+        "s_im": "20/29",
+        "ldl_dagger_exact": true,
+        "unitary_all_3_generators": true,
+        "q_i_linear_nullspace_dim": 4,
+        "q_i_linear_conjugacy_broken": true,
+        "classification": "BROKEN_LINEAR"
+      },
+      {
+        "seed_label": "6+i_cone_pos",
+        "s_re": "35/37",
+        "s_im": "12/37",
+        "ldl_dagger_exact": true,
+        "unitary_all_3_generators": true,
+        "q_i_linear_nullspace_dim": 4,
+        "q_i_linear_conjugacy_broken": true,
+        "classification": "BROKEN_LINEAR"
+      }
+    ],
+    "burau_torsion_kernel_checks": [
+      {
+        "root": "t4_ord4",
+        "braid_word": "sigma_1^4",
+        "burau_maps_to_identity": true,
+        "artin_Fn_nontrivial": true
+      },
+      {
+        "root": "t6_ord6",
+        "braid_word": "sigma_1^6",
+        "burau_maps_to_identity": true,
+        "artin_Fn_nontrivial": true
+      },
+      {
+        "root": "t12_ord12",
+        "braid_word": "sigma_1^12",
+        "burau_maps_to_identity": true,
+        "artin_Fn_nontrivial": true
+      }
+    ],
+    "r6_guard_s1_h3_singular_at_i": true,
+    "summary": "Every tested 3-strand and 4-strand Burau / Squier LDL^dagger conjugacy challenge (single-sided CSP, multi-generator AAG, two-sided masking over F_p and Q[i]) collapses 100% under exact Gaussian elimination on X*K - K*A = 0 (BROKEN_LINEAR)."
+  },
+  "eft_5mech_toolkit_subset": {
+    "reciprocity_085": {
+      "tests": [
+        {
+          "s_crit": "1/2 + 1/3*i",
+          "mobius_w_norm_sq": "1",
+          "squier_ldl_holds_at_w": true,
+          "bang_zero_swap": "+5 <-> -17"
+        },
+        {
+          "s_crit": "1/2 + 2/3*i",
+          "mobius_w_norm_sq": "1",
+          "squier_ldl_holds_at_w": true,
+          "bang_zero_swap": "+5 <-> -17"
+        },
+        {
+          "s_crit": "1/2 + 4/3*i",
+          "mobius_w_norm_sq": "1",
+          "squier_ldl_holds_at_w": true,
+          "bang_zero_swap": "+5 <-> -17"
+        },
+        {
+          "s_crit": "1/2 + 7/3*i",
+          "mobius_w_norm_sq": "1",
+          "squier_ldl_holds_at_w": true,
+          "bang_zero_swap": "+5 <-> -17"
+        }
+      ],
+      "finding": "#085 Mobius w(s)=(1-s)/s maps Re(s)=1/2 onto |w|=1 where Squier H_3(w) LDL^dagger is exact unitary, and J_R(z)=-R^2/z swaps d <-> -u; however linear conjugacy X*K - K*A = 0 remains BROKEN_LINEAR under reparametrization."
+    },
+    "xk_absorbers": {
+      "z1": [
+        2,
+        -1,
+        1,
+        0
+      ],
+      "z2": [
+        1,
+        1,
+        0,
+        -1
+      ],
+      "norm_z1": 40,
+      "norm_z2": 1,
+      "norm_prod_exact": 40,
+      "cyclotomic_absorber_finding": "Phi_12(X) = X^4 - X^2 + 1 turns ring multiplication into structured 4x4 integer matrices (multiplicative norm), giving key compactness but zero immunity to LLL for d <= 24 and zero immunity to linear inversion when e = 0."
+    },
+    "factorial_anchor_scaling": {
+      "rows": [
+        {
+          "anchor_label": "4! = 24",
+          "anchor_value": 24,
+          "dimension_d": 12,
+          "b1_lll": 5.568,
+          "det_1_over_d": 4.899,
+          "root_hermite_delta": 1.01072,
+          "lll_swaps": 134
+        },
+        {
+          "anchor_label": "lcm(1..6) = 60",
+          "anchor_value": 60,
+          "dimension_d": 12,
+          "b1_lll": 7.616,
+          "det_1_over_d": 7.746,
+          "root_hermite_delta": 0.99859,
+          "lll_swaps": 255
+        },
+        {
+          "anchor_label": "5! = 120",
+          "anchor_value": 120,
+          "dimension_d": 12,
+          "b1_lll": 10.863,
+          "det_1_over_d": 10.954,
+          "root_hermite_delta": 0.9993,
+          "lll_swaps": 240
+        },
+        {
+          "anchor_label": "korial(4,4) = 840",
+          "anchor_value": 840,
+          "dimension_d": 12,
+          "b1_lll": 31.417,
+          "det_1_over_d": 28.983,
+          "root_hermite_delta": 1.00674,
+          "lll_swaps": 308
+        },
+        {
+          "anchor_label": "6! = 720",
+          "anchor_value": 720,
+          "dimension_d": 12,
+          "b1_lll": 26.833,
+          "det_1_over_d": 26.833,
+          "root_hermite_delta": 1.0,
+          "lll_swaps": 374
+        },
+        {
+          "anchor_label": "7! = 5040",
+          "anchor_value": 5040,
+          "dimension_d": 12,
+          "b1_lll": 85.738,
+          "det_1_over_d": 70.993,
+          "root_hermite_delta": 1.01585,
+          "lll_swaps": 382
+        }
+      ],
+      "finding": "Inflating lattice modulus by A = N!, lcmAnchor, or korialAnchor increases ||b1|| proportionally to sqrt(A) while keeping LLL root Hermite factor delta invariant (~0.99-1.01 in d=12); modulus inflation alone cannot defeat LLL without increasing lattice dimension d."
+    }
+  }
+}

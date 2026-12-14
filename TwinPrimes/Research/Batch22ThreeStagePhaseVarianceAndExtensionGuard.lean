@@ -118,7 +118,5 @@ theorem twin_rightEdge_extension_surplusReversal_and_tpGuard03_pvenWeld :
 
 end
 
-#print axioms twin_threeStage_phaseUpdate_bilinearVariance_and_secantAttribution
-#print axioms twin_rightEdge_extension_surplusReversal_and_tpGuard03_pvenWeld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch22ThreeStagePhaseVarianceAndExtensionGuard

@@ -651,11 +651,5 @@ end
 
 end
 
-#print axioms walshAddConv_coeff
-#print axioms walshAddConv_hyperbolic_of_hyperbolic
-#print axioms recipJensenPoly_hyperbolic_iff_jensenPoly
-#print axioms jensenPoly_binomConv_hyperbolic_lift_allDeg
-#print axioms dedekind_xi_chi4_chi12_unconditional_triangle_lifts
-#print axioms nonreal_zero_obstruction_and_rhGuard34_35
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.WalshAdditiveConvolutionAndLanglandsRow0LiftEngine

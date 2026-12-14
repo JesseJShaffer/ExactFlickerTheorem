@@ -379,13 +379,5 @@ theorem chi12_triangle13 (d n : ℕ) (hd : 1 ≤ d) (h : d+n ≤ 13) :
 
 end
 
-#print axioms chi12Simpson13Sum
-#print axioms chi4_moment8_interval
-#print axioms chi4_moment13_interval
-#print axioms chi4_degree13
-#print axioms chi4_triangle13
-#print axioms chi12_moment13_interval
-#print axioms chi12_degree13
-#print axioms chi12_triangle13
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4AndChi12Degree13TriangleTheorem

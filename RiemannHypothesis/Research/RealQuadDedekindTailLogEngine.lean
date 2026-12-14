@@ -662,7 +662,5 @@ theorem realQuadDedekindHalfKernel_tail_engine_hypotheses {D : ℕ} [NeZero D] (
 
 end
 
-#print axioms realQuadTail_series_deriv_and_bounds
-#print axioms realQuadDedekindHalfKernel_tail_engine_hypotheses
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.RealQuadDedekindTailLogEngine

@@ -650,18 +650,5 @@ theorem joint_harmonic_depth_and_squarefree_iff_prime {a b : ℕ}
     have hle_sq : q ^ 2 ≤ q := Nat.le_of_dvd hb.pos hq2
     nlinarith [hb.two_le]
 
-#print axioms harmonicDen_eq_efs_cDen
-#print axioms harmonicDen_four_case_reduction
-#print axioms kempnerDepthExec_le_iff_dvd_factorial
-#print axioms kempnerDepthExec_prime_eq
-#print axioms kempnerDepthExec_lt_self_of_odd_composite
-#print axioms harmonic_depth_eq_upper_iff_prime
-#print axioms shiftedKorialAnchor_prod_mul_factorial
-#print axioms shiftedKorialAnchor_terminates_iff
-#print axioms halfFactorial_korial_checkpoint_840
-#print axioms gaussian_mirror_pole_dvd_mirror_iff_dvd_both
-#print axioms harmonicDen_prime_pow_dvd_iff_of_ne
-#print axioms harmonicDen_exp_cap_iff
-#print axioms joint_harmonic_depth_and_squarefree_iff_prime
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.HarmonicDepthPrimalityAndKorialSchedule

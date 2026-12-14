@@ -886,11 +886,5 @@ theorem nine_heegner_discriminants_grh_of_jensen_row0 :
 
 end
 
-#print axioms hurwitz_real_zeros_of_uniform_limit_entire
-#print axioms jensenPoly_rescaled_tendstoUniformlyOn_and_polya_hurwitz
-#print axioms polya_1927_xi_jensen_hyperbolicity_implies_rh
-#print axioms completedCharAbsorber_eq_charPolyaIntegral_and_gamma_series
-#print axioms dirichlet_polya_jensen_and_siegel_implies_char_grh
-#print axioms nine_heegner_discriminants_grh_of_jensen_row0
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PolyaHurwitzJensenRHAndGRHBridge

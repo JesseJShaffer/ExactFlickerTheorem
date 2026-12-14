@@ -2,6 +2,7 @@ module
 
 public import FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform
 public import FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform
+public import ExactSpecies.NativeOmegaV4_QuarterTurnRotor
 
 set_option autoImplicit false
 
@@ -25,25 +26,7 @@ def classifyOFMChannelRegime (W_s X_hi p : ℕ) : OFMLighthouseRegime :=
   else if p ≤ Topologies.Domains.NaturalNumbers.isqrtExec X_hi then .HardMiddlePulse
   else .UpperQuotientShear
 
-/-- **Master FTDMDeconstruction (`M_E` / Window Spectral-Species Ledger):**
-    Separates any localized window `W : Finset ℕ` into Exact `P_A` primes, Chain-2 `PS_SQ` PseudoSquares,
-    Chain-3 `C` absorbers, and LPF-disjoint composite `chiLPF` channels. -/
-structure FTDMWindowDeconstruction (W : Finset ℕ) where
-  primesPA : Finset ℕ
-  chain2PseudoSq : Finset ℕ
-  otherComposites : Finset ℕ
-  units : Finset ℕ
-
-def buildFTDMWindowDeconstruction (W : Finset ℕ) : FTDMWindowDeconstruction W :=
-  { units := W.filter (· ≤ 1)
-    primesPA := W.filter (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A)
-    chain2PseudoSq := W.filter (fun n => 2 ≤ n ∧ ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ)
-    otherComposites := W.filter (fun n =>
-      2 ≤ n ∧
-      ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
-      ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ) }
-
-private theorem not_both_PA_and_PS_SQ (n : ℕ)
+theorem not_both_PA_and_PS_SQ (n : ℕ)
     (hpa : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A)
     (hps : ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ) : False := by
   unfold ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf
@@ -60,6 +43,138 @@ private theorem not_both_PA_and_PS_SQ (n : ℕ)
   · simp [hk0, hj0, hl0] at hps
   · simp [hk0, hj0, hl0] at hps
   · simp [hk0, hj0, hl0] at hps
+
+/-- **Master FTDMDeconstruction (`M_E` / Window Spectral-Species Ledger):**
+    Separates any localized window `W : Finset ℕ` into Exact `P_A` primes, Chain-2 `PS_SQ` PseudoSquares,
+    Chain-3 `C` (`ell ≥ 1`) absorbers, LPF-residual (`ell = 0`) composites, and LPF-disjoint `lpfChannelFiber` channels. -/
+structure FTDMWindowDeconstruction (W : Finset ℕ) where
+  primesPA : Finset ℕ
+  chain2PseudoSq : Finset ℕ
+  chain3CubeAbsorbers : Finset ℕ
+  lpfResidualComposites : Finset ℕ
+  otherComposites : Finset ℕ
+  units : Finset ℕ
+  lpfChannelFiber : ℕ → Finset ℕ
+  h_units : units = W.filter (· ≤ 1)
+  h_primesPA : primesPA =
+    W.filter (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A)
+  h_chain2PseudoSq : chain2PseudoSq =
+    W.filter (fun n => 2 ≤ n ∧ ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ)
+  h_chain3Cube : chain3CubeAbsorbers =
+    W.filter (fun n =>
+      2 ≤ n ∧
+      ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
+      ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ ∧
+      1 ≤ (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell)
+  h_lpfResidual : lpfResidualComposites =
+    W.filter (fun n =>
+      2 ≤ n ∧
+      ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
+      ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ ∧
+      (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell = 0)
+  h_other_eq : otherComposites = chain3CubeAbsorbers ∪ lpfResidualComposites
+  h_disj_chain3_res : Disjoint chain3CubeAbsorbers lpfResidualComposites
+  h_lpfFiber : ∀ q, lpfChannelFiber q =
+    (chain2PseudoSq ∪ otherComposites).filter (fun n => n.minFac = q)
+  h_union : units ∪ ((primesPA ∪ chain2PseudoSq) ∪ otherComposites) = W
+  h_card : units.card + primesPA.card + chain2PseudoSq.card + otherComposites.card = W.card
+
+def buildFTDMWindowDeconstruction (W : Finset ℕ) : FTDMWindowDeconstruction W :=
+  let units := W.filter (· ≤ 1)
+  let primesPA := W.filter (fun n => ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A)
+  let chain2PseudoSq := W.filter (fun n => 2 ≤ n ∧ ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ)
+  let chain3CubeAbsorbers := W.filter (fun n =>
+    2 ≤ n ∧
+    ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
+    ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ ∧
+    1 ≤ (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell)
+  let lpfResidualComposites := W.filter (fun n =>
+    2 ≤ n ∧
+    ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
+    ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ ∧
+    (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell = 0)
+  let otherComposites := W.filter (fun n =>
+    2 ≤ n ∧
+    ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A ∧
+    ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n ≠ .PS_SQ)
+  let lpfChannelFiber : ℕ → Finset ℕ := fun q =>
+    (chain2PseudoSq ∪ otherComposites).filter (fun n => n.minFac = q)
+  have h_other_eq : otherComposites = chain3CubeAbsorbers ∪ lpfResidualComposites := by
+    ext n
+    simp only [otherComposites, chain3CubeAbsorbers, lpfResidualComposites,
+      Finset.mem_union, Finset.mem_filter]
+    constructor
+    · rintro ⟨hnW, h2, hpa, hps⟩
+      by_cases h0 : (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell = 0
+      · exact Or.inr ⟨hnW, h2, hpa, hps, h0⟩
+      · exact Or.inl ⟨hnW, h2, hpa, hps, Nat.pos_of_ne_zero h0⟩
+    · rintro (⟨hnW, h2, hpa, hps, _⟩ | ⟨hnW, h2, hpa, hps, _⟩) <;> exact ⟨hnW, h2, hpa, hps⟩
+  have h_disj_chain3_res : Disjoint chain3CubeAbsorbers lpfResidualComposites := by
+    refine Finset.disjoint_left.mpr fun n h3 hr => ?_
+    have hge1 := (Finset.mem_filter.mp h3).2.2.2.2
+    have heq0 := (Finset.mem_filter.mp hr).2.2.2.2
+    linarith
+  have hdisj_pc : Disjoint primesPA chain2PseudoSq :=
+    Finset.disjoint_left.mpr fun n hp hc =>
+      not_both_PA_and_PS_SQ n (Finset.mem_filter.mp hp).2 (Finset.mem_filter.mp hc).2.2
+  have hdisj_other : Disjoint (primesPA ∪ chain2PseudoSq) otherComposites := by
+    refine Finset.disjoint_left.mpr fun n hpc ho => ?_
+    obtain ⟨_, _, hne_pa, hne_ps⟩ := Finset.mem_filter.mp ho
+    rcases Finset.mem_union.mp hpc with hp | hc
+    · exact hne_pa (Finset.mem_filter.mp hp).2
+    · exact hne_ps (Finset.mem_filter.mp hc).2.2
+  have hdisj_u : Disjoint units ((primesPA ∪ chain2PseudoSq) ∪ otherComposites) := by
+    refine Finset.disjoint_left.mpr fun n hu hrest => ?_
+    have hn1 : n ≤ 1 := (Finset.mem_filter.mp hu).2
+    rcases Finset.mem_union.mp hrest with hpc | ho
+    · rcases Finset.mem_union.mp hpc with hp | hc
+      · have hpa : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A :=
+          (Finset.mem_filter.mp hp).2
+        rcases n with _ | _ | k
+        · have h0 : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf 0 = .UNIT := rfl
+          rw [h0] at hpa; cases hpa
+        · have h1 : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf 1 = .UNIT := rfl
+          rw [h1] at hpa; cases hpa
+        · linarith
+      · have h2 := (Finset.mem_filter.mp hc).2.1; linarith
+    · have h2 := (Finset.mem_filter.mp ho).2.1; linarith
+  have h_union : units ∪ ((primesPA ∪ chain2PseudoSq) ∪ otherComposites) = W := by
+    ext n
+    simp only [units, primesPA, chain2PseudoSq, otherComposites, Finset.mem_union, Finset.mem_filter]
+    constructor
+    · rintro (⟨hn, _⟩ | ((⟨hn, _⟩ | ⟨hn, _⟩) | ⟨hn, _⟩)) <;> exact hn
+    · intro hn
+      by_cases h1 : n ≤ 1
+      · exact Or.inl ⟨hn, h1⟩
+      · have h2 : 2 ≤ n := Nat.succ_le_of_lt (Nat.lt_of_not_ge h1)
+        by_cases hpa : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A
+        · exact Or.inr (Or.inl (Or.inl ⟨hn, hpa⟩))
+        · by_cases hps : ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ
+          · exact Or.inr (Or.inl (Or.inr ⟨hn, h2, hps⟩))
+          · exact Or.inr (Or.inr ⟨hn, h2, hpa, hps⟩)
+  have h_card : units.card + primesPA.card + chain2PseudoSq.card + otherComposites.card = W.card := by
+    have hcard : (units ∪ ((primesPA ∪ chain2PseudoSq) ∪ otherComposites)).card = W.card :=
+      congrArg Finset.card h_union
+    rw [Finset.card_union_of_disjoint hdisj_u, Finset.card_union_of_disjoint hdisj_other,
+      Finset.card_union_of_disjoint hdisj_pc] at hcard
+    linarith
+  { primesPA := primesPA
+    chain2PseudoSq := chain2PseudoSq
+    chain3CubeAbsorbers := chain3CubeAbsorbers
+    lpfResidualComposites := lpfResidualComposites
+    otherComposites := otherComposites
+    units := units
+    lpfChannelFiber := lpfChannelFiber
+    h_units := rfl
+    h_primesPA := rfl
+    h_chain2PseudoSq := rfl
+    h_chain3Cube := rfl
+    h_lpfResidual := rfl
+    h_other_eq := h_other_eq
+    h_disj_chain3_res := h_disj_chain3_res
+    h_lpfFiber := fun _ => rfl
+    h_union := h_union
+    h_card := h_card }
 
 theorem ftdmWindowDeconstruction_exact_partition (W : Finset ℕ) (h_pos : ∀ n ∈ W, 1 ≤ n) :
     let D := buildFTDMWindowDeconstruction W
@@ -203,6 +318,157 @@ theorem ofm_three_regime_lighthouse_species_bridge
       unfold BurauGapRepresentation.depthBand
       rw [dp_nat (k + 1), dp_nat k]
       simp [hnot_pow2 (k + 1) (by linarith), hnot_pow2 k hk2]
+
+/-- **LPF-Disjoint Fiber Conservation (`#059`):**
+    Every LPF channel fiber `D.lpfChannelFiber q` is pairwise disjoint across `q₁ ≠ q₂`,
+    and the composite count in `W` equals both
+    `D.chain2PseudoSq.card + D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card`
+    and the fiberwise sum over `(D.chain2PseudoSq ∪ D.otherComposites).image Nat.minFac`. -/
+theorem ftdmWindowDeconstruction_lpfFiber_disjoint_and_sum
+    {W : Finset ℕ} (D : FTDMWindowDeconstruction W) :
+    (∀ q₁ q₂ : ℕ, q₁ ≠ q₂ → Disjoint (D.lpfChannelFiber q₁) (D.lpfChannelFiber q₂)) ∧
+    (W.filter (fun n => 2 ≤ n ∧ ¬ Nat.Prime n)).card =
+      D.chain2PseudoSq.card + D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card ∧
+    ∑ q ∈ (D.chain2PseudoSq ∪ D.otherComposites).image Nat.minFac,
+      (D.lpfChannelFiber q).card =
+        D.chain2PseudoSq.card + D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card := by
+  have hcomp_eq : W.filter (fun n => 2 ≤ n ∧ ¬ Nat.Prime n) =
+      D.chain2PseudoSq ∪ D.otherComposites := by
+    rw [D.h_chain2PseudoSq, D.h_other_eq, D.h_chain3Cube, D.h_lpfResidual]
+    ext n
+    simp only [Finset.mem_union, Finset.mem_filter]
+    constructor
+    · rintro ⟨hnW, hn2, hnp⟩
+      have hpa : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n ≠ .P_A := fun h =>
+        hnp ((FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hn2).mp h)
+      by_cases hps : ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ
+      · exact Or.inl ⟨hnW, hn2, hps⟩
+      · by_cases h0 : (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n).ell = 0
+        · exact Or.inr (Or.inr ⟨hnW, hn2, hpa, hps, h0⟩)
+        · exact Or.inr (Or.inl ⟨hnW, hn2, hpa, hps, Nat.pos_of_ne_zero h0⟩)
+    · rintro (⟨hnW, hn2, hps⟩ | (⟨hnW, hn2, hpa, _, _⟩ | ⟨hnW, hn2, hpa, _, _⟩))
+      · refine ⟨hnW, hn2, fun hp => ?_⟩
+        exact not_both_PA_and_PS_SQ n
+          ((FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hn2).mpr hp) hps
+      · exact ⟨hnW, hn2, fun hp =>
+          hpa ((FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hn2).mpr hp)⟩
+      · exact ⟨hnW, hn2, fun hp =>
+          hpa ((FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hn2).mpr hp)⟩
+  have hdisj_c2_other : Disjoint D.chain2PseudoSq D.otherComposites := by
+    rw [D.h_chain2PseudoSq, D.h_other_eq, D.h_chain3Cube, D.h_lpfResidual]
+    refine Finset.disjoint_left.mpr fun n hc2 ho => ?_
+    have hps := (Finset.mem_filter.mp hc2).2.2
+    rcases Finset.mem_union.mp ho with h3 | hr
+    · exact (Finset.mem_filter.mp h3).2.2.2.1 hps
+    · exact (Finset.mem_filter.mp hr).2.2.2.1 hps
+  have hother_card : D.otherComposites.card =
+      D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card := by
+    rw [D.h_other_eq, Finset.card_union_of_disjoint D.h_disj_chain3_res]
+  have hsum_card :
+      (D.chain2PseudoSq ∪ D.otherComposites).card =
+        D.chain2PseudoSq.card + D.chain3CubeAbsorbers.card + D.lpfResidualComposites.card := by
+    rw [Finset.card_union_of_disjoint hdisj_c2_other, hother_card, add_assoc]
+  refine ⟨?_, ?_, ?_⟩
+  · intro q₁ q₂ hne
+    rw [D.h_lpfFiber q₁, D.h_lpfFiber q₂]
+    exact Finset.disjoint_filter.mpr fun _ _ h1 h2 => hne (h1.symm.trans h2)
+  · rw [hcomp_eq, hsum_card]
+  · simp_rw [D.h_lpfFiber]
+    rw [← Finset.card_eq_sum_card_fiberwise
+      (fun _ hn => Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hn))]
+    exact hsum_card
+
+/-- **Native Omega v4.0 Rotor Compatibility (`#146` + `#059`):**
+    On `D.primesPA`, the quarter-turn rotor equals `gaussI` and aligns with `triadicIndexedRotor I.k I.B I.ell`;
+    on `D.chain2PseudoSq`, `bigOmega5UP n` is even so `(omegaQuarterTurnRotor (bigOmega5UP n)).im = 0`. -/
+theorem ftdmWindowDeconstruction_nativeOmegaV4_rotor_compat
+    {W : Finset ℕ} (D : FTDMWindowDeconstruction W) {n : ℕ} :
+    (n ∈ D.primesPA →
+      let I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n
+      ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+          (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n) =
+        Topologies.Domains.SignedIntegerDomains.gaussI ∧
+      ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+          (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n) =
+        ExactSpecies.NativeOmegaV4_QuarterTurnRotor.triadicIndexedRotor I.k I.B I.ell ∧
+      ExactSpecies.NativeOmegaV4_QuarterTurnRotor.triadicIndexedRotor I.k I.B I.ell =
+        Topologies.Domains.SignedIntegerDomains.gaussI) ∧
+    (n ∈ D.chain2PseudoSq →
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).im = 0) := by
+  refine ⟨fun hnPA => ?_, fun hnPSQ => ?_⟩
+  · rw [D.h_primesPA] at hnPA
+    have hpa : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf n = .P_A :=
+      (Finset.mem_filter.mp hnPA).2
+    have hn1 : 1 ≤ n := by
+      rcases eq_or_lt_of_le (Nat.zero_le n) with h0 | hpos
+      · have h0_eq : ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf 0 = .UNIT := rfl
+        rw [← h0, h0_eq] at hpa
+        cases hpa
+      · exact Nat.succ_le_of_lt hpos
+    set I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n
+    have hI : I.k = 1 ∧ I.j = 0 ∧ I.ell = 0 := by
+      have hpa' := hpa
+      unfold ExactSpecies.ExactSpecies_canonicalDefinitions.exactSpeciesOf
+        ExactSpecies.ExactSpecies_canonicalDefinitions.classify5Tuple at hpa'
+      change (if I.k == 0 && I.j == 0 && I.ell == 0 then _ else _) = ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14.P_A at hpa'
+      simp only [Bool.and_eq_true, beq_iff_eq] at hpa'
+      split_ifs at hpa'
+      rename_i _ hje hk1
+      exact ⟨hk1, hje.1, hje.2⟩
+    have hB0 : I.B = 0 := by
+      have hj_sum : ∑ p ∈ ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n,
+          ExactSpecies.PrimeEX.PrimeExDefinitions.sqInd
+            (Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec n p) = 0 := hI.2.1
+      have hall := Finset.sum_eq_zero_iff.mp hj_sum
+      dsimp only [I, ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of]
+      refine Finset.sum_eq_zero fun p hpS => ?_
+      have hsi := hall p hpS
+      unfold ExactSpecies.PrimeEX.PrimeExDefinitions.sqInd
+        Topologies.Domains.NaturalNumbers.natMin at hsi
+      by_contra hpos
+      rw [Nat.sub_eq_zero_of_le (Nat.pos_of_ne_zero hpos), Nat.sub_zero] at hsi
+      norm_num at hsi
+    have hcons := (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5_omega_and_bigOmega_conservation hn1).2.2.2.2.2.2
+    have hbo1 : ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n = 1 := by
+      change Topologies.Domains.ExactExponentDomains_PrimeEx.bigOmega n = 1
+      rw [← hcons]
+      dsimp only [I] at hI hB0 ⊢
+      rw [hI.1, hB0, hI.2.2]
+    have hrot : ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+        (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n) =
+        Topologies.Domains.SignedIntegerDomains.gaussI := by
+      rw [hbo1]
+      unfold ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor
+      exact pow_one _
+    have htri := ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor_eq_triadicIndexedRotor hn1
+    exact ⟨hrot, htri, htri.symm.trans hrot⟩
+  · rw [D.h_chain2PseudoSq] at hnPSQ
+    have hn2 : 2 ≤ n := (Finset.mem_filter.mp hnPSQ).2.1
+    have hn1 : 1 ≤ n := by linarith
+    have hps : ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf n = .PS_SQ :=
+      (Finset.mem_filter.mp hnPSQ).2.2
+    set I := ExactSpecies.RSC_canonicalDefinitions.indexedRSC5Of n
+    have hk_ell : I.k = 0 ∧ I.ell = 0 := by
+      have hps' := hps
+      unfold ExactSpecies.PseudoExactSpeciesDefinitions.pseudoSpeciesOf
+        ExactSpecies.PseudoExactSpeciesDefinitions.presenceCoarse9Of at hps'
+      change (if I.k == 0 && I.j == 0 && I.ell == 0 then _ else _) = ExactSpecies.PseudoExactSpeciesDefinitions.PseudoSpecies9.PS_SQ at hps'
+      simp only [Bool.and_eq_true, beq_iff_eq] at hps'
+      split_ifs at hps'
+      rename_i _ _ hke
+      exact hke
+    have hcons := (ExactSpecies.RSC_canonicalDefinitions.indexedRSC5_omega_and_bigOmega_conservation hn1).2.2.2.2.2.2
+    have hbo_even : ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n % 2 = 0 := by
+      have hbo : ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n = 2 * I.B := by
+        change Topologies.Domains.ExactExponentDomains_PrimeEx.bigOmega n = 2 * I.B
+        rw [← hcons]
+        dsimp only [I] at hk_ell ⊢
+        rw [hk_ell.1, hk_ell.2]
+        ring
+      rw [hbo, Nat.mul_mod_right]
+    exact (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.omegaQuarterTurnRotor_sq_eq_liouville_and_mod4
+      (ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP n)).2.2.2.2.2.1 hbo_even
 
 end
 

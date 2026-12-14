@@ -874,13 +874,5 @@ theorem xi_deg4_box_regime
 
 end
 
-#print axioms xi_curv_330
-#print axioms xi_curv_1881
-#print axioms xi_sy_ge_of_mgf_boost
-#print axioms xi_N_V2_le_sharp
-#print axioms xi_N_V2_le_sharp_boost
-#print axioms xi_H_spec_theta
-#print axioms xi_deg4_tail_regime
-#print axioms xi_deg4_box_regime
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiQuarticTailEngine

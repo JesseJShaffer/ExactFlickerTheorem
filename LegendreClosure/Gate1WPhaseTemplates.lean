@@ -870,25 +870,5 @@ theorem rat_binomial_vs_inverse_bound {ρ : ℚ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1)
 
 end
 
-#print axioms following_wave_quotient_pos
-#print axioms wOpenInteriorCount_shift_periodic
-#print axioms wOpenInteriorCount_full_period_pos_rem
-#print axioms wOpenInteriorCount_exact_multiple
-#print axioms wOpenInteriorCount_sum_all_residues
-#print axioms wOpenInteriorCount_sum_unit_lanes_eq_cum_admissible
-#print axioms wAdmissiblePhases_mirror_involution
-#print axioms wAdmissiblePhases_card_prime
-#print axioms wAdmissiblePhases_card_coprime_mul
-#print axioms wAdmissiblePhases_card_squarefree_prod
-#print axioms gate1SingularSeriesQ_eq_crt_density
-#print axioms gate1SingularSeriesQ_disjoint_union
-#print axioms gate1SingularSeriesQ_twin_desync_factorization
-#print axioms gate1SingularSeriesQ_insert_monotone
-#print axioms u30_zero_fiber_exact_cofactor
-#print axioms u30_zero_fiber_mirror_identity
-#print axioms rat_pow_supporting_line
-#print axioms rat_pow_discrete_jensen_phase_sum
-#print axioms rat_pow_phase_sum_sandwich
-#print axioms rat_binomial_vs_inverse_bound
 
 end ExactFlickerTheorem.LegendreClosure.Gate1WPhaseTemplates

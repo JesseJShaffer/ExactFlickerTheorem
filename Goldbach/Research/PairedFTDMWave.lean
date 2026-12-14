@@ -77,7 +77,7 @@ theorem firstPulseOwner_eq {A n : ℕ} (hn : 2 ≤ n) : firstPulseOwner A n = n.
       exact ⟨hs,hp,by simpa using hh⟩
     · rintro ⟨hs,hp,hd⟩
       exact ⟨⟨hs,hp⟩, by simp [clockPulse_eq hp.pos, hd]⟩
-  have hp := Nat.minFac_prime (by lia : n ≠ 1)
+  have hp := Nat.minFac_prime (by linarith : n ≠ 1)
   unfold firstPulseOwner
   change (if h : fired.Nonempty then fired.min' h else n) = _
   split
@@ -88,12 +88,12 @@ theorem firstPulseOwner_eq {A n : ℕ} (hn : 2 ≤ n) : firstPulseOwner A n = n.
   · rename_i h
     by_contra hne
     have hc : ¬ n.Prime := fun hprime => hne hprime.minFac_eq.symm
-    have hs := Nat.minFac_sq_le_self (by lia) hc
+    have hs := Nat.minFac_sq_le_self (by linarith) hc
     exact h ⟨_,(mem _).mpr ⟨Nat.le_sqrt.mpr (by simpa [sq] using hs),hp,Nat.minFac_dvd n⟩⟩
 
 private theorem quotient_lt (A n : ℕ) (hn : 2 ≤ n) : n / firstPulseOwner A n < n := by
   rw [firstPulseOwner_eq hn]
-  exact Nat.div_lt_self (by lia) (Nat.minFac_prime (by lia)).one_lt
+  exact Nat.div_lt_self (by linarith) (Nat.minFac_prime (by linarith)).one_lt
 
 /-- The entire source history with multiplicity, obtained by continuing on the quotient.
 The unit has empty source history. The definition makes no primality test on the endpoint. -/
@@ -102,7 +102,7 @@ def pulseFactors (A : ℕ) : ℕ → List ℕ
   | 1 => []
   | k+2 => firstPulseOwner A (k+2) :: pulseFactors A ((k+2) / firstPulseOwner A (k+2))
 termination_by n => n
-decreasing_by exact quotient_lt _ _ (by lia)
+decreasing_by exact quotient_lt _ _ (Nat.le_add_left 2 k)
 
 theorem pulseFactors_eq (A n : ℕ) : pulseFactors A n = n.primeFactorsList := by
   induction n using Nat.strong_induction_on with
@@ -114,7 +114,7 @@ theorem pulseFactors_eq (A n : ℕ) : pulseFactors A n = n.primeFactorsList := b
       | zero => rw [pulseFactors, Nat.primeFactorsList_one]
       | succ k =>
         rw [pulseFactors, Nat.primeFactorsList_add_two,
-          ih _ (quotient_lt A (k+2) (by lia)), firstPulseOwner_eq (by lia : 2 ≤ k+2)]
+          ih _ (quotient_lt A (k+2) (Nat.le_add_left 2 k)), firstPulseOwner_eq (Nat.le_add_left 2 k)]
 
 /-- All exponent clocks above log₂(n) are silent at a positive coordinate. -/
 def clockDepth (A q n : ℕ) : ℕ :=
@@ -124,21 +124,21 @@ theorem clockDepth_eq {q n : ℕ} (A : ℕ) (hq : 2 ≤ q) (hn : 1 ≤ n) :
     clockDepth A q n = eDepthExec n q := by
   let v := eDepthExec n q
   obtain ⟨hd,hm⟩ := eDepthExec_spec hn hq
-  have hv : v ≤ n.log2 := (Nat.le_log2 (by lia)).mpr
+  have hv : v ≤ n.log2 := (Nat.le_log2 (by linarith)).mpr
     ((Nat.pow_le_pow_left hq v).trans (Nat.le_of_dvd hn hd))
   have he (e : ℕ) : q^e ∣ n ↔ e ≤ v := by
     refine ⟨fun hh => le_of_not_gt (fun h => hm ((pow_dvd_pow q (Nat.succ_le_of_lt h)).trans hh)), ?_⟩
     exact fun h => (pow_dvd_pow q h).trans hd
   have hf : (Finset.Icc 1 n.log2).filter (fun e => clockPulse A q e n = 1) = Finset.Icc 1 v := by
     ext e
-    simp only [Finset.mem_filter, Finset.mem_Icc, clockPulse_eq (by lia : 1 ≤ q)]
+    simp only [Finset.mem_filter, Finset.mem_Icc, clockPulse_eq (by linarith : 1 ≤ q)]
     by_cases h : q^e ∣ n
     · have hle := (he e).mp h
       simp [h, hle, hle.trans hv]
     · have hgt : v < e := lt_of_not_ge (fun hh => h ((he e).mpr hh))
       simp [h, hgt]
   rw [clockDepth, hf, Nat.card_Icc]
-  lia
+  exact Nat.add_sub_cancel v 1
 
 /-- Predict the entire RSC tuple by promoting the decoded cofactor along its owning
 Pven. Repeated prime factors advance the actual exponent on that same channel. -/
@@ -150,13 +150,13 @@ def pulseRSC (A : ℕ) : ℕ → IndexedRSC5Tuple
     let t := (k+2)/q
     promoteExponent5Tuple (clockDepth A q t) (pulseRSC A t)
 termination_by n => n
-decreasing_by exact quotient_lt _ _ (by lia)
+decreasing_by exact quotient_lt _ _ (Nat.le_add_left 2 k)
 
 theorem pulseRSC_eq (A n : ℕ) (hn : 1 ≤ n) : pulseRSC A n = ExactRSCBridge.bandDecodedIndexedRSC5 n := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     cases n with
-    | zero => lia
+    | zero => exact absurd hn (by norm_num)
     | succ n =>
       cases n with
       | zero => rw [pulseRSC]
@@ -164,9 +164,9 @@ theorem pulseRSC_eq (A n : ℕ) (hn : 1 ≤ n) : pulseRSC A n = ExactRSCBridge.b
         let n := k+2
         let q := firstPulseOwner A n
         let t := n/q
-        have hn₂ : 2 ≤ n := by dsimp [n]; lia
+        have hn₂ : 2 ≤ n := Nat.le_add_left 2 k
         have ho : q = n.minFac := firstPulseOwner_eq hn₂
-        have hq : q.Prime := ho ▸ Nat.minFac_prime (by lia)
+        have hq : q.Prime := ho ▸ Nat.minFac_prime (by linarith)
         have hprod : q*t = n := Nat.mul_div_cancel' (ho ▸ Nat.minFac_dvd n)
         have ht : 1 ≤ t := by by_contra! h; simp [Nat.lt_one_iff.mp h] at hprod
         have hd := (eDepthExec_spec ht hq.two_le).1
@@ -182,7 +182,7 @@ theorem pulse_support_eq (A n : ℕ) (hn : 1 ≤ n) :
     (pulseFactors A n).toFinset = ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n := by
   rw [pulseFactors_eq, Nat.toFinset_factors]
   ext p
-  exact (Nat.mem_primeFactors_of_ne_zero (by lia)).trans (mem_primeDivisorSupport_iff hn).symm
+  exact (Nat.mem_primeFactors_of_ne_zero (by linarith)).trans (mem_primeDivisorSupport_iff hn).symm
 
 open ExactSpecies.PrimeEX.PrimeExDefinitions (linExp sqExp cbExp)
 
@@ -225,12 +225,12 @@ and cofactor registers, quotient, slot, rail, ranks and Catalan-sign register. -
 theorem sampleFromPulses_eq (A n : ℕ) : sampleFromPulses A n = decodeFTDMSample A n := by
   by_cases h : n ≤ 1
   · simp [sampleFromPulses, h]
-  have h₂ : 2 ≤ n := by lia
-  have h₁ : 1 ≤ n := by lia
+  have h₂ : 2 ≤ n := not_le.mp h
+  have h₁ : 1 ≤ n := Nat.le_of_succ_le h₂
   let P := ExactSpecies.PrimeEX.DehydratingPrimeEx.primeSupportFinset n
   have primes {p : ℕ} (hp : p ∈ P) : p.Prime := ((mem_primeDivisorSupport_iff h₁).mp hp).1
   have hnP : P.Nonempty := ⟨n.minFac,(mem_primeDivisorSupport_iff h₁).mpr
-    ⟨Nat.minFac_prime (by lia),Nat.minFac_dvd n⟩⟩
+    ⟨Nat.minFac_prime (by linarith),Nat.minFac_dvd n⟩⟩
   let g := FlickerWaveform.ExactFlicker.gpfMaxPrime n
   have hg : g ∈ P := by simpa [g, FlickerWaveform.ExactFlicker.gpfMaxPrime, P, hnP] using P.max'_mem hnP
   have depth (f : ℕ → ℕ) :
@@ -270,7 +270,7 @@ theorem pulse_sample_fields {A n : ℕ} (S : ScopedFTDMCarrier A) (hn : n ∈ S.
     s.oscSample = Experimental.PrimeEX_oscilloscope.readBandOscilloscopeSample P n ∧
     s.lpfDivisor*s.lpfCofactor = n ∧ s.gpfDivisor*s.gpfCofactor = n := by
   have h₂ := S.h_pos n hn
-  have h₁ : 1 ≤ n := by lia
+  have h₁ : 1 ≤ n := Nat.le_of_succ_le h₂
   obtain ⟨hy,hz,hmul⟩ := c03_unitYV4_eq_minFac_and_unitZV4_eq_div h₂
   have hg := FTDMPulseLocalSet.decodeFTDMSample_reconstruct_and_rsc_sound (A := 1) le_rfl h₂
   rw [S.h_sample]
@@ -330,14 +330,14 @@ theorem forced_credit_of_mirror_pulse {A B E a r : ℕ} (L : ScopedFTDMCarrier A
   have ha₂ := L.h_pos a hl
   have hb₂ := U.h_pos (E-a) hu
   rw [firstPulseOwner_eq ha₂] at hmiss hlc
-  have hd : r ∣ E-a := by simpa [clockPulse_eq (by lia : 1 ≤ r)] using hpulse
+  have hd : r ∣ E-a := by simpa [clockPulse_eq (by linarith : 1 ≤ r)] using hpulse
   have hlp : ¬ a.Prime := fun h => hlc.ne h.minFac_eq
-  have hup : ¬ (E-a).Prime := fun h => ((Nat.dvd_prime h).mp hd).elim (by lia) hproper.ne
+  have hup : ¬ (E-a).Prime := fun h => ((Nat.dvd_prime h).mp hd).elim (fun hr1 => by linarith) hproper.ne
   have hne : a.minFac ≠ (E-a).minFac := by
     intro h
     have hd' : a.minFac ∣ E-a := h ▸ Nat.minFac_dvd _
     have sum := dvd_add (Nat.minFac_dvd a) hd'
-    exact hmiss (by rwa [Nat.add_sub_of_le (by lia : a ≤ E)] at sum)
+    exact hmiss (by rwa [Nat.add_sub_of_le (Nat.le_of_lt (Nat.lt_of_sub_pos (lt_of_lt_of_le Nat.two_pos hb₂)))] at sum)
   have owner {C x : ℕ} (S : ScopedFTDMCarrier C) (hx : x ∈ S.carrier) (hn : ¬ x.Prime) :
       sampleOwners (S.sampleAt x) = {x.minFac} := by
     have hs : (S.sampleAt x).species14 ≠ .P_A := fun h => hn ((sample_prime_iff S hx).mp h)
@@ -371,8 +371,8 @@ theorem pairedOwners_subset_sqrt {A B E H z a : ℕ} (L : ScopedFTDMCarrier A) (
     have heq : q = x.minFac := by simpa [sampleOwners, hsp, hd] using hh
     subst q
     exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hs.resolve_left (fun h => hnot h.2),
-      Nat.le_sqrt.mpr (by simpa only [sq] using (Nat.minFac_sq_le_self (by lia) hnot).trans hb)⟩,
-      Nat.minFac_prime (by lia)⟩
+      Nat.le_sqrt.mpr (by simpa only [sq] using (Nat.minFac_sq_le_self (by linarith) hnot).trans hb)⟩,
+      Nat.minFac_prime (by linarith)⟩
   intro q hq
   exact (Finset.mem_union.mp hq).elim (owner L hl hlo hsl) (owner U hu hhi hsu)
 
@@ -420,7 +420,7 @@ theorem pair_of_ftdm_energy {A B E credit : ℕ} (L : ScopedFTDMCarrier A) (U : 
   have hb := paired_channel_balance L U R Q hR hQ
   have hh := FirstIncidenceCapacity.hits_lt_of_energy_lt Q
     (fun q => (pairedChannel L U E R q).card) k mean hs hk he
-  obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0 < (R.filter (fun a => a.Prime ∧ (E-a).Prime)).card by lia)
+  obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0 < (R.filter (fun a => a.Prime ∧ (E-a).Prime)).card by linarith)
   obtain ⟨ha,hl,hu⟩ := Finset.mem_filter.mp ha
   exact ⟨a,ha,(sample_prime_iff L (hR a ha).1).mpr hl,(sample_prime_iff U (hR a ha).2).mpr hu⟩
 
@@ -439,7 +439,7 @@ theorem pulse_pairs_le_MUR {A B M : ℕ} (L : ScopedFTDMCarrier A) (U : ScopedFT
 
 theorem pulse_species_prime_iff (A n : ℕ) (hn : 2 ≤ n) :
     classify5Tuple (pulseRSC A n) = .P_A ↔ n.Prime := by
-  rw [pulseRSC_eq A n (by lia), (ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical (by lia : 1 ≤ n)).1]
+  rw [pulseRSC_eq A n (Nat.le_of_succ_le hn), (ExactRSCBridge.ftdm_band_decoded_rsc_eq_canonical (Nat.le_of_succ_le hn)).1]
   exact FlickerWaveform.ExactSpeciesBridge.exactSpeciesOf_eq_PA_iff_prime hn
 
 /-- Full unordered Goldbach carrier, including the diagonal and small prime seeds. -/
@@ -453,12 +453,16 @@ theorem pulsePrimePairs_iff_goldbach (A B E : ℕ) :
   · rintro ⟨a,ha⟩
     obtain ⟨hi,hl,hu⟩ := Finset.mem_filter.mp ha
     obtain ⟨h₂,hm⟩ := Finset.mem_Icc.mp hi
+    have h2a : a + a ≤ E := by linarith [Nat.div_mul_le_self E 2]
+    have hle : a ≤ E - a := Nat.le_sub_of_add_le h2a
     exact ⟨⟨a,E-a,(pulse_species_prime_iff A a h₂).mp hl,
-      (pulse_species_prime_iff B (E-a) (by lia)).mp hu,by lia,by lia⟩⟩
+      (pulse_species_prime_iff B (E-a) (h₂.trans hle)).mp hu,hle,
+      Nat.add_sub_of_le (hm.trans (Nat.div_le_self E 2))⟩⟩
   · rintro ⟨⟨a,b,hp,hq,hle,rfl⟩⟩
     change a.Prime at hp
     change b.Prime at hq
-    refine ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hp.two_le,by lia⟩,
+    refine ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hp.two_le,
+      (Nat.le_div_iff_mul_le Nat.two_pos).mpr (by linarith)⟩,
       (pulse_species_prime_iff A a hp.two_le).mpr hp,?_⟩⟩
     rw [Nat.add_sub_cancel_left]
     exact (pulse_species_prime_iff B b hq.two_le).mpr hq
@@ -483,7 +487,10 @@ theorem mur_and_witness_from_pulses (A B M : ℕ) (hM : 7 ≤ M) :
     intro r hr
     have hb := Finset.mem_range.mp (Finset.mem_filter.mp hr).1
     change r < M-6 at hb
-    exact and_congr (pulse_species_prime_iff A (M-r) (by lia)) (pulse_species_prime_iff B (M+r) (by lia))
+    have hM6 : M - 6 + 6 = M := Nat.sub_add_cancel (by linarith)
+    have hrM : r ≤ M := (le_of_lt hb).trans (Nat.sub_le M 6)
+    have hsub : M - r + r = M := Nat.sub_add_cancel hrM
+    exact and_congr (pulse_species_prime_iff A (M-r) (by linarith)) (pulse_species_prime_iff B (M+r) (by linarith))
   exact ⟨hm,hm.trans (MURPlacements.MUR_count_eq_parabolic_semiprimes hM)⟩
 
 end

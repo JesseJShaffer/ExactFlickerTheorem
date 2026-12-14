@@ -1,0 +1,160 @@
+{
+  "all_checks_ok": true,
+  "corridor": {
+    "additive_divisor_checks": 420,
+    "base_211_prime": true,
+    "k3_owner": 29,
+    "k_tested": [
+      1,
+      20
+    ],
+    "physical_offsets": [
+      200,
+      220
+    ]
+  },
+  "cubic_banks": [
+    {
+      "X": 7,
+      "bank_count": 12,
+      "composite_product_count": 25,
+      "open_left_bank_debit": 24,
+      "open_left_prime_count": 53,
+      "open_left_window": [
+        49,
+        342
+      ],
+      "rough_count": 78
+    },
+    {
+      "X": 11,
+      "bank_count": 26,
+      "composite_product_count": 90,
+      "open_left_bank_debit": 89,
+      "open_left_prime_count": 187,
+      "open_left_window": [
+        121,
+        1330
+      ],
+      "rough_count": 277
+    },
+    {
+      "X": 13,
+      "bank_count": 34,
+      "composite_product_count": 131,
+      "open_left_bank_debit": 130,
+      "open_left_prime_count": 288,
+      "open_left_window": [
+        169,
+        2196
+      ],
+      "rough_count": 419
+    }
+  ],
+  "finite_scope": "only stated X, k and N; Lean carries universal identities",
+  "full_carrier": true,
+  "max_target": 187241,
+  "native_operator_receipts": {
+    "additive_first_strike_events": 371807,
+    "bank_product_rows": 246,
+    "discarded_433_slots": 186809
+  },
+  "prime_bank_max": 433,
+  "prime_source_count": 84,
+  "shells": [
+    {
+      "N": 67,
+      "head": 8,
+      "rail_upper_bounds": {
+        "1": {
+          "after_chiral_bank": 7,
+          "after_head_clear": 15,
+          "after_total_species_bound": 15,
+          "chiral_species_debit": 8,
+          "unconstrained_odd_slots": 33
+        },
+        "3": {
+          "after_chiral_bank": 8,
+          "after_head_clear": 15,
+          "after_total_species_bound": 15,
+          "chiral_species_debit": 7,
+          "unconstrained_odd_slots": 34
+        }
+      },
+      "rough_odd_count": 30,
+      "shell": [
+        4489,
+        4623
+      ],
+      "species": {
+        "prime": 15,
+        "semiprime": 15
+      },
+      "total_prime_count": 15
+    },
+    {
+      "N": 193,
+      "head": 13,
+      "rail_upper_bounds": {
+        "1": {
+          "after_chiral_bank": 24,
+          "after_head_clear": 36,
+          "after_total_species_bound": 36,
+          "chiral_species_debit": 12,
+          "unconstrained_odd_slots": 96
+        },
+        "3": {
+          "after_chiral_bank": 17,
+          "after_head_clear": 37,
+          "after_total_species_bound": 37,
+          "chiral_species_debit": 20,
+          "unconstrained_odd_slots": 97
+        }
+      },
+      "rough_odd_count": 73,
+      "shell": [
+        37249,
+        37635
+      ],
+      "species": {
+        "prime": 41,
+        "repeated_triprime": 2,
+        "semiprime": 28,
+        "squarefree_triprime": 2
+      },
+      "total_prime_count": 41
+    },
+    {
+      "N": 300,
+      "head": 17,
+      "rail_upper_bounds": {
+        "1": {
+          "after_chiral_bank": 23,
+          "after_head_clear": 55,
+          "after_total_species_bound": 55,
+          "chiral_species_debit": 32,
+          "unconstrained_odd_slots": 150
+        },
+        "3": {
+          "after_chiral_bank": 33,
+          "after_head_clear": 55,
+          "after_total_species_bound": 55,
+          "chiral_species_debit": 22,
+          "unconstrained_odd_slots": 150
+        }
+      },
+      "rough_odd_count": 110,
+      "shell": [
+        90000,
+        90600
+      ],
+      "species": {
+        "prime": 56,
+        "repeated_triprime": 1,
+        "semiprime": 49,
+        "squarefree_triprime": 4
+      },
+      "total_prime_count": 56
+    }
+  ]
+}

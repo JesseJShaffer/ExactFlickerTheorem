@@ -780,7 +780,5 @@ theorem schurContraction_pickPSD_and_900_bisected_li_weld :
 
 end
 
-#print axioms schur_1917_contraction_and_iterated_params
-#print axioms schurContraction_pickPSD_and_900_bisected_li_weld
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SchurContractionAndGrenanderSzegoLimitEngine

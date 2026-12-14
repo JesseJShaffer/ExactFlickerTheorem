@@ -156,18 +156,5 @@ theorem principal_chord_excess (a b v : ℝ) :
 
 end
 
-#print axioms combinedFrequency_zero
-#print axioms all_families_iff_combined_real
-#print axioms combinedFrequency_order
-#print axioms residue_denominator
-#print axioms reciprocal_three_moments
-#print axioms all_families_of_dirichlet_right
-#print axioms chord_tent
-#print axioms chord_tent_le
-#print axioms finite_chord_debit
-#print axioms inside_cell_floor
-#print axioms quartic_anchor_width
-#print axioms quartic_gap_width
-#print axioms principal_chord_excess
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PrimeRailCombinedFrequencyAndTentEngine

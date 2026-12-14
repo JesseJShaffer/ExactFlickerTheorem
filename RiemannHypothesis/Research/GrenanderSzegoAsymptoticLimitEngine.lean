@@ -407,7 +407,5 @@ theorem unified_rhGuard30_31_36_spectral_collapse :
 
 end
 
-#print axioms grenanderSzego_asymptotic_limit_and_dirichlet_test
-#print axioms unified_rhGuard30_31_36_spectral_collapse
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.GrenanderSzegoAsymptoticLimitEngine

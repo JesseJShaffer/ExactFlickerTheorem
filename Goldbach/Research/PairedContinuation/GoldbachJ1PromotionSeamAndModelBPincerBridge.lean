@@ -332,9 +332,5 @@ theorem chiral_catalan_pincer_to_j1_and_gateA4_separated_bridge
   have htr := omc_smooth_catalan_j1_and_gateA4_transfer
   exact ⟨⟨hcat.1.1, hcat.2.2.2⟩, htr.1, htr.2.1, htr.2.2.1, htr.2.2.2⟩
 
-#print axioms indexedRSC5Of_B_add_ell_eq_zero_iff_squarefree
-#print axioms cubic_rough_powered_complement_eq_prime_sq_and_modelB_annihilation
-#print axioms stepOMC_zero_persistence_and_promotion_seam_bridge
-#print axioms chiral_catalan_pincer_to_j1_and_gateA4_separated_bridge
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.GoldbachJ1PromotionSeamAndModelBPincerBridge

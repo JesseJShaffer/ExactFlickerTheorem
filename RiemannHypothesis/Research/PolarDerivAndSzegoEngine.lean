@@ -648,8 +648,5 @@ theorem szegoComp_hyperbolic_of_allPos {d : ℕ} {A B : Polynomial ℝ}
 
 end
 
-#print axioms polarDeriv_preserves_noUpperRoots
-#print axioms szegoComp_hyperbolic_of_allNeg
-#print axioms szegoComp_hyperbolic_of_allPos
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PolarDerivAndSzegoEngine

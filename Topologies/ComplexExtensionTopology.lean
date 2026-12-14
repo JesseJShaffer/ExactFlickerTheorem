@@ -89,9 +89,5 @@ theorem gaussIntToComplex_conj (z : GaussInt) :
 
 end
 
-#print axioms signedComplexGridEmbed_coe_nat
-#print axioms signedComplexGridEmbed_injective
-#print axioms gaussIntToComplex_injective
-#print axioms gaussIntToComplex_conj
 
 end ExactFlickerTheorem.Topologies.ComplexExtensionTopology

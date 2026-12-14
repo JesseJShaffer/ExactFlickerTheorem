@@ -1,0 +1,132 @@
+{
+  "P6_local_odd": {
+    "PA": 3,
+    "global_square_bearing": 95,
+    "odd_rows": 2320
+  },
+  "addresses": 7854,
+  "band3": {
+    "P_B": 445,
+    "SQ_A": 17
+  },
+  "character_coverage": {
+    "(-15, 15)": {
+      "distinct_modes_using_dual_representatives": 450,
+      "distinct_modes_using_primal_representatives": 450,
+      "nontrivial_modes_exact_zero": 449,
+      "physical_slots": 450
+    },
+    "(-5, 5)": {
+      "distinct_modes_using_dual_representatives": 50,
+      "distinct_modes_using_primal_representatives": 50,
+      "nontrivial_modes_exact_zero": 49,
+      "physical_slots": 50
+    },
+    "(1, 3)": {
+      "distinct_modes_using_dual_representatives": 10,
+      "distinct_modes_using_primal_representatives": 9,
+      "nontrivial_modes_exact_zero": 9,
+      "physical_slots": 10
+    }
+  },
+  "coarse_species": 9,
+  "controlled_mutation": {
+    "P1_and_P3_entire_outputs_unchanged": true,
+    "P2_radial_inputs_unchanged": true,
+    "physical_reconstruction_failures": [
+      {
+        "address": [
+          5,
+          0
+        ],
+        "reconstructed": [
+          3,
+          4
+        ]
+      },
+      {
+        "address": [
+          3,
+          4
+        ],
+        "reconstructed": [
+          5,
+          0
+        ]
+      }
+    ]
+  },
+  "cutoff_at_m8": {
+    "additional_source_count": 0,
+    "exact": 128,
+    "v2": 129
+  },
+  "fine_species": 14,
+  "nine_channel_Gaussian_source_lift": {
+    "matched_coefficients_by_species": {
+      "PS_C": 7,
+      "PS_PA": 4,
+      "PS_PB": 11,
+      "PS_P_C": 28,
+      "PS_P_SQ": 75,
+      "PS_P_SQ_C": 38,
+      "PS_SQ": 31,
+      "PS_SQ_C": 28,
+      "PS_UNIT": 1
+    },
+    "norm_limit": 10000,
+    "physical_rows": 229,
+    "physical_sources": [
+      [
+        [
+          1,
+          1
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        0
+      ],
+      [
+        [
+          2,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          3,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  "norm_fine_coarse_phase_cells": 2943,
+  "original_probes_exact_payload_match": {
+    "V2_P1_native_flicker_gw_and_voronoi": true,
+    "V2_P2_2d_dynamic_gamorial_and_odd_species": true,
+    "V2_P3_omega_flattening_and_pythagorean_dft": true,
+    "V2_P4_final_solution_countercases": true
+  },
+  "physical_twist_at_norm25": {
+    "PS_PB": [
+      0,
+      1
+    ],
+    "PS_SQ": [
+      0,
+      0
+    ]
+  },
+  "same_observable_regrouped_by_fine_and_coarse_species_abs_error": {
+    "2500": "2.14390411135243e-5",
+    "5000": "8.72880875181972e-6",
+    "10000": "4.02586368977444e-6"
+  }
+}

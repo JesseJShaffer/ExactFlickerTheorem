@@ -329,6 +329,5 @@ theorem chi4_prefix_100_to_119_deg4_jensen_hyperbolic (n : ℕ) (hlo : 100 ≤ n
 
 end
 
-#print axioms chi4_prefix_100_to_119_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4QuarticPrefixBands100To119

@@ -684,10 +684,5 @@ theorem tierB_combine_pos_p8 {D : ℕ} (hD : 1 ≤ D) {s_lo pen L_tot : ℝ}
 
 end
 
-#print axioms m2_neg_box_p8
-#print axioms even_gap_tail_crossover_engine
-#print axioms even_antideriv_p8
-#print axioms odd_antideriv_p8
-#print axioms tierB_combine_pos_p8
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedSiegelAntiderivEngineP8

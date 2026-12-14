@@ -35,7 +35,7 @@ theorem greatest_factor_supply {E Z : ℕ} (S : Finset ℕ) (q r : ℕ → ℕ)
     have h2 := (rows b ht).target
     rw [he,eq] at h1
     rw [hf] at h2
-    omega
+    exact Nat.add_right_cancel (h1.trans h2.symm)
 
 theorem greatest_factor_prime_cap {E Z H : ℕ} (S : Finset ℕ) (q r : ℕ → ℕ)
     (rows : ∀ a∈S, Row E Z a (q a) (r a)) (bound : ∀ a∈S, q a≤H) :
@@ -115,7 +115,8 @@ private theorem outside_heavy {A E k : ℕ} (X P : Finset ℕ)
         simp [empty]
       · have less : ¬k≤(X.filter fun x => upperOwner A E x=p).card :=
           fun h => hh (Finset.mem_filter.mpr ⟨hp,h⟩)
-        exact (Finset.card_le_card (Finset.filter_subset_filter _ sub)).trans (by omega)
+        exact (Finset.card_le_card (Finset.filter_subset_filter _ sub)).trans
+          (Nat.le_sub_one_of_lt (Nat.lt_of_not_ge less))
     _ = _ := by simp
 
 /-- If avoiding any small reciprocal list still supplies more distinct GPFs
@@ -137,7 +138,7 @@ theorem pair_or_heavy_mass {A E Z H k : ℕ} (hA : 0<A) (X : Finset ℕ) (τ : �
       have ht := h.target
       have hxq : x≤q*x := by simpa using Nat.mul_le_mul_right x h.least.pos
       have ha := h.input.two_le
-      rw [upperOwner_eq hA (by omega)]
+      rw [upperOwner_eq hA (Nat.add_comm x 2 ▸ (Nat.add_le_add ha hxq).trans ht.le)]
       obtain ⟨hs,hu,_⟩ := failed_transfer_owner hA h (Or.inr rfl) (fun hw => hit ⟨x,hw⟩)
       exact ⟨Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr (mem_sources.mpr
         ⟨early x hx _ hs,(mem_squareStrikes.mp hs).1⟩),hu⟩,hs⟩

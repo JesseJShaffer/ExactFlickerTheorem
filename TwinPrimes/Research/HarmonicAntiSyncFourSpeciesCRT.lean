@@ -838,15 +838,5 @@ theorem primorial_reciprocal_silence_and_active_band_cutoff
 
 end
 
-#print axioms seed_alignment_2_3_4_and_four_species_twin_split
-#print axioms affine_single_prime_full_period_counts
-#print axioms crt_periodic_filter_card_prod
-#print axioms harmonic_crt_exact_counts_and_periodic_non_extinction
-#print axioms finset_bernoulli_prod_one_sub_ge
-#print axioms even_recip_sq_sum_lt_tail
-#print axioms prime_tail_anti_synchronization_product_floor
-#print axioms harmonic_full_period_covariance_anti_synchronization_floor
-#print axioms four_species_both_twin_rails_anti_synchronized
-#print axioms primorial_reciprocal_silence_and_active_band_cutoff
 
 end ExactFlickerTheorem.TwinPrimes.Research.HarmonicAntiSyncFourSpeciesCRT

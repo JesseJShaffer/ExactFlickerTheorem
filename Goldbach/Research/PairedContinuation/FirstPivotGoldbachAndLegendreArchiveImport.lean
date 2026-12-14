@@ -1,4 +1,5 @@
 import Goldbach.Research.PairedContinuation.FirstPivotMobiusEngineArchiveImport
+import Mathlib.Data.Nat.Factorial.Basic
 
 set_option autoImplicit false
 
@@ -412,7 +413,7 @@ theorem factorialCosetSteppingSurvivalGate_of_r027 {N₀ : ℕ} (hN : 3 ≤ N₀
         change (k + 1) * factorialExec k = (k + 1) * Nat.factorial k
         rw [ih]
     rw [hfac_eq N₀]
-    exact le_trans (by norm_num : 6 ≤ Nat.factorial 3) (Nat.factorial_le hN)
+    exact le_trans (Nat.le_refl 6 : 6 ≤ Nat.factorial 3) (Nat.factorial_le hN)
   have hE6 : 6 ≤ E := by nlinarith
   have hmod : E % 2 = 0 := Nat.mod_eq_zero_of_dvd hEven
   obtain ⟨z, D, hcub, hD, hpos⟩ := hcert E hE hEven
@@ -543,18 +544,5 @@ theorem exists_legendre_prime_of_r027_pos {n D : ℕ} (hn : 1 ≤ n) (hD : 1 ≤
   obtain ⟨hlo, hhi⟩ := Finset.mem_Ioo.mp hI
   exact ⟨p, hlo, hhi, hpr⟩
 
-#print axioms r023_cubic_cofactor_prime_iff_wheel_clear
-#print axioms r019c_cubic_prime_or_rough_semiprime
-#print axioms r020c_cubic_source_minus_upper_le_goldbach
-#print axioms r025_cofactor_big_conductor_empty
-#print axioms r025_source_big_conductor_singleton
-#print axioms r027_goldbach_master_chain
-#print axioms hasGoldbachPair_of_r027_pos
-#print axioms binary_goldbach_of_r027_above_fact7_sq
-#print axioms binary_goldbach_of_r027_above_fact6_sq
-#print axioms legendre_shell_prime_iff_coprime
-#print axioms legendre_conductor_gt_two_n_at_most_one
-#print axioms legendre_firstPivot_group_lower_le_primeCount
-#print axioms exists_legendre_prime_of_r027_pos
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.FirstPivotGoldbachAndLegendreArchiveImport

@@ -812,6 +812,5 @@ theorem dirichlet_chiNeg8_all_n_turan_and_deg2_jensen_hyperbolic (n : ℕ) :
 
 end
 
-#print axioms dirichlet_chiNeg8_all_n_turan_and_deg2_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi8OddAllNTuranJensenTheorem

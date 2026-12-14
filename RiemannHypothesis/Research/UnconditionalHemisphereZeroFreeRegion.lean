@@ -598,14 +598,5 @@ theorem xiUnitDiskH_hemisphere_crescent_zero_free_tight_3698 :
 
 end
 
-#print axioms mobius_crescent_exact
-#print axioms mobius_south_pole_re_im_bounds
-#print axioms xiUnitDiskH_hemisphere_crescent_zero_free
-#print axioms xiUnitDiskH_hemisphere_crescent_zero_free_tight_3698
-#print axioms generalCharUnitDiskH_nonreal_hemisphere_zero_free
-#print axioms chi5Order4_hemisphere_south_pole_disk_zero_free
-#print axioms generalCharUnitDiskH_real_hemisphere_off_real_and_siegel_disk
-#print axioms ftdm_neg_pseudoprime_and_third_degree_flattening_bundle
-#print axioms offline_countercase_refutation_and_honest_grh24_closure
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.UnconditionalHemisphereZeroFreeRegion

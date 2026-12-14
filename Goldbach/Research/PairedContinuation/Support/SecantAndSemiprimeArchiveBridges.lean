@@ -56,10 +56,10 @@ theorem secant_chord_hypotenuse_and_advance_identities {M R₁ R₂ k : ℕ}
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h12
   obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le h2M
   unfold secantProduct
-  have hsub1 : R₁ + d + s - R₁ = d + s := by lia
-  have hsub2 : R₁ + d + s - (R₁ + d) = s := by lia
-  have hsub3 : R₁ + d + s + k - (R₁ + k) = d + s := by lia
-  have hsub4 : R₁ + d - R₁ = d := by lia
+  have hsub1 : R₁ + d + s - R₁ = d + s := by apply Nat.sub_eq_of_eq_add; ring
+  have hsub2 : R₁ + d + s - (R₁ + d) = s := by apply Nat.sub_eq_of_eq_add; ring
+  have hsub3 : R₁ + d + s + k - (R₁ + k) = d + s := by apply Nat.sub_eq_of_eq_add; ring
+  have hsub4 : R₁ + d - R₁ = d := by apply Nat.sub_eq_of_eq_add; ring
   rw [hsub1, hsub2, hsub3, hsub4]
   refine ⟨?_, ?_, ?_⟩
   · apply Nat.sub_eq_of_eq_add; ring
@@ -76,11 +76,11 @@ theorem intra_ray_cofactor_secant_chord (M q k₁ k₂ : ℤ) :
 theorem dilated_fixed_source_open_gap {B q₁ q₂ e : ℕ} (hq : q₁ < q₂) (he : 1 ≤ e) :
     B * q₂ ^ e - B * q₁ ^ e - 1 = B * (q₂ ^ e - q₁ ^ e) - 1 ∧
     B * (q₂ ^ e - q₁ ^ e) ≥ B := by
-  have hpow_lt : q₁ ^ e < q₂ ^ e := Nat.pow_lt_pow_left hq (by lia)
+  have hpow_lt : q₁ ^ e < q₂ ^ e := Nat.pow_lt_pow_left hq (by intro h; linarith)
   have hdiff : B * q₂ ^ e - B * q₁ ^ e = B * (q₂ ^ e - q₁ ^ e) := by
     rw [Nat.mul_sub_left_distrib]
   refine ⟨by rw [hdiff], ?_⟩
-  have hge1 : 1 ≤ q₂ ^ e - q₁ ^ e := by lia
+  have hge1 : 1 ≤ q₂ ^ e - q₁ ^ e := Nat.succ_le_of_lt (Nat.sub_pos_of_lt hpow_lt)
   nlinarith
 
 -- ============================================================================
@@ -101,8 +101,8 @@ theorem semiprime_sum_map_well_defined {p₁ q₁ p₂ q₂ : ℕ}
   · have heq : p₁ = q₂ := (Nat.prime_dvd_prime_iff_eq hp₁ hq₂).mp hp1q2
     subst heq
     have hq : q₁ = p₂ := Nat.mul_left_cancel hp₁.pos (by linarith [mul_comm p₂ p₁])
-    have hp2_eq : p₂ = p₁ := le_antisymm (by lia) (by lia)
-    exact ⟨hp2_eq.symm, by lia, by lia⟩
+    have hp2_eq : p₂ = p₁ := le_antisymm h2 (by rw [← hq]; exact h1)
+    exact ⟨hp2_eq.symm, by rw [hq, hp2_eq], by rw [hq, hp2_eq]⟩
 
 /-- **Role 1 — Exact GPF Semiprime Shell Cardinality:**
     At prime `g`, the products `p * g` for primes `p ≤ g` are pairwise distinct, so the
@@ -131,11 +131,10 @@ theorem rough_semiprime_obstruction_witnesses_smaller_even {M q t : ℕ}
   have hB_pos : 0 < B := Nat.succ_pos _
   have hpair : HasGoldbachPair (q + t) := by
     refine ⟨q, hq_pr.two_le, ?_, hq_pr, ?_⟩
-    · have : 2 * q ≤ q + t := by lia
-      exact (Nat.le_div_iff_mul_le (by norm_num)).mpr (by lia)
+    · exact (Nat.le_div_iff_mul_le (by norm_num)).mpr (by linarith)
     · rw [Nat.add_sub_cancel_left]
       exact ht_pr
-  have hlo : 2 * B ≤ q + t := by lia
+  have hlo : 2 * B ≤ q + t := by linarith
   have hquad : B * (q + t) ≤ B ^ 2 + q * t := by
     obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le hB_le_q
     obtain ⟨b, rfl⟩ := Nat.exists_eq_add_of_le (le_trans hB_le_q hqt)
@@ -143,10 +142,10 @@ theorem rough_semiprime_obstruction_witnesses_smaller_even {M q t : ℕ}
   have hmul_hi : B * (q + t - B) ≤ 2 * M - 3 := by
     rw [Nat.mul_sub_left_distrib]
     have hB2 : B * B = B ^ 2 := by ring
-    lia
+    exact Nat.sub_le_iff_le_add.mpr (by linarith)
   have hdiv_hi : q + t - B ≤ (2 * M - 3) / B :=
     (Nat.le_div_iff_mul_le hB_pos).mpr (by simpa [Nat.mul_comm] using hmul_hi)
-  exact ⟨hpair, hlo, by lia⟩
+  exact ⟨hpair, hlo, by linarith [Nat.sub_le_iff_le_add.mp hdiv_hi]⟩
 
 -- ============================================================================
 -- Section 3: Unrestricted OMC Pincer Mod-420 Cube-Exclusion (`48 / 210`)
@@ -171,7 +170,7 @@ private theorem countBoolIco_le_one (f : ℕ → Bool) {lo len : ℕ} (hlen : le
       ((Finset.Ico lo (lo + len)).filter (fun x => f x = true)).card := by
   rcases Nat.eq_zero_or_pos len with rfl | hpos
   · simp
-  · have hlen1 : len = 1 := by lia
+  · have hlen1 : len = 1 := le_antisymm hlen (Nat.succ_le_of_lt hpos)
     subst hlen1
     simp only [Nat.one_ne_zero, ↓reduceIte, Nat.Ico_succ_singleton, Finset.filter_singleton]
     cases hf : f lo <;> simp
@@ -193,28 +192,42 @@ private theorem countBoolIco_eq_card (f : ℕ → Bool) :
       have hpow : 2 ^ (fuel + 1) = 2 * 2 ^ fuel := by ring
       have hhalf_le : half ≤ 2 ^ fuel := by
         have : 2 * half ≤ len := Nat.mul_div_le len 2
-        lia
+        linarith
       have hrem_le : len - half ≤ 2 ^ fuel := by
-        have : len ≤ 2 * half + 1 := by
-          have hdiv := Nat.div_add_mod len 2
-          have hmod := Nat.mod_lt len (by norm_num : 0 < 2)
-          lia
-        lia
+        have hdiv : 2 * half + len % 2 = len := Nat.div_add_mod len 2
+        rcases Nat.mod_two_eq_zero_or_one len with h0 | h1
+        · have hsub : len - half = half := by
+            apply Nat.sub_eq_of_eq_add; rw [← hdiv, h0]; ring
+          rw [hsub]; exact hhalf_le
+        · have hsub : len - half = half + 1 := by
+            apply Nat.sub_eq_of_eq_add; rw [← hdiv, h1]; ring
+          have hlt : half < 2 ^ fuel := lt_of_le_of_ne hhalf_le (by intro heq; linarith)
+          rw [hsub]; exact Nat.succ_le_of_lt hlt
       have hhalf_le_len : half ≤ len := Nat.div_le_self len 2
       have ih1 := countBoolIco_eq_card f fuel lo half hhalf_le
       have ih2 := countBoolIco_eq_card f fuel (lo + half) (len - half) hrem_le
       rw [ih1, ih2]
+      have hlen_eq : lo + half + (len - half) = lo + len := by
+        rw [Nat.add_assoc, Nat.add_sub_of_le hhalf_le_len]
       have hunion : Finset.Ico lo (lo + len) =
           Finset.Ico lo (lo + half) ∪ Finset.Ico (lo + half) (lo + half + (len - half)) := by
+        rw [hlen_eq]
         ext x
         simp only [Finset.mem_Ico, Finset.mem_union]
-        lia
+        constructor
+        · rintro ⟨h1, h2⟩
+          rcases lt_or_ge x (lo + half) with hlt | hge
+          · exact Or.inl ⟨h1, hlt⟩
+          · exact Or.inr ⟨hge, h2⟩
+        · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+          · exact ⟨h1, lt_of_lt_of_le h2 (Nat.add_le_add_left hhalf_le_len lo)⟩
+          · exact ⟨le_trans (Nat.le_add_right lo half) h1, h2⟩
       have hdisj : Disjoint (Finset.Ico lo (lo + half))
           (Finset.Ico (lo + half) (lo + half + (len - half))) := by
         rw [Finset.disjoint_left]
         intro x h1 h2
         simp only [Finset.mem_Ico] at h1 h2
-        lia
+        linarith [h1.2, h2.1]
       rw [hunion, Finset.filter_union,
         Finset.card_union_of_disjoint (Finset.disjoint_filter_filter hdisj)]
 
@@ -343,11 +356,11 @@ theorem deterministic_first_pair_extractor {J : ℕ → ℕ} {E M : ℕ} (hME : 
     have ha' := (firstWin_eq_one_iff J a).mp hwa
     have hb' := (firstWin_eq_one_iff J b).mp hwb
     rcases lt_trichotomy a b with hlt | rfl | hgt
-    · have := hb'.2 a (Finset.mem_Ico.mpr ⟨ha2, hlt⟩)
-      lia
+    · have h0 := hb'.2 a (Finset.mem_Ico.mpr ⟨ha2, hlt⟩)
+      rw [ha'.1] at h0; cases h0
     · rfl
-    · have := ha'.2 b (Finset.mem_Ico.mpr ⟨hb2, hgt⟩)
-      lia
+    · have h0 := ha'.2 b (Finset.mem_Ico.mpr ⟨hb2, hgt⟩)
+      rw [hb'.1] at h0; cases h0
   by_cases hex : ∃ a ∈ Finset.Icc 2 M, J a = 1
   · set S := (Finset.Icc 2 M).filter (fun a => J a = 1)
     have hSne : S.Nonempty := by
@@ -364,8 +377,8 @@ theorem deterministic_first_pair_extractor {J : ℕ → ℕ} {E M : ℕ} (hME : 
       rcases h01 b hbIcc with h0 | h1
       · exact h0
       · have hbS : b ∈ S := Finset.mem_filter.mpr ⟨hbIcc, h1⟩
-        have := Finset.min'_le S b hbS
-        lia
+        have hle : m ≤ b := Finset.min'_le S b hbS
+        exfalso; linarith
     have hwm : firstWin J m = 1 := (firstWin_eq_one_iff J m).mpr ⟨hmJ, hm_min⟩
     have hw_other : ∀ a ∈ Finset.Icc 2 M, a ≠ m → firstWin J a = 0 := by
       intro a ha hne
@@ -396,7 +409,10 @@ theorem deterministic_first_pair_extractor {J : ℕ → ℕ} {E M : ℕ} (hME : 
     have hflag0 : succFlag J M = 0 := by
       unfold succFlag
       exact Finset.sum_eq_zero hw0
-    refine ⟨hsum, ⟨fun h1 => by lia, fun h => False.elim (hex h)⟩, fun h1 => by lia⟩
+    refine ⟨hsum,
+      ⟨fun h1 => by rw [hflag0] at h1; exact False.elim (Nat.zero_ne_one h1),
+       fun h => False.elim (hex h)⟩,
+      fun h1 => by rw [hflag0] at h1; exact False.elim (Nat.zero_ne_one h1)⟩
 
 -- ============================================================================
 -- Section 5: Fibonacci Coordinates, Cassini Lock & Pisano Mod-420 Period `240`
@@ -409,7 +425,7 @@ theorem cassini_radius_lock :
     ∀ n : ℕ, 1 ≤ n →
       (fibNat (n + 1) : ℤ) * (fibNat (n - 1) : ℤ) - (fibNat n : ℤ) ^ 2 = (-1 : ℤ) ^ n ∧
       ((fibNat (n - 1) : ℤ) ^ 2) ≡ (-1 : ℤ) ^ n [ZMOD (fibNat n : ℤ)]
-  | 0, h => by lia
+  | 0, h => by exfalso; linarith
   | 1, _ => by
     have h1 : (fibNat 2 : ℤ) * (fibNat 0 : ℤ) - (fibNat 1 : ℤ) ^ 2 = (-1 : ℤ) ^ 1 := by
       norm_num [fibNat]
@@ -452,32 +468,37 @@ theorem fibonacci_centered_coordinates_cover {M : ℕ} (hM : 2 ≤ M) :
       | succ j ih =>
         rw [show j + 1 + 2 = (j + 1) + 2 by ring, fibNat_add_two]
         have hpos : 1 ≤ fibNat (j + 1) := fibNat_pos (Nat.succ_pos j)
-        lia
-    exact ⟨M + 3, by have := hle (M + 1); lia⟩
+        rw [show j + 1 + 1 = j + 2 by ring]
+        exact Nat.add_le_add ih hpos
+    exact ⟨M + 3, by
+      have h := hle (M + 1)
+      rw [show M + 1 + 2 = M + 3 by ring] at h
+      linarith⟩
   classical
   set k := Nat.find hgt
   have hk_gt : M < fibNat k := Nat.find_spec hgt
   have hk4 : 4 ≤ k := by
     by_contra hlt
-    have hk_le3 : k ≤ 3 := by lia
+    have hk_le3 : k ≤ 3 := Nat.le_of_lt_succ (Nat.lt_of_not_ge hlt)
     interval_cases k
     · norm_num [fibNat] at hk_gt
-    · norm_num [fibNat] at hk_gt; lia
-    · norm_num [fibNat] at hk_gt; lia
+    · norm_num [fibNat] at hk_gt; linarith
+    · norm_num [fibNat] at hk_gt; linarith
     · have hf3 : fibNat 3 = 2 := by norm_num [fibNat]
-      rw [hf3] at hk_gt; lia
+      rw [hf3] at hk_gt; linarith
   set n := k - 1
-  have hn3 : 3 ≤ n := by lia
-  have hkn : k = n + 1 := by lia
-  have hle_M : fibNat n ≤ M := Nat.le_of_not_lt (Nat.find_min hgt (by lia))
+  have hkn : k = n + 1 := (Nat.sub_add_cancel (by linarith : 1 ≤ k)).symm
+  have hn3 : 3 ≤ n := by linarith
+  have hle_M : fibNat n ≤ M := Nat.le_of_not_lt (Nat.find_min hgt (by change n < k; linarith))
   have hrec : fibNat (n + 1) = fibNat n + fibNat (n - 1) := by
-    have h1 : n + 1 = (n - 1) + 2 := by lia
-    have h2 : n = (n - 1) + 1 := by lia
+    have h2 : n = (n - 1) + 1 := (Nat.sub_add_cancel (by linarith : 1 ≤ n)).symm
+    have h1 : n + 1 = (n - 1) + 2 := by
+      conv_lhs => rw [h2]
     conv_lhs => rw [h1, fibNat_add_two]
     rw [← h2]
   refine ⟨n, M - fibNat n, hn3, ?_, (Nat.add_sub_of_le hle_M).symm⟩
   rw [hkn, hrec] at hk_gt
-  lia
+  linarith [Nat.sub_add_cancel hle_M]
 
 /-- `2 × 2` modular matrix multiplication `(a, b, c, d) * (e, f, g, h) mod m`. -/
 def fibMatMulMod (m : ℕ) (A B : ℕ × ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ × ℕ :=
@@ -559,17 +580,5 @@ theorem pisano_mod420_period_240 (n : ℕ) :
   simp only [fibMatApplyMod, one_mul, zero_mul, add_zero, zero_add, Nat.mod_mod] at h1
   exact (congrArg Prod.fst h1).symm
 
-#print axioms secant_parabola_roots_and_discriminant
-#print axioms secant_chord_hypotenuse_and_advance_identities
-#print axioms intra_ray_cofactor_secant_chord
-#print axioms dilated_fixed_source_open_gap
-#print axioms semiprime_sum_map_well_defined
-#print axioms gpf_semiprime_shell_card
-#print axioms rough_semiprime_obstruction_witnesses_smaller_even
-#print axioms cube_pincer_even_mod420_exclusion
-#print axioms deterministic_first_pair_extractor
-#print axioms cassini_radius_lock
-#print axioms fibonacci_centered_coordinates_cover
-#print axioms pisano_mod420_period_240
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Support.SecantAndSemiprimeArchiveBridges

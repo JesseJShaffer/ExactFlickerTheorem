@@ -229,10 +229,5 @@ theorem twin_prime_eight_of_eight_neg_sq_immune_and_omc_sync :
 
 end
 
-#print axioms signedOMCTargetPair_trichotomy_across_bangZero
-#print axioms signedOMCTargetPair_two_postBangZero_eq_twinPrime
-#print axioms postBangZero_neg_pseudoprime_mod30_struck_lanes
-#print axioms postBangZero_eight_of_eight_wheel_sqa_immune_of_mod_six_eq_two
-#print axioms twin_prime_eight_of_eight_neg_sq_immune_and_omc_sync
 
 end ExactFlickerTheorem.TwinPrimes.SignedPolignacTwinBridge

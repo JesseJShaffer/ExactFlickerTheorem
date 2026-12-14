@@ -49,8 +49,9 @@ theorem weight_eq_address_card {q : ℕ} (hq : 0 < q) (A E z H : ℕ) :
 private theorem placed_product {E z H q r s : ℕ} (h : (r,s) ∈ placements E z H q) :
     q*r ≤ E ∧ s*((E-q*r)/s) = E-q*r := by
   obtain ⟨_,_,_,_,_,_,hd,hk⟩ := mem_placements.mp h
-  have := Nat.div_le_self (E-q*r) s
-  exact ⟨by omega, Nat.mul_div_cancel' hd⟩
+  have hpos : 0 < E - q * r :=
+    Nat.lt_of_le_of_lt (Nat.zero_le H) (Nat.lt_of_lt_of_le hk (Nat.div_le_self (E - q * r) s))
+  exact ⟨Nat.le_of_lt (Nat.lt_of_sub_pos hpos), Nat.mul_div_cancel' hd⟩
 
 /-- A received row carries both full endpoint species records. Its source s
 fires at depth one and appears with the actual long quotient and zero phase
@@ -68,13 +69,23 @@ theorem received_placement {A E z H q r s : ℕ} (hA : 0 < A)
   have hzero := Nat.mod_eq_zero_of_dvd hd
   have hsquare : s*s ≤ E-q*r := by
     rw [← hprod]
-    exact Nat.mul_le_mul_left s (by omega)
+    exact Nat.mul_le_mul_left s (Nat.le_of_lt (Nat.lt_of_le_of_lt hsH hk))
   refine ⟨by rw [hprod, pairedRead_at hA hle], Prod.ext rfl hzero, ?_, ?_⟩
   · simp only [omcActiveObstructionOwners, Finset.mem_filter, Finset.mem_Icc,
       Topologies.Domains.NaturalNumbers.isqrtExec_eq_sqrt, Topologies.ModularTopologies.qrEncode,
       beq_iff_eq]
     exact ⟨⟨hs.two_le, Nat.le_sqrt.mpr hsquare⟩, hs, hzero, by nlinarith [hs.two_le]⟩
   · simp [PairedFTDMWave.clockPulse_eq hs.pos, hd]
+
+private theorem odd_add_two_le {a b : ℕ} (hab : a < b) (ha : a % 2 = 1) (hb : b % 2 = 1) :
+    a + 2 ≤ b := by
+  have h1 : a + 1 ≤ b := Nat.succ_le_of_lt hab
+  have hne : a + 1 ≠ b := by
+    intro heq
+    have h0 : b % 2 = 0 := by
+      rw [← heq, Nat.add_mod, ha, Nat.mod_eq_of_lt Nat.one_lt_two]
+    exact Nat.one_ne_zero (hb.symm.trans h0)
+  exact Nat.succ_le_of_lt (Nat.lt_of_le_of_ne h1 hne)
 
 /-- For an odd short coordinate at an even target, both the multiplier r and
 the reflected quotient must occupy odd slots. This clips the q-axis before
@@ -88,14 +99,21 @@ theorem odd_placement_clip {E z H q r s s₀ : ℕ} (he : E % 2 = 0) (hq : q % 2
   change s*k = E-q*r at hprod
   change H < k at hk
   have hodd : (q*r)%2=1 := by simp [Nat.mul_mod, hq, hr]
-  have hsum : q*r + s*k = E := by omega
+  have hsum : q*r + s*k = E := by rw [hprod, Nat.add_sub_of_le hle]
   have hkodd : k%2 = 1 := by
-    by_contra! hne
-    have hz : k%2 = 0 := by omega
-    have hx : (s*k)%2 = 0 := by simp [Nat.mul_mod, hz]
-    omega
-  have boundR : q+2 ≤ r := by omega
-  have boundK : H+1+H%2 ≤ k := by omega
+    rcases Nat.mod_two_eq_zero_or_one k with hz | hk1
+    · have hx : (s*k)%2 = 0 := by simp [Nat.mul_mod, hz]
+      have h1 : E%2 = 1 := by
+        rw [← hsum, Nat.add_mod, hodd, hx, Nat.add_zero, Nat.mod_eq_of_lt Nat.one_lt_two]
+      exact False.elim (Nat.zero_ne_one (he.symm.trans h1))
+    · exact hk1
+  have boundR : q+2 ≤ r := odd_add_two_le hqr hq hr
+  have boundK : H+1+H%2 ≤ k := by
+    rcases Nat.mod_two_eq_zero_or_one H with hH0 | hH1
+    · rw [hH0, Nat.add_zero]
+      exact Nat.succ_le_of_lt hk
+    · rw [hH1]
+      exact odd_add_two_le hk hH1 hkodd
   exact hsum ▸ Nat.add_le_add (Nat.mul_le_mul_left q boundR) (Nat.mul_le_mul hs₀ boundK)
 
 /-- B116 keeps squares and each distinct two-prime factorization in one bin.
@@ -154,13 +172,16 @@ private theorem prime_of_semiprime_factor {q r u v : ℕ}
     rw [ha, Nat.mul_assoc] at he
     have hav := Nat.eq_of_mul_eq_mul_left hu.pos he
     have hrv : r ∣ v := hav ▸ dvd_mul_left r a
-    obtain rfl := ((Nat.dvd_prime hv).mp hrv).resolve_left (by omega)
-    have hqu : q = u := Nat.eq_of_mul_eq_mul_right (by omega : 0 < r) h
+    obtain rfl := ((Nat.dvd_prime hv).mp hrv).resolve_left (Nat.ne_of_gt hr)
+    have hqu : q = u := Nat.eq_of_mul_eq_mul_right (Nat.lt_trans Nat.zero_lt_one hr) h
     exact hqu ▸ hu
   · rw [ha, Nat.mul_left_comm] at h
     have hav := Nat.eq_of_mul_eq_mul_left hu.pos h
     have hqv : q ∣ v := hav ▸ dvd_mul_right q a
-    exact (((Nat.dvd_prime hv).mp hqv).resolve_left (by omega)) ▸ hv
+    exact (((Nat.dvd_prime hv).mp hqv).resolve_left (Nat.ne_of_gt hq)) ▸ hv
+
+private theorem sub_two_mul_le {M x : ℕ} (h : M ≤ x) : 2 * M - x ≤ x :=
+  Nat.sub_le_iff_le_add.mpr (by rw [Nat.two_mul]; exact Nat.add_le_add h h)
 
 /-- If qr is already beyond the midpoint and q is composite, its physical
 upper endpoint cannot enter TrackBC's catalog of upper semiprimes. -/
@@ -168,11 +189,11 @@ theorem no_curved_upper_semiprime {M z H q r s : ℕ} (hq : 1 < q) (hc : ¬q.Pri
     (hm : M ≤ q*q) (h : (r,s) ∈ placements (2*M) z H q) :
     M < q*r ∧ ¬∃ u v : ℕ, u.Prime ∧ v.Prime ∧ max (q*r) (2*M-q*r) = u*v := by
   have hr := (mem_placements.mp h).1.1
-  have hhigh := hm.trans_lt (Nat.mul_lt_mul_of_pos_left hr (by omega))
+  have hhigh := hm.trans_lt (Nat.mul_lt_mul_of_pos_left hr (Nat.lt_trans Nat.zero_lt_one hq))
   refine ⟨hhigh, ?_⟩
   rintro ⟨u,v,hu,hv,hprod⟩
-  rw [max_eq_left (by omega : 2*M-q*r ≤ q*r)] at hprod
-  exact hc (prime_of_semiprime_factor hq (by omega) hu hv hprod)
+  rw [max_eq_left (sub_two_mul_le (Nat.le_of_lt hhigh))] at hprod
+  exact hc (prime_of_semiprime_factor hq (Nat.lt_trans hq hr) hu hv hprod)
 
 /-- For a composite short coordinate, joining a B116 row to an upper
 semiprime catalog forces qr onto the lower arm. Its first owner is already
@@ -185,11 +206,11 @@ theorem curved_join_forces_lower_owner {M z H q r s : ℕ} (hq : 1 < q) (hc : ¬
   obtain ⟨hr,hrH⟩ := (mem_placements.mp h).1
   have hside : q*r < M := by
     by_contra! hside
-    rw [max_eq_left (by omega : 2*M-q*r ≤ q*r)] at hfactor
-    exact hc (prime_of_semiprime_factor hq (by omega) hu hv hfactor)
+    rw [max_eq_left (sub_two_mul_le hside)] at hfactor
+    exact hc (prime_of_semiprime_factor hq (Nat.lt_trans hq hr) hu hv hfactor)
   have hd : q.minFac ∣ q*r := (Nat.minFac_dvd q).trans (dvd_mul_right q r)
-  have hsmall := Nat.minFac_le_of_dvd (Nat.minFac_prime (by omega : q ≠ 1)).two_le hd
-  have hsquare := Nat.minFac_sq_le_self (by omega : 0 < q) hc
+  have hsmall := Nat.minFac_le_of_dvd (Nat.minFac_prime (Nat.ne_of_gt hq)).two_le hd
+  have hsquare := Nat.minFac_sq_le_self (Nat.lt_trans Nat.zero_lt_one hq) hc
   exact ⟨hside, hsmall.trans (Nat.le_sqrt.mpr (by nlinarith only [hsquare, hr, hrH]))⟩
 
 /-- Physical lower endpoint of a B116 row after midpoint reflection. -/
@@ -207,16 +228,22 @@ theorem folded_full_tile {E z H : ℕ} (hz : 1 ≤ z) (Q : Finset ℕ) :
   intro n hn
   obtain ⟨q,_,hh⟩ := Finset.mem_biUnion.mp hn
   obtain ⟨⟨r,s⟩,h,rfl⟩ := Finset.mem_image.mp hh
-  obtain ⟨⟨hr,_⟩,⟨_,hsH⟩,hq,_,hs,_,_,hk⟩ := mem_placements.mp h
+  obtain ⟨⟨hr,_⟩,_,hq,_,hs,_,_,hk⟩ := mem_placements.mp h
   obtain ⟨hle,hprod⟩ := placed_product h
-  have hmin : 2 ≤ q*r := (show 2 ≤ q by omega).trans
-    (Nat.le_mul_of_pos_right q (by omega))
+  have hmin : 2 ≤ q*r :=
+    Nat.le_trans (Nat.succ_le_of_lt (Nat.lt_of_le_of_lt hz hq))
+      (Nat.le_mul_of_pos_right q (Nat.lt_of_le_of_lt (Nat.zero_le q) hr))
   have hother : 2 ≤ E-q*r := by
     rw [← hprod]
-    exact hs.two_le.trans (Nat.le_mul_of_pos_right s (by omega))
+    exact hs.two_le.trans (Nat.le_mul_of_pos_right s (Nat.lt_of_le_of_lt (Nat.zero_le H) hk))
   apply Finset.mem_Icc.mpr
   change 2 ≤ min (q*r) (E-q*r) ∧ min (q*r) (E-q*r) ≤ E/2
-  omega
+  refine ⟨le_min hmin hother, (Nat.le_div_iff_mul_le Nat.zero_lt_two).mpr ?_⟩
+  have h2 : min (q*r) (E-q*r) + min (q*r) (E-q*r) ≤ q*r + (E-q*r) :=
+    Nat.add_le_add (min_le_left _ _) (min_le_right _ _)
+  rw [Nat.add_sub_of_le hle] at h2
+  rw [Nat.mul_comm (min (q*r) (E-q*r)) 2, Nat.two_mul]
+  exact h2
 
 theorem folded_credit_subset {E z H : ℕ} (hz : 1 ≤ z) (Q C : Finset ℕ) :
     foldedCredit E z H Q C ⊆ lowerCharges C ∩ upperCharges E C := by
@@ -226,16 +253,19 @@ theorem folded_credit_subset {E z H : ℕ} (hz : 1 ≤ z) (Q C : Finset ℕ) :
   obtain ⟨⟨r,s⟩,hrow,rfl⟩ := Finset.mem_image.mp hx
   obtain ⟨hle,hprod⟩ := placed_product hrow
   obtain ⟨⟨hr,_⟩,⟨_,hsH⟩,hq,_,hs,_,_,hk⟩ := mem_placements.mp hrow
-  have low : ¬(q*r).Prime := Nat.not_prime_mul (by omega) (by omega)
+  have hq1 : 1 < q := Nat.lt_of_le_of_lt hz hq
+  have low : ¬(q*r).Prime :=
+    Nat.not_prime_mul (Nat.ne_of_gt hq1) (Nat.ne_of_gt (Nat.lt_trans hq1 hr))
   have high : ¬(E-q*r).Prime := by
     rw [← hprod]
-    exact Nat.not_prime_mul hs.ne_one (by omega)
+    exact Nat.not_prime_mul hs.ne_one
+      (Nat.ne_of_gt (Nat.lt_trans (Nat.lt_of_lt_of_le Nat.one_lt_two (hs.two_le.trans hsH)) hk))
   change min (q*r) (E-q*r) ∈ C at hxC
   change min (q*r) (E-q*r) ∈ lowerCharges C ∩ upperCharges E C
   by_cases side : q*r ≤ E-q*r
   · rw [min_eq_left side] at hxC ⊢
     exact Finset.mem_inter.mpr ⟨Finset.mem_filter.mpr ⟨hxC,low⟩, Finset.mem_filter.mpr ⟨hxC,high⟩⟩
-  · rw [min_eq_right (by omega : E-q*r ≤ q*r)] at hxC ⊢
+  · rw [min_eq_right (Nat.le_of_not_ge side)] at hxC ⊢
     exact Finset.mem_inter.mpr ⟨Finset.mem_filter.mpr ⟨hxC,high⟩,
       Finset.mem_filter.mpr ⟨hxC, by rwa [Nat.sub_sub_self hle]⟩⟩
 
@@ -249,8 +279,17 @@ theorem goldbach_of_folded_credit {A E z H : ℕ} (hA : 0 < A) (hz : 1 ≤ z)
       Nonempty (limits.PrimeToPrimeComplementRelationships.GoldbachPrimePair E) := by
   have hbalance := tile_balance hA C hwin
   have hcredit := Finset.card_le_card (folded_credit_subset (E := E) (H := H) hz Q C)
+  have hcard : 0 < (C ∩ FlickerFTDMTransmission.frameWinners A E).card := by
+    have h1 : (lowerCharges C).card + (upperCharges E C).card <
+        (C ∩ FlickerFTDMTransmission.frameWinners A E).card +
+          ((lowerCharges C).card + (upperCharges E C).card) := by
+      rw [← Nat.add_assoc, hbalance]
+      exact Nat.lt_of_lt_of_le hbudget (Nat.add_le_add_left hcredit C.card)
+    exact Nat.pos_of_ne_zero fun h0 => by
+      rw [h0, Nat.zero_add] at h1
+      exact Nat.lt_irrefl _ h1
   have hn : (C ∩ FlickerFTDMTransmission.frameWinners A E).Nonempty :=
-    Finset.card_pos.mp (by omega)
+    Finset.card_pos.mp hcard
   exact ⟨hn, (FlickerFTDMTransmission.frameWinners_nonempty_iff_goldbach hA E).mp
     (hn.mono Finset.inter_subset_right)⟩
 

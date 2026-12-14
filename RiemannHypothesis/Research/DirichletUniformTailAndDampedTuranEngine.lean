@@ -845,8 +845,5 @@ theorem dirichlet_all_n_turan_of_prefix_logDeriv3_nonpos
 
 end
 
-#print axioms dirichlet_uniform_tail_logDeriv3_nonpos
-#print axioms coshDamped_dirichlet_infinite_family_all_n_turan
-#print axioms dirichlet_all_n_turan_of_prefix_logDeriv3_nonpos
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletUniformTailAndDampedTuranEngine

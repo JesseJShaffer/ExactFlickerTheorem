@@ -20,113 +20,26 @@ def phaseRows (Y k c D : ℕ) : Finset ℕ :=
 def bankRows (A Y k c D : ℕ) (J : Finset ℕ) : Finset ℕ :=
   J.biUnion fun j => placedRows A Y (k+D*j) c
 
-private theorem translated_upper {Y k a : ℕ} (hk : Y≤k) (ha : a<10*Y) (c D j : ℕ) :
+theorem translated_upper {Y k a : ℕ} (hk : Y≤k) (ha : a<10*Y) (c D j : ℕ) :
     60*(k+D*j)+c-a = (60*k+c-a)+(60*D)*j := by
-  rw [Nat.mul_add, Nat.mul_assoc]
-  omega
+  have hale : a ≤ 60*k+c := by linarith
+  rw [Nat.mul_add, ← Nat.mul_assoc, Nat.add_right_comm, ← Nat.sub_add_comm hale]
 
 /-- A later prime on even one positive translation certifies the original upper address
 as a unit of the whole stride. This applies also when the original address is composite. -/
 theorem translated_subset_phase {A Y k D j : ℕ} (hA : 0<A) (hk : Y≤k)
     (hD : 0<D) (hj : 0<j) (c : ℕ) : placedRows A Y (k+D*j) c ⊆ phaseRows Y k c D := by
   intro a ha
-  obtain ⟨hi,hp,hq⟩ := (mem_placed hA (by omega : Y≤k+D*j)).mp ha
+  obtain ⟨hi,hp,hq⟩ := (mem_placed hA (hk.trans (Nat.le_add_right k (D*j)))).mp ha
   obtain ⟨hal,hah⟩ := Finset.mem_Ico.mp hi
   rw [translated_upper hk hah] at hq
   refine Finset.mem_filter.mpr ⟨mem_primeWindow.mpr ⟨hal,hah,hp⟩,?_⟩
   apply (Nat.coprime_add_mul_left_left _ _ j).mp
   apply hq.coprime_iff_not_dvd.mpr
   have hm := Nat.le_mul_of_pos_right (60*D) hj
-  exact Nat.not_dvd_of_pos_of_lt (by omega) (by omega)
-
-/-- Dirichlet supplies the same lower address at arbitrarily late translated cells
-exactly when its actual upper address is a unit of the stride. -/
-theorem phase_iff_arbitrarily_late {A Y k D : ℕ} (hA : 0<A) (hk : Y≤k)
-    (hD : 0<D) (c a : ℕ) :
-    a ∈ phaseRows Y k c D ↔
-      ∀ H : ℕ, ∃ j : ℕ, H<j ∧ a ∈ placedRows A Y (k+D*j) c := by
-  constructor
-  · intro ha H
-    obtain ⟨hw,hu⟩ := Finset.mem_filter.mp ha
-    obtain ⟨hal,hah,hp⟩ := mem_primeWindow.mp hw
-    let g := 60*k+c-a
-    obtain ⟨q,hbig,hq,he⟩ := Nat.forall_exists_prime_gt_and_modEq
-      (g+(60*D)*H) (by omega : 60*D≠0) hu
-    obtain ⟨j,hj⟩ := (Nat.modEq_iff_dvd' (show g≤q by omega)).mp he.symm
-    have heq : q=g+(60*D)*j := by omega
-    have hjH : H<j := by
-      by_contra! h
-      have := Nat.mul_le_mul_left (60*D) h
-      omega
-    refine ⟨j,hjH,(mem_placed hA (by omega : Y≤k+D*j)).mpr
-      ⟨Finset.mem_Ico.mpr ⟨hal,hah⟩,hp,?_⟩⟩
-    rwa [translated_upper hk hah, ←heq]
-  · intro h
-    obtain ⟨j,hj,ha⟩ := h 0
-    exact translated_subset_phase hA hk hD hj c ha
-
-/-- A common finite bank supplies the complete phase set on any finite set of offsets,
-including all six rails of five. Every chosen translation can exceed a specified bound. -/
-theorem finite_bank_all_offsets {A Y k D : ℕ} (hA : 0<A) (hk : Y≤k) (hD : 0<D)
-    (C : Finset ℕ) (H : ℕ) :
-    ∃ J : Finset ℕ, (∀ j∈J, H<j) ∧ ∀ c∈C, bankRows A Y k c D J = phaseRows Y k c D := by
-  classical
-  let rows := C.biUnion fun c => (phaseRows Y k c D).image fun a => (c,a)
-  have supply (r : ↥rows) : ∃ j, H<j ∧ r.val.2 ∈ placedRows A Y (k+D*j) r.val.1 := by
-    obtain ⟨c,_,hc⟩ := Finset.mem_biUnion.mp r.property
-    obtain ⟨a,ha,he⟩ := Finset.mem_image.mp hc
-    rw [←he]
-    exact (phase_iff_arbitrarily_late hA hk hD c a).mp ha H
-  choose pick good using supply
-  let J := Finset.univ.image pick
-  refine ⟨J,?_,?_⟩
-  · intro j hj
-    obtain ⟨r,_,rfl⟩ := Finset.mem_image.mp hj
-    exact (good r).1
-  · intro c hc
-    apply Finset.Subset.antisymm
-    · intro a ha
-      obtain ⟨j,hj,hd⟩ := Finset.mem_biUnion.mp ha
-      obtain ⟨r,_,rfl⟩ := Finset.mem_image.mp hj
-      exact translated_subset_phase hA hk hD (by have := (good r).1; omega) c hd
-    · intro a ha
-      have hr : (c,a) ∈ rows := Finset.mem_biUnion.mpr
-        ⟨c,hc,Finset.mem_image.mpr ⟨a,ha,rfl⟩⟩
-      let r : ↥rows := ⟨(c,a),hr⟩
-      exact Finset.mem_biUnion.mpr ⟨pick r,Finset.mem_image_of_mem _ (Finset.mem_univ r),(good r).2⟩
-
-/-- On a phase row, the original pair is prime exactly when every square-onset
-source can be included in a stride on which this same lower row returns. -/
-theorem placed_iff_square_source_replays {A Y k c a D : ℕ} (hA : 0<A) (hk : Y≤k)
-    (hD : 0<D) (ha : a ∈ phaseRows Y k c D) :
-    a ∈ placedRows A Y k c ↔ ∀ p : ℕ, p.Prime → p^2≤60*k+c-a →
-      ∀ H : ℕ, ∃ j : ℕ, H<j ∧ a ∈ placedRows A Y (k+(D*p)*j) c := by
-  obtain ⟨hw,hu⟩ := Finset.mem_filter.mp ha
-  obtain ⟨hal,hah,hp⟩ := mem_primeWindow.mp hw
-  let g := 60*k+c-a
-  have hg : 2≤g := by dsimp [g]; omega
-  constructor
-  · intro h p hpr hs
-    have hgp := ((mem_placed hA hk).mp h).2.2
-    have hlt : p<g := by
-      change p^2≤g at hs
-      nlinarith [hpr.two_le]
-    apply (phase_iff_arbitrarily_late hA hk (Nat.mul_pos hD hpr.pos) c a).mp
-    refine Finset.mem_filter.mpr ⟨hw,?_⟩
-    rw [←Nat.mul_assoc,Nat.coprime_mul_iff_right]
-    exact ⟨hu,hgp.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt hpr.pos hlt)⟩
-  · intro h
-    refine (mem_placed hA hk).mpr ⟨Finset.mem_Ico.mpr ⟨hal,hah⟩,hp,?_⟩
-    change g.Prime
-    by_contra hc
-    let p := g.minFac
-    have hpr : p.Prime := Nat.minFac_prime (by omega)
-    have hs : p^2≤g := Nat.minFac_sq_le_self (by omega) hc
-    have hphase := (phase_iff_arbitrarily_late hA hk (Nat.mul_pos hD hpr.pos) c a).mpr (h p hpr hs)
-    have hunit := (Finset.mem_filter.mp hphase).2
-    have hd : p ∣ 60*(D*p) := dvd_mul_of_dvd_right (dvd_mul_left p D) 60
-    have hone := Nat.eq_one_of_dvd_coprimes hunit (Nat.minFac_dvd g) hd
-    exact hpr.ne_one hone
+  have hpos : 0 < 60*k+c-a := Nat.sub_pos_of_lt (by linarith)
+  exact Nat.not_dvd_of_pos_of_lt (Nat.mul_pos (by norm_num) hD)
+    (Nat.lt_of_le_of_lt hm (Nat.lt_add_of_pos_left hpos))
 
 def bankLosses (A Y k c D : ℕ) (J : Finset ℕ) : Finset ℕ :=
   (bankRows A Y k c D J).filter fun a => upperOwner A (60*k+c) a ≠ 60*k+c-a
@@ -165,10 +78,14 @@ theorem bank_owner_partition {A Y k : ℕ} (hA : 0<A) (hk : Y≤k) (c D : ℕ) (
     apply and_congr_right
     intro ha
     obtain ⟨j,_,hj⟩ := Finset.mem_biUnion.mp ha
-    obtain ⟨hi,hp,_⟩ := (mem_placed hA (by omega : Y≤k+D*j)).mp hj
-    have := (Finset.mem_Ico.mp hi).2
-    rw [upperOwner_eq hA (by omega),mem_placed hA hk]
-    exact ⟨fun h => ⟨hi,hp,h ▸ Nat.minFac_prime (by omega)⟩,fun h => h.2.2.minFac_eq⟩
+    obtain ⟨hi,hp,_⟩ := (mem_placed hA (hk.trans (Nat.le_add_right k (D*j)))).mp hj
+    have hlt := (Finset.mem_Ico.mp hi).2
+    have hY : 1 ≤ Y := Nat.pos_of_ne_zero fun h0 => by simp [h0] at hlt
+    have hg : a+2 ≤ 60*k+c := by linarith
+    have hne1 : 60*k+c-a ≠ 1 :=
+      Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two (Nat.le_sub_of_add_le' hg))
+    rw [upperOwner_eq hA hg,mem_placed hA hk]
+    exact ⟨fun h => ⟨hi,hp,h ▸ Nat.minFac_prime hne1⟩,fun h => h.2.2.minFac_eq⟩
   have h := Finset.card_filter_add_card_filter_not (s := B)
     (fun a => upperOwner A (60*k+c) a=60*k+c-a)
   rw [he] at h

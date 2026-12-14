@@ -177,8 +177,5 @@ theorem squarorial_and_lcmAnchor_compactSupport_hierarchy_bridge :
 
 end
 
-#print axioms compactSupport_zeroTail_weilGram_posDef_and_subspace_transfer
-#print axioms compactSupport_weil_trueContract_and_grh5_rh_bridge
-#print axioms squarorial_and_lcmAnchor_compactSupport_hierarchy_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompactSupportZeroTailWeilPositivityBridge

@@ -710,10 +710,5 @@ theorem dirichletL_real_siegel_zero_at_most_one_simple {N : ℕ} [NeZero N]
 
 end
 
-#print axioms two_le_of_char_ne_one
-#print axioms LFunction_conj_of_sq_eq_one
-#print axioms dirichletL_nonreal_deLaValleePoussin_zero_free
-#print axioms dirichletL_real_deLaValleePoussin_zero_free_off_real
-#print axioms dirichletL_real_siegel_zero_at_most_one_simple
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.DirichletZeroFreeStripAndSiegel

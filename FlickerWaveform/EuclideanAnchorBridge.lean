@@ -796,26 +796,5 @@ theorem lcm_ef02_divisibility_hierarchy_and_termination_sandwich (m : ℕ) :
 
 end
 
-#print axioms nativePrimeAt_prime
-#print axioms nativePrimeAt_strictMono
-#print axioms fp_ef01_primorialAnchor_prod_step
-#print axioms fp_ef02_korial_prod_eq_primorial_pow
-#print axioms fp_ef03_korial_power_obstruction
-#print axioms fp_ef04_korial_power_free_termination
-#print axioms fp_ef05_nextPrime_termination_gate
-#print axioms fp_ef06_primorial_dvd_factorial_and_kempner_dom
-#print axioms fp_ef07_primorial_fd_specialization
-#print axioms sc_ef01_squareorial_cuborial_prod_steps
-#print axioms sc_ef02_squareorial_cuborial_pow_identities
-#print axioms sc_ef03_squareorial_termination_laws
-#print axioms sc_ef04_cuborial_termination_laws
-#print axioms sc_ef05_squareorial_cuborial_nextPrime_gates
-#print axioms sc_ef06_korial_monotone_termination
-#print axioms sc_ef07_anchor_prod_eq_stage_and_lighthouses
-#print axioms lcmAnchorNat_pos
-#print axioms lcmAnchorNat_dvd_succ
-#print axioms lcmAnchorStep_pos
-#print axioms lcm_ef01_prod_eq_lcmAnchorNat_and_finset_lcm
-#print axioms lcm_ef02_divisibility_hierarchy_and_termination_sandwich
 
 end ExactFlickerTheorem.FlickerWaveform.EuclideanAnchorBridge

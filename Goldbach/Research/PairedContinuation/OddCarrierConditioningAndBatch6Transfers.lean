@@ -795,22 +795,5 @@ theorem odd_lattice_residue_class_spacing_cap (D : Finset ℕ) {q L span a₀ : 
 
 -- ============================================================================
 
-#print axioms oddCarrier_card
-#print axioms legendre_open_shell_sqrt_anchor_ratio_one
-#print axioms legendre_open_shell_oddCarrier_eq
-#print axioms oddCarrierHitIdx_lt
-#print axioms oddCarrierHitIdx_dvd
-#print axioms oddCarrierHitIdx_unique
-#print axioms odd_carrier_guarded_pair_hit_eq_indicator
-#print axioms legendre_exact_three_term_conditioning_phase_split_Q
-#print axioms h1_bipartite_lower_bound_with_three_term_conditioning_split
-#print axioms legendre_shell_multiples_card_eq_div_sub
-#print axioms legendre_shell_multiples_eq_main_add_sawtooth_Q
-#print axioms legendre_quadratic_sawtooth_cyclic_phase_arc_pincer
-#print axioms leastNonnegBoundaryAtom_optimal
-#print axioms cubic_R2_total_resonant_cap_le_two
-#print axioms cubic_R2_goldbach_of_terminal_normalized_nonresonant_abel
-#print axioms squarefree_prod_sub_one_pincer_Q
-#print axioms odd_lattice_residue_class_spacing_cap
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.OddCarrierConditioningAndBatch6Transfers

@@ -100,14 +100,13 @@
 ---
 
 ## `#125` — `LegendreClosure.KorialFTDMFilterBank`
-- **Live Module:** [KorialFTDMFilterBank.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LegendreClosure/KorialFTDMFilterBank.lean) (`441` lines, `13` public theorems)
+- **Live Module:** [KorialFTDMFilterBank.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LegendreClosure/KorialFTDMFilterBank.lean) (`458` lines, `15` public theorems)
 - **Quarantine Status:** `Pure Discrete ℕ / ℤ / ℚ (quarantined_rc: false; 0 ℝ/ℂ imports; opt-in lib LegendreClosure)`
 - **Exact Module Header:**
   ```lean
   module
 
   public import FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor
-  public import FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet
   public import RiemannHypothesis.SingleSourceFlickerAndGaussBurau
   public import LegendreClosure.Gate1WPhaseTemplates
 
@@ -117,18 +116,34 @@
 
   @[expose] public section
   ```
-- **Exported Definitions & Theorems (`13` public theorems):**
+- **Exported Definitions & Theorems (`15` public theorems):**
   ```lean
   def korial (a L : ℕ) : ℕ
   def korialTwinCenter (W : ℕ) : ℕ
-  def wOrthZ (q n : ℕ) : ℤ
+  abbrev wOrthZ (q n : ℕ) : ℤ :=
+    FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor.wOrth q n 0
   def channelHitCount (R : Finset ℕ) (q : ℕ) : ℕ
   def parsevalE2Q (R Q : Finset ℕ) : ℚ
 
-  -- Exported theorems (13):
+  theorem wOrthZ_eq_ite_dvd (q n : ℕ) :
+    wOrthZ q n = if q ∣ n then (q : ℤ) - 1 else -1
+
+  theorem korial_twin_corridor_composite {W k R : ℕ} (hW : 6 ≤ W) (_hk : 1 ≤ k) (hR_pos : 1 ≤ R)
+      (hR : ∀ p : ℕ, Nat.Prime p → p ∣ korialTwinCenter W → p ∣ R) (u : ℤ)
+      (hpos : (0 : ℤ) < ((k * R + W : ℕ) : ℤ) + u)
+      (hu : u.natAbs ≤ 1 ∨ 1 < Nat.gcd u.natAbs W) :
+      1 < Nat.gcd (((k * R + W : ℕ) : ℤ) + u).toNat R
+
+  theorem korial_twin_corridor_composite_of_natAbs_le {W k R : ℕ} (hW : 6 ≤ W) (hk : 1 ≤ k) (hR_pos : 1 ≤ R)
+      (hR : ∀ p : ℕ, Nat.Prime p → p ∣ korialTwinCenter W → p ∣ R) (u : ℤ)
+      (hu_le : u.natAbs ≤ R) (hu : u.natAbs ≤ 1 ∨ 1 < Nat.gcd u.natAbs W) :
+      1 < Nat.gcd (((k * R + W : ℕ) : ℤ) + u).toNat R
+
+  -- Exported theorems (15):
   -- factorial_dvd_korial, korial_captures_window_primes,
   -- korial_half_factorial_captures_all_primes, korial_twin_corridor_composite,
-  -- korial_spectral_partition, wOrthZ_dc_locked_on_korial_frames,
+  -- korial_twin_corridor_composite_of_natAbs_le,
+  -- korial_spectral_partition, wOrthZ_eq_ite_dvd, wOrthZ_dc_locked_on_korial_frames,
   -- wOrthZ_ac_zero_mean_on_uncaptured, wOrthZ_pairwise_orthogonal_full_frame,
   -- parsevalE2Q_nonneg, parsevalE2Q_expand, parsevalE2Q_short_cell,
   -- parsevalE2Q_filter_bank_additive, korial_lighthouse_dipole_coupling
@@ -238,7 +253,7 @@
 ---
 
 ## `#128` — `LegendreClosure.LegendreSingleSquareShellCapstone`
-- **Live Module:** [LegendreSingleSquareShellCapstone.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LegendreClosure/LegendreSingleSquareShellCapstone.lean) (`755` lines, `18` public theorems)
+- **Live Module:** [LegendreSingleSquareShellCapstone.lean](file:///home/nothideokuze/NewMagik/ExactFlickerTheorem/LegendreClosure/LegendreSingleSquareShellCapstone.lean) (`779` lines, `19` public theorems)
 - **Quarantine Status:** `Pure Discrete ℕ / ℤ / ℚ (quarantined_rc: false; 0 ℝ/ℂ imports; opt-in lib LegendreClosure)`
 - **Exact Module Header:**
   ```lean
@@ -264,31 +279,50 @@
 
   @[expose] public section
   ```
-- **Exported Definitions, Subset-Exact Drop-In Interface, Open Gate `G6` & Theorems (`18` public theorems):**
+- **Exported Definitions, Subset-Exact Drop-In Interface, Open Gate `G6` & Theorems (`19` public theorems):**
   ```lean
+  instance decRoughFree (z₃ n : ℕ) : Decidable (∀ p, Nat.Prime p → p ≤ z₃ → ¬ (p ∣ n))
   def LegendreConjectureTarget : Prop
   def FirstIncidenceFloor (g L : ℕ) : Prop
   abbrev SingleSquareShell (S A B : ℕ) : Prop := SingleKPowerShell 2 S A B
-  noncomputable def bp1RoughSurvivors (W_s z₃ A B : ℕ) : Finset ℕ
-  noncomputable def bp2Primes (z₃ S : ℕ) : Finset ℕ
-  noncomputable def primesOnSubset (T : Finset ℕ) : Finset ℕ
-  noncomputable def bp2ClosedOnSubset (T : Finset ℕ) (z₃ S : ℕ) : Finset ℕ
-  noncomputable def bp2OwnerFiberOnSubset (T : Finset ℕ) (q : ℕ) : Finset ℕ
-  noncomputable def bp2ClosedSlots (W_s z₃ S A B : ℕ) : Finset ℕ
-  noncomputable def survivingPrimesInBP1 (W_s z₃ A B : ℕ) : Finset ℕ
-  noncomputable def goldbachReflectedShellSubset (W_s z₃ A B E : ℕ) : Finset ℕ
-  structure ThreeBandCapacityCert (W_s z₃ S A B : ℕ)
+  def bp1RoughSurvivors (W_s z₃ A B : ℕ) : Finset ℕ
+  def bp2Primes (z₃ S : ℕ) : Finset ℕ
+  def primesOnSubset (T : Finset ℕ) : Finset ℕ
+  def bp2ClosedOnSubset (T : Finset ℕ) (z₃ S : ℕ) : Finset ℕ
+  def bp2OwnerFiberOnSubset (T : Finset ℕ) (q : ℕ) : Finset ℕ
+  def bp2ClosedSlots (W_s z₃ S A B : ℕ) : Finset ℕ
+  def survivingPrimesInBP1 (W_s z₃ A B : ℕ) : Finset ℕ
+  def goldbachReflectedShellSubset (W_s z₃ A B E : ℕ) : Finset ℕ
+  structure ThreeBandCapacityCert (W_s z₃ S A B : ℕ) -- hCube is subordinate internal two-band LPF split inside ≤ ⌊√B⌋
   def LegendreThreeBandMarginAbove (S₀ : ℕ) : Prop
 
-  -- Exported theorems (18):
+  theorem gate1_inactive_above_sqrt {B n : ℕ} (hn2 : 2 ≤ n) (hnB : n ≤ B)
+      (hfree : ∀ q : ℕ, Nat.Prime q → q ≤ Nat.sqrt B → q < n → ¬ (q ∣ n)) : Nat.Prime n
+
+  theorem subset_single_square_shell_exact_partition {W_s z₃ S A B : ℕ} {T : Finset ℕ}
+      (hshell : SingleSquareShell S A B) (hT : T ⊆ bp1RoughSurvivors W_s z₃ A B) :
+      T.card = (primesOnSubset T).card + (bp2ClosedOnSubset T z₃ S).card
+
+  theorem single_square_shell_exact_partition {W_s z₃ S A B : ℕ}
+      (hshell : SingleSquareShell S A B) :
+      (bp1RoughSurvivors W_s z₃ A B).card =
+        (survivingPrimesInBP1 W_s z₃ A B).card + (bp2ClosedSlots W_s z₃ S A B).card
+
+  theorem prime_exists_of_squareCutoff_capacity {W_s z₃ S A B : ℕ}
+      (hshell : SingleSquareShell S A B)
+      (hCap : (bp2ClosedSlots W_s z₃ S A B).card < (bp1RoughSurvivors W_s z₃ A B).card) :
+      ∃ r ∈ Finset.Icc A B, Nat.Prime r
+
+  -- Exported theorems (19):
   -- gate1_minFac_sq_le_of_composite, gate1_inactive_above_sqrt,
   -- gate1_saddle_above_exact_two_hits, gate1_saddle_below_at_least_four_hits,
   -- subset_bp2_zero_self_overlap_and_exact_owner_witness,
   -- subset_single_square_shell_exact_partition, single_square_shell_exact_partition,
   -- subset_bp2_card_eq_sum_owner_fibers, prime_in_subset_of_owner_budget_lt,
   -- goldbach_pair_of_reflected_shell_owner_budget_lt,
-  -- parsevalE2Q_short_cell_jammed_lower_bound, prime_exists_of_threeBandCapacityCert,
-  -- legendre_finite_prefix_verified, legendre_conjecture_of_threeBandMargin,
-  -- nextPrime_gap_le_four_sqrt_add_two_of_legendre, firstIncidenceFloor_of_gap_bound,
-  -- firstIncidenceFloor_of_legendre, nextPrime_gate1_active_owner_and_kLike_floor
+  -- parsevalE2Q_short_cell_jammed_lower_bound, prime_exists_of_squareCutoff_capacity,
+  -- prime_exists_of_threeBandCapacityCert, legendre_finite_prefix_verified,
+  -- legendre_conjecture_of_threeBandMargin, nextPrime_gap_le_four_sqrt_add_two_of_legendre,
+  -- firstIncidenceFloor_of_gap_bound, firstIncidenceFloor_of_legendre,
+  -- nextPrime_gate1_active_owner_and_kLike_floor
   ```

@@ -31,7 +31,11 @@ theorem live_union (E q r : ℕ) (P Q : Finset ℕ) :
     live E q r (P∪Q) = live E q r P ∩ live E q r Q := by
   ext x
   simp only [mem_live,Finset.mem_inter,Finset.mem_union]
-  grind
+  constructor
+  · rintro ⟨hx, hPQ⟩
+    exact ⟨⟨hx, fun p hp => hPQ p (Or.inl hp)⟩, ⟨hx, fun p hp => hPQ p (Or.inr hp)⟩⟩
+  · rintro ⟨⟨hx, hP⟩, ⟨_, hQ⟩⟩
+    exact ⟨hx, fun p hp => hp.elim (hP p) (hQ p)⟩
 
 theorem live_stages (E q r x : ℕ) (stages : List (Finset ℕ)) :
     x∈live E q r (stages.foldr (· ∪ ·) ∅) ↔
@@ -40,7 +44,11 @@ theorem live_stages (E q r x : ℕ) (stages : List (Finset ℕ)) :
   | nil => simp [mem_live]
   | cons P rest ih =>
     simp only [List.foldr_cons,live_union,Finset.mem_inter,ih,List.mem_cons]
-    grind
+    constructor
+    · rintro ⟨hP, hx, hrest⟩
+      exact ⟨hx, fun Q hQ => hQ.elim (fun h => h ▸ hP) (hrest Q)⟩
+    · rintro ⟨hx, hall⟩
+      exact ⟨hall P (Or.inl rfl), hx, fun Q hQ => hall Q (Or.inr hQ)⟩
 
 /-- The receiver can read each source at its own width and absolute address. -/
 theorem strike_iff_received {n p : ℕ} (hp : p.Prime) (W : ℕ) :
@@ -52,7 +60,8 @@ theorem strike_iff_received {n p : ℕ} (hp : p.Prime) (W : ℕ) :
   · simp [hd]
   · have positive : 0<(p:ℤ) := by exact_mod_cast hp.pos
     simp [hd]
-    omega
+    intro _ h
+    linarith
 
 theorem incoming_strike (s : PnPlusOneEvolutionStep) (n : ℕ) :
     s.p_next∈squareStrikes n ↔ s.p_next^2≤n ∧
@@ -62,7 +71,8 @@ theorem incoming_strike (s : PnPlusOneEvolutionStep) (n : ℕ) :
   · simp_all
   · have positive : 0<(s.p_next:ℤ) := by exact_mod_cast s.hp_next.pos
     simp_all
-    omega
+    intro _ h
+    linarith
 
 /-- Full signed-band reconstruction of the prime-power threshold at this address. -/
 theorem absent_power_iff {p : ℕ} (hp : p.Prime) (W n k : ℕ) :
@@ -78,8 +88,7 @@ private theorem source_of_strike {n E p : ℕ} (hn : n≤E) (hp : p∈squareStri
 theorem full_transfer {E Z a q r x A : ℕ} (hA : 0<A) (h : Row E Z a q r) (hx : x=q ∨ x=r) :
     x∈live E q r (sources E.sqrt).toFinset ↔ x∈frameWinners A E := by
   rw [transfer_iff hA h hx,mem_live]
-  have he := h.target
-  have ha : E-q*r=a := by omega
+  have ha : E-q*r=a := by rw [← h.target, Nat.add_sub_cancel]
   simp only [ha,prime_squareStrikes h.input,Finset.notMem_empty,true_and,hx]
   constructor
   · intro hs

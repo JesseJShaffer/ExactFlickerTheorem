@@ -628,6 +628,5 @@ theorem herglotz_nonreal_deficit_eq {k : ℕ} (hk : 1 ≤ k) {P F : ℝ[X]}
 
 end
 
-#print axioms ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzDeficitFormulaPrelims.herglotz_nonreal_deficit_eq
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzDeficitFormulaPrelims

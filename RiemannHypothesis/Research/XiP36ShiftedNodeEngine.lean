@@ -811,10 +811,5 @@ theorem xi_scaled_M4_simpson_err_sound_fused {S0 k N aN bN hN cNum cDen u0N utN 
 
 end
 
-#print axioms expSigned36_sound
-#print axioms xiPhiNode36Shift_sound
-#print axioms xi_band_packed_simpson_bracket36_shift
-#print axioms fusedTangentPow36_sound
-#print axioms xi_scaled_M4_simpson_err_sound_fused
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiP36ShiftedNodeEngine

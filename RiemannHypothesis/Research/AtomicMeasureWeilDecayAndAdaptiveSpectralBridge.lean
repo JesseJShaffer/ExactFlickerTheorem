@@ -275,8 +275,5 @@ theorem operatorWeighted_and_adaptiveSupport_weil_transfer :
 
 end
 
-#print axioms rh_guard30_atomicMeasure_toeplitz_whitened_decay
-#print axioms truncated_vs_full_gramSymbol_signChange_witness
-#print axioms operatorWeighted_and_adaptiveSupport_weil_transfer
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AtomicMeasureWeilDecayAndAdaptiveSpectralBridge

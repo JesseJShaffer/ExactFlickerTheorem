@@ -837,12 +837,5 @@ theorem chi4_deg4_box_regime
 
 end
 
-#print axioms chi4_curv_168
-#print axioms chi4_curv_496
-#print axioms chi4_sy_ge_of_mgf_boost
-#print axioms chi4_N_V2_le_sharp
-#print axioms chi4_H_spec_theta
-#print axioms chi4_deg4_tail_regime
-#print axioms chi4_deg4_box_regime
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4QuarticTailEngine

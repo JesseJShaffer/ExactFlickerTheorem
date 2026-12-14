@@ -873,24 +873,5 @@ theorem ef28_factorial_fd_specialization (x : FractionPair) (m : ℕ) :
   exact ⟨h1, h2, h3⟩
 end
 
-#print axioms ef01_signedQRPair_spec
-#print axioms ef02_euclidean_scaleGcd_eq_gcd
-#print axioms ef05_euclidean_unreduced_roundtrip
-#print axioms ef06_convergent_unimodular_det
-#print axioms ef07_convergent_terminal_scale_preservation
-#print axioms ef08_convergent_terminal_coprime
-#print axioms ef13_mixedRadix_fd3_eq_signedQR
-#print axioms ef15_bridge_scale_cleared_identity
-#print axioms ef18_anchor_terminates_iff_dvd
-#print axioms ef19_factorial_always_terminates_at_kempner
-#print axioms ef21_reciprocal_pair_readout
-#print axioms ef22_reciprocal_pair_kempner_ceiling
-#print axioms ef23_convergent_alternating_pincer_width
-#print axioms ef24_quadratic_residual_invariance
-#print axioms ef25_factorial_tail_pincer
-#print axioms ef26_euclideanNatTail_fuel_eq_wf
-#print axioms ef26b_euclideanFractionSig_fuel_eq_wf
-#print axioms ef27_fractionView_euclidean_modes_eq
-#print axioms ef28_factorial_fd_specialization
 
 end ExactFlickerTheorem.Topologies.EuclideanFractionSignatures

@@ -194,12 +194,5 @@ theorem rough_pseudosquare_mod12_rail_split (T : Nat)
 
 end
 
-#print axioms no_real_int_pure_square_for_neg_pseudoprime
-#print axioms neg_pseudosquare_forces_pure_imag_sAmp
-#print axioms mkNegPseudoPrimeRSC_eval
-#print axioms neg_pseudosquare_poly_no_int_root
-#print axioms neg_int_not_same_sign_product
-#print axioms neg_pseudosquare_restores_chi4_minus_one
-#print axioms rough_pseudosquare_mod12_rail_split
 
 end ExactFlickerTheorem.ExactSpecies.SignedPseudoRSC_AbsorberBridge

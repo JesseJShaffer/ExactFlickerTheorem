@@ -197,7 +197,5 @@ theorem exists_real_polynomial_limit {f : ℂ → ℂ} (hf : Differentiable ℂ 
 
 end
 
-#print axioms exists_disk_zero_polynomial
-#print axioms exists_real_polynomial_limit
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SquareDiskZeroProductsEngine

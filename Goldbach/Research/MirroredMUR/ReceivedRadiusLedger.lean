@@ -48,14 +48,19 @@ theorem ledger_keys (A M : ℕ) (D : Finset ℕ) :
 theorem received_samples {A M r : ℕ} (pos : 0<A) (physical : r≤M) :
     (receiveRadius A M r).lower=decodeFTDMSample A (M-r) ∧
     (receiveRadius A M r).upper=decodeFTDMSample A (M+r) := by
-  simp [receiveRadius,pairedRead_at pos (by omega : M-r≤2*M),show 2*M-(M-r)=M+r by omega]
+  have hsub : M - r + r = M := Nat.sub_add_cancel physical
+  simp [receiveRadius,pairedRead_at pos (by linarith : M-r≤2*M),
+    show 2*M-(M-r)=M+r from Nat.sub_eq_of_eq_add (by linarith)]
 
 theorem received_source_depths (A : ℕ) {M r : ℕ} (size : 2≤M) (fit : r≤M-2) (p d : ℕ) :
     ((p,d)∈(receiveRadius A M r).lowerSources ↔ p.Prime ∧ p∣M-r ∧
       d=Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec (M-r) p) ∧
     ((p,d)∈(receiveRadius A M r).upperSources ↔ p.Prime ∧ p∣M+r ∧
-      d=Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec (M+r) p) :=
-  ⟨mem_sourceDepths (by omega),mem_sourceDepths (by omega)⟩
+      d=Topologies.Domains.ExactExponentDomains_PrimeEx.eDepthExec (M+r) p) := by
+  have hM2 : M - 2 + 2 = M := Nat.sub_add_cancel size
+  have hsub : M - r + r = M := Nat.sub_add_cancel (by linarith)
+  exact ⟨mem_sourceDepths (by linarith : 2≤M-r),
+    mem_sourceDepths (size.trans (Nat.le_add_right M r))⟩
 
 def receivedSpecies (A M r : ℕ) : ExactSpecies14 × ExactSpecies14 :=
   ((receiveRadius A M r).lower.species14,(receiveRadius A M r).upper.species14)
@@ -69,9 +74,12 @@ theorem received_cell_eq {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Finset ℕ)
   apply Finset.filter_congr
   intro r hr
   have h := fit r hr
-  obtain ⟨lo,hi⟩ := received_samples (A := A) pos (by omega : r≤M)
+  have hM2 : M - 2 + 2 = M := Nat.sub_add_cancel size
+  have hrM : r ≤ M := by linarith
+  have hsub : M - r + r = M := Nat.sub_add_cancel hrM
+  obtain ⟨lo,hi⟩ := received_samples (A := A) pos hrM
   have sound (n : ℕ) (hn : 2≤n) := (decodeFTDMSample_reconstruct_and_rsc_sound (A := A) pos hn).2.2.2.2.2.2.2.2.2.1.2.1
-  simp only [receivedSpecies,lo,hi,sound _ (by omega : 2≤M-r),sound _ (by omega : 2≤M+r),
+  simp only [receivedSpecies,lo,hi,sound _ (by linarith : 2≤M-r),sound _ (by linarith : 2≤M+r),
     Prod.ext_iff]
 
 theorem received_tensor_card {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Finset ℕ)
@@ -98,27 +106,36 @@ theorem received_prime_radii {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Finset 
   apply Finset.filter_congr
   intro r hr
   have h := fit r hr
-  exact and_congr (exactSpeciesOf_eq_PA_iff_prime (by omega)) (exactSpeciesOf_eq_PA_iff_prime (by omega))
+  have hM2 : M - 2 + 2 = M := Nat.sub_add_cancel size
+  have hsub : M - r + r = M := Nat.sub_add_cancel (by linarith)
+  exact and_congr (exactSpeciesOf_eq_PA_iff_prime (by linarith : 2≤M-r))
+    (exactSpeciesOf_eq_PA_iff_prime (size.trans (Nat.le_add_right M r)))
 
 theorem received_winner_image {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Finset ℕ)
     (fit : ∀ r∈D, r≤M-2) :
     (receivedCell A M D (.P_A,.P_A)).image (fun r => M-r)=
       D.image (fun r => M-r) ∩ frameWinners A (2*M) := by
   rw [received_prime_radii pos size D fit]
+  have hM2 : M - 2 + 2 = M := Nat.sub_add_cancel size
   ext a
   constructor
   · intro mem
     obtain ⟨r,good,rfl⟩ := Finset.mem_image.mp mem
     obtain ⟨hr,lp,up⟩ := Finset.mem_filter.mp good
     have h := fit r hr
+    have hsub : M - r + r = M := Nat.sub_add_cancel (by linarith)
     exact Finset.mem_inter.mpr ⟨Finset.mem_image_of_mem _ hr,
-      (ForwardBitmapStepping.mem_frameWinners pos).mpr ⟨⟨by omega,by omega⟩,lp,by rwa [show 2*M-(M-r)=M+r by omega]⟩⟩
+      (ForwardBitmapStepping.mem_frameWinners pos).mpr
+        ⟨⟨by linarith,by rw [Nat.mul_div_right M Nat.two_pos]; exact Nat.sub_le M r⟩,
+          lp,by rwa [show 2*M-(M-r)=M+r from Nat.sub_eq_of_eq_add (by linarith)]⟩⟩
   · rintro mem
     obtain ⟨image,hit⟩ := Finset.mem_inter.mp mem
     obtain ⟨r,hr,rfl⟩ := Finset.mem_image.mp image
     obtain ⟨_,lp,up⟩ := (ForwardBitmapStepping.mem_frameWinners pos).mp hit
     have h := fit r hr
-    exact Finset.mem_image.mpr ⟨r,Finset.mem_filter.mpr ⟨hr,lp,by rwa [show 2*M-(M-r)=M+r by omega] at up⟩,rfl⟩
+    have hsub : M - r + r = M := Nat.sub_add_cancel (by linarith)
+    exact Finset.mem_image.mpr ⟨r,Finset.mem_filter.mpr
+      ⟨hr,lp,by rwa [show 2*M-(M-r)=M+r from Nat.sub_eq_of_eq_add (by linarith)] at up⟩,rfl⟩
 
 theorem received_winner_card {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Finset ℕ)
     (fit : ∀ r∈D, r≤M-2) :
@@ -127,28 +144,37 @@ theorem received_winner_card {A M : ℕ} (pos : 0<A) (size : 2≤M) (D : Finset 
   symm
   apply Finset.card_image_of_injOn
   intro r hr s hs eq
-  have := fit r (Finset.mem_filter.mp hr).1
-  have := fit s (Finset.mem_filter.mp hs).1
+  have hM2 : M - 2 + 2 = M := Nat.sub_add_cancel size
+  have h1 := fit r (Finset.mem_filter.mp hr).1
+  have h2 := fit s (Finset.mem_filter.mp hs).1
+  have hrM : M - r + r = M := Nat.sub_add_cancel (by linarith)
+  have hsM : M - s + s = M := Nat.sub_add_cancel (by linarith)
   change M-r=M-s at eq
-  omega
+  rw [eq] at hrM
+  exact Nat.add_left_cancel (hrM.trans hsM.symm)
 
 /-- The historical eleven-parent/five-loss band supplies at least six
 native P-A/P-A radius records per target on its original donor clip. -/
 theorem six_received_rows_in_cofactor_band {A M : ℕ} (pos : 0<A) (lo : 13783770≤2*M) (hi : 2*M<14294280) :
     6≤(receivedCell A M ((Finset.range (M-1)).filter (fun r => M-r≤7401)) (.P_A,.P_A)).card := by
   let D := (Finset.range (M-1)).filter (fun r => M-r≤7401)
+  have hM2_le : 2 ≤ M := by linarith
+  have hM1 : M - 1 + 1 = M := Nat.sub_add_cancel (by linarith)
+  have hM2 : M - 2 + 2 = M := Nat.sub_add_cancel hM2_le
   have fit (r : ℕ) (hr : r∈D) : r≤M-2 := by
-    have := Finset.mem_range.mp (Finset.mem_filter.mp hr).1
-    omega
-  rw [received_winner_card pos (by omega) D fit]
-  apply (PairedContinuation.six_winners_per_target pos lo hi (by omega)).trans
+    have hr1 : r + 1 ≤ M - 1 := Nat.succ_le_of_lt (Finset.mem_range.mp (Finset.mem_filter.mp hr).1)
+    linarith
+  rw [received_winner_card pos hM2_le D fit]
+  apply (PairedContinuation.six_winners_per_target pos lo hi (Nat.mul_mod_right 2 M)).trans
   apply Finset.card_le_card
   intro a ha
   obtain ⟨hit,cap⟩ := Finset.mem_filter.mp ha
   obtain ⟨⟨two,half⟩,_,_⟩ := (ForwardBitmapStepping.mem_frameWinners pos).mp hit
-  have eq : M-(M-a)=a := by omega
+  rw [Nat.mul_div_right M Nat.two_pos] at half
+  have eq : M-(M-a)=a := Nat.sub_sub_self half
+  have hMa : M - a + a = M := Nat.sub_add_cancel half
   exact Finset.mem_inter.mpr ⟨Finset.mem_image.mpr ⟨M-a,Finset.mem_filter.mpr
-    ⟨Finset.mem_range.mpr (by omega),by rwa [eq]⟩,eq⟩,hit⟩
+    ⟨Finset.mem_range.mpr (by linarith),by rwa [eq]⟩,eq⟩,hit⟩
 
 def upperHits (A M : ℕ) (D : Finset ℕ) (q : ℕ) : Finset ℕ :=
   D.filter (fun r => q∈properSources A (M+r))
@@ -164,11 +190,12 @@ theorem upper_union_eq (A : ℕ) {M : ℕ} (size : 2≤M) (D : Finset ℕ) :
     obtain ⟨q,_,hit⟩ := Finset.mem_biUnion.mp mem
     obtain ⟨hr,proper⟩ := Finset.mem_filter.mp hit
     exact Finset.mem_filter.mpr ⟨hr,fun p =>
-      (Finset.nonempty_iff_ne_empty.mp ⟨q,proper⟩) ((properSources_empty_iff (by omega)).mpr p)⟩
+      (Finset.nonempty_iff_ne_empty.mp ⟨q,proper⟩)
+        ((properSources_empty_iff (size.trans (Nat.le_add_right M r))).mpr p)⟩
   · intro mem
     obtain ⟨hr,comp⟩ := Finset.mem_filter.mp mem
     obtain ⟨q,proper⟩ := Finset.nonempty_iff_ne_empty.mpr
-      (mt (properSources_empty_iff (A := A) (by omega : 2≤M+r)).mp comp)
+      (mt (properSources_empty_iff (A := A) (size.trans (Nat.le_add_right M r))).mp comp)
     exact Finset.mem_biUnion.mpr ⟨q,Finset.mem_biUnion.mpr ⟨r,hr,proper⟩,Finset.mem_filter.mpr ⟨hr,proper⟩⟩
 
 theorem least_hit_eq_owner_fiber (A : ℕ) {M : ℕ} (size : 2≤M) (D : Finset ℕ) (q : ℕ) :
@@ -177,11 +204,11 @@ theorem least_hit_eq_owner_fiber (A : ℕ) {M : ℕ} (size : 2≤M) (D : Finset 
   classical
   ext r
   let n := M+r
-  have two : 2≤n := by dsimp [n]; omega
+  have two : 2≤n := size.trans (Nat.le_add_right M r)
   have term {p : ℕ} (h : p∈properSources A n) := (mem_sourceBases two).mp (Finset.mem_filter.mp h).1
   have least (comp : ¬n.Prime) : n.minFac∈properSources A n := Finset.mem_filter.mpr
-    ⟨(mem_sourceBases two).mpr ⟨Nat.minFac_prime (by omega),Nat.minFac_dvd n⟩,
-      by simpa only [sq] using Nat.minFac_sq_le_self (by omega) comp⟩
+    ⟨(mem_sourceBases two).mpr ⟨Nat.minFac_prime (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.one_lt_two two)),Nat.minFac_dvd n⟩,
+      by simpa only [sq] using Nat.minFac_sq_le_self (Nat.lt_of_lt_of_le Nat.two_pos two) comp⟩
   change r∈(upperHits A M D q).filter _ ↔ r∈(D.filter (fun t => ¬(M+t).Prime)).filter _
   constructor
   · intro mem
@@ -219,7 +246,7 @@ theorem received_escape_of_distinct_loss_bound {A M s b : ℕ} (pos : 0<A) (size
     (receivedCell A M D (.P_A,.P_A)).Nonempty := by
   by_contra empty
   rw [← received_losses_eq pos size D fit lower,Finset.not_nonempty_iff_eq_empty.mp empty,Finset.sdiff_empty] at loss
-  omega
+  linarith
 
 /-- On the same lower-prime carrier, the next square band restricts the
 entire physical upper loss set to one explicitly placed residue. -/
@@ -268,8 +295,9 @@ theorem received_escape_to_prior_bitmap {A M P Q s : ℕ} (pos : 0<A) (size : 2�
   have pair := (FlickerFTDMTransmission.frameWinners_nonempty_iff_goldbach pos _).mp
     ⟨M-r,(Finset.mem_inter.mp image).2⟩
   rw [target] at pair
-  have hit := (legal_bitmap_iff_pair hp h3 next (by omega)).mpr pair
-  exact ⟨hit,(bitmap_remainder_zero_iff hp h3 next (by omega)).mpr hit⟩
+  have hstop : P + 3 + 2 * s ≤ Q + 1 := by rw [← target]; exact stop
+  have hit := (legal_bitmap_iff_pair hp h3 next hstop).mpr pair
+  exact ⟨hit,(bitmap_remainder_zero_iff hp h3 next hstop).mpr hit⟩
 
 theorem fixed_donor_peano_read {A M a : ℕ} (pos : 0<A) (physical : a≤M) :
     (M+1)-a=(M-a)+1 ∧
@@ -278,10 +306,14 @@ theorem fixed_donor_peano_read {A M a : ℕ} (pos : 0<A) (physical : a≤M) :
     (receiveRadius A (M+1) (M+1-a)).upper=decodeFTDMSample A (2*M-a+2) := by
   obtain ⟨l,u⟩ := received_samples (A := A) pos (Nat.sub_le M a)
   obtain ⟨l',u'⟩ := received_samples (A := A) pos (Nat.sub_le (M+1) a)
-  refine ⟨by omega,?_,?_,?_⟩
-  · rw [l,l',show M-(M-a)=a by omega,show M+1-(M+1-a)=a by omega]
-  · rwa [show M+(M-a)=2*M-a by omega] at u
-  · rwa [show M+1+(M+1-a)=2*M-a+2 by omega] at u'
+  have ha1 : a ≤ M + 1 := physical.trans (Nat.le_succ M)
+  have hMa : M - a + a = M := Nat.sub_add_cancel physical
+  have hM1a : M + 1 - a + a = M + 1 := Nat.sub_add_cancel ha1
+  have h2Ma : 2 * M - a + a = 2 * M := Nat.sub_add_cancel (by linarith)
+  refine ⟨by linarith,?_,?_,?_⟩
+  · rw [l,l',Nat.sub_sub_self physical,Nat.sub_sub_self ha1]
+  · rwa [show M+(M-a)=2*M-a by linarith] at u
+  · rwa [show M+1+(M+1-a)=2*M-a+2 by linarith] at u'
 
 theorem received_predecessor_union (A M : ℕ) (I : Finset ℕ) (bank : ℕ → Finset ℕ) (k) :
     receivedCell A M (I.biUnion bank) k=I.biUnion (fun i => receivedCell A M (bank i) k) := by
@@ -332,14 +364,14 @@ theorem clipped_received_turnover (A m N : ℕ) (C D : Finset ℕ) :
     have a := Finset.card_sdiff_add_card_inter X Y
     have b := Finset.card_sdiff_add_card_inter (X\Y) Z
     rw [same] at b
-    refine ⟨?_,by omega⟩
+    refine ⟨?_,by linarith⟩
     ext t
     simp only [Finset.mem_union,Finset.mem_sdiff,Finset.mem_inter]
     by_cases h : t∈Y <;> by_cases g : t∈Z <;> simp_all
   obtain ⟨cu,uc⟩ := part U V C vc
   obtain ⟨cv,vv⟩ := part V U D ud
   rw [Finset.inter_comm V U] at cv vv
-  exact ⟨cu,cv,uc,by dsimp [R,B,entrants,exits]; omega⟩
+  exact ⟨cu,cv,uc,by dsimp [R,B,entrants,exits]; linarith⟩
 
 /-- The canonical Peano populations have exactly the received winning
 address sets on their full lower-prime banks. The same physical intersection
@@ -359,7 +391,7 @@ theorem native_peano_received {A W m N : ℕ} (pos : 0<A) (wheel : 2≤W) (size 
     simp only [Finset.mem_filter,Finset.mem_Icc,Finset.mem_inter,ForwardBitmapStepping.mem_frameWinners pos]
     constructor
     · rintro ⟨⟨ha,lp⟩,up⟩
-      exact ⟨ha,⟨by omega,by omega⟩,lp,up⟩
+      exact ⟨ha,⟨Nat.le_of_succ_le ha.1,by rw [Nat.mul_div_right t Nat.two_pos]; exact ha.2⟩,lp,up⟩
     · rintro ⟨ha,_,lp,up⟩
       exact ⟨⟨ha,lp⟩,up⟩
   exact ⟨L,old.trans (carrier m),new.trans (carrier N),count,balance⟩

@@ -45,14 +45,14 @@ theorem donors_eq_crossings_union_boundary {A E : ℕ} (I J : Finset ℕ) (hA : 
     · by_cases qj : ∃ d ∈ J, d ≤ E-p ∧ (E-p-d).Prime
       · exact Or.inl (Or.inl ⟨hp,pi,qj⟩)
       · have other := (mem_donors (A := A) (F := E) (x := E-p) hA).mpr
-          ⟨by omega,qp,(show p=E-(E-p) by omega) ▸ pp⟩
-        exact Or.inr ⟨E-p,⟨other,qj⟩,by omega⟩
+          ⟨Nat.sub_le E p,qp,(Nat.sub_sub_self pe).symm ▸ pp⟩
+        exact Or.inr ⟨E-p,⟨other,qj⟩,Nat.sub_sub_self pe⟩
     · exact Or.inl (Or.inr ⟨hp,pi⟩)
   · rintro ((⟨hp,_⟩|⟨hp,_⟩)|⟨q,⟨hq,_⟩,rfl⟩)
     · exact hp
     · exact hp
     · obtain ⟨qe,qp,pp⟩ := (mem_donors hA).mp hq
-      exact (mem_donors hA).mpr ⟨by omega,pp,(show q=E-(E-q) by omega) ▸ qp⟩
+      exact (mem_donors hA).mpr ⟨Nat.sub_le E q,pp,(Nat.sub_sub_self qe).symm ▸ qp⟩
 
 /-- A pointwise bound on the uncovered target addresses, before checking
 the reflected endpoints for primality. -/
@@ -81,7 +81,7 @@ theorem boundary_stride_packing {E W K : ℕ} {Y Z : Finset ℕ}
   have pp := (Finset.mem_filter.mp (sub hp)).2.1
   have none := (Finset.mem_filter.mp (sub hq)).2.2
   apply none
-  exact ⟨W*j,Finset.mem_image.mpr ⟨j,Finset.mem_Icc.mpr ⟨lo,hi⟩,rfl⟩,by omega,by simpa using pp⟩
+  exact ⟨W*j,Finset.mem_image.mpr ⟨j,Finset.mem_Icc.mpr ⟨lo,hi⟩,rfl⟩,Nat.le_add_left (W*j) p,by simpa using pp⟩
 
 /-- The numerical cap also counts the first prime of every occupied lane. -/
 theorem boundary_stride_size (E W K : ℕ) :
@@ -90,7 +90,7 @@ theorem boundary_stride_size (E W K : ℕ) :
     (fun _ hp => hp)
     (fun p hp k hk => by
       obtain ⟨p₂,pe⟩ := Finset.mem_Icc.mp (Finset.mem_filter.mp hp).1
-      exact Finset.mem_Icc.mpr ⟨by omega,Nat.add_le_add pe (Nat.mul_le_mul_left W hk)⟩)
+      exact Finset.mem_Icc.mpr ⟨(Nat.le_succ 1).trans (p₂.trans (Nat.le_add_right p (W * k))),Nat.add_le_add pe (Nat.mul_le_mul_left W hk)⟩)
   simpa using bound
 
 /-- In an arbitrary physical tile, the boundary cost scales with its length.
@@ -141,6 +141,6 @@ theorem rich_reconstructed_frame {A B : ℕ} (P T I J : Finset ℕ) (low : ℕ �
   have bound := pair_mass_le_reconstructed P T I J low hA left right sums
   have upper := Finset.sum_le_sum small
   simp only [Finset.sum_const, smul_eq_mul] at upper
-  omega
+  linarith
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WitnessReturn

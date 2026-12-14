@@ -702,13 +702,5 @@ theorem retained_donor_transport_bundle {A M d g : ℕ} (hA : 0 < A) (hM : 3 ≤
     rw [← hend, mem_frameWinners hA, href]
     simp only [hlow, hhalf, hp, true_and, and_true]
 
-#print axioms murUpperPrimeBank_full_lpf_balance
-#print axioms exists_square_horizon_stage
-#print axioms promotion_candidates_add_earlier_owners_eq_supply
-#print axioms last_source_failure_card_le_guarded
-#print axioms square_horizon_guarded_capacity_winner
-#print axioms creditCap_admission_path_balance
-#print axioms upperPrimeBank_frame_card_balance
-#print axioms retained_donor_transport_bundle
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.UpperRasterPromotionAndFrameTransport

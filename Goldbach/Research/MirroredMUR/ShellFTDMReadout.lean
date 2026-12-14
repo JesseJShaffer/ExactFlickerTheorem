@@ -23,10 +23,10 @@ theorem full_window_zero_iff_profile_empty {A B n : ℕ} (two : 2 ≤ n) (top : 
   constructor
   · intro clear
     by_contra composite
-    have factor := Nat.minFac_prime (by omega : n ≠ 1)
+    have factor := Nat.minFac_prime (Nat.lt_of_succ_le two).ne'
     have small := (gate1_minFac_sq_le_of_composite two composite).2
     exact clear n.minFac factor (small.trans (Nat.sqrt_le_sqrt top))
-      (small.trans_lt (Nat.sqrt_lt_self (by omega))) (Nat.minFac_dvd n)
+      (small.trans_lt (Nat.sqrt_lt_self (Nat.lt_of_succ_le two))) (Nat.minFac_dvd n)
   · intro prime p primeP _ proper hit
     exact proper.ne ((Nat.prime_dvd_prime_iff_eq primeP prime).mp hit)
 
@@ -40,24 +40,29 @@ theorem shell_amplitude_at {ws z S A B n : ℕ} (shell : SingleSquareShell S A B
     shellPrimeAmplitude z S n = if n.Prime then 1 else 0 := by
   classical
   have rough : {n} ⊆ bp1RoughSurvivors ws z A B := Finset.singleton_subset_iff.mpr live
-  have partition := subset_single_square_shell_exact_partition shell cube rough
+  have partition := subset_single_square_shell_exact_partition shell rough
   rw [subset_bp2_card_eq_sum_owner_fibers shell cube rough] at partition
   have decode (q : ℕ) (hq : q ∈ bp2Primes z S) :
       (wOrthZ q n + 1) / (q : ℤ) = ((bp2OwnerFiberOnSubset {n} q).card : ℤ) := by
     have prime := (Finset.mem_filter.mp hq).2
     have nz : (q : ℤ) ≠ 0 := by exact_mod_cast prime.ne_zero
     by_cases hit : q ∣ n
-    · simp [wOrthZ, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit, Int.ediv_self nz]
-    · simp [wOrthZ, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit]
+    · simp [wOrthZ_eq_ite_dvd, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit, Int.ediv_self nz]
+    · simp [wOrthZ_eq_ite_dvd, bp2OwnerFiberOnSubset, Finset.filter_singleton, hit]
   rw [shellPrimeAmplitude, Finset.sum_congr rfl decode, ← Nat.cast_sum]
   have singleton : (primesOnSubset {n}).card = if n.Prime then 1 else 0 := by
     by_cases prime : n.Prime <;> simp [primesOnSubset, Finset.filter_singleton, prime]
   rw [Finset.card_singleton, singleton] at partition
   by_cases prime : n.Prime
   · rw [ite_eq_left prime] at partition ⊢
-    omega
+    have hzero : ∑ q ∈ bp2Primes z S, (bp2OwnerFiberOnSubset {n} q).card = 0 :=
+      Nat.add_left_cancel (partition.symm.trans (Nat.add_zero 1).symm)
+    rw [hzero]
+    norm_num
   · rw [ite_eq_right prime] at partition ⊢
-    omega
+    rw [Nat.zero_add] at partition
+    rw [← partition]
+    norm_num
 
 /-- Assign both populations their own weights using only the transmitted
 channels and the selected rough bank. -/

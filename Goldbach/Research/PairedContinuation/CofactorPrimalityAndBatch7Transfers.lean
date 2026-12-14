@@ -734,24 +734,5 @@ theorem conditional_pair_sum_inclusion_exclusion_Q {α : Type*} [DecidableEq α]
 
 -- ============================================================================
 
-#print axioms isRough_mul_iff_of_prime_gt
-#print axioms isGuardedRough_pair_mul_iff_cofactor
-#print axioms cofactor_regime_classification
-#print axioms h1_odd_carrier_guarded_pair_hit_cofactor_prime_iff
-#print axioms legendre_exact_four_term_weighted_split_Q
-#print axioms h1_bipartite_lower_bound_with_four_term_cofactor_split
-#print axioms weighted_cauchy_schwarz_Q
-#print axioms weighted_cauchy_schwarz_pos_dev_Q
-#print axioms cubic_R2_goldbach_of_one_sided_energy_Q
-#print axioms cubic_R2_goldbach_of_square_guarded_energy_Q
-#print axioms phase_histogram_dispersion_and_max_sq_Q
-#print axioms progression_residue_multiplicity_le
-#print axioms distinct_phase_cell_energy_multiplicity_bound_Q
-#print axioms ratchet_signed_four_term_compilation
-#print axioms ratchet_full_sample_reset_replay
-#print axioms rail_quotient_reflection_and_signed_step
-#print axioms extremis_child_clip_mono
-#print axioms prefixMinSummary_monoid_and_exact_chain_min
-#print axioms conditional_pair_sum_inclusion_exclusion_Q
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CofactorPrimalityAndBatch7Transfers

@@ -543,8 +543,5 @@ theorem chi4_band_all_rows_deg3_hyperbolic
 
 end
 
-#print axioms chi4_scaled_window_tails_nat36
-#print axioms checkRowNat36_sound
-#print axioms chi4_band_all_rows_deg3_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4P36BandCertEngine

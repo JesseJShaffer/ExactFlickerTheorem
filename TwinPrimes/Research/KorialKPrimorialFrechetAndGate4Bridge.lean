@@ -82,18 +82,18 @@ private theorem primeDivisorSupport_eq_primeFactors {n : ℕ} (hn : 1 ≤ n) :
     primeDivisorSupport n = n.primeFactors := by
   ext p
   rw [mem_primeDivisorSupport_iff hn, Nat.mem_primeFactors]
-  have hn0 : n ≠ 0 := by lia
+  have hn0 : n ≠ 0 := by linarith
   exact ⟨fun ⟨hp, hd⟩ => ⟨hp, hd, hn0⟩, fun ⟨hp, hd, _⟩ => ⟨hp, hd⟩⟩
 
 private theorem eDepthExec_eq_factorization {n p : ℕ} (hn : 1 ≤ n) (hp : Nat.Prime p) :
     eDepthExec n p = n.factorization p := by
-  have hn0 : n ≠ 0 := by lia
+  have hn0 : n ≠ 0 := by linarith
   obtain ⟨hd, hnot⟩ := eDepthExec_spec hn hp.two_le
   have hle : eDepthExec n p ≤ n.factorization p :=
     (hp.pow_dvd_iff_le_factorization hn0).mp hd
   have hnot_le : ¬ (eDepthExec n p + 1 ≤ n.factorization p) := fun h =>
     hnot ((hp.pow_dvd_iff_le_factorization hn0).mpr h)
-  lia
+  linarith
 
 theorem bigOmega_eq_factorization_sum {n : ℕ} (hn : 1 ≤ n) :
     bigOmega n = n.factorization.sum (fun _ e => e) := by
@@ -105,21 +105,21 @@ theorem bigOmega_eq_factorization_sum {n : ℕ} (hn : 1 ≤ n) :
 private theorem two_le_factorization_sum_of_not_prime {n : ℕ} (hn : 2 ≤ n) (hnp : ¬ n.Prime) :
     2 ≤ n.factorization.sum (fun _ e => e) := by
   set p := n.minFac
-  have hp : Nat.Prime p := Nat.minFac_prime (by lia)
+  have hp : Nat.Prime p := Nat.minFac_prime (by linarith)
   have hpdvd : p ∣ n := Nat.minFac_dvd n
   set m := n / p
   have hm_eq : n = p * m := (Nat.mul_div_cancel' hpdvd).symm
   have hm_ge2 : 2 ≤ m := by
     by_contra hlt
     have hm1 : m = 1 := by
-      have hm_pos : 1 ≤ m := Nat.div_pos (Nat.le_of_dvd (by lia) hpdvd) hp.pos
-      lia
+      have hm_pos : 1 ≤ m := Nat.div_pos (Nat.le_of_dvd (by linarith) hpdvd) hp.pos
+      linarith
     rw [hm1, mul_one] at hm_eq
     exact hnp (hm_eq ▸ hp)
   set q := m.minFac
-  have hq : Nat.Prime q := Nat.minFac_prime (by lia)
+  have hq : Nat.Prime q := Nat.minFac_prime (by linarith)
   have hqdvd : q ∣ m := Nat.minFac_dvd m
-  have hn0 : n ≠ 0 := by lia
+  have hn0 : n ≠ 0 := by linarith
   by_cases hpq : p = q
   · have hpp : p ^ 2 ∣ n := by
       rw [hm_eq, sq, hpq]
@@ -153,7 +153,7 @@ private theorem two_le_factorization_sum_of_not_prime {n : ℕ} (hn : 2 ≤ n) (
       unfold Finsupp.sum
       exact Finset.sum_le_sum_of_subset hpair_sub
     rw [Finset.sum_pair hpq] at hsum_pair
-    lia
+    linarith
 
 /-- **All-`k` Korial-`k` Wing (`[q^(k-1), q^k)`) Exact `Ω` / `ω` & `#024` Absorber Partition:**
     On any `z`-rough carrier `n ≥ 2` satisfying `n < (z + 1)^k` and `n < korialPrimeProd m (r + 1)`
@@ -176,7 +176,7 @@ theorem korialK_rough_wing_exact_omega_and_bigOmega_partition
     Squarefree (sqFreePart n) ∧
     (let p3 := fromSquareAbsorberPair (sqFreePart n) (sqRootPart n);
       toSquareAbsorberPair p3.1 p3.2.1 p3.2.2 = (sqFreePart n, sqRootPart n)) := by
-  have hn1 : 1 ≤ n := by lia
+  have hn1 : 1 ≤ n := by linarith
   have hbo := bigOmega_eq_factorization_sum hn1
   have hjoint := joint_Xk_reciprocity_primorial_and_squareAbsorber_horizon hn1 hrough hz h_rec_k h_kor_r
   have hbo_lt : bigOmega n < k := hbo ▸ hjoint.1
@@ -188,12 +188,12 @@ theorem korialK_rough_wing_exact_omega_and_bigOmega_partition
     unfold Finsupp.sum
     refine Finset.sum_le_sum fun p hp => ?_
     rw [Nat.support_factorization] at hp
-    have hn0 : n ≠ 0 := by lia
+    have hn0 : n ≠ 0 := by linarith
     have hp_pr := Nat.prime_of_mem_primeFactors hp
     have hp_dvd : p ^ 1 ∣ n := by simpa using Nat.dvd_of_mem_primeFactors hp
     exact (hp_pr.pow_dvd_iff_le_factorization hn0).mp hp_dvd
   have hcard_min : n.primeFactors.card ≤ min (k - 1) r :=
-    le_min (by lia) hjoint.2.2.1
+    le_min (Nat.le_sub_of_add_le (Nat.succ_le_of_lt (lt_of_le_of_lt homega_le_bo hbo_lt))) hjoint.2.2.1
   have hclass : if n.Prime then bigOmega n = 1 else 2 ≤ bigOmega n := by
     by_cases hpr : n.Prime
     · simp only [hpr, ↓reduceIte]
@@ -393,14 +393,14 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
       rw [show (Finset.range 2).filter (fun x => x % 2 ≠ 0) = {1} by
         ext x; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
         constructor
-        · rintro ⟨hx, hm⟩; match x with | 0 => norm_num at hm | 1 => rfl | _ + 2 => lia
+        · rintro ⟨hx, hm⟩; match x with | 0 => norm_num at hm | 1 => rfl | _ + 2 => exact False.elim (by linarith)
         · rintro rfl; norm_num]
       simp
     have c3 : ((Finset.range 3).filter (fun x => x % 3 ≠ 0)).card = 2 := by
       rw [show (Finset.range 3).filter (fun x => x % 3 ≠ 0) = {1, 2} by
         ext x; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_insert, Finset.mem_singleton]
         constructor
-        · rintro ⟨hx, hm⟩; match x with | 0 => norm_num at hm | 1 => left; rfl | 2 => right; rfl | _ + 3 => lia
+        · rintro ⟨hx, hm⟩; match x with | 0 => norm_num at hm | 1 => left; rfl | 2 => right; rfl | _ + 3 => exact False.elim (by linarith)
         · rintro (rfl | rfl) <;> norm_num]
       rw [Finset.card_pair (by norm_num)]
     have c5 : ((Finset.range 5).filter (fun x => x % 5 ≠ 0)).card = 4 := by
@@ -410,7 +410,7 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
         · rintro ⟨hx, hm⟩
           match x with
           | 0 => norm_num at hm | 1 => left; rfl | 2 => right; left; rfl
-          | 3 => right; right; left; rfl | 4 => right; right; right; rfl | _ + 5 => lia
+          | 3 => right; right; left; rfl | 4 => right; right; right; rfl | _ + 5 => exact False.elim (by linarith)
         · rintro (rfl | rfl | rfl | rfl) <;> norm_num]
       simp
     have c7 : ((Finset.range 7).filter (fun x => x % 7 ≠ 0)).card = 6 := by
@@ -422,7 +422,7 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
           | 0 => norm_num at hm | 1 => left; rfl | 2 => right; left; rfl
           | 3 => right; right; left; rfl | 4 => right; right; right; left; rfl
           | 5 => right; right; right; right; left; rfl
-          | 6 => right; right; right; right; right; rfl | _ + 7 => lia
+          | 6 => right; right; right; right; right; rfl | _ + 7 => exact False.elim (by linarith)
         · rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> norm_num]
       simp
     rw [h, c2, c3, c5, c7]
@@ -448,7 +448,7 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
       rw [show (Finset.range 2).filter (fun x => x % 2 ≠ 0 ∧ (x + 2) % 2 ≠ 0) = {1} by
         ext x; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
         constructor
-        · rintro ⟨hx, hm, _⟩; match x with | 0 => norm_num at hm | 1 => rfl | _ + 2 => lia
+        · rintro ⟨hx, hm, _⟩; match x with | 0 => norm_num at hm | 1 => rfl | _ + 2 => exact False.elim (by linarith)
         · rintro rfl; norm_num]
       simp
     have c3 : ((Finset.range 3).filter (fun x => x % 3 ≠ 0 ∧ (x + 2) % 3 ≠ 0)).card = 1 := by
@@ -456,7 +456,7 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
         ext x; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
         constructor
         · rintro ⟨hx, hm1, hm2⟩
-          match x with | 0 => norm_num at hm1 | 1 => norm_num at hm2 | 2 => rfl | _ + 3 => lia
+          match x with | 0 => norm_num at hm1 | 1 => norm_num at hm2 | 2 => rfl | _ + 3 => exact False.elim (by linarith)
         · rintro rfl; norm_num]
       simp
     have c5 : ((Finset.range 5).filter (fun x => x % 5 ≠ 0 ∧ (x + 2) % 5 ≠ 0)).card = 3 := by
@@ -466,7 +466,7 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
         · rintro ⟨hx, hm1, hm2⟩
           match x with
           | 0 => norm_num at hm1 | 1 => left; rfl | 2 => right; left; rfl
-          | 3 => norm_num at hm2 | 4 => right; right; rfl | _ + 5 => lia
+          | 3 => norm_num at hm2 | 4 => right; right; rfl | _ + 5 => exact False.elim (by linarith)
         · rintro (rfl | rfl | rfl) <;> norm_num]
       simp
     have c7 : ((Finset.range 7).filter (fun x => x % 7 ≠ 0 ∧ (x + 2) % 7 ≠ 0)).card = 5 := by
@@ -477,7 +477,7 @@ theorem twin_mod210_frechet_cell_partition_and_admissible_counts
           match x with
           | 0 => norm_num at hm1 | 1 => left; rfl | 2 => right; left; rfl
           | 3 => right; right; left; rfl | 4 => right; right; right; left; rfl
-          | 5 => norm_num at hm2 | 6 => right; right; right; right; rfl | _ + 7 => lia
+          | 5 => norm_num at hm2 | 6 => right; right; right; right; rfl | _ + 7 => exact False.elim (by linarith)
         · rintro (rfl | rfl | rfl | rfl | rfl) <;> norm_num]
       simp
     rw [h, c2, c3, c5, c7]
@@ -539,10 +539,5 @@ theorem korialK_primorial_mod210_to_gate4_origin_weld
     hb hcop_sD hgap_D hdisj hD_sel hD_Q₂ hQsel hQ₂
   exact ⟨h13_6, ⟨h13_c.1, h13_c.2.2.2⟩⟩
 
-#print axioms bigOmega_eq_factorization_sum
-#print axioms korialK_rough_wing_exact_omega_and_bigOmega_partition
-#print axioms twin_corridor_mod30_sqa_immunity_and_modelB_cancellation
-#print axioms twin_mod210_frechet_cell_partition_and_admissible_counts
-#print axioms korialK_primorial_mod210_to_gate4_origin_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.KorialKPrimorialFrechetAndGate4Bridge

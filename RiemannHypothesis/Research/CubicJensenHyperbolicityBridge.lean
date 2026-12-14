@@ -237,6 +237,5 @@ theorem jensenPoly_deg3_hyperbolic_iff_disc_nonneg {γ : ℕ → ℝ} {n : ℕ} 
 
 end
 
-#print axioms jensenPoly_deg3_hyperbolic_iff_disc_nonneg
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CubicJensenHyperbolicityBridge

@@ -58,7 +58,7 @@ theorem prefixEmptyOnPrimorial {M z : ℕ} (hW : primorialUpTo z ∣ 2*M) :
   obtain ⟨hc, ht⟩ := Finset.mem_filter.mp ha
   have hr := (Finset.mem_filter.mp hc).1
   have hl := (Finset.mem_Ico.mp (Finset.mem_filter.mp hr).1).1
-  have hp := Nat.minFac_prime (show a ≠ 1 by omega)
+  have hp := Nat.minFac_prime (show a ≠ 1 by linarith)
   have hz : a.minFac ≤ z := (le_max_left _ _).trans ht
   have hd := ((prime_dvd_primorialUpTo_iff hp).mpr hz).trans hW
   exact (targetDivisorsClear hr hp hd).1 (Nat.minFac_dvd a)
@@ -69,14 +69,14 @@ theorem prefixFlickerCells {M a : ℕ} (ha : a ∈ primitiveRows M) (A z : ℕ) 
     a ∈ prefixCC M z ↔ ∃ p ∈ derivedGeneratorFinset z, ∃ q ∈ derivedGeneratorFinset z,
       a ∈ cleanJoint A (2*M) (primitiveRows M) p q := by
   obtain ⟨hl,hh⟩ := Finset.mem_Ico.mp (Finset.mem_filter.mp ha).1
-  have hu : 2 ≤ 2*M-a := by omega
+  have hu : 2 ≤ 2*M-a := Nat.le_sub_of_add_le (by linarith)
   constructor
   · intro h
     obtain ⟨hc,hz⟩ := Finset.mem_filter.mp h
     obtain ⟨_,hlc,huc⟩ := Finset.mem_filter.mp hc
     obtain ⟨hpz,hqz⟩ := max_le_iff.mp hz
-    have hp := Nat.minFac_prime (show a ≠ 1 by omega)
-    have hq := Nat.minFac_prime (show 2*M-a ≠ 1 by omega)
+    have hp := Nat.minFac_prime (show a ≠ 1 by linarith)
+    have hq := Nat.minFac_prime (show 2*M-a ≠ 1 by linarith)
     exact ⟨_,mem_derivedGeneratorFinset_iff_prime.mpr ⟨hpz,hp⟩,
       _,mem_derivedGeneratorFinset_iff_prime.mpr ⟨hqz,hq⟩,
       (mem_cleanJoint hp hq hl hu).mpr ⟨ha,⟨hlc,rfl⟩,huc,rfl⟩⟩
@@ -106,21 +106,25 @@ theorem successivePrefix (stage : PnPlusOneEvolutionStep) (M : ℕ) :
         unfold ownerThreshold
         rcases le_total a.minFac (2*M-a).minFac with h | h
         · rw [max_eq_right h]
-          exact Nat.minFac_prime (by omega)
+          have hu : 2 ≤ 2*M-a := Nat.le_sub_of_add_le (by linarith)
+          exact Nat.minFac_prime (by linarith)
         · rw [max_eq_left h]
-          exact Nat.minFac_prime (by omega)
+          exact Nat.minFac_prime (by linarith)
       constructor
       · intro he
         by_cases h : ownerThreshold M a ≤ stage.p_next
         · exact Or.inl h
-        · exact Or.inr (he.eq_or_lt.resolve_right fun hb => stage.h_adj _ (by omega) hb hp)
-      · rintro (h | h) <;> omega
+        · exact Or.inr (he.eq_or_lt.resolve_right fun hb => stage.h_adj _ (Nat.lt_of_not_le h) hb hp)
+      · rintro (h | h)
+        · exact h.trans hlt.le
+        · exact le_of_eq h
     · simp [hc]
   · apply Finset.disjoint_left.mpr
     intro a ha hb
     have h1 := (Finset.mem_filter.mp ha).2
     have h2 := (Finset.mem_filter.mp hb).2
-    omega
+    rw [h2] at h1
+    exact hlt.not_ge h1
 
 /-- For each prescribed target a finite square-root stop already includes
 every CC row. All longer prefixes give exactly the same CC set at that target. -/
@@ -132,14 +136,19 @@ theorem completePrefix {M z : ℕ} (hz : (2*M-2).sqrt ≤ z) :
   obtain ⟨hl,hh⟩ := Finset.mem_Ico.mp (Finset.mem_filter.mp hr).1
   have cap {n : ℕ} (hn : 2 ≤ n) (hb : n ≤ 2*M-2) (hc : ¬n.Prime) : n.minFac ≤ z := by
     apply le_trans (Nat.le_sqrt.mpr ?_) hz
-    simpa only [sq] using (Nat.minFac_sq_le_self (by omega) hc).trans hb
-  exact max_le (cap hl (by omega) hlc) (cap (by omega) (by omega) huc)
+    simpa only [sq] using (Nat.minFac_sq_le_self (by linarith) hc).trans hb
+  exact max_le (cap hl (Nat.le_sub_of_add_le (by linarith)) hlc)
+    (cap (Nat.le_sub_of_add_le (by linarith)) (Nat.sub_le_sub_left hl (2*M)) huc)
 
 private theorem primeSupplyAsRange {M : ℕ} (hM : 2 ≤ M) :
     derivedGeneratorFinset (2*M-2) = (Finset.range (2*M-1)).filter Nat.Prime := by
+  have hsub : 2*M-1 = (2*M-2)+1 := by
+    have h2 : 2 ≤ 2*M := by linarith
+    have h := Nat.sub_add_cancel h2
+    exact Nat.sub_eq_of_eq_add (by linarith)
   ext p
-  rw [mem_derivedGeneratorFinset_iff_prime, Finset.mem_filter, Finset.mem_range]
-  exact and_congr_left' (by omega)
+  rw [mem_derivedGeneratorFinset_iff_prime, Finset.mem_filter, Finset.mem_range, hsub,
+    Nat.lt_succ_iff]
 
 /-- Each distinct physical overlap credits one pair in the lower bound. -/
 theorem prefixPairCountLowerBound {A M : ℕ} (hA : 0 < A) (hM : 2 ≤ M) (z : ℕ) :
@@ -162,7 +171,7 @@ theorem prefixCertificateIff {A M : ℕ} (hA : 0 < A) (hM : 2 ≤ M) :
     rw [completePrefix le_rfl]
     have hc := offDiagonalCensus hA hM
     have hpos := Finset.card_pos.mpr h
-    omega
+    linarith
   · rintro ⟨z,h⟩
     exact winnerOfPlacedOverlap hA hM _ (Finset.filter_subset _ _) h
 
@@ -171,14 +180,14 @@ A raw source is harmless precisely when it equals the actual translated endpoint
 theorem primorialCopyClear {z n : ℕ} (hn : 2 ≤ n) (t : ℕ) :
     earlierOwnersClear (primorialUpTo z) (z+1) (n+t*primorialUpTo z) ↔
     ∀ p ≤ z, p.Prime → p ∣ n → p = n+t*primorialUpTo z := by
-  rw [earlierOwnersClear_iff (by omega : 2 ≤ n+t*primorialUpTo z)]
+  rw [earlierOwnersClear_iff (hn.trans (Nat.le_add_right n (t*primorialUpTo z)))]
   have period {p : ℕ} (hp : p.Prime) (hz : p ≤ z) : p ∣ t*primorialUpTo z :=
     ((prime_dvd_primorialUpTo_iff hp).mpr hz).trans (dvd_mul_left _ _)
   constructor
   · intro clear p hz hp hd
-    exact clear p (by omega) hp (dvd_add hd (period hp hz))
+    exact clear p (Nat.lt_succ_of_le hz) hp (dvd_add hd (period hp hz))
   · intro clear p hlt hp hd
-    have hz : p ≤ z := by omega
+    have hz : p ≤ z := Nat.le_of_lt_succ hlt
     have orig : p ∣ n := by simpa using Nat.dvd_sub hd (period hp hz)
     exact clear p hz hp orig
 
@@ -196,16 +205,23 @@ theorem reflectedCosetReplay {z E a : ℕ} (ha : 2 ≤ a) (hm : a ≤ E/2) (hz :
       earlierOwnersClear (primorialUpTo z) (z+1) (n+k*primorialUpTo z) ↔
       earlierOwnersClear (primorialUpTo z) (z+1) n := by
     rw [primorialCopyClear hn, earlierOwnersClear_iff hn]
-    constructor <;> intro clear p hlt hp hd
-    · have := clear p (by omega) hp hd
-      omega
-    · have := clear p (by omega) hp hd
-      omega
+    constructor
+    · intro clear p hlt hp hd
+      have hle : p ≤ z := Nat.le_of_lt_succ hlt
+      exact absurd (clear p hle hp hd)
+        (Nat.ne_of_lt (Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt hle hzn)
+          (Nat.le_add_right n (k*primorialUpTo z))))
+    · intro clear p hle hp hd
+      exact absurd (clear p (Nat.lt_succ_of_le hle) hp hd)
+        (Nat.ne_of_lt (Nat.lt_of_le_of_lt hle hzn))
+  have h2le : 2*a ≤ E := (Nat.mul_le_mul_left 2 hm).trans (Nat.mul_div_le E 2)
+  have haE : a ≤ E := by linarith
+  have hlo_hi : a ≤ E-a := Nat.le_sub_of_add_le (by linarith)
   have upper : E+(t+u)*primorialUpTo z-(a+t*primorialUpTo z) = E-a+u*primorialUpTo z := by
-    rw [Nat.add_mul]
-    omega
+    rw [Nat.add_mul, Nat.add_comm (t*primorialUpTo z) (u*primorialUpTo z), ← Nat.add_assoc,
+      Nat.add_sub_add_right, Nat.sub_add_comm haE]
   rw [upper]
-  exact ⟨replay ha hz t,replay (by omega) (by omega) u⟩
+  exact ⟨replay ha hz t, replay (ha.trans hlo_hi) (Nat.lt_of_lt_of_le hz hlo_hi) u⟩
 
 /-- All old-owner-clear slots of any actual primorial copy, with both prime-self
 rescues. The square horizon is checked at the upper endpoint of each row. -/
@@ -220,6 +236,6 @@ theorem winnerSetOnCopy (s : PnPlusOneEvolutionStep) (T : Finset ℕ) (t E : ℕ
   apply Finset.filter_congr
   intro i hi
   obtain ⟨_,ha,hm,hs,hl,hu⟩ := bank i hi
-  exact final_copy_row s (by have := s.hW_pos; omega) ha hm hs hl hu
+  exact final_copy_row s ((Nat.zero_lt_two).trans_le s.hW_pos) ha hm hs hl hu
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CayleyShieldCensus

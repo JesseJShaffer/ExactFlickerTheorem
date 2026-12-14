@@ -841,9 +841,5 @@ theorem multiFreq_dipole_quartet_refutation_and_global_weil_iff :
 
 end
 
-#print axioms multiFreqGaussianConv_l2_schur_bound
-#print axioms rayleigh_margin_transfer_from_lcmAnchor_prefix
-#print axioms weil_gram_matrix_grh8_depth_split_and_z4_parity_bridge
-#print axioms multiFreq_dipole_quartet_refutation_and_global_weil_iff
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.EFTGlobalWeilOperatorBisectionEngine

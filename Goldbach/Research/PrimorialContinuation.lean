@@ -255,7 +255,7 @@ theorem prime_iff_notMem_cubeProducts {n N b H : ℕ} (hb : IsNextPrimeAboveCuto
     have hr2 := (mem_derivedGeneratorFinset_iff_prime.mp hr).2.two_le
     change d*r = n at he
     rw [← he, Nat.prime_mul_iff] at hp
-    rcases hp with h | h <;> lia
+    rcases hp with ⟨_, h⟩ | ⟨_, h⟩ <;> linarith
   · intro hmiss
     by_contra hcomp
     obtain ⟨d,r,hd,hr,hbd,hdr,hprod⟩ := rough_composite_factors hn
@@ -336,7 +336,7 @@ theorem goldbach_60068_by_last_square : Nonempty (GoldbachPrimePair 60068) := by
     obtain ⟨r, hr, hd, hW⟩ := Nat.Prime.not_coprime_iff_dvd.mp hbad
     have hrn := (Nat.prime_dvd_prime_iff_eq hr hn).mp hd
     have hle := (prime_dvd_primorialUpTo_iff hr).mp hW
-    lia
+    linarith
   have clears241sq : Nat.Coprime (60068 - 1987) (primorialUpTo 239) := by
     have hsq : 60068 - 1987 = 241 * 241 := rfl
     rw [hsq]

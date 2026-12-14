@@ -1,6 +1,7 @@
 import Goldbach.Research.MirroredMUR.AdmissibleWaveOffsets
 import Goldbach.Research.MirroredMUR.AllStrikeProfile
 import Operations.OMC.SignedOMC5iBER_Arithmetic
+import Mathlib.Tactic.Ring
 
 /-! A fixed finite set of nonnegative corrections for prime differences on a
 wave. Its cardinality is effective. Its largest element is existential. -/
@@ -37,8 +38,7 @@ theorem finite_backward_difference_offsets {W K : ℕ}
     induction fuel with
     | zero =>
       intro A size avoid _
-      have := few A avoid
-      omega
+      exact absurd (few A avoid) (Nat.not_lt_of_ge (size.trans_eq (Nat.add_zero A.card)))
     | succ fuel ih =>
       intro A size avoid coveredBefore
       by_cases done : ∀ u, copyCovered W A u
@@ -53,7 +53,8 @@ theorem finite_backward_difference_offsets {W K : ℕ}
       have keep (n : ℕ) (old : copyCovered W A n) : copyCovered W (insert u A) n := by
         obtain ⟨i, hi, le, pair⟩ := old
         exact ⟨i, Finset.mem_insert_of_mem hi, le, pair⟩
-      apply ih (insert u A) (by rw [Finset.card_insert_of_notMem fresh]; omega)
+      apply ih (insert u A)
+        (by rw [Finset.card_insert_of_notMem fresh, Nat.add_right_comm, Nat.add_assoc]; exact size)
       · intro i hi j hj lt pair
         rcases Finset.mem_insert.mp hi with rfl | here
         · rcases Finset.mem_insert.mp hj with rfl | there
@@ -83,8 +84,12 @@ theorem difference_offsets_on_each_phase {W K : ℕ} (pos : 0 < W)
   obtain ⟨i, hi, below, pair⟩ := cover (E/W)
   have le := Nat.mul_le_mul_left W below
   have coord := Nat.div_add_mod E W
-  refine ⟨i, hi, by omega, ?_⟩
-  rwa [show E-(W*i+E%W) = W*(E/W-i) by rw [Nat.mul_sub]; omega]
+  refine ⟨i, hi, (Nat.add_le_add_right le (E % W)).trans_eq coord, ?_⟩
+  rwa [show E-(W*i+E%W) = W*(E/W-i) by
+    calc E - (W * i + E % W)
+        = (W * (E / W) + E % W) - (W * i + E % W) := congrArg (· - (W * i + E % W)) coord.symm
+      _ = W * (E / W) - W * i := by rw [Nat.add_sub_add_right]
+      _ = W * (E / W - i) := by rw [Nat.mul_sub]]
 
 /-- On the zero target phase this is a single fixed set of physical offsets.
 The correction never exceeds the target, and every corrected gap recurs. -/
@@ -109,7 +114,7 @@ theorem signed_even_151_offsets (tuples : twoPrimesInTranslates 50) :
       ∀ E, 2 ∣ E → ∃ X ∈ offsets, X ≤ E ∧ recurringPrimeDifference (E-X) := by
   obtain ⟨F, count, rest⟩ := difference_offsets_on_multiples (W := 2) (K := 152)
     (by norm_num) tuples wave_supply_50.1.ge
-  exact ⟨F, by omega, rest⟩
+  exact ⟨F, Nat.le_of_lt_succ count, rest⟩
 
 /-- On 420k, 70 fixed corrections suffice and every correction preserves
 the entire 420 phase. -/
@@ -118,7 +123,7 @@ theorem signed_420_seventy_offsets (tuples : twoPrimesInTranslates 50) :
       ∀ E, 420 ∣ E → ∃ X ∈ offsets, X ≤ E ∧ recurringPrimeDifference (E-X) := by
   obtain ⟨F, count, rest⟩ := difference_offsets_on_multiples (W := 420) (K := 71)
     (by norm_num) tuples wave_supply_50.2.2.2.2.2.1.ge
-  exact ⟨F, by omega, rest⟩
+  exact ⟨F, Nat.le_of_lt_succ count, rest⟩
 
 /-- Actual odd prime endpoints on the signed branch. On both physical
 magnitudes the complete square-onset obstruction profile is empty at every read width. -/
@@ -128,11 +133,13 @@ theorem received_signed_difference_of_offset {E X : ℕ} (below : X ≤ E)
       (E : ℤ) = (p : ℤ) - q + X ∧ signedOMCComplement ((E : ℤ)-X) p = -(q : ℤ) ∧
       properSources width p = ∅ ∧ properSources width q = ∅ := by
   obtain ⟨q, above, primeQ, primeP⟩ := recurs (max N 3)
-  refine ⟨q, above, q+(E-X), by omega, primeP, primeQ, ?_, ?_,
+  refine ⟨q, above, q+(E-X), Nat.le_add_right q (E-X), primeP, primeQ, ?_, ?_,
     (properSources_empty_iff primeP.two_le).mpr primeP, (properSources_empty_iff primeQ.two_le).mpr primeQ⟩
-  · omega
+  · rw [Nat.cast_add, Nat.cast_sub below]
+    ring
   · unfold signedOMCComplement
-    omega
+    rw [Nat.cast_add, Nat.cast_sub below]
+    ring
 
 /-- A single absolute bound for every even with two distinct odd primes.
 If a small target uses its own correction, 5 - 3 gives a positive gap
@@ -146,9 +153,15 @@ theorem bounded_distinct_signed_slack (tuples : twoPrimesInTranslates 50) :
   have cap : X ≤ F.sup id := Finset.le_sup (f := id) hx
   rcases lt_or_eq_of_le below with smaller | rfl
   · obtain ⟨q, large, primeQ, primeP⟩ := recurs 3
-    exact ⟨X, cap, smaller, even X hx, q+(E-X), q, large, by omega, primeP, primeQ, by omega⟩
-  · exact ⟨X-2, by omega, by omega, by omega, 5, 3, by norm_num, by norm_num,
-      by norm_num, Nat.prime_three, by omega⟩
+    exact ⟨X, cap, smaller, even X hx, q+(E-X), q, large,
+      Nat.lt_add_of_pos_right (Nat.sub_pos_of_lt smaller), primeP, primeQ,
+      by rw [Nat.cast_add, Nat.cast_sub smaller.le]; ring⟩
+  · exact ⟨X-2, (Nat.sub_le X 2).trans cap,
+      Nat.sub_lt ((by norm_num : 0 < 4).trans_le big) Nat.zero_lt_two,
+      Nat.dvd_sub two (dvd_refl 2), 5, 3, by norm_num, by norm_num,
+      by norm_num, Nat.prime_three, by
+        have h53 : ((5 : ℕ) : ℤ) - ((3 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) := by norm_num
+        rw [h53, ← Nat.cast_add, Nat.add_sub_of_le ((by norm_num : 2 ≤ 4).trans big)]⟩
 
 noncomputable def recurringCopiesIn (W lo hi : ℕ) : Finset ℕ := by
   classical
@@ -167,9 +180,13 @@ theorem recurring_copy_window_count {W : ℕ} {F : Finset ℕ}
     obtain ⟨bottom, top⟩ := Finset.mem_Icc.mp hu
     obtain ⟨i, here, before, gap⟩ := cover u
     have bound : i ≤ F.sup id := Finset.le_sup (f := id) here
-    have physical : u-i ∈ G := Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, gap⟩
+    have physical : u-i ∈ G := Finset.mem_filter.mpr
+      ⟨Finset.mem_Icc.mpr
+        ⟨Nat.sub_le_iff_le_add'.mpr
+          (bottom.trans ((Nat.add_sub_of_le before).symm.trans_le (Nat.add_le_add_right bound (u - i)))),
+         (Nat.sub_le u i).trans top⟩, gap⟩
     exact Finset.mem_image.mpr ⟨(i,u-i), Finset.mem_product.mpr ⟨here,physical⟩,
-      by change i+(u-i)=u; omega⟩
+      Nat.add_sub_of_le before⟩
   exact (Finset.card_le_card sub).trans (Finset.card_image_le.trans_eq (Finset.card_product F G))
 
 /-- Explicit cardinal floor for every prefix on a fixed wavelength.
@@ -183,6 +200,6 @@ theorem recurring_copy_prefix_from_tuples {W K : ℕ} (pos : 0 < W)
       (fun p pp small => (tuplePrimes50_spec p).mpr ⟨pp,small⟩) enough)
   have atZero := recurring_copy_window_count cover 0 N
   simp only [Nat.card_Icc, Nat.zero_sub, Nat.sub_zero] at atZero
-  exact atZero.trans (Nat.mul_le_mul_right _ (by omega))
+  exact atZero.trans (Nat.mul_le_mul_right _ (Nat.le_sub_one_of_lt size))
 
 end ExactFlickerTheorem.Goldbach.Research.MirroredMUR

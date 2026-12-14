@@ -684,11 +684,5 @@ theorem gate4_korial3_inert_champion_to_siegelZeroParityInterface_weld
 
 end
 
-#print axioms tierA_monotone_dominance_positivity
-#print axioms oddTheta_nonpos_on_Icc_of_m2_cert
-#print axioms oddTheta_ge_neg_on_Icc_of_cutoff
-#print axioms tierB_odd_crossover_box_positivity_engine
-#print axioms oddTheta_weight_integral_split_and_tail_drop
-#print axioms gate4_korial3_inert_champion_to_siegelZeroParityInterface_weld
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SiegelCrossoverPositivityEngine

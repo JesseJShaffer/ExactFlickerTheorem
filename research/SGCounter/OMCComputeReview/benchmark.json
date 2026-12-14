@@ -1,0 +1,101 @@
+{
+  "c5_existing_three_row_consumer": {
+    "cached_native_clock_c5_ms": 0.769,
+    "original_c5_ms": 1.1321,
+    "rows": 3
+  },
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "raw_prefix_queries": {
+    "eisen": [
+      {
+        "directed_pulse_ms": 2.2294,
+        "packed_including_templates_ms": 0.2473,
+        "packed_ms": 0.2417,
+        "prefix_clear": 25,
+        "rows": 11,
+        "source_count": 23,
+        "strided_bytearray_ms": 0.2973,
+        "width": 64
+      },
+      {
+        "directed_pulse_ms": 19.3226,
+        "packed_including_templates_ms": 0.267,
+        "packed_ms": 0.2681,
+        "prefix_clear": 212,
+        "rows": 11,
+        "source_count": 23,
+        "strided_bytearray_ms": 0.3225,
+        "width": 512
+      },
+      {
+        "directed_pulse_ms": 160.6508,
+        "packed_including_templates_ms": 0.4161,
+        "packed_ms": 0.3861,
+        "prefix_clear": 1701,
+        "rows": 11,
+        "source_count": 23,
+        "strided_bytearray_ms": 0.4397,
+        "width": 4096
+      }
+    ],
+    "gauss": [
+      {
+        "directed_pulse_ms": 2.2707,
+        "packed_including_templates_ms": 0.2397,
+        "packed_ms": 0.231,
+        "prefix_clear": 26,
+        "rows": 11,
+        "source_count": 21,
+        "strided_bytearray_ms": 0.295,
+        "width": 64
+      },
+      {
+        "directed_pulse_ms": 19.1454,
+        "packed_including_templates_ms": 0.2658,
+        "packed_ms": 0.2565,
+        "prefix_clear": 229,
+        "rows": 11,
+        "source_count": 21,
+        "strided_bytearray_ms": 0.3257,
+        "width": 512
+      },
+      {
+        "directed_pulse_ms": 169.0864,
+        "packed_including_templates_ms": 0.3919,
+        "packed_ms": 0.3615,
+        "prefix_clear": 1901,
+        "rows": 11,
+        "source_count": 21,
+        "strided_bytearray_ms": 0.4302,
+        "width": 4096
+      }
+    ]
+  },
+  "species_phase_pairs": {
+    "eisen": {
+      "addresses": 4947,
+      "occupied_species_rotor_planes_per_arm": [
+        20,
+        20
+      ],
+      "one_pass_scalar_ms": 0.8001,
+      "ordered_species_pairs": 61,
+      "packed_payload_bytes": 24760,
+      "prepare_both_banks_ms": 2.7967,
+      "warm_packed_ms": 0.1403
+    },
+    "gauss": {
+      "addresses": 4951,
+      "occupied_species_rotor_planes_per_arm": [
+        26,
+        26
+      ],
+      "one_pass_scalar_ms": 0.8115,
+      "ordered_species_pairs": 64,
+      "packed_payload_bytes": 32188,
+      "prepare_both_banks_ms": 2.8233,
+      "warm_packed_ms": 0.2021
+    }
+  }
+}

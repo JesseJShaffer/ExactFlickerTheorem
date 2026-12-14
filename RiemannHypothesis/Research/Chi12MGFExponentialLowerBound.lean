@@ -594,10 +594,5 @@ theorem chi12_y_mono_and_ge_220 {n : ℕ} (hn : 50 ≤ n) :
 
 end
 
-#print axioms chi12_curvature_ge_5sqrt
-#print axioms chi12_curvature_ge_64
-#print axioms chi12_curvature_ge_86
-#print axioms chi12_pi3_y_exp_ge_mgf
-#print axioms chi12_y_mono_and_ge_220
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12MGFExponentialLowerBound

@@ -68,7 +68,7 @@ theorem sharedPhase_multiConductor_crt_period_and_bitwise_union :
       ext x; simp only [Finset.mem_inter]; tauto
     rw [hdist, hdist2]
     have hie := Finset.card_union_add_card_inter (M₁ ∩ U) (M₂ ∩ U)
-    exact ⟨hie, by lia⟩
+    exact ⟨hie, by rw [← hie]; exact Nat.le_add_right _ _⟩
 
 -- ============================================================================
 -- SECTION 2: EXACT INTEGER CAUCHY–SCHWARZ SURPLUS & `TP-GUARD-04`
@@ -156,8 +156,5 @@ theorem asymptotic_subperiod_variance_envelope_gate4_weld :
 
 end
 
-#print axioms sharedPhase_multiConductor_crt_period_and_bitwise_union
-#print axioms exact_integer_cauchySchwarz_variance_surplus_iff
-#print axioms asymptotic_subperiod_variance_envelope_gate4_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch18SharedPhaseUnionAndVarianceGate4

@@ -780,8 +780,5 @@ theorem xi_inner_series_split36 {u : ℝ} (hu : 0 ≤ u) :
 
 end
 
-#print axioms xi_deriv4_exp_envelope
-#print axioms xi_right_tail_bound36
-#print axioms xi_inner_series_split36
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiP36Deriv4AndTailBounds

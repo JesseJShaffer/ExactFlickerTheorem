@@ -444,7 +444,5 @@ theorem xi_band_all_rows_deg4_hyperbolic
 
 end
 
-#print axioms xiCheckQuarticRow36_sound_scaled
-#print axioms xi_band_all_rows_deg4_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiP36QuarticBandCertEngine

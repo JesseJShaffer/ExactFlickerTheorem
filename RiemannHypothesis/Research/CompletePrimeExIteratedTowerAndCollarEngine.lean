@@ -662,9 +662,5 @@ theorem completePrimeEx_allOrder_tower_siegel_gate_and_scope {D : ℕ} [NeZero D
 
 end
 
-#print axioms completePrimeExMDTower_eq_moebius_tsum
-#print axioms tsum_moebius_div_rpow_eq_inv_zeta_of_one_lt
-#print axioms completePrimeExMD_oneSided_mellin_collar_identity
-#print axioms completePrimeEx_allOrder_tower_siegel_gate_and_scope
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompletePrimeExIteratedTowerAndCollarEngine

@@ -322,18 +322,5 @@ theorem swept_unit_loss (x y : ℝ) (hy : |y| ≤ 1/2) :
 
 end
 
-#print axioms frequency_zero_strip
-#print axioms transverse_square_coordinate
-#print axioms frequency_analytic
-#print axioms outside_strip_first_moment
-#print axioms all_jensen_iff_frequency_real
-#print axioms unit_disk_children
-#print axioms all_jensen_iff_unit_bisections
-#print axioms all_jensen_iff_dense_bisections
-#print axioms mesh_transverse_bound
-#print axioms missed_split_measure
-#print axioms swept_unit_loss
-#print axioms all_jensen_iff_unit_count_bound
-#print axioms all_jensen_iff_interval_counts
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.FrequencyDiskBisectionEquivalenceEngine

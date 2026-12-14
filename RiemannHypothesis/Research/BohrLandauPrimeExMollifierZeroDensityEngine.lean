@@ -470,12 +470,5 @@ theorem q2_obs_measure_zero_collar_obstruction :
 
 end
 
-#print axioms bohrLandau_box_jensen_zero_density
-#print axioms bohrLandau_zeta_collar_zero_density
-#print axioms wheelOneAF
-#print axioms wheelMoebiusAF
-#print axioms primeExMollifier
-#print axioms primeEx_mollifier_convolution_and_L2_improvement
-#print axioms q2_obs_measure_zero_collar_obstruction
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.BohrLandauPrimeExMollifierZeroDensityEngine

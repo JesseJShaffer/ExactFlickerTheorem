@@ -701,12 +701,5 @@ theorem inv_zeta_two_mul_re_pos_and_siegel_weld {D : â„•} [NeZero D] (hD2 : 2 â‰
 
 end
 
-#print axioms completePrimeExEpsteinSum_mul_of_coprime
-#print axioms completePrimeExEpsteinSum_primePow
-#print axioms completePrimeExEpsteinSum_nonneg_and_global_inert_extinction
-#print axioms completePrimeEx_x2_absorber_smooth_and_lpf_gpf_weld
-#print axioms completePrimeEx_disjoint_lpf_gpf_partitions
-#print axioms completePrimeEx_LSeries_eq_zeta_div_zetaTwo_mul_LFunction
-#print axioms inv_zeta_two_mul_re_pos_and_siegel_weld
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompletePrimeExSmoothFlickerSiegelWeld

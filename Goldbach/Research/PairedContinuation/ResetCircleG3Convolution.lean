@@ -446,13 +446,5 @@ theorem binary_goldbach_of_gateA4_above_fact7_sq
     have hsub : E - a = b := Nat.sub_eq_of_eq_add (by linarith)
     exact ⟨a, by linarith, haM, ha_pr, hsub.symm ▸ hb_pr⟩
 
-#print axioms g3_discrete_derivative_isolates_NE
-#print axioms g3_uniform_leakage_le_320
-#print axioms goldbach_of_g3ZeroMoment_gt_320
-#print axioms reset_circle_self_convolution_coupling
-#print axioms omc_cc_credit_from_mixed_owner_frames
-#print axioms short_clip_first_incidence_and_phase_cap
-#print axioms gateA4_of_zeroMomentExceeds320
-#print axioms binary_goldbach_of_gateA4_above_fact7_sq
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ResetCircleG3Convolution

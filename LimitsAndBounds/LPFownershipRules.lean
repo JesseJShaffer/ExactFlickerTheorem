@@ -67,7 +67,7 @@ theorem natMin_eq_min (x y : ℕ) :
   · rw [Nat.sub_eq_zero_of_le hxy, Nat.sub_zero, min_eq_left hxy]
   · rw [Nat.sub_sub_self hyx, min_eq_right hyx]
 
-/-- Arithmetic and parity invariants for any `R ∈ midpointOddRadiusFinset M` (`0` `omega` helper). -/
+/-- Arithmetic and parity invariants for any `R ∈ midpointOddRadiusFinset M` (`0` arithmetic tactic helper). -/
 theorem mem_midpointOddRadiusFinset_bounds {M R : ℕ} (hR : R ∈ midpointOddRadiusFinset M) :
     3 ≤ M ∧ R + 3 ≤ M ∧ 3 ≤ M - R ∧ 3 ≤ M + R ∧ M + R ≤ 2 * M ∧
     (M - R) + R = M ∧ (M - R) + (M + R) = 2 * M ∧

@@ -1213,10 +1213,34 @@
     windowCard : ℕ
     primePAQuota : ℕ
     pseudoSquareQuota : ℕ
+    chain3CubeQuota : ℕ
+    lpfResidualQuota : ℕ
     compositeOtherQuota : ℕ
     unitQuota : ℕ
     h_card_eq : windowCard = J
+    h_other_split : chain3CubeQuota + lpfResidualQuota = compositeOtherQuota
     h_conservation : unitQuota + primePAQuota + pseudoSquareQuota + compositeOtherQuota = windowCard
+    h_unit_eq : unitQuota = ExactSpeciesBridge.affineExactSpeciesQuota .UNIT A t_0 J r
+    h_primePA_eq : primePAQuota = ExactSpeciesBridge.affineExactSpeciesQuota .P_A A t_0 J r
+    h_pseudoSq_eq : pseudoSquareQuota =
+      ExactSpeciesBridge.affineExactSpeciesQuota .SQ_A A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .SQ_B A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .SQ_SQ A t_0 J r
+    h_chain3_eq : chain3CubeQuota =
+      ExactSpeciesBridge.affineExactSpeciesQuota .C_A A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .SQ_A_C_A A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .SQ_B_C_A A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .C_C A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .P_C A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .SQ_C A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .P_SQ_C A t_0 J r
+    h_lpfRes_eq : lpfResidualQuota =
+      ExactSpeciesBridge.affineExactSpeciesQuota .P_B A t_0 J r +
+      ExactSpeciesBridge.affineExactSpeciesQuota .P_SQ A t_0 J r
+    h_other_eq : compositeOtherQuota =
+      ∑ sp ∈ ({.P_B, .C_A, .SQ_A_C_A, .SQ_B_C_A, .C_C, .P_SQ, .P_C, .SQ_C, .P_SQ_C} :
+        Finset ExactSpecies.ExactSpecies_canonicalDefinitions.ExactSpecies14),
+        ExactSpeciesBridge.affineExactSpeciesQuota sp A t_0 J r
   ```
 - **Exported Theorems (`IdeasConvoContinued.pdf` pp. 11–12 & `Step253b` Master Identities):**
   ```lean

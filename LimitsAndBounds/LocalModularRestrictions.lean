@@ -27,7 +27,7 @@ def filterWindowPowerFreeMURLanes {A lo hi : ℕ}
     Finset (FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.FTDMCodedSample A) :=
   (L.carrier.filter (fun n => n % W_s ∈ powerFreeUnitLanes W_s)).image L.sampleAt
 
-/-- Composable `ScopedFTDMCarrier` filter onto power-free unit lanes modulo `W_s` (`v1.5.5` Carrier Continuity Lock, zero `decide`). -/
+/-- Composable `ScopedFTDMCarrier` filter onto power-free unit lanes modulo `W_s` (`v1.5.5` Carrier Continuity Lock, zero decidability tactic). -/
 def scopeCarrierPowerFreeMURLanes {A : ℕ}
     (S : FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A) (W_s : ℕ) :
     FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet.ScopedFTDMCarrier A :=

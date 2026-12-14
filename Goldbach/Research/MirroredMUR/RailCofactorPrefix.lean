@@ -20,12 +20,12 @@ private theorem count_period_blocks (f : ℕ → Prop) [DecidablePred f] {P : �
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [Nat.succ_mul, show k*P+P+r = (k*P+r)+P by omega, Nat.count_add']
+    rw [Nat.succ_mul, Nat.add_right_comm (k*P) P r, Nat.count_add']
     have counts : Nat.count (fun i => f (i+P)) (k*P+r) = Nat.count f (k*P+r) := by
       rw [Nat.count_eq_card_filter_range, Nat.count_eq_card_filter_range]
       exact congrArg Finset.card (Finset.filter_congr (fun i _ => (periodic i).to_iff))
     rw [counts, ih, Nat.succ_mul]
-    omega
+    ring
 
 /-- Any joint period works, in particular lcm(W,12). Both the quotient
 and the residual physical phase contribute. -/
@@ -33,7 +33,7 @@ theorem rail_cofactor_complete_periods {W P : ℕ} (wheel : W ∣ P) (twelve : 1
     railCofactorPrefix W a t = t/P * railCofactorPrefix W a P + railCofactorPrefix W a (t%P) := by
   let f := fun i : ℕ => (i+1).Coprime W ∧ (i+1)%12 = a
   have periodic (i : ℕ) : f (i+P) = f i := by
-    have shift : i+P+1 = i+1+P := by omega
+    have shift : i+P+1 = i+1+P := Nat.add_right_comm i P 1
     have cop : (i+1+P).Coprime W ↔ (i+1).Coprime W := by
       obtain ⟨k, hk⟩ := wheel
       rw [hk, Nat.coprime_add_mul_left_left]
@@ -63,14 +63,15 @@ private theorem rail_prefix_card (W a t : ℕ) :
   apply Finset.card_bij (fun n _ => n+1)
   · intro n hn
     obtain ⟨inside, mark⟩ := Finset.mem_filter.mp hn
-    exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨by omega, Finset.mem_range.mp inside⟩, mark⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨Nat.succ_pos n, Finset.mem_range.mp inside⟩, mark⟩
   · intro n _ m _ same
-    omega
+    exact Nat.add_right_cancel same
   · intro r hr
     obtain ⟨inside, mark⟩ := Finset.mem_filter.mp hr
     obtain ⟨lo, hi⟩ := Finset.mem_Ioc.mp inside
-    refine ⟨r-1, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩, by omega⟩
-    simpa only [show r-1+1 = r by omega] using mark
+    have hsub : r - 1 + 1 = r := Nat.sub_add_cancel (Nat.succ_le_of_lt lo : 1 ≤ r)
+    refine ⟨r-1, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.lt_of_lt_of_le (Nat.sub_lt lo Nat.zero_lt_one) hi), ?_⟩, hsub⟩
+    simpa only [hsub] using mark
 
 private theorem rail_prefix_interval (W a lo hi : ℕ) :
     ((Finset.Ioc lo hi).filter (fun r => r.Coprime W ∧ r%12 = a)).card =
@@ -82,7 +83,12 @@ private theorem rail_prefix_interval (W a lo hi : ℕ) :
   have eq : (Finset.Ioc lo hi).filter (fun r => r.Coprime W ∧ r%12 = a) = part hi \ part lo := by
     ext r
     simp only [part, Finset.mem_filter, Finset.mem_Ioc, Finset.mem_sdiff]
-    omega
+    constructor
+    · rintro ⟨⟨hlo, hhi⟩, hprop⟩
+      exact ⟨⟨⟨Nat.lt_of_le_of_lt (Nat.zero_le lo) hlo, hhi⟩, hprop⟩,
+        fun ⟨⟨_, hle⟩, _⟩ => not_le_of_gt hlo hle⟩
+    · rintro ⟨⟨⟨hpos, hhi⟩, hprop⟩, hnot⟩
+      exact ⟨⟨Nat.lt_of_not_le fun hle => hnot ⟨⟨hpos, hle⟩, hprop⟩, hhi⟩, hprop⟩
   rw [eq, rail_prefix_card, rail_prefix_card]
   by_cases order : lo ≤ hi
   · exact Finset.card_sdiff_of_subset (mono order)
@@ -102,8 +108,8 @@ theorem clipped_rail_cofactor_floor {q L a : ℕ} (pos : 0 < q) (start : 0 < L)
   congr 1
   ext r
   have low : L ≤ q*r ↔ (L-1)/q < r := by
-    rw [Nat.div_lt_iff_lt_mul pos, Nat.mul_comm r q]
-    omega
+    rw [Nat.div_lt_iff_lt_mul pos, Nat.mul_comm r q, Nat.lt_iff_add_one_le,
+      Nat.sub_add_cancel (Nat.succ_le_of_lt start : 1 ≤ L)]
   have high : q*r ≤ H ↔ r ≤ H/q := by rw [Nat.le_div_iff_mul_le pos, Nat.mul_comm]
   simp only [clippedCofactors, Finset.mem_filter, Finset.mem_Icc, Finset.mem_Ioc, max_lt_iff,
     low, high, cofactor_rail_of_product unitRail canonical, Nat.succ_le_iff]
@@ -167,12 +173,19 @@ theorem clipped_rail_promotion {p W a : ℕ} (prime : p.Prime) (fresh : p.Coprim
   rw [rail_prefix_promote prime fresh unitRail canonical hi,
     rail_prefix_promote prime fresh unitRail canonical lo]
   rcases le_total lo hi with le | le
-  · have := rail_prefix_mono (W*p) a le
-    have := rail_prefix_mono W ((p*a)%12) (Nat.div_le_div_right le : lo/p ≤ hi/p)
-    omega
-  · have := rail_prefix_mono (W*p) a le
-    have := rail_prefix_mono W ((p*a)%12) (Nat.div_le_div_right le : hi/p ≤ lo/p)
-    omega
+  · have h1 := rail_prefix_mono (W*p) a le
+    have h2 := rail_prefix_mono W ((p*a)%12) (Nat.div_le_div_right le : lo/p ≤ hi/p)
+    have aux : ∀ {a₁ b₁ a₀ b₀ : ℕ}, a₀ ≤ a₁ → b₀ ≤ b₁ →
+        (a₁ + b₁) - (a₀ + b₀) = (a₁ - a₀) + (b₁ - b₀) := by
+      intro a₁ b₁ a₀ b₀ ha hb
+      apply Nat.sub_eq_of_eq_add
+      have hre : (a₁ - a₀) + (b₁ - b₀) + (a₀ + b₀) = (a₁ - a₀ + a₀) + (b₁ - b₀ + b₀) := by ring
+      rw [hre, Nat.sub_add_cancel ha, Nat.sub_add_cancel hb]
+    exact aux h1 h2
+  · have h1 := rail_prefix_mono (W*p) a le
+    have h2 := rail_prefix_mono W ((p*a)%12) (Nat.div_le_div_right le : hi/p ≤ lo/p)
+    rw [Nat.sub_eq_zero_of_le (Nat.add_le_add h1 h2),
+      Nat.sub_eq_zero_of_le h1, Nat.sub_eq_zero_of_le h2, Nat.add_zero]
 
 /-- The next source fires at this physical copy on every replay of the old
 wave. No division or factorization of the endpoint is needed to find it. -/

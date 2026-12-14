@@ -822,8 +822,6 @@ public theorem turan_second_main_theorem_scaled {M : ℕ} (hM : 1 ≤ M) (m : �
     rw [mul_comm (‖z j_max‖ ^ ν)⁻¹, mul_assoc, inv_mul_cancel₀ (pow_ne_zero ν hz_max_pos.ne'), mul_one]
   exact (mul_le_mul_of_nonneg_left hpow_le (by positivity)).trans (hmul.trans_eq hrhs)
 
-#print axioms turan_second_main_theorem_ten_e
-#print axioms turan_second_main_theorem_scaled
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.TuranPowerSumAndBorelDensityEngine

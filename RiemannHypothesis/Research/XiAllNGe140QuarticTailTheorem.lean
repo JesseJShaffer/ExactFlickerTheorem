@@ -638,6 +638,5 @@ theorem xi_all_n_ge_140_deg4_jensen_hyperbolic (n : ℕ) (hn : 140 ≤ n) :
 
 end
 
-#print axioms xi_all_n_ge_140_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiAllNGe140QuarticTailTheorem

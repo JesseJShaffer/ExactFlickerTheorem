@@ -1,11 +1,11 @@
 {
-  "version": "1.15.2",
-  "date": "2026-11-24",
-  "total_modules": 152,
-  "main_backbone_modules": 130,
+  "version": "1.17.0",
+  "date": "2026-12-09",
+  "total_modules": 172,
+  "main_backbone_modules": 147,
   "parked_twin_primes_modules": 6,
   "rh_discrete_modules": 1,
-  "rh_complex_quarantined_modules": 9,
+  "rh_complex_quarantined_modules": 12,
   "legendre_discrete_modules": 6,
   "authoritative_stage3_4_spec": "ExactFlickerTheorem/_a_NOTES/Conversations/IdeasConvoContinued.pdf",
   "canonical_namespace_tracker": "ExactFlickerTheorem/Tracking/Canonical_Namespace_Tracker.md",
@@ -800,7 +800,8 @@
       "stub_path": "FTDM_Orthogonal_WaveModulator/FTDMWaveform.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.ExactFTDMWaveform",
-        "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform"
+        "FTDM_Orthogonal_WaveModulator.PseudoFTDMWaveform",
+        "ExactSpecies.NativeOmegaV4_QuarterTurnRotor"
       ],
       "quarantined_rc": false
     },
@@ -1296,7 +1297,8 @@
       "direct_public_imports": [
         "Operations.OMC.QuotientWaveShearCRT",
         "Operations.MUR.MURsummation",
-        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap"
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+        "ExactSpecies.NativeOmegaV4_QuarterTurnRotor"
       ],
       "quarantined_rc": false
     },
@@ -1695,7 +1697,6 @@
       "stub_path": "LegendreClosure/KorialFTDMFilterBank.leanholder",
       "direct_public_imports": [
         "FTDM_Orthogonal_WaveModulator.OrthogonalFrequencyTDMmultiplexor",
-        "FTDM_Orthogonal_WaveModulator.FTDMPulseLocalSet",
         "RiemannHypothesis.SingleSourceFlickerAndGaussBurau",
         "LegendreClosure.Gate1WPhaseTemplates"
       ],
@@ -2103,6 +2104,381 @@
         "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber"
       ],
       "quarantined_rc": true
+    },
+    {
+      "index": 153,
+      "stage": 4,
+      "folder": "FlickerWaveform",
+      "module": "FlickerWaveform.SignedExactFlicker",
+      "canonical_namespace": "ExactFlickerTheorem.FlickerWaveform.SignedExactFlicker",
+      "stub_path": "FlickerWaveform/SignedExactFlicker.leanholder",
+      "direct_public_imports": [
+        "Topologies.SignedCoordinateGridTopology",
+        "ExactSpecies.SignedRSC_CarrierBridge",
+        "FlickerWaveform.ExactFlicker"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 154,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/SignedFullFTDMAndPseudoWaveformBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+        "ExactSpecies.SignedPseudoRSC_AbsorberBridge",
+        "FlickerWaveform.SignedExactFlicker",
+        "FTDM_Orthogonal_WaveModulator.FTDMWaveform",
+        "FTDM_Orthogonal_WaveModulator.SignedFTDMGaussBurauBridge",
+        "FTDM_Orthogonal_WaveModulator.BurauPseudoGapRepresentation"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 155,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+      "stub_path": "LimitsAndBounds/PrimorialLittleOmegaAndLPFGPFHistoryBounds.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.LPFownershipRules",
+        "LimitsAndBounds.PseudoLPFownershipRules",
+        "LimitsAndBounds.GPFownershipRules",
+        "LimitsAndBounds.PseudoGPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 156,
+      "stage": 5,
+      "folder": "FTDM_Orthogonal_WaveModulator",
+      "module": "FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge",
+      "canonical_namespace": "ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge",
+      "stub_path": "FTDM_Orthogonal_WaveModulator/NewtonShadowBombEnergyAndFibGearBridge.leanholder",
+      "direct_public_imports": [
+        "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
+        "FlickerWaveform.Evolution.PseudoLucasLimiters",
+        "FTDM_Orthogonal_WaveModulator.SignedFullFTDMAndPseudoWaveformBridge"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 157,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/ComplexExactFlickerAndSmoothBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.ComplexExtensionTopology",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+        "FlickerWaveform.SignedExactFlicker",
+        "LimitsAndBounds.LPFownershipRules",
+        "LimitsAndBounds.PrimorialLittleOmegaAndLPFGPFHistoryBounds",
+        "RiemannHypothesis.ComplexBridge.ClockToThetaMellinAbsorber",
+        "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 158,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/ComplexFullFTDMAndAllPseudoSpeciesBridge.leanholder",
+      "direct_public_imports": [
+        "Topologies.EuclideanFractionSignatures",
+        "PrimePulseGenerator.FTDMPrimeSourceGenerator",
+        "PrimePulseGenerator.SquareOnsetWaveSumBridge",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "FlickerWaveform.Evolution.PnPlusOneFlickerEvolution",
+        "FTDM_Orthogonal_WaveModulator.NewtonShadowBombEnergyAndFibGearBridge",
+        "RiemannHypothesis.ComplexBridge.LighthouseQuadrupoleContinuation",
+        "RiemannHypothesis.ComplexBridge.NegativePseudoPrimeSpectralBridge",
+        "Mathlib.NumberTheory.EulerProduct.DirichletLSeries"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 159,
+      "stage": 10,
+      "folder": "RiemannHypothesis",
+      "module": "RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge",
+      "canonical_namespace": "ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.FullCarrierWaveShearGRHBridge",
+      "stub_path": "RiemannHypothesis/ComplexBridge/FullCarrierWaveShearGRHBridge.leanholder",
+      "direct_public_imports": [
+        "Operations.ReciprocityRules.ComplexReciprocalRules",
+        "RiemannHypothesis.ComplexBridge.SpectralPositivityAndSiegelGate",
+        "RiemannHypothesis.ComplexBridge.NativeOmegaV4_QuarterTurnEulerBridge",
+        "RiemannHypothesis.ComplexBridge.ComplexExactFlickerAndSmoothBridge",
+        "RiemannHypothesis.ComplexBridge.ComplexFullFTDMAndAllPseudoSpeciesBridge"
+      ],
+      "quarantined_rc": true
+    },
+    {
+      "index": 160,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor",
+      "stub_path": "LimitsAndBounds/PrimeGaps/QuotientRayJointBlockFloor.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.MaxPrimeGapGenerator",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.FieldTheory.Finite.Basic",
+        "Mathlib.Data.Nat.Factorization.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 161,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+      "stub_path": "LimitsAndBounds/PrimeGaps/WavePrefixCausalConesAndNestedSubwaves.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.WaveSegmentDefinition",
+        "LimitsAndBounds.LPFownershipRules"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 162,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Klein4PrimeSubfamilyQuadraticImmunity",
+      "stub_path": "LimitsAndBounds/PrimeGaps/Klein4PrimeSubfamilyQuadraticImmunity.leanholder",
+      "direct_public_imports": [
+        "Topologies.ModularSignatures",
+        "ExactSpecies.FourRailPrimeSpecies",
+        "ExactSpecies.PrimeEX.ExSquareExCubeAbsorbers",
+        "ExactSpecies.PrimeEX.RehydratingPrimeEx",
+        "LimitsAndBounds.UniversalModularRestrictions",
+        "Mathlib.FieldTheory.Finite.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 163,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.LiftedQuotientGeodesAndT5Recurrence",
+      "stub_path": "LimitsAndBounds/PrimeGaps/LiftedQuotientGeodesAndT5Recurrence.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.SignedIntegerDomains",
+        "LimitsAndBounds.PrimeGaps.MaxNextPrimeGap",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Factorization.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 164,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+      "stub_path": "LimitsAndBounds/PrimeGaps/TargetedWaveSegmentGeometry.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.QuotientRayJointBlockFloor",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 165,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+      "stub_path": "LimitsAndBounds/PrimeGaps/PhysicalSupportAndPointwiseFlicker.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.TargetedWaveSegmentGeometry",
+        "FlickerWaveform.ExactFlicker",
+        "FlickerWaveform.ExactSpeciesBridge",
+        "Topologies.FiveUP_WaveShear_Quotient_CRT_BridgeGuard",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 166,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+      "stub_path": "LimitsAndBounds/PrimeGaps/FAPAPrimorialContinuationAndValuationBridge.leanholder",
+      "direct_public_imports": [
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimorialProgressionPnPlusOneRules",
+        "FlickerWaveform.PrimeWavePulseFlickerBridge",
+        "FlickerWaveform.VariableAnchor",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+        "Topologies.SignedCoordinateGridTopology",
+        "Topologies.ModularSignatures",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 167,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+      "stub_path": "LimitsAndBounds/PrimeGaps/MinimalAnchorValuationLockAndMirroredGramBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 168,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+      "stub_path": "LimitsAndBounds/PrimeGaps/PromotedConditionalResidualAndAllDegreeBonferroniBridge.leanholder",
+      "direct_public_imports": [
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 169,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+      "stub_path": "LimitsAndBounds/PrimeGaps/MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "LimitsAndBounds.PrimeGaps.PromotedConditionalResidualAndAllDegreeBonferroniBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Data.Nat.Sqrt",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 170,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+      "stub_path": "LimitsAndBounds/PrimeGaps/Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.leanholder",
+      "direct_public_imports": [
+        "FTDM_Orthogonal_WaveModulator.BurauGapRepresentation",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "FlickerWaveform.PrefixCoset_Definition",
+        "LimitsAndBounds.PrimeGaps.PhysicalSupportAndPointwiseFlicker",
+        "LimitsAndBounds.PrimeGaps.FAPAPrimorialContinuationAndValuationBridge",
+        "LimitsAndBounds.PrimeGaps.MinimalAnchorValuationLockAndMirroredGramBridge",
+        "LimitsAndBounds.PrimeGaps.MirroredGramRankCollapseCofactorHorizonAndPrefixSurfaceBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 171,
+      "stage": 2,
+      "folder": "PrimePulseGenerator",
+      "module": "PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+      "canonical_namespace": "ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+      "stub_path": "PrimePulseGenerator/RecursivePrimeWaveBankPromotion.leanholder",
+      "direct_public_imports": [
+        "Topologies.Domains.PvenDomains",
+        "Topologies.ModularTopologies",
+        "PrimePulseGenerator.FactorialPrimorialGeneratorSource",
+        "PrimePulseGenerator.PrimeWavePulseGeneratorSource",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
+    },
+    {
+      "index": 172,
+      "stage": 6,
+      "folder": "LimitsAndBounds",
+      "module": "LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore",
+      "canonical_namespace": "ExactFlickerTheorem.LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHandoffCore",
+      "stub_path": "LimitsAndBounds/PrimeGaps/QuadraticStripCapacitatedCutAndWaveHandoffCore.leanholder",
+      "direct_public_imports": [
+        "PrimePulseGenerator.RecursivePrimeWaveBankPromotion",
+        "FlickerWaveform.EuclideanAnchorBridge",
+        "LimitsAndBounds.PrimeGaps.WavePrefixCausalConesAndNestedSubwaves",
+        "LimitsAndBounds.PrimeGaps.Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "quarantined_rc": false
     }
   ]
 }

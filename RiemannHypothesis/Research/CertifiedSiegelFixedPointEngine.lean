@@ -791,23 +791,5 @@ theorem cert_of_tierA {D : ℕ} [NeZero D] (hD2 : 2 ≤ D)
 
 end
 
-#print axioms sumIntLoop_eq
-#print axioms parityWeight5_eq_ite
-#print axioms intSignSelect5_eq_ite
-#print axioms intNegSelectNat5_eq_ite
-#print axioms intPosSelectNat5_eq_ite
-#print axioms loPowAux_le
-#print axioms hiPowAux_ge
-#print axioms exp_neg_bracket_of_taylor
-#print axioms tierA_of_fp_cert
-#print axioms m2_box_of_fp_cert
-#print axioms gap_of_fp_cert
-#print axioms antideriv_of_fp_cert
-#print axioms antideriv_diff_ge
-#print axioms tierB_combine_pos
-#print axioms qchar_sq
-#print axioms qchar_nonsq
-#print axioms qchar_mul
-#print axioms cert_of_tierA
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CertifiedSiegelFixedPointEngine

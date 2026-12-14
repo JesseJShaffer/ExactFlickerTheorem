@@ -545,9 +545,5 @@ theorem cosh_gaussian_infinite_family_all_n_turan {c a : ℝ} (hc : 0 < c) (ha :
 
 end
 
-#print axioms kernel_all_n_turan_of_radial_logDeriv_ineq
-#print axioms kernel_all_n_turan_of_log_deriv3_nonpos
-#print axioms log_deriv3_product_closure_all_n_turan
-#print axioms cosh_gaussian_infinite_family_all_n_turan
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ParametricLogConcaveTuranEngine

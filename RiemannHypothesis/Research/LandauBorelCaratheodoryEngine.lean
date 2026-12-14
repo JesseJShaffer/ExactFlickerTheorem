@@ -751,11 +751,5 @@ theorem borel_caratheodory_re_neg_logDeriv_le {f : ℂ → ℂ} {s₀ : ℂ} {R 
 
 end
 
-#print axioms zeta_three_four_one_logDeriv_nonneg
-#print axioms dirichlet_three_four_one_logDeriv_nonneg
-#print axioms dirichlet_real_one_add_logDeriv_nonneg
-#print axioms trivChar_neg_logDeriv_re_le_zeta
-#print axioms trivChar_neg_logDeriv_sub_zeta_norm_le
-#print axioms borel_caratheodory_re_neg_logDeriv_le
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.LandauBorelCaratheodoryEngine

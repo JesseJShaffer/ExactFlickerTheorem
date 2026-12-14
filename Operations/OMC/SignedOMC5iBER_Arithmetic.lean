@@ -133,13 +133,5 @@ theorem unitCircleRotor_halfTurn_switches_bangZero_omc (x : ℤ) :
 
 end
 
-#print axioms signedOMCComplement_involutive
-#print axioms bangZeroOMCComplement_eq_neg
-#print axioms bangZero_omc_remainder_eq_positive_defect
-#print axioms signedOMCComplement_emod_eq_add_bangZero
-#print axioms unitCircleRotor_period_four
-#print axioms unitCircleRotor_normSq_eq_one
-#print axioms unitCircleRotor_quarterTurn_to_bangZero_imag
-#print axioms unitCircleRotor_halfTurn_switches_bangZero_omc
 
 end ExactFlickerTheorem.Operations.OMC.SignedOMC5iBER_Arithmetic

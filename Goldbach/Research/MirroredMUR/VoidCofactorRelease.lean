@@ -60,7 +60,21 @@ theorem void_batch_credit (T owners resolved batch : Finset ℕ) (cap mark : ℕ
       Finset.card_le_card (Finset.filter_subset_filter _ (Finset.filter_subset ..))
     have paid := safe q (Finset.mem_insert_self q rest)
     rw [merge,release,Finset.sum_insert fresh,Nat.cast_add]
-    omega
+    have hpaid : (mark q : ℤ) ≤
+        (cap q : ℤ) - ((bp2OwnerFiberOnSubset (remainingVoids T (resolved∪rest)) q).card : ℤ) := by
+      have hz : ((bp2OwnerFiberOnSubset (remainingVoids T (resolved∪rest)) q).card : ℤ) + (mark q : ℤ) ≤
+          (cap q : ℤ) := by
+        exact_mod_cast (Nat.add_le_add_right small (mark q)).trans paid
+      exact le_sub_iff_add_le'.mpr hz
+    calc prospectiveVoidMargin T owners resolved cap + ((mark q : ℤ) + ((∑ q ∈ rest, mark q : ℕ) : ℤ))
+        = (prospectiveVoidMargin T owners resolved cap + ((∑ q ∈ rest, mark q : ℕ) : ℤ)) + (mark q : ℤ) := by
+          rw [add_left_comm, add_comm]
+      _ ≤ prospectiveVoidMargin T owners (resolved ∪ rest) cap +
+            ((cap q : ℤ) - ((bp2OwnerFiberOnSubset (remainingVoids T (resolved ∪ rest)) q).card : ℤ)) :=
+          add_le_add prior hpaid
+      _ = prospectiveVoidMargin T owners (resolved ∪ rest) cap + (cap q : ℤ) -
+            ((bp2OwnerFiberOnSubset (remainingVoids T (resolved ∪ rest)) q).card : ℤ) := by
+          rw [add_sub_assoc]
 
 theorem prime_floor_of_marked_cofactors {ws z S A B : ℕ} {T D : Finset ℕ} (resolved batch : Finset ℕ)
     (wheel extra : ℕ → ℕ) (shell : SingleSquareShell S A B) (cube : B<(z+1)^3)

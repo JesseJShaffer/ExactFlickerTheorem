@@ -579,7 +579,6 @@ public theorem linnik_turan_repulsion_from_f1_clean {N₁ N₂ : ℕ} [NeZero N�
     hcomb_re_nn hAζ_ub hA1_ub hA2_ub htur'
   exact (min_le_right _ _).trans hfin
 
-#print axioms linnik_turan_repulsion_from_f1_clean
 
 end
 end ExactFlickerTheorem.RiemannHypothesis.Research.DeuringHeilbronnLinnikTuranEngine

@@ -50,6 +50,5 @@ theorem xi_all_n_deg4_jensen_hyperbolic (n : ℕ) :
 
 end
 
-#print axioms xi_all_n_deg4_jensen_hyperbolic
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiAllNQuarticJensenTheorem

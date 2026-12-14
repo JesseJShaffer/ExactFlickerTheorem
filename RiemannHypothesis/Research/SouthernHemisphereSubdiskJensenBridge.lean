@@ -571,9 +571,5 @@ theorem riemannHypothesisTarget_and_grh_iff_subdisk_jensen :
 
 end
 
-#print axioms southernHemisphere_cayley_mobius_and_ftdm_bridge
-#print axioms subdisk_nonzero_iff_jensen_harmonic
-#print axioms offline_zero_forces_strict_jensen_deficit
-#print axioms riemannHypothesisTarget_and_grh_iff_subdisk_jensen
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.SouthernHemisphereSubdiskJensenBridge

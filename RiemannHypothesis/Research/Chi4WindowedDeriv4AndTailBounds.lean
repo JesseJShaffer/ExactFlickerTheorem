@@ -869,11 +869,5 @@ theorem chi4_inner_series_split36 {u : ℝ} (hu : 0 ≤ u) :
 
 end
 
-#print axioms chi4_deriv4_exp_envelope
-#print axioms pow_mul_exp_double_exp_tangent_bound
-#print axioms scaled_uPow_simpsonAB_error_ge2
-#print axioms scaled_uPow_simpsonAB_error_k1
-#print axioms chi4_scaled_window_tails
-#print axioms chi4_inner_series_split36
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi4WindowedDeriv4AndTailBounds

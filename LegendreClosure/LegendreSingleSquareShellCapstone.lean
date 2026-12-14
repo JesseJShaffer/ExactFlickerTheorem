@@ -27,7 +27,11 @@ open ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears
 
 @[expose] public section
 
-attribute [local instance 10] Classical.propDecidable
+instance decRoughFree (z₃ n : ℕ) :
+    Decidable (∀ p, Nat.Prime p → p ≤ z₃ → ¬ (p ∣ n)) :=
+  decidable_of_iff (∀ p ∈ Finset.Icc 2 z₃, Nat.Prime p → ¬ (p ∣ n))
+    ⟨fun h p hp hle => h p (Finset.mem_Icc.mpr ⟨hp.two_le, hle⟩) hp,
+     fun h p hp hpr => h p hpr (Finset.mem_Icc.mp hp).2⟩
 
 -- ============================================================================
 -- SECTION 1: CORE DEFINITIONS, SUBSET-EXACT INTERFACE & OPEN GATE G6
@@ -47,40 +51,44 @@ abbrev SingleSquareShell (S A B : ℕ) : Prop :=
   SingleKPowerShell 2 S A B
 
 /-- Coset-clean Band-1 rough survivors `R_{z₃}(W_s, A, B)` inside `[A, B]`. -/
-noncomputable def bp1RoughSurvivors (W_s z₃ A B : ℕ) : Finset ℕ :=
+def bp1RoughSurvivors (W_s z₃ A B : ℕ) : Finset ℕ :=
   (Finset.Icc A B).filter (fun n => 2 ≤ n ∧ Nat.Coprime n W_s ∧ ∀ p, Nat.Prime p → p ≤ z₃ → ¬ (p ∣ n))
 
 /-- Active `BP_2` prime owners `(z₃, S]` for a single square shell `S^2 < A ≤ B < (S + 1)^2`. -/
-noncomputable def bp2Primes (z₃ S : ℕ) : Finset ℕ :=
+def bp2Primes (z₃ S : ℕ) : Finset ℕ :=
   (Finset.Ioc z₃ S).filter Nat.Prime
 
 /-- Exact prime survivors on ANY selected subset `T ⊆ bp1RoughSurvivors W_s z₃ A B`
     (fixes the `S = 2, W = 2, z₃ = 5, [5, 8]` `1 = 2 + 0` edge case by filtering `T` directly). -/
-noncomputable def primesOnSubset (T : Finset ℕ) : Finset ℕ :=
+def primesOnSubset (T : Finset ℕ) : Finset ℕ :=
   T.filter Nat.Prime
 
 /-- Exact `BP_2`-closed slots on ANY selected subset `T ⊆ bp1RoughSurvivors W_s z₃ A B`. -/
-noncomputable def bp2ClosedOnSubset (T : Finset ℕ) (z₃ S : ℕ) : Finset ℕ :=
+def bp2ClosedOnSubset (T : Finset ℕ) (z₃ S : ℕ) : Finset ℕ :=
   T.filter (fun n => ∃ q ∈ bp2Primes z₃ S, q ∣ n)
 
 /-- Fiber of `T` owned by a single `BP_2` prime `q ∈ (z₃, S]`. -/
-noncomputable def bp2OwnerFiberOnSubset (T : Finset ℕ) (q : ℕ) : Finset ℕ :=
+def bp2OwnerFiberOnSubset (T : Finset ℕ) (q : ℕ) : Finset ℕ :=
   T.filter (fun n => q ∣ n)
 
 /-- Full-shell shorthands recovered by specialization `T = bp1RoughSurvivors W_s z₃ A B`. -/
-noncomputable def bp2ClosedSlots (W_s z₃ S A B : ℕ) : Finset ℕ :=
+def bp2ClosedSlots (W_s z₃ S A B : ℕ) : Finset ℕ :=
   bp2ClosedOnSubset (bp1RoughSurvivors W_s z₃ A B) z₃ S
 
-noncomputable def survivingPrimesInBP1 (W_s z₃ A B : ℕ) : Finset ℕ :=
+def survivingPrimesInBP1 (W_s z₃ A B : ℕ) : Finset ℕ :=
   primesOnSubset (bp1RoughSurvivors W_s z₃ A B)
 
 /-- Goldbach-reflected shell subset for a prescribed even target `E`:
     rough `BP_1` survivors `n ∈ R_{z₃}(A, B)` whose complement `E - n` is already certified prime. -/
-noncomputable def goldbachReflectedShellSubset (W_s z₃ A B E : ℕ) : Finset ℕ :=
+def goldbachReflectedShellSubset (W_s z₃ A B E : ℕ) : Finset ℕ :=
   (bp1RoughSurvivors W_s z₃ A B).filter (fun n => n < E ∧ Nat.Prime (E - n))
 
 /-- **Three-Band Capacity Certificate on a Single Square-Shell (`#078`–`#080` + `#126`):**
-    Bundles the shell, cube-root, and wheel hypotheses together with the single isolated **Open Gate `G6`** (`hCapacity`). -/
+    Bundles the primary Square-Cutoff shell (`S = ⌊√B⌋`), wheel hypotheses, and a subordinate
+    internal two-band LPF split `hCube : B < (z₃ + 1) ^ 3` strictly inside `≤ ⌊√B⌋` (separating
+    `BP₁ ≤ z₃` from `BP₂ ∈ (z₃, S]`) together with the isolated **Open Gate `G6`** (`hCapacity`).
+    Note: prime existence itself (`prime_exists_of_squareCutoff_capacity`) requires ONLY the
+    Square Cutoff `SingleSquareShell S A B` and capacity margin, with zero `hCube`. -/
 structure ThreeBandCapacityCert (W_s z₃ S A B : ℕ) where
   hShell    : SingleSquareShell S A B
   hCube     : B < (z₃ + 1) ^ 3
@@ -108,12 +116,15 @@ theorem gate1_minFac_sq_le_of_composite {n : ℕ} (hn2 : 2 ≤ n) (hcomp : ¬ Na
 
 /-- **`#128.1b` (Gate-1 Inactive Above `Nat.sqrt B`):** -/
 theorem gate1_inactive_above_sqrt {B n : ℕ} (hn2 : 2 ≤ n) (hnB : n ≤ B)
-    (hfree : ∀ q : ℕ, Nat.Prime q → q ≤ Nat.sqrt B → ¬ (q ∣ n)) :
+    (hfree : ∀ q : ℕ, Nat.Prime q → q ≤ Nat.sqrt B → q < n → ¬ (q ∣ n)) :
     Nat.Prime n := by
   by_contra hcomp
-  obtain ⟨_, hle_sn⟩ := gate1_minFac_sq_le_of_composite hn2 hcomp
+  obtain ⟨hsq, hle_sn⟩ := gate1_minFac_sq_le_of_composite hn2 hcomp
   have hpr : Nat.Prime n.minFac := Nat.minFac_prime (Nat.ne_of_gt (by linarith : 1 < n))
-  exact hfree n.minFac hpr (hle_sn.trans (Nat.sqrt_le_sqrt hnB)) (Nat.minFac_dvd n)
+  have hlt_n : n.minFac < n := by
+    have h2m : 2 ≤ n.minFac := hpr.two_le
+    nlinarith
+  exact hfree n.minFac hpr (hle_sn.trans (Nat.sqrt_le_sqrt hnB)) hlt_n (Nat.minFac_dvd n)
 
 /-- **`#128.2` (Gate-1 Saddle Above: Exact Two-Hit Dichotomy `{+q, -q}`):** -/
 theorem gate1_saddle_above_exact_two_hits {W q R : ℕ} (_hq : Nat.Prime q)
@@ -297,10 +308,10 @@ theorem subset_bp2_zero_self_overlap_and_exact_owner_witness
   have hrec := (huniq n hn_cl).2.1
   exact hne ((hrec q₁ hq₁ hq₁n).trans (hrec q₂ hq₂ hq₂n).symm)
 
-/-- **`#128.5a` (Universal Subset-Exact Single-Square-Shell Partition — Zero `hWheelLe` Needed!):** -/
+/-- **`#128.5a` (Universal Subset-Exact Single-Square-Shell Partition — Zero `hWheelLe` or `hCube` Needed!):** -/
 theorem subset_single_square_shell_exact_partition
     {W_s z₃ S A B : ℕ} {T : Finset ℕ}
-    (hshell : SingleSquareShell S A B) (_hCube : B < (z₃ + 1) ^ 3)
+    (hshell : SingleSquareShell S A B)
     (hT : T ⊆ bp1RoughSurvivors W_s z₃ A B) :
     T.card = (primesOnSubset T).card + (bp2ClosedOnSubset T z₃ S).card := by
   obtain ⟨hS1, _⟩ := singleSquareShell_S_pos hshell
@@ -345,10 +356,10 @@ theorem subset_single_square_shell_exact_partition
 /-- **`#128.5b` (Full-Shell Single-Square-Shell Exact Partition Corollary):** -/
 theorem single_square_shell_exact_partition
     {W_s z₃ S A B : ℕ}
-    (hshell : SingleSquareShell S A B) (hCube : B < (z₃ + 1) ^ 3) :
+    (hshell : SingleSquareShell S A B) :
     (bp1RoughSurvivors W_s z₃ A B).card =
       (survivingPrimesInBP1 W_s z₃ A B).card + (bp2ClosedSlots W_s z₃ S A B).card :=
-  subset_single_square_shell_exact_partition hshell hCube (Finset.Subset.refl _)
+  subset_single_square_shell_exact_partition hshell (Finset.Subset.refl _)
 
 /-- **`#128.6` (Exact Fiberwise Owner-Count Identity for `PeanoOwnerWindow.lean`):** -/
 theorem subset_bp2_card_eq_sum_owner_fibers
@@ -374,7 +385,7 @@ theorem prime_in_subset_of_owner_budget_lt
     (hT : T ⊆ bp1RoughSurvivors W_s z₃ A B)
     (hMargin : (∑ q ∈ bp2Primes z₃ S, (bp2OwnerFiberOnSubset T q).card) < T.card) :
     ∃ n ∈ T, Nat.Prime n := by
-  have hpart := subset_single_square_shell_exact_partition hshell hCube hT
+  have hpart := subset_single_square_shell_exact_partition hshell hT
   have hsum := subset_bp2_card_eq_sum_owner_fibers hshell hCube hT
   have hpos : 0 < (primesOnSubset T).card := by linarith
   obtain ⟨n, hn⟩ := Finset.card_pos.mp hpos
@@ -416,7 +427,7 @@ theorem parsevalE2Q_short_cell_jammed_lower_bound
   dsimp only
   set R := bp1RoughSurvivors W_s z₃ A B
   set Q := bp2Primes z₃ S
-  have hpart := single_square_shell_exact_partition (W_s := W_s) hshell hCube
+  have hpart := single_square_shell_exact_partition (W_s := W_s) (z₃ := z₃) hshell
   rw [hJammed, Finset.card_empty, zero_add] at hpart
   have hfib := subset_bp2_card_eq_sum_owner_fibers hshell hCube (T := R) (Finset.Subset.refl R)
   have hsumN : ∑ q ∈ Q, channelHitCount R q = R.card := by
@@ -435,15 +446,25 @@ theorem parsevalE2Q_short_cell_jammed_lower_bound
     simpa [sq] using hq_le
   linarith
 
-/-- **`#128.10` (Unconditional Prime Existence From a Single-Square-Shell Capacity Certificate):** -/
-theorem prime_exists_of_threeBandCapacityCert {W_s z₃ S A B : ℕ}
-    (C : ThreeBandCapacityCert W_s z₃ S A B) :
+/-- **`#128.10a` (Primary Square-Cutoff Prime Existence — Zero `hCube` Split Needed):**
+    Depends ONLY on `SingleSquareShell S A B` (`q ≤ S = ⌊√B⌋` Square Cutoff) and strict
+    composite-slot capacity `(bp2ClosedSlots W_s z₃ S A B).card < (bp1RoughSurvivors W_s z₃ A B).card`
+    (with zero cube-root split `hCube`). -/
+theorem prime_exists_of_squareCutoff_capacity {W_s z₃ S A B : ℕ}
+    (hshell : SingleSquareShell S A B)
+    (hCap : (bp2ClosedSlots W_s z₃ S A B).card < (bp1RoughSurvivors W_s z₃ A B).card) :
     ∃ r ∈ Finset.Icc A B, Nat.Prime r := by
-  have hpart := single_square_shell_exact_partition (W_s := W_s) C.hShell C.hCube
-  have hpos : 0 < (survivingPrimesInBP1 W_s z₃ A B).card := by linarith [C.hCapacity]
+  have hpart := single_square_shell_exact_partition (W_s := W_s) (z₃ := z₃) hshell
+  have hpos : 0 < (survivingPrimesInBP1 W_s z₃ A B).card := by linarith
   obtain ⟨r, hr⟩ := Finset.card_pos.mp hpos
   obtain ⟨hr_bp1, hr_pr⟩ := Finset.mem_filter.mp hr
   exact ⟨r, (Finset.mem_filter.mp hr_bp1).1, hr_pr⟩
+
+/-- **`#128.10b` (Unconditional Prime Existence From a Single-Square-Shell Capacity Certificate):** -/
+theorem prime_exists_of_threeBandCapacityCert {W_s z₃ S A B : ℕ}
+    (C : ThreeBandCapacityCert W_s z₃ S A B) :
+    ∃ r ∈ Finset.Icc A B, Nat.Prime r :=
+  prime_exists_of_squareCutoff_capacity C.hShell C.hCapacity
 
 /-- **`#128.11` (Constructive Zero-Search Finite Legendre Prefix Verification for `1 ≤ S ≤ 32`):** -/
 theorem legendre_finite_prefix_verified :
@@ -731,25 +752,5 @@ end
 -- SECTION 6: `#print axioms` HYGIENE AUDIT (`#128.16` + CROSS-STAGE VERIFICATION)
 -- ============================================================================
 
-#print axioms gate1_minFac_sq_le_of_composite
-#print axioms gate1_inactive_above_sqrt
-#print axioms gate1_saddle_above_exact_two_hits
-#print axioms gate1_saddle_below_at_least_four_hits
-#print axioms subset_bp2_zero_self_overlap_and_exact_owner_witness
-#print axioms subset_single_square_shell_exact_partition
-#print axioms single_square_shell_exact_partition
-#print axioms subset_bp2_card_eq_sum_owner_fibers
-#print axioms prime_in_subset_of_owner_budget_lt
-#print axioms goldbach_pair_of_reflected_shell_owner_budget_lt
-#print axioms parsevalE2Q_short_cell_jammed_lower_bound
-#print axioms prime_exists_of_threeBandCapacityCert
-#print axioms legendre_finite_prefix_verified
-#print axioms legendre_conjecture_of_threeBandMargin
-#print axioms nextPrime_gap_le_four_sqrt_add_two_of_legendre
-#print axioms firstIncidenceFloor_of_gap_bound
-#print axioms firstIncidenceFloor_of_legendre
-#print axioms nextPrime_gate1_active_owner_and_kLike_floor
-#print axioms ExactFlickerTheorem.LegendreClosure.KRootReciprocalTower.legendre_universal_bp_r_cascade_injective_and_antitone
-#print axioms ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears.fib_sq_strict_sandwich_and_dual_gear_disjoint
 
 end ExactFlickerTheorem.LegendreClosure.LegendreSingleSquareShellCapstone

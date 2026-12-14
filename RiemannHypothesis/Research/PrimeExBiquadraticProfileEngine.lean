@@ -733,9 +733,5 @@ public theorem primeEx_biquadratic_five_profile_nonneg
 
 end
 
-#print axioms toAF
-#print axioms sqMoebiusAF
-#print axioms biquadratic_dirichlet_coeff_nonneg
-#print axioms primeEx_biquadratic_five_profile_nonneg
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PrimeExBiquadraticProfileEngine

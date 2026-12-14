@@ -135,7 +135,5 @@ end
 
 end
 
-#print axioms primeEx_biquadratic_fiveProfile_nonneg_and_tatuzawa_twoConductor_bridge
-#print axioms modelB_continuous_euler_scaling_and_ramanujan_pq_parseval_bridge
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.PrimeExBiquadraticTatuzawaAndModelBEulerEngine

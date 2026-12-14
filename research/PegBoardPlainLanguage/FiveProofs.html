@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five proofs through the number 36 · Colton and Erdős · Exact Flicker Theorem</title>
+<style>:root{--ink:#142e42;--jade:#075d59;--gold:#96501c;--line:#c0cfc9;--mint:#eaf5f0;--display:"Bitstream Charter","Georgia","Liberation Serif",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0eb;color:var(--ink);font:16px/1.5 "Liberation Sans",Arial,sans-serif}
+main,nav{max-width:816px;margin:auto}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 20px 2px;font-size:14px}
+nav a{color:var(--ink);text-decoration:none}nav b{color:var(--gold);margin-right:3px}
+article{background:white;box-shadow:0 6px 25px #12342f0c;padding:44px 58px 35px;display:flex;flex-direction:column;margin:22px auto 32px;border-radius:4px}
+header,.identity,.pegs{display:flex;align-items:center}
+header{justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:12px;font-weight:700;color:var(--ink);letter-spacing:1.4px;font-size:11px;text-transform:uppercase}
+.pegs{gap:4px;margin-right:10px}
+i{display:block;width:10px;height:10px;border-radius:50%;border:1px solid #9eaaa8}
+i.lit{background:var(--jade);border-color:var(--jade)}i.lit:has(+i:not(.lit)),i.lit:last-child{background:#bd6928;border-color:#bd6928}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.07;text-wrap:balance}
+h1{font-size:45px;margin:21px 0 0}
+h2{font-size:40px;margin:0 0 6px}
+#page1 h2{font-size:31px}
+h3{font-size:23px;margin:16px 0 0}
+p{margin:9px 0 0}
+.lead{font-family:var(--display);font-size:19px;line-height:1.32;color:#375465}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:bold;margin:26px 0 9px}
+aside{background:var(--mint);border-left:4px solid var(--jade);padding:13px 18px;margin:15px 0 3px;font-size:17px;line-height:1.39;color:#114945}
+.scroll{margin:16px 0 1px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.96em;text-align:left}
+td,th{padding:7px 12px;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--jade);font-weight:700}
+th{background:var(--ink);color:white;font-size:.94em}
+tr:nth-child(even){background:#f4f7f6}
+#page5 th,#page5 td{text-align:center;font-size:1.11em}
+#page5 td{font-weight:bold;color:var(--jade)}
+a{color:var(--jade);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration:underline;color:#964517}
+footer{font-size:13px;line-height:1.5;color:#405869;margin-top:26px;padding-top:11px;border-top:1px solid var(--line)}
+code{font-size:.96em}
+.print{display:none}
+details{margin:15px 0 0;background:#f8f4eb;border-radius:3px;padding:12px 18px}
+summary{cursor:pointer;font-weight:bold;color:#814716}
+label{font-size:14px}input,button{color:var(--ink);font:inherit;font-size:15px;border:1px solid #687f89;background:white;padding:5px 8px;border-radius:4px;margin:9px 3px 0 0}
+button{cursor:pointer}button:hover{border-color:var(--jade);background:var(--mint)}
+#sample{font-size:15px;overflow-wrap:anywhere;display:block;margin:9px 0 1px}
+@media screen and (max-width:680px){article{padding:24px 18px;margin:14px auto}h1{font-size:36px}h2,#page1 h2{font-size:29px}h3{font-size:22px}.eyebrow{font-size:11px}th,td{font-size:13px;padding:6px 5px}#page5 td,#page5 th{font-size:14px}nav{justify-content:flex-start}header{font-size:10px}}
+@page{size:letter portrait;margin:0}
+@media print{
+html,body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,details,.screen{display:none}.print{display:block}
+article{border-radius:0;margin:0;padding:43px 57px 39px;min-height:1055px;box-shadow:none;break-after:page;font-size:16px;line-height:1.39}
+article:last-child{break-after:auto}
+article>*{flex-shrink:0}
+footer{margin-top:auto;padding-top:10px;font-size:12px}
+article>p:last-of-type{margin-bottom:12px}
+.eyebrow{margin-top:23px}
+#page1 .eyebrow{margin-top:16px}
+#page1 h1{font-size:40px}
+#page1 .lead{font-size:18px}
+h2{font-size:38px}
+h3{font-size:22px}
+}
+</style></head><body><nav aria-label="The five proofs">
+<a href="#page1"><b>01</b> Colton</a>
+<a href="#page2"><b>02</b> Growth</a>
+<a href="#page3"><b>03</b> Barriers</a>
+<a href="#page4"><b>04</b> Prime patterns</a>
+<a href="#page5"><b>05</b> Powerful numbers</a>
+</nav><main>
+<article id="page1" aria-labelledby="topic1"><header><div class="identity"><span class="pegs" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i><i></i></span> Exact Flicker Theorem</div><div>Peg Board &nbsp; / &nbsp; Draft &nbsp; &nbsp; 01 of 05</div></header>
+<h1>Five proofs through the number 36</h1><p class="lead">Start with 36. We’ll count its divisors, build new numbers from it, let it jump along a number line, and watch it disappear and reappear as the rules change. Lean, a computer proof checker, checked the mathematical arguments behind each result.</p>
+<div class="eyebrow">Colton’s conjecture · Every cutoff</div><h2 id="topic1">Can primes lead by more than two to one?</h2>
+<p>The positive numbers that divide <strong>36</strong> evenly are 1, 2, 3, 4, 6, 9, 12, 18 and 36. There are <strong>nine</strong>, and 9 itself is on the list. A number that passes this test is called <strong>refactorable</strong>. Try 10. Its four divisors are 1, 2, 5 and 10. Four is missing, so 10 fails.</p>
+<aside><strong>No.</strong> Stop at any whole number. From 1 through that point, there are at least half as many refactorable numbers as primes.</aside>
+<div class="scroll"><table><thead><tr><th scope="col">Stop at</th><th scope="col">Primes so far</th><th scope="col">Refactorable so far</th><th scope="col">Double their count</th></tr></thead><tbody><tr><td>7</td><td>2, 3, 5, 7</td><td>1, 2</td><td>4</td></tr><tr><td>8</td><td>2, 3, 5, 7</td><td>1, 2, 8</td><td>6</td></tr><tr><td>9</td><td>2, 3, 5, 7</td><td>1, 2, 8, 9</td><td>8</td></tr></tbody></table></div>
+<details><summary>Try 36 or choose another number</summary>
+<label for="number">Whole number from 1 to 10,000</label> <input id="number" type="number" min="1" max="10000" value="36">
+<button type="button">10</button> <button type="button">36</button> <button type="button">49</button> <button type="button">1260</button>
+<output aria-live="polite" id="sample" for="number"></output>
+<script>
+(function(){
+  const field = document.getElementById('number'), result = document.getElementById('sample');
+  function read(){
+    const n=field.valueAsNumber;
+    if (!Number.isInteger(n) || n<1 || n>10000) {result.textContent='Choose a whole number from 1 to 10,000.'; return;}
+    const divisors=[];
+    for(let i=1;i<=n;i++) if(n%i===0) divisors.push(i);
+    const count=divisors.length;
+    result.textContent=n+' has '+count+(count===1?' divisor. ':' divisors. ')+divisors.join(', ')+'. '+(n%count===0?'The count divides '+n+' evenly, so it qualifies.':'Dividing '+n+' by '+count+' leaves '+(n%count)+', so it fails.');
+  }
+  field.addEventListener('input',read);
+  for(const btn of document.querySelectorAll('details button')) btn.addEventListener('click',()=>{field.value=btn.textContent;read();});
+  read();
+})();
+</script></details>
+
+<h3>How can one check cover many stopping points?</h3>
+<p>At 7 the comparison is exactly tied. Even by 10 there are still only four primes. The two qualifying numbers we already had at 7 are enough for <strong>every stop from 7 through 10</strong>. Neither running count can go down.</p>
+<p>Our Lean proof uses 139 comparisons like this to reach <strong>1,053,070</strong>. There it certifies 82,340 primes and at least 46,914 qualifying numbers. Doubling the latter gives 93,828.</p>
+<h3>What covers the rest of the number line?</h3>
+<p>We build families of qualifying numbers and count each member once. A pattern repeating every 2,310 places helps us bound both counts. We check 29 bounded ranges and one with no upper endpoint. For that last range, we put both counts on the same scale. The prime ceiling can only fall, and the minimum supply we use stays valid throughout. Twice that minimum already beats the ceiling at the start. At zero both counts are zero.</p>
+<footer><div class="screen"><strong>Proof and context</strong> · <a href="../../RiemannHypothesis/Research/ColtonClosure/ColtonMonotonePrefixAndCapstone.lean#L13">All cutoffs in Lean</a> · <a href="../PegBoardColtonAllNatClosure/README.md">Proof details and audit</a> · <a href="https://oeis.org/A111291">OEIS A111291</a> also lists <a href="https://doi.org/10.5281/zenodo.23874061">Leandre Jack’s 2026 proof</a>.</div><div class="print"><b>Lean</b> &nbsp;<code>colton_conjecture_unconditional</code><br><a href="https://oeis.org/A111291">OEIS A111291</a> also lists <a href="https://doi.org/10.5281/zenodo.23874061">Leandre Jack’s 2026 proof</a>.</div></footer></article>
+<article id="page2" aria-labelledby="topic2"><header><div class="identity"><span class="pegs" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i></span> Exact Flicker Theorem</div><div>Peg Board &nbsp; / &nbsp; Draft &nbsp; &nbsp; 02 of 05</div></header>
+<div class="eyebrow">Colton’s growth bound · All sufficiently large cutoffs</div><h2 id="topic2">How many more can we make from 36?</h2>
+<p>Multiply 36 by 5. Every old divisor still works, and we get a second copy of the list with each entry multiplied by 5. Why exactly two lists? The new prime 5 can appear either once or never in a divisor of 180. Now add 7 and the count doubles again.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Number</th><th scope="col">How we built it</th><th scope="col">Divisors</th><th scope="col">Does the count divide it?</th></tr></thead><tbody><tr><td>36</td><td>2² × 3²</td><td>9</td><td>36 ÷ 9 = 4</td></tr><tr><td>180</td><td>36 × 5</td><td>18</td><td>180 ÷ 18 = 10</td></tr><tr><td>1,260</td><td>36 × 5 × 7</td><td>36</td><td>1,260 ÷ 36 = 35</td></tr></tbody></table></div>
+<h3>Two recipes, one number</h3>
+<p>We could record <strong>1,260</strong> under both <strong>180 × 7</strong> and <strong>36 × 5 × 7</strong>. That would make our count too high. The all-cutoff proof reads the number backward. Its largest prime is 7. Remove it and 180 remains.</p>
+<p>Because 180 is at most 50,000, the first recipe gets this number. The two-prime recipe requires more than 50,000 left after we divide out the largest prime. A third family uses the largest prime twice, as in 225 = 9 × 5 × 5. This is what we mean by <strong>ownership</strong>. Each number we use has one place in the count.</p>
+<h3>What can the simpler recipe prove by itself?</h3>
+<p>Choose two different primes bigger than 3, smaller one first. Their product times 36 always has 36 divisors. Reading off the two largest prime factors recovers the pair.</p>
+<p>Start with 5. The last prime must be bigger than 5 and can go up to the cutoff divided by 180. Start with 7 instead and the divisor becomes 252. Each starting prime opens another list. The proof bounds the size of each list from below. The key is that <strong>1/5 + 1/7 + 1/11 + 1/13 + …</strong> grows without limit, so enough lists together will clear the target.</p>
+<aside><strong>The growth result.</strong> For every sufficiently large cutoff x, at least x / (2 ln x) positive integers through x qualify. Here ln means the natural logarithm. This gives a minimum count using x alone. The first proof compares two counts at every cutoff.</aside>
+<footer><div class="screen"><strong>Proof and context</strong> · <a href="../../RiemannHypothesis/Research/PegBoard/Oeis111291ColtonAsymptoticAndTail.lean#L247">Growth theorem in Lean</a> · <a href="../../RiemannHypothesis/Research/ColtonClosure/ThreeChannelDisjointGPFRefactorable.lean">Three-family counting rule</a> · <a href="https://oeis.org/A111291">OEIS A111291</a></div><div class="print"><b>Lean</b> &nbsp;<code>oeis_111291_conjecture</code><br><a href="https://oeis.org/A111291">OEIS A111291</a></div></footer></article>
+<article id="page3" aria-labelledby="topic3"><header><div class="identity"><span class="pegs" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i></span> Exact Flicker Theorem</div><div>Peg Board &nbsp; / &nbsp; Draft &nbsp; &nbsp; 03 of 05</div></header>
+<div class="eyebrow">Erdős #413 · The last barrier below 100,000</div><h2 id="topic3">Which number can nobody jump over?</h2>
+<p>Write <strong>36 = 2 × 2 × 3 × 3</strong>. Give it one step for each prime factor, including repeats. It jumps four places, from 36 to 40. It passes 37, 38 and 39. Landing exactly on 40 is allowed.</p>
+<p>A <strong>barrier</strong> is a number that no smaller number can jump past. Is 40 a barrier? Try 39. Since 39 = 3 × 13, it jumps two places to 41. That one jump rules out 40.</p>
+<aside><strong>The last barrier below 100,000 is 99,840.</strong> Our Lean proof verifies Selfridge’s finite result.</aside>
+<h3>Why keeping repeated factors changes the answer</h3>
+<p>Take <strong>99,928 = 2 × 2 × 2 × 12,491</strong>. Imagine testing 99,930 as a possible barrier.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Rule</th><th scope="col">Jump</th><th scope="col">What happens at 99,930?</th></tr></thead><tbody><tr><td>Count the two different primes</td><td>99,928 + 2 = 99,930</td><td>Lands on it</td></tr><tr><td>Count all four factors</td><td>99,928 + 4 = 99,932</td><td>Jumps past it</td></tr></tbody></table></div>
+<p>The EFT two-hand clock keeps both counts. This problem uses the second hand. Losing two copies of 2 would hide a jump that settles the question.</p>
+<h3>How do we know it is the last one?</h3>
+<p><strong>First, 99,840 holds.</strong> Even the smallest possible product of 17 prime factors is 131,072. Below 100,000 a jump can therefore cover at most 16 places. Every start through 99,824 is safe. The proof checks the last 15 starts individually.</p>
+<p><strong>Then every later candidate fails.</strong> Now 99,840 gets a turn to jump. Its own jump cannot disqualify it because the rule only looks at smaller starting numbers.</p>
+<p><strong>99,840 = 2⁹ × 3 × 5 × 13.</strong> Nine copies of 2 and three more prime factors give a jump of 12. It lands on 99,852, eliminating 11 candidates at once. A total of 47 jumps covers all 159 candidates from 99,841 through 99,999.</p>
+<p>Whether barriers keep appearing forever is a separate question.</p>
+<footer><div class="screen"><strong>Proof and context</strong> · <a href="../../Goldbach/Research/PegBoard/Erdos413BigOmegaBarrier100k.lean#L240">Barrier and covering jumps in Lean</a> · <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/413.lean">Selfridge’s result</a> · <a href="https://www.erdosproblems.com/413">Erdős #413</a></div><div class="print"><b>Lean</b> &nbsp;<code>erdos_413_bigOmega_largest_barrier_lt_100k_nat</code><br><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/413.lean">Selfridge’s result</a> · <a href="https://www.erdosproblems.com/413">Erdős #413</a></div></footer></article>
+<article id="page4" aria-labelledby="topic4"><header><div class="identity"><span class="pegs" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span> Exact Flicker Theorem</div><div>Peg Board &nbsp; / &nbsp; Draft &nbsp; &nbsp; 04 of 05</div></header>
+<div class="eyebrow">Erdős #1141 · A supporting inequality for every integer n ≥ 3</div><h2 id="topic4">How much of a repeating pattern survives?</h2>
+<p>Write down the numbers from 1 through 30. Cross out multiples of 2, 3 or 5. The pattern repeats every 30 places because each of those primes divides 30.</p>
+<div class="scroll"><table><thead><tr><th scope="col">After crossing out multiples of</th><th scope="col">Positions left out of 30</th></tr></thead><tbody><tr><td>2</td><td>15</td></tr><tr><td>2 and 3</td><td>10</td></tr><tr><td>2, 3 and 5</td><td>8</td></tr></tbody></table></div>
+<p>The eight survivors are <strong>1, 7, 11, 13, 17, 19, 23 and 29</strong>. In the next copy, 36 sits in position 6 and gets crossed out. The number 49 sits in position 19 and survives, even though 49 = 7 × 7. Passing these three tests tells us exactly which factors are absent.</p>
+<h3>What happens when a new prime joins?</h3>
+<p>Line up seven copies of the pattern. Follow position 1 across them. You see <strong>1, 31, 61, 91, 121, 151, 181</strong>. Only 91 is a multiple of 7. The same rule holds for each surviving position because stepping by 30 visits every remainder on division by 7. Each row keeps six of its seven copies.</p>
+<aside><strong>The bound.</strong> Use every prime through n. Over a complete repeat, the fraction left is at least 1 / (3 ln n). At n = 5, about 26.7% survive. The guarantee is about 20.7%.</aside>
+<p>Multiply the shares each prime leaves behind. For 2, 3 and 5 we get <strong>1/2 × 2/3 × 4/5 = 8/30</strong>. To prove the minimum, we check the small cases through 64. Beyond 64, counting how often primes and their powers occur in factorials controls how fast that product can fall. The small errors fit under a sum of differences in which adjacent terms cancel.</p>
+<h3>Where does this help?</h3>
+<p><a href="https://www.erdosproblems.com/1141">Erdős #1141</a> asks how often subtracting <strong>every eligible square</strong> from a number gives prime answers. A square qualifies if it is smaller and its root shares no prime factor with the number. Both 1 and 25 qualify for 36, but 36 − 1 = 35 fails the prime test. Our product bound helps count eligible roots over a complete repeat. Testing the differences requires another argument.</p>
+<footer><div class="screen"><strong>Proof and context</strong> · <a href="../../RiemannHypothesis/Research/PegBoard/Erdos1141MertensThird.lean#L211">Mertens product bound in Lean</a> · <a href="https://thsis.org/problems/erdos-1141">Role of the inequality in #1141</a></div><div class="print"><b>Lean</b> &nbsp;<code>erdos_1141_mertens_third</code><br><a href="https://thsis.org/problems/erdos-1141">Role of the inequality in #1141</a></div></footer></article>
+<article id="page5" aria-labelledby="topic5"><header><div class="identity"><span class="pegs" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span> Exact Flicker Theorem</div><div>Peg Board &nbsp; / &nbsp; Draft &nbsp; &nbsp; 05 of 05</div></header>
+<div class="eyebrow">Erdős #942 · Unbounded counts arbitrarily far out</div><h2 id="topic5">Can one gap between squares get as crowded as we like?</h2>
+<p>A number is <strong>powerful</strong> if every prime in it appears at least twice. Our old friend 36 qualifies because 36 = 2² × 3². The number 12 fails because 12 = 2² × 3 has only one copy of 3.</p>
+<p>Start at a square, include it, and stop just before the next square. We call this a <strong>shell</strong>. The shell from 31² through the number just before 32² contains four powerful numbers.</p>
+<div class="scroll"><table><thead><tr><th scope="col">961</th><th scope="col">968</th><th scope="col">972</th><th scope="col">1,000</th></tr></thead><tbody><tr><td>31²</td><td>11² × 2³</td><td>6² × 3³</td><td>10³</td></tr></tbody></table></div>
+<aside><strong>Choose any target count and any starting point.</strong> Somewhere at or beyond that point, a shell contains at least that many powerful numbers. Lean also checks a concrete shell with at least eight, starting at 17,329².</aside>
+<h3>How can a proof promise any crowd size?</h3>
+<p><strong>Give each number a label.</strong> To get at least ten, choose twenty different primes. For each prime p, build a number of the form s² × p³. It is powerful. Only p appears an odd number of times in its prime factorization, so different labels always produce different numbers.</p>
+<p><strong>Line up twenty rulers.</strong> On the ruler for p, space the marks √(p³) apart. Squaring the position of a mark gives exactly the powerful number we want. At whole-number checkpoints, record how far each ruler has gone past its last mark, in bins half a unit wide.</p>
+<p><strong>Find a repeat.</strong> There are only finitely many possible lists of bins. Take enough checkpoints and two lists must agree. The distance between those checkpoints is then within half a unit of a mark on every ruler. We can make that distance as large as needed by spacing the checkpoints far apart.</p>
+<p><strong>Share two shells.</strong> Call the distance between checkpoints q. All twenty marks lie between q − 1 and q + 1. Squaring puts them into the two shells on either side of q². One must contain at least ten. The same argument works for any target. How fast the largest crowds grow is a further question in <a href="https://www.erdosproblems.com/942">Erdős #942</a>.</p>
+<footer><div class="screen"><strong>Proof and context</strong> · <a href="../../RiemannHypothesis/Research/PegBoard/Erdos942LegendreShellLimsup.lean#L146">Arbitrarily late shells in Lean</a> · <a href="../../Goldbach/Research/Park01Legendre942/Park01SymmetricPrimeBridgeAndMod24Lock.lean#L76">Why the labels are unique</a> · <a href="../../Goldbach/Research/Park01Legendre942/LegendreShellPowerfulAndGeodeBridge.lean#L104">Eight examples</a></div><div class="print"><b>Lean</b> &nbsp;<code>arbitrarily_late_shells</code><br></div></footer></article>
+</main></body></html>

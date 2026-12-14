@@ -724,9 +724,5 @@ theorem q3_obs_fixed_offline_and_finite_height_obstructions :
 
 end
 
-#print axioms chasse_family_primitiveChar_and_dedekind_sectors
-#print axioms multiDonor_D1_D2_D3_walsh_restoration
-#print axioms conjugate_quartic_D4_identity_and_walsh_restoration
-#print axioms q3_obs_fixed_offline_and_finite_height_obstructions
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ChasseSectorAndQuarticWalshRestorationEngine

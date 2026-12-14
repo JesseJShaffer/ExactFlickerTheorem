@@ -285,7 +285,5 @@ theorem boundedConditionNumber_vs_uniformCoercivity_and_rhGuard36_nonmonotone :
 
 end
 
-#print axioms triangularCongruence_gershgorin_posDef_and_operatorComparison_transfer
-#print axioms boundedConditionNumber_vs_uniformCoercivity_and_rhGuard36_nonmonotone
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.TriangularPivotCertAndCoerciveWeilMetricEngine

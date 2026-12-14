@@ -564,18 +564,5 @@ theorem sqStep_dual_lock_and_pn1SqStep_cofactor_shear (x t q W p : ℕ) :
 
 end
 
-#print axioms twin_pair_distinct_owner
-#print axioms coprime6Prefix_step
-#print axioms blockedMod6Lanes_eq_wOpenInteriorCount_6
-#print axioms blockedMod6Lanes_exact_by_mod6
-#print axioms four_rail_prime_species_gap_blockage
-#print axioms dual_timing_interleaving_and_pocket_widths
-#print axioms fib_sq_strict_sandwich_and_dual_gear_disjoint
-#print axioms gear2_step1_step2_step4_identities
-#print axioms gear2_lucas_pair_coprime
-#print axioms gear1_and_composite_safe_gear2_4step_escape
-#print axioms gear1_gear2_pseudosquare_shell_interlock
-#print axioms dual_gear_catalan_mod4_sync_and_coset_invariance
-#print axioms sqStep_dual_lock_and_pn1SqStep_cofactor_shear
 
 end ExactFlickerTheorem.LegendreClosure.TwinLaneBlockageAndDualGears

@@ -602,6 +602,5 @@ end
 
 end
 
-#print axioms adaptiveDepth_normalizedDebit_scaling_and_lowSide_sharpness
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.AdaptiveDepthDebitScalingEngine

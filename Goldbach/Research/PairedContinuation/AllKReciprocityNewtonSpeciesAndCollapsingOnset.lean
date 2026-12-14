@@ -547,14 +547,5 @@ theorem plus6_parent_clock_shift_register_and_lockout :
       · have hle := Nat.le_of_dvd (by lia) hj; lia
     exact ⟨hlock k (by lia) hkp, hlock (k - 1) (by lia) (by lia)⟩
 
-#print axioms all_k_reciprocity_multiplicity_and_depth_lt
-#print axioms canonical_DT2_eq_and_squarefree
-#print axioms exact_PA_K_N_disjoint_trichotomy_and_absorption
-#print axioms prime_sq_mod12_rail_and_quotient_transport
-#print axioms prime_sq_pseudoSpecies_rank_step
-#print axioms collapsing_interference_wave_onset_bounds
-#print axioms factorial_wavelength_promotion_and_native_shadow_lock
-#print axioms fractional_cell_reflection_and_boundary_migration
-#print axioms plus6_parent_clock_shift_register_and_lockout
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.AllKReciprocityNewtonSpeciesAndCollapsingOnset

@@ -632,9 +632,5 @@ theorem exp_cond_of_box {θ c sy_lo : ℝ} (sy_hi : ℝ) {sy eHi : ℝ}
 
 end
 
-#print axioms chi12_curv_112
-#print axioms chi12_curv_205
-#print axioms chi12_deg4_tail_regime
-#print axioms chi12_deg4_box_regime
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.Chi12QuarticTailEngine

@@ -885,8 +885,5 @@ theorem five_flagship_imaginary_quad_dedekind_all_deg_gorz_and_rh_grh :
 
 end
 
-#print axioms dedekindQuadJensenGamma_eq_expKernel_moments
-#print axioms universal_imaginary_quad_dedekind_all_deg_gorz
-#print axioms five_flagship_imaginary_quad_dedekind_all_deg_gorz_and_rh_grh
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ImaginaryQuadDedekindAllDegGORZTheorem

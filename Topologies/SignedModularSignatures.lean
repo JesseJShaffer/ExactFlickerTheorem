@@ -185,13 +185,5 @@ theorem pure_sqa_iff_r2_zero_and_natAbs_q2_eq_one (x : ℤ) (p : ℕ) (hp : 1 < 
 
 end
 
-#print axioms signedQRSignatureOf_bangZero_modulus
-#print axioms signedQRSignatureOf_nonneg_compat
-#print axioms signedQRSignatureOf_rem_lt
-#print axioms reconstruct_signedQRSignatureOf
-#print axioms signed_neg_zero_phase_carry
-#print axioms signed_neg_nonzero_phase_carry
-#print axioms second_clock_projects_to_first_clock
-#print axioms pure_sqa_iff_r2_zero_and_natAbs_q2_eq_one
 
 end ExactFlickerTheorem.Topologies.SignedModularSignatures

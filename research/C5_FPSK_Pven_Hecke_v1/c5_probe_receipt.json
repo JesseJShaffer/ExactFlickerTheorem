@@ -1,0 +1,1032 @@
+{
+  "run_id": "C5-FPSK-Pven-Hecke-v1",
+  "elapsed_seconds": 17.300489338987973,
+  "probe_timings_seconds": {
+    "precompute_pure_pulse": 0.285,
+    "C5_P1": 0.319,
+    "C5_P2": 0.002,
+    "C5_P3": 16.442,
+    "C5_P4": 0.252
+  },
+  "C5_P1_imaginary_pvens": {
+    "ok": true,
+    "rational_odd_pven": {
+      "bound": 4096,
+      "odd_unit": 1,
+      "odd_primes": 563,
+      "odd_owned_composites": 1484,
+      "consecutive_gaps_verified": 562,
+      "legendre_shells_verified": [
+        2,
+        62
+      ],
+      "goldbach_targets_6_to_420_per_rail": {
+        "0": 35,
+        "2": 34,
+        "4": 34,
+        "6": 35,
+        "8": 35,
+        "10": 35
+      },
+      "gap_113_to_127_owners": [
+        [
+          115,
+          5
+        ],
+        [
+          117,
+          3
+        ],
+        [
+          119,
+          7
+        ],
+        [
+          121,
+          11
+        ],
+        [
+          123,
+          3
+        ],
+        [
+          125,
+          5
+        ]
+      ]
+    },
+    "gaussian_imaginary_pven": {
+      "norm_bound": 10000,
+      "rows": 7854,
+      "by_norm_parity_and_role": {
+        "even_composite": 3925,
+        "even_seed": 1,
+        "odd_composite": 2696,
+        "odd_seed": 1231,
+        "odd_unit": 1
+      },
+      "odd_coordinate_classes": {
+        "(0, 1)": 1939,
+        "(1, 0)": 1989
+      },
+      "least_norm_ties": 183,
+      "first_tie": {
+        "address": [
+          5,
+          0
+        ],
+        "competing": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "owner": [
+          1,
+          2
+        ]
+      },
+      "owner_changes_under_normalized_conjugation": 183,
+      "fpsk_full_support_conjugation_mismatches": 0,
+      "even_norm_composites_owned_away_from_dyadic": 0,
+      "rational_axis_15_owner": [
+        1,
+        2
+      ]
+    },
+    "eisenstein_imaginary_pven": {
+      "norm_bound": 10000,
+      "rows": 6049,
+      "by_norm_parity_and_role": {
+        "even_composite": 1509,
+        "even_seed": 1,
+        "odd_composite": 3303,
+        "odd_seed": 1235,
+        "odd_unit": 1
+      },
+      "odd_coordinate_classes": {
+        "(0, 1)": 1511,
+        "(1, 0)": 1539,
+        "(1, 1)": 1489
+      },
+      "least_norm_ties": 85,
+      "first_tie": {
+        "address": [
+          7,
+          0
+        ],
+        "competing": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "owner": [
+          3,
+          1
+        ]
+      },
+      "owner_changes_under_normalized_conjugation": 85,
+      "fpsk_full_support_conjugation_mismatches": 0,
+      "even_norm_composites_owned_away_from_dyadic": 506,
+      "pven_guard_e1_first_failure": {
+        "address": [
+          4,
+          2
+        ],
+        "address_norm": 12,
+        "norm_ordered_owner": [
+          2,
+          1
+        ],
+        "owner_norm": 3,
+        "dyadic_square_norm": 16
+      }
+    },
+    "d23_dyadic_split_screen": {
+      "primes_above_2": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "mixed_product": [
+        2,
+        0,
+        2
+      ],
+      "mixed_norm": 4
+    }
+  },
+  "C5_P2_fpsk_row_pven_gaps": {
+    "ok": true,
+    "gaussian_fpsk_row_y1_pven_gaps": {
+      "row_y": 1,
+      "odd_norm_slots_scanned": 49,
+      "prime_hits_on_row": 18,
+      "consecutive_gaps_verified": 17,
+      "scalar_collapse_exact_match": true,
+      "fpsk_clock_slot_mismatches": 0,
+      "xs_owned_by_1p2i": [
+        8,
+        18,
+        28,
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98
+      ],
+      "xs_owned_by_2p1i": [
+        12,
+        22,
+        32,
+        42,
+        52,
+        62,
+        72,
+        82,
+        92
+      ],
+      "top_5_pven_owners": [
+        [
+          [
+            1,
+            2
+          ],
+          9
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          3
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          2
+        ]
+      ],
+      "sample_pven_labeled_gaps": [
+        {
+          "left_prime": [
+            26,
+            1
+          ],
+          "right_prime": [
+            36,
+            1
+          ],
+          "run_len": 4,
+          "interior_x_and_pven_owner": [
+            [
+              28,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              30,
+              [
+                1,
+                4
+              ]
+            ],
+            [
+              32,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              34,
+              [
+                3,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            40,
+            1
+          ],
+          "right_prime": [
+            54,
+            1
+          ],
+          "run_len": 6,
+          "interior_x_and_pven_owner": [
+            [
+              42,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              44,
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              46,
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              48,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              50,
+              [
+                4,
+                5
+              ]
+            ],
+            [
+              52,
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            56,
+            1
+          ],
+          "right_prime": [
+            66,
+            1
+          ],
+          "run_len": 4,
+          "interior_x_and_pven_owner": [
+            [
+              58,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              60,
+              [
+                3,
+                2
+              ]
+            ],
+            [
+              62,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              64,
+              [
+                1,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            66,
+            1
+          ],
+          "right_prime": [
+            74,
+            1
+          ],
+          "run_len": 3,
+          "interior_x_and_pven_owner": [
+            [
+              68,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              70,
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              72,
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "gaussian_fpsk_row_y2_pven_gaps": {
+      "row_y": 2,
+      "odd_norm_slots_scanned": 50,
+      "prime_hits_on_row": 21,
+      "consecutive_gaps_verified": 20,
+      "scalar_collapse_exact_match": true,
+      "fpsk_clock_slot_mismatches": 0,
+      "xs_owned_by_1p2i": [
+        11,
+        21,
+        31,
+        41,
+        51,
+        61,
+        71,
+        81,
+        91
+      ],
+      "xs_owned_by_2p1i": [
+        9,
+        19,
+        29,
+        39,
+        49,
+        59,
+        69,
+        79,
+        89,
+        99
+      ],
+      "top_5_pven_owners": [
+        [
+          [
+            2,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          9
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "sample_pven_labeled_gaps": [
+        {
+          "left_prime": [
+            7,
+            2
+          ],
+          "right_prime": [
+            13,
+            2
+          ],
+          "run_len": 2,
+          "interior_x_and_pven_owner": [
+            [
+              9,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              11,
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            17,
+            2
+          ],
+          "right_prime": [
+            27,
+            2
+          ],
+          "run_len": 4,
+          "interior_x_and_pven_owner": [
+            [
+              19,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              21,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              23,
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              25,
+              [
+                4,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            27,
+            2
+          ],
+          "right_prime": [
+            33,
+            2
+          ],
+          "run_len": 2,
+          "interior_x_and_pven_owner": [
+            [
+              29,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              31,
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            37,
+            2
+          ],
+          "right_prime": [
+            45,
+            2
+          ],
+          "run_len": 3,
+          "interior_x_and_pven_owner": [
+            [
+              39,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              41,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              43,
+              [
+                1,
+                4
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "eisenstein_row_y1_pven_gaps": {
+      "row_y": 1,
+      "odd_norm_slots_scanned": 99,
+      "prime_hits_on_row": 32,
+      "consecutive_gaps_verified": 31,
+      "scalar_collapse_exact_match": true,
+      "xs_owned_by_3p1w": [
+        10,
+        24,
+        31,
+        45,
+        52,
+        66,
+        73,
+        87,
+        94
+      ],
+      "xs_owned_by_3p2w": [
+        12,
+        19,
+        33,
+        40,
+        54,
+        61,
+        75,
+        82,
+        96
+      ],
+      "top_5_pven_owners": [
+        [
+          [
+            2,
+            1
+          ],
+          32
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          9
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          9
+        ],
+        [
+          [
+            5,
+            3
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          3
+        ]
+      ],
+      "sample_pven_labeled_gaps": [
+        {
+          "left_prime": [
+            9,
+            1
+          ],
+          "right_prime": [
+            13,
+            1
+          ],
+          "run_len": 3,
+          "interior_x_and_pven_owner": [
+            [
+              10,
+              [
+                3,
+                1
+              ]
+            ],
+            [
+              11,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              12,
+              [
+                3,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            18,
+            1
+          ],
+          "right_prime": [
+            21,
+            1
+          ],
+          "run_len": 2,
+          "interior_x_and_pven_owner": [
+            [
+              19,
+              [
+                3,
+                2
+              ]
+            ],
+            [
+              20,
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            22,
+            1
+          ],
+          "right_prime": [
+            25,
+            1
+          ],
+          "run_len": 2,
+          "interior_x_and_pven_owner": [
+            [
+              23,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              24,
+              [
+                3,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "left_prime": [
+            25,
+            1
+          ],
+          "right_prime": [
+            28,
+            1
+          ],
+          "run_len": 2,
+          "interior_x_and_pven_owner": [
+            [
+              26,
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              27,
+              [
+                5,
+                3
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "C5_P3_hecke_grossencharakter": {
+    "ok": true,
+    "conjugate_split_analytic_separation_psi1": {
+      "psi1_1p2i": [
+        -0.28,
+        -0.96
+      ],
+      "psi1_2p1i": [
+        -0.28,
+        0.96
+      ],
+      "euler_factor_diff_at_0p75_plus_2i": 0.6231988324316083
+    },
+    "hecke_grossencharakter_channels": {
+      "psi_1_weight_4": {
+        "fe_max_err_in_strip": 0.0,
+        "dirichlet_s4_match_err": 5.760336298319522e-16,
+        "min_theta_4k_on_t_ge_1": 0.00032269387168975524,
+        "L_at_half": 0.5200744676949303,
+        "L_at_0p75": 0.5755694224875026,
+        "gamma1_ivt_bracket": [
+          7.5,
+          7.6
+        ],
+        "lambda_at_bracket": [
+          3.4359146883050982e-06,
+          -5.508839145256392e-06
+        ],
+        "gamma1": 7.535156076017816,
+        "pure_pulse_gw_detector_at_gamma1_pole0": 1.0026246599683857,
+        "pure_pulse_gw_detector_at_control": 4.3198580626513383e-07,
+        "control_t": 3.767578038008908,
+        "zero_to_control_ratio": 2320966.6739675677
+      },
+      "psi_2_weight_8": {
+        "fe_max_err_in_strip": 0.0,
+        "dirichlet_s4_match_err": 5.825432076196342e-16,
+        "min_theta_4k_on_t_ge_1": 0.0003232148647013425,
+        "L_at_half": 1.684124588646848,
+        "L_at_0p75": 1.5870298077555451,
+        "gamma1_ivt_bracket": [
+          4.1,
+          4.2
+        ],
+        "lambda_at_bracket": [
+          0.0001964067967637021,
+          -0.0008612000409932029
+        ],
+        "gamma1": 4.117508786748062,
+        "pure_pulse_gw_detector_at_gamma1_pole0": 1.0000166646402167,
+        "pure_pulse_gw_detector_at_control": 0.013233763201391718,
+        "control_t": 2.058754393374031,
+        "zero_to_control_ratio": 75.56555527116056
+      }
+    },
+    "c5_guard_1_entire_L_psi1_euler_tail_in_strip": [
+      {
+        "s": "0.75",
+        "L_exact_abs": 0.5755694224875026,
+        "L_exact_real": 0.5755694224875026,
+        "cutoffs": [
+          {
+            "B": 100,
+            "L_gt_B_re": 1.0357926798922923,
+            "L_gt_B_im": -3.277669126385893e-52,
+            "dist_to_1": 0.035792679892292366
+          },
+          {
+            "B": 500,
+            "L_gt_B_re": 1.0002784414923078,
+            "L_gt_B_im": -2.9819432124751926e-52,
+            "dist_to_1": 0.00027844149230779326
+          },
+          {
+            "B": 2000,
+            "L_gt_B_re": 1.0108365208672927,
+            "L_gt_B_im": -3.3176555140013078e-52,
+            "dist_to_1": 0.010836520867292709
+          },
+          {
+            "B": 10000,
+            "L_gt_B_re": 1.0022751229223463,
+            "L_gt_B_im": -3.252968509775527e-52,
+            "dist_to_1": 0.002275122922346393
+          }
+        ]
+      },
+      {
+        "s": "0.75+2i",
+        "L_exact_abs": 0.8751876593264052,
+        "L_exact_real": 0.7527793435733969,
+        "cutoffs": [
+          {
+            "B": 100,
+            "L_gt_B_re": 0.9782323930776997,
+            "L_gt_B_im": -0.01049518815911112,
+            "dist_to_1": 0.024165630254949305
+          },
+          {
+            "B": 500,
+            "L_gt_B_re": 1.0046305831942133,
+            "L_gt_B_im": 0.004663149650153324,
+            "dist_to_1": 0.0065717018631595665
+          },
+          {
+            "B": 2000,
+            "L_gt_B_re": 0.9925116449443433,
+            "L_gt_B_im": -0.000773010297050594,
+            "dist_to_1": 0.007528147604751457
+          },
+          {
+            "B": 10000,
+            "L_gt_B_re": 1.0026709573266959,
+            "L_gt_B_im": 0.0008975507987285192,
+            "dist_to_1": 0.0028177314416616642
+          }
+        ]
+      }
+    ]
+  },
+  "C5_P4_lighthouse_anchor_pincer": {
+    "ok": true,
+    "lighthouse_anchor_spine_vs_tail_chi4": [
+      {
+        "anchor": "A12_4x3",
+        "A": 12,
+        "coprime_slots": 4,
+        "J_spine_blocks": 25,
+        "points": [
+          {
+            "s": "0.75",
+            "abs_L_filtered": 1.053276312232188,
+            "abs_full_spine_W0_to_J": 1.0398062556372598,
+            "abs_err_gt_J": 0.013470056594928058,
+            "err_over_full_spine": 0.012954390802998914,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.09714127499075924
+          },
+          {
+            "s": "0.75+2i",
+            "abs_L_filtered": 0.9230045247428088,
+            "abs_full_spine_W0_to_J": 0.918760022789951,
+            "abs_err_gt_J": 0.013471439352280222,
+            "err_over_full_spine": 0.014662631174756822,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.09218586375257365
+          },
+          {
+            "s": "0.6+6.02095i",
+            "abs_L_filtered": 0.18362627539860044,
+            "abs_full_spine_W0_to_J": 0.21551562569666155,
+            "abs_err_gt_J": 0.031908096594182464,
+            "err_over_full_spine": 0.14805467812850442,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.10773437638297723
+          }
+        ]
+      },
+      {
+        "anchor": "A60_lcm5",
+        "A": 60,
+        "coprime_slots": 16,
+        "J_spine_blocks": 25,
+        "points": [
+          {
+            "s": "0.75",
+            "abs_L_filtered": 0.7382732222750712,
+            "abs_full_spine_W0_to_J": 0.7382730919600231,
+            "abs_err_gt_J": 1.3031504800561342e-07,
+            "err_over_full_spine": 1.7651333825487692e-07,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.00015420460711076286
+          },
+          {
+            "s": "0.75+2i",
+            "abs_L_filtered": 1.1984128347841254,
+            "abs_full_spine_W0_to_J": 1.1984122742524896,
+            "abs_err_gt_J": 5.636884879478787e-07,
+            "err_over_full_spine": 4.70362745825079e-07,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.00014884504750537923
+          },
+          {
+            "s": "0.6+6.02095i",
+            "abs_L_filtered": 0.25175715133475324,
+            "abs_full_spine_W0_to_J": 0.2517665348472439,
+            "abs_err_gt_J": 1.1291340334385063e-05,
+            "err_over_full_spine": 4.484845589679319e-05,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.00018881099035529433
+          }
+        ]
+      },
+      {
+        "anchor": "A420_lcm7",
+        "A": 420,
+        "coprime_slots": 96,
+        "J_spine_blocks": 25,
+        "points": [
+          {
+            "s": "0.75",
+            "abs_L_filtered": 0.9098243536296041,
+            "abs_full_spine_W0_to_J": 0.9098243227303381,
+            "abs_err_gt_J": 3.089926602969769e-08,
+            "err_over_full_spine": 3.396179378560744e-08,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.00015360850337224922
+          },
+          {
+            "s": "0.75+2i",
+            "abs_L_filtered": 1.012658683474478,
+            "abs_full_spine_W0_to_J": 1.012658773385685,
+            "abs_err_gt_J": 1.3365694196449912e-07,
+            "err_over_full_spine": 1.3198615908657518e-07,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.00014845453284663594
+          },
+          {
+            "s": "0.6+6.02095i",
+            "abs_L_filtered": 0.3090994690773805,
+            "abs_full_spine_W0_to_J": 0.30910304530390237,
+            "abs_err_gt_J": 3.5846954279767613e-06,
+            "err_over_full_spine": 1.1597088681065495e-05,
+            "strict_exclusion_holds": true,
+            "err_over_ge1_spine": 0.0001901673012456702
+          }
+        ]
+      }
+    ]
+  },
+  "all_checks_ok": true
+}

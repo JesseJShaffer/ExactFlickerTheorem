@@ -82,9 +82,5 @@ theorem bilateral_completed_pair_zero_iff
 
 end
 
-#print axioms odd_dirichlet_naive_pair_eq_zero
-#print axioms odd_dirichlet_signed_root_pair_reinforces
-#print axioms bilateral_completed_pair_even_of_unit_root_number
-#print axioms bilateral_completed_pair_zero_iff
 
 end ExactFlickerTheorem.RiemannHypothesis.ComplexBridge.GeneralizedDirichletThetaAbsorber

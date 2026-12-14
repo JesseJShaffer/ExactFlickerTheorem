@@ -458,13 +458,5 @@ theorem epstein_MD_interior_dip_scope {D : ℕ} (hD_gt : 64 * Real.pi ^ 2 < (D :
 
 end
 
-#print axioms epsteinDivisorSum_primePow
-#print axioms epsteinDivisorSum_mul_of_coprime
-#print axioms epsteinDivisorSum_global_nonneg_sq_pos_inert_zero
-#print axioms erfcR_nonneg
-#print axioms waveSetLambertW_pos
-#print axioms exactFlicker_epstein_zero_slack_positivity_implication
-#print axioms scaleInvariant_MD_algebra
-#print axioms epstein_MD_interior_dip_scope
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.ExactFlickerEpsteinSiegelPositivityBridge

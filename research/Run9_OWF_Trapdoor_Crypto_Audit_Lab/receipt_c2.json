@@ -1,0 +1,1051 @@
+{
+  "run_id": "Run9_P2B_C2_Kernel_OWF_Avalanche_Audit",
+  "lab_mode": "exploratory",
+  "block_bits": 16,
+  "elapsed_seconds": 41.8006,
+  "timings_seconds": {
+    "prep_seconds": 0.1265,
+    "cryptanalysis_suite_seconds": 41.6453,
+    "per_operator_seconds": {
+      "01_QuotientShear_013_1R": 1.4124,
+      "02_ClippedRASTER_A4_1R": 2.4735,
+      "03_ExactFlicker_043_1R": 2.2826,
+      "04_F37_PhaseShift_1R": 2.0878,
+      "05_Mod12_4Rail_1R": 2.1374,
+      "06_EFT_ARX_Shear_4R": 2.6042,
+      "07_EFT_ARX_Shear_8R": 3.1702,
+      "08_EFT_ARX_Shear_16R": 4.1864,
+      "09_EFT_Feistel_Flicker_8R": 3.0309,
+      "10_EFT_Feistel_Flicker_16R": 3.7172,
+      "11_Toolkit_NewtonShadow_1R": 2.0935,
+      "12_Toolkit_NewtonShadow_8R": 2.6747,
+      "13_Toolkit_XkAbsorber_1R": 2.1901,
+      "14_Toolkit_XkAbsorber_8R": 2.9037,
+      "15_Toolkit_PkLayer_1R": 2.0608,
+      "16_Toolkit_PkLayer_8R": 2.6199
+    }
+  },
+  "native_operator_receipts": {
+    "wave_shear_live_carrier_checks": 665027,
+    "clipped_raster_a4_checks": 110812,
+    "exact_flicker_043_checks": 110812,
+    "f37_phase_shift_checks": 110812,
+    "mod12_4rail_checks": 443249,
+    "newton_shadow_checks": 221624,
+    "xk_absorber_checks": 443248,
+    "pk_layer_checks": 221624,
+    "cryptanalysis_eval_checks": 1773148
+  },
+  "all_checks_ok": true,
+  "guardrail": "OWF-GUARD-2",
+  "guardrail_statement": "OWF-GUARD-2 (Symmetric Kernel OWF Boundary): Single-round EFT arithmetic/wave primitives (#013 Quotient-Shear, A.4 Clipped RASTER, #043 ExactFlicker offsets, F37 Phase-Shift, Mod-12 4-Rail, 1-round Newton Shadow, 1-round X^k Absorber, and 1-round P_k layer) are strictly BROKEN_LINEAR under empirical SAC/BIC/Walsh/Differential/F_2/F_p/LLL cryptanalysis: F37 and Mod-12 are modularly/F_2-linear, #013 Quotient-Shear leaks carry/LLL structure, A.4 Clipped RASTER has linear prefix subtraction and local bit bias, #043 ExactFlicker collapses on primes/evens, 1-round Newton Shadow preserves 2-adic low-bit invariants, and 1-round X^3 mod 65537 is solved 100% by degree-3 F_p Gaussian elimination. Multi-round (8\u201316 round) nonlinear compositions combining #013 Quotient-Shear + Mod-12 rails + ARX/Feistel/Newton/X^k/P_k mixing pass all small-block (16-bit) empirical tests as SYMMETRIC_OWF_CANDIDATE; however, small-block diffusion is NOT an asymmetric trapdoor/KEM and implies ZERO production security claim.",
+  "classification_thresholds": {
+    "sac_max_abs_dev_le": 0.08,
+    "sac_zero_or_locked_dep_pairs_eq": 0,
+    "bic_max_abs_corr_le": 0.15,
+    "bic_degenerate_pairs_eq": 0,
+    "max_linear_bias_le": 0.06,
+    "max_diff_prob_le": 0.03,
+    "f2_exact_match_rate_eq": 0.0,
+    "f2_bit_accuracy_le": 0.6,
+    "fp_deg1_match_rate_eq": 0.0,
+    "fp_deg3_match_rate_le": 0.05,
+    "lll_preimage_recovery_rate_eq": 0.0
+  },
+  "triage_counts": {
+    "total_operators": 16,
+    "broken_linear_count": 9,
+    "symmetric_owf_candidate_count": 7,
+    "one_round_broken": [
+      "01_QuotientShear_013_1R",
+      "02_ClippedRASTER_A4_1R",
+      "03_ExactFlicker_043_1R",
+      "04_F37_PhaseShift_1R",
+      "05_Mod12_4Rail_1R",
+      "11_Toolkit_NewtonShadow_1R",
+      "13_Toolkit_XkAbsorber_1R",
+      "15_Toolkit_PkLayer_1R"
+    ],
+    "one_round_candidates": [],
+    "multi_round_broken": [
+      "06_EFT_ARX_Shear_4R"
+    ],
+    "multi_round_candidates": [
+      "07_EFT_ARX_Shear_8R",
+      "08_EFT_ARX_Shear_16R",
+      "09_EFT_Feistel_Flicker_8R",
+      "10_EFT_Feistel_Flicker_16R",
+      "12_Toolkit_NewtonShadow_8R",
+      "14_Toolkit_XkAbsorber_8R",
+      "16_Toolkit_PkLayer_8R"
+    ]
+  },
+  "five_mechanism_toolkit": [
+    {
+      "name": "11_Toolkit_NewtonShadow_1R",
+      "family": "Toolkit_NewtonShadow",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "max_sac_dev": 0.5,
+      "max_linear_bias": 0.5,
+      "max_diff_prob": 1.0,
+      "fp_deg3_match_rate": 0.0,
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(138)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(1387)",
+        "WALSH_BIAS_HIGH(0.5>0.06)",
+        "DIFF_PROB_HIGH(1.0>0.03)"
+      ]
+    },
+    {
+      "name": "12_Toolkit_NewtonShadow_8R",
+      "family": "Toolkit_NewtonShadow",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "max_sac_dev": 0.061523,
+      "max_linear_bias": 0.032715,
+      "max_diff_prob": 0.003906,
+      "fp_deg3_match_rate": 0.0,
+      "break_reasons": []
+    },
+    {
+      "name": "13_Toolkit_XkAbsorber_1R",
+      "family": "Toolkit_XkAbsorber",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "max_sac_dev": 0.036133,
+      "max_linear_bias": 0.035156,
+      "max_diff_prob": 0.003906,
+      "fp_deg3_match_rate": 1.0,
+      "break_reasons": [
+        "FP_LOW_DEGREE(deg1=0.0,deg3=1.0)"
+      ]
+    },
+    {
+      "name": "14_Toolkit_XkAbsorber_8R",
+      "family": "Toolkit_XkAbsorber",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "max_sac_dev": 0.045898,
+      "max_linear_bias": 0.035156,
+      "max_diff_prob": 0.003906,
+      "fp_deg3_match_rate": 0.0,
+      "break_reasons": []
+    },
+    {
+      "name": "15_Toolkit_PkLayer_1R",
+      "family": "Toolkit_PkLayer",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "max_sac_dev": 0.5,
+      "max_linear_bias": 0.272461,
+      "max_diff_prob": 0.18099,
+      "fp_deg3_match_rate": 0.0,
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(128)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(1472)",
+        "WALSH_BIAS_HIGH(0.272461>0.06)",
+        "DIFF_PROB_HIGH(0.18099>0.03)"
+      ]
+    },
+    {
+      "name": "16_Toolkit_PkLayer_8R",
+      "family": "Toolkit_PkLayer",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "max_sac_dev": 0.048828,
+      "max_linear_bias": 0.031738,
+      "max_diff_prob": 0.003906,
+      "fp_deg3_match_rate": 0.0,
+      "break_reasons": []
+    }
+  ],
+  "operators_summary": [
+    {
+      "name": "01_QuotientShear_013_1R",
+      "family": "#013_QuotientShear",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(130)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(1428)",
+        "WALSH_BIAS_HIGH(0.5>0.06)",
+        "DIFF_PROB_HIGH(0.157552>0.03)",
+        "F2_LINEAR_WEAK(match=0.0,acc=0.621354)",
+        "LLL_PREIMAGE_BROKEN(rate=1.0)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.305359,
+        "mean_abs_dev_from_half": 0.322891,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 130
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.77704,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 1428
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.5,
+        "best_alpha_hex": "0x1",
+        "best_beta_hex": "0x1"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.157552,
+        "best_dx_hex": "0x8000",
+        "best_dy_hex": "0x5000"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.621354
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 1.0,
+        "lll_preimage_recovery_rate": 1.0,
+        "min_relative_short_vector_norm": 0.049585
+      },
+      "elapsed_seconds": 1.4124
+    },
+    {
+      "name": "02_ClippedRASTER_A4_1R",
+      "family": "A.4_ClippedRASTER",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(92)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(1014)",
+        "WALSH_BIAS_HIGH(0.5>0.06)",
+        "DIFF_PROB_HIGH(1.0>0.03)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.225418,
+        "mean_abs_dev_from_half": 0.364975,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 92
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.599936,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 1014
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.5,
+        "best_alpha_hex": "0x2",
+        "best_beta_hex": "0x2"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 1.0,
+        "best_dx_hex": "0x1",
+        "best_dy_hex": "0x1"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.567708
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.06143
+      },
+      "elapsed_seconds": 2.4735
+    },
+    {
+      "name": "03_ExactFlicker_043_1R",
+      "family": "#043_ExactFlicker",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(16)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(240)",
+        "WALSH_BIAS_HIGH(0.326172>0.06)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.421192,
+        "mean_abs_dev_from_half": 0.097462,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 16
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.164293,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 240
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.326172,
+        "best_alpha_hex": "0x3",
+        "best_beta_hex": "0x2"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.027344,
+        "best_dx_hex": "0x8400",
+        "best_dy_hex": "0x0"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.53125
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.038676
+      },
+      "elapsed_seconds": 2.2826
+    },
+    {
+      "name": "04_F37_PhaseShift_1R",
+      "family": "F37_PhaseShift",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(78)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(658)",
+        "WALSH_BIAS_HIGH(0.459961>0.06)",
+        "DIFF_PROB_HIGH(1.0>0.03)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.257683,
+        "mean_abs_dev_from_half": 0.34462,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 78
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.588308,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 658
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.459961,
+        "best_alpha_hex": "0x8000",
+        "best_beta_hex": "0x11"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 1.0,
+        "best_dx_hex": "0x1",
+        "best_dy_hex": "0x0"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.496875
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.048379
+      },
+      "elapsed_seconds": 2.0878
+    },
+    {
+      "name": "05_Mod12_4Rail_1R",
+      "family": "Mod12_4Rail",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(72)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(912)",
+        "WALSH_BIAS_HIGH(0.331299>0.06)",
+        "DIFF_PROB_HIGH(0.191406>0.03)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.318489,
+        "mean_abs_dev_from_half": 0.297096,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 72
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.549073,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 912
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.331299,
+        "best_alpha_hex": "0x1",
+        "best_beta_hex": "0x100"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.191406,
+        "best_dx_hex": "0x80",
+        "best_dy_hex": "0x8080"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.516667
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.1,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.013146
+      },
+      "elapsed_seconds": 2.1374
+    },
+    {
+      "name": "06_EFT_ARX_Shear_4R",
+      "family": "EFT_ARX_Shear",
+      "rounds": 4,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "WALSH_BIAS_HIGH(0.105225>0.06)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.489674,
+        "mean_abs_dev_from_half": 0.018429,
+        "max_abs_dev_from_half": 0.076172,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.027238,
+        "max_abs_corr": 0.142665,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.105225,
+        "best_alpha_hex": "0x18",
+        "best_beta_hex": "0x1"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.007812,
+        "best_dx_hex": "0x200",
+        "best_dy_hex": "0x0"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.488021
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.060386
+      },
+      "elapsed_seconds": 2.6042
+    },
+    {
+      "name": "07_EFT_ARX_Shear_8R",
+      "family": "EFT_ARX_Shear",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.498577,
+        "mean_abs_dev_from_half": 0.012737,
+        "max_abs_dev_from_half": 0.046875,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.02548,
+        "max_abs_corr": 0.115473,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.033691,
+        "best_alpha_hex": "0x769",
+        "best_beta_hex": "0x80"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.007812,
+        "best_dx_hex": "0x200",
+        "best_dy_hex": "0x0"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.505208
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.061173
+      },
+      "elapsed_seconds": 3.1702
+    },
+    {
+      "name": "08_EFT_ARX_Shear_16R",
+      "family": "EFT_ARX_Shear",
+      "rounds": 16,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.498894,
+        "mean_abs_dev_from_half": 0.013054,
+        "max_abs_dev_from_half": 0.041992,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.024694,
+        "max_abs_corr": 0.120273,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.033691,
+        "best_alpha_hex": "0x1000",
+        "best_beta_hex": "0xdc2"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.007812,
+        "best_dx_hex": "0x200",
+        "best_dy_hex": "0x0"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.488021
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.045992
+      },
+      "elapsed_seconds": 4.1864
+    },
+    {
+      "name": "09_EFT_Feistel_Flicker_8R",
+      "family": "EFT_Feistel_Flicker",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.4986,
+        "mean_abs_dev_from_half": 0.011974,
+        "max_abs_dev_from_half": 0.050781,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.024268,
+        "max_abs_corr": 0.135376,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.033447,
+        "best_alpha_hex": "0x4020",
+        "best_beta_hex": "0x42"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.003906,
+        "best_dx_hex": "0x8",
+        "best_dy_hex": "0x68fb"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.503646
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.055173
+      },
+      "elapsed_seconds": 3.0309
+    },
+    {
+      "name": "10_EFT_Feistel_Flicker_16R",
+      "family": "EFT_Feistel_Flicker",
+      "rounds": 16,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.500118,
+        "mean_abs_dev_from_half": 0.012066,
+        "max_abs_dev_from_half": 0.047852,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.024533,
+        "max_abs_corr": 0.10714,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.032227,
+        "best_alpha_hex": "0x1080",
+        "best_beta_hex": "0x6f9d"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.003906,
+        "best_dx_hex": "0x8",
+        "best_dy_hex": "0xdf0b"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.508333
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.057721
+      },
+      "elapsed_seconds": 3.7172
+    },
+    {
+      "name": "11_Toolkit_NewtonShadow_1R",
+      "family": "Toolkit_NewtonShadow",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(138)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(1387)",
+        "WALSH_BIAS_HIGH(0.5>0.06)",
+        "DIFF_PROB_HIGH(1.0>0.03)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.230057,
+        "mean_abs_dev_from_half": 0.281151,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 138
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.735363,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 1387
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.5,
+        "best_alpha_hex": "0x1",
+        "best_beta_hex": "0x1"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 1.0,
+        "best_dx_hex": "0x8000",
+        "best_dy_hex": "0x0"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.578125
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.058466
+      },
+      "elapsed_seconds": 2.0935
+    },
+    {
+      "name": "12_Toolkit_NewtonShadow_8R",
+      "family": "Toolkit_NewtonShadow",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.500591,
+        "mean_abs_dev_from_half": 0.013775,
+        "max_abs_dev_from_half": 0.061523,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.024788,
+        "max_abs_corr": 0.117179,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.032715,
+        "best_alpha_hex": "0x1040",
+        "best_beta_hex": "0x7f73"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.003906,
+        "best_dx_hex": "0x8",
+        "best_dy_hex": "0x73b8"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.501042
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.045813
+      },
+      "elapsed_seconds": 2.6747
+    },
+    {
+      "name": "13_Toolkit_XkAbsorber_1R",
+      "family": "Toolkit_XkAbsorber",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "FP_LOW_DEGREE(deg1=0.0,deg3=1.0)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.501915,
+        "mean_abs_dev_from_half": 0.011818,
+        "max_abs_dev_from_half": 0.036133,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.025841,
+        "max_abs_corr": 0.111881,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.035156,
+        "best_alpha_hex": "0x600",
+        "best_beta_hex": "0x8ef"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.003906,
+        "best_dx_hex": "0x8",
+        "best_dy_hex": "0x1206"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.468229
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 1.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.026103
+      },
+      "elapsed_seconds": 2.1901
+    },
+    {
+      "name": "14_Toolkit_XkAbsorber_8R",
+      "family": "Toolkit_XkAbsorber",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.50005,
+        "mean_abs_dev_from_half": 0.012394,
+        "max_abs_dev_from_half": 0.045898,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.025103,
+        "max_abs_corr": 0.116393,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.035156,
+        "best_alpha_hex": "0x3a42",
+        "best_beta_hex": "0x5a10"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.003906,
+        "best_dx_hex": "0x4",
+        "best_dy_hex": "0x4f52"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.508854
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.042398
+      },
+      "elapsed_seconds": 2.9037
+    },
+    {
+      "name": "15_Toolkit_PkLayer_1R",
+      "family": "Toolkit_PkLayer",
+      "rounds": 1,
+      "classification": "BROKEN_LINEAR",
+      "break_reasons": [
+        "SAC_DEV_HIGH(0.5>0.08)",
+        "SAC_LOCKED_BITS(128)",
+        "BIC_CORR_HIGH(1.0>0.15)",
+        "BIC_DEGEN_PAIRS(1472)",
+        "WALSH_BIAS_HIGH(0.272461>0.06)",
+        "DIFF_PROB_HIGH(0.18099>0.03)"
+      ],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.208092,
+        "mean_abs_dev_from_half": 0.321663,
+        "max_abs_dev_from_half": 0.5,
+        "zero_or_locked_dep_pairs": 128
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.803135,
+        "max_abs_corr": 1.0,
+        "degenerate_pairs": 1472
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.272461,
+        "best_alpha_hex": "0x80",
+        "best_beta_hex": "0x1"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.18099,
+        "best_dx_hex": "0x1",
+        "best_dy_hex": "0x2"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.492188
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.038366
+      },
+      "elapsed_seconds": 2.0608
+    },
+    {
+      "name": "16_Toolkit_PkLayer_8R",
+      "family": "Toolkit_PkLayer",
+      "rounds": 8,
+      "classification": "SYMMETRIC_OWF_CANDIDATE",
+      "break_reasons": [],
+      "sac": {
+        "n_samples_per_bit": 1024,
+        "mean_flip_prob": 0.501015,
+        "mean_abs_dev_from_half": 0.012764,
+        "max_abs_dev_from_half": 0.048828,
+        "zero_or_locked_dep_pairs": 0
+      },
+      "bic": {
+        "pairs_tested": 1920,
+        "mean_abs_corr": 0.025005,
+        "max_abs_corr": 0.11437,
+        "degenerate_pairs": 0
+      },
+      "linear_bias": {
+        "n_samples": 4096,
+        "mask_pairs_tested": 32768,
+        "max_linear_bias": 0.031738,
+        "best_alpha_hex": "0x420",
+        "best_beta_hex": "0x5a10"
+      },
+      "differential_bias": {
+        "n_samples_per_delta": 768,
+        "deltas_tested": 48,
+        "max_diff_prob": 0.003906,
+        "best_dx_hex": "0x8",
+        "best_dy_hex": "0xc9a3"
+      },
+      "algebraic_f2": {
+        "f2_system_rank": 17,
+        "f2_exact_match_rate": 0.0,
+        "f2_bit_accuracy": 0.491146
+      },
+      "algebraic_fp": {
+        "fp_prime": 65537,
+        "fp_deg1_match_rate": 0.0,
+        "fp_deg3_match_rate": 0.0
+      },
+      "lll_attack": {
+        "n_trials": 10,
+        "lll_linear_recovery_rate": 0.0,
+        "lll_preimage_recovery_rate": 0.0,
+        "min_relative_short_vector_norm": 0.020213
+      },
+      "elapsed_seconds": 2.6199
+    }
+  ],
+  "scope_disclaimer": "Exploratory 16-bit symmetric diffusion/cryptanalysis audit only. SYMMETRIC_OWF_CANDIDATE reflects empirical non-linearity against the built-in 16-bit SAC/BIC/Walsh/Differential/F_2/F_p/LLL battery; never conflate symmetric OWF/hash candidates with asymmetric trapdoor/KEM primitives, and make zero production security claims.",
+  "self_audit_nff_law_2c": {
+    "files_scanned": [
+      "probe_c2_kernel_owf_avalanche_audit.py",
+      "receipt_c2.json"
+    ],
+    "ast_hits": [],
+    "regex_hits": [],
+    "csv_files": [],
+    "total_forbidden_hits": 0,
+    "audit_passed": true
+  }
+}

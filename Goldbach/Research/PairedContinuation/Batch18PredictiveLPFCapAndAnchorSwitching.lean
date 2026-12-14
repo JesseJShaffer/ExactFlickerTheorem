@@ -193,8 +193,5 @@ theorem legendre_frozenPartition_anchor_switching_and_60060_tie :
 
 end
 
-#print axioms goldbach_predictive_firstOwner_lpf_cap_and_retention_gate
-#print axioms goldbach_reduced_f37_shift_congruence_exact
-#print axioms legendre_frozenPartition_anchor_switching_and_60060_tie
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Batch18PredictiveLPFCapAndAnchorSwitching

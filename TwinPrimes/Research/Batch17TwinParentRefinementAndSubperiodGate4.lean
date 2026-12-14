@@ -55,8 +55,8 @@ theorem selective_parent_refinement_credit_exact_and_subset_sum :
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rcases le_total (x i) 0 with h | h
-    · rw [max_eq_right h, max_eq_left (by lia : 0 ≤ -x i)]; ring
-    · rw [max_eq_left h, max_eq_right (by lia : -x i ≤ 0)]; ring
+    · rw [max_eq_right h, max_eq_left (by linarith : 0 ≤ -x i)]; ring
+    · rw [max_eq_left h, max_eq_right (by linarith : -x i ≤ 0)]; ring
   rw [hsum_eq]
   have hP0 : 0 ≤ ∑ i ∈ I, max (x i) 0 := Finset.sum_nonneg fun _ _ => le_max_right _ _
   have hN0 : 0 ≤ ∑ i ∈ I, max (-x i) 0 := Finset.sum_nonneg fun _ _ => le_max_right _ _
@@ -137,7 +137,7 @@ theorem subperiod_cauchy_schwarz_min_floor_int {α : Type*} (C : Finset α) (X :
     exact Int.le_of_mul_le_mul_left hmul_le hh_pos
   refine ⟨hproj, fun k hkh hlt u hu => ?_⟩
   by_contra hlt_k
-  have hle_km1 : X u ≤ k - 1 := by lia
+  have hle_km1 : X u ≤ k - 1 := Int.le_sub_one_of_lt (lt_of_not_ge hlt_k)
   have hh_pos : 1 ≤ h := by
     dsimp only [h]
     exact_mod_cast Nat.succ_le_of_lt (Finset.card_pos.mpr ⟨u, hu⟩)
@@ -177,8 +177,5 @@ theorem proper_subperiod_gate4_surplus_and_shared_factor_crt_weld :
 
 end
 
-#print axioms selective_parent_refinement_credit_exact_and_subset_sum
-#print axioms subperiod_cauchy_schwarz_min_floor_int
-#print axioms proper_subperiod_gate4_surplus_and_shared_factor_crt_weld
 
 end ExactFlickerTheorem.TwinPrimes.Research.Batch17TwinParentRefinementAndSubperiodGate4

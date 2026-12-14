@@ -47,7 +47,9 @@ MathReviewQuestions, MD-TXT-2, ForReview}`:
 theorem mce_pin_01_twin_cube_free_corollary {a : ℕ} (ha3 : 3 ≤ a) :
     ((a * (a + 2)).minFac = a ∧ IsPoSMax (a * (a + 2)) a) ↔
       a.Prime ∧ (a + 2).Prime := by
-  rw [mce_pin_01_unrestricted_pincer (by lia) (by lia)]
+  have ha1 : 1 < a := by linarith
+  have hab : a < a + 2 := by linarith
+  rw [mce_pin_01_unrestricted_pincer ha1 hab]
   constructor
   · rintro ⟨ha_pr, hb_pr | hcube⟩
     · exact ⟨ha_pr, hb_pr⟩
@@ -67,11 +69,20 @@ def chi4Int (n : ℕ) : ℤ :=
 theorem chi4Int_add_two_of_odd {x : ℕ} (hOdd : x % 2 = 1) :
     chi4Int (x + 2) = -chi4Int x := by
   unfold chi4Int
-  have hmod : x % 4 = 1 ∨ x % 4 = 3 := by lia
-  rcases hmod with h1 | h3
-  · have h1' : (x + 2) % 4 = 3 := by lia
+  have hdm2 : 2 * (x / 2) + x % 2 = x := Nat.div_add_mod x 2
+  have hdmq : 2 * (x / 2 / 2) + (x / 2) % 2 = x / 2 := Nat.div_add_mod (x / 2) 2
+  rcases Nat.mod_two_eq_zero_or_one (x / 2) with hq0 | hq1
+  · have hx : x = 4 * (x / 2 / 2) + 1 := by linarith
+    have h1 : x % 4 = 1 := by rw [hx, Nat.mul_add_mod]
+    have h1' : (x + 2) % 4 = 3 := by
+      have hx2 : x + 2 = 4 * (x / 2 / 2) + 3 := by linarith
+      rw [hx2, Nat.mul_add_mod]
     simp [h1, h1']
-  · have h3' : (x + 2) % 4 = 1 := by lia
+  · have hx : x = 4 * (x / 2 / 2) + 3 := by linarith
+    have h3 : x % 4 = 3 := by rw [hx, Nat.mul_add_mod]
+    have h3' : (x + 2) % 4 = 1 := by
+      have hx2 : x + 2 = 4 * (x / 2 / 2 + 1) + 1 := by linarith
+      rw [hx2, Nat.mul_add_mod]
     simp [h3, h3']
 
 /-- **`CF08` Exact `+2` Signed Catalan Pair Kernels (`s = 2` and `s = 3`, pure `ℚ`):**
@@ -100,9 +111,16 @@ theorem twin_pair_iff_goldbach_radius_one {x : ℕ} (hOdd : x % 2 = 1) :
     E % 4 = 0 ∧ M - 1 = x ∧ M + 1 = x + 2 ∧
     (x.Prime ∧ (x + 2).Prime ↔ (M - 1).Prime ∧ (E - (M - 1)).Prime) := by
   dsimp only
-  refine ⟨by lia, by lia, by lia, ?_⟩
-  have hsub1 : x + 1 - 1 = x := by lia
-  have hsub2 : 2 * (x + 1) - x = x + 2 := by lia
+  have hE4 : (2 * (x + 1)) % 4 = 0 := by
+    have hdm : 2 * (x / 2) + x % 2 = x := Nat.div_add_mod x 2
+    have hmul : 2 * (x + 1) = 4 * (x / 2 + 1) := by linarith
+    rw [hmul, Nat.mul_mod_right]
+  have hsub1 : x + 1 - 1 = x := Nat.add_sub_cancel x 1
+  have hadd2 : x + 1 + 1 = x + 2 := by ring
+  have hsub2 : 2 * (x + 1) - x = x + 2 := by
+    have hrew : 2 * (x + 1) = (x + 2) + x := by ring
+    rw [hrew, Nat.add_sub_cancel]
+  refine ⟨hE4, hsub1, hadd2, ?_⟩
   rw [hsub1, hsub2]
 
 -- ============================================================================
@@ -131,37 +149,36 @@ theorem dvd_add_iff_eq_neg_mod {q x h : ℕ} (hq : 0 < q) (hx : x < q) :
         exact this.symm
       have hx0 : x = 0 := by rwa [Nat.mod_eq_of_lt hx] at this
       simp [hx0, hr]
-    · have hsub_lt : q - h % q < q := by lia
+    · have hr_pos : 0 < h % q := Nat.pos_of_ne_zero hr
+      have hsub_lt : q - h % q < q := Nat.sub_lt hq hr_pos
       rw [Nat.mod_eq_of_lt hsub_lt]
       have hadd := Nat.add_mod x h q
       rw [h0, Nat.mod_eq_of_lt hx] at hadd
       have hsum_mod : (x + h % q) % q = 0 := hadd.symm
-      have hlt2q : x + h % q < 2 * q := by lia
-      have hpos : 0 < x + h % q := by lia
+      have hlt2q : x + h % q < 2 * q := by linarith
+      have hpos : 0 < x + h % q := lt_of_lt_of_le hr_pos (Nat.le_add_left (h % q) x)
       obtain ⟨k, hk⟩ := Nat.dvd_of_mod_eq_zero hsum_mod
       have hk1 : k = 1 := by
-        have hkpos : 1 ≤ k := by
-          by_contra h0k
-          have hk0 : k = 0 := by lia
+        have hkpos : 1 ≤ k := Nat.pos_of_ne_zero fun hk0 => by
           rw [hk0, mul_zero] at hk
-          lia
+          linarith
         have hklt2 : k < 2 := by
           by_contra hge2
           have : 2 ≤ k := Nat.le_of_not_lt hge2
           nlinarith
-        lia
+        exact le_antisymm (Nat.le_of_lt_succ hklt2) hkpos
       rw [hk1, mul_one] at hk
-      lia
+      exact Nat.eq_sub_of_add_eq hk
   · intro heq
     subst heq
     by_cases hr : h % q = 0
     · simp only [hr, Nat.sub_zero, Nat.mod_self, zero_add]
       exact Nat.dvd_of_mod_eq_zero hr
-    · have hsub_lt : q - h % q < q := by lia
+    · have hsub_lt : q - h % q < q := Nat.sub_lt hq (Nat.pos_of_ne_zero hr)
       rw [Nat.mod_eq_of_lt hsub_lt]
       refine Nat.dvd_of_mod_eq_zero ?_
       rw [Nat.add_mod, Nat.mod_eq_of_lt hsub_lt]
-      have : q - h % q + h % q = q := by lia
+      have : q - h % q + h % q = q := Nat.sub_add_cancel (le_of_lt hhm)
       rw [this, Nat.mod_self]
 
 /-- Exact local admissible cardinality `|admissibleResiduesMod H q| = q - |forbiddenResiduesMod H q|`. -/
@@ -338,14 +355,5 @@ theorem twin_flicker_cofactor_split_and_t2_recurrence
       (q - 2) * (Q_old * S_before - L * A_old) + Q_old * (2 * S_before - q * removed)) := by
   constructor <;> ring
 
-#print axioms mce_pin_01_twin_cube_free_corollary
-#print axioms chi4Int_add_two_of_odd
-#print axioms cf08_twin_catalan_kernels
-#print axioms twin_pair_iff_goldbach_radius_one
-#print axioms card_admissibleResiduesMod
-#print axioms f0323_general_admissible_ktuple_crt_capacity
-#print axioms g22_secant_step_and_second_difference
-#print axioms g22_product_moment_conservation
-#print axioms twin_flicker_cofactor_split_and_t2_recurrence
 
 end ExactFlickerTheorem.TwinPrimes.Research.TwinPincerAndCatalanProjectionArchiveImport

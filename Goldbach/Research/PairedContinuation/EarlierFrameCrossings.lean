@@ -19,25 +19,32 @@ def crossingRows (A H i j : ℕ) : Finset ℕ :=
 theorem mem_crossingRows {A H i j x : ℕ} (hA : 0 < A) :
     x ∈ crossingRows A H i j ↔
       x ≤ H ∧ x.Prime ∧ (H-x).Prime ∧ (x+i).Prime ∧ (H-x+j).Prime := by
-  simp only [crossingRows, Finset.mem_filter, mem_donors hA,
-    show H+i-(x+i)=H-x by omega]
+  simp only [crossingRows, Finset.mem_filter, mem_donors hA, Nat.add_sub_add_right H i x]
   constructor
   · rintro ⟨⟨_,xp,yp⟩,le,xi,y⟩
-    have hx : x ≤ H := by omega
-    exact ⟨hx,xp,y,xi,(show H+j-x=H-x+j by omega) ▸ yp⟩
+    have hx : x ≤ H := Nat.le_of_add_le_add_right le
+    exact ⟨hx,xp,y,xi,(show H+j-x=H-x+j from Nat.sub_add_comm hx) ▸ yp⟩
   · rintro ⟨hx,xp,yp,xi,yj⟩
-    exact ⟨⟨by omega,xp,(show H-x+j=H+j-x by omega) ▸ yj⟩,by omega,xi,yp⟩
+    exact ⟨⟨hx.trans (Nat.le_add_right H j),xp,
+      (show H-x+j=H+j-x from (Nat.sub_add_comm hx).symm) ▸ yj⟩,
+      Nat.add_le_add_right hx i,xi,yp⟩
 
 /-- Both diagonals describe exactly the same physical rows. -/
 theorem crossingRows_eq_opposite {A H i j : ℕ} (hA : 0 < A) :
     crossingRows A H i j = (donors A H).filter fun x => x+i ∈ donors A (H+i+j) := by
   ext x
   simp only [mem_crossingRows hA, Finset.mem_filter, mem_donors hA]
+  have hsub (hx : x ≤ H) : H + i + j - (x + i) = H - x + j := by
+    rw [Nat.sub_add_comm (Nat.add_le_add_right hx i), Nat.add_sub_add_right H i x]
   constructor
   · rintro ⟨hx,xp,yp,xi,yj⟩
-    exact ⟨⟨hx,xp,yp⟩,by omega,xi,(show H-x+j=H+i+j-(x+i) by omega) ▸ yj⟩
+    exact ⟨⟨hx,xp,yp⟩,(Nat.add_le_add_right hx i).trans (Nat.le_add_right (H+i) j),xi,
+      (hsub hx).symm ▸ yj⟩
   · rintro ⟨⟨hx,xp,yp⟩,_,xi,yj⟩
-    exact ⟨hx,xp,yp,xi,(show H+i+j-(x+i)=H-x+j by omega) ▸ yj⟩
+    exact ⟨hx,xp,yp,xi,hsub hx ▸ yj⟩
+
+private theorem sub_sub_sub_comm (E i j x : ℕ) : E - i - j - x = E - (x + i) - j := by
+  rw [Nat.sub_right_comm (E - i) j x, Nat.sub_sub E i x, Nat.add_comm i x]
 
 /-- Pool distinct output summands from all selected arm shifts. The computed
 set only queries the two middle frames. The guard clips at the natural origin. -/
@@ -54,14 +61,35 @@ theorem mem_reconstructedDonors {A E p : ℕ} {I J : Finset ℕ} (hA : 0 < A) :
     Finset.mem_image, mem_crossingRows hA, mem_donors hA]
   constructor
   · rintro ⟨i,hi,j,⟨hj,fit⟩,x,⟨hx,xp,yp,xi,yj⟩,rfl⟩
-    exact ⟨⟨by omega,xi,(show E-i-j-x+j=E-(x+i) by omega) ▸ yj⟩,
-      ⟨i,hi,by omega,by simpa using xp⟩,
-      ⟨j,hj,by omega,(show E-i-j-x=E-(x+i)-j by omega) ▸ yp⟩⟩
+    have hsum : x + i + j ≤ E := by
+      rw [Nat.add_assoc]
+      rw [Nat.sub_sub E i j] at hx
+      exact Nat.add_le_of_le_sub fit hx
+    have hxi : x + i ≤ E := (Nat.le_add_right (x + i) j).trans hsum
+    have hjle : j ≤ E - (x + i) := Nat.le_sub_of_add_le' hsum
+    have hsub : E - i - j - x = E - (x + i) - j := sub_sub_sub_comm E i j x
+    have hsub' : E - i - j - x + j = E - (x + i) := by
+      rw [hsub, Nat.sub_add_cancel hjle]
+    exact ⟨⟨hxi,xi,hsub' ▸ yj⟩,
+      ⟨i,hi,Nat.le_add_left i x,by simpa using xp⟩,
+      ⟨j,hj,hjle,hsub ▸ yp⟩⟩
   · rintro ⟨⟨hp,pp,qp⟩,⟨i,hi,ip,xp⟩,j,hj,jq,yp⟩
-    have back : p-i+i=p := by omega
-    exact ⟨i,hi,j,⟨hj,by omega⟩,p-i,⟨by omega,xp,
-      (show E-p-j=E-i-j-(p-i) by omega) ▸ yp,back.symm ▸ pp,
-      (show E-p=E-i-j-(p-i)+j by omega) ▸ qp⟩,back⟩
+    have back : p-i+i=p := Nat.sub_add_cancel ip
+    have hpj : p + j ≤ E := by
+      rw [Nat.add_comm]
+      exact Nat.add_le_of_le_sub hp jq
+    have hij : i + j ≤ E := (Nat.add_le_add_right ip j).trans hpj
+    have hpi : p - i ≤ E - i - j := by
+      rw [Nat.sub_sub E i j]
+      apply Nat.le_sub_of_add_le
+      rw [← Nat.add_assoc, back]
+      exact hpj
+    have hsub : E - p - j = E - i - j - (p - i) := by
+      rw [sub_sub_sub_comm E i j (p - i), back]
+    have hsub' : E - p = E - i - j - (p - i) + j := by
+      rw [← hsub, Nat.sub_add_cancel jq]
+    exact ⟨i,hi,j,⟨hj,hij⟩,p-i,
+      ⟨hpi,xp,hsub ▸ yp,back.symm ▸ pp,hsub' ▸ qp⟩,back⟩
 
 /-- Collect the prime summands that occur at the specified earlier targets. -/
 def predecessorBank (A E : ℕ) (D : Finset ℕ) : Finset ℕ :=
@@ -73,10 +101,13 @@ theorem mem_predecessorBank {A E p : ℕ} {D : Finset ℕ} (hA : 0 < A) :
   simp only [predecessorBank, Finset.mem_biUnion, mem_donors hA]
   constructor
   · rintro ⟨d,hd,inside,pp,other⟩
-    have p₂ := pp.two_le
-    exact ⟨by omega,pp,d,hd,by omega,(show E-d-p=E-p-d by omega) ▸ other⟩
+    have hdE : d ≤ E := Nat.le_of_lt (Nat.lt_of_sub_pos (Nat.lt_of_lt_of_le pp.pos inside))
+    have hpd : p + d ≤ E := Nat.add_le_of_le_sub hdE inside
+    exact ⟨(Nat.le_add_right p d).trans hpd,pp,d,hd,Nat.le_sub_of_add_le' hpd,
+      Nat.sub_right_comm E d p ▸ other⟩
   · rintro ⟨pe,pp,d,hd,inside,other⟩
-    exact ⟨d,hd,by omega,pp,(show E-p-d=E-d-p by omega) ▸ other⟩
+    have hdp : d + p ≤ E := Nat.add_le_of_le_sub pe inside
+    exact ⟨d,hd,Nat.le_sub_of_add_le' hdp,pp,Nat.sub_right_comm E p d ▸ other⟩
 
 /-- A single physical reflection folds all old frames. On equal shift sets,
 this is one AND of the accumulated bitmap with its reflection about E/2. -/
@@ -88,10 +119,10 @@ theorem reconstructedDonors_eq_fold {A E : ℕ} (I J : Finset ℕ) (hA : 0 < A) 
     Finset.mem_image, mem_predecessorBank hA]
   constructor
   · rintro ⟨⟨pe,pp,qp⟩,pi,qj⟩
-    have back : E-(E-p)=p := by omega
-    exact ⟨⟨pe,pp,qj⟩,E-p,⟨by omega,qp,back.symm ▸ pi⟩,back⟩
+    have back : E-(E-p)=p := Nat.sub_sub_self pe
+    exact ⟨⟨pe,pp,qj⟩,E-p,⟨Nat.sub_le E p,qp,back.symm ▸ pi⟩,back⟩
   · rintro ⟨⟨pe,pp,qj⟩,q,⟨qe,qp,pi⟩,rfl⟩
-    have back : E-(E-q)=q := by omega
+    have back : E-(E-q)=q := Nat.sub_sub_self qe
     exact ⟨⟨pe,pp,back.symm ▸ qp⟩,pi,qj⟩
 
 /-- Reconstruct the full target projection whenever every surviving pair has
@@ -121,7 +152,17 @@ theorem donor_difference_same_frame {A F x y : ℕ} (hA : 0 < A)
     y ∈ donors A (F+(y-x)) ∧ x ∈ donors A (F-(y-x)) := by
   obtain ⟨xf,xp,otherX⟩ := (mem_donors hA).mp hx
   obtain ⟨yf,yp,otherY⟩ := (mem_donors hA).mp hy
-  exact ⟨(mem_donors hA).mpr ⟨by omega,yp,(show F-x=F+(y-x)-y by omega) ▸ otherX⟩,
-    (mem_donors hA).mpr ⟨by omega,xp,(show F-y=F-(y-x)-x by omega) ▸ otherY⟩⟩
+  have h1 : F - x = F + (y - x) - y := by
+    have hsum : F + (y - x) = F - x + y := by
+      calc F + (y - x) = (F - x + x) + (y - x) := by rw [Nat.sub_add_cancel xf]
+        _ = F - x + (x + (y - x)) := Nat.add_assoc (F - x) x (y - x)
+        _ = F - x + y := by rw [Nat.add_sub_of_le xy]
+    rw [hsum, Nat.add_sub_cancel]
+  have h2 : F - y = F - (y - x) - x := by
+    rw [Nat.sub_sub F (y - x) x, Nat.sub_add_cancel xy]
+  have hle : x ≤ F - (y - x) :=
+    Nat.le_sub_of_add_le (by rw [Nat.add_sub_of_le xy]; exact yf)
+  exact ⟨(mem_donors hA).mpr ⟨yf.trans (Nat.le_add_right F (y-x)), yp, h1 ▸ otherX⟩,
+    (mem_donors hA).mpr ⟨hle, xp, h2 ▸ otherY⟩⟩
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WitnessReturn

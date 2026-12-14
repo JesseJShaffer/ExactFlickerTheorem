@@ -18,7 +18,7 @@ def SquarePhaseGapBound : Prop :=
 theorem legendre_iff_square_phase_gap : LegendreConjectureTarget ↔ SquarePhaseGapBound := by
   constructor
   · intro leg p q _ _ _ adjacent
-    obtain ⟨r,low,high,rp⟩ := leg (p.sqrt+1) (by omega)
+    obtain ⟨r,low,high,rp⟩ := leg (p.sqrt+1) (Nat.le_add_left 1 p.sqrt)
     have pr := (Nat.lt_succ_sqrt p).trans low
     have qr : q ≤ r := by
       by_contra! h
@@ -28,7 +28,7 @@ theorem legendre_iff_square_phase_gap : LegendreConjectureTarget ↔ SquarePhase
     by_cases base : s=1
     · subst s
       exact ⟨2,by norm_num,by norm_num,Nat.prime_two⟩
-    have two : 1*2 ≤ s*s := Nat.mul_le_mul hs (by omega)
+    have two : 1*2 ≤ s*s := Nat.mul_le_mul hs (Nat.succ_le_of_lt (lt_of_le_of_ne hs (Ne.symm base)))
     let p := Nat.findGreatest Nat.Prime (s*s)
     have pp : p.Prime := Nat.findGreatest_spec two Nat.prime_two
     have le : p ≤ s*s := Nat.findGreatest_le _
@@ -44,14 +44,14 @@ theorem legendre_iff_square_phase_gap : LegendreConjectureTarget ↔ SquarePhase
       by_contra! h
       exact Nat.findGreatest_is_greatest pq h hq.2
     have hi := gap p q pp hq.2 pq adjacent
-    have lim : p.sqrt+2 ≤ s+1 := by omega
+    have lim : p.sqrt+2 ≤ s+1 := by linarith
     exact ⟨q,lo,hi.trans_le (by simpa only [sq] using Nat.mul_le_mul lim lim),hq.2⟩
 
 /-- The two prime endpoints occupy the same square shell or adjacent square shells. -/
 theorem square_phase_gap_iff_shell_advance (p q : ℕ) :
     q < (p.sqrt+2)^2 ↔ q.sqrt ≤ p.sqrt+1 := by
   rw [sq,← Nat.sqrt_lt]
-  omega
+  constructor <;> intro h <;> linarith
 
 /-- The headroom available to a gap decreases by exactly its start offset above the last square. -/
 theorem square_phase_gap_iff_headroom {p q : ℕ} (pq : p ≤ q) :
@@ -70,6 +70,6 @@ theorem generated_gap_iff_square_phase {primes : List ℕ} {p q : ℕ}
       q < (p.sqrt+2)^2 := by
   have hn := PrimeKnowledgeRules.nextPrimeNat_eq_next_prime pp p3 qp pq bertrand adjacent complete
   change p+PrimePulseGeneratorSource.nextPrimeGapNat primes p=q at hn
-  rw [square_phase_gap_iff_headroom pq.le,← show PrimePulseGeneratorSource.nextPrimeGapNat primes p=q-p by omega]
+  rw [square_phase_gap_iff_headroom pq.le,← show PrimePulseGeneratorSource.nextPrimeGapNat primes p=q-p by rw [← hn, Nat.add_sub_cancel_left]]
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.WitnessReturn

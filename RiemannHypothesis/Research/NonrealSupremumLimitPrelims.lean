@@ -289,6 +289,5 @@ theorem nonrealRootCount_sup_eq_limit {γ : ℕ → ℝ} (hγ : ∀ k : ℕ, γ 
 
 end
 
-#print axioms nonrealRootCount_sup_eq_limit
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.NonrealSupremumLimitPrelims

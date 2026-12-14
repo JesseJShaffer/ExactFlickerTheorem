@@ -9,7 +9,7 @@ namespace ExactFlickerTheorem.Goldbach.OtherLocalLawsAndLimits
 
 @[expose] public section
 
-/-- Pure `Bool` `6k ± 1` square-root divisor loop & $O(\sqrt{n})$ primality checker (`Step256a`, fuelled by `isqrtExec n / 6 + 2`, `0` `decide`). -/
+/-- Pure `Bool` `6k ± 1` square-root divisor loop & $O(\sqrt{n})$ primality checker (`Step256a`, fuelled by `isqrtExec n / 6 + 2`, direct `Bool` recursion). -/
 def noDivisor6kLoop (n d : ℕ) : ℕ → Bool
   | 0 => false
   | fuel + 1 =>
@@ -36,7 +36,7 @@ structure PrefixWaveHorizonSpec where
       M ∈ limits.EvenToMidpointRelationships.midpointGenerationWave q
         ((Finset.Icc 3 (q - 1)).filter Nat.Prime)
 
-/-- Pure `Bool` `6k ± 1` Goldbach witness scanner up to `d ≤ M` (`0` `decide`). -/
+/-- Pure `Bool` `6k ± 1` Goldbach witness scanner up to `d ≤ M` (direct `Bool` recursion). -/
 def hasGoldbach6kLoop (M d : ℕ) : ℕ → Bool
   | 0 => false
   | fuel + 1 =>
@@ -51,7 +51,7 @@ def hasGoldbachMidpointExec (M : ℕ) : Bool :=
       (cond (Nat.ble 3 (2 * M - 3) && isPrimeSqrtExec (2 * M - 3)) true
         (hasGoldbach6kLoop M 5 45)))
 
-/-- Balanced binary-tree range verifier over `[lo, hi]` (`O(log(hi - lo))` stack depth, `0` `decide`). -/
+/-- Balanced binary-tree range verifier over `[lo, hi]` (`O(log(hi - lo))` stack depth, direct `Bool` recursion). -/
 def checkGoldbachRangeTree : ℕ → ℕ → ℕ → Bool
   | 0, lo, hi =>
     cond (Nat.ble lo hi) (Nat.beq lo hi && hasGoldbachMidpointExec lo) true
@@ -323,26 +323,262 @@ private theorem checkGoldbachRangeTree_sound (depth lo hi M : ℕ)
       have hM_eq : M = lo := le_antisymm (hhi.trans (le_of_eq h_eq.symm)) hlo
       rwa [hM_eq]
 
-section
-set_option maxHeartbeats 800000
+private theorem range_exec_join {lo mid hi : ℕ}
+    (h1 : ∀ M, lo ≤ M → M ≤ mid → hasGoldbachMidpointExec M = true)
+    (h2 : ∀ M, mid + 1 ≤ M → M ≤ hi → hasGoldbachMidpointExec M = true) :
+    ∀ M, lo ≤ M → M ≤ hi → hasGoldbachMidpointExec M = true := fun M hlo hhi =>
+  (le_or_gt M mid).elim (fun h => h1 M hlo h) (fun h => h2 M (Nat.succ_le_of_lt h) hhi)
 
-private theorem goldbach_chunk_01 : checkGoldbachRangeTree 11 3 2002 = true := rfl
-private theorem goldbach_chunk_02 : checkGoldbachRangeTree 11 2003 4002 = true := rfl
-private theorem goldbach_chunk_03 : checkGoldbachRangeTree 11 4003 6002 = true := rfl
-private theorem goldbach_chunk_04 : checkGoldbachRangeTree 11 6003 8002 = true := rfl
-private theorem goldbach_chunk_05 : checkGoldbachRangeTree 11 8003 10002 = true := rfl
-private theorem goldbach_chunk_06 : checkGoldbachRangeTree 11 10003 12002 = true := rfl
-private theorem goldbach_chunk_07 : checkGoldbachRangeTree 11 12003 14002 = true := rfl
-private theorem goldbach_chunk_08 : checkGoldbachRangeTree 11 14003 16002 = true := rfl
-private theorem goldbach_chunk_09 : checkGoldbachRangeTree 11 16003 18002 = true := rfl
-private theorem goldbach_chunk_10 : checkGoldbachRangeTree 11 18003 20002 = true := rfl
-private theorem goldbach_chunk_11 : checkGoldbachRangeTree 11 20003 22002 = true := rfl
-private theorem goldbach_chunk_12 : checkGoldbachRangeTree 11 22003 24002 = true := rfl
-private theorem goldbach_chunk_13 : checkGoldbachRangeTree 11 24003 26002 = true := rfl
-private theorem goldbach_chunk_14 : checkGoldbachRangeTree 11 26003 28002 = true := rfl
-private theorem goldbach_chunk_15 : checkGoldbachRangeTree 11 28003 30030 = true := rfl
+private theorem range_tree_sound {d lo hi : ℕ}
+    (hok : checkGoldbachRangeTree d lo hi = true) :
+    ∀ M, lo ≤ M → M ≤ hi → hasGoldbachMidpointExec M = true :=
+  fun M hlo hhi => checkGoldbachRangeTree_sound d lo hi M hok hlo hhi
 
-end
+private theorem range_block8 {lo m1 m2 m3 m4 m5 m6 m7 hi : ℕ}
+    (c1 : checkGoldbachRangeTree 8 lo m1 = true)
+    (c2 : checkGoldbachRangeTree 8 (m1 + 1) m2 = true)
+    (c3 : checkGoldbachRangeTree 8 (m2 + 1) m3 = true)
+    (c4 : checkGoldbachRangeTree 8 (m3 + 1) m4 = true)
+    (c5 : checkGoldbachRangeTree 8 (m4 + 1) m5 = true)
+    (c6 : checkGoldbachRangeTree 8 (m5 + 1) m6 = true)
+    (c7 : checkGoldbachRangeTree 8 (m6 + 1) m7 = true)
+    (c8 : checkGoldbachRangeTree 8 (m7 + 1) hi = true) :
+    ∀ M, lo ≤ M → M ≤ hi → hasGoldbachMidpointExec M = true :=
+  range_exec_join
+    (range_exec_join
+      (range_exec_join (range_tree_sound c1) (range_tree_sound c2))
+      (range_exec_join (range_tree_sound c3) (range_tree_sound c4)))
+    (range_exec_join
+      (range_exec_join (range_tree_sound c5) (range_tree_sound c6))
+      (range_exec_join (range_tree_sound c7) (range_tree_sound c8)))
+
+private theorem range_block16 {lo m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 hi : ℕ}
+    (c1 : checkGoldbachRangeTree 7 lo m1 = true)
+    (c2 : checkGoldbachRangeTree 7 (m1 + 1) m2 = true)
+    (c3 : checkGoldbachRangeTree 7 (m2 + 1) m3 = true)
+    (c4 : checkGoldbachRangeTree 7 (m3 + 1) m4 = true)
+    (c5 : checkGoldbachRangeTree 7 (m4 + 1) m5 = true)
+    (c6 : checkGoldbachRangeTree 7 (m5 + 1) m6 = true)
+    (c7 : checkGoldbachRangeTree 7 (m6 + 1) m7 = true)
+    (c8 : checkGoldbachRangeTree 7 (m7 + 1) m8 = true)
+    (c9 : checkGoldbachRangeTree 7 (m8 + 1) m9 = true)
+    (c10 : checkGoldbachRangeTree 7 (m9 + 1) m10 = true)
+    (c11 : checkGoldbachRangeTree 7 (m10 + 1) m11 = true)
+    (c12 : checkGoldbachRangeTree 7 (m11 + 1) m12 = true)
+    (c13 : checkGoldbachRangeTree 7 (m12 + 1) m13 = true)
+    (c14 : checkGoldbachRangeTree 7 (m13 + 1) m14 = true)
+    (c15 : checkGoldbachRangeTree 7 (m14 + 1) m15 = true)
+    (c16 : checkGoldbachRangeTree 7 (m15 + 1) hi = true) :
+    ∀ M, lo ≤ M → M ≤ hi → hasGoldbachMidpointExec M = true :=
+  range_exec_join
+    (range_exec_join
+      (range_exec_join
+        (range_exec_join (range_tree_sound c1) (range_tree_sound c2))
+        (range_exec_join (range_tree_sound c3) (range_tree_sound c4)))
+      (range_exec_join
+        (range_exec_join (range_tree_sound c5) (range_tree_sound c6))
+        (range_exec_join (range_tree_sound c7) (range_tree_sound c8))))
+    (range_exec_join
+      (range_exec_join
+        (range_exec_join (range_tree_sound c9) (range_tree_sound c10))
+        (range_exec_join (range_tree_sound c11) (range_tree_sound c12)))
+      (range_exec_join
+        (range_exec_join (range_tree_sound c13) (range_tree_sound c14))
+        (range_exec_join (range_tree_sound c15) (range_tree_sound c16))))
+
+private theorem goldbach_chunk_01_1 : checkGoldbachRangeTree 8 3 252 = true := rfl
+private theorem goldbach_chunk_01_2 : checkGoldbachRangeTree 8 253 502 = true := rfl
+private theorem goldbach_chunk_01_3 : checkGoldbachRangeTree 8 503 752 = true := rfl
+private theorem goldbach_chunk_01_4 : checkGoldbachRangeTree 8 753 1002 = true := rfl
+private theorem goldbach_chunk_01_5 : checkGoldbachRangeTree 8 1003 1252 = true := rfl
+private theorem goldbach_chunk_01_6 : checkGoldbachRangeTree 8 1253 1502 = true := rfl
+private theorem goldbach_chunk_01_7 : checkGoldbachRangeTree 8 1503 1752 = true := rfl
+private theorem goldbach_chunk_01_8 : checkGoldbachRangeTree 8 1753 2002 = true := rfl
+private theorem goldbach_chunk_02_1 : checkGoldbachRangeTree 8 2003 2252 = true := rfl
+private theorem goldbach_chunk_02_2 : checkGoldbachRangeTree 8 2253 2502 = true := rfl
+private theorem goldbach_chunk_02_3 : checkGoldbachRangeTree 8 2503 2752 = true := rfl
+private theorem goldbach_chunk_02_4 : checkGoldbachRangeTree 8 2753 3002 = true := rfl
+private theorem goldbach_chunk_02_5 : checkGoldbachRangeTree 8 3003 3252 = true := rfl
+private theorem goldbach_chunk_02_6 : checkGoldbachRangeTree 8 3253 3502 = true := rfl
+private theorem goldbach_chunk_02_7 : checkGoldbachRangeTree 8 3503 3752 = true := rfl
+private theorem goldbach_chunk_02_8 : checkGoldbachRangeTree 8 3753 4002 = true := rfl
+private theorem goldbach_chunk_03_1 : checkGoldbachRangeTree 8 4003 4252 = true := rfl
+private theorem goldbach_chunk_03_2 : checkGoldbachRangeTree 8 4253 4502 = true := rfl
+private theorem goldbach_chunk_03_3 : checkGoldbachRangeTree 8 4503 4752 = true := rfl
+private theorem goldbach_chunk_03_4 : checkGoldbachRangeTree 8 4753 5002 = true := rfl
+private theorem goldbach_chunk_03_5 : checkGoldbachRangeTree 8 5003 5252 = true := rfl
+private theorem goldbach_chunk_03_6 : checkGoldbachRangeTree 8 5253 5502 = true := rfl
+private theorem goldbach_chunk_03_7 : checkGoldbachRangeTree 8 5503 5752 = true := rfl
+private theorem goldbach_chunk_03_8 : checkGoldbachRangeTree 8 5753 6002 = true := rfl
+private theorem goldbach_chunk_04_1 : checkGoldbachRangeTree 8 6003 6252 = true := rfl
+private theorem goldbach_chunk_04_2 : checkGoldbachRangeTree 8 6253 6502 = true := rfl
+private theorem goldbach_chunk_04_3 : checkGoldbachRangeTree 8 6503 6752 = true := rfl
+private theorem goldbach_chunk_04_4 : checkGoldbachRangeTree 8 6753 7002 = true := rfl
+private theorem goldbach_chunk_04_5 : checkGoldbachRangeTree 8 7003 7252 = true := rfl
+private theorem goldbach_chunk_04_6 : checkGoldbachRangeTree 8 7253 7502 = true := rfl
+private theorem goldbach_chunk_04_7 : checkGoldbachRangeTree 8 7503 7752 = true := rfl
+private theorem goldbach_chunk_04_8 : checkGoldbachRangeTree 8 7753 8002 = true := rfl
+private theorem goldbach_chunk_05_1 : checkGoldbachRangeTree 8 8003 8252 = true := rfl
+private theorem goldbach_chunk_05_2 : checkGoldbachRangeTree 8 8253 8502 = true := rfl
+private theorem goldbach_chunk_05_3 : checkGoldbachRangeTree 8 8503 8752 = true := rfl
+private theorem goldbach_chunk_05_4 : checkGoldbachRangeTree 8 8753 9002 = true := rfl
+private theorem goldbach_chunk_05_5 : checkGoldbachRangeTree 8 9003 9252 = true := rfl
+private theorem goldbach_chunk_05_6 : checkGoldbachRangeTree 8 9253 9502 = true := rfl
+private theorem goldbach_chunk_05_7 : checkGoldbachRangeTree 8 9503 9752 = true := rfl
+private theorem goldbach_chunk_05_8 : checkGoldbachRangeTree 8 9753 10002 = true := rfl
+private theorem goldbach_chunk_06_1 : checkGoldbachRangeTree 8 10003 10252 = true := rfl
+private theorem goldbach_chunk_06_2 : checkGoldbachRangeTree 8 10253 10502 = true := rfl
+private theorem goldbach_chunk_06_3 : checkGoldbachRangeTree 8 10503 10752 = true := rfl
+private theorem goldbach_chunk_06_4 : checkGoldbachRangeTree 8 10753 11002 = true := rfl
+private theorem goldbach_chunk_06_5 : checkGoldbachRangeTree 8 11003 11252 = true := rfl
+private theorem goldbach_chunk_06_6 : checkGoldbachRangeTree 8 11253 11502 = true := rfl
+private theorem goldbach_chunk_06_7 : checkGoldbachRangeTree 8 11503 11752 = true := rfl
+private theorem goldbach_chunk_06_8 : checkGoldbachRangeTree 8 11753 12002 = true := rfl
+private theorem goldbach_chunk_07_1 : checkGoldbachRangeTree 8 12003 12252 = true := rfl
+private theorem goldbach_chunk_07_2 : checkGoldbachRangeTree 8 12253 12502 = true := rfl
+private theorem goldbach_chunk_07_3 : checkGoldbachRangeTree 8 12503 12752 = true := rfl
+private theorem goldbach_chunk_07_4 : checkGoldbachRangeTree 8 12753 13002 = true := rfl
+private theorem goldbach_chunk_07_5 : checkGoldbachRangeTree 8 13003 13252 = true := rfl
+private theorem goldbach_chunk_07_6 : checkGoldbachRangeTree 8 13253 13502 = true := rfl
+private theorem goldbach_chunk_07_7 : checkGoldbachRangeTree 8 13503 13752 = true := rfl
+private theorem goldbach_chunk_07_8 : checkGoldbachRangeTree 8 13753 14002 = true := rfl
+private theorem goldbach_chunk_08_1 : checkGoldbachRangeTree 8 14003 14252 = true := rfl
+private theorem goldbach_chunk_08_2 : checkGoldbachRangeTree 8 14253 14502 = true := rfl
+private theorem goldbach_chunk_08_3 : checkGoldbachRangeTree 8 14503 14752 = true := rfl
+private theorem goldbach_chunk_08_4 : checkGoldbachRangeTree 8 14753 15002 = true := rfl
+private theorem goldbach_chunk_08_5 : checkGoldbachRangeTree 8 15003 15252 = true := rfl
+private theorem goldbach_chunk_08_6 : checkGoldbachRangeTree 8 15253 15502 = true := rfl
+private theorem goldbach_chunk_08_7 : checkGoldbachRangeTree 8 15503 15752 = true := rfl
+private theorem goldbach_chunk_08_8 : checkGoldbachRangeTree 8 15753 16002 = true := rfl
+private theorem goldbach_chunk_09_01 : checkGoldbachRangeTree 7 16003 16127 = true := rfl
+private theorem goldbach_chunk_09_02 : checkGoldbachRangeTree 7 16128 16252 = true := rfl
+private theorem goldbach_chunk_09_03 : checkGoldbachRangeTree 7 16253 16377 = true := rfl
+private theorem goldbach_chunk_09_04 : checkGoldbachRangeTree 7 16378 16502 = true := rfl
+private theorem goldbach_chunk_09_05 : checkGoldbachRangeTree 7 16503 16627 = true := rfl
+private theorem goldbach_chunk_09_06 : checkGoldbachRangeTree 7 16628 16752 = true := rfl
+private theorem goldbach_chunk_09_07 : checkGoldbachRangeTree 7 16753 16877 = true := rfl
+private theorem goldbach_chunk_09_08 : checkGoldbachRangeTree 7 16878 17002 = true := rfl
+private theorem goldbach_chunk_09_09 : checkGoldbachRangeTree 7 17003 17127 = true := rfl
+private theorem goldbach_chunk_09_10 : checkGoldbachRangeTree 7 17128 17252 = true := rfl
+private theorem goldbach_chunk_09_11 : checkGoldbachRangeTree 7 17253 17377 = true := rfl
+private theorem goldbach_chunk_09_12 : checkGoldbachRangeTree 7 17378 17502 = true := rfl
+private theorem goldbach_chunk_09_13 : checkGoldbachRangeTree 7 17503 17627 = true := rfl
+private theorem goldbach_chunk_09_14 : checkGoldbachRangeTree 7 17628 17752 = true := rfl
+private theorem goldbach_chunk_09_15 : checkGoldbachRangeTree 7 17753 17877 = true := rfl
+private theorem goldbach_chunk_09_16 : checkGoldbachRangeTree 7 17878 18002 = true := rfl
+private theorem goldbach_chunk_10_01 : checkGoldbachRangeTree 7 18003 18127 = true := rfl
+private theorem goldbach_chunk_10_02 : checkGoldbachRangeTree 7 18128 18252 = true := rfl
+private theorem goldbach_chunk_10_03 : checkGoldbachRangeTree 7 18253 18377 = true := rfl
+private theorem goldbach_chunk_10_04 : checkGoldbachRangeTree 7 18378 18502 = true := rfl
+private theorem goldbach_chunk_10_05 : checkGoldbachRangeTree 7 18503 18627 = true := rfl
+private theorem goldbach_chunk_10_06 : checkGoldbachRangeTree 7 18628 18752 = true := rfl
+private theorem goldbach_chunk_10_07 : checkGoldbachRangeTree 7 18753 18877 = true := rfl
+private theorem goldbach_chunk_10_08 : checkGoldbachRangeTree 7 18878 19002 = true := rfl
+private theorem goldbach_chunk_10_09 : checkGoldbachRangeTree 7 19003 19127 = true := rfl
+private theorem goldbach_chunk_10_10 : checkGoldbachRangeTree 7 19128 19252 = true := rfl
+private theorem goldbach_chunk_10_11 : checkGoldbachRangeTree 7 19253 19377 = true := rfl
+private theorem goldbach_chunk_10_12 : checkGoldbachRangeTree 7 19378 19502 = true := rfl
+private theorem goldbach_chunk_10_13 : checkGoldbachRangeTree 7 19503 19627 = true := rfl
+private theorem goldbach_chunk_10_14 : checkGoldbachRangeTree 7 19628 19752 = true := rfl
+private theorem goldbach_chunk_10_15 : checkGoldbachRangeTree 7 19753 19877 = true := rfl
+private theorem goldbach_chunk_10_16 : checkGoldbachRangeTree 7 19878 20002 = true := rfl
+private theorem goldbach_chunk_11_01 : checkGoldbachRangeTree 7 20003 20127 = true := rfl
+private theorem goldbach_chunk_11_02 : checkGoldbachRangeTree 7 20128 20252 = true := rfl
+private theorem goldbach_chunk_11_03 : checkGoldbachRangeTree 7 20253 20377 = true := rfl
+private theorem goldbach_chunk_11_04 : checkGoldbachRangeTree 7 20378 20502 = true := rfl
+private theorem goldbach_chunk_11_05 : checkGoldbachRangeTree 7 20503 20627 = true := rfl
+private theorem goldbach_chunk_11_06 : checkGoldbachRangeTree 7 20628 20752 = true := rfl
+private theorem goldbach_chunk_11_07 : checkGoldbachRangeTree 7 20753 20877 = true := rfl
+private theorem goldbach_chunk_11_08 : checkGoldbachRangeTree 7 20878 21002 = true := rfl
+private theorem goldbach_chunk_11_09 : checkGoldbachRangeTree 7 21003 21127 = true := rfl
+private theorem goldbach_chunk_11_10 : checkGoldbachRangeTree 7 21128 21252 = true := rfl
+private theorem goldbach_chunk_11_11 : checkGoldbachRangeTree 7 21253 21377 = true := rfl
+private theorem goldbach_chunk_11_12 : checkGoldbachRangeTree 7 21378 21502 = true := rfl
+private theorem goldbach_chunk_11_13 : checkGoldbachRangeTree 7 21503 21627 = true := rfl
+private theorem goldbach_chunk_11_14 : checkGoldbachRangeTree 7 21628 21752 = true := rfl
+private theorem goldbach_chunk_11_15 : checkGoldbachRangeTree 7 21753 21877 = true := rfl
+private theorem goldbach_chunk_11_16 : checkGoldbachRangeTree 7 21878 22002 = true := rfl
+private theorem goldbach_chunk_12_01 : checkGoldbachRangeTree 7 22003 22127 = true := rfl
+private theorem goldbach_chunk_12_02 : checkGoldbachRangeTree 7 22128 22252 = true := rfl
+private theorem goldbach_chunk_12_03 : checkGoldbachRangeTree 7 22253 22377 = true := rfl
+private theorem goldbach_chunk_12_04 : checkGoldbachRangeTree 7 22378 22502 = true := rfl
+private theorem goldbach_chunk_12_05 : checkGoldbachRangeTree 7 22503 22627 = true := rfl
+private theorem goldbach_chunk_12_06 : checkGoldbachRangeTree 7 22628 22752 = true := rfl
+private theorem goldbach_chunk_12_07 : checkGoldbachRangeTree 7 22753 22877 = true := rfl
+private theorem goldbach_chunk_12_08 : checkGoldbachRangeTree 7 22878 23002 = true := rfl
+private theorem goldbach_chunk_12_09 : checkGoldbachRangeTree 7 23003 23127 = true := rfl
+private theorem goldbach_chunk_12_10 : checkGoldbachRangeTree 7 23128 23252 = true := rfl
+private theorem goldbach_chunk_12_11 : checkGoldbachRangeTree 7 23253 23377 = true := rfl
+private theorem goldbach_chunk_12_12 : checkGoldbachRangeTree 7 23378 23502 = true := rfl
+private theorem goldbach_chunk_12_13 : checkGoldbachRangeTree 7 23503 23627 = true := rfl
+private theorem goldbach_chunk_12_14 : checkGoldbachRangeTree 7 23628 23752 = true := rfl
+private theorem goldbach_chunk_12_15 : checkGoldbachRangeTree 7 23753 23877 = true := rfl
+private theorem goldbach_chunk_12_16 : checkGoldbachRangeTree 7 23878 24002 = true := rfl
+private theorem goldbach_chunk_13_01 : checkGoldbachRangeTree 7 24003 24127 = true := rfl
+private theorem goldbach_chunk_13_02 : checkGoldbachRangeTree 7 24128 24252 = true := rfl
+private theorem goldbach_chunk_13_03 : checkGoldbachRangeTree 7 24253 24377 = true := rfl
+private theorem goldbach_chunk_13_04 : checkGoldbachRangeTree 7 24378 24502 = true := rfl
+private theorem goldbach_chunk_13_05 : checkGoldbachRangeTree 7 24503 24627 = true := rfl
+private theorem goldbach_chunk_13_06 : checkGoldbachRangeTree 7 24628 24752 = true := rfl
+private theorem goldbach_chunk_13_07 : checkGoldbachRangeTree 7 24753 24877 = true := rfl
+private theorem goldbach_chunk_13_08 : checkGoldbachRangeTree 7 24878 25002 = true := rfl
+private theorem goldbach_chunk_13_09 : checkGoldbachRangeTree 7 25003 25127 = true := rfl
+private theorem goldbach_chunk_13_10 : checkGoldbachRangeTree 7 25128 25252 = true := rfl
+private theorem goldbach_chunk_13_11 : checkGoldbachRangeTree 7 25253 25377 = true := rfl
+private theorem goldbach_chunk_13_12 : checkGoldbachRangeTree 7 25378 25502 = true := rfl
+private theorem goldbach_chunk_13_13 : checkGoldbachRangeTree 7 25503 25627 = true := rfl
+private theorem goldbach_chunk_13_14 : checkGoldbachRangeTree 7 25628 25752 = true := rfl
+private theorem goldbach_chunk_13_15 : checkGoldbachRangeTree 7 25753 25877 = true := rfl
+private theorem goldbach_chunk_13_16 : checkGoldbachRangeTree 7 25878 26002 = true := rfl
+private theorem goldbach_chunk_14_01 : checkGoldbachRangeTree 7 26003 26127 = true := rfl
+private theorem goldbach_chunk_14_02 : checkGoldbachRangeTree 7 26128 26252 = true := rfl
+private theorem goldbach_chunk_14_03 : checkGoldbachRangeTree 7 26253 26377 = true := rfl
+private theorem goldbach_chunk_14_04 : checkGoldbachRangeTree 7 26378 26502 = true := rfl
+private theorem goldbach_chunk_14_05 : checkGoldbachRangeTree 7 26503 26627 = true := rfl
+private theorem goldbach_chunk_14_06 : checkGoldbachRangeTree 7 26628 26752 = true := rfl
+private theorem goldbach_chunk_14_07 : checkGoldbachRangeTree 7 26753 26877 = true := rfl
+private theorem goldbach_chunk_14_08 : checkGoldbachRangeTree 7 26878 27002 = true := rfl
+private theorem goldbach_chunk_14_09 : checkGoldbachRangeTree 7 27003 27127 = true := rfl
+private theorem goldbach_chunk_14_10 : checkGoldbachRangeTree 7 27128 27252 = true := rfl
+private theorem goldbach_chunk_14_11 : checkGoldbachRangeTree 7 27253 27377 = true := rfl
+private theorem goldbach_chunk_14_12 : checkGoldbachRangeTree 7 27378 27502 = true := rfl
+private theorem goldbach_chunk_14_13 : checkGoldbachRangeTree 7 27503 27627 = true := rfl
+private theorem goldbach_chunk_14_14 : checkGoldbachRangeTree 7 27628 27752 = true := rfl
+private theorem goldbach_chunk_14_15 : checkGoldbachRangeTree 7 27753 27877 = true := rfl
+private theorem goldbach_chunk_14_16 : checkGoldbachRangeTree 7 27878 28002 = true := rfl
+private theorem goldbach_chunk_15_01 : checkGoldbachRangeTree 7 28003 28127 = true := rfl
+private theorem goldbach_chunk_15_02 : checkGoldbachRangeTree 7 28128 28252 = true := rfl
+private theorem goldbach_chunk_15_03 : checkGoldbachRangeTree 7 28253 28377 = true := rfl
+private theorem goldbach_chunk_15_04 : checkGoldbachRangeTree 7 28378 28502 = true := rfl
+private theorem goldbach_chunk_15_05 : checkGoldbachRangeTree 7 28503 28627 = true := rfl
+private theorem goldbach_chunk_15_06 : checkGoldbachRangeTree 7 28628 28752 = true := rfl
+private theorem goldbach_chunk_15_07 : checkGoldbachRangeTree 7 28753 28877 = true := rfl
+private theorem goldbach_chunk_15_08 : checkGoldbachRangeTree 7 28878 29002 = true := rfl
+private theorem goldbach_chunk_15_09 : checkGoldbachRangeTree 7 29003 29127 = true := rfl
+private theorem goldbach_chunk_15_10 : checkGoldbachRangeTree 7 29128 29252 = true := rfl
+private theorem goldbach_chunk_15_11 : checkGoldbachRangeTree 7 29253 29377 = true := rfl
+private theorem goldbach_chunk_15_12 : checkGoldbachRangeTree 7 29378 29502 = true := rfl
+private theorem goldbach_chunk_15_13 : checkGoldbachRangeTree 7 29503 29627 = true := rfl
+private theorem goldbach_chunk_15_14 : checkGoldbachRangeTree 7 29628 29752 = true := rfl
+private theorem goldbach_chunk_15_15 : checkGoldbachRangeTree 7 29753 29877 = true := rfl
+private theorem goldbach_chunk_15_16 : checkGoldbachRangeTree 7 29878 30002 = true := rfl
+private theorem goldbach_chunk_15_17 : checkGoldbachRangeTree 7 30003 30030 = true := rfl
+
+private theorem goldbach_block_01 : ∀ M, 3 ≤ M → M ≤ 2002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_01_1 goldbach_chunk_01_2 goldbach_chunk_01_3 goldbach_chunk_01_4 goldbach_chunk_01_5 goldbach_chunk_01_6 goldbach_chunk_01_7 goldbach_chunk_01_8
+private theorem goldbach_block_02 : ∀ M, 2003 ≤ M → M ≤ 4002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_02_1 goldbach_chunk_02_2 goldbach_chunk_02_3 goldbach_chunk_02_4 goldbach_chunk_02_5 goldbach_chunk_02_6 goldbach_chunk_02_7 goldbach_chunk_02_8
+private theorem goldbach_block_03 : ∀ M, 4003 ≤ M → M ≤ 6002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_03_1 goldbach_chunk_03_2 goldbach_chunk_03_3 goldbach_chunk_03_4 goldbach_chunk_03_5 goldbach_chunk_03_6 goldbach_chunk_03_7 goldbach_chunk_03_8
+private theorem goldbach_block_04 : ∀ M, 6003 ≤ M → M ≤ 8002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_04_1 goldbach_chunk_04_2 goldbach_chunk_04_3 goldbach_chunk_04_4 goldbach_chunk_04_5 goldbach_chunk_04_6 goldbach_chunk_04_7 goldbach_chunk_04_8
+private theorem goldbach_block_05 : ∀ M, 8003 ≤ M → M ≤ 10002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_05_1 goldbach_chunk_05_2 goldbach_chunk_05_3 goldbach_chunk_05_4 goldbach_chunk_05_5 goldbach_chunk_05_6 goldbach_chunk_05_7 goldbach_chunk_05_8
+private theorem goldbach_block_06 : ∀ M, 10003 ≤ M → M ≤ 12002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_06_1 goldbach_chunk_06_2 goldbach_chunk_06_3 goldbach_chunk_06_4 goldbach_chunk_06_5 goldbach_chunk_06_6 goldbach_chunk_06_7 goldbach_chunk_06_8
+private theorem goldbach_block_07 : ∀ M, 12003 ≤ M → M ≤ 14002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_07_1 goldbach_chunk_07_2 goldbach_chunk_07_3 goldbach_chunk_07_4 goldbach_chunk_07_5 goldbach_chunk_07_6 goldbach_chunk_07_7 goldbach_chunk_07_8
+private theorem goldbach_block_08 : ∀ M, 14003 ≤ M → M ≤ 16002 → hasGoldbachMidpointExec M = true := range_block8 goldbach_chunk_08_1 goldbach_chunk_08_2 goldbach_chunk_08_3 goldbach_chunk_08_4 goldbach_chunk_08_5 goldbach_chunk_08_6 goldbach_chunk_08_7 goldbach_chunk_08_8
+private theorem goldbach_block_09 : ∀ M, 16003 ≤ M → M ≤ 18002 → hasGoldbachMidpointExec M = true := range_block16 goldbach_chunk_09_01 goldbach_chunk_09_02 goldbach_chunk_09_03 goldbach_chunk_09_04 goldbach_chunk_09_05 goldbach_chunk_09_06 goldbach_chunk_09_07 goldbach_chunk_09_08 goldbach_chunk_09_09 goldbach_chunk_09_10 goldbach_chunk_09_11 goldbach_chunk_09_12 goldbach_chunk_09_13 goldbach_chunk_09_14 goldbach_chunk_09_15 goldbach_chunk_09_16
+private theorem goldbach_block_10 : ∀ M, 18003 ≤ M → M ≤ 20002 → hasGoldbachMidpointExec M = true := range_block16 goldbach_chunk_10_01 goldbach_chunk_10_02 goldbach_chunk_10_03 goldbach_chunk_10_04 goldbach_chunk_10_05 goldbach_chunk_10_06 goldbach_chunk_10_07 goldbach_chunk_10_08 goldbach_chunk_10_09 goldbach_chunk_10_10 goldbach_chunk_10_11 goldbach_chunk_10_12 goldbach_chunk_10_13 goldbach_chunk_10_14 goldbach_chunk_10_15 goldbach_chunk_10_16
+private theorem goldbach_block_11 : ∀ M, 20003 ≤ M → M ≤ 22002 → hasGoldbachMidpointExec M = true := range_block16 goldbach_chunk_11_01 goldbach_chunk_11_02 goldbach_chunk_11_03 goldbach_chunk_11_04 goldbach_chunk_11_05 goldbach_chunk_11_06 goldbach_chunk_11_07 goldbach_chunk_11_08 goldbach_chunk_11_09 goldbach_chunk_11_10 goldbach_chunk_11_11 goldbach_chunk_11_12 goldbach_chunk_11_13 goldbach_chunk_11_14 goldbach_chunk_11_15 goldbach_chunk_11_16
+private theorem goldbach_block_12 : ∀ M, 22003 ≤ M → M ≤ 24002 → hasGoldbachMidpointExec M = true := range_block16 goldbach_chunk_12_01 goldbach_chunk_12_02 goldbach_chunk_12_03 goldbach_chunk_12_04 goldbach_chunk_12_05 goldbach_chunk_12_06 goldbach_chunk_12_07 goldbach_chunk_12_08 goldbach_chunk_12_09 goldbach_chunk_12_10 goldbach_chunk_12_11 goldbach_chunk_12_12 goldbach_chunk_12_13 goldbach_chunk_12_14 goldbach_chunk_12_15 goldbach_chunk_12_16
+private theorem goldbach_block_13 : ∀ M, 24003 ≤ M → M ≤ 26002 → hasGoldbachMidpointExec M = true := range_block16 goldbach_chunk_13_01 goldbach_chunk_13_02 goldbach_chunk_13_03 goldbach_chunk_13_04 goldbach_chunk_13_05 goldbach_chunk_13_06 goldbach_chunk_13_07 goldbach_chunk_13_08 goldbach_chunk_13_09 goldbach_chunk_13_10 goldbach_chunk_13_11 goldbach_chunk_13_12 goldbach_chunk_13_13 goldbach_chunk_13_14 goldbach_chunk_13_15 goldbach_chunk_13_16
+private theorem goldbach_block_14 : ∀ M, 26003 ≤ M → M ≤ 28002 → hasGoldbachMidpointExec M = true := range_block16 goldbach_chunk_14_01 goldbach_chunk_14_02 goldbach_chunk_14_03 goldbach_chunk_14_04 goldbach_chunk_14_05 goldbach_chunk_14_06 goldbach_chunk_14_07 goldbach_chunk_14_08 goldbach_chunk_14_09 goldbach_chunk_14_10 goldbach_chunk_14_11 goldbach_chunk_14_12 goldbach_chunk_14_13 goldbach_chunk_14_14 goldbach_chunk_14_15 goldbach_chunk_14_16
+private theorem goldbach_block_15 : ∀ M, 28003 ≤ M → M ≤ 30030 → hasGoldbachMidpointExec M = true := range_exec_join (range_block16 goldbach_chunk_15_01 goldbach_chunk_15_02 goldbach_chunk_15_03 goldbach_chunk_15_04 goldbach_chunk_15_05 goldbach_chunk_15_06 goldbach_chunk_15_07 goldbach_chunk_15_08 goldbach_chunk_15_09 goldbach_chunk_15_10 goldbach_chunk_15_11 goldbach_chunk_15_12 goldbach_chunk_15_13 goldbach_chunk_15_14 goldbach_chunk_15_15 goldbach_chunk_15_16) (range_tree_sound goldbach_chunk_15_17)
 
 /-- **Concrete `M = 30,026` Horizon Regression (`v1.7.0` Repair 4):**
     Certifies `60,052 = 29,759 + 30,293` (`Nonempty (GoldbachPrimePair (2 * 30026))`) while proving that
@@ -386,31 +622,31 @@ theorem constructive_small_prefix_goldbach_closure {M : ℕ}
   · rcases le_or_gt M 8002 with h_ll | h_lh
     · rcases le_or_gt M 4002 with h12 | h34
       · rcases le_or_gt M 2002 with h1 | h2
-        · exact checkGoldbachRangeTree_sound 11 3 2002 M goldbach_chunk_01 hM_lo h1
-        · exact checkGoldbachRangeTree_sound 11 2003 4002 M goldbach_chunk_02 (Nat.succ_le_of_lt h2) h12
+        · exact goldbach_block_01 M hM_lo h1
+        · exact goldbach_block_02 M (Nat.succ_le_of_lt h2) h12
       · rcases le_or_gt M 6002 with h3 | h4
-        · exact checkGoldbachRangeTree_sound 11 4003 6002 M goldbach_chunk_03 (Nat.succ_le_of_lt h34) h3
-        · exact checkGoldbachRangeTree_sound 11 6003 8002 M goldbach_chunk_04 (Nat.succ_le_of_lt h4) h_ll
+        · exact goldbach_block_03 M (Nat.succ_le_of_lt h34) h3
+        · exact goldbach_block_04 M (Nat.succ_le_of_lt h4) h_ll
     · rcases le_or_gt M 12002 with h56 | h78
       · rcases le_or_gt M 10002 with h5 | h6
-        · exact checkGoldbachRangeTree_sound 11 8003 10002 M goldbach_chunk_05 (Nat.succ_le_of_lt h_lh) h5
-        · exact checkGoldbachRangeTree_sound 11 10003 12002 M goldbach_chunk_06 (Nat.succ_le_of_lt h6) h56
+        · exact goldbach_block_05 M (Nat.succ_le_of_lt h_lh) h5
+        · exact goldbach_block_06 M (Nat.succ_le_of_lt h6) h56
       · rcases le_or_gt M 14002 with h7 | h8
-        · exact checkGoldbachRangeTree_sound 11 12003 14002 M goldbach_chunk_07 (Nat.succ_le_of_lt h78) h7
-        · exact checkGoldbachRangeTree_sound 11 14003 16002 M goldbach_chunk_08 (Nat.succ_le_of_lt h8) h_low
+        · exact goldbach_block_07 M (Nat.succ_le_of_lt h78) h7
+        · exact goldbach_block_08 M (Nat.succ_le_of_lt h8) h_low
   · rcases le_or_gt M 24002 with h_hl | h_hh
     · rcases le_or_gt M 20002 with h9_10 | h11_12
       · rcases le_or_gt M 18002 with h9 | h10
-        · exact checkGoldbachRangeTree_sound 11 16003 18002 M goldbach_chunk_09 (Nat.succ_le_of_lt h_high) h9
-        · exact checkGoldbachRangeTree_sound 11 18003 20002 M goldbach_chunk_10 (Nat.succ_le_of_lt h10) h9_10
+        · exact goldbach_block_09 M (Nat.succ_le_of_lt h_high) h9
+        · exact goldbach_block_10 M (Nat.succ_le_of_lt h10) h9_10
       · rcases le_or_gt M 22002 with h11 | h12
-        · exact checkGoldbachRangeTree_sound 11 20003 22002 M goldbach_chunk_11 (Nat.succ_le_of_lt h11_12) h11
-        · exact checkGoldbachRangeTree_sound 11 22003 24002 M goldbach_chunk_12 (Nat.succ_le_of_lt h12) h_hl
+        · exact goldbach_block_11 M (Nat.succ_le_of_lt h11_12) h11
+        · exact goldbach_block_12 M (Nat.succ_le_of_lt h12) h_hl
     · rcases le_or_gt M 28002 with h13_14 | h15
       · rcases le_or_gt M 26002 with h13 | h14
-        · exact checkGoldbachRangeTree_sound 11 24003 26002 M goldbach_chunk_13 (Nat.succ_le_of_lt h_hh) h13
-        · exact checkGoldbachRangeTree_sound 11 26003 28002 M goldbach_chunk_14 (Nat.succ_le_of_lt h14) h13_14
-      · exact checkGoldbachRangeTree_sound 11 28003 30030 M goldbach_chunk_15 (Nat.succ_le_of_lt h15) hM_hi
+        · exact goldbach_block_13 M (Nat.succ_le_of_lt h_hh) h13
+        · exact goldbach_block_14 M (Nat.succ_le_of_lt h14) h13_14
+      · exact goldbach_block_15 M (Nat.succ_le_of_lt h15) hM_hi
 
 end
 end ExactFlickerTheorem.Goldbach.OtherLocalLawsAndLimits

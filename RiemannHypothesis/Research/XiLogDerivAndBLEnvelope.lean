@@ -885,10 +885,5 @@ theorem xiBLFunction_quad_upper {M y0 y : ℝ} (hM : 0 < M) (hy0 : 0 < y0) (hy :
 
 end
 
-#print axioms xi_log_deriv12_formulas
-#print axioms xi_rSeries_weighted_bounds
-#print axioms xi_logDeriv2_sandwich
-#print axioms xiBLFunction_deriv2_le
-#print axioms xiBLFunction_quad_upper
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiLogDerivAndBLEnvelope

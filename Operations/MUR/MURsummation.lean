@@ -224,7 +224,7 @@ theorem murWeightedMass_speciesMatrix_and_catalan_step2_laws
   have hie : murWeightedMass (A ∪ B_set) w + murWeightedMass (A ∩ B_set) w =
       murWeightedMass A w + murWeightedMass B_set w := by
     unfold murWeightedMass; exact Finset.sum_union_inter
-  -- 2. Species cardinalities (zero decide):
+  -- 2. Species cardinalities (zero decidability tactic):
   have hc14 : allExactSpecies14.card = 14 := by
     unfold allExactSpecies14
     repeat rw [Finset.card_insert_of_notMem (by simp)]

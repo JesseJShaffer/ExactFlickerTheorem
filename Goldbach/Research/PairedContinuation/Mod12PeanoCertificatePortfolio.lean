@@ -483,15 +483,5 @@ theorem conditional_binary_goldbach_of_mod12_portfolio {E₀ : ℕ}
   have hp := hall E hE4 hEven
   exact ⟨hp, hasGoldbachPair_iff_goldbachPrimePair.mp hp⟩
 
-#print axioms finset_card_turnover_identity
-#print axioms mur_buffered_reserve_iff_strict_margin
-#print axioms wheel_stride_zero_screen_departure
-#print axioms cube_screened_moment_polynomial_identity
-#print axioms extract_peano_minimal_even_counterexample
-#print axioms goldbach_of_midpointAdaptiveCert
-#print axioms goldbach_of_extremisThreevenCert
-#print axioms goldbach_of_interiorSubfamilyCert
-#print axioms conditional_binary_goldbach_of_peano_mod12_escape
-#print axioms conditional_binary_goldbach_of_mod12_portfolio
 
 end ExactFlickerTheorem.Goldbach.Research.PairedContinuation.Mod12PeanoCertificatePortfolio

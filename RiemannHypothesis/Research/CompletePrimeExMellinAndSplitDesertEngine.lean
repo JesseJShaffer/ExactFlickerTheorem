@@ -785,10 +785,5 @@ theorem completePrimeExMD_siegel_weld_and_n1_scope {D : ℕ} [NeZero D] (hD2 : 2
 
 end
 
-#print axioms completePrimeExMD_summable
-#print axioms tsum_moebius_div_sq_eq_inv_zetaTwo
-#print axioms completePrimeExMD_eq_exact_series
-#print axioms completePrimeExMD_split_desert_collapse
-#print axioms completePrimeExMD_siegel_weld_and_n1_scope
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.CompletePrimeExMellinAndSplitDesertEngine

@@ -161,8 +161,5 @@ theorem q3PersistGamma_persistent_pair :
 
 end
 
-#print axioms herglotz_recipJensen_iff_and_deficit
-#print axioms jensen_nonrealRootCount_mono
-#print axioms q3PersistGamma_persistent_pair
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.HerglotzCriticalPointAndNonrealMonotonicityEngine

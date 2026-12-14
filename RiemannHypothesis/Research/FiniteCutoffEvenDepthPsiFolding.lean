@@ -606,10 +606,5 @@ theorem even_depth_LSeries_analytic_and_pole_isolation_on_half_plane
 
 end
 
-#print axioms psiChi_exact_three_way_even_depth_split
-#print axioms psiChi_recursive_two_pow_root_tower_unfolding
-#print axioms norm_oddDepthGeThreeChi_le_half_primeCount_cbrt_mul_log
-#print axioms psiChi_sub_thetaDepthOneChi_sqrt_bound_and_grh_equiv
-#print axioms even_depth_LSeries_analytic_and_pole_isolation_on_half_plane
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.FiniteCutoffEvenDepthPsiFolding

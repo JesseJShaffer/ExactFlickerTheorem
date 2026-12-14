@@ -467,7 +467,5 @@ theorem xi_deg3_jensen_hyperbolic_row0 :
 
 end
 
-#print axioms chi4_deg3_jensen_hyperbolic_row0
-#print axioms xi_deg3_jensen_hyperbolic_row0
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.XiAndChi4CubicJensenTheorem

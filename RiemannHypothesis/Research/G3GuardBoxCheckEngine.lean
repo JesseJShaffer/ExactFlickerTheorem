@@ -850,8 +850,5 @@ theorem charRad_of_covers {D cur tgt : ℕ} (hD2 : 2 ≤ D) {χ : DirichletChara
 
 end
 
-#print axioms charL4Damped_of_covers
-#print axioms charL3Damped_of_covers
-#print axioms charRad_of_covers
 
 end ExactFlickerTheorem.RiemannHypothesis.Research.G3GuardBoxCheckEngine
