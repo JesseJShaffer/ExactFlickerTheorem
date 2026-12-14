@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Rat.Floor
 public import Goldbach.Research.FLogCurves.RationalPatch
 set_option autoImplicit false
 

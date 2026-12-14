@@ -4,7 +4,6 @@ public import LimitsAndBounds.PrimeGaps.QuadraticStripCapacitatedCutAndWaveHando
 public import Goldbach.Research.PairedContinuation.GCircuitDiodeAndRationalWeierstrassBridge
 public import Goldbach.Research.PairedContinuation.SeventeenVersionPn1AndResidueExtractionBridge
 public import Goldbach.Research.PairedContinuation.MarkedFacesRowLocal10BAndFirstWaveBracketBridge
-public import Goldbach.Research.PairedContinuation.OMCReconciliationViewAndModularFiberAcyclicityBridge
 public import Goldbach.limits.PureNDyadicPrimeSupply
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Choose.Basic

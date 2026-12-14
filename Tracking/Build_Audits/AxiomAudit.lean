@@ -446,6 +446,19 @@ import TwinPrimes.Research.TwinGrowthAndResonanceLocks.Ch0BulkAndCh1ThreeGapIden
 import TwinPrimes.Research.TwinGrowthAndResonanceLocks.PureRatZoneRExpMarkovTail
 import Goldbach.Research.LegendreQuadMajorantAndSqfreeDepth.SquarefreeTailDepthAndFiberMultiplicity
 import Goldbach.Research.LegendreQuadMajorantAndSqfreeDepth.OddStepMobiusUpperMajorant
+import RiemannHypothesis.Research.DirectRHHratioAutoSqueezeFejer.DirectRHPacketGeometryAndSmoothstepTapers
+import RiemannHypothesis.Research.DirectRHHratioAutoSqueezeFejer.Gem04HorizonSawtoothAndFejerB1OptimalDipole
+import Goldbach.Research.LegendreTail98LargeLcmAndBlockPure.BlockPureConservationAndKuramaCapstone
+import Goldbach.Research.LegendreTail98ASliceDispersion.TypeIIDiagOffDiagAndKuramaASliceCapstone
+import TwinPrimes.Research.TwinZeroTailAndTwoMergeLocks.ZeroTailFourChannelBypass
+import TwinPrimes.Research.TwinZeroTailAndTwoMergeLocks.PureRatTwoMergeSurplusAndCh2Multiplicity
+import TwinPrimes.Research.TwinZeroTailAndTwoMergeLocks.BulkLag1CancellationAndSignedZoneR
+import TwinPrimes.Research.TwinZeroTailAndTwoMergeLocks.FiveBucketLag2RecursionIdentity
+import Goldbach.Research.PegBoard.Erdos939PowerfulSumsAllRGe6
+import Goldbach.Research.PegBoard.Erdos939CubicPowerfulTriples
+import Goldbach.Research.PegBoard.Erdos961PrimePowerBounds
+import Goldbach.Research.PegBoard.Erdos961SylvesterSchurKorial
+import RiemannHypothesis.Research.PegBoard.Erdos961Wheel2310UpperBound
 
 /-!
 # ExactFlickerTheorem Centralized Axiom Audit (`v1.15.3`)
@@ -4148,8 +4161,6 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.dyadic_population_scale
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.dyadic_bank_prime_horizon
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.head_add_tail
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.unchanged_total
-#print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.head_add_tail_rat
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.unchanged_total_rat
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.departing_raw_partition_card
 #print axioms ExactFlickerTheorem.Goldbach.Research.PairedContinuation.ConservedHeadTailAndDyadicSweetSpotBridge.conserved_20m_455_and_all_offsets_invariant
@@ -6623,3 +6634,73 @@ Every checked declaration must depend strictly on `{propext, Classical.choice, Q
 #print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.generated_large_lcm_single_charge
 #print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.mid_bank_depth_sqfree
 #print axioms ExactFlickerTheorem.Research.LegendreQuadMajorantAndSqfreeDepth.sound_odd_step_mobius_upper_majorant
+-- ============================================================================
+-- PART 4L: v3.49.0 P5-RH-V346B-HRATIO-AUTOSQUEEZE-FEJER BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Non-Circular Ratio Receiver, Movable-Cut Single-Packet iff, 2*eps < |H*| Obstruction, Smoothstep 14/18, GEM-04 & Fejer B1 (10)
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.mabs_noncirc_gen_receiver
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.twice_budget_requires_separation
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.direct_rh_v346b_capstone
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.mabs_single_packet_pos_iff
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.packet_search_iff
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.smoothstep_factorial_jump_ratios
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.disk_of_finite_ratio_budget
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.gem04_sawtooth_window_block_bound
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.fejer_b1_dipole_cubic_leverage_optimum
+#print axioms ExactFlickerTheorem.Research.DirectRHHratioAutoSqueezeFejer.fejer_angular_transform
+-- ============================================================================
+-- PART 4M: v3.50.0 P4-LEG-V350B-TAIL98-LARGE-LCM-SPLIT BUILD (3 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- LCM-Grouped Lambda2 Weights, Two-Regime <=2/<=1 Physical Split, blockPure Conservation & Stage-3 Unconditional Dispersion (10)
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.cap2CoherentErr_eq_lcm_grouped
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.cap2GroupedTri_bounds
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.lambda2_main_conservation
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.prime_collision_credit
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.cap2CoherentErr_two_regime_split_and_large_lcm_bound
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.blockPure_add_composites_eq_two_totient
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.blockPure_eq_prime_count_Ico
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.three_dispersion_all
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.kurama_tail98_tail99_legendre_capstone
+#print axioms ExactFlickerTheorem.Research.LegendreTail98LargeLcmAndBlockPure.kurama_remaining_after_three
+-- ============================================================================
+-- PART 4N: v3.51.0 P4-LEG-V351B-ASLICE-DISPERSION BUILD (2 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- a-Slice Partition, Zero-Sqrt Pure-Q Weighted CS, Diag/OffDiag Split, Signed Cross-Room & Kurama Capstone (10)
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.cap2CoherentErr_eq_sum_aSliceErr
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.cap2CoherentErr_sq_le_aSlice_unweighted_cs
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.cap2CoherentErr_sq_le_aSlice_weighted_cs
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.cap2CoherentErr_sq_le_weighted_m_cs
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.aSlice_sq_eq_diag_add_offDiag
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.aSlice_weighted_sq_eq_diag_add_offDiag
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.headSupply_sub_splitBill_eq_two_totient_sub_shadow_add_spill
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.rational_budget_iff
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.aSlice_budget_iff_signed_cross_room
+#print axioms ExactFlickerTheorem.Research.LegendreTail98ASliceDispersion.kurama_tail98_aSlice_dispersion_capstone
+-- ============================================================================
+-- PART 4O: v3.52.0 P4-TP-V352B-ZEROTAIL-TWOMERGE BUILD (4 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Zero-Tail Bypass (3->2), Pure-X 2-Merge & m_Ch2, Bulk+lag1<0, T0_q00 & 5-Bucket Lag-2 Identity (10)
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.step_of_sink_and_noTail_contract
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.twins_of_two_obligation_rows
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.pair_multiplicities_le_two
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.ch2_card_eq_sum_ch2Mult
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.deltaSup_ge_twoMerge_surplus
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.ch2_inner_outer_factorization
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.bulk_plus_ch1_lag1_exact_and_neg
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.cell_le_q11_mul_q00
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.oneStep_with_signed_zoneR
+#print axioms ExactFlickerTheorem.Research.TwinZeroTailAndTwoMergeLocks.covLag2_eq_five_bucket_old_mean_sub_mshift
+-- ============================================================================
+-- PART 4P: v3.53.0 P6-PEGBOARD-V353B-ERDOS-939-961-FIVE-POINTS BUILD (5 PROMOTED MODULES: 10 FLAGSHIP CHECKS)
+-- ============================================================================
+-- Peg Board Points #6-#11 (Erdos 939 4-in-1 + Cubic Triples, Erdos 961 Sylvester-Schur) & Hardening #3 Wheel-2310 (10)
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_939_infinite_of_six_le
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_939_finite
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_939_seven
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_939_eight
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_939_seven_and_eight
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_939_triples
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_961_sylvester_schur
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.wheel_prime_ratio
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.wheel_third_bound
+#print axioms ExactFlickerTheorem.Research.PegBoardErdos939And961.erdos_961_erdos_upper_bound_of_spacing
