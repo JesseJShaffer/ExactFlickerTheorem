@@ -1,0 +1,24 @@
+Expansion on my earlier comment
+Take any N: 
+If N is Prime then N is prime
+If Np is not Prime then it has co-factors A * B
+If Ap is prime it has no co-factors
+If Ac is composite E * F
+If Bp is prime it has no co-factors
+if Bc is composite it has co-factors H * G
+
+Ap * Bp then either Ap or Bp must be less then the Sqrt of N and will follow reciprocity rules
+
+If Ap * Bc = Ap * H * G= N AND Ap >= Bc H>=G then Ap must be Greater then the Sqrt of N and Bc must be less then the sqrt of N.  H must be greater then or equal to Sqrt of Bc and G must be <= Sqrt of Bc. ALSO (check me on this) H and G must be smaller or equal to then the cubeRT of N. 
+
+For Ac * Bc = E * F * H * G
+
+E * F must be >= Sqrt of N and E and F must be >= the fourthRT of N. H * G <= Sqrt of N and H and G must be <= fourthRt of N
+
+There may be some other rules I am missing here but does that help? 
+
+
+
+IF A and B are prime either A or B must be less then the Sqrt of N
+
+IF A is prime and B is not AND A is larger then the SqrRt of N then B must have factors 
