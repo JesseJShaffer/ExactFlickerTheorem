@@ -1,10 +1,38 @@
 ######## Hello
 
+So This is a collaborative project. I am using AI to refine my thoughts, test them, and formalize them with a lofty goal of proving the Goldbach conjecture.
+
+Gemini Pro 3.1: Used in early stages and discussions. Instrumental in formulating the intial processes.
+
+Gemini 4 (Hideo Kuze, S1 and Section-9)
+
+Hydrogen: Hydrogen agents were used to build much of the early iteration of this kernel. I use Hydrogen for research tasks, lookups and answers to questions from my existing data.
+
+Argon: Argon actualy did a lot of heavy lifting in ES_Zeros and helped rebuild that kernel. Argon was a major step in the course of my project.
+
+Carbon: Amazing but also spends a lot of time thinking about what it wants to do. Carbon is a very good worker if you can provide clear directs and all of the materials. No complaints. - Dont get me wrong, Carbon can handle general queries but it may take a while to get the answer.
+
+Neon: A MAZE ING - Seriously. Neon was like a lightswitch. Everything is now turned on. Neon helps me solve some of the hardest problems. It is lightweight enough that I can HAVE A CONVERSATION with it without buring a million tokens. 
+
+Antigravity and Teamwork? Neon WITH Carbon and Hydrogen is just off the chain. Neon is currently the Kernel director (Section 9 or sometimes Hideo Kuze)
+
+ChatGPT Sol (Saito Borma etc .. I think I used one prior version) 5.6 6.0 6.2: Sol was primaraly used for research and analysis. Also assisted with the formalization of most of the orional 5iBER space kernel. I belive I used Sol to build the ES_Zeros kernel as well during that rebuilt.
+
+Sol was also used to formulate much of the initial formulations and generalizations of Exact Species and Exact Flicker earlier in the kernel history.
+
+ChatGPT (Aka Astra) 
+
+Astra 6 6.2: Earlier version of Astra only handled complex tasks like large analysis or reviewing large amounts of research due to token limits (Sol was just more efficient if slower)
+
+Astra 6.3: Astra 6.3 is amazing. Hands down handles the hardest of the math problems. Neon and Carbon also can handle a lot of the work. But if I had to give everyone jobs, Astra 6.3 handles most of the mathmatics. And this version is more efficient and faster.
+
+Claude:
+I used Claude for a while but I was always reserving it for Adversarial review. - Also the input output. In the early days I didnt have token discipline so I would feed it heaps of data. -- Claude actualy helped build out some different software applications for the math I am using, which lead to other mathimatical discovery directly. 
+
 
 
 If you are reading I have not finished goaldbach or I did an I released before updating this:
 
-First off- Idk why people keep using Claude. It was the most likely to lie directly to your face and tell you it read something or analyzed it, when it did not. 
 
 1) Stop killing each other. The idea that compitition is what fuels evolution is incorrect. It is driven by symbiotic relationships because we all have a common adversary in Nature. As much as 70% of the Human body contains no human DNA
 
