@@ -4,7 +4,7 @@
 
 If you are reading I have not finished goaldbach or I did an I released before updating this:
 
-First off- Idk why people keep using Claude. It was the most likely to lie directly to your face and tell you it read sometimg or analyzed it, when it did not. 
+First off- Idk why people keep using Claude. It was the most likely to lie directly to your face and tell you it read something or analyzed it, when it did not. 
 
 1) Stop killing each other. The idea that compitition is what fuels evolution is incorrect. It is driven by symbiotic relationships because we all have a common adversary in Nature. As much as 70% of the Human body contains no human DNA
 
@@ -47,3 +47,10 @@ Now the complex waveform has been created, it is sort of a FPSK with the angle c
 Also updated the Pvens. - Primes are not odd. Lets be accepting. We have evens and Pvens. That is how it is. 
 -
 Also build the Gamorial anchors and extended flicker into complex space with some reformulations. So far so good? i think.
+-
+Oh so I guess I didnt solve it and I feel like all these low hanging fruit are just gonna goto open AI.
+At this point my work doesnt really matter any more, I guess. Not that I dont think it is cool, but everyone else has given up so AI wins I guess. 
+
+In any case I may still keep working on this just for fun. Or not idk.
+
+I feel like accomplishing anything more at this point would just be for my own satisfaction. But I will leave this hear if you want to read it later. - It may be importaint idk.
