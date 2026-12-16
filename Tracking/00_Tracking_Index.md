@@ -1,6 +1,6 @@
-# `ExactFlickerTheorem/Tracking` — Clean Master Directory (`v3.60.0`, `2026-12-15`)
+# `ExactFlickerTheorem/Tracking` — Clean Master Directory (`v3.61.0`, `2026-12-15`)
 
-**Baseline:** `ExactFlickerTheorem v3.60.0` (`172` canonical + `1,159` research [`1,016` zero-debt, `143` baselined] = **`1,331` Lean files**, `0` `sorry`/`axiom`/`omega`/`decide`/`native_decide`/`bv_decide`/`grind`/`maxHeartbeats`/`maxRecDepth` repo-wide; `54` promoted pure-discrete Legendre modules + `116` verified Peg Board modules)  
+**Baseline:** `ExactFlickerTheorem v3.61.0` (`172` canonical + `1,257` research [`1,114` zero-debt, `143` baselined] = **`1,429` Lean files**, `0` `sorry`/`axiom`/`omega`/`decide`/`native_decide`/`bv_decide`/`grind`/`maxHeartbeats`/`maxRecDepth` repo-wide; `120` promoted pure-discrete Legendre modules + `148` verified Peg Board modules)  
 **Three-Sweep Cleanup (`2026-12-09`):** Archived **`73`** stale snapshots/logs + **`4`** full verbatim changelog backups losslessly into `Tracking/Archive/`, leaving **`13`** crisp root files (`~520 KB` total, down from `86` files / `4.5 MB`) — zero stale `v1.9.0` snapshots and zero duplicated changelogs.
 
 ---
