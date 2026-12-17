@@ -1,22 +1,22 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-17",
-  "installed_version": "v3.72.0",
-  "target_tracking_drop_in_version": "v3.72.0",
+  "installed_version": "v3.77.0",
+  "target_tracking_drop_in_version": "v3.77.0",
   "lean_baseline": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "canonical_modules": 172,
     "canonical_pure_discrete": 157,
     "canonical_compiled_RC": 15,
-    "research_modules": 1430,
-    "research_zero_debt": 1287,
+    "research_modules": 1447,
+    "research_zero_debt": 1304,
     "research_baselined_lia": 143,
-    "total_compiled_lean_files": 1602,
+    "total_compiled_lean_files": 1619,
     "spine_breakdown": {
-      "Goldbach_Research": 828,
-      "TwinPrimes_Research": 68,
-      "RiemannHypothesis_Research": 524,
+      "Goldbach_Research": 841,
+      "TwinPrimes_Research": 70,
+      "RiemannHypothesis_Research": 526,
       "Goldbach_AnalyticLegacy": 10
     },
     "forbidden_tokens_repo_wide": 0,
@@ -25,27 +25,32 @@
     "strict_audit_passed": true
   },
   "crystal_caverns_v2_shelf": {
-    "librarian_version": "v2.2",
+    "librarian_version": "v2.3",
+    "mcp_tools": 11,
     "all_gates_green": true,
     "zero_debt_reconstructions": "5/5",
-    "eft_modules": 1607,
-    "eft_decls": 40085,
-    "eft_edges": 93302,
-    "total_lean_decls_4_shelves": 143188,
-    "v2_overlay_public_decls": 71321,
+    "eft_modules": 1624,
+    "eft_decls": 40512,
+    "eft_edges": 94044,
+    "total_lean_decls_4_shelves": 143615,
+    "v2_overlay_public_decls": 71576,
+    "prop31_canon_keys_indexed": 54175,
+    "bounded_tt_keys_indexed": 17,
     "py_lean_xref_edges": 5474,
     "roadmap_nodes": 77,
     "roadmap_gems": 23,
-    "replay_witnesses": 17,
+    "guardrails_audited": 113,
+    "replay_witnesses": 21,
+    "tombstones_covered": "12/12",
     "new_tombstones": 0,
-    "checksum_manifest": "EFT_Precomputed_Space/theorem_crystal/SHA256SUMS_v372.txt"
+    "checksum_manifest": "EFT_Precomputed_Space/theorem_crystal/SHA256SUMS_v378.txt"
   },
-  "stove_clock_v372": {
+  "stove_clock_v377": {
     "max_allowed_idle": 2,
-    "Legendre": 1,
+    "Legendre": 2,
     "Goldbach": 0,
     "TwinPrimes": 0,
-    "DirectRH_GRH": 0
+    "DirectRH_GRH": 2
   },
   "flagship_closure_booleans": {
     "uniform_all_E_goldbach_closed": false,
@@ -56,10 +61,10 @@
   },
   "closed_landmarks": {
     "colton_oeis_A111291_all_n": true,
-    "peg_board_deduplicated_targets": 168,
-    "peg_board_solved_or_variant": 140,
+    "peg_board_deduplicated_targets": 172,
+    "peg_board_solved_or_variant": 144,
     "peg_board_open_foundations": 28,
-    "peg_board_deep_upgrades": 8
+    "peg_board_deep_upgrades": 12
   },
   "layers": [
     {
@@ -163,9 +168,9 @@
       "id": "S2.G2",
       "layer": 2,
       "track": "Goldbach",
-      "name": "Square-Immune bSafeMirror, Exact-Species Mirror Annihilator Tower, #052 Disjoint-LPF Partition and 2-Ray Bonf (v3.68-v3.72)",
-      "set_definition": "mod12_non_square_rails; bSafeMirror; Level-1/2/3 Mirror Species Annihilator Tower; v3.72 #052 chiLPF disjoint partition of C1-M + cofactor doubling, high-LPF q>cbrt(E) cutoff (0 triprimes), exact 4th-root 2M-C1-Q_pow=pi_mirror-2|w=3|, Squarorial 900 immunity, & 2-Ray Bonf mirror strike bound beating saturated phase-blind wheels",
-      "status": "PROVED_v3.72_SEALED",
+      "name": "3-Pair Mod-12 chiralNoSq Zero-Square Extinction, Cube-Root Cofactor Primality, #052 Pure-P2 Mirror Partition & Anchored/2-Ray Short-Prog Mirror (v3.68-v3.77)",
+      "set_definition": "mod12_non_square_rails; bSafeMirror; Level-1/2/3 Mirror Species Tower; v3.77 cube-root automatic b-rough mirror cofactor primality (40,750/40,750 prime), chiralNoSq(E,a) := (E-a)%3=2 or (E-a)%4=3 -> Squarefree(E-a) & omega<=2 & pure zero-correction 2M_ch-C1_ch=pi_ch (305/305 exact, 100% retention on E=4 mod 6), disjoint #052 pure-P2 bilinear partition, & anchored sub-wheel + 2-Ray Bonf mirror floor (16.9x-45.2x vs blind W_13)",
+      "status": "PROVED_v3.77_SEALED",
       "depends_on": ["S1.7", "S2.G1"]
     },
     {
@@ -190,9 +195,9 @@
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single-Chart Q_Pacc, #052 Disjoint-LPF C1-M, PairInventory, 23# Anchored Wheel and 2-Ray Bonferroni (v3.64-v3.71, 0 R/C)",
-      "set_definition": "Q_Pacc(N,b) on C5/C3; #052 chiLPF disjoint partition of C1-M + cofactor doubling; high-LPF q>cbrt(N^2+2N) pure semiprime (0 triprimes); exact sqrt(N) 2M-C1-Q_pow = pi_chart - 2|w=3|; PairInventory 2m=tau & Ouroboros 4-rail recovery; Squarorial 900 immunity; phase-anchored 23# wheel (3.15x vs blind) + exact 2-Ray Bonferroni + v3.71-GUARD-LEG-01",
-      "status": "PROVED_v3.71_SEALED",
+      "name": "Single-Chart Q_Pacc, Open-Shell Cube-Root Extinction (2M-C1=pi_chart), Bilateral 2N^2 Join & Phase-Free Anchored/2-Ray Short-Prog I_p (v3.64-v3.75, 0 R/C)",
+      "set_definition": "Q_Pacc(N,b) on C5/C3; #052 chiLPF disjoint partition; v3.73-v3.75 open-shell (N^2,(N+1)^2) cube-root automatic squarefreeness & 0-triprime extinction -> pure 2M-C1=pi_chart (254/254 exact), bilateral ((N-1)^2,N^2) U (N^2,(N+1)^2) extinction (0 cross-arm collisions, 4M-C1--C1+=pi-+pi+ & Goldbach 2N^2 join), cube-root b-rough cofactor primality, & phase-free anchored sub-wheel + 2-Ray Bonf sound screenedOpenPairs2x receiver (225x-1,757x vs blind W_13)",
+      "status": "PROVED_v3.75_SEALED",
       "depends_on": ["S1.5", "S1.7", "S2.L2"]
     },
     {
@@ -208,66 +213,66 @@
       "id": "S2.T1",
       "layer": 2,
       "track": "TwinPrimes",
-      "name": "Zero-Tail Bypass, Cross-Arm #052 Zero Crosstalk, 4th-Root Bilateral Conservation, and Localized [p_n^2, p_{n+1}^2) 2-Ray Bonf (v3.68-v3.72, 68/68 zero-debt)",
-      "set_definition": "growth (all p>=5); Zero-Tail 4-channel (3->2); 15/15 tilt certs; physicalMergePartition 2m cap; bilateral (R5,R7) bSafeTwin & Species-Tower Joins; v3.72 cross-arm chiLPF(x,q)*chiLPF(x+2,q)=0, bilateral 4th-root conservation 3M-C1,5-C1,3-Q5-Q3=pi5+pi3-M-2(|w5=3|+|w3=3|), Squarorial 900, & localized 2-Ray Bonf breaking 59/59 primorial saturation",
-      "status": "PROVED_v3.72_SEALED",
+      "name": "Zero-Tail Bypass, Open (p1^2,p2^2) Cube-Root Cofactor Primality, Cross-Arm #052 Zero Crosstalk & Pure-P2 Anchored/2-Ray Bridge (v3.68-v3.77, 70/70 zero-debt)",
+      "set_definition": "growth (all p>=5); Zero-Tail 4-channel (3->2); 15/15 tilt certs; physicalMergePartition 2m cap; bilateral (R5,R7) bSafeTwin; v3.77 open (p1^2,p2^2) automatic b-rough cofactor primality (35,672/35,672 prime across 163/163 windows), mod-6 cofactor locks (u=5q,q mod 6), #052 cross-arm zero crosstalk, disjoint pure-P2 bilinear semiprime partition (M_open-sum(|H_q^5|+|H_q^3|)=pi5+pi3-M_open<=pi_twin), & anchored sub-wheel + 2-Ray Bonf (3.40x-4.22x vs blind W_13)",
+      "status": "PROVED_v3.77_SEALED",
       "depends_on": ["S1.3", "S1.7"]
     },
     {
       "id": "S2.R1",
       "layer": 2,
       "track": "DirectRH_GRH",
-      "name": "#085 Crescent, Concrete 23#/29#/31#/37# Strips + Node-Tuning Law (v3.72-GUARD-RH-01), and Burner3->Burner34 kappaLaguerreRay Linear-n Hyperbolicity (v3.68-v3.72, 524 Compiled R/C mods)",
-      "set_definition": "u(s)=1-1/s; zero-hypothesis log(23#/29#/31#/37#) brackets & concrete strips [0.5048..0.5025,1] + unlucky 37#@0.5090 (base<=6/10) + universal 48/(L*r^2) decay & L*r=6k*pi node vanishing; all-d Burner3->Burner34 kappaLaguerreRay linear-n (n>=c*d, c>7/6) HasPosStieltjesChain -> IsHyperbolicRealPoly + top-2 boundary separation + GORZ box (<=81/800 < 5/3 even at T=2)",
-      "status": "PROVED_v3.72_SEALED",
+      "name": "#085 Crescent, 43#@0.5018 Strip + Abel-Stieltjes FTC Zero-Tail Discharge (Witness #19 Cured), & Exact 1D M=n+d Central-Moment Invariance T<=2 Box (Witness #21 Cured, 526 Compiled R/C mods)",
+      "set_definition": "u(s)=1-1/s; concrete strips 23#@0.5048..43#@0.5018 (37.10<log(43#)<37.13, L<=60 bracket) + Abel-Stieltjes FTC tail discharge curing v3.74-GUARD-RH-01 on 31# (0.03906) & 43# (0.03768) < 0.04323 at T200=396.38; exact algebraic M=n+d 1D Tschirnhaus central-moment invariance (max_err=1.96e-95 up to d=80,n=120) + gorz_allM_T2_box_kappa_ray_c52 (T<=2 -> kappa<=671/360) curing v3.75-GUARD-GRH-01 & proving forall d>=2, n>=(5/2)*d hyperbolicity from 1D M=n+d bounds",
+      "status": "PROVED_v3.75_SEALED",
       "depends_on": ["S1.4", "S1.2"]
     },
     {
       "id": "S2.PB",
       "layer": 2,
       "track": "ClosedLandmarks",
-      "name": "Colton OEIS A111291 (All n) and Centralized Peg Board Master Tracker (168 Targets + 8 Upgrades, Sprint #33)",
-      "set_definition": "colton_conjecture (forall n : N, 26 mods, 0 PNT, 0 native_decide); Peg Board 140 Solved/Variant + 28 Open Foundations + 8 Circle-Back Deep Upgrades (Sprint #33: #165 Dilworth, #166 Sauer-Shelah-Perles+Pajor, #167 Bollobas+LYM, #168 Konig+Hall)",
-      "status": "PROVED_v3.70_SEALED",
+      "name": "Colton OEIS A111291 (All n) and Centralized Peg Board Master Tracker (172 Targets + 12 Deep Upgrades, Sprint #34 & Circle-Back Round 3)",
+      "set_definition": "colton_conjecture (forall n : N, 26 mods, 0 PNT, 0 native_decide); Peg Board Milestone 172+12: 144 Solved/Variant + 28 Open Foundations + 12 Circle-Back Deep Upgrades (Sprint #34: #169 EGZ, #170 Vizing, #171 Brooks, #172 Friendship; Round 3: #111+ Cerny-Kari, #129+ Odd-m Alon-Tarsi, #156+ Erdos 1947 Ramsey, #164+ General Kst)",
+      "status": "PROVED_v3.76_SEALED",
       "depends_on": ["S1.1", "S1.2", "S1.5"]
     }
   ],
   "hard_stop_frontier": {
     "date": "2026-12-17",
-    "version": "v3.72.0",
-    "summary": "All layers S0.* through S2.* (172 canonical + 1,430 research = 1,602 compiled Lean 4.36 files, 0 forbidden tokens, passed=True under --strict-mathlib --audit-research, Stove Clock 1/0/0/0) are formally proved and indexed into Crystal Caverns v2.2 Librarian Shelf (all_gates_green=true, 5/5 zero-debt, 17 firewalled witnesses, 1,607 EFT mods, 40,085 EFT decls, 71,321 v2 public skeletons). All 4 flagship global conjectures remain honestly OPEN; crossing to End Goals requires the exact remaining compiled Lean obligations below.",
+    "version": "v3.77.0",
+    "summary": "All layers S0.* through S2.* (172 canonical + 1,447 research = 1,619 compiled Lean 4.36 files, 0 forbidden tokens, passed=True under --strict-mathlib --audit-research, Stove Clock 2/0/0/2) are formally proved and indexed into Crystal Caverns v2.3 Complexity-Hardened Librarian Shelf (11 MCP tools, 54,175 Prop 3.1 typed-binder canonical keys, 17 bounded-arity finite truth-table keys, 113 guardrails audited, 21/21 firewalled witnesses live-resolved, 12/12 0xFF tombstones covered, 1,624 EFT mods, 40,512 EFT decls, 71,576 v2.3 public skeletons). All 4 flagship global conjectures remain honestly OPEN; crossing to End Goals requires the exact remaining compiled Lean obligations below.",
     "open_gaps": [
       {
         "id": "GAP-G1",
         "track": "Goldbach",
         "depends_on": ["S2.G2"],
         "unlocks": "END-G",
-        "missing_predicate": "exists T, forall M, 223093290 < 2*M -> ResidualMidpoint M -> RemainingRoom T (2*M) in goldbach_zerosieve_o1_plus_condX1_rowspace_receiver, or uniform positive lower bound on goldbachQuadCappedScore / mirror Species Annihilator Tower",
-        "primary_mechanism": "CondX1 Row-Space Dual + signed_mass_cs + square-immune R5/R7/R11 bSafeMirror + Level-1/2/3 Mirror Species Tower + chiral chi4 transfer"
+        "missing_predicate": "exists T, forall M, 223093290 < 2*M -> ResidualMidpoint M -> RemainingRoom T (2*M) in goldbach_zerosieve_o1_plus_condX1_rowspace_receiver, OR uniform sum_{p in (b, sqrt(E)]} ub(p) < M_ch on the zero-square chiralNoSq pure-P2 mirror carrier (2M_ch - C1_ch = pi_ch)",
+        "primary_mechanism": "CondX1 Row-Space Dual + 3-Pair Mod-12 chiralNoSq zero-square extinction + #052 disjoint pure-P2 bilinear mirror partition + anchored/2-Ray short-prog I_p + chiral chi4"
       },
       {
         "id": "GAP-L1",
         "track": "Legendre",
         "depends_on": ["S2.L3", "S2.L4"],
         "unlocks": "END-L",
-        "missing_predicate": "Uniform short-progression I_p rough-count / quadEnergy < 251.96 (sqrt) or < 161.97 (cbrt) + 0 < quadCount (hrho discharged unconditionally!), OR uniform positive lower bound on 2M-C1-Q_pow / 8M-5C1+2C2-3Q_pow / 64M-43C1+22C2-6C3-21Q_pow, OR ConicPairs uniform supply",
-        "primary_mechanism": "#010/#013 screened lag transposition + dynamic 19# twin-admissible lag bound (15.27x tighter), Exact-Species Lattice-Annulus Annihilator Tower, LegendreConicPairs, and #163/#172 wave handoff"
+        "missing_predicate": "Uniform short-progression I_p rough-count / quadEnergy < 251.96 (sqrt) or < 161.97 (cbrt) + 0 < quadCount (hrho discharged unconditionally!), OR uniform pure headroom C1 < 2M on the open-shell cube-root zero-correction carrier (2M - C1 = pi_chart), OR ConicPairs uniform supply",
+        "primary_mechanism": "Open-shell cube-root extinction (Q_pow=0, 0 triprimes) + bilateral 2N^2 join + #052 disjoint-LPF partition + phase-free anchored sub-wheel & 2-Ray Bonf short-prog I_p + #163/#172 wave handoff"
       },
       {
         "id": "GAP-T1",
         "track": "TwinPrimes",
         "depends_on": ["S2.T1"],
         "unlocks": "END-T",
-        "missing_predicate": "Uniform localized sink + no-tail contract (TwoObligationRows) on [p_n^2, p_{n+1}^2) in twins_of_two_obligation_rows, or uniform positive lower bound on bilateral (R5,R7) Species-Tower Join (twinLinJoin/twinQuadJoin/twinCubJoin)",
-        "primary_mechanism": "physicalMergePartition 2m kill-budget + 2-residue mod-p pigeonhole cap (6g = +-2 mod p) + bilateral (R5,R7) bSafeTwin + Level-1/2/3 Species Join"
+        "missing_predicate": "Uniform localized sink + no-tail contract (TwoObligationRows) on (p_n^2, p_{n+1}^2) in twins_of_two_obligation_rows, OR uniform sum_{q in (b, p1]} (ub5 q + ub3 q) < M_open on the open (p1^2, p2^2) pure-P2 bilinear carrier",
+        "primary_mechanism": "Open (p1^2,p2^2) cube-root b-rough cofactor primality + #052 cross-arm zero crosstalk + mod-6 cofactor locks + anchored sub-wheel & 2-Ray Bonf + bilateral (R5,R7) Species Join"
       },
       {
         "id": "GAP-R1",
         "track": "DirectRH_GRH",
         "depends_on": ["S2.R1"],
         "unlocks": "END-R",
-        "missing_predicate": "Direct RH: uniform non-circular |H_ratio(s)| lower bound & packet room as sigma -> 1/2+. GRH/ERH: uniform analytic d >= 11 cumulant-to-Stieltjes closeness down to linear n >= c*d, symbolic-H Weil positivity, and lone D_exc",
-        "primary_mechanism": "All-odd-m EM annihilation + Two-Band 23#/29#/31# continuous-strip relative sideband absorption + all-(c,delta) linear Direct Stieltjes realization + #085 Crescent"
+        "missing_predicate": "Direct RH: formalizing explicit finite zero locations in Lean (T0 ~ 396), uniform packet room, & non-circular |H_ratio(s)| lower bound as sigma -> 1/2+. GRH/ERH: uniform analytic 1D M >= 28 Riemann Xi top-6 bounds + eps_R <= 1/100 feeding hyperbolic_of_top6_1d_box_T2_c52, symbolic-H Weil positivity, and lone D_exc",
+        "primary_mechanism": "43#@0.5018 strip + Abel-Stieltjes FTC zero-tail discharge (Witness #19 cured) + exact 1D M=n+d central-moment invariance & T<=2 671/360 box (Witness #21 cured, n>=(5/2)*d) + #085 Crescent"
       }
     ]
   },
