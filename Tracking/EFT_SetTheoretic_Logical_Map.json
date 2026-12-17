@@ -2,21 +2,21 @@
   "schema_version": "2.0.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-17",
-  "installed_version": "v3.69.0",
-  "target_tracking_drop_in_version": "v3.69.0",
+  "installed_version": "v3.70.0",
+  "target_tracking_drop_in_version": "v3.70.0",
   "lean_baseline": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "canonical_modules": 172,
     "canonical_pure_discrete": 157,
     "canonical_compiled_RC": 15,
-    "research_modules": 1417,
-    "research_zero_debt": 1274,
+    "research_modules": 1425,
+    "research_zero_debt": 1282,
     "research_baselined_lia": 143,
-    "total_compiled_lean_files": 1589,
+    "total_compiled_lean_files": 1597,
     "spine_breakdown": {
-      "Goldbach_Research": 820,
-      "TwinPrimes_Research": 66,
-      "RiemannHypothesis_Research": 521,
+      "Goldbach_Research": 826,
+      "TwinPrimes_Research": 67,
+      "RiemannHypothesis_Research": 522,
       "Goldbach_AnalyticLegacy": 10
     },
     "forbidden_tokens_repo_wide": 0,
@@ -25,24 +25,24 @@
     "strict_audit_passed": true
   },
   "crystal_caverns_v2_shelf": {
-    "eft_modules": 1594,
-    "eft_decls": 39903,
-    "eft_edges": 92849,
-    "total_lean_decls_4_shelves": 143006,
-    "v2_overlay_public_decls": 71168,
+    "eft_modules": 1602,
+    "eft_decls": 39980,
+    "eft_edges": 93008,
+    "total_lean_decls_4_shelves": 143083,
+    "v2_overlay_public_decls": 71232,
     "py_lean_xref_edges": 5474,
     "roadmap_nodes": 77,
     "roadmap_gems": 23,
     "replay_witnesses": 12,
     "new_tombstones": 0,
-    "checksum_manifest": "EFT_Precomputed_Space/theorem_crystal/SHA256SUMS_v369.txt"
+    "checksum_manifest": "EFT_Precomputed_Space/theorem_crystal/SHA256SUMS_v370.txt"
   },
-  "stove_clock_v369": {
+  "stove_clock_v370": {
     "max_allowed_idle": 2,
     "Legendre": 0,
-    "Goldbach": 1,
-    "TwinPrimes": 1,
-    "DirectRH_GRH": 1
+    "Goldbach": 0,
+    "TwinPrimes": 0,
+    "DirectRH_GRH": 0
   },
   "flagship_closure_booleans": {
     "uniform_all_E_goldbach_closed": false,
@@ -53,8 +53,8 @@
   },
   "closed_landmarks": {
     "colton_oeis_A111291_all_n": true,
-    "peg_board_deduplicated_targets": 164,
-    "peg_board_solved_or_variant": 136,
+    "peg_board_deduplicated_targets": 168,
+    "peg_board_solved_or_variant": 140,
     "peg_board_open_foundations": 28,
     "peg_board_deep_upgrades": 8
   },
@@ -160,9 +160,9 @@
       "id": "S2.G2",
       "layer": 2,
       "track": "Goldbach",
-      "name": "Square-Immune R5/R7/R11 bSafeMirror, goldbachQuadCappedScore and Bandwise CS (O1) (v3.68)",
-      "set_definition": "mod12_non_square_rails; zero-gcd bSafeMirror primitivity; goldbachQuadCappedScore <= I(mirror prime) pointwise; totient q ∤ E BDH (Fano <= 0.3245); 3-band CS <= 1-band < 12/12",
-      "status": "PROVED_v3.68_SEALED",
+      "name": "Square-Immune R5/R7/R11 bSafeMirror, Bandwise CS (O1) and Exact-Species Mirror Annihilator Tower (v3.68-v3.70)",
+      "set_definition": "mod12_non_square_rails; zero-gcd bSafeMirror primitivity; goldbachQuadCappedScore <= I(mirror prime) pointwise; totient q ∤ E BDH (Fano <= 0.3245); 3-band CS <= 1-band < 12/12; Level-1/2/3 Mirror Species Annihilator Tower (exact at E<(b+1)^4, universal Level-3 <= 21*pi_mirror, v3.70-GUARD-GB-01 at omega=4, chiral chi4 transfer)",
+      "status": "PROVED_v3.70_SEALED",
       "depends_on": ["S1.7", "S2.G1"]
     },
     {
@@ -187,9 +187,9 @@
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single-Chart Q_Pacc, Exact-Species Lattice-Annulus Annihilator Tower and Screened Lag Transposition (v3.64-v3.69, 0 R/C)",
-      "set_definition": "Q_Pacc(N,b) on C5/C3; Level-1 2M-C1-Q_pow <= pi; Level-2 exact sqrt(N) 8M-5C1+2C2-3Q_pow = 3*pi_chart (ZERO upperCredit); Level-3 universal 64M-43C1+22C2-6C3-21Q_pow <= 21*pi (=21*pi at N^(2/5)); screenedOpenPairs2x L S = 2*sum lagHitCount S Delta; pure-Z chi4/chi3 |sum| <= 1",
-      "status": "PROVED_v3.69_SEALED",
+      "name": "Single-Chart Q_Pacc, Exact-Species Annihilator Tower, Screened Lag and 19# Twin-Admissible Lag Bound (v3.64-v3.70, 0 R/C)",
+      "set_definition": "Q_Pacc(N,b) on C5/C3; Level-1 2M-C1-Q_pow <= pi; Level-2 exact sqrt(N) 8M-5C1+2C2-3Q_pow = 3*pi_chart; Level-3 universal 64M-43C1+22C2-6C3-21Q_pow <= 21*pi; screenedOpenPairs2x monotonic in growing wheels W1|W2 + twin-admissible lag density (q-2)/q (15.27x tighter than flat) + v3.70-GUARD-LEG-01 soundness witness",
+      "status": "PROVED_v3.70_SEALED",
       "depends_on": ["S1.5", "S1.7", "S2.L2"]
     },
     {
@@ -205,66 +205,66 @@
       "id": "S2.T1",
       "layer": 2,
       "track": "TwinPrimes",
-      "name": "Zero-Tail 4-Channel Bypass, Post-17 Continuous Tilt, Localized [p_n^2, p_{n+1}^2) and (R5,R7) bSafeTwin Join (v3.68, 66/66 zero-debt)",
-      "set_definition": "growth (all p>=5); Zero-Tail 4-channel (3->2 obligations); 15/15 tilt certs; physicalMergePartition 2m kill-budget & 2-residue mod-p pigeonhole cap (k2-k0>=p, 6g=+-2 mod p); bilateral (R5,R7) bSafeTwin & additive join S5+S3-1 <= I(twin)",
-      "status": "PROVED_v3.68_SEALED",
+      "name": "Zero-Tail 4-Channel Bypass, Localized [p_n^2, p_{n+1}^2), (R5,R7) bSafeTwin and Bilateral Species-Tower Join (v3.68-v3.70, 67/67 zero-debt)",
+      "set_definition": "growth (all p>=5); Zero-Tail 4-channel (3->2 obligations); 15/15 tilt certs; physicalMergePartition 2m kill-budget & 2-residue mod-p pigeonhole cap; bilateral (R5,R7) bSafeTwin & Level-1/2/3 scaled bilateral Species-Tower joins twinLinJoin/twinQuadJoin/twinCubJoin (c in {1,3,21}, 0 composite overpays)",
+      "status": "PROVED_v3.70_SEALED",
       "depends_on": ["S1.3", "S1.7"]
     },
     {
       "id": "S2.R1",
       "layer": 2,
       "track": "DirectRH_GRH",
-      "name": "#085 Crescent, All-Odd-m EM Annihilation, 23# Strip Sideband and Linear-n (n>=2d) Direct Stieltjes (v3.68, 521 Compiled R/C mods)",
-      "set_definition": "u(s)=1-1/s; 13/13 real/central nonvanishing & 6/6 biquadratic closures; all-odd-m (m=2r+1) emBoundarySum=0 (K<=2r+3); analytic relative sideband absorption on 23# [0.5048,1]; GRH19b d=5..10 cover (179 boxes) + linear-n (n>=2d) Direct Stieltjes 0 < B_k over -(13/8)t^2 <= u <= 0",
-      "status": "PROVED_v3.68_SEALED",
+      "name": "#085 Crescent, All-Odd-m EM Annihilation, Two-Band 23#/29#/31# Strip Sideband and All-(c,delta) Linear Stieltjes (v3.68-v3.70, 522 Compiled R/C mods)",
+      "set_definition": "u(s)=1-1/s; 13/13 real/central nonvanishing & 6/6 biquadratic closures; all-odd-m emBoundarySum=0; Two-Band Strip Split (v3.70-GUARD-RH-01, 6.5x-18.7x eps cut) certifying 23#@0.5048, 29#@0.5038, 31#@0.5031; GRH19b d=5..10 cover (179 boxes) + all-(c,delta) linear n>=c*d Direct Stieltjes 0 < B_k (12/12 through d=35)",
+      "status": "PROVED_v3.70_SEALED",
       "depends_on": ["S1.4", "S1.2"]
     },
     {
       "id": "S2.PB",
       "layer": 2,
       "track": "ClosedLandmarks",
-      "name": "Colton OEIS A111291 (All n) and Centralized Peg Board Master Tracker (164 Targets + 8 Upgrades)",
-      "set_definition": "colton_conjecture (forall n : N, 26 mods, 0 PNT, 0 native_decide); Peg Board 136 Solved/Variant + 28 Open Foundations + 8 Circle-Back Deep Upgrades",
-      "status": "PROVED_v3.66_SEALED",
+      "name": "Colton OEIS A111291 (All n) and Centralized Peg Board Master Tracker (168 Targets + 8 Upgrades, Sprint #33)",
+      "set_definition": "colton_conjecture (forall n : N, 26 mods, 0 PNT, 0 native_decide); Peg Board 140 Solved/Variant + 28 Open Foundations + 8 Circle-Back Deep Upgrades (Sprint #33: #165 Dilworth, #166 Sauer-Shelah-Perles+Pajor, #167 Bollobas+LYM, #168 Konig+Hall)",
+      "status": "PROVED_v3.70_SEALED",
       "depends_on": ["S1.1", "S1.2", "S1.5"]
     }
   ],
   "hard_stop_frontier": {
     "date": "2026-12-17",
-    "version": "v3.69.0",
-    "summary": "All layers S0.* through S2.* (172 canonical + 1,417 research = 1,589 compiled Lean 4.36 files, 0 forbidden tokens, passed=True under --strict-mathlib --audit-research) are formally proved and indexed into Crystal Caverns v2 (1,594 EFT mods, 39,903 EFT decls, 71,168 v2 public skeletons). All 4 flagship global conjectures remain honestly OPEN; crossing to End Goals requires the exact remaining compiled Lean obligations below.",
+    "version": "v3.70.0",
+    "summary": "All layers S0.* through S2.* (172 canonical + 1,425 research = 1,597 compiled Lean 4.36 files, 0 forbidden tokens, passed=True under --strict-mathlib --audit-research, Stove Clock 0/0/0/0) are formally proved and indexed into Crystal Caverns v2.1 Librarian Shelf (1,602 EFT mods, 39,980 EFT decls, 71,232 v2 public skeletons). All 4 flagship global conjectures remain honestly OPEN; crossing to End Goals requires the exact remaining compiled Lean obligations below.",
     "open_gaps": [
       {
         "id": "GAP-G1",
         "track": "Goldbach",
         "depends_on": ["S2.G2"],
         "unlocks": "END-G",
-        "missing_predicate": "exists T, forall M, 223093290 < 2*M -> ResidualMidpoint M -> RemainingRoom T (2*M) in goldbach_zerosieve_o1_plus_condX1_rowspace_receiver, or uniform positive lower bound on goldbachQuadCappedScore",
-        "primary_mechanism": "CondX1 Row-Space Dual + signed_mass_cs + square-immune R5/R7/R11 bSafeMirror + totient q ∤ E BDH + Exact-Species Annihilator transfer"
+        "missing_predicate": "exists T, forall M, 223093290 < 2*M -> ResidualMidpoint M -> RemainingRoom T (2*M) in goldbach_zerosieve_o1_plus_condX1_rowspace_receiver, or uniform positive lower bound on goldbachQuadCappedScore / mirror Species Annihilator Tower",
+        "primary_mechanism": "CondX1 Row-Space Dual + signed_mass_cs + square-immune R5/R7/R11 bSafeMirror + Level-1/2/3 Mirror Species Tower + chiral chi4 transfer"
       },
       {
         "id": "GAP-L1",
         "track": "Legendre",
         "depends_on": ["S2.L3", "S2.L4"],
         "unlocks": "END-L",
-        "missing_predicate": "Uniform short-progression I_p rough-count / quadEnergy < 251.96 (sqrt) or < 161.97 (cbrt) + 0 < quadCount (hrho now discharged unconditionally in v3.69.0!), OR uniform positive lower bound on 2M-C1-Q_pow / 8M-5C1+2C2-3Q_pow / 64M-43C1+22C2-6C3-21Q_pow, OR ConicPairs uniform supply",
-        "primary_mechanism": "#010/#013 screened lag transposition (screenedOpenPairs2x_eq_two_mul_sum_lagHits), Exact-Species Lattice-Annulus Annihilator Tower, LegendreConicPairs, and #163/#172 wave handoff"
+        "missing_predicate": "Uniform short-progression I_p rough-count / quadEnergy < 251.96 (sqrt) or < 161.97 (cbrt) + 0 < quadCount (hrho discharged unconditionally!), OR uniform positive lower bound on 2M-C1-Q_pow / 8M-5C1+2C2-3Q_pow / 64M-43C1+22C2-6C3-21Q_pow, OR ConicPairs uniform supply",
+        "primary_mechanism": "#010/#013 screened lag transposition + dynamic 19# twin-admissible lag bound (15.27x tighter), Exact-Species Lattice-Annulus Annihilator Tower, LegendreConicPairs, and #163/#172 wave handoff"
       },
       {
         "id": "GAP-T1",
         "track": "TwinPrimes",
         "depends_on": ["S2.T1"],
         "unlocks": "END-T",
-        "missing_predicate": "Uniform localized sink + no-tail contract (TwoObligationRows) on [p_n^2, p_{n+1}^2) in twins_of_two_obligation_rows, or uniform positive lower bound on additive (R5,R7) join S5 + S3 - 1",
-        "primary_mechanism": "physicalMergePartition 2m kill-budget + 2-residue mod-p pigeonhole cap (6g = +-2 mod p) + bilateral (R5,R7) bSafeTwin"
+        "missing_predicate": "Uniform localized sink + no-tail contract (TwoObligationRows) on [p_n^2, p_{n+1}^2) in twins_of_two_obligation_rows, or uniform positive lower bound on bilateral (R5,R7) Species-Tower Join (twinLinJoin/twinQuadJoin/twinCubJoin)",
+        "primary_mechanism": "physicalMergePartition 2m kill-budget + 2-residue mod-p pigeonhole cap (6g = +-2 mod p) + bilateral (R5,R7) bSafeTwin + Level-1/2/3 Species Join"
       },
       {
         "id": "GAP-R1",
         "track": "DirectRH_GRH",
         "depends_on": ["S2.R1"],
         "unlocks": "END-R",
-        "missing_predicate": "Direct RH: uniform non-circular |H_ratio(s)| lower bound & packet room as sigma -> 1/2+. GRH/ERH: uniform analytic d >= 11 cumulant-to-Stieltjes closeness down to linear n >= 2d, symbolic-H Weil positivity, and lone D_exc",
-        "primary_mechanism": "All-odd-m EM annihilation + 23# continuous-strip relative sideband absorption + linear-n Direct Stieltjes realization + #085 Crescent"
+        "missing_predicate": "Direct RH: uniform non-circular |H_ratio(s)| lower bound & packet room as sigma -> 1/2+. GRH/ERH: uniform analytic d >= 11 cumulant-to-Stieltjes closeness down to linear n >= c*d, symbolic-H Weil positivity, and lone D_exc",
+        "primary_mechanism": "All-odd-m EM annihilation + Two-Band 23#/29#/31# continuous-strip relative sideband absorption + all-(c,delta) linear Direct Stieltjes realization + #085 Crescent"
       }
     ]
   },
