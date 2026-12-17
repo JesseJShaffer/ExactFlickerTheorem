@@ -1,26 +1,26 @@
-# ExactFlickerTheorem — Centralized Peg Board Master Tracker (`v3.63.0`)
+# ExactFlickerTheorem — Centralized Peg Board Master Tracker (`v3.66.0`)
 
-**Updated:** `2026-12-16` · **Kernel Release:** **`v3.63.0`** · **Single Source of Truth for All Peg Board Targets (`#1–#160` + `8` Circle-Back Deep Upgrades)**  
+**Updated:** `2026-12-16` · **Kernel Release:** **`v3.66.0`** · **Single Source of Truth for All Peg Board Targets (`#1–#164` + `8` Circle-Back Deep Upgrades)**  
 **Front Door:** [00_Tracking_Index.md](00_Tracking_Index.md) · [Closures.MD](Closures.MD) · [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md)
 
-> **Purpose:** One unified, strictly numerical (`#1 → #160`) quick-review registry consolidating every promoted Peg Board module and Circle-Back upgrade across `Goldbach/Research/AdditionalProofs/`, `Goldbach/Research/PegBoard/`, `RiemannHypothesis/Research/AdditionalProofs/`, `RiemannHypothesis/Research/PegBoard/`, and `RiemannHypothesis/Research/ColtonClosure/`. Every entry is an independent Lean `4.36.0` formalization passing `-D warningAsError=true`, `leanchecker`, and `#print axioms ⊆ {propext, Classical.choice, Quot.sound}` (`0` forbidden tokens, `0` duplicate upstream targets).
+> **Purpose:** One unified, strictly numerical (`#1 → #164`) quick-review registry consolidating every promoted Peg Board module and Circle-Back upgrade across `Goldbach/Research/AdditionalProofs/`, `Goldbach/Research/PegBoard/`, `RiemannHypothesis/Research/AdditionalProofs/`, `RiemannHypothesis/Research/PegBoard/`, and `RiemannHypothesis/Research/ColtonClosure/`. Every entry is an independent Lean `4.36.0` formalization passing `-D warningAsError=true`, `leanchecker`, and `#print axioms ⊆ {propext, Classical.choice, Quot.sound}` (`0` forbidden tokens, `0` duplicate upstream targets).
 
 ---
 
-## 1. Quick-Review Summary (`v3.63.0`)
+## 1. Quick-Review Summary (`v3.66.0`)
 
 | Category | Count | Tiers | Spine Split | Honest Global Scope |
 |---|---:|---|---|---|
-| **Solved Upstream Formalizations (`#1–#100`, `#129–#160`)** | **`132`** | `TL` (Top-Level Solved/Closed), `VAR` (Solved Named Variant / Sub-Theorem) | `95` Pure `ℕ`/`ℤ`/`ℚ` · `37` `ℝ`/`ℂ` | Each Lean theorem unconditionally proves the stated `TL` or `VAR` result; parent conjectures marked `(Global OPEN)` remain open globally. |
+| **Solved Upstream Formalizations (`#1–#100`, `#129–#164`)** | **`136`** | `TL` (Top-Level Solved/Closed), `VAR` (Solved Named Variant / Sub-Theorem) | `99` Pure `ℕ`/`ℤ`/`ℚ` · `37` `ℝ`/`ℂ` | Each Lean theorem unconditionally proves the stated `TL` or `VAR` result; parent conjectures marked `(Global OPEN)` remain open globally. |
 | **Open-Conjecture Structural Foundations (`#101–#128`)** | **`28`** | `OPEN-FND` (`26`), `VAR+FND` (`2`: `#110` path burning, `#112` Sauer–Spencer 1978) | `28` Pure `ℕ`/`ℤ`/`ℚ` · `0` `ℝ`/`ℂ` | All `28` global conjectures remain **OPEN**; modules formalize classical reductions, cascades, exclusions, and exact sharpness families. |
-| **Total Deduplicated Peg Board Targets (`#1–#160`)** | **`160`** | **`132` Solved/Variant + `28` Open Foundations** | **`123` Pure `ℕ`/`ℤ`/`ℚ` · `37` `ℝ`/`ℂ`** | `0` duplicate upstream IDs; `0` global overclaims. |
+| **Total Deduplicated Peg Board Targets (`#1–#164`)** | **`164`** | **`136` Solved/Variant + `28` Open Foundations** | **`127` Pure `ℕ`/`ℤ`/`ℚ` · `37` `ℝ`/`ℂ`** | `0` duplicate upstream IDs; `0` global overclaims. |
 | **Promoted Circle-Back Deep Upgrades (Rounds 1 & 2)** | **`+8` modules** | `UPGRADE` (`#107+`, `#114+`, `#128+`, `#131+`, `#134+`, `#139+`, `#154+`, `#155+`) | `8` Pure `ℕ`/`ℤ`/`ℚ` · `0` `ℝ`/`ℂ` | Replaces partial baselines with exact full-family theorems (`4,446` lines, `48` public theorems); global open conjectures remain **OPEN**. |
 
 *Notation:* **`TL`** = Top-Level Solved / Closed (Proved or Disproved) · **`VAR`** = Proved Named Variant / Bound / Sub-Theorem · **`VAR+FND`** = Open Foundation + Unclaimed Solved Variant · **`OPEN-FND`** = Structural Foundation on an Open Conjecture · **`UPGRADE`** = Circle-Back Deep Upgrade Module · `GB/AP` = `Goldbach/Research/AdditionalProofs/` · `GB/PB` = `Goldbach/Research/PegBoard/` · `RH/AP` = `RiemannHypothesis/Research/AdditionalProofs/` · `RH/PB` = `RiemannHypothesis/Research/PegBoard/`.
 
 ---
 
-## 2. Consolidated Numerical Master Board (`#1` → `#160`)
+## 2. Consolidated Numerical Master Board (`#1` → `#164`)
 
 | # | Upstream Target | Conjecture Status | Tier | Formalization Summary (Unconditional Lean 4.36) | Spine | Module |
 |---:|---|---|:---:|---|:---:|---|
@@ -162,6 +162,10 @@
 | `#158` | Erdős `#1` | Solved Variant *(Global OPEN · v3.63.0)* | `VAR` | **Erdős–Moser (1955):** exact variance identity, `4^n - 1 ≤ 3∑a² ≤ 3nN²`, Conway–Guy `{3,5,6,7}` | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard158_Erdos1DistinctSubsetSums.lean` |
 | `#159` | Erdős `#30` | Solved Variant *(Global OPEN · v3.63.0)* | `VAR` | **Erdős–Turán (1941) / Lindström (1969):** `M\|A\|² ≤ (N+M-1)(\|A\|+M-1)` & `\|A\| ≤ √N + ∜N + 2` | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard159_Erdos30SidonErdosTuranLindstrom.lean` |
 | `#160` | Erdős `#20` | Solved Variant *(Global OPEN · v3.63.0)* | `VAR` | **Milestone `#160`** — **Erdős–Rado (1960) Sunflower Lemma** (`k!(r-1)^k < \|F\|`) + sharp `(r-1)^k` bound | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard160_Erdos20SunflowerLemma.lean` |
+| `#161` | Schur's Theorem (1916) | **Proven (TL)** *(v3.66.0)* | `TL` | **Schur (1916):** multicolor Ramsey triangle `ramseyTri r ≤ 3·r!`, monochromatic `x + y = z`, sharp `(3^r - 1)/2` sum-free partition, exact `S(1) = 1` & `S(2) = 4` | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard161_SchurMonochromaticSum.lean` |
+| `#162` | Erdős–Ko–Rado (1961) | **Proven (TL)** *(v3.66.0)* | `TL` | **Erdős–Ko–Rado (1961)** via **Katona (1972)** cyclic permutation method (`≤ k` intersecting arcs) → `\|F\| ≤ C(n-1, k-1)` + sharp star family | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard162_ErdosKoRadoIntersecting.lean` |
+| `#163` | Erdős–Szekeres (1935) | **Proven (TL)** *(v3.66.0)* | `TL` | **Erdős–Szekeres (1935)** monotone subsequence theorem via **Seidenberg (1959)** computable DP pigeonhole on `Fin (r·s + 1)` + sharp `r·s` block-descending grid | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard163_ErdosSzekeresMonotoneSubseq.lean` |
+| `#164` | Kővári–Sós–Turán (1954) | Solved Variant *(v3.66.0)* | `VAR` | **Kővári–Sós–Turán (1954):** pure-`ℕ` `K_{2,t}`-free bipartite cherry double-counting `E(E-m) ≤ (t-1)mn(n-1)` + sharp `ZMod p` affine-plane `p³`-edge `K_{2,2}`-free witness | `ℕ/ℤ/ℚ` | `GB/AP/PegBoard164_KovariSosTuranBipartite.lean` |
 
 ---
 
@@ -184,6 +188,6 @@ Deep structural upgrades to eight previously partial Peg Board entries (preservi
 
 ## 4. Verification & Maintenance Contract
 
-- **Deduplication:** Every entry `#1–#160` is strictly unique (zero upstream `FormalConjectures` overlap); `8` circle-back upgrades carry explicit `+` tags and do not inflate the `160` target tally.
-- **Unscored Conditional Archive (`research/` only, NOT in `160`):** Erdős `#405` (`(p-1)! + a^{p-1} = p^k`, conditional on Baker/Yu 2-adic bound).
+- **Deduplication:** Every entry `#1–#164` is strictly unique (zero upstream `FormalConjectures` overlap); `8` circle-back upgrades carry explicit `+` tags and do not inflate the `164` target tally.
+- **Unscored Conditional Archive (`research/` only, NOT in `164`):** Erdős `#405` (`(p-1)! + a^{p-1} = p^k`, conditional on Baker/Yu 2-adic bound).
 - **Kernel Hygiene:** Every promoted module passes `lake build`, `leanchecker`, `-D warningAsError=true`, `0` forbidden tokens, and `#print axioms ⊆ {propext, Classical.choice, Quot.sound}`.

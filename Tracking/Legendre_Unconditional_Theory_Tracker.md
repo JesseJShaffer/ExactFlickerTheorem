@@ -1,7 +1,7 @@
-# Legendre Conjecture — Projected Closure Theory Tracker & Workbench (`v3.21`)
+# Legendre Conjecture — Projected Closure Theory Tracker & Workbench (`v3.66.0`)
 
-**Status:** Active Burner 2 Workbench (`v3.21` sealed; pure discrete `#124`–`#128`, `#143`, `#160`–`#172` + Stage-11/PairedContinuation & Stage-10 Legendre bridges; `uniform_all_N_legendre_closed = false`)  
-**Front Doors:** [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md) · [Closures.MD](Closures.MD) · [Master_Guardrail_Registry.md](Master_Guardrail_Registry.md) · [00_Tracking_Index.md](00_Tracking_Index.md) · [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md)
+**Status:** Active Burner 2 Workbench (`v3.66.0` sealed; pure discrete `#124`–`#128`, `#143`, `#160`–`#172` + **`233` promoted pure-discrete Legendre/CubicRSC research modules** incl. `v3.63` `WFKHGDRCBXL` [`106` mods], `LemniscateOuroboros` [`3` mods], & `v3.64–v3.65` `LegendreFirstOwner` hardening [`5` mods: `BandwiseHarmonicInversion`, `PhysicalSharedExtinction`, `FixedParentChartHarmonic`, `OuroborosReciprocalCollisionIdentity`, `ReciprocalDyadicYTrimOpen`]; `uniform_all_N_legendre_closed = false`)  
+**Front Doors:** [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md) · [Closures.MD](Closures.MD) · [Next_Runs_Planning_Note.md](Next_Runs_Planning_Note.md) · [Master_Guardrail_Registry.md](Master_Guardrail_Registry.md) · [00_Tracking_Index.md](00_Tracking_Index.md) · [Goldbach_Unconditional_Theory_Tracker.md](Goldbach_Unconditional_Theory_Tracker.md)
 
 > **Native EFT Rule (`GEMINI.md §1.6`):**  
 > Never regress to bare odd-number terminology or classical rough subtraction `|HeadRough| - ∑ cap(q)` (`R50-DRIFT-RETIRE-HEADROUGH`). Every Legendre proof-seeking probe MUST build directly on disjoint Pvens `q > 2` and active native EFT mechanisms (`#163` `R_{pd}` phase-shear cancellation, `#166–#167` FAPA Valuation Gram / Newton Shadow Clock, `#171` Recursive Prime Wave Bank Promotion, `#049` FTDM Timing Burau) and pass a paired `EFT-ON > EFT-OFF` ablation.

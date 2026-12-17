@@ -1,4 +1,4 @@
-# ExactFlickerTheorem — Active Mathematical Guardrails Handbook (`v3.65.0` Lean · `CrystalCaverns v2` Synced)
+# ExactFlickerTheorem — Active Mathematical Guardrails Handbook (`v3.66.0` Lean · `CrystalCaverns v2` Synced)
 
 **Updated:** `2026-12-16` · **Front Door:** [4_Burner_Stove_Tracker.md](4_Burner_Stove_Tracker.md) · [Closures.MD](Closures.MD) · [00_Tracking_Index.md](00_Tracking_Index.md) · [Proof_Path_Specsheets/00_Proof_Path_Index.md](Proof_Path_Specsheets/00_Proof_Path_Index.md)  
 **Complete Verbatim Historical 675-Row Log (`v1.0 → v3.21`):** [Archive/Master_Guardrail_Registry_Full_675_Log_v3.21_2026-12-09.md](Archive/Master_Guardrail_Registry_Full_675_Log_v3.21_2026-12-09.md)
