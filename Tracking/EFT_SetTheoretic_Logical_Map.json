@@ -2,21 +2,21 @@
   "schema_version": "2.0.0",
   "title": "ExactFlickerTheorem Set-Theoretic Construction and Logical Proof-Path Map",
   "snapshot_date": "2026-12-17",
-  "installed_version": "v3.70.0",
-  "target_tracking_drop_in_version": "v3.70.0",
+  "installed_version": "v3.71.0",
+  "target_tracking_drop_in_version": "v3.71.0",
   "lean_baseline": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "canonical_modules": 172,
     "canonical_pure_discrete": 157,
     "canonical_compiled_RC": 15,
-    "research_modules": 1425,
-    "research_zero_debt": 1282,
+    "research_modules": 1427,
+    "research_zero_debt": 1284,
     "research_baselined_lia": 143,
-    "total_compiled_lean_files": 1597,
+    "total_compiled_lean_files": 1599,
     "spine_breakdown": {
-      "Goldbach_Research": 826,
+      "Goldbach_Research": 827,
       "TwinPrimes_Research": 67,
-      "RiemannHypothesis_Research": 522,
+      "RiemannHypothesis_Research": 523,
       "Goldbach_AnalyticLegacy": 10
     },
     "forbidden_tokens_repo_wide": 0,
@@ -25,23 +25,26 @@
     "strict_audit_passed": true
   },
   "crystal_caverns_v2_shelf": {
-    "eft_modules": 1602,
-    "eft_decls": 39980,
-    "eft_edges": 93008,
-    "total_lean_decls_4_shelves": 143083,
-    "v2_overlay_public_decls": 71232,
+    "librarian_version": "v2.2",
+    "all_gates_green": true,
+    "zero_debt_reconstructions": "5/5",
+    "eft_modules": 1604,
+    "eft_decls": 40024,
+    "eft_edges": 93116,
+    "total_lean_decls_4_shelves": 143127,
+    "v2_overlay_public_decls": 71271,
     "py_lean_xref_edges": 5474,
     "roadmap_nodes": 77,
     "roadmap_gems": 23,
-    "replay_witnesses": 12,
+    "replay_witnesses": 15,
     "new_tombstones": 0,
-    "checksum_manifest": "EFT_Precomputed_Space/theorem_crystal/SHA256SUMS_v370.txt"
+    "checksum_manifest": "EFT_Precomputed_Space/theorem_crystal/SHA256SUMS_v371.txt"
   },
-  "stove_clock_v370": {
+  "stove_clock_v371": {
     "max_allowed_idle": 2,
     "Legendre": 0,
-    "Goldbach": 0,
-    "TwinPrimes": 0,
+    "Goldbach": 1,
+    "TwinPrimes": 1,
     "DirectRH_GRH": 0
   },
   "flagship_closure_booleans": {
@@ -187,9 +190,9 @@
       "id": "S2.L3",
       "layer": 2,
       "track": "Legendre",
-      "name": "Single-Chart Q_Pacc, Exact-Species Annihilator Tower, Screened Lag and 19# Twin-Admissible Lag Bound (v3.64-v3.70, 0 R/C)",
-      "set_definition": "Q_Pacc(N,b) on C5/C3; Level-1 2M-C1-Q_pow <= pi; Level-2 exact sqrt(N) 8M-5C1+2C2-3Q_pow = 3*pi_chart; Level-3 universal 64M-43C1+22C2-6C3-21Q_pow <= 21*pi; screenedOpenPairs2x monotonic in growing wheels W1|W2 + twin-admissible lag density (q-2)/q (15.27x tighter than flat) + v3.70-GUARD-LEG-01 soundness witness",
-      "status": "PROVED_v3.70_SEALED",
+      "name": "Single-Chart Q_Pacc, #052 Disjoint-LPF C1-M, PairInventory, 23# Anchored Wheel and 2-Ray Bonferroni (v3.64-v3.71, 0 R/C)",
+      "set_definition": "Q_Pacc(N,b) on C5/C3; #052 chiLPF disjoint partition of C1-M + cofactor doubling; high-LPF q>cbrt(N^2+2N) pure semiprime (0 triprimes); exact sqrt(N) 2M-C1-Q_pow = pi_chart - 2|w=3|; PairInventory 2m=tau & Ouroboros 4-rail recovery; Squarorial 900 immunity; phase-anchored 23# wheel (3.15x vs blind) + exact 2-Ray Bonferroni + v3.71-GUARD-LEG-01",
+      "status": "PROVED_v3.71_SEALED",
       "depends_on": ["S1.5", "S1.7", "S2.L2"]
     },
     {
@@ -214,9 +217,9 @@
       "id": "S2.R1",
       "layer": 2,
       "track": "DirectRH_GRH",
-      "name": "#085 Crescent, All-Odd-m EM Annihilation, Two-Band 23#/29#/31# Strip Sideband and All-(c,delta) Linear Stieltjes (v3.68-v3.70, 522 Compiled R/C mods)",
-      "set_definition": "u(s)=1-1/s; 13/13 real/central nonvanishing & 6/6 biquadratic closures; all-odd-m emBoundarySum=0; Two-Band Strip Split (v3.70-GUARD-RH-01, 6.5x-18.7x eps cut) certifying 23#@0.5048, 29#@0.5038, 31#@0.5031; GRH19b d=5..10 cover (179 boxes) + all-(c,delta) linear n>=c*d Direct Stieltjes 0 < B_k (12/12 through d=35)",
-      "status": "PROVED_v3.70_SEALED",
+      "name": "#085 Crescent, Concrete 23#/29#/31# Continuous Strips + BackwardAbel2, and All-d Quadratic-Closeness Stieltjes->Hyperbolic (v3.68-v3.71, 523 Compiled R/C mods)",
+      "set_definition": "u(s)=1-1/s; zero-hypothesis log(23#/29#/31#) brackets & concrete continuous-strip Fejer certs [0.5048,1]/[0.5038,1]/[0.5031,1] + BackwardAbel2 strip compression; all-d (d>=2, c>7/6) quadratic closeness kappa*(d/n)^2 -> HasPosStieltjesChain -> IsHyperbolicRealPoly (kappa=1/4, c=2 matching 80-digit GORZ d=11..35 max_kappa=0.1581)",
+      "status": "PROVED_v3.71_SEALED",
       "depends_on": ["S1.4", "S1.2"]
     },
     {
@@ -231,8 +234,8 @@
   ],
   "hard_stop_frontier": {
     "date": "2026-12-17",
-    "version": "v3.70.0",
-    "summary": "All layers S0.* through S2.* (172 canonical + 1,425 research = 1,597 compiled Lean 4.36 files, 0 forbidden tokens, passed=True under --strict-mathlib --audit-research, Stove Clock 0/0/0/0) are formally proved and indexed into Crystal Caverns v2.1 Librarian Shelf (1,602 EFT mods, 39,980 EFT decls, 71,232 v2 public skeletons). All 4 flagship global conjectures remain honestly OPEN; crossing to End Goals requires the exact remaining compiled Lean obligations below.",
+    "version": "v3.71.0",
+    "summary": "All layers S0.* through S2.* (172 canonical + 1,427 research = 1,599 compiled Lean 4.36 files, 0 forbidden tokens, passed=True under --strict-mathlib --audit-research, Stove Clock 0/1/1/0) are formally proved and indexed into Crystal Caverns v2.2 Librarian Shelf (all_gates_green=true, 5/5 zero-debt, 15 firewalled witnesses, 1,604 EFT mods, 40,024 EFT decls, 71,271 v2 public skeletons). All 4 flagship global conjectures remain honestly OPEN; crossing to End Goals requires the exact remaining compiled Lean obligations below.",
     "open_gaps": [
       {
         "id": "GAP-G1",
