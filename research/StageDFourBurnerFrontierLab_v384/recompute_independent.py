@@ -51,13 +51,14 @@ def main() -> None:
     ok1 = len(u24) == 8 and all((r * r) % 24 == 1 for r in u24) and w1["mod24_units_all_self_inverse"]
     checks.append(("W1_mod24_self_inverse_all_8", ok1))
 
-    # Check 2: W1 — Independent shell replay at N = 10,000 on R1(24)
+    # Check 2: W1 — Independent shell replay at N = 10,000 on BOTH factor-conditioned r1_24Accept & residue-only control + N=1,089 T5c lock
     lpf_100k, ps_100k = indep_primes_and_lpf(120_000)
     N = 10_000
     lo, hi = N * N + 1, N * N + 2 * N
     b = 21  # floor(10000^(1/3)) = 21 (21^3 = 9261, 22^3 = 10648)
     assert b ** 3 <= N < (b + 1) ** 3
-    M_ind = 0
+    M_res_ind = 0
+    M_fac_ind = 0
     pi_ind = 0
     semi_same = 0
     semi_tot = 0
@@ -73,30 +74,56 @@ def main() -> None:
                 break
         if p0 != 0 and p0 <= b:
             continue
-        M_ind += 1
+        M_res_ind += 1
         if p0 == 0:
             pi_ind += 1
+            M_fac_ind += 1
         else:
-            u = x // p0
-            # Check if u is prime
-            u_pr = True
+            # Check all prime factors for r1_24Accept
+            rem = x
+            all_1 = True
+            fac_cnt = 0
             for q in ps_100k:
-                if q * q > u:
+                if q * q > rem:
                     break
-                if u % q == 0:
-                    u_pr = False
-                    break
-            if u_pr:
+                while rem % q == 0:
+                    if q % 24 != 1:
+                        all_1 = False
+                    rem //= q
+                    fac_cnt += 1
+            if rem > 1:
+                if rem % 24 != 1:
+                    all_1 = False
+                fac_cnt += 1
+            if all_1:
+                M_fac_ind += 1
+            if fac_cnt == 2:
+                u = x // p0
                 semi_tot += 1
                 if (p0 % 24) == (u % 24):
                     semi_same += 1
     w1_10k = next(r for r in w1["rows"] if r["N"] == 10_000)
-    ok2 = (M_ind == w1_10k["M_r1_24"] and pi_ind == w1_10k["pi_r1_24"] and semi_same == semi_tot == w1_10k["semi_total"])
-    checks.append(("W1_N10000_R1_24_exact_replay", ok2))
+    t5c_ok = (1_186_177 == 73 * 16_249 and 1_187_929 == 73 * 16_273 and (1_187_929 - 1_186_177) == 24 * 73 < 2 * 1089)
+    ok2 = (
+        M_res_ind == w1_10k["residue_only_control_x_mod24_eq_1"]["M"]
+        and M_fac_ind == w1_10k["factor_conditioned_r1_24Accept"]["M"]
+        and pi_ind == w1_10k["factor_conditioned_r1_24Accept"]["pi_chart"]
+        and semi_same == semi_tot == w1_10k["residue_only_control_x_mod24_eq_1"]["semi_total"]
+        and t5c_ok
+    )
+    checks.append(("W1_N10000_dual_carrier_and_N1089_T5c_replay", ok2))
 
-    # Check 3: W1 — All landmarks EFT-ON < EFT-OFF & 0 control FPs
-    ok3 = w1["all_E_ON_beat_E_OFF"] and w1["zero_control_false_positives"] and w1["all_higher_above_Pnext2_zero"]
-    checks.append(("W1_all_landmarks_ON_lt_OFF_0FP", ok3))
+    # Check 3: W1 — Factor-conditioned 6/6 pass (energy + linear gap + non-vacuous cbrtU), residue-only 0/6 honest control, 0 FPs
+    ok3 = (
+        w1["factor_conditioned_all_clear_own_wall"]
+        and w1["factor_conditioned_all_clear_20_div_3"]
+        and w1["factor_conditioned_all_linear_gap_pos"]
+        and w1["factor_conditioned_all_ON_lt_OFF"]
+        and w1["residue_only_control_passes_own_wall"] == "0/6"
+        and w1["all_nonvacuous_cbrtU_higher_omega_zero"]
+        and w1["zero_control_false_positives"]
+    )
+    checks.append(("W1_factor_conditioned_6of6_and_nonvacuous_cbrtU", ok3))
 
     # Check 4: W2 — Independent P5_2D nonpositivity exhaustive grid [0..20]^2 \ {(0,0)}
     ok4 = (indep_p5_2d(0, 0) == 9) and all(

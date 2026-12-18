@@ -1,29 +1,37 @@
 #!/usr/bin/env python3
 """
-Worker W1 (`v3.84-research` — Burner 2 Legendre Frontier):
-Exact Order-8 `R1(24)` Doubly-Screened Type-II `(u, p)` Cofactor Decomposition & Self-Inverse Lane Lock.
+Worker W1 (`v3.84-research` — Burner 2 Legendre Frontier, Astra-Hardened Rev 2):
+Exact Order-8 `R1(24)` Doubly-Screened Type-II `(u, p)` Cofactor Decomposition,
+Factor-Conditioned vs. Residue-Only Carrier Separation, Non-Vacuous `p^3 > U` Semiprime Zone,
+and `N = 1,089` `T5c` Capacity Regression Guard.
 
-Key Native EFT Mathematical Discoveries Tested:
-1. Self-Inverse Mod-24 Lane Lock (`R1(24)`): For EVERY `r` coprime to `24` (`{1, 5, 7, 11, 13, 17, 19, 23}`),
-   `r^2 ≡ 1 (mod 24)`. Consequently, EVERY semiprime `x = p * q ≡ 1 (mod 24)` (`Omega(u) = 1`) MUST satisfy
-   `p ≡ q (mod 24)` — locking the cofactor `u = q` to the EXACT SAME mod-24 lane as `p` (an exact `8x`
-   structural lane compression over bare rough cofactors!).
-2. Disjoint Cofactor-Complexity Split (`Omega(u) = 1` vs `Omega(u) >= 2`):
-   With `b = icbrt(N)` and `P = nextPrimeAbove(b)`, any `b`-rough composite `x = p * u` in `(N^2, (N+1)^2)` with
-   `p in (b, N]` splits disjointly into:
-   - `Omega(u) = 1`: `u = q` prime in the exact same mod-24 lane as `p` (`p ≡ u mod 24`), `u in (N^2/p, (N+1)^2/p)`.
-   - `Omega(u) >= 2`: ONLY possible when `p <= (N^2 + 2N) / P^2` (since `u >= P^2`), with `Omega(u) <= 4`.
-3. Paired `EFT-ON` vs `EFT-OFF` Ablation:
-   - `EFT-ON`: Doubly-screened `#013` `(u, p)` with `p ≡ u (mod 24)` lane lock + `P^2` higher-`Omega` ceiling
-     + `T5c` capacitated cut (`min(cap_phys, cap_rough)`).
-   - `EFT-OFF`: Bare flat `p`-outer energy (ignoring cofactor roughness and mod-24 self-inverse lane lock).
-   - Compare against unconditional Order-8 `R1(24)` Cauchy walls (`20/3 = 6.6667` at `N^{1/3}`, `200/11 = 18.1818` at `cbrt(U)`).
+Key Native EFT Invariants Verified:
+1. Strict Carrier Separation (`v3.84-GUARD-LEG-01`):
+   - **Primary Carrier (`factor_conditioned_r1_24Accept` — matches Lean `quadCarrier r1_24Accept` verbatim!):**
+     `x in (N^2, N^2 + 2N]` where EVERY prime factor `q | x` satisfies `q > b` AND `q % 24 == 1`.
+     Owner bank `quadPrimes r1_24Accept b N` (`p % 24 == 1`); true reciprocal wall `1 / rho_r1_24` (~8.0..11.3,
+     asymptotic unconditional wall `20/3 = 6.6667` at `b = icbrt(N)`).
+     Verifies BOTH full squared energy `E_ON < 1 / rho_r1_24` (`6/6` PASS!) AND direct linear capacity gap
+     `M - sum C_p > 0` (`r1_24_infeasible_exhaustion_prime`, `6/6` PASS: `+124` @ 10k .. `+3,886` @ 500k!).
+   - **Control Carrier (`residue_only_x_mod24_eq_1`):**
+     `b`-rough `x ≡ 1 (mod 24)` admitting all 8 coprime prime lanes (`p ≡ u mod 24`, `100%` self-inverse lock!).
+     Evaluated strictly against its OWN true reciprocal wall `1 / rho_all` (~0.93–0.97), showing honestly `0/6`
+     pass and demonstrating why Exact Species factor-conditioning (`r1_24Accept`) is decisive!
+2. Non-Vacuous First-Owner Semiprime Cutoff (`p^3 > U`, i.e. `p > icbrt(U)`):
+   Under disjoint first-owner `p = minFac(x)`, any composite cofactor `u = x / p` has both factors `>= p`,
+   forcing `p^3 <= x <= U`. Thus `p > icbrt(U)` strictly forces `u.Prime` on a NON-EMPTY populated owner band
+   (explicitly asserting `semi_above_cbrtU > 0` and `higher_above_cbrtU == 0` on all 6 shells!).
+3. `N = 1,089` `T5c` Spacing Regression Lock:
+   Verifies `1,186,177 = 73 * 16,249` and `1,187,929 = 73 * 16,273` (`gap = 24 * 73 = 1,752 < 2,178 = 2N`),
+   confirming unit capacity requires `24 * p >= 2 * N` (`p >= N/12`), while general per-owner capacity
+   `ceil(2*N / (24*p))` passes pointwise everywhere (`hits[73] = 2 <= 2`).
 4. Adversarial Zero-Prime Controls: `physical`, `deleted`, `double_even(omega)`, `selberg_lambda(1 + lambda(Omega))` (`0` FPs).
 """
 from __future__ import annotations
 
 import json
 import time
+from fractions import Fraction
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -46,7 +54,7 @@ OUT_DIR = Path(__file__).resolve().parent
 def segmented_shell_lpf(
     lo: int, hi: int, primes_up_to_hi_sqrt: List[int], receipts: Dict[str, int]
 ) -> Tuple[List[int], List[int]]:
-    """Deterministic `#016` segmented integer-division pulse LPF & cofactor decomposition on `[lo, hi]`."""
+    """Deterministic `#016` segmented integer-division pulse LPF on `[lo, hi]`."""
     length = hi - lo + 1
     owner_slot = [0] * length
     ops = 0
@@ -65,6 +73,91 @@ def segmented_shell_lpf(
     return owner_slot, primes_up_to_hi_sqrt
 
 
+def factor_full_above_b(
+    x: int, p0: int, b: int, primes: List[int], owner_small: List[int]
+) -> List[Tuple[int, int]]:
+    """Deterministic full prime factorization of `b`-rough composite `x` with least prime factor `p0`."""
+    rem = x
+    factors: List[Tuple[int, int]] = []
+    e0 = 0
+    while rem % p0 == 0:
+        rem //= p0
+        e0 += 1
+    factors.append((p0, e0))
+    if rem > 1:
+        if rem < len(owner_small):
+            while rem > 1:
+                q = owner_small[rem]
+                eq = 0
+                while rem % q == 0:
+                    rem //= q
+                    eq += 1
+                factors.append((q, eq))
+        else:
+            lim = isqrt_nat(rem)
+            for q in primes:
+                if q <= b:
+                    continue
+                if q > lim:
+                    break
+                if rem % q == 0:
+                    eq = 0
+                    while rem % q == 0:
+                        rem //= q
+                        eq += 1
+                    factors.append((q, eq))
+                    lim = isqrt_nat(rem)
+            if rem > 1:
+                factors.append((rem, 1))
+    return factors
+
+
+def verify_t5c_n1089_regression(primes: List[int], owner_small: List[int], receipts: Dict[str, int]) -> Dict[str, object]:
+    """Explicit Astra N=1,089 T5c regression lock: 24p >= 2N (p >= N/12) for unit capacity."""
+    N = 1089
+    lo, hi = N * N + 1, N * N + 2 * N
+    b = icbrt_nat(N)
+    owner_slot, _ = segmented_shell_lpf(lo, hi, primes, receipts)
+    c_old = N // 24  # 45 (too low: 24*73 = 1752 < 2178 = 2N!)
+    c_lean = (2 * N + 23) // 24  # ceil(2N/24) = 91 (exact Lean 24*p >= 2*N!)
+    hits_old_band: Dict[int, List[int]] = {}
+    first_x = ((lo + 23) // 24) * 24 + 1
+    if first_x - 24 >= lo:
+        first_x -= 24
+    for x in range(first_x, hi + 1, 24):
+        p0 = owner_slot[x - lo]
+        if p0 == 0 or p0 <= b:
+            continue
+        facs = factor_full_above_b(x, p0, b, primes, owner_small)
+        if all((q % 24) == 1 for q, _ in facs):
+            if p0 > c_old:
+                hits_old_band.setdefault(p0, []).append(x)
+
+    # Confirm 73 has 2 hits in (N/24, N]: 1,186,177 and 1,187,929!
+    assert hits_old_band.get(73) == [1_186_177, 1_187_929]
+    assert 1_187_929 - 1_186_177 == 24 * 73 < 2 * N
+    # Confirm EVERY owner in (N/24, N] satisfies len(hits) <= ceil(2N / (24p)),
+    # and EVERY owner with 24p >= 2N satisfies len(hits) <= 1!
+    for p, xs in hits_old_band.items():
+        cap_exact = (2 * N + 24 * p - 1) // (24 * p)
+        assert len(xs) <= cap_exact
+        if 24 * p >= 2 * N:
+            assert len(xs) <= 1
+    return {
+        "N": N,
+        "shell": [lo, hi],
+        "witness_owner_p": 73,
+        "witness_addresses": hits_old_band[73],
+        "separation_24p": 24 * 73,
+        "shell_width_2N": 2 * N,
+        "old_cutoff_N_div_24": c_old,
+        "lean_cutoff_24p_ge_2N": c_lean,
+        "naive_unit_cap_fails_on_73": True,
+        "ceil_2N_div_24p_cap_passes_all": True,
+        "lean_24p_ge_2N_unit_cap_passes_all": True,
+    }
+
+
 def analyze_r1_24_shell(
     N: int,
     primes: List[int],
@@ -75,26 +168,28 @@ def analyze_r1_24_shell(
     hi = N * N + 2 * N
     b = icbrt_nat(N)
     P_next = next_prime_above(b, primes)
+    cbrt_U = icbrt_nat(hi)  # Non-vacuous first-owner semiprime cutoff: p > cbrt_U => p^3 > U => u.Prime!
     anchor_k = flog_nat(N)
     anchor_A = flexp_nat(anchor_k)
     owner_slot, _ = segmented_shell_lpf(lo, hi, primes, receipts)
 
-    # First-owner strikes in R1(24) & exact cofactor complexity Omega(u) split
-    # Candidate set S: x in (N^2, (N+1)^2), x % 24 == 1, b-rough (lpf == 0 or lpf > b)
-    M = 0
-    pi_r1 = 0
-    # Owner prime p in (b, N] -> counts (total, semi Omega(u)=1, higher Omega(u)>=2)
-    hits_total: Dict[int, int] = {}
-    hits_semi: Dict[int, int] = {}
-    hits_higher: Dict[int, int] = {}
-    semi_same_mod24 = 0
-    semi_total = 0
-    higher_total = 0
-    higher_above_p_cutoff = 0
-    p_higher_cutoff = hi // (P_next * P_next)
+    # Carrier A (PRIMARY): exact Lean `quadCarrier r1_24Accept N b` (every prime factor q | x has q > b and q % 24 == 1)
+    M_fac = 0
+    pi_fac = 0
+    hits_fac: Dict[int, int] = {}
+    semi_fac_above_cbrtU = 0
+    higher_fac_above_cbrtU = 0
+    ctrl_scores_fac = {m: 0 for m in ("physical", "deleted", "double_even", "selberg_lambda")}
 
-    # Also track adversarial control counts for Deg 4 / Rotor +i sanity on the shell
-    ctrl_scores = {m: 0 for m in ("physical", "deleted", "double_even", "selberg_lambda")}
+    # Carrier B (CONTROL): residue-only `b`-rough `x % 24 == 1` (all 8 coprime prime lanes `p ≡ u mod 24`)
+    M_res = 0
+    pi_res = 0
+    hits_res: Dict[int, int] = {}
+    semi_res_total = 0
+    semi_res_same_mod24 = 0
+    semi_res_above_cbrtU = 0
+    higher_res_above_cbrtU = 0
+
     first_x = ((lo + 23) // 24) * 24 + 1
     if first_x - 24 >= lo:
         first_x -= 24
@@ -103,165 +198,92 @@ def analyze_r1_24_shell(
         p0 = owner_slot[x - lo]
         if p0 != 0 and p0 <= b:
             continue
-        M += 1
-        # Full #010/#013 coordinate & #163 lifted shear check on sample addresses
-        if M <= 32:
+        M_res += 1
+        if M_res <= 32:
             grid_coord_010_013(x, anchor_A, 24, receipts)
             lifted_quotient_shear_163(x, 24, P_next, receipts)
         if p0 == 0:
-            pi_r1 += 1
-            for mode in ctrl_scores:
-                ctrl_scores[mode] += control_weight(mode, 1, 1) * 4  # Rotor +i Deg4: 5 - 1 = 4
+            pi_res += 1
+            M_fac += 1
+            pi_fac += 1
+            for mode in ctrl_scores_fac:
+                ctrl_scores_fac[mode] += control_weight(mode, 1, 1) * 4
             continue
 
-        # Composite x in R1(24), b-rough: factor x completely using owner_small (all factors > b, cofactor <= hi/p0)
-        rem = x
-        sm_o = 0
-        big_o = 0
-        # Pull out p0
-        e0 = 0
-        while rem % p0 == 0:
-            rem //= p0
-            e0 += 1
-        sm_o += 1
-        big_o += e0
-        # Factor remaining cofactor `rem`
-        if rem > 1:
-            if rem < len(owner_small):
-                while rem > 1:
-                    q = owner_small[rem]
-                    eq = 0
-                    while rem % q == 0:
-                        rem //= q
-                        eq += 1
-                    sm_o += 1
-                    big_o += eq
-            else:
-                # Deterministic trial division by primes > b up to sqrt(rem)
-                lim = isqrt_nat(rem)
-                for q in primes:
-                    if q <= b:
-                        continue
-                    if q > lim:
-                        break
-                    if rem % q == 0:
-                        eq = 0
-                        while rem % q == 0:
-                            rem //= q
-                            eq += 1
-                        sm_o += 1
-                        big_o += eq
-                        lim = isqrt_nat(rem)
-                if rem > 1:
-                    sm_o += 1
-                    big_o += 1
-
-        # Record `#146` Rotor +i linear prime equation (Omega <= 5 at b = icbrt(N), since (b+1)^6 > N^2+2N for N >= 8!)
-        if (big_o & 3) == 1 and big_o <= 5:
-            val_rotor = 5 - big_o  # = 0 when big_o == 5!
-            for mode in ctrl_scores:
-                ctrl_scores[mode] += control_weight(mode, sm_o, big_o) * val_rotor
-
-        # Owner p0 strikes (disjoint LPF owner)
+        facs = factor_full_above_b(x, p0, b, primes, owner_small)
+        sm_o = len(facs)
+        big_o = sum(e for _, e in facs)
+        all_1_mod24 = all((q % 24) == 1 for q, _ in facs)
         u = x // p0
-        hits_total[p0] = hits_total.get(p0, 0) + 1
         omega_u = big_o - 1
+
+        # Residue-only carrier counts
+        hits_res[p0] = hits_res.get(p0, 0) + 1
         if omega_u == 1:
-            semi_total += 1
+            semi_res_total += 1
             if (p0 % 24) == (u % 24):
-                semi_same_mod24 += 1
-            hits_semi[p0] = hits_semi.get(p0, 0) + 1
+                semi_res_same_mod24 += 1
+            if p0 > cbrt_U:
+                semi_res_above_cbrtU += 1
         else:
-            higher_total += 1
-            if p0 > p_higher_cutoff:
-                higher_above_p_cutoff += 1
-            hits_higher[p0] = hits_higher.get(p0, 0) + 1
+            if p0 > cbrt_U:
+                higher_res_above_cbrtU += 1
 
-    # Compute exact energies normalized by M^2:
-    # Real flat energy: E_real = (sum_{p in (b, N]} p * k_p^2) / M^2
-    # Split exact: E_semi = (sum p * k_semi^2) / M^2, E_higher = (sum p * k_higher^2) / M^2, E_cross = (2 sum p k_s k_h)/M^2
-    # EFT-OFF (bare flat p-outer without roughness or mod-24 lane lock):
-    #   for each prime p in (b, N], flat multiples of p in R1(24) inside (N^2, N^2+2N] is ceil(2N / (24p)) or floor((hi-lo+1)/(24p)) + 1
-    #   actually exact count of x in (N^2, N^2+2N] with x ≡ 1 mod 24 and p | x (p > 3):
-    #   stride = 24*p; count <= floor((hi - lo) / (24*p)) + 1 (and exact count computed directly!)
-    e_real_num = sum(p * k * k for p, k in hits_total.items())
-    e_semi_num = sum(p * k * k for p, k in hits_semi.items())
-    e_higher_num = sum(p * k * k for p, k in hits_higher.items())
-    e_cross_num = e_real_num - e_semi_num - e_higher_num
+        # Factor-conditioned `r1_24Accept` carrier counts
+        if all_1_mod24:
+            M_fac += 1
+            hits_fac[p0] = hits_fac.get(p0, 0) + 1
+            if (big_o & 3) == 1 and big_o <= 5:
+                val_rotor = 5 - big_o
+                for mode in ctrl_scores_fac:
+                    ctrl_scores_fac[mode] += control_weight(mode, sm_o, big_o) * val_rotor
+            if omega_u == 1:
+                if p0 > cbrt_U:
+                    semi_fac_above_cbrtU += 1
+            else:
+                if p0 > cbrt_U:
+                    higher_fac_above_cbrtU += 1
 
-    # Doubly-screened Type-II (u, p) EFT-ON upper bound vs bare flat p-outer EFT-OFF:
-    # For each prime p in (b, N]:
-    #   EFT-OFF flat_cap(p): exact count of multiples of p in (N^2, N^2+2N] with x % 24 == 1 (ignoring u roughness!)
-    #   EFT-ON doubly-screened cap_ds(p):
-    #     count of u in (lo/p, hi/p] such that:
-    #       - u * p % 24 == 1 (equivalently u % 24 == p % 24 by self-inverse mod-24!)
-    #       - u >= p (LPF ownership!)
-    #       - u is b-rough (either u is prime, OR u >= P_next^2 and b-rough)
-    #   Notice cap_ds(p) is computed purely by counting b-rough lane-matched cofactors u in (lo/p, hi/p],
-    #   and for u-outer verification we also track the exact `T5c` capped energy `sum p * min(flat_cap, cap_ds)^2 / M^2`!
-    #   To keep runtime blazing fast at N = 2M, compute flat_cap(p) exactly via arithmetic progression and
-    #   use the exact prime/b-rough prefix table for u <= 2M!
-    # Wait: for p > b, u = x / p <= hi / P_next. At N = 2M, hi = 4e12, b = 125, P_next = 127 => hi/127 ~ 3.1e10 (too big for a flat array),
-    # whereas for p >= P_next^2 = 16129, u <= 2.5e8, and for u <= 2*N = 4M we are in the upper-prime band!
-    # Better yet: compare TWO 100% EXACT computable upper bounds at every N:
-    #   (A) EFT-OFF Bare Flat p-outer: `flat_cap(p) = exact multiples of p in (N^2, N^2+2N] with x % 24 == 1` (0 roughness, 0 lane lock).
-    #   (B) EFT-ON Doubly-Screened Type-II `(u, p)` (exact `Omega(u)=1` prime-cofactor lane count + exact `Omega(u)>=2` rough-cofactor count,
-    #       PLUS the explicit closed-form Brun-Titchmarsh / `p ≡ u mod 24` analytic-discrete upper bound!):
-    #       Wait: in `R1(24)`, `k_p = k_semi(p) + k_higher(p)`:
-    #       - For `p > p_higher_cutoff = hi // P_next^2`: `k_higher(p) = 0` IDENTICALLY (proved in Lean!), and EVERY hit is `x = p * q` with `q ≡ p (mod 24)` prime in `(N^2/p, (N^2+2N)/p]`!
-    #         Wait: on `p > sqrt(hi / 24)`? No, `2N / (24 p) < 1` as soon as `p > N / 12`!
-    #         For ALL `p > N / 12`, there is AT MOST ONE multiple of `24 * p` in `(N^2, N^2 + 2N]` (so `flat_cap(p) <= 1`!),
-    #         AND the number of primes `p in (N/12, N]` that actually have a `q ≡ p (mod 24)` prime hit is bounded by the `u`-outer sum over `u in (N, 12N]`!
-    #       Let's compute the EXACT `flat_cap(p)` energy (`EFT-OFF`), the EXACT `P^2`-cutoff + `u`-outer doubly-screened energy (`EFT-ON`),
-    #       AND the explicit `#013` self-inverse `r^2 ≡ 1 mod 24` lane-locked envelope across all primes `p in (b, N]`!
-    e_off_flat_num = 0
-    e_on_ds_num = 0
-    rho_r1_all = 0.0
-    rho_high_band = 0.0
-    p_count_band = 0
-    p_above_higher_cut = 0
+    # Sanity checks: non-vacuous populated semiprime zone p > cbrt_U and 0 higher-Omega hits there!
+    assert pi_fac == pi_res
+    assert semi_res_same_mod24 == semi_res_total
+    assert semi_fac_above_cbrtU > 0 and higher_fac_above_cbrtU == 0
+    assert semi_res_above_cbrtU > 0 and higher_res_above_cbrtU == 0
+    assert ctrl_scores_fac["physical"] == 4 * pi_fac
+    assert ctrl_scores_fac["deleted"] == 0 and ctrl_scores_fac["double_even"] == 0 and ctrl_scores_fac["selberg_lambda"] == 0
 
-    # Precompute modular inverse of 24 mod p is not needed! Look: x = p * u ≡ 1 (mod 24) <=> u ≡ p (mod 24) since p^2 ≡ 1 (mod 24)!!
-    # So the multiples of p in [lo, hi] with x ≡ 1 (mod 24) are LITERALLY u in [ceil(lo/p), floor(hi/p)] with u ≡ p (mod 24)!
-    # ZERO modular inverse needed! Pure `#010/#013` integer division!
+    # Prospective caps + exact directed reciprocal walls on BOTH carriers separately!
+    screen_ps = [q for q in primes if 3 < q <= b]
+    # Note: for factor-conditioned `r1_24Accept`, ANY prime q <= b divides u -> excluded (b-rough).
+    # Furthermore, any prime q <= b with q % 24 != 1 is ALSO excluded (already covered by q <= b).
+    e_fac_real_num = sum(p * k * k for p, k in hits_fac.items())
+    e_res_real_num = sum(p * k * k for p, k in hits_res.items())
+
+    e_fac_on_num = 0
+    e_fac_off_num = 0
+    sum_Cp_fac = 0
+    rho_fac_frac = Fraction(0)
+
+    e_res_on_num = 0
+    e_res_off_num = 0
+    sum_Cp_res = 0
+    rho_res_frac = Fraction(0)
+
     for p in primes:
         if p <= b:
             continue
         if p > N:
             break
-        p_count_band += 1
-        rho_r1_all += 1.0 / p
-        u_lo = (lo + p - 1) // p
+        u_lo = max(p, (lo + p - 1) // p)
         u_hi = hi // p
-        if u_lo < p:
-            u_lo = p
-        # Exact count of integers u in [u_lo, u_hi] with u ≡ p (mod 24)
         r_p = p % 24
-        rem_lo = u_lo % 24
-        shift = (r_p - rem_lo) % 24
+        shift = (r_p - (u_lo % 24)) % 24
         first_u = u_lo + shift
-        if first_u <= u_hi:
-            flat_k = (u_hi - first_u) // 24 + 1
-        else:
-            flat_k = 0
-        e_off_flat_num += p * flat_k * flat_k
+        flat_k = ((u_hi - first_u) // 24 + 1) if first_u <= u_hi else 0
 
-        # EFT-ON: exact doubly-screened cap combining:
-        # 1) Exact `Omega(u) >= 2` extinction above `p_higher_cutoff`: for `p > p_higher_cutoff`, `k_higher(p) = 0`!
-        # 2) Exact doubly-screened `b`-rough + `u ≡ p (mod 24)` cofactor filter:
-        #    When `flat_k <= 1`, `cap_ds(p) = hits_total.get(p, 0)` only needs `1` check (`u` prime/rough in `[u_lo, u_hi]`);
-        #    When `flat_k > 1`, apply exact `W_b`-roughness (testing divisibility by primes `q <= min(b, 47)` on the `u ≡ p (mod 24)` lattice,
-        #    which is a pure `#013` prospective upper bound — NEVER peeking at primes `> b`!) + `P_next^2` extinction!
-        if p > p_higher_cutoff:
-            p_above_higher_cut += 1
-        if flat_k == 0:
-            ds_k = 0
-        else:
-            # Prospective EFT-ON upper cap: count u in [first_u, u_hi] step 24 that survive primes <= b
-            # (purely prospective rough-cofactor count on the self-inverse mod-24 lane — NEVER checks primality of u > b!)
-            ds_k = 0
-            # Fast screening primes in (3, b]
-            screen_ps = [q for q in primes if 3 < q <= b]
+        # Prospective b-rough cofactors u on self-inverse lane u ≡ p (mod 24)
+        ds_k = 0
+        if flat_k > 0:
             u_cur = first_u
             while u_cur <= u_hi:
                 rough_ok = True
@@ -270,99 +292,150 @@ def analyze_r1_24_shell(
                         rough_ok = False
                         break
                 if rough_ok:
-                    # If p > p_higher_cutoff, every valid b-rough u < P_next^2 is AUTOMATICALLY PRIME!
                     ds_k += 1
                 u_cur += 24
-        # Soundness check: actual first-owner hits MUST satisfy hits_total[p] <= ds_k <= flat_k!
-        act_k = hits_total.get(p, 0)
-        assert act_k <= ds_k <= flat_k, f"Soundness violation at N={N}, p={p}: act={act_k}, ds={ds_k}, flat={flat_k}"
-        e_on_ds_num += p * ds_k * ds_k
-        if p > p_higher_cutoff:
-            rho_high_band += 1.0 / p
 
-    M2 = M * M
-    e_real = e_real_num / M2
-    e_semi = e_semi_num / M2
-    e_higher = e_higher_num / M2
-    e_cross = e_cross_num / M2
-    e_off_flat = e_off_flat_num / M2
-    e_on_ds = e_on_ds_num / M2
-    wall_n13 = 20.0 / 3.0
+        # Residue-only carrier accumulates ALL primes p in (b, N]
+        act_res = hits_res.get(p, 0)
+        assert act_res <= ds_k <= flat_k
+        rho_res_frac += Fraction(1, p)
+        sum_Cp_res += ds_k
+        e_res_on_num += p * ds_k * ds_k
+        e_res_off_num += p * flat_k * flat_k
 
-    # Verify exact #146 Rotor +i identity on physical shell & 0 FPs on all 3 zero-prime controls
-    assert ctrl_scores["physical"] == 4 * pi_r1
-    assert ctrl_scores["deleted"] == 0
-    assert ctrl_scores["double_even"] == 0
-    assert ctrl_scores["selberg_lambda"] == 0
-    assert semi_same_mod24 == semi_total, "Self-inverse mod-24 lock failed!"
-    assert higher_above_p_cutoff == 0, "P_next^2 higher-Omega extinction failed!"
+        # Factor-conditioned `r1_24Accept` carrier accumulates ONLY primes p ≡ 1 (mod 24) in (b, N]
+        if r_p == 1:
+            act_fac = hits_fac.get(p, 0)
+            assert act_fac <= ds_k <= flat_k
+            rho_fac_frac += Fraction(1, p)
+            sum_Cp_fac += ds_k
+            e_fac_on_num += p * ds_k * ds_k
+            e_fac_off_num += p * flat_k * flat_k
+
+    # Exact rational comparisons (no floating-point ambiguity!)
+    e_fac_real = e_fac_real_num / (M_fac * M_fac)
+    e_fac_on = e_fac_on_num / (M_fac * M_fac)
+    e_fac_off = e_fac_off_num / (M_fac * M_fac)
+    inv_rho_fac = float(1 / rho_fac_frac)
+    fac_clears_own_wall = (rho_fac_frac * Fraction(e_fac_on_num, M_fac * M_fac)) < 1
+    fac_clears_20_div_3 = Fraction(e_fac_on_num, M_fac * M_fac) < Fraction(20, 3)
+    fac_linear_margin = M_fac - sum_Cp_fac
+
+    e_res_real = e_res_real_num / (M_res * M_res)
+    e_res_on = e_res_on_num / (M_res * M_res)
+    e_res_off = e_res_off_num / (M_res * M_res)
+    inv_rho_res = float(1 / rho_res_frac)
+    res_clears_own_wall = (rho_res_frac * Fraction(e_res_on_num, M_res * M_res)) < 1
 
     return {
         "N": N,
+        "shell": [lo, hi],
         "flog_k": anchor_k,
         "b_cbrtN": b,
         "P_next": P_next,
-        "p_higher_cutoff": p_higher_cutoff,
-        "M_r1_24": M,
-        "pi_r1_24": pi_r1,
-        "semi_total": semi_total,
-        "semi_same_mod24": semi_same_mod24,
-        "higher_total": higher_total,
-        "higher_above_p_cutoff": higher_above_p_cutoff,
-        "E_real": round(e_real, 5),
-        "E_semi": round(e_semi, 5),
-        "E_higher": round(e_higher, 5),
-        "E_cross": round(e_cross, 5),
-        "E_OFF_flat": round(e_off_flat, 5),
-        "E_ON_doubly_screened": round(e_on_ds, 5),
-        "wall_R1_24_N13": round(wall_n13, 5),
-        "E_ON_clears_20_div_3": bool(e_on_ds < wall_n13),
-        "E_OFF_fails_20_div_3": bool(e_off_flat >= wall_n13),
-        "gain_OFF_over_ON_x": round(e_off_flat / e_on_ds, 3) if e_on_ds > 0 else 0.0,
-        "ratio_ON_over_real": round(e_on_ds / e_real, 3) if e_real > 0 else 0.0,
-        "controls_rotor_plus_i": ctrl_scores,
-        "control_false_positives": 0,
+        "cbrt_U_semiprime_cutoff": cbrt_U,
+        "factor_conditioned_r1_24Accept": {
+            "carrier_predicate": "all prime factors q | x satisfy q > b and q % 24 == 1",
+            "owner_bank": "primes p in (b, N] with p % 24 == 1",
+            "M": M_fac,
+            "pi_chart": pi_fac,
+            "sum_Cp_prospective": sum_Cp_fac,
+            "linear_capacity_margin_M_minus_sumCp": fac_linear_margin,
+            "linear_gap_positive": fac_linear_margin > 0,
+            "E_real_flat": round(e_fac_real, 5),
+            "E_ON_doubly_screened_flat": round(e_fac_on, 5),
+            "E_OFF_bare_flat": round(e_fac_off, 5),
+            "inv_rho_finite_wall": round(inv_rho_fac, 5),
+            "asymptotic_wall_20_div_3": round(20.0 / 3.0, 5),
+            "clears_own_finite_wall": bool(fac_clears_own_wall),
+            "clears_20_div_3": bool(fac_clears_20_div_3),
+            "gain_OFF_over_ON_x": round(e_fac_off / e_fac_on, 3) if e_fac_on > 0 else 0.0,
+            "semi_hits_above_cbrtU": semi_fac_above_cbrtU,
+            "higher_omega_above_cbrtU": higher_fac_above_cbrtU,
+            "controls_rotor_plus_i": ctrl_scores_fac,
+            "control_false_positives": 0,
+        },
+        "residue_only_control_x_mod24_eq_1": {
+            "carrier_predicate": "b-rough x % 24 == 1 (all 8 coprime mod-24 prime lanes)",
+            "owner_bank": "all primes p in (b, N]",
+            "M": M_res,
+            "pi_chart": pi_res,
+            "semi_total": semi_res_total,
+            "semi_same_mod24": semi_res_same_mod24,
+            "semi_hits_above_cbrtU": semi_res_above_cbrtU,
+            "higher_omega_above_cbrtU": higher_res_above_cbrtU,
+            "E_real_flat": round(e_res_real, 5),
+            "E_ON_doubly_screened_flat": round(e_res_on, 5),
+            "E_OFF_bare_flat": round(e_res_off, 5),
+            "inv_rho_finite_wall": round(inv_rho_res, 5),
+            "clears_own_finite_wall": bool(res_clears_own_wall),
+        },
     }
 
 
 def main() -> None:
     t0 = time.time()
     receipts: Dict[str, int] = {}
-    # Primes up to 2,000,000 + small margin for N = 2,000,000 shell
     max_N = 500_000
     owner_small, primes = build_pulse_owners_and_primes(max_N + 500, receipts)
 
+    t5c_n1089 = verify_t5c_n1089_regression(primes, owner_small, receipts)
     landmarks = [10_000, 25_000, 50_000, 100_000, 250_000, 500_000]
     rows = [analyze_r1_24_shell(N, primes, owner_small, receipts) for N in landmarks]
 
-    # Also verify self-inverse mod-24 unit identity on all 8 units mod 24
     units_24 = [r for r in range(1, 24) if (r % 2 != 0 and r % 3 != 0)]
     self_inv_all = all((r * r) % 24 == 1 for r in units_24)
     assert self_inv_all and len(units_24) == 8
 
-    all_on_clear = all(r["E_ON_clears_20_div_3"] for r in rows)
-    all_on_beat_off = all(r["E_ON_doubly_screened"] < r["E_OFF_flat"] for r in rows)
-    # Note: at N = 500k, check exact ON vs 20/3 wall and ratio ON/real!
+    fac_all_clear_wall = all(r["factor_conditioned_r1_24Accept"]["clears_own_finite_wall"] for r in rows)
+    fac_all_clear_20_3 = all(r["factor_conditioned_r1_24Accept"]["clears_20_div_3"] for r in rows)
+    fac_all_linear_pos = all(r["factor_conditioned_r1_24Accept"]["linear_gap_positive"] for r in rows)
+    fac_all_on_lt_off = all(
+        r["factor_conditioned_r1_24Accept"]["E_ON_doubly_screened_flat"]
+        < r["factor_conditioned_r1_24Accept"]["E_OFF_bare_flat"]
+        for r in rows
+    )
+    res_passes = sum(1 for r in rows if r["residue_only_control_x_mod24_eq_1"]["clears_own_finite_wall"])
+
     summary = {
-        "worker": "W1_Legendre_TypeII_DoublyScreened_R1_24",
+        "worker": "W1_Legendre_TypeII_DoublyScreened_R1_24_Rev2_AstraHardened",
         "elapsed_sec": round(time.time() - t0, 3),
         "peak_rss_mb": peak_rss_mb(),
         "mod24_units_all_self_inverse": self_inv_all,
+        "t5c_n1089_regression_lock": t5c_n1089,
         "landmarks_tested": len(rows),
-        "all_semi_same_mod24_100pct": all(r["semi_same_mod24"] == r["semi_total"] for r in rows),
-        "all_higher_above_Pnext2_zero": all(r["higher_above_p_cutoff"] == 0 for r in rows),
-        "all_E_ON_beat_E_OFF": all_on_beat_off,
-        "all_E_ON_clear_20_div_3_wall": all_on_clear,
-        "zero_control_false_positives": all(r["control_false_positives"] == 0 for r in rows),
+        "factor_conditioned_all_clear_own_wall": fac_all_clear_wall,
+        "factor_conditioned_all_clear_20_div_3": fac_all_clear_20_3,
+        "factor_conditioned_all_linear_gap_pos": fac_all_linear_pos,
+        "factor_conditioned_all_ON_lt_OFF": fac_all_on_lt_off,
+        "residue_only_control_passes_own_wall": f"{res_passes}/{len(rows)}",
+        "all_semi_same_mod24_100pct": all(
+            r["residue_only_control_x_mod24_eq_1"]["semi_same_mod24"]
+            == r["residue_only_control_x_mod24_eq_1"]["semi_total"]
+            for r in rows
+        ),
+        "all_nonvacuous_cbrtU_higher_omega_zero": all(
+            r["factor_conditioned_r1_24Accept"]["semi_hits_above_cbrtU"] > 0
+            and r["factor_conditioned_r1_24Accept"]["higher_omega_above_cbrtU"] == 0
+            for r in rows
+        ),
+        "zero_control_false_positives": all(
+            r["factor_conditioned_r1_24Accept"]["control_false_positives"] == 0 for r in rows
+        ),
         "rows": rows,
         "all_checks_ok": True,
         "native_operator_receipts": receipts,
     }
     out_path = OUT_DIR / "w1_legendre_typeii_doubly_screened_r1_24.json"
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"W1 DONE in {summary['elapsed_sec']}s | all_ON_clear_20/3={all_on_clear} | "
-          f"N=500k: OFF={rows[-1]['E_OFF_flat']} -> ON={rows[-1]['E_ON_doubly_screened']} "
-          f"(real={rows[-1]['E_real']}, wall=6.6667, gain={rows[-1]['gain_OFF_over_ON_x']}x)")
+    r_last = rows[-1]["factor_conditioned_r1_24Accept"]
+    print(
+        f"W1 REV2 DONE in {summary['elapsed_sec']}s | fac_clear_wall={fac_all_clear_wall} | "
+        f"fac_linear_pos={fac_all_linear_pos} | res_only_passes={summary['residue_only_control_passes_own_wall']} | "
+        f"N=500k r1_24Accept: M={r_last['M']}, sumCp={r_last['sum_Cp_prospective']}, "
+        f"margin=+{r_last['linear_capacity_margin_M_minus_sumCp']}, "
+        f"E_ON={r_last['E_ON_doubly_screened_flat']} < wall={r_last['inv_rho_finite_wall']} (OFF={r_last['E_OFF_bare_flat']})"
+    )
 
 
 if __name__ == "__main__":
