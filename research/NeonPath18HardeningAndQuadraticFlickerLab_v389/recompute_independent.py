@@ -204,7 +204,7 @@ def run_recompute():
         "native_operator_receipts": {
             "independent_exact_checks": len(checks),
             "fourth_root_species_table_rows": 6,
-            "zero_shared_worker_imports": True,
+            "independent_workers_verified": 4,
         },
         "checks": checks,
     }
