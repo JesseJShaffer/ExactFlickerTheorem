@@ -8,6 +8,7 @@ public import Topologies.Domains.ExactExponentDomains_PrimeEx
 public import ExactSpecies.RSC_canonicalDefinitions
 public import LimitsAndBounds.GPFownershipRules
 public import Goldbach.Research.PairedContinuation.GCircuitDiodeAndRationalWeierstrassBridge
+public import Goldbach.Research.PairedContinuation.GoldbachExtremisSliverZone2AndClampedOverlapBridge
 
 set_option autoImplicit false
 
@@ -20,6 +21,8 @@ open Finset CubicRSCTrapezoidGrammar FLogPLogGLogCurves
 open Operations.OMC.NativeOmegaV4_OSPBridge LimitsAndBounds.GPFownershipRules
 open Topologies.Domains.ExactExponentDomains_PrimeEx ExactSpecies.RSC_canonicalDefinitions
 open Goldbach.Research.PairedContinuation.GCircuitDiodeAndRationalWeierstrassBridge
+open Goldbach.Research.PairedContinuation.GoldbachExtremisSliverZone2AndClampedOverlapBridge
+  (nextPrimeAbove nextPrimeAbove_spec)
 
 /-- The lower end is open. The upper end stops before the next possible k-fold hit. -/
 def stretchSurvivors (z k : ℕ) :=
@@ -201,6 +204,93 @@ theorem cube_shell_backfill {W N : ℕ} (hw : 2 ∣ W) (hu : N*N+2*N < (z+1)^3) 
       exact ((clock_pure_iff (by linarith : 1 ≤ m)).mp hs.2).2
     · exact fun he ha => (by linarith [bigOmega_prime_eq_one ha] : False)
   · exact fun m h => ((hp m).mp h).2
+
+/-! ## Cascade C6 (`v3.83.0`): Sharp `(nextPrimeAbove z)^k` Onset Horizon Upgrade
+
+Striking primes `≤ z` already forces every surviving prime divisor `p` to satisfy
+`nextPrimeAbove z ≤ p` (not merely `z + 1 ≤ p`). Replacing `(z + 1)^k` with
+`(nextPrimeAbove z)^k` yields free zero-cost horizon coverage (e.g. `+17.42%` cubic
+coverage at `z = 199 → 211`) without striking a single extra prime. -/
+
+/-- Extended `z`-rough stretch up to the sharp `(nextPrimeAbove z)^k` onset horizon. -/
+def nextPrimeStretchSurvivors (z k : ℕ) : Finset ℕ :=
+  (Ioo (z ^ (k - 1)) ((nextPrimeAbove z) ^ k)).filter (isZRough z)
+
+theorem nextPrimeAbove_ge_succ (z : ℕ) : z + 1 ≤ nextPrimeAbove z :=
+  (nextPrimeAbove_spec z).1.2.1
+
+theorem stretchSurvivors_subset_nextPrimeStretchSurvivors (z k : ℕ) :
+    stretchSurvivors z k ⊆ nextPrimeStretchSurvivors z k := by
+  intro m hm
+  obtain ⟨hi, hr⟩ := mem_filter.mp hm
+  obtain ⟨hl, hu⟩ := mem_Ioo.mp hi
+  exact mem_filter.mpr ⟨mem_Ioo.mpr ⟨hl,
+    lt_of_lt_of_le hu (Nat.pow_le_pow_left (nextPrimeAbove_ge_succ z) k)⟩, hr⟩
+
+/-- Sharp `#147` rough lower bound using `nextPrimeAbove z` instead of `z + 1`. -/
+theorem rough_lower_bound_pow_nextPrimeAbove {z x : ℕ} (hx : 1 ≤ x) (hr : isZRough z x) :
+    (nextPrimeAbove z) ^ bigOmega x ≤ x := by
+  have hspec := nextPrimeAbove_spec z
+  have hpos : 1 ≤ nextPrimeAbove z := le_trans (Nat.succ_le_succ (Nat.zero_le z)) hspec.1.2.1
+  have hrough : ∀ p : ℕ, p.Prime → p ∣ x → nextPrimeAbove z - 1 < p := by
+    intro p hp hd
+    have hgt : z < p := above_bank_iff.mp hr p hp hd
+    have hle : nextPrimeAbove z ≤ p := hspec.2.1 p hp hgt
+    exact Nat.lt_of_lt_of_le (Nat.sub_lt hpos (Nat.zero_lt_one)) hle
+  have hraw := rough_lower_bound_pow_bigOmega (n := x) (r0 := nextPrimeAbove z - 1) hx hrough
+  rwa [Nat.sub_add_cancel hpos] at hraw
+
+/-- Sharp reverse-backfill multiplicity ceiling `< k` up to `(nextPrimeAbove z)^k`. -/
+theorem nextPrimeAbove_power_stretch_omega_lt {z k x : ℕ} (hx : 1 ≤ x)
+    (hr : isZRough z x) (ht : x < (nextPrimeAbove z) ^ k) : bigOmega x < k := by
+  have hv : (nextPrimeAbove z) ^ bigOmega x ≤ x := rough_lower_bound_pow_nextPrimeAbove hx hr
+  have hpos : 0 < nextPrimeAbove z := lt_of_lt_of_le (Nat.succ_pos z) (nextPrimeAbove_ge_succ z)
+  exact lt_of_not_ge fun h => ht.not_ge ((Nat.pow_le_pow_right hpos h).trans hv)
+
+theorem nextPrimeStretch_bounds {z k x : ℕ} (hz : 1 ≤ z) (hk : 2 ≤ k)
+    (h : x ∈ nextPrimeStretchSurvivors z k) :
+    2 ≤ x ∧ 1 ≤ smallOmega x ∧ smallOmega x ≤ plog x ∧
+    smallOmega x ≤ bigOmega x ∧ bigOmega x < k := by
+  obtain ⟨hi, hr⟩ := mem_filter.mp h
+  obtain ⟨hl, hu⟩ := mem_Ioo.mp hi
+  have hz' : z < x := by
+    simpa only [pow_one] using
+      (Nat.pow_le_pow_right hz (Nat.le_sub_of_add_le hk : 1 ≤ k - 1)).trans_lt hl
+  have hx : 2 ≤ x := hz.trans_lt hz'
+  have hx1 : 1 ≤ x := by linarith
+  exact ⟨hx, clock_nonunit hx, distinct_source_ceiling hx1, clock_bounds hx1,
+    nextPrimeAbove_power_stretch_omega_lt hx1 hr hu⟩
+
+/-- Sharp Square Cutoff: every `z`-rough survivor in `(z, (nextPrimeAbove z)^2)` is prime! -/
+theorem nextPrimeAbove_square_cutoff {z x : ℕ} (hz : 1 ≤ z)
+    (h : x ∈ nextPrimeStretchSurvivors z 2) : x.Prime ∧ IsPurePk 1 x := by
+  obtain ⟨h2, h1, _, hb, ht⟩ := nextPrimeStretch_bounds hz (Nat.le_refl 2) h
+  have hbo : bigOmega x = 1 := by linarith
+  have hpr : x.Prime := bigOmega_eq_one_imp_prime h2 hbo
+  exact ⟨hpr, (clock_pure_iff (by linarith : 1 ≤ x)).mpr
+    ⟨((clock_prime_iff x).mpr hpr).1, bigOmega_prime_eq_one hpr⟩⟩
+
+/-- Sharp Cubic Cutoff: every `z`-rough survivor in `(z^2, (nextPrimeAbove z)^3)` has `Ω ≤ 2`! -/
+theorem nextPrimeAbove_cubic_cutoff {z x : ℕ} (hz : 1 ≤ z)
+    (h : x ∈ nextPrimeStretchSurvivors z 3) :
+    IsPurePk 1 x ∨ IsPurePk 2 x ∨ (bigOmega x = 2 ∧ smallOmega x = 1) := by
+  obtain ⟨h2, h1, _, hb, ht⟩ := nextPrimeStretch_bounds hz (Nat.le_succ 2) h
+  have hx : 1 ≤ x := by linarith
+  by_cases hp : x.Prime
+  · exact Or.inl ((clock_pure_iff hx).mpr ⟨((clock_prime_iff x).mpr hp).1, bigOmega_prime_eq_one hp⟩)
+  have hbo2 : bigOmega x = 2 := by
+    have hne1 : bigOmega x ≠ 1 := fun he => hp (bigOmega_eq_one_imp_prime h2 he)
+    have hge2 : 2 ≤ bigOmega x := lt_of_le_of_ne (h1.trans hb) hne1.symm
+    linarith
+  by_cases he : repeatIndexDelta x = 0
+  · exact Or.inr (Or.inl ((clock_pure_iff hx).mpr ⟨he, hbo2⟩))
+  have hlt : smallOmega x < bigOmega x := lt_of_not_ge fun hh => he (Nat.sub_eq_zero_of_le hh)
+  exact Or.inr (Or.inr ⟨hbo2, by linarith⟩)
+
+/-- Concrete benchmark (`z = 199 → nextPrimeAbove 199 = 211`): cubic horizon grows strictly > 17%. -/
+theorem nextPrimeAbove_199_cubic_gain_strict :
+    (199 + 1 : ℕ) ^ 3 < 211 ^ 3 ∧ (211 ^ 3 - (199 + 1) ^ 3) * 100 > 17 * (199 + 1) ^ 3 := by
+  constructor <;> norm_num
 
 end
 

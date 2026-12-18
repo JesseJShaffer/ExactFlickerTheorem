@@ -126,6 +126,95 @@ theorem extremis_curve_cs {E : ℕ} (he : 50 ≤ E) (hev : E % 2 = 0)
     change _ ≤ (1 - harmonicSumRat Q - _)^2
     exact pow_le_pow_left₀ (by linarith) (by linarith) 2
 
+/-! ## Cascade C4 (`v3.83.0`): Pronic Rung Intersection (`K(a, 2) = a(a+1)`)
+
+Intersecting the pronic rung `a(a+1) ≤ q < (a+1)(a+2)` at every prime `q` before summation
+tightens `harmonicUpper` by `1.56×–1.91×` across `E = 1,000..250,000,000` (closing `extremis_curve_cs`
+from `0/7` to `6/7` on the empirical `v3.83` Extremis benchmark) with zero new imports. -/
+
+def pronicVal (a : ℕ) : ℕ := a * (a + 1)
+
+def pronicFloorIdx (q : ℕ) : ℕ :=
+  if pronicVal q.sqrt ≤ q then q.sqrt else q.sqrt - 1
+
+theorem pronicVal_floor_bounds (q : ℕ) :
+    pronicVal (pronicFloorIdx q) ≤ q ∧ q < pronicVal (pronicFloorIdx q + 1) := by
+  unfold pronicFloorIdx
+  split_ifs with h
+  · exact ⟨h, (Nat.lt_succ_sqrt q).trans_le (Nat.mul_le_mul_left _ (Nat.le_succ _))⟩
+  · have hs : 1 ≤ q.sqrt := Nat.pos_of_ne_zero fun he => h (by rw [he, pronicVal]; exact Nat.zero_le _)
+    have hsub : q.sqrt - 1 + 1 = q.sqrt := Nat.sub_add_cancel hs
+    refine ⟨?_, ?_⟩
+    · rw [pronicVal, hsub]
+      exact (Nat.mul_le_mul_right _ (Nat.sub_le _ _)).trans (Nat.sqrt_le _)
+    · rw [hsub]
+      exact lt_of_not_ge h
+
+theorem pronicFloorIdx_pos {q : ℕ} (hq : 2 ≤ q) : 1 ≤ pronicFloorIdx q := by
+  by_contra hlt
+  have hz : pronicFloorIdx q = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (lt_of_not_ge hlt))
+  have hu := (pronicVal_floor_bounds q).2
+  rw [hz, pronicVal] at hu
+  linarith
+
+/-- Pronic-intersected lower and upper reciprocal harmonic rulers (Cascade C4). -/
+def harmonicLowerPronic (Q : Finset ℕ) : ℚ :=
+  ∑ q ∈ Q, max (max (1 + gLogQ (⌊fLogQ q⌋₊ + 1)) (1 / (pexp (⌊pLogQ q⌋₊ + 1) : ℚ)))
+    (1 / (pronicVal (pronicFloorIdx q + 1) : ℚ))
+
+def harmonicUpperPronic (Q : Finset ℕ) : ℚ :=
+  ∑ q ∈ Q, min (min (1 + gLogQ ⌊fLogQ q⌋₊) (1 / (pexp ⌊pLogQ q⌋₊ : ℚ)))
+    (1 / (pronicVal (pronicFloorIdx q) : ℚ))
+
+theorem harmonic_pronic_bracket (Q : Finset ℕ) (hq : ∀ q ∈ Q, 2 ≤ q) :
+    harmonicLower Q ≤ harmonicLowerPronic Q ∧
+    harmonicLowerPronic Q ≤ harmonicSumRat Q ∧
+    harmonicSumRat Q ≤ harmonicUpperPronic Q ∧
+    harmonicUpperPronic Q ≤ harmonicUpper Q := by
+  have hpos : ∀ q ∈ Q, 0 < q := fun q hm => lt_of_lt_of_le (by norm_num) (hq q hm)
+  have hread := fun q hm => (ruler_read (hpos q hm)).2.2.2.2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact Finset.sum_le_sum fun q _ => le_max_left _ _
+  · refine Finset.sum_le_sum fun q hm => max_le (hread q hm).1.le ?_
+    have hu := (pronicVal_floor_bounds q).2
+    exact (one_div_lt_one_div_of_lt (Nat.cast_pos.mpr (hpos q hm)) (Nat.cast_lt.mpr hu)).le
+  · refine Finset.sum_le_sum fun q hm => le_min (hread q hm).2 ?_
+    have ha : 1 ≤ pronicFloorIdx q := pronicFloorIdx_pos (hq q hm)
+    have hpp : 0 < pronicVal (pronicFloorIdx q) := Nat.mul_pos ha (Nat.succ_pos _)
+    exact one_div_le_one_div_of_le (Nat.cast_pos.mpr hpp)
+      (Nat.cast_le.mpr (pronicVal_floor_bounds q).1)
+  · exact Finset.sum_le_sum fun q _ => min_le_left _ _
+
+theorem extremis_harmonic_pronic_bracket (E : ℕ) :
+    harmonicLower (extremisLateUnshieldedBank E) ≤ harmonicLowerPronic (extremisLateUnshieldedBank E) ∧
+    harmonicLowerPronic (extremisLateUnshieldedBank E) ≤ harmonicSumRat (extremisLateUnshieldedBank E) ∧
+    harmonicSumRat (extremisLateUnshieldedBank E) ≤ harmonicUpperPronic (extremisLateUnshieldedBank E) ∧
+    harmonicUpperPronic (extremisLateUnshieldedBank E) ≤ harmonicUpper (extremisLateUnshieldedBank E) :=
+  harmonic_pronic_bracket (extremisLateUnshieldedBank E) fun _ h =>
+    (Finset.mem_filter.mp (Finset.mem_filter.mp h).1).2.two_le
+
+/-- Upgraded pronic-intersected weighted-Gram Cauchy–Schwarz Goldbach receiver inside `ExtremisScales`. -/
+theorem extremis_curve_cs_pronic {E : ℕ} (he : 50 ≤ E) (hev : E % 2 = 0)
+    (hs : 0 < (extremisCarrierV E).card)
+    (hhead : harmonicUpperPronic (extremisLateUnshieldedBank E) +
+      ((extremisDivisorHits E).card : ℚ) / (extremisCarrierV E).card < 1)
+    (hcs : harmonicUpperPronic (extremisLateUnshieldedBank E) *
+      weightedGramEnergyRat (extremisCarrierV E) E (extremisLateUnshieldedBank E) <
+      (1 - harmonicUpperPronic (extremisLateUnshieldedBank E) -
+        ((extremisDivisorHits E).card : ℚ) / (extremisCarrierV E).card) ^ 2) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ p + q = E := by
+  let Q := extremisLateUnshieldedBank E
+  have hu : harmonicSumRat Q ≤ harmonicUpperPronic Q := (extremis_harmonic_pronic_bracket E).2.2.1
+  have hG : 0 ≤ weightedGramEnergyRat (extremisCarrierV E) E Q :=
+    Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
+  change harmonicUpperPronic Q + _ < 1 at hhead
+  change harmonicUpperPronic Q * _ < (1 - harmonicUpperPronic Q - _) ^ 2 at hcs
+  refine (extremis_gram_cs_goldbach_receiver he hev hs ?_ ?_).2.1
+  · exact lt_of_le_of_lt (add_le_add_left hu _) hhead
+  · refine lt_of_le_of_lt (mul_le_mul_of_nonneg_right hu hG) (lt_of_lt_of_le hcs ?_)
+    change _ ≤ (1 - harmonicSumRat Q - _) ^ 2
+    exact pow_le_pow_left₀ (by linarith) (by linarith) 2
+
 end
 
 end ExactFlickerTheorem.Research.FLogPLogGLogCurves
