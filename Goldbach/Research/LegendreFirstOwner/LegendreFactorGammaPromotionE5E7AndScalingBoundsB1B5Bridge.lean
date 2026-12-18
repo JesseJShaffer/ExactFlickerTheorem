@@ -393,34 +393,61 @@ def forbiddenWaveResidues (E : ℤ) (x0 W q : ℕ) : Finset ℕ :=
 private theorem card_single_congr_range_eq_one {q W : ℕ} (hq : Nat.Prime q) (hWq : Nat.Coprime W q)
     (c : ℤ) :
     ((Finset.range q).filter fun (r : ℕ) => (q : ℤ) ∣ (c + (r : ℤ) * (W : ℤ))).card = 1 := by
-  have : NeZero q := ⟨hq.ne_zero⟩
-  have hW_unit : IsUnit ((W : ℕ) : ZMod q) := (ZMod.isUnit_iff_coprime W q).mpr hWq
-  obtain ⟨u, hu⟩ := hW_unit
-  let r0 : ℕ := (-(c : ZMod q) * (u⁻¹ : (ZMod q)ˣ)).val
-  have hr0_lt : r0 < q := ZMod.val_lt _
+  have hq_pos : (0 : ℤ) < (q : ℤ) := Nat.cast_pos.mpr hq.pos
+  have hbez : (1 : ℤ) = (W : ℤ) * Nat.gcdA W q + (q : ℤ) * Nat.gcdB W q := by
+    have h := Nat.gcd_eq_gcd_ab W q
+    rw [hWq.gcd_eq_one] at h
+    exact_mod_cast h
+  set a : ℤ := Nat.gcdA W q
+  set b : ℤ := Nat.gcdB W q
+  set r0Z : ℤ := (-c * a) % (q : ℤ)
+  have hr0_nn : 0 ≤ r0Z := Int.emod_nonneg (-c * a) hq_pos.ne'
+  have hr0_ltZ : r0Z < (q : ℤ) := Int.emod_lt_of_pos (-c * a) hq_pos
+  set r0 : ℕ := r0Z.toNat
+  have hr0_cast : (r0 : ℤ) = r0Z := Int.toNat_of_nonneg hr0_nn
+  have hr0_lt : r0 < q := by exact_mod_cast (hr0_cast.symm ▸ hr0_ltZ)
+  have hr0_dvd : (q : ℤ) ∣ (c + (r0 : ℤ) * (W : ℤ)) := by
+    refine ⟨c * b - (-c * a / (q : ℤ)) * (W : ℤ), ?_⟩
+    have hdm : (q : ℤ) * (-c * a / (q : ℤ)) + r0Z = -c * a := Int.mul_ediv_add_emod (-c * a) (q : ℤ)
+    rw [hr0_cast]
+    linear_combination c * hbez + (W : ℤ) * hdm
   have hmem : ∀ r ∈ Finset.range q,
       ((q : ℤ) ∣ (c + (r : ℤ) * (W : ℤ))) ↔ r = r0 := fun r hr => by
     have hr_lt : r < q := Finset.mem_range.mp hr
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    rw [← hu]
     constructor
-    · intro h0
-      have h1 : (r : ZMod q) * (u : ZMod q) = -(c : ZMod q) := eq_neg_of_add_eq_zero_right h0
-      have h2 : (r : ZMod q) = -(c : ZMod q) * (u⁻¹ : (ZMod q)ˣ) := by
-        calc (r : ZMod q) = (r : ZMod q) * ((u : ZMod q) * (u⁻¹ : (ZMod q)ˣ)) := by simp
-          _ = ((r : ZMod q) * (u : ZMod q)) * (u⁻¹ : (ZMod q)ˣ) := by ring
-          _ = -(c : ZMod q) * (u⁻¹ : (ZMod q)ˣ) := by rw [h1]
-      have hv := congrArg ZMod.val h2
-      rwa [ZMod.val_natCast_of_lt hr_lt] at hv
-    · rintro rfl
-      dsimp only [r0]
-      rw [ZMod.natCast_zmod_val, mul_assoc, Units.inv_mul, mul_one, add_neg_cancel]
+    · intro hd
+      have hdiff_W : (q : ℤ) ∣ ((r : ℤ) - (r0 : ℤ)) * (W : ℤ) := by
+        have hsub := dvd_sub hd hr0_dvd
+        have heq : (c + (r : ℤ) * (W : ℤ)) - (c + (r0 : ℤ) * (W : ℤ)) =
+            ((r : ℤ) - (r0 : ℤ)) * (W : ℤ) := by ring
+        rwa [heq] at hsub
+      obtain ⟨k, hk⟩ := hdiff_W
+      have hdiff_q : (q : ℤ) ∣ ((r : ℤ) - (r0 : ℤ)) := by
+        refine ⟨k * a + ((r : ℤ) - (r0 : ℤ)) * b, ?_⟩
+        linear_combination ((r : ℤ) - (r0 : ℤ)) * hbez + a * hk
+      obtain ⟨m, hm⟩ := hdiff_q
+      have hm_lt : m < 1 := by
+        by_contra hge
+        have h1 : 1 ≤ m := by linarith
+        have : (q : ℤ) ≤ (r : ℤ) - (r0 : ℤ) := by nlinarith
+        have hr_ltZ : (r : ℤ) < (q : ℤ) := Nat.cast_lt.mpr hr_lt
+        have hr0_nnZ : (0 : ℤ) ≤ (r0 : ℤ) := Nat.cast_nonneg r0
+        linarith
+      have hm_gt : -1 < m := by
+        by_contra hle
+        have h1 : m ≤ -1 := by linarith
+        have : (r : ℤ) - (r0 : ℤ) ≤ -(q : ℤ) := by nlinarith
+        have hr_nnZ : (0 : ℤ) ≤ (r : ℤ) := Nat.cast_nonneg r
+        have hr0_ltZ' : (r0 : ℤ) < (q : ℤ) := Nat.cast_lt.mpr hr0_lt
+        linarith
+      have hm0 : m = 0 := by linarith
+      rw [hm0, mul_zero] at hm
+      exact_mod_cast sub_eq_zero.mp hm
+    · rintro rfl; exact hr0_dvd
   have hfilt : (Finset.range q).filter (fun (r : ℕ) => (q : ℤ) ∣ (c + (r : ℤ) * (W : ℤ))) = {r0} := by
     ext r
     simp only [Finset.mem_filter, Finset.mem_singleton]
-    exact ⟨fun ⟨hr, hd⟩ => (hmem r hr).mp hd, fun h => h ▸ ⟨Finset.mem_range.mpr hr0_lt,
-      (hmem r0 (Finset.mem_range.mpr hr0_lt)).mpr rfl⟩⟩
+    exact ⟨fun ⟨hr, hd⟩ => (hmem r hr).mp hd, fun h => h ▸ ⟨Finset.mem_range.mpr hr0_lt, hr0_dvd⟩⟩
   rw [hfilt, Finset.card_singleton]
 
 private theorem card_forbiddenWaveResidues_eq_nu {E : ℤ} {x0 W q : ℕ}
