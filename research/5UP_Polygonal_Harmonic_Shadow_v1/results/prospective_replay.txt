@@ -1,2 +1,0 @@
-rail_certificates.csv: 960 rows, prospective identical after audit-only column removed
-local_certificates.csv: 55210 rows, prospective identical after audit-only column removed

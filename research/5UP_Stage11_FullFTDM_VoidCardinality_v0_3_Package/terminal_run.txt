@@ -1,7 +1,0 @@
-S=     36 z=   11: Rz=   16, FTDM owner hits=    7, exact pi=    9, cofactor lower=     9, rail counts={'P_R1': 2, 'P_R5': 2, 'P_R7': 2, 'P_R11': 3}
-S=    177 z=   31: Rz=   51, FTDM owner hits=   21, exact pi=   30, cofactor lower=    19, rail counts={'P_R1': 8, 'P_R5': 8, 'P_R7': 6, 'P_R11': 8}
-S=    316 z=   46: Rz=   88, FTDM owner hits=   37, exact pi=   51, cofactor lower=    33, rail counts={'P_R1': 15, 'P_R5': 10, 'P_R7': 15, 'P_R11': 11}
-S=   6715 z=  355: Rz= 1258, FTDM owner hits=  506, exact pi=  752, cofactor lower=    -1, rail counts={'P_R1': 179, 'P_R5': 197, 'P_R7': 172, 'P_R11': 204}
-S=   9489 z=  448: Rz= 1729, FTDM owner hits=  715, exact pi= 1014, cofactor lower=   -70, rail counts={'P_R1': 231, 'P_R5': 265, 'P_R7': 253, 'P_R11': 265}
-S=  10000 z=  464: Rz= 1809, FTDM owner hits=  728, exact pi= 1081, cofactor lower=    -1, rail counts={'P_R1': 292, 'P_R5': 267, 'P_R7': 272, 'P_R11': 250}
-S=  50000 z= 1357: Rz= 7796, FTDM owner hits= 3191, exact pi= 4605, cofactor lower= -1482, rail counts={'P_R1': 1166, 'P_R5': 1128, 'P_R7': 1177, 'P_R11': 1134}

@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Local R&D notes and scratch research labs (kept strictly local; excluded from published GitHub)
+/_a_NOTES/
+/research/
+
 # Compiled native kernels, downloaded packages, local dependency caches & run logs in research/
 research/**/*.so
 research/**/*.o

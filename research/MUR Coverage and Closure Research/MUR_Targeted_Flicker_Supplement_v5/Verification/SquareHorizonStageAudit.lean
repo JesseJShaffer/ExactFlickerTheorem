@@ -1,7 +1,0 @@
-import MURClosure.SquareHorizonStage
-
-set_option autoImplicit false
-
-#print axioms FiveUP.MUR.ReciprocalCofactor.squareHorizonLastPrime_spec
-#print axioms FiveUP.MUR.ReciprocalCofactor.exists_square_horizon_stage
-#print axioms FiveUP.MUR.ReciprocalCofactor.square_horizon_guarded_budget_winner

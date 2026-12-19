@@ -1,6 +1,0 @@
-label,stage_s,p_s,q_next,Sq_s,Step_qnext_Sq,locked_rough,locked_pf,qnext_owned_slots,steps_tested,t0_e2_over_rz,opA_qnext_lock_pct,opA_primes_mean,opA_primes_min,opA_zero_pr_steps,opA_e2_over_rz_mean,opB_qnext_lock_pct,opB_shear_checks_passed,opB_primes_mean,opB_primes_min,opB_zero_pr_steps,opB_e2_over_rz_mean,opB_clean_bp2_redund_pct
-Gap112_s4_q11,4,7,11,44100,485100,24,13,2,119,0.9481,8.4,7.33,3,0,0.376,100.0,238,6.5,2,0,0.3767,56.85
-Gap148_s4_q11,4,7,11,44100,485100,32,17,4,119,0.9579,8.4,9.31,4,0,0.3762,100.0,476,7.68,3,0,0.4077,57.5
-Gap222_s5_q13,5,11,13,5336100,69369300,46,29,3,119,0.9885,7.56,10.93,4,0,0.4059,100.0,357,10.03,4,0,0.4281,59.7
-Gap282_s5_q13,5,11,13,5336100,69369300,56,36,3,119,0.9873,7.56,13.39,5,0,0.4061,100.0,357,12.51,6,0,0.4016,62.33
-Gap540_s5_q13,5,11,13,5336100,69369300,113,70,9,119,0.9992,7.56,19.87,10,0,0.4193,100.0,1071,19.7,11,0,0.4158,69.44

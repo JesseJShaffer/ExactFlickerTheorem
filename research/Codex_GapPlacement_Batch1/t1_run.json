@@ -1,6 +1,0 @@
-{
-  "build_seconds": 17.185,
-  "command": "t1_wide_band_bipartite_scaling.py --prospective-only",
-  "peak_rss_kib": 813796,
-  "prospective_sha256": "73ea61ea19ec5f671b65e606416528e488c84a3ff4b27698cfc1b670b8b79e32"
-}

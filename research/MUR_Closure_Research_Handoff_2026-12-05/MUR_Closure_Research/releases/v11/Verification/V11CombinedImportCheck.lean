@@ -1,7 +1,0 @@
-module
-
-public import Goldbach.Research.PairedContinuation.NativeGroupedClockCover
-public import Goldbach.Research.PairedContinuation.NativeOwnerSpeciesClips
-public import Goldbach.Research.PairedContinuation.NativeExactGroupedAdmission
-
-set_option autoImplicit false

@@ -1,6 +1,0 @@
-{
-  "build_seconds": 4.16,
-  "command": "t2_replay_stencil_and_clock_avoidance.py --prospective-only",
-  "peak_rss_kib": 192364,
-  "prospective_sha256": "3d00e939479d935b3f9df781b436c5b7a7471d039d0faf78e32cc2ff5ad40c8a"
-}

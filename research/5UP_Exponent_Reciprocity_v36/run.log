@@ -1,6 +1,0 @@
-coarse receipts 46
-rank receipts complete Counter({'prefix_queries': 1746344, 'prefix_words': 37964})
-refund results [(782, 2077), (1564, 2157), (3128, 2160), (6256, 2160), (12512, 2160)]
-lower control 10080 Counter({'prefix_queries': 3600, 'prefix_words': 180})
-lower control 25401600 Counter({'prefix_queries': 148728, 'prefix_words': 12394})
-DONE Counter({'refund_identities': 307460, 'all_depth_phase_checks': 147036, 'full_grid_rows': 10079, 'independent_rank_receipts': 298})

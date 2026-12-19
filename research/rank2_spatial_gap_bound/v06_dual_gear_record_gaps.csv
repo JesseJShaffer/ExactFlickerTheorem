@@ -1,8 +1,0 @@
-label,p_left,p_right,gap_g,p_left_mod6,stage_s,W_s,g1_pocket_k,lucas_half,g2_pocket_m,g3_pocket_r,g2_shell_pseudosq_cap,raw_g1_in_gap,raw_g2_in_gap,raw_g1_1st_prime_n,raw_g2_1st_prime_n,clean_W_g1_primes_in_32,clean_W_g2_primes_in_32,clean_W_g1_1st_n,clean_W_g2_1st_n,clean_W_tandem_1st_n,clean_Sq_g1_primes_in_32,clean_Sq_g2_primes_in_32,g1_lucas_escapes_verified,g2_lucas_sq_escapes_verified,catalan_g1_signed_mass_e12,catalan_g2_signed_mass_e12
-Record_g34_4d,1327,1361,34,1,4,210,16,LOWER(F_k..L_{k-1}),9,6,20,6,3,14,48,10,9,3,4,3,11,3,2,2,508384.255694,326347.480233
-Record_g72_5d,31397,31469,72,5,4,210,23,LOWER(F_k..L_{k-1}),12,8,88,8,4,17,10,10,10,2,2,2,10,12,1,2,-2887.718868,-1466.224985
-Record_g112_6d,370261,370373,112,1,4,210,28,LOWER(F_k..L_{k-1}),14,10,232,9,4,11,8,14,8,2,2,2,3,9,1,2,-33.142961,-16.819388
-Record_g148_7d,2010733,2010881,148,1,4,210,31,UPPER(L_{k-1}..F_{k+1}),16,11,609,9,5,12,20,5,7,4,3,3,8,6,5,3,-1.413511,-0.715611
-Record_g222_9d,122164747,122164969,222,1,5,2310,40,LOWER(F_k..L_{k-1}),21,14,6764,10,5,44,8,4,8,2,2,2,8,5,0,0,0.000462,0.000232
-Record_g282_9d,436273009,436273291,282,1,5,2310,43,LOWER(F_k..L_{k-1}),22,15,10945,10,5,35,16,8,8,2,2,2,9,6,0,0,-4.1e-05,-2.1e-05
-Record_g540_12d,738832927927,738832928467,540,1,5,2310,58,LOWER(F_k..L_{k-1}),30,20,514228,12,6,24,8,8,3,4,6,4,6,5,1,0,0.0,0.0

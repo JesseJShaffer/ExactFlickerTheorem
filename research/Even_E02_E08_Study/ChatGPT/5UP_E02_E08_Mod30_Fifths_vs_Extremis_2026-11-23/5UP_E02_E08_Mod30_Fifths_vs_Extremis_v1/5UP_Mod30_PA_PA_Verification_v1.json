@@ -1,7 +1,0 @@
-{
-  "sampled_targets": 243,
-  "independently_recomputed_fraction_searches": 972,
-  "full_independent_trial_division_checks": 2916,
-  "max_E": 10000000,
-  "verified": "all checks passed"
-}

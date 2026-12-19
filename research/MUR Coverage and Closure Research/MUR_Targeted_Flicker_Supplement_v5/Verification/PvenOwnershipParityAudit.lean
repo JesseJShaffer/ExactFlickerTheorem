@@ -1,9 +1,0 @@
-import Goldbach.Research.PvenChannelPartition
-import LimitsAndBounds.LPFownershipRules
-
-set_option autoImplicit false
-
-#print axioms ExactFlickerTheorem.Goldbach.Research.PvenChannelPartition.firstOwner_eq_seed_insert_composites
-#print axioms ExactFlickerTheorem.Goldbach.Research.PvenFlickerFTDMBridge.chiLPF_pven_iff_prior_primorial_coset
-#print axioms ExactFlickerTheorem.LimitsAndBounds.LPFownershipRules.firstOwned_cofactor_dichotomy_and_roughness
-#print axioms ExactFlickerTheorem.LimitsAndBounds.LPFownershipRules.midpointOddRadiusFinset_card

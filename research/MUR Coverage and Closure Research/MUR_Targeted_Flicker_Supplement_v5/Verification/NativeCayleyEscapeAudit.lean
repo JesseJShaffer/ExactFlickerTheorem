@@ -1,8 +1,0 @@
-import MURClosure.NativeCayleyEscape
-
-#print axioms FiveUP.MUR.ReciprocalCofactor.mem_nativeCayleyUpperRadii
-#print axioms FiveUP.MUR.ReciprocalCofactor.card_nativeCayleyUpperRadii
-#print axioms FiveUP.MUR.ReciprocalCofactor.mem_nativeCayleyObstructionRadii
-#print axioms FiveUP.MUR.ReciprocalCofactor.mem_nativeCayleyEscape
-#print axioms FiveUP.MUR.ReciprocalCofactor.nativeCayley_energy_deficit_escape
-#print axioms FiveUP.MUR.ReciprocalCofactor.nativeCayley_energy_deficit_winner

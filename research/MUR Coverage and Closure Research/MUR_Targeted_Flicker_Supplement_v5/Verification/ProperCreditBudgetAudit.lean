@@ -1,9 +1,0 @@
-import MURClosure.ProperCreditBudget
-
-#print axioms FiveUP.MUR.ReciprocalCofactor.maxProperCreditFloor_le_jointCreditUnion
-#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperAligned_card_le_properCreditFloorRowCap
-#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperProperCreditFloorCap_bounds
-#print axioms FiveUP.MUR.ReciprocalCofactor.murUpperStrictWinners_ge_supply_sub_properCreditFloorCap
-#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_earlier_loss_le_properCreditFloorCap
-#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_candidate_properCreditFloor
-#print axioms FiveUP.MUR.ReciprocalCofactor.native_promotion_winner_of_properCreditFloor_and_guarded_last_capacity

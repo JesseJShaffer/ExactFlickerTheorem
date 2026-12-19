@@ -1,4 +1,0 @@
-parent {'query_targets': 2653, 'new_queries': 14931, 'query_2': 1327, 'query_1': 10966, 'query_0': 2638, 'due_without_query': 57347, 'zero': 15}
-child {'query_targets': 2068, 'new_queries': 11543, 'query_0': 2068, 'query_1': 8418, 'query_2': 1057, 'due_without_query': 57932}
-promoted {'query_targets': 484, 'new_queries': 2768, 'query_2': 253, 'query_1': 2031, 'query_0': 484, 'due_without_query': 59516}
-Counter({'upper_physical_addresses': 365877, 'target_deadline_checks': 180000, 'lazy_target_checks': 180000, 'burau_vector_checks': 120933, 'event_intervals': 40975})

@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "random_seed": 220011,
-  "abstract_sitewise_families": 2310,
-  "checks": 6930,
-  "prime_free": true,
-  "meaning": "generic finite incidence graph and disjoint label matching, no primality input"
-}

@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "scratch_registry_sha256": "38949dcca4b4668b34cdfd06a191c6d3773970ecdc98ede95972842c72e8e3e7",
-  "original_registry_sha256": "38949dcca4b4668b34cdfd06a191c6d3773970ecdc98ede95972842c72e8e3e7",
-  "scratch_bytes_identical": true,
-  "all_four_replay_steps_passed": true,
-  "independent_oracle_passed": true,
-  "dependency_ancestry_passed": true
-}

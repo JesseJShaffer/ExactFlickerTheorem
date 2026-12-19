@@ -1,1 +1,0 @@
-64 prospective-only rows exactly reproduced from independent audit columns removed. 9408 covered lags.

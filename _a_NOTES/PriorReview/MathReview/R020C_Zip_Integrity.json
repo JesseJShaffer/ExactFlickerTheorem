@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "archive": "/mnt/data/5UP_Goldbach_Registry_R020C_Reproducibility_and_Source_Audit.zip",
-  "members": 19,
-  "content_hashes_validated": 18,
-  "archive_sha256": "b292d9eb49d54c11fb08a6770d072a914ba230212ddf528d18f92818d2394e24",
-  "unmatched": [],
-  "original_parent_bundled_readonly": true
-}

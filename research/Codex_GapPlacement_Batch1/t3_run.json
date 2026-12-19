@@ -1,6 +1,0 @@
-{
-  "build_seconds": 36.181,
-  "command": "t3_gap_placement_pincer_newton_lighthouse.py --prospective-only",
-  "peak_rss_kib": 112616,
-  "prospective_sha256": "b80838cc353381b11185b51f0791d82bcf95b55c64cf9a152b34fa969e624a9a"
-}

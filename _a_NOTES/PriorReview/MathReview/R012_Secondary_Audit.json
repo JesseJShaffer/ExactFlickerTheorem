@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "trial_division_configurations": 1100,
-  "nonpositive_strict_margins": 340,
-  "phase_first_moment_cases": 180,
-  "primary_table_crosschecked": 151,
-  "oracle": "direct trial division + direct physical-window start enumeration + literal cofactor prime exclusions; independent of primary sieve/functions",
-  "universal_margin_proved": false
-}

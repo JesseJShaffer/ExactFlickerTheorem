@@ -1,6 +1,0 @@
-mode,N,targets,raw_positive,positive_loss_and_raw,half_failures,binding_rows,binding_failures,maximum_half_defect,maximum_binding_defect
-full,8,10080,7174,6281,3063,233,188,51,49
-full,9,90720,68985,64161,9951,219,75,173,87
-legacy,10,3456,2249,2164,287,4,1,409,83
-legacy,8,2520,1295,1125,580,197,150,57,56
-legacy,9,20160,11380,10184,2413,218,108,211,211

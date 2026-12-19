@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "zip": "5UP_Goldbach_Registry_R014_Reproducibility_and_Source_Audit.zip",
-  "zip_sha256": "31c8f1d2b74d92e8dc9e7ff3041b5126eb51020e078a45057b129b4d4e40d4d2",
-  "members": 22,
-  "hashed_members": 21,
-  "member_hashes_verified": true,
-  "parent_retained": true
-}

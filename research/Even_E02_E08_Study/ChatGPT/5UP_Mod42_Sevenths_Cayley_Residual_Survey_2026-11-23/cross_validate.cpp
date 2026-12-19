@@ -1,4 +1,0 @@
-#include <bits/stdc++.h>
-using namespace std;
-vector<string> cells(const string&str){vector<string>x;size_t p=0;while(true){size_t q=str.find(',',p);if(q==string::npos){x.push_back(str.substr(p));break;}x.push_back(str.substr(p,q-p));p=q+1;}return x;}
-int main(int argc,char**argv){if(argc!=2)return 1;ifstream b(argv[1]);if(!b)return 2;string a,bline;getline(cin,a);getline(b,bline);long long n=0;while(getline(cin,a)){if(!getline(b,bline)){cerr<<"mod30 too short";return 3;}auto x=cells(a),y=cells(bline);for(int i:{0,1,2,6,7,8,9})if(x[i]!=y[i]){cerr<<"mismatch at E="<<x[0]<<" index="<<i<<" value="<<x[i]<<" vs "<<y[i]<<"\n";return 4;}n++;}if(getline(b,bline)){cerr<<"mod30 too long";return 5;}cout<<"CROSS-SURVEY CHECK PASS "<<n<<" / "<<n<<" exact midpoint/extremis PA-PA records match existing mod30 survey\n";}

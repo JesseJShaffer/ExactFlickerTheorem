@@ -1,8 +1,0 @@
-module
-
-public import Goldbach.Research.PairedContinuation.PhaseRestrictedFinalCapacity
-public import Goldbach.Research.PairedContinuation.ShortWindowGroupedSurvival
-public import Goldbach.Research.PairedContinuation.JointScreenedObstruction
-public import Goldbach.Research.PairedContinuation.JointScreenedClosureReceiver
-
-set_option autoImplicit false

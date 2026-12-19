@@ -1,8 +1,0 @@
-frame 0 receipts 28 baseline 327
-frame 1 receipts 32 baseline 340
-frame 2 receipts 36 baseline 345
-frame 3 receipts 38 baseline 358
-frame 4 receipts 40 baseline 353
-frame 5 receipts 46 baseline 354
-rank receipts Counter({'nonempty_root_intervals': 100798, 'prefix_rows': 38485, 'raw_placement_incidences': 4366, 'receipt_calls': 138})
-DONE Counter({'cell_projections': 153378, 'depth_transport': 69270, 'six_cardinality_audits': 2160, 'bucket_receipt_audits': 138}) Counter({'nonempty_root_intervals': 100798, 'prefix_rows': 38485, 'raw_placement_incidences': 4366, 'receipt_calls': 138})

@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "archive_members": 25,
-  "verified_content_hashes": 24,
-  "zip_sha256": "1e2e1fda640629925940b44d23d4408ca4623efb0ab3c8c330468cba1efc263e",
-  "zip_bytes": 428889,
-  "parent_sha256": "0c49e0e626f28886ff8c638c34d4b96e34a749aa336f2a81dde55f4f044592ab"
-}
